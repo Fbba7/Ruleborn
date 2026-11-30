@@ -3,16 +3,16 @@
  "measure": {
   "Q1": {
    "applies": true,
-   "band": 0.1197,
+   "band": 0.1205,
    "band_rows": [
     1090,
-    1369
+    1371
    ],
    "panels_share": 0.4696,
-   "strict_band": 0.1197,
+   "strict_band": 0.1205,
    "strict_rows": [
     1090,
-    1369
+    1371
    ],
    "uncovered_share": 0.5304
   },
@@ -20,7 +20,7 @@
    "applies": true,
    "island": {
     "name": "heart",
-    "pixels": 49404,
+    "pixels": 49408,
     "rating": "clear",
     "under_share": 0.273
    },

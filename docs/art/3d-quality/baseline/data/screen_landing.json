@@ -36,13 +36,13 @@
    "building_foot_luma_ratio": [],
    "buildings_why": "no building in frame",
    "buildings_with_shadow": null,
-   "cliff_luma": 101.8,
+   "cliff_luma": 102.5,
    "cliffs_darker": true,
    "figure_shadow_pixels": {},
    "figures": 0,
    "figures_why": "no figure in frame",
    "figures_with_shadow": null,
-   "top_luma": 112.8
+   "top_luma": 113.1
   },
   "Q2": {
    "applies": true,

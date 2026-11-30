@@ -51,34 +51,34 @@
    "applies": true,
    "characters": [
     {
-     "bounds_points": 116.8,
+     "bounds_points": 116.9,
      "name": "h0",
-     "points": 99.6,
+     "points": 99.5,
      "role": "featherkin",
      "silhouette_points": 106.0
     }
    ],
-   "characters_least": 99.6,
-   "characters_most": 99.6,
+   "characters_least": 99.5,
+   "characters_most": 99.5,
    "crew": [],
    "crew_least": null,
    "crew_most": null,
    "guards": [],
    "guards_least": null,
    "guards_most": null,
-   "least": 99.6
+   "least": 99.5
   },
   "Q3": {
    "applies": true,
    "figures": [
     {
      "name": "h0",
-     "pixels": 34348,
-     "share": 0.4831
+     "pixels": 34068,
+     "share": 0.4851
     }
    ],
-   "least": 0.4831,
-   "worst": 0.4831
+   "least": 0.4851,
+   "worst": 0.4851
   },
   "Q4": {
    "applies": true,

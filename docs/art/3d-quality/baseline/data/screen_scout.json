@@ -19,7 +19,7 @@
   "Q11": {
    "applies": true,
    "island": {
-    "pixels": 750108,
+    "pixels": 750104,
     "rating": "cut",
     "under_share": 0.206
    },
@@ -42,7 +42,7 @@
    "figures": 0,
    "figures_why": "no figure in frame",
    "figures_with_shadow": null,
-   "top_luma": 136.9
+   "top_luma": 136.8
   },
   "Q2": {
    "applies": false,
@@ -62,7 +62,7 @@
    "buildings_on_one_path": null,
    "buildings_why": "no building in frame",
    "decoration_on_walkable": 0.0121,
-   "decoration_pixels": 2904,
+   "decoration_pixels": 2908,
    "path_links_every_building": null,
    "paths": 0
   },
