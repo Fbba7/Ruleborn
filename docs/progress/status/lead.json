@@ -1,9 +1,16 @@
 {
   "agent": "lead",
-  "updated_at": "2026-11-30T20:20:00Z",
+  "updated_at": "2026-11-30T21:25:00Z",
   "expected_next_update_by": "2026-11-30T23:20:00Z",
   "cycle": 218,
-  "merging": null,
+  "merging": {
+    "candidate_sha": "8da8ff74",
+    "task_ids": [
+      "3D0-M1-baseline-2"
+    ],
+    "started_at": "2026-11-30T21:25:00Z",
+    "expires_at": "2026-11-30T22:25:00Z"
+  },
   "last_merged": {
     "task_id": "3D0-M2-mask-screens",
     "merged_sha": "cdd30db7",
