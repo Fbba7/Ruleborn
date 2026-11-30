@@ -1,8 +1,8 @@
 {
   "agent": "lead",
-  "updated_at": "2026-11-30T20:05:00Z",
-  "expected_next_update_by": "2026-11-30T23:05:00Z",
-  "cycle": 217,
+  "updated_at": "2026-11-30T20:20:00Z",
+  "expected_next_update_by": "2026-11-30T23:20:00Z",
+  "cycle": 218,
   "merging": null,
   "last_merged": {
     "task_id": "3D0-M2-mask-screens",
@@ -53,9 +53,9 @@
     "Owner's order of 10 November 2026, 08:28Z: \"Deploy and then stop cleanly\" (CLAUDE.md order 1). The launcher trig_01ChLd51gPMwzsKrXifYfkYj (08:30Z) and the watchdog trig_016aHfeAQkYXB6Z5X361irkE are disabled by the overseer and stay disabled; never re-enable them. One final lead cycle (cycle 50), started by the overseer by hand, merges what is ready; after it the program is stopped.",
     "Restarted by the owner on 9 November 2026, on Fable 5.2 only (CLAUDE.md orders 1 and 4). Launcher trig_01ChLd51gPMwzsKrXifYfkYj and watchdog trig_016aHfeAQkYXB6Z5X361irkE, created at 21:32Z after the restart was on main. The pair created at 20:55Z (trig_015MfKt65r6dHc7ozcWK9gRj, trig_01TrtGdoG6u7tDQe4Yn6BLpF) started no cycle and is disabled, like the older ones; never re-enable any of them (lead.md)."
   ],
-  "next_step": "Verify (Opus 5.5 high subagent) and merge 3D0-M1-baseline-2 when M1 (session_01SNkKxnfnz7uyXqpx6nPBPF, Sonnet 5.5 medium) marks it ready. Restart M1 if its status passes its expected update with no update. M2's, CF1's and DT1's seats are free with no 3D task open. Republish the audit page when main moves. The owner runs the phone trial and picks a style frame to close phase 0.",
+  "next_step": "Verify (Opus 5.5 high subagent) and merge 3D0-M1-baseline-2 when M1 (session_01SNkKxnfnz7uyXqpx6nPBPF, Sonnet 5.5 medium) marks it ready; its pre-check on 8da8ff74 is running. Restart M1 if its status passes its expected update (20:45Z) with no update and its session is not working. M2's, CF1's and DT1's seats are free with no 3D task open. Republish the audit page when main moves. The owner runs the phone trial and picks a style frame to close phase 0.",
   "seen": {
-    "at": "2026-11-30T19:56:44Z",
+    "at": "2026-11-30T20:15:54Z",
     "heads": {
       "claude/3d-camera": "18ae7ba4d527593a82b80c10b3c82e0f0d7e1610",
       "claude/3d-character-screens": "6053b249bee313648da3509142eeb2ba738bb62f",
@@ -66,7 +66,7 @@
       "claude/3d-law-fx": "358a1f08179d315ec69ff5dcb037e34e89ee7a2b",
       "claude/3d-look": "815e381279f5fdb9952b28866ed6dc4121f2b1d5",
       "claude/3d-mask": "d650805b76436d9a529dcdd68da2b1f8728042ce",
-      "claude/3d-measure": "d2d97b5ff8692625182031ed8da6f1b6b996b580",
+      "claude/3d-measure": "8da8ff74ae769dede5cb7be5eb45ae299d50b0e8",
       "claude/3d-screens": "11679b2bf4d2670e7067791d3bbf32cfd64edc2d",
       "claude/3d-screens-world": "ea319807b0a7c177e1b1413c76ae945d63f3f399",
       "claude/3d-universe": "8d38c65e16196661441a4471fc406d82ce181edc",

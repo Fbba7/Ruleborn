@@ -217,8 +217,10 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxmo1muqXJJqaSQH2ct` (cycle 217,
-30 November 2026 from about 19:54Z, started by the Opus 5.5 launcher).
+Latest lead cycle session: `session_01SNkKxpipbq24jPtYLNdxhS` (cycle 218,
+30 November 2026 from about 20:14Z, started by the Opus 5.5 launcher).
+Cycle 217's was `session_01SNkKxmo1muqXJJqaSQH2ct` (30 November, from
+about 19:54Z).
 Cycle 216's was `session_01SNkKxrMr6XqWPqoaHeqqnU` (26 November, from
 about 06:39Z).
 Cycle 214's was `session_01SNkKxpn5ZJDS7qZnMd2BFF` (26 November, from
@@ -1065,6 +1067,20 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
+- **Cycle 218**, 30 November 2026, from about 20:14Z (session
+  `session_01SNkKxpipbq24jPtYLNdxhS`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 217:
+  `claude/3d-measure` moved to 8da8ff74 (M1 merged main and claimed
+  3D0-M1-baseline-2 again); M1's pre-check on 8da8ff74 runs in the
+  background, its session idle waiting on it, its status (19:57Z, due
+  20:45Z) not late. **Verify / merge:** nothing ready; no merge lock
+  taken. **Started:** none; one builder (M1) works, under the cap. M2's,
+  CF1's and DT1's seats stay free with no 3D task open for them.
+  **Requests:** M1-R2 and M1-R3 were answered with their defaults in
+  cycle 217; SPbt01-R2 and SPbt01-R3 stay open. **Owner:** the phone
+  trial and the style-frame pick are still open (owner inbox). No page
+  republished: main did not move by a merge.
+
 - **Cycle 217**, 30 November 2026, from about 19:54Z (session
   `session_01SNkKxmo1muqXJJqaSQH2ct`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7), the first cycle after the
@@ -1113,22 +1129,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   M2-R1, M2-R2, SPbt01-R2 and SPbt01-R3 stay open, none past `due`.
   **Owner:** the phone trial and the style-frame pick are still open
   (owner inbox).
-
-- **Cycle 215**, 26 November 2026, from about 05:38Z (session
-  `session_01SNkKxoEkNM6V8qJB1MhNqP`, started by the Opus 5.5 launcher,
-  Opus 5.5 at effort medium by order 7). The changes since cycle 214:
-  M2 claimed the third resync of 3D0-M2-mask-screens and pushed its
-  first commits (8e5fb8ac: only the stage's backdrop and foot fade are
-  world; main merged; a40d234d, c69fa9d1, 9cd17e74); its pre-check is
-  running and its status (05:30Z, due 06:15Z) is not late. The lead's
-  candidate branch of cycle 214 moved too; nothing on it waits.
-  **Verify / merge:** nothing ready; no merge lock taken. **Started:**
-  none; one builder (M2) works, under the cap of three while the
-  seven-day bar reads `allowed_warning`. M1's seat waits for the mask
-  task; SP-bt-01's, DT1's and CF1's seats are free with no 3D task open
-  for them. **Requests:** M2-R1, M2-R2, SPbt01-R2 and SPbt01-R3 stay
-  open, none past `due`. **Owner:** the phone trial and the style-frame
-  pick are still open (owner inbox).
 
 - **Restart, 25 November 2026** (the overseer). The owner restarted the
   program on the 3D quality plan ("Based on the plan made by Fable, let's
