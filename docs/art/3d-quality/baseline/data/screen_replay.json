@@ -51,11 +51,11 @@
    "building_foot_luma_ratio": [],
    "buildings_why": "no building in frame",
    "buildings_with_shadow": null,
-   "cliff_luma": 47.0,
+   "cliff_luma": 46.8,
    "cliffs_darker": false,
    "figure_shadow_pixels": {
-    "c0": 197,
-    "c1": 743,
+    "c0": 198,
+    "c1": 752,
     "c2": 1968,
     "g2": 1837,
     "g3": 2208,
@@ -127,18 +127,18 @@
    "figures": [
     {
      "name": "c0",
-     "pixels": 2653,
-     "share": 0.0954
+     "pixels": 2650,
+     "share": 0.097
     },
     {
      "name": "c2",
-     "pixels": 3689,
-     "share": 0.2253
+     "pixels": 3685,
+     "share": 0.2242
     },
     {
      "name": "g2",
      "pixels": 6251,
-     "share": 0.3918
+     "share": 0.39
     },
     {
      "name": "g3",
@@ -148,11 +148,11 @@
     {
      "name": "g4",
      "pixels": 6262,
-     "share": 0.3992
+     "share": 0.3996
     }
    ],
-   "least": 0.0954,
-   "worst": 0.3992
+   "least": 0.097,
+   "worst": 0.3996
   },
   "Q4": {
    "applies": true,
@@ -266,7 +266,7 @@
     },
     {
      "box": [
-      572,
+      568,
       964,
       596,
       984
@@ -401,7 +401,7 @@
     },
     {
      "box": [
-      352,
+      348,
       1264,
       364,
       1276
@@ -470,6 +470,15 @@
       1320
      ],
      "seen": 0.63
+    },
+    {
+     "box": [
+      344,
+      1308,
+      352,
+      1316
+     ],
+     "seen": 1.0
     },
     {
      "box": [
@@ -670,13 +679,13 @@
   "Q6": {
    "applies": true,
    "covering": {
-    "c0": 0.286,
+    "c0": 0.285,
     "c1": 0.504,
-    "c2": 0.335,
+    "c2": 0.336,
     "exit": 0.05,
     "g2": 0.178,
     "g3": 0.773,
-    "g4": 0.214,
+    "g4": 0.215,
     "vault": 0.202
    },
    "most": 15,
@@ -686,9 +695,9 @@
     "c2": 10,
     "exit": 1,
     "g2": 11,
-    "g3": 12,
+    "g3": 14,
     "g4": 1,
-    "vault": 4
+    "vault": 3
    },
    "worst_covering": 0.773
   },

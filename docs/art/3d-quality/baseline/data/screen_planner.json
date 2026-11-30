@@ -19,7 +19,7 @@
   "Q11": {
    "applies": true,
    "island": {
-    "pixels": 220000,
+    "pixels": 219996,
     "rating": "clear",
     "under_share": 0.378
    },
@@ -36,13 +36,13 @@
    "building_foot_luma_ratio": [],
    "buildings_why": "no building in frame",
    "buildings_with_shadow": null,
-   "cliff_luma": 89.1,
+   "cliff_luma": 88.2,
    "cliffs_darker": true,
    "figure_shadow_pixels": {},
    "figures": 0,
    "figures_why": "no figure in frame",
    "figures_with_shadow": null,
-   "top_luma": 134.6
+   "top_luma": 134.9
   },
   "Q2": {
    "applies": false,

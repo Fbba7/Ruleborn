@@ -273,11 +273,19 @@ class Table(unittest.TestCase):
     def test_the_heist_row_shows_the_q12_buildings_and_cliffs(self):
         self.assertRegex(table.q(published("screen_heist"))[7], r"buildings .*cliffs darker: (yes|no)")
 
-    def test_the_tolerance_note_reads_about_110_to_115(self):
+    def test_the_tolerance_note_states_what_moved_with_both_values(self):
         with tempfile.TemporaryDirectory() as d:
             out = Path(d) / "b.md"
             table.write(out, HERE / "data")
-            self.assertIn("about 110 to 115", out.read_text())
+            text = out.read_text()
+        self.assertNotIn("about 110 to 115", text)
+        for part in ("(27%, 29%)", "(5 of 5, 4 of 5:", "(37, 33)", "102.6 and 103.3", "114.0 and",
+                     "does not flip at this tolerance"):
+            self.assertIn(part, text)
+        # the cliff note's own figures are what the data file says: cliffs darker in the published run
+        q12 = json.loads((HERE / "data" / "screen_heist.json").read_text())["measure"]["Q12"]
+        self.assertTrue(q12["cliffs_darker"])
+        self.assertGreater(q12["top_luma"] - q12["cliff_luma"], 10)
 
     def test_the_frame_draw_calls_have_their_own_column(self):
         rec = {"name": "screen_heist", "budget": HEIST_BUDGET, "measure": None}

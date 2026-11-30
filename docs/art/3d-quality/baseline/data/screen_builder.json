@@ -34,17 +34,17 @@
   "Q12": {
    "applies": true,
    "building_foot_luma_ratio": [
-    0.953,
-    1.106,
+    0.952,
+    1.103,
     1.0,
-    1.0
+    0.999
    ],
    "buildings_with_shadow": 0,
-   "cliff_luma": 80.7,
+   "cliff_luma": 80.8,
    "cliffs_darker": true,
    "figure_shadow_pixels": {
     "g0": 1600,
-    "g1": 1864
+    "g1": 1860
    },
    "figures": 2,
    "figures_with_shadow": 2,
@@ -83,24 +83,24 @@
    "figures": [
     {
      "name": "g0",
-     "pixels": 2888,
-     "share": 0.313
+     "pixels": 2884,
+     "share": 0.3148
     },
     {
      "name": "g1",
-     "pixels": 5856,
-     "share": 0.2678
+     "pixels": 5860,
+     "share": 0.2655
     }
    ],
-   "least": 0.2678,
-   "worst": 0.313
+   "least": 0.2655,
+   "worst": 0.3148
   },
   "Q4": {
    "applies": true,
    "heads": [
     {
      "name": "g0",
-     "seen": 0.718
+     "seen": 0.715
     },
     {
      "name": "g1",
@@ -205,7 +205,7 @@
       372,
       736
      ],
-     "seen": 0.829
+     "seen": 0.828
     },
     {
      "box": [
@@ -412,7 +412,7 @@
       576,
       852
      ],
-     "seen": 0.481
+     "seen": 0.478
     },
     {
      "box": [
@@ -511,7 +511,7 @@
       732,
       1000
      ],
-     "seen": 0.755
+     "seen": 0.756
     },
     {
      "box": [
@@ -586,7 +586,7 @@
    "buildings": 4,
    "buildings_on_one_path": 1,
    "decoration_on_walkable": 0.0513,
-   "decoration_pixels": 11076,
+   "decoration_pixels": 11084,
    "path_links_every_building": false,
    "paths": 6
   },
