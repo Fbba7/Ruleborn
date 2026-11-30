@@ -217,8 +217,10 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxrMr6XqWPqoaHeqqnU` (cycle 216,
-26 November 2026 from about 06:39Z, started by the Opus 5.5 launcher).
+Latest lead cycle session: `session_01SNkKxmo1muqXJJqaSQH2ct` (cycle 217,
+30 November 2026 from about 19:54Z, started by the Opus 5.5 launcher).
+Cycle 216's was `session_01SNkKxrMr6XqWPqoaHeqqnU` (26 November, from
+about 06:39Z).
 Cycle 214's was `session_01SNkKxpn5ZJDS7qZnMd2BFF` (26 November, from
 about 05:14Z).
 Cycle 212's was `session_01SNkKxpNTzU8p6veGpMZKBD` (26 November, from
@@ -457,7 +459,8 @@ Agent sessions (on the repository at main, tagged `ruleborn:ui-wave` and
 
 | Agent | Session | Task | Branch | Created |
 |---|---|---|---|---|
-| M1 | `session_01SNkKxoRqsBvbq2YTqR3XBd` (Sonnet 5.5, effort medium) | 3D0-M1-baseline-2 (start, cycle 216: 3D0-M2-mask-screens merged; Sonnet 5.5 medium by order 7, a simple task in M1's own docs files; M1's last session, `session_01SNkKxpnpiNRd38EhMM9ukJ`, is idle, its task merged) | `claude/3d-measure` | 2026-11-26 07:41Z |
+| M1 | `session_01SNkKxnfnz7uyXqpx6nPBPF` (Sonnet 5.5, effort medium) | 3D0-M1-baseline-2 (restart, cycle 217: the owner's restart of 30 November; M1's last session was archived after the stop of 26 November with d2d97b5f pushed, its pre-check unfinished and its status file not updated; same tier, Sonnet 5.5 medium by order 7: the stop was not a failure) | `claude/3d-measure` | 2026-11-30 19:56Z |
+| M1 | `session_01SNkKxoRqsBvbq2YTqR3XBd` (Sonnet 5.5, effort medium; archived after the stop of 26 November) | 3D0-M1-baseline-2 (start, cycle 216: 3D0-M2-mask-screens merged; Sonnet 5.5 medium by order 7, a simple task in M1's own docs files; M1's last session, `session_01SNkKxpnpiNRd38EhMM9ukJ`, is idle, its task merged) | `claude/3d-measure` | 2026-11-26 07:41Z |
 | M2 | `session_01SNkKxqcJThi4swGsdinWkY` (Opus 5.5, effort high; idle, task merged in cycle 216) | 3D0-M2-mask-screens (restart, cycle 214: resync attempt 3 after the verifier found the character screens count the stage's own interface (level_badge and the other screens' over/top) as world; Opus 5.5 high by order 7, a resync; M2's last session, `session_01SNkKxoEguEtd88C3hWyuT5`, is idle) | `claude/3d-mask` | 2026-11-26 05:25Z |
 | M2 | `session_01SNkKxoEguEtd88C3hWyuT5` (Opus 5.5, effort high; idle, task sent to resync in cycle 214) | 3D0-M2-mask-screens (restart, cycle 211: resync attempt 2 after the verifier found the universe map's 2D pins leak into world.png and id.png (home.gd re-shows them each frame), so universe Q11 under-reads; Opus 5.5 high by order 7, a resync; M2's last session, `session_01SNkKxrB9QRrPjRunKNvHgP`, is idle) | `claude/3d-mask` | 2026-11-26 03:51Z |
 | M2 | `session_01SNkKxrB9QRrPjRunKNvHgP` (Opus 5.5, effort high; idle, task sent to resync in cycle 211) | 3D0-M2-mask-screens (restart, cycle 209: resync after the verifier failed universe Q11 (the galaxy backdrop counted as island) and the realm's buildings classed as decoration; Opus 5.5 high by order 7, a resync; M2's last session, `session_01SNkKxmfUr1jfnjsq8DnggV`, is idle) | `claude/3d-mask` | 2026-11-26 02:31Z |
@@ -1062,6 +1065,26 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
+- **Cycle 217**, 30 November 2026, from about 19:54Z (session
+  `session_01SNkKxmo1muqXJJqaSQH2ct`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7), the first cycle after the
+  owner's restart of 30 November ("You can continue"). The changes since
+  cycle 216: the stop of 26 November and the restart (CLAUDE.md order 1);
+  `claude/3d-measure` moved to d2d97b5f (M1's baseline rerun, pushed
+  before its session was archived; pre-check unfinished, status file not
+  updated). **Verify / merge:** nothing ready; no merge lock taken.
+  **Started:** M1 on 3D0-M1-baseline-2 (`session_01SNkKxnfnz7uyXqpx6nPBPF`,
+  Sonnet 5.5 at effort medium, a restart: it resumes from d2d97b5f). One
+  builder works, under the cap. M2's, CF1's and DT1's seats are free
+  with no 3D task open for them: phase 0's other open item is the owner's
+  phone trial, and the next phase waits for the owner's style-frame pick.
+  **Requests:** M1-R1 and M2-R1 (past `due`) answered with their
+  defaults; M1-R2 (done by 3D0-M2-mask-screens), M1-R3 and M2-R2 copied
+  and answered with their defaults. SPbt01-R2 and SPbt01-R3 stay open.
+  **Owner:** the phone trial and the style-frame pick are still open
+  (owner inbox). The audit page was not republished: main did not move
+  by a merge this cycle.
+
 - **Cycle 216**, 26 November 2026, from about 06:39Z (session
   `session_01SNkKxrMr6XqWPqoaHeqqnU`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). The changes since cycle 215:
@@ -1106,33 +1129,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   for them. **Requests:** M2-R1, M2-R2, SPbt01-R2 and SPbt01-R3 stay
   open, none past `due`. **Owner:** the phone trial and the style-frame
   pick are still open (owner inbox).
-
-- **Cycle 214**, 26 November 2026, from about 05:14Z (session
-  `session_01SNkKxpn5ZJDS7qZnMd2BFF`, started by the Opus 5.5 launcher,
-  Opus 5.5 at effort medium by order 7). The changes since cycle 213:
-  M2 marked the 3D0-M2-mask-screens resync ready at d0d62a99 (pre-check
-  PASS). **Verify / merge:** merge lock taken for candidate 723dd2de
-  (main + d0d62a99); ownership and claims checks pass, the candidate
-  differs from `ready_sha` only under `docs/progress/` and the docs
-  check passes. The Opus 5.5 high verifier failed it. Attempt 2's points
-  are fixed (universe pins hidden by alpha, the stray check returns 0
-  and its self-test refuses a pin in id.png, universe Q11 under_share
-  0.273, realm edges explained in mask.md, M2.md rewritten; the new
-  self-test cases fail on main's measure.py). Blocking: on the
-  character screens the stage's own interface (character_screen.gd's
-  `level_badge`: pills, arrows, name plate; roster, forms, sage_hall
-  and first add their `over`/`top` the same way) is counted as world
-  (mask_pass.gd:723-725, 735, 747), so Q1 and Q4 read it as world and
-  world.png shows interface; Q1's band on screen_character reads 27.4%
-  instead of about 6.6%. Nothing merged; the task is `resync` (attempt
-  3); lock cleared. **Started:** M2 on the resync
-  (`session_01SNkKxqcJThi4swGsdinWkY`, Opus 5.5 high, a resync by order
-  7). One builder works, under the cap of three while the seven-day bar
-  reads `allowed_warning`. M1's seat waits for the mask task; SP-bt-01's,
-  DT1's and CF1's seats are free with no 3D task open for them.
-  **Requests:** M2-R1, M2-R2, SPbt01-R2 and SPbt01-R3 stay open, none
-  past `due`. **Owner:** the phone trial and the style-frame pick are
-  still open (owner inbox).
 
 - **Restart, 25 November 2026** (the overseer). The owner restarted the
   program on the 3D quality plan ("Based on the plan made by Fable, let's

@@ -5,6 +5,33 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 214**, 26 November 2026, from about 05:14Z (session
+  `session_01SNkKxpn5ZJDS7qZnMd2BFF`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 213:
+  M2 marked the 3D0-M2-mask-screens resync ready at d0d62a99 (pre-check
+  PASS). **Verify / merge:** merge lock taken for candidate 723dd2de
+  (main + d0d62a99); ownership and claims checks pass, the candidate
+  differs from `ready_sha` only under `docs/progress/` and the docs
+  check passes. The Opus 5.5 high verifier failed it. Attempt 2's points
+  are fixed (universe pins hidden by alpha, the stray check returns 0
+  and its self-test refuses a pin in id.png, universe Q11 under_share
+  0.273, realm edges explained in mask.md, M2.md rewritten; the new
+  self-test cases fail on main's measure.py). Blocking: on the
+  character screens the stage's own interface (character_screen.gd's
+  `level_badge`: pills, arrows, name plate; roster, forms, sage_hall
+  and first add their `over`/`top` the same way) is counted as world
+  (mask_pass.gd:723-725, 735, 747), so Q1 and Q4 read it as world and
+  world.png shows interface; Q1's band on screen_character reads 27.4%
+  instead of about 6.6%. Nothing merged; the task is `resync` (attempt
+  3); lock cleared. **Started:** M2 on the resync
+  (`session_01SNkKxqcJThi4swGsdinWkY`, Opus 5.5 high, a resync by order
+  7). One builder works, under the cap of three while the seven-day bar
+  reads `allowed_warning`. M1's seat waits for the mask task; SP-bt-01's,
+  DT1's and CF1's seats are free with no 3D task open for them.
+  **Requests:** M2-R1, M2-R2, SPbt01-R2 and SPbt01-R3 stay open, none
+  past `due`. **Owner:** the phone trial and the style-frame pick are
+  still open (owner inbox).
+
 - **Cycle 213**, 26 November 2026, from about 04:39Z (session
   `session_01SNkKxp7dmCda8XWNfwYaUM`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). The changes since cycle 212:

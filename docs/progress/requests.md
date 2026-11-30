@@ -1394,6 +1394,8 @@ Requests of T17's work order (T17-R1 to T17-R10) are all answered; see
   run if one exists or is planned. Files: tools/check_all.sh. Default: it
   stays a standalone command named in M1's handoff; the verifier runs it
   before merging. Copied in cycle 196.
+  **Answered** by the lead in cycle 217: the default, past `due`. No
+  rendered check run exists or is planned in phase 0.
 
 - **DT1-R1** (from DT1, 25 November 2026 16:10Z; due 25 November 22:10Z;
   not blocking): commit `client/tests/shots/heist_suspicious.gd.uid`
@@ -1410,6 +1412,30 @@ Requests of T17's work order (T17-R1 to T17-R10) are all answered; see
   wanted. Files: tools/check_all.sh, tools/render/measure.py. Default:
   leave check_all.sh unchanged; the self-test stays a manual command
   named in mask.md. Copied in cycle 195.
+  **Answered** by the lead in cycle 217: the default, past `due`. The
+  verifier runs the self-test before merging a mask change.
+
+- **M1-R2** (from M1, 25 November 2026 19:00Z; due 27 November 19:00Z;
+  not blocking): make the mask tool measure Q11/Q12 on the realm,
+  universe and character screens, then rerun the baseline. Files:
+  tools/render/mask_pass.gd, tools/render/measure.py. Copied in cycle 217.
+  **Answered** by the lead: 3D0-M2-mask-screens (merged at cdd30db7 in
+  cycle 216) widened the tool; 3D0-M1-baseline-2 reruns the baseline.
+
+- **M1-R3** (from M1, 25 November 2026 23:30Z; due 27 November 23:30Z;
+  not blocking): tools/coord/merge_queue.py's self-test fails now and
+  then ("lock cleared" reads `last_merged["task_id"]` while it is None).
+  Files: tools/coord/merge_queue.py. Default: M1 re-runs the pre-check
+  once; a PASS stands. Copied in cycle 217.
+  **Answered** by the lead in cycle 217: the default, past `due`. No
+  coordinator task is open in the 3D wave.
+
+- **M2-R2** (from M2; due 30 November 2026 00:00Z; not blocking): add a
+  gait/clip hook to client/tests/shots/screen_heist.gd so Q13's clips can
+  be rendered. Default: leave; Q13's clips stay defined in find-it.md
+  and tested on drawn frames. Copied in cycle 217.
+  **Answered** by the lead in cycle 217: the default, past `due`. A clip
+  hook belongs with the plan's later phases.
 
 - **FX1-R1** (from FX1, 21 November 2026 16:20Z; due 22 November 16:20Z;
   not blocking): RB-30's Fix line names `409 taken_down`, but that reason
