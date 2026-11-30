@@ -463,7 +463,7 @@ Agent sessions (on the repository at main, tagged `ruleborn:ui-wave` and
 
 | Agent | Session | Task | Branch | Created |
 |---|---|---|---|---|
-| M1 | `session_01SNkKxnfnz7uyXqpx6nPBPF` (Sonnet 5.5, effort medium) | 3D0-M1-baseline-2 (restart, cycle 217: the owner's restart of 30 November; M1's last session was archived after the stop of 26 November with d2d97b5f pushed, its pre-check unfinished and its status file not updated; same tier, Sonnet 5.5 medium by order 7: the stop was not a failure) | `claude/3d-measure` | 2026-11-30 19:56Z |
+| M1 | `session_01SNkKxo6qcVadNLBFmLCebf` (Sonnet 5.5, effort medium) | 3D0-M1-baseline-3 (started cycle 219, after 3D0-M1-baseline-2 merged at ffe2c3c8 from `session_01SNkKxnfnz7uyXqpx6nPBPF`; simple by order 7: one track's files, a clear done_when) | `claude/3d-measure` | 2026-11-30 21:23Z |
 | M1 | `session_01SNkKxoRqsBvbq2YTqR3XBd` (Sonnet 5.5, effort medium; archived after the stop of 26 November) | 3D0-M1-baseline-2 (start, cycle 216: 3D0-M2-mask-screens merged; Sonnet 5.5 medium by order 7, a simple task in M1's own docs files; M1's last session, `session_01SNkKxpnpiNRd38EhMM9ukJ`, is idle, its task merged) | `claude/3d-measure` | 2026-11-26 07:41Z |
 | M2 | `session_01SNkKxqcJThi4swGsdinWkY` (Opus 5.5, effort high; idle, task merged in cycle 216) | 3D0-M2-mask-screens (restart, cycle 214: resync attempt 3 after the verifier found the character screens count the stage's own interface (level_badge and the other screens' over/top) as world; Opus 5.5 high by order 7, a resync; M2's last session, `session_01SNkKxoEguEtd88C3hWyuT5`, is idle) | `claude/3d-mask` | 2026-11-26 05:25Z |
 | M2 | `session_01SNkKxoEguEtd88C3hWyuT5` (Opus 5.5, effort high; idle, task sent to resync in cycle 214) | 3D0-M2-mask-screens (restart, cycle 211: resync attempt 2 after the verifier found the universe map's 2D pins leak into world.png and id.png (home.gd re-shows them each frame), so universe Q11 under-reads; Opus 5.5 high by order 7, a resync; M2's last session, `session_01SNkKxrB9QRrPjRunKNvHgP`, is idle) | `claude/3d-mask` | 2026-11-26 03:51Z |
@@ -1086,8 +1086,8 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   2d4fc1e6 for 8da8ff74; merged 5ea66371 (8da8ff74 plus M1's status
   files only, inside the task's files, so the pre-check was reused) at
   ffe2c3c8; lock cleared. **Seeded:** 3D0-M1-baseline-3 (the tolerance
-  note restated from two fresh runs). **Started:** M1 on it (below),
-  Sonnet 5.5 at effort medium (one track's files, a clear done_when).
+  note restated from two fresh runs). **Started:** M1 on it
+  (`session_01SNkKxo6qcVadNLBFmLCebf`, 21:23Z), Sonnet 5.5 at effort medium (one track's files, a clear done_when).
   **Requests:** SPbt01-R2 and SPbt01-R3 stay open. **Owner:** the phone
   trial and the style-frame pick are still open (owner inbox entry of
   21:50Z).
