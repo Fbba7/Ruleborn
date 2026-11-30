@@ -4,6 +4,17 @@ Alerts and questions for the owner, newest first. The lead also sends each one
 as a direct message (work-order decision D-03). An entry is closed by
 recording the answer under it.
 
+## 2026-11-30 21:50Z: the baseline is complete; phase 0 waits on your two items (cycle 219)
+
+- **What:** M1's baseline rerun (3D0-M1-baseline-2), with every screen
+  now measured by the widened mask tool, merged onto main at ffe2c3c8
+  after its checks and the Opus 5.5 high verifier passed. Phase 0's
+  agent tasks are all merged; M1 takes one small follow-up (it rewords
+  the baseline's two-run tolerance note, 3D0-M1-baseline-3).
+- **Needs the owner:** phase 0 closes only with your two items: the
+  phone trial (3D0-OW-phone-trial) and your pick of a style frame in
+  `docs/art/3d-quality/style-frames.md`. Phase 1 waits on the pick.
+
 ## 2026-11-26 00:50Z: the 3D baseline is merged; phase 0 waits on your two items (cycle 206)
 
 - **What:** M1's baseline (`docs/art/3d-quality/baseline.md`) merged onto

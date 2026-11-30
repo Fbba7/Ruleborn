@@ -432,57 +432,17 @@
       "phase": 0,
       "role": "measure track",
       "gate_items": [],
-      "attempts": 3,
+      "attempts": 0,
       "tier": 1,
       "critical": false,
       "state": "merged",
       "claim": null,
-      "prior_branch": "claude/3d-mask",
-      "prior_sha": "d0d62a99",
-      "ready_sha": "9cd17e74",
-      "merged_sha": "cdd30db7",
-      "exceptions": [],
-      "updated_at": "2026-11-26T07:15:00Z",
-      "updated_by": "lead",
-      "id": "3D0-M2-mask-screens",
-      "title": "The mask tool measures the realm, universe and character screens too (M1-R2): Q11 and Q12 where today it stops or finds no WorldView",
-      "model": "Opus 5.5",
-      "effort": "high",
-      "assigned_to": "M2",
-      "files": [
-        "tools/render/mask_pass.gd",
-        "tools/render/mask.py",
-        "tools/render/measure.py",
-        "tools/render/mask_matrix.py",
-        "docs/art/3d-quality/mask.md",
-        "docs/progress/M2.md",
-        "docs/progress/status/M2.json"
-      ],
-      "deps": [
-        "3D0-M1-baseline"
-      ],
-      "done_when": [
-        "mask_pass.gd runs without error on every 3D shot baseline.md lists as 'mask limit' (the realm screens, screen_defences on TAB=0, screen_observatory, the universe and character screens), and mask.md says which of Q1 to Q6, Q11 and Q12 each kind of screen can be measured on and why",
-        "measure.py --self-test covers a realm still and a character still, and fails before the change",
-        "bash tools/check_all.sh"
-      ],
-      "estimate_h": 5
-    },
-    {
-      "phase": 0,
-      "role": "measure track",
-      "gate_items": [],
-      "attempts": 0,
-      "tier": 1,
-      "critical": false,
-      "state": "open",
-      "claim": null,
       "prior_branch": null,
       "prior_sha": null,
-      "ready_sha": null,
-      "merged_sha": null,
+      "ready_sha": "8da8ff74",
+      "merged_sha": "ffe2c3c8",
       "exceptions": [],
-      "updated_at": "2026-11-26T00:55:00Z",
+      "updated_at": "2026-11-30T21:40:00Z",
       "updated_by": "lead",
       "id": "3D0-M1-baseline-2",
       "title": "The baseline's rerun with the widened mask tool: the n/m cells filled, Q5 and Q12 shown whole",
@@ -504,6 +464,43 @@
         "Its numbers are reproducible with the one command it names"
       ],
       "estimate_h": 3
+    },
+    {
+      "phase": 0,
+      "role": "measure track",
+      "gate_items": [],
+      "attempts": 0,
+      "tier": 1,
+      "critical": false,
+      "state": "open",
+      "claim": null,
+      "prior_branch": null,
+      "prior_sha": null,
+      "ready_sha": null,
+      "merged_sha": null,
+      "exceptions": [],
+      "updated_at": "2026-11-30T21:50:00Z",
+      "updated_by": "lead",
+      "id": "3D0-M1-baseline-3",
+      "title": "The baseline's two-run tolerance note restated from two fresh runs",
+      "model": "Sonnet 5.5",
+      "effort": "medium",
+      "assigned_to": "M1",
+      "files": [
+        "docs/art/3d-quality/baseline.md",
+        "docs/art/3d-quality/baseline/**",
+        "docs/progress/M1.md",
+        "docs/progress/status/M1.json"
+      ],
+      "deps": [
+        "3D0-M1-baseline-2"
+      ],
+      "done_when": [
+        "Two full runs of the baseline's one command with the merged mask tool are compared, and the two-run tolerance paragraph of baseline.md (table.py) states what actually moved between them, with each figure's two values",
+        "screen_heist's cliff note gives the measured cliff and top luma of both runs and says whether cliffs_darker can read either way at that tolerance; the garbled 'moved by about 110 to 115' wording is gone (cycle 219's verifier)",
+        "test_run.py checks the new note, the 31 existing tests still pass, and baseline.md still rebuilds byte for byte from data/*.json with run.py --no-render"
+      ],
+      "estimate_h": 1.5
     },
     {
       "id": "3D0-OW-phone-trial",

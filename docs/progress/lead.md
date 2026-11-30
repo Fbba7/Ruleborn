@@ -217,8 +217,10 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxpipbq24jPtYLNdxhS` (cycle 218,
-30 November 2026 from about 20:14Z, started by the Opus 5.5 launcher).
+Latest lead cycle session: `session_01SNkKxqKMVx4CrLzXMFETji` (cycle 219,
+30 November 2026 from about 21:14Z, started by the Opus 5.5 launcher).
+Cycle 218's was `session_01SNkKxpipbq24jPtYLNdxhS` (30 November, from
+about 20:14Z).
 Cycle 217's was `session_01SNkKxmo1muqXJJqaSQH2ct` (30 November, from
 about 19:54Z).
 Cycle 216's was `session_01SNkKxrMr6XqWPqoaHeqqnU` (26 November, from
@@ -1001,7 +1003,7 @@ You are agent M1 of the Ruleborn agent program (3D quality wave). Read docs/guid
 Agent: M1            Role: measure track: budget split, then the baseline        Model: Sonnet 5.5, effort medium
 Branch: claude/3d-measure
 Owned files: only the files each M1 task lists in the backlog, docs/progress/M1.md, docs/progress/status/M1.json
-Tasks: 3D0-M1-budget-split, then 3D0-M1-baseline (after 3D0-M2-mask-tool merges), then 3D0-M1-baseline-2 (after 3D0-M2-mask-screens merges). Each task's done_when in docs/progress/backlog.json is the bar; a verifier on Opus 5.5 at effort high reviews your diff before it merges (CLAUDE.md order 7). If the task is harder than your model and effort, say so in your status file and end your turn.
+Tasks: 3D0-M1-budget-split, then 3D0-M1-baseline (after 3D0-M2-mask-tool merges), then 3D0-M1-baseline-2 (after 3D0-M2-mask-screens merges), then 3D0-M1-baseline-3 (after 3D0-M1-baseline-2 merges). Each task's done_when in docs/progress/backlog.json is the bar; a verifier on Opus 5.5 at effort high reviews your diff before it merges (CLAUDE.md order 7). If the task is harder than your model and effort, say so in your status file and end your turn.
 STOP_AT: 2026-12-02T21:00:00Z
 Wave plan: docs/art/3d-quality/plan.md section 6     Phase: 0
 
@@ -1067,6 +1069,29 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
+- **Cycle 219**, 30 November 2026, from about 21:14Z (session
+  `session_01SNkKxqKMVx4CrLzXMFETji`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 218:
+  M1 marked 3D0-M1-baseline-2 ready at 8da8ff74 with its pre-check
+  passed. **Verify / merge:** the verifier (a subagent, Opus 5.5 at
+  effort high, order 7) passed it: 31 unit tests pass, `run.py
+  --no-render` rebuilds baseline.md byte for byte, the docs check
+  passes; Godot is not installed, so no render was redone. Its notes:
+  the two-run tolerance note (baseline.md 40-42, table.py) is stale and
+  garbled (screen_heist cliff 102.9 against top 114.1 now); Q12 reads 0
+  buildings on every screen, the look by mask.md, but worth a later
+  look at the building-foot check; cell formats differ from the column
+  headers (the legend explains them); screen_result Q6 went from 1 to
+  38; M1's status files on 8da8ff74 were stale. Merge lock taken at
+  2d4fc1e6 for 8da8ff74; merged 5ea66371 (8da8ff74 plus M1's status
+  files only, inside the task's files, so the pre-check was reused) at
+  ffe2c3c8; lock cleared. **Seeded:** 3D0-M1-baseline-3 (the tolerance
+  note restated from two fresh runs). **Started:** M1 on it (below),
+  Sonnet 5.5 at effort medium (one track's files, a clear done_when).
+  **Requests:** SPbt01-R2 and SPbt01-R3 stay open. **Owner:** the phone
+  trial and the style-frame pick are still open (owner inbox entry of
+  21:50Z).
+
 - **Cycle 218**, 30 November 2026, from about 20:14Z (session
   `session_01SNkKxpipbq24jPtYLNdxhS`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). The changes since cycle 217:
@@ -1100,35 +1125,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   **Owner:** the phone trial and the style-frame pick are still open
   (owner inbox). The audit page was not republished: main did not move
   by a merge this cycle.
-
-- **Cycle 216**, 26 November 2026, from about 06:39Z (session
-  `session_01SNkKxrMr6XqWPqoaHeqqnU`, started by the Opus 5.5 launcher,
-  Opus 5.5 at effort medium by order 7). The changes since cycle 215:
-  M2 marked the third resync of 3D0-M2-mask-screens ready at 9cd17e74
-  (pre-check PASS). **Verify / merge:** merge lock taken for candidate
-  54bb49a4 (main + 9cd17e74); ownership and claims checks pass, the
-  candidate differs from `ready_sha` only under `docs/progress/` and the
-  docs check passes, so the pre-check at 9cd17e74 is reused. The Opus 5.5
-  high verifier passed it: the stage's own interface (level_badge, over,
-  top) now counts as interface, screen_character Q1 reads 6.6%, the new
-  self-tests pass and fail on main's measure.py, and mask_pass.gd ran on
-  screen_character and screen_realm. Merged at cdd30db7 (redone onto
-  main's head after the lock commit); the post-merge check_all on main
-  passed (07:40Z, "All checks passed."). The verifier's non-blocking
-  notes: the merged M2.json and M2.md are stale bookkeeping;
-  mask_pass.gd stands at 1000 lines, gdlint's limit; check_all does not
-  run the mask self-tests (M2-R1); `_own2d` keeps references to freed
-  nodes if a stage's children are rebuilt; ruff style warnings. The
-  roadmap page was republished (version 179); the audit page's republish
-  was denied by the session's permission check and is not retried this
-  cycle. **Started:** M1 on 3D0-M1-baseline-2
-  (`session_01SNkKxoRqsBvbq2YTqR3XBd`, Sonnet 5.5 at effort medium, a
-  simple task); one builder works, under the cap of three while the
-  seven-day bar reads `allowed_warning`. M2's, SP-bt-01's, DT1's and
-  CF1's seats are free with no 3D task open for them. **Requests:**
-  M2-R1, M2-R2, SPbt01-R2 and SPbt01-R3 stay open, none past `due`.
-  **Owner:** the phone trial and the style-frame pick are still open
-  (owner inbox).
 
 - **Restart, 25 November 2026** (the overseer). The owner restarted the
   program on the 3D quality plan ("Based on the plan made by Fable, let's

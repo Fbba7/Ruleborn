@@ -5,6 +5,35 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 216**, 26 November 2026, from about 06:39Z (session
+  `session_01SNkKxrMr6XqWPqoaHeqqnU`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 215:
+  M2 marked the third resync of 3D0-M2-mask-screens ready at 9cd17e74
+  (pre-check PASS). **Verify / merge:** merge lock taken for candidate
+  54bb49a4 (main + 9cd17e74); ownership and claims checks pass, the
+  candidate differs from `ready_sha` only under `docs/progress/` and the
+  docs check passes, so the pre-check at 9cd17e74 is reused. The Opus 5.5
+  high verifier passed it: the stage's own interface (level_badge, over,
+  top) now counts as interface, screen_character Q1 reads 6.6%, the new
+  self-tests pass and fail on main's measure.py, and mask_pass.gd ran on
+  screen_character and screen_realm. Merged at cdd30db7 (redone onto
+  main's head after the lock commit); the post-merge check_all on main
+  passed (07:40Z, "All checks passed."). The verifier's non-blocking
+  notes: the merged M2.json and M2.md are stale bookkeeping;
+  mask_pass.gd stands at 1000 lines, gdlint's limit; check_all does not
+  run the mask self-tests (M2-R1); `_own2d` keeps references to freed
+  nodes if a stage's children are rebuilt; ruff style warnings. The
+  roadmap page was republished (version 179); the audit page's republish
+  was denied by the session's permission check and is not retried this
+  cycle. **Started:** M1 on 3D0-M1-baseline-2
+  (`session_01SNkKxoRqsBvbq2YTqR3XBd`, Sonnet 5.5 at effort medium, a
+  simple task); one builder works, under the cap of three while the
+  seven-day bar reads `allowed_warning`. M2's, SP-bt-01's, DT1's and
+  CF1's seats are free with no 3D task open for them. **Requests:**
+  M2-R1, M2-R2, SPbt01-R2 and SPbt01-R3 stay open, none past `due`.
+  **Owner:** the phone trial and the style-frame pick are still open
+  (owner inbox).
+
 - **Cycle 215**, 26 November 2026, from about 05:38Z (session
   `session_01SNkKxoEkNM6V8qJB1MhNqP`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). The changes since cycle 214:
