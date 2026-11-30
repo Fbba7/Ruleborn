@@ -5,6 +5,26 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 217**, 30 November 2026, from about 19:54Z (session
+  `session_01SNkKxmo1muqXJJqaSQH2ct`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7), the first cycle after the
+  owner's restart of 30 November ("You can continue"). The changes since
+  cycle 216: the stop of 26 November and the restart (CLAUDE.md order 1);
+  `claude/3d-measure` moved to d2d97b5f (M1's baseline rerun, pushed
+  before its session was archived; pre-check unfinished, status file not
+  updated). **Verify / merge:** nothing ready; no merge lock taken.
+  **Started:** M1 on 3D0-M1-baseline-2 (`session_01SNkKxnfnz7uyXqpx6nPBPF`,
+  Sonnet 5.5 at effort medium, a restart: it resumes from d2d97b5f). One
+  builder works, under the cap. M2's, CF1's and DT1's seats are free
+  with no 3D task open for them: phase 0's other open item is the owner's
+  phone trial, and the next phase waits for the owner's style-frame pick.
+  **Requests:** M1-R1 and M2-R1 (past `due`) answered with their
+  defaults; M1-R2 (done by 3D0-M2-mask-screens), M1-R3 and M2-R2 copied
+  and answered with their defaults. SPbt01-R2 and SPbt01-R3 stay open.
+  **Owner:** the phone trial and the style-frame pick are still open
+  (owner inbox). The audit page was not republished: main did not move
+  by a merge this cycle.
+
 - **Cycle 216**, 26 November 2026, from about 06:39Z (session
   `session_01SNkKxrMr6XqWPqoaHeqqnU`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). The changes since cycle 215:
