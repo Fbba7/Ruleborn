@@ -217,8 +217,10 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxnDWRWwsbxoBMV91SP` (cycle 220,
-30 November 2026 from about 21:39Z, started by the Opus 5.5 launcher).
+Latest lead cycle session: `session_01SNkKxnnw77UwTiuBkWyiQx` (cycle 221,
+30 November 2026 from about 22:14Z, started by the Opus 5.5 launcher).
+Cycle 220's was `session_01SNkKxnDWRWwsbxoBMV91SP` (30 November, from
+about 21:39Z).
 Cycle 219's was `session_01SNkKxqKMVx4CrLzXMFETji` (30 November, from
 about 21:14Z).
 Cycle 218's was `session_01SNkKxpipbq24jPtYLNdxhS` (30 November, from
@@ -465,7 +467,7 @@ Agent sessions (on the repository at main, tagged `ruleborn:ui-wave` and
 
 | Agent | Session | Task | Branch | Created |
 |---|---|---|---|---|
-| M1 | `session_01SNkKxo6qcVadNLBFmLCebf` (Sonnet 5.5, effort medium) | 3D0-M1-baseline-3 (started cycle 219, after 3D0-M1-baseline-2 merged at ffe2c3c8 from `session_01SNkKxnfnz7uyXqpx6nPBPF`; simple by order 7: one track's files, a clear done_when) | `claude/3d-measure` | 2026-11-30 21:23Z |
+| M1 | `session_01SNkKxo6qcVadNLBFmLCebf` (Sonnet 5.5, effort medium) | 3D0-M1-baseline-3, merged at c4623b0c in cycle 221; idle, no task open (started cycle 219, after 3D0-M1-baseline-2 merged at ffe2c3c8 from `session_01SNkKxnfnz7uyXqpx6nPBPF`; simple by order 7: one track's files, a clear done_when) | `claude/3d-measure` | 2026-11-30 21:23Z |
 | M1 | `session_01SNkKxoRqsBvbq2YTqR3XBd` (Sonnet 5.5, effort medium; archived after the stop of 26 November) | 3D0-M1-baseline-2 (start, cycle 216: 3D0-M2-mask-screens merged; Sonnet 5.5 medium by order 7, a simple task in M1's own docs files; M1's last session, `session_01SNkKxpnpiNRd38EhMM9ukJ`, is idle, its task merged) | `claude/3d-measure` | 2026-11-26 07:41Z |
 | M2 | `session_01SNkKxqcJThi4swGsdinWkY` (Opus 5.5, effort high; idle, task merged in cycle 216) | 3D0-M2-mask-screens (restart, cycle 214: resync attempt 3 after the verifier found the character screens count the stage's own interface (level_badge and the other screens' over/top) as world; Opus 5.5 high by order 7, a resync; M2's last session, `session_01SNkKxoEguEtd88C3hWyuT5`, is idle) | `claude/3d-mask` | 2026-11-26 05:25Z |
 | M2 | `session_01SNkKxoEguEtd88C3hWyuT5` (Opus 5.5, effort high; idle, task sent to resync in cycle 214) | 3D0-M2-mask-screens (restart, cycle 211: resync attempt 2 after the verifier found the universe map's 2D pins leak into world.png and id.png (home.gd re-shows them each frame), so universe Q11 under-reads; Opus 5.5 high by order 7, a resync; M2's last session, `session_01SNkKxrB9QRrPjRunKNvHgP`, is idle) | `claude/3d-mask` | 2026-11-26 03:51Z |
@@ -1071,6 +1073,31 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
+- **Cycle 221**, 30 November 2026, from about 22:14Z (session
+  `session_01SNkKxnnw77UwTiuBkWyiQx`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 220:
+  M1 marked 3D0-M1-baseline-3 ready at 1108c076 (head 4c04a6ac adds
+  only its status files) with its pre-check passed. **Verify / merge:**
+  the verifier (a subagent, Opus 5.5 at effort high, order 7) passed it:
+  31 unit tests pass, `run.py --no-render` rebuilds baseline.md byte for
+  byte, the docs check passes, the note's second values match the
+  committed data and the garbled wording is gone; Godot is not
+  installed, so no render was redone. Its notes, for the next time the
+  baseline is touched: the cliff note says the gap would close by 10
+  luma, but measure.py:478 tests `cliff < top`, so about 11; a third
+  run (main's older data) moved figures the note calls stable (curation
+  coverage 39/40%, defences Q3 51 to 53%); screen_result's Q6 is the
+  noisiest figure; M1.md lists 3D0-M1-baseline as merged without a
+  hash. Merge lock taken at e70527aa; merged at c4623b0c (pre-check on
+  1108c076 reused: the head adds only M1's status files, inside the
+  task's files); lock cleared. **Started:** none. Every phase 0 builder
+  task is merged; M1's session is idle with no task, and M2's, CF1's and
+  DT1's seats are free. Phase 0 waits on the owner's phone trial
+  (3D0-OW-phone-trial) and the style-frame pick (D3), in the owner
+  inbox; phase 1 is not seeded before them. **Requests:** SPbt01-R2 and
+  SPbt01-R3 stay open. No page republished: the merge changed neither
+  the audit's nor the roadmap's sources.
+
 - **Cycle 220**, 30 November 2026, from about 21:39Z (session
   `session_01SNkKxnDWRWwsbxoBMV91SP`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). The changes since cycle 219:
@@ -1107,20 +1134,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   **Requests:** SPbt01-R2 and SPbt01-R3 stay open. **Owner:** the phone
   trial and the style-frame pick are still open (owner inbox entry of
   21:50Z).
-
-- **Cycle 218**, 30 November 2026, from about 20:14Z (session
-  `session_01SNkKxpipbq24jPtYLNdxhS`, started by the Opus 5.5 launcher,
-  Opus 5.5 at effort medium by order 7). The changes since cycle 217:
-  `claude/3d-measure` moved to 8da8ff74 (M1 merged main and claimed
-  3D0-M1-baseline-2 again); M1's pre-check on 8da8ff74 runs in the
-  background, its session idle waiting on it, its status (19:57Z, due
-  20:45Z) not late. **Verify / merge:** nothing ready; no merge lock
-  taken. **Started:** none; one builder (M1) works, under the cap. M2's,
-  CF1's and DT1's seats stay free with no 3D task open for them.
-  **Requests:** M1-R2 and M1-R3 were answered with their defaults in
-  cycle 217; SPbt01-R2 and SPbt01-R3 stay open. **Owner:** the phone
-  trial and the style-frame pick are still open (owner inbox). No page
-  republished: main did not move by a merge.
 
 - **Restart, 25 November 2026** (the overseer). The owner restarted the
   program on the 3D quality plan ("Based on the plan made by Fable, let's

@@ -8519,6 +8519,80 @@
         "bash tools/check_all.sh"
       ],
       "estimate_h": 5
+    },
+    {
+      "phase": 0,
+      "role": "measure track",
+      "gate_items": [],
+      "attempts": 0,
+      "tier": 1,
+      "critical": false,
+      "state": "merged",
+      "claim": null,
+      "prior_branch": null,
+      "prior_sha": null,
+      "ready_sha": "8da8ff74",
+      "merged_sha": "ffe2c3c8",
+      "exceptions": [],
+      "updated_at": "2026-11-30T21:40:00Z",
+      "updated_by": "lead",
+      "id": "3D0-M1-baseline-2",
+      "title": "The baseline's rerun with the widened mask tool: the n/m cells filled, Q5 and Q12 shown whole",
+      "model": "Sonnet 5.5",
+      "effort": "medium",
+      "assigned_to": "M1",
+      "files": [
+        "docs/art/3d-quality/baseline.md",
+        "docs/art/3d-quality/baseline/**",
+        "docs/progress/M1.md",
+        "docs/progress/status/M1.json"
+      ],
+      "deps": [
+        "3D0-M2-mask-screens"
+      ],
+      "done_when": [
+        "baseline.md's n/m cells are measured wherever mask.md says the screen can be, and the rest keep n/m with the reason",
+        "the Q12 column shows buildings with a shadow and cliffs_darker beside the figures, and the Q5 column shows path_links_every_building (cycle 206's verifier); the two-run tolerance note reads 'about 110 to 115'",
+        "Its numbers are reproducible with the one command it names"
+      ],
+      "estimate_h": 3
+    },
+    {
+      "phase": 0,
+      "role": "measure track",
+      "gate_items": [],
+      "attempts": 0,
+      "tier": 1,
+      "critical": false,
+      "state": "merged",
+      "claim": null,
+      "prior_branch": null,
+      "prior_sha": null,
+      "ready_sha": "1108c076",
+      "merged_sha": "c4623b0c",
+      "exceptions": [],
+      "updated_at": "2026-11-30T22:30:00Z",
+      "updated_by": "lead",
+      "id": "3D0-M1-baseline-3",
+      "title": "The baseline's two-run tolerance note restated from two fresh runs",
+      "model": "Sonnet 5.5",
+      "effort": "medium",
+      "assigned_to": "M1",
+      "files": [
+        "docs/art/3d-quality/baseline.md",
+        "docs/art/3d-quality/baseline/**",
+        "docs/progress/M1.md",
+        "docs/progress/status/M1.json"
+      ],
+      "deps": [
+        "3D0-M1-baseline-2"
+      ],
+      "done_when": [
+        "Two full runs of the baseline's one command with the merged mask tool are compared, and the two-run tolerance paragraph of baseline.md (table.py) states what actually moved between them, with each figure's two values",
+        "screen_heist's cliff note gives the measured cliff and top luma of both runs and says whether cliffs_darker can read either way at that tolerance; the garbled 'moved by about 110 to 115' wording is gone (cycle 219's verifier)",
+        "test_run.py checks the new note, the 31 existing tests still pass, and baseline.md still rebuilds byte for byte from data/*.json with run.py --no-render"
+      ],
+      "estimate_h": 1.5
     }
   ],
   "idle_queue": [
