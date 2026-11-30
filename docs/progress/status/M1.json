@@ -4,27 +4,21 @@
   "branch": "claude/3d-measure",
   "model": "Sonnet 5.5",
   "effort": "medium",
-  "agent_state": "waiting",
-  "task_id": "3D0-M1-baseline-2",
-  "task_state": "ready",
-  "claimed_at": "2026-11-30T19:57:28Z",
-  "lease_until": "2026-11-30T23:00:00Z",
-  "updated_at": "2026-11-30T20:50:00Z",
-  "expected_next_update_by": "2026-11-30T21:35:00Z",
+  "agent_state": "working",
+  "task_id": "3D0-M1-baseline-3",
+  "task_state": "working",
+  "claimed_at": "2026-11-30T21:39:51Z",
+  "lease_until": "2026-12-01T00:00:00Z",
+  "updated_at": "2026-11-30T21:39:51Z",
+  "expected_next_update_by": "2026-12-01T00:00:00Z",
   "long_run": null,
   "progress_marker": {
-    "last_green_sha": "8da8ff74ae769dede5cb7be5eb45ae299d50b0e8",
-    "next_step": "3D0-M1-baseline-2 ready; waiting for the lead's verifier"
+    "last_green_sha": "1108c07624db4c36eb19bf364f5eeded935e6e90",
+    "next_step": "pre-check running on 1108c076"
   },
-  "precheck": {
-    "sha": "8da8ff74ae769dede5cb7be5eb45ae299d50b0e8",
-    "state": "PASS",
-    "exit": 0,
-    "finished_at": "2026-11-30T20:43:38Z",
-    "summary": "All checks passed."
-  },
+  "precheck": null,
   "gate_request": null,
-  "ready_sha": "8da8ff74ae769dede5cb7be5eb45ae299d50b0e8",
+  "ready_sha": null,
   "stop_at": "2026-12-02T21:00:00Z",
   "acks": [],
   "requests": [
