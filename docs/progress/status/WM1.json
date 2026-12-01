@@ -1,0 +1,26 @@
+{
+  "agent": "WM1",
+  "role": "world models track",
+  "branch": "claude/3d-world-models",
+  "model": "Opus 5.5",
+  "effort": "high",
+  "agent_state": "working",
+  "task_id": "3D1-WM1-hero-piece",
+  "task_state": "claimed",
+  "claimed_at": "2026-12-01T02:25:00Z",
+  "lease_until": "2026-12-01T05:25:00Z",
+  "updated_at": "2026-12-01T02:25:00Z",
+  "expected_next_update_by": "2026-12-01T03:10:00Z",
+  "long_run": null,
+  "progress_marker": {
+    "last_green_sha": null,
+    "next_step": "failing test: the vault in the heist and home scenes is the loaded model, foot on the ground"
+  },
+  "precheck": null,
+  "gate_request": null,
+  "ready_sha": null,
+  "stop_at": "2026-12-08T21:00:00Z",
+  "acks": [],
+  "requests": [],
+  "answers": []
+}
