@@ -919,8 +919,12 @@ func waterfalls() -> Array:
 
 ## White water where a fall leaves its pool: small blobs of foam along both
 ## sides of the outflow, from inside the pool out to the lip. Every corner has
-## UV.x 0, so the water shader paints them all foam. No random draws, so the
+## UV.x 0.045, a hair from the shore, where the water shader paints its broken
+## bank foam (at 0 it would paint the bank's wall). No random draws, so the
 ## rest of the island keeps its seeds.
+const FOAM_UV := Vector2(0.045, 0.0)
+
+
 func _churn(pools: LookMesh, pool_c: Vector3, out: Vector3, side: Vector3) -> void:
 	for k in 8:
 		for sgn: float in [-1.0, 1.0]:
@@ -934,7 +938,7 @@ func _churn(pools: LookMesh, pool_c: Vector3, out: Vector3, side: Vector3) -> vo
 				var a0 := TAU * i / 6.0 + j
 				var a1 := TAU * (i + 1) / 6.0 + j
 				pools.tri(c, c + Vector3(cos(a0), 0, sin(a0)) * r, c + Vector3(cos(a1), 0, sin(a1)) * r,
-					Color.WHITE, Vector3.UP, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO)
+					Color.WHITE, Vector3.UP, FOAM_UV, FOAM_UV, FOAM_UV)
 
 
 ## A point `u` of the way along a Catmull-Rom curve through `pts`.

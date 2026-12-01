@@ -371,7 +371,8 @@ func _breakers(kit: RealmKit) -> void:
 
 
 ## A shore with foam: where each waterfall leaves its pool, the water churns
-## white (faces the water shader paints all foam, UV.x 0 at every corner)
+## white (faces the water shader paints as bank foam, UV.x near the shore
+## at every corner)
 ## out toward the lip.
 func _foam(kit: RealmKit) -> void:
 	var isl := IslandBuilder.new(kit.size, kit.island_seed, kit.palette)
@@ -386,7 +387,7 @@ func _foam(kit: RealmKit) -> void:
 		var e := isl.edge(a)
 		var churn := 0
 		for i in range(0, verts.size(), 3):
-			if uvs[i].x > 0.0 or uvs[i + 1].x > 0.0 or uvs[i + 2].x > 0.0:
+			if uvs[i].x > 0.1 or uvs[i + 1].x > 0.1 or uvs[i + 2].x > 0.1:
 				continue
 			var c := (verts[i] + verts[i + 1] + verts[i + 2]) / 3.0
 			var along := Vector2(c.x, c.z).dot(dir)

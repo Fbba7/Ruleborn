@@ -8,13 +8,13 @@
   "task_id": "3D1-GR1-ground",
   "task_state": "working",
   "claimed_at": "2026-12-01T12:08:00Z",
-  "lease_until": "2026-12-01T16:02:44Z",
-  "updated_at": "2026-12-01T13:02:44Z",
-  "expected_next_update_by": "2026-12-01T13:47:44Z",
+  "lease_until": "2026-12-01T16:11:23Z",
+  "updated_at": "2026-12-01T13:11:23Z",
+  "expected_next_update_by": "2026-12-01T13:56:23Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": null,
-    "next_step": "Flower drifts done (test 9 green, same bush count). Next: rim rocks, foam at the pools; then wait for 3D1-LL1-shadows and 3D1-LL1-light on main, merge main, retune heist_close c2's Q3, re-render."
+    "next_step": "Drifts, rim boulders and pool foam done (11 ground tests green); rendering round 6. Then wait for 3D1-LL1-shadows and 3D1-LL1-light on main, merge main, retune heist_close c2's Q3, re-render."
   },
   "precheck": null,
   "gate_request": null,
