@@ -8,13 +8,13 @@
   "task_id": "3D1-GR1-ground",
   "task_state": "working",
   "claimed_at": "2026-12-01T12:08:00Z",
-  "lease_until": "2026-12-01T15:15:48Z",
-  "updated_at": "2026-12-01T12:15:48Z",
-  "expected_next_update_by": "2026-12-01T13:00:48Z",
+  "lease_until": "2026-12-01T15:31:00Z",
+  "updated_at": "2026-12-01T12:31:00Z",
+  "expected_next_update_by": "2026-12-01T13:15:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": null,
-    "next_step": "before set rendered from main 7e24cd6; writing client/tests/ground_tests.gd (heights unchanged, patchwork, worn patches, clumps), then look round 1"
+    "next_step": "ground tests written and red (6 of 8 fail as expected); implementing look round 1 (palette, patchwork, worn patches, clumped tufts, banks)"
   },
   "precheck": null,
   "gate_request": null,
