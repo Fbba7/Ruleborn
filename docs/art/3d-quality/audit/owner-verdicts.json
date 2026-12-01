@@ -1,0 +1,101 @@
+{
+  "schema": 2,
+  "about": "The record of every verdict the owner gave in the audit, word for word, and of what each one asked for. The owner judges each component as its own review (page/reviews.json); each verdict names its review. Kept by the overseer. Checked and rendered by page/ledger.py; the readable digest is ../owner-feedback.md.",
+  "verdicts": [
+    {
+      "id": "V1",
+      "review": "R1",
+      "day": "2026-12-01",
+      "at": "2026-12-01T13:07:00Z",
+      "approx": true,
+      "kind": "first",
+      "verdict": "notenough",
+      "areas": [],
+      "feedback": "The objective needs to be bigger. Since the vault is the objective it seems too small",
+      "source": "page",
+      "recordedAt": "2026-12-01T13:10:00Z",
+      "note": "The owner then asked for this saved choice to be cleared from the page, so that the day's first verdict could be given once on the improved page. The words stay here as the record."
+    },
+    {
+      "id": "V2",
+      "review": "R1",
+      "day": "2026-12-01",
+      "at": "2026-12-01T13:21:12Z",
+      "kind": "first",
+      "verdict": "notenough",
+      "areas": [],
+      "feedback": "The vault is too small, hierarchically meaning that it is the objective, it should be bigger. Also it can look better like a 20/20 in your evaluation",
+      "source": "page",
+      "recordedAt": "2026-12-01T13:30:00Z",
+      "note": "The first verdict on the page that keeps one verdict and its edits per review (then per day)."
+    }
+  ],
+  "asks": [
+    {
+      "id": "A1",
+      "day": "2026-12-01",
+      "title": "The vault is the largest building",
+      "from": [
+        "V1",
+        "V2"
+      ],
+      "means": "The vault is the objective, so it must read as the most important building. It becomes the largest building of the realm: about 1.6 times its present height and width at the play camera, taller and wider than any other building. Its base stays on its own tile, the crew's lanes stay open, and heads and markers beside it stay at least 80% visible.",
+      "decision": "D20",
+      "request": "OV-R3",
+      "task": "3D1-WM1-buildings",
+      "status": "task",
+      "steps": [
+        {
+          "status": "recorded",
+          "at": "2026-12-01T13:10:00Z",
+          "note": "Written under the day's entry in owner-audit.md, word for word."
+        },
+        {
+          "status": "planned",
+          "at": "2026-12-01T13:12:00Z",
+          "note": "Plan section 12, decision D20. The card of 3D1-WM1-buildings in phase1-tasks.md now carries the size."
+        },
+        {
+          "status": "lead",
+          "at": "2026-12-01T13:15:00Z",
+          "note": "Request OV-R3 to the lead."
+        },
+        {
+          "status": "task",
+          "at": "2026-12-01T13:22:22Z",
+          "note": "The lead added it to the done-when of 3D1-WM1-buildings (its commit ba69a53b). The task has not started yet."
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "day": "2026-12-01",
+      "title": "The vault scores 20 of 20",
+      "from": [
+        "V2"
+      ],
+      "means": "The vault is not done at 'near the bar'. Each of the scoring sheet's lines that judge one building (lines 1 to 7) must score 2, at the play camera and at the close zoom, scored blind by the verifier. A vault under that goes back to its builder.",
+      "decision": "D20",
+      "request": "OV-R4",
+      "task": "3D1-WM1-buildings",
+      "status": "lead",
+      "steps": [
+        {
+          "status": "recorded",
+          "at": "2026-12-01T13:30:00Z",
+          "note": "Written under the day's entry in owner-audit.md, word for word."
+        },
+        {
+          "status": "planned",
+          "at": "2026-12-01T13:30:00Z",
+          "note": "Plan section 12, decision D20, raised. The card of 3D1-WM1-buildings now says 20 of 20."
+        },
+        {
+          "status": "lead",
+          "at": "2026-12-01T13:30:00Z",
+          "note": "Request OV-R4 to the lead. Not yet in the task's done-when."
+        }
+      ]
+    }
+  ]
+}

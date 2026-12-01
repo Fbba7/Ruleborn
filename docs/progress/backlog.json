@@ -924,16 +924,17 @@
       "estimate_h": 10,
       "tier": 2,
       "critical": false,
-      "state": "resync",
+      "state": "merged",
       "claim": null,
       "prior_branch": "claude/3d-screen",
       "prior_sha": "c5a5f4bf617db24d1322a7001da2f572f9d1ed05",
-      "ready_sha": null,
-      "merged_sha": null,
+      "ready_sha": "6fd9ce66",
+      "merged_sha": "ecdaf351",
       "exceptions": [
-        "client/tests/run.gd"
+        "client/tests/run.gd",
+        "tools/ui_bake/budgets.json"
       ],
-      "updated_at": "2026-12-01T11:00:00Z",
+      "updated_at": "2026-12-01T15:55:00Z",
       "updated_by": "lead"
     },
     {

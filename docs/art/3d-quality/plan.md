@@ -576,12 +576,12 @@ The rating in step 6 is rougher still. The scoring sheet tells a flat box from a
 
 ### The owner's daily audit
 
-Set out in [`owner-audit.md`](owner-audit.md). Once a day the overseer shows the owner what the 3D gained that day, with before and after pictures from the audit set, the hours spent, and what comes next. The owner gives a verdict and says what they see. The overseer records both in the owner's words and adjusts this plan; the lead follows the adjusted plan.
+Set out in [`owner-audit.md`](owner-audit.md). The overseer shows the owner each component as soon as it is ready, as its own review on the audit page (R1, R2, ...), so a day can hold several; the owner gives each review its own verdict and feedback, stored apart (the owner's order of 1 December 2026). Once a day the overseer also sums up what the 3D gained that day, with before and after pictures from the audit set, the hours spent, and what comes next. The owner gives a verdict and says what they see. The overseer records both in the owner's words and adjusts this plan; the lead follows the adjusted plan.
 
 - **"Better", with or without notes:** the work goes on; notes become tasks or change targets.
 - **"Not better" or "barely":** the overseer says the same day what will change. The next day's work is aimed at that.
-- **Two such verdicts in a row:** the approach changes, not only the tasks. The lead starts no new task of the kind judged. The overseer picks a different route (for example route (a) of D18, or a different composition), shows it to the owner with pictures, and goes on with it. A route that costs money, or a lower bar, is the owner's to decide.
-- **No verdict that day:** the work goes on. A phase's exit is decided by the overseer with the scoring sheet, recorded in `owner-audit.md` and shown to the owner. It does not wait for the owner's words; a later "not better" from the owner reopens it.
+- **Two such verdicts in a row on the same kind of work** (two reviews or two days): the approach changes, not only the tasks. The lead starts no new task of the kind judged. The overseer picks a different route (for example route (a) of D18, or a different composition), shows it to the owner with pictures, and goes on with it. A route that costs money, or a lower bar, is the owner's to decide.
+- **No verdict on a review:** the work goes on. A phase's exit is decided by the overseer with the scoring sheet, recorded in `owner-audit.md` and shown to the owner. It does not wait for the owner's words; a later "not better" from the owner reopens it.
 
 ### The checks that stay
 
