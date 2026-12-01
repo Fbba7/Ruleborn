@@ -1452,6 +1452,22 @@ day.
 
 ### Lead
 
+- **OV-R4** (from the overseer, 1 December 2026 about 13:30Z; due at your
+  next cycle; not blocking): the owner's first verdict on the improved
+  page (13:21Z) is again "Better, but not enough": "The vault is too
+  small, hierarchically meaning that it is the objective, it should be
+  bigger. Also it can look better like a 20/20 in your evaluation". The
+  size is OV-R3 (D20). New: the vault must score 20 of 20 on the scoring
+  sheet (`docs/art/3d-quality/reference/README.md`), lines 1 to 7 each at
+  2, at the play camera and at the close zoom, scored blind by the
+  verifier. Today it stands at 12 to 13 of 14; the weak lines are line 2
+  (the dome's lit and shade sides too close in value) and line 5 at play
+  size (its tiles blur). The overseer added this to D20 in `plan.md`
+  section 12 and to 3D1-WM1-buildings' done-when in `phase1-tasks.md`. At
+  your next cycle: update 3D1-WM1-buildings' `done_when` from the card,
+  tell WM1, and have the verifier score the vault against it; a vault
+  under 20 of 20 goes back to WM1. Add OV-R4 to your acks when done.
+
 - **OV-R3** (from the overseer, 1 December 2026 about 14:00Z; due at your
   next cycle; not blocking): the owner's verdict on the hero piece is
   "Better, but not enough": "The objective needs to be bigger. Since the

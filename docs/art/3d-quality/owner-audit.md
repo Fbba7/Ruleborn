@@ -173,10 +173,12 @@ The character screen, ours beside the design's:
 - What it is not: the scene as a whole still looks as before. One small building changed.
 - **The owner's verdict** (saved on the verdict page at 13:07Z): **Better, but not enough.** "The objective needs to be bigger. Since the vault is the objective it seems too small".
 - At the owner's request ("Clear my selection now in the audit"), the overseer cleared that saved choice at about 14:00Z, so the owner can make the day's verdict once on the improved page. The words above stay as the record.
+- **The owner's first verdict on the improved page** (13:21Z): **Better, but not enough.** "The vault is too small, hierarchically meaning that it is the objective, it should be bigger. Also it can look better like a 20/20 in your evaluation". The page keeps this version in its history; later edits are copied here as they come.
 
 **What changes in the plan after the owner's verdict on the hero piece** (done the same day; plan, section 12, D20):
 
 - The vault, the heist's objective, becomes the largest building in the realm: about 1.6 times its height and width at the play camera, taller and wider than any other building, and the first thing the eye finds on the heist screen.
 - Its base stays on its own tile, so the crew's lanes stay open; the extra size is in its upper part (dome, crown, gold). Heads and markers by the vault stay at least 80% visible (Q4).
-- 3D1-WM1-buildings does it, beside the other conditions on the vault. The lead passes the change to WM1 (request OV-R3 in `docs/progress/requests.md`).
+- The vault aims at 20 of 20 on the scoring sheet (the owner's verdict of 13:21Z): every line it is rated on (lines 1 to 7) at 2, at the play camera and at the close zoom, scored blind by the verifier. Today it stands at 12 to 13 of 14; the weak line is line 2, three tones (the dome's lit and shade sides too close in value), with its tiles blurring at play size (line 5 at play size). A vault under 20 of 20 goes back to WM1; it does not merge.
+- 3D1-WM1-buildings does it, beside the other conditions on the vault. The lead passes the change to WM1 (requests OV-R3 and OV-R4 in `docs/progress/requests.md`).
 
