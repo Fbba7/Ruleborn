@@ -11,8 +11,12 @@ random is left to a seed), through tools/render/mask.py. Writes
 OUTDIR/<name>.png (the still) and OUTDIR/audit.json (the settings, the main
 hash, each picture's figures). The mask tool's folders stay in
 OUTDIR/work/<name>/. `compare` checks two runs' figures against the
-tolerances of docs/art/3d-quality/mask.md ("Tolerances"). README.md beside
-the stored day 0 says how a builder renders before and after.
+tolerances of docs/art/3d-quality/mask.md ("Tolerances": Q1, Q2 heights, the
+Q11 word) and, for Q3, the spread docs/art/3d-quality/baseline.md measured
+between two runs. Q11 is the island rating the realm, map and builder
+pictures record; the heist's own Q11 figures are not compared (see
+README.md). README.md beside the stored day 0 says how a builder renders
+before and after.
 """
 import json
 import os
@@ -45,10 +49,11 @@ PICTURES = {
     "builder": ("screen_builder.gd", {}, "framing on a realm screen"),
 }
 
-# mask.md, "Tolerances".
+# Q1 and heights: mask.md, "Tolerances". Q3 has no row there: baseline.md
+# measured two runs moving screen_laws' Q3 by 2 points, so one point of slack.
 Q1_TOL = 0.01      # band and panels: one point of percentage
 HEIGHT_TOL = 0.08  # a figure's height, run against run: 8%
-Q3_TOL = 0.03      # baseline.md: Q3 moved by up to 2 points between runs
+Q3_TOL = 0.03      # a figure's share of the picture: 3 points
 SHADER_RACE = "at: initialize (drivers/gles3/shader_gles3.cpp:"
 BUDGET = re.compile(r"^budget: (.*)$", re.M)
 DRAWS = re.compile(r"^(draw calls \d+, primitives \d+)$", re.M)
@@ -146,6 +151,9 @@ def compare_one(a: dict, b: dict) -> list:
         o = mb["q3"].get(n)
         if o is not None and abs(s - o) > Q3_TOL:
             why.append(f"Q3 {n} {s} vs {o}")
+    # mask.md, "Tolerances": Q11 ratings keep "the same word".
+    if ma.get("q11") != mb.get("q11"):
+        why.append(f"Q11 {ma.get('q11')} vs {mb.get('q11')}")
     return why
 
 

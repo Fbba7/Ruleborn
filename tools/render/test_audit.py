@@ -41,6 +41,13 @@ class Tolerances(unittest.TestCase):
             why = audit.compare(run_of(PIC), run_of(b))["heist_play"]
             self.assertTrue(any(word in w for w in why), (word, why))
 
+    def test_q11_must_keep_the_same_word(self):
+        # mask.md, "Tolerances": Q11 ratings, "the same word".
+        b = copy.deepcopy(PIC)
+        b["measure"]["q11"] = "cut"
+        why = audit.compare(run_of(PIC), run_of(b)).get("heist_play", [])
+        self.assertTrue(any(w.startswith("Q11") for w in why), why)
+
     def test_budget_must_match_exactly(self):
         b = copy.deepcopy(PIC)
         b["budget"] = b["budget"].replace("85446", "85447")
