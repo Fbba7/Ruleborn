@@ -409,9 +409,11 @@ full shade by the one toon light** (`look_shadow_patches.gd`, its shader
 with `TOON_FULL_SHADE` in `toon_light.gdshaderinc`). Each patch takes its
 tile's top ground colour (vertex colour times the ground's tint) and the
 meadow's paint, brush, `shadow_tint` and `shadow_depth`, so it lays the
-very shade a cast shadow would leave there: Emberreach's maroon, a meadow's
+shade a cast shadow would leave there: Emberreach's maroon, a meadow's
 green-violet, dusk's warm shade, never one navy for every realm. Over a
-real cast shadow it adds nothing. A footprint's patch also takes back a
+real cast shadow it keeps that shade's tone, but as a flat disc of the
+tile's mean colour it smooths the ground's own detail (cobbles, flecks) at
+its middle. A footprint's patch also takes back a
 little of the fill at its middle (`OCCLUSION`, 0.22), as the ground under
 a building does. The patches draw before the lamp's pool and the figures'
 blobs (`render_priority` -1), so those keep their light over a patch.
@@ -440,8 +442,12 @@ move:
 - **The shadows soften and lift.** The shadowed step is lifted 65% of the
   way back to the lit one under a low sun (it was 45%). The cast shadow's
   take-back eases to an eighth at the horizon (it was a quarter). "Low" now
-  also counts a warm sun (`1 − b/r` from 0.2 to 0.34, as much as 0.7), so a
-  dusk that keeps the sun high still lies as tinted shade.
+  also counts a warm sun (`1 − b/r` of the linear `LIGHT_COLOR`, from 0.43
+  to 0.52, as much as 0.7), so a dusk that keeps the sun high still lies as
+  tinted shade. Every realm's sun at 19 but three (crystalline, tidehold,
+  lanternvale, which are not amber) is at 0.54 or more; every realm's sun
+  at noon and at night stays at 0.40 or less, Emberreach's warm noon the
+  highest.
 - **The figures take their own shadow softly.** A figure now casts a
   shadow (F1), and at dusk its spikes, ears and lantern speckled its own
   head down to the ground's gray (`creature_look.gdshaderinc`). Under a low
@@ -494,6 +500,7 @@ and 6 (accent), 0 to 2 each, on the home, heist dusk and Emberreach shots.
 | 2 | 95dedff1: the figures take their shadow softly under a low or warm sun | 60 / 180 / 55 | +0.043 | The guard's own speckle gone, yet his Q3 still over: the shade counted is the world's, under his lantern's halo | 1 | 2 | 1 |
 | 3 | lift 0.65, patches before the lamp's pool, the cast at a quarter | 77 / 180 / 55 | +0.038 | The lamp pool back to 77; dusk softer, the guard still over tolerance | 1 | 2 | 1 |
 | 4 | 35b4016b: the cast eased to an eighth at the horizon | 77 / 180 / 55 | +0.023 | Q3 within tolerance; dusk's shadows warm and soft; only improvements flagged | 2 | 2 | 1 |
+| 5 | 08a0771d: the code review's fixes (below) | 77 / 180 / 55 | +0.030 | The same pictures as round 4 but for the drifting fireflies and petals; the guard and his ground unchanged | 2 | 2 | 1 |
 
 Line 6 does not move: the accent is the pieces' own colour, which this task
 does not touch. Lift values of 0.45 and 0.6 were also tried and were not
@@ -540,3 +547,58 @@ island's mean luma 105.4 against main's 103.0). A fifth round to push the
 full frame further would have darkened the patches against point 3's "without
 dimming", so it was not tried. The verifier decides whether the full frame's
 slight pick is enough.
+
+**Round 5.** Against round 4, between 1% and 5% of each audit picture's
+pixels differ by more than 8, and a side-by-side shows the same shadows
+and patches: the changes are the fireflies and petals, which drift between
+runs, and a few patch edges. Emberreach at 19 changes in under 1% of its
+pixels. The budgets and the home's sampled luma are unchanged. Q3's worst
+rise is +0.030 (heist_dusk's guard g0, 0.319 against main's 0.288 and
+round 4's 0.311): at the tolerance's edge, with the guard and the ground
+round him unchanged in a crop of rounds 4 and 5, so the rise is the
+particles over him. The other flags are improvements: heist_play's c2
+(−0.079) and g0 (−0.058), heist_close's c2 (−0.034).
+
+### Code review (before hand-off)
+
+A review of resync 3's diff found eight points. Seven are fixed in round
+5 (08a0771d), each with a test that failed first where it can be tested:
+
+1. The warm term's edge (0.20 to 0.34 of `1 − b/r`) was set as if
+   `LIGHT_COLOR` were sRGB. It is linear, where Emberreach's day sun has
+   blue at 0.60 of red, so its noon and its night (0.40) lay past the edge
+   and were eased as dusk. The edge is now 0.43 to 0.52, in
+   `toon_light.gdshaderinc` and `creature_look.gdshaderinc`;
+   `look_light_shadows_tests.gd`'s `_warm_hours` reads every realm's sun
+   at 12, 19 and 23 in linear through the shader's own edges (it failed on
+   the old edge; no realm on the wrong side now).
+2. `_read` crashed on a ground mesh with a plain surface beside a coloured
+   one (a key read in the height pass but not the colour pass). Heights
+   and colours are now read in one pass per vertex, with the colour band
+   kept apart (`band`).
+3. A patch stood at the height of the first ground vertex read, not the
+   highest, so it could sink under a slope's top. It now stands at the
+   tile's highest ground.
+4. A tile with no ground read took a fixed green. It now takes its nearest
+   ground's colour, ring by ring up to 3 tiles (`colour_at`), then the
+   mean of all ground read.
+5. The tests checked that patches exist, not what they read. The new
+   `_ground_reading` builds a two-surface ground and checks points 2 to 4;
+   it failed before the fixes and passes after. `_patch_colours` already
+   compares each patch with its ground (20 patches, worst 0.000).
+6. Comments said a patch "adds nothing" over a cast shadow. They now say
+   it keeps that shade's tone but smooths the ground's detail.
+7. `diffuse_toon` in the patch shader's `render_mode` was unused (the
+   shader has its own `light()`); removed.
+8. The patches read the ground's tint as sRGB. Not changed: every ground's
+   tint is white, so the reading makes no difference today; noted for
+   3D1-LL1-light.
+
+### Checks
+
+- Client tests: 528 of 528 (`python3 client/status.py`) on round 5, with
+  `_ground_reading` failing before fixes 2 to 4 and passing after.
+- `gdlint` from `client/` (as `tools/check_all.sh` runs it): no problems.
+- No "SHADER ERROR" in round 5's audit, per-shot and Emberreach logs.
+- The full checks (`tools/run_checks.sh`) on the hand-off commit: in
+  `docs/progress/LL1.md` and `docs/progress/status/LL1.json`.

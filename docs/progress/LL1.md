@@ -2,7 +2,7 @@
 
 - Status: Green. 3D1-LL1-shadows resync 3 ready at READY_SHA (full checks and owners diff below).
 - Progress: 0 of 3 tasks merged (3D1-LL1-shadows, then 3D1-LL1-light and 3D1-LL1-life).
-- Done: the verifier's third send-back (1 December 2026, 17:36Z), all three points. Emberreach at 19 is tinted by the realm's own shade. heist_dusk's shadows are warm and soft (near-black share 0.015 to 0.001). The home's patches are legible without dimming the walls. Q3 worst +0.023 against main 3661f17a. Blind: after picked six of six, home crop clear, home full frame slight. The earlier send-backs are below.
+- Done: the verifier's third send-back (1 December 2026, 17:36Z), all three points. Emberreach at 19 is tinted by the realm's own shade. heist_dusk's shadows are warm and soft (near-black share 0.015 to 0.001). The home's patches are legible without dimming the walls. Q3 worst +0.023 against main 3661f17a at round 4, +0.030 at round 5 (the code review's fixes; particles only). Blind: after picked six of six, home crop clear, home full frame slight. The earlier send-backs are below.
 - Next: the verifier's review of 3D1-LL1-shadows resync 3; it merges before 3D1-LL1-light.
 - Blocked by: none.
 - Owner decision needed: none.
@@ -29,7 +29,8 @@ disc. It is the ground under it (its tile's vertex colour times the
 ground's tint, with the meadow's paint and brush), lit in full shade by the
 one toon light (`TOON_FULL_SHADE` in `toon_light.gdshaderinc`). So it lays
 the shade a cast shadow would leave there, in the realm's and the hour's
-own hue, and adds nothing over a real cast shadow.
+own hue. Over a real cast shadow it keeps that shade's tone, but as a
+flat disc of the tile's mean colour it smooths the ground's detail.
 
 1. **Emberreach at 19 (tint from the realm's shade).** The patches are
    maroon there, and the shadows' darkening keeps main's red-brown hue
@@ -55,9 +56,12 @@ own hue, and adds nothing over a real cast shadow.
    "without dimming", so no fifth round was tried. **The verifier's call:**
    whether the full frame's slight pick is enough.
 
-**Q3:** worst rise +0.023 against main (heist_dusk's guard g0), within
-0.03. The two figures `audit.py` flags are improvements (heist_play c2
-−0.055, g0 −0.058); it flags any change over 0.03 either way.
+**Q3:** worst rise +0.023 against main at round 4 (heist_dusk's guard
+g0), within 0.03; +0.030 at round 5, at the tolerance's edge, with the
+guard and his ground unchanged in a crop of rounds 4 and 5 (the drifting
+fireflies and petals over him differ between runs). The other figures
+`audit.py` flags are improvements (heist_play c2 −0.079, g0 −0.058;
+heist_close c2 −0.034); it flags any change over 0.03 either way.
 
 **Tests** (`client/tests/look_light_shadows_tests.gd`, each failing before
 its fix):
@@ -74,6 +78,12 @@ its fix):
   loosened: it now fails on the old unshaded navy disc.
 - `_patch_colours`: each patch's colour is within 0.06 per channel of the
   ground under it, on at least 5 patches.
+- `_warm_hours` (code review): only dusk's amber sun is read as warm, in
+  linear, for every realm at 12, 19 and 23, in both shaders.
+- `_ground_reading` (code review): a patch stands on its tile's highest
+  ground; a ground with a plain surface beside a coloured one is read
+  whole (it crashed before); a tile with no ground read takes its nearest
+  ground's colour (it was a fixed green).
 
 **Rounds and scores** (lines 2 / 3 / 6, 0 to 2 each, this builder's):
 
@@ -83,6 +93,7 @@ its fix):
 | 2 | 95dedff1: a figure's own shadow eased | +0.043 | 1 | 2 | 1 |
 | 3 | lift 0.65, patches before the lamp's pool, cast at a quarter | +0.038 | 1 | 2 | 1 |
 | 4 | 35b4016b: cast at an eighth | +0.023 | 2 | 2 | 1 |
+| 5 | 08a0771d: the code review's fixes | +0.030 | 2 | 2 | 1 |
 
 The blind reviewer (Opus 5.5 at effort high, pairs only, sides shuffled)
 scored the after side 1 / 1 / 1 and main 1 / 0 / 1 (Emberreach 0 / 1 / 1
@@ -100,8 +111,18 @@ blocking.
 heist_close, the shadow triangles, realm_home's draw calls, and patches
 for the rim's rocks and blossoms.
 
-**Code review, checks:** see the README's resync 3 section and "Full
-checks" below.
+**Code review (before hand-off):** eight points, seven fixed in round 5
+(08a0771d): the warm edge read in linear (0.43 to 0.52; the old edge
+eased Emberreach's noon and night as dusk), `_read`'s crash on mixed
+surfaces, the patch's ground height, the nearest-ground colour, a
+behavioural test, stale comments, and an unused `diffuse_toon`. Not
+changed: the ground's tint read as sRGB (every tint is white today; noted
+for 3D1-LL1-light). Details in the README's resync 3 section.
+
+**Full checks (resync 3):** client tests 528 of 528; gdlint from
+`client/` clean; no "SHADER ERROR" in round 5's logs;
+`bash tools/run_checks.sh` on READY_SHA: PRECHECK_RESULT; owners diff
+against origin/claude/videogame-project-analysis-ewkkk2: OWNERS_RESULT.
 
 ### The second resync (send-back of 1 December 2026, 12:35Z), point by point
 Ready at **4e5a3cfe** (full checks below). The branch contains main
