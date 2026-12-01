@@ -479,10 +479,23 @@ func _draw_crew(replay: RulebornReplay, m: float, calm: bool) -> void:
 		if down:
 			_stars(at, w * 0.6, calm)
 		var y := 0.0
+		# One mark per actor (3D1-SC1-screen, Q6): the caret, the bars, the
+		# pip and the eye touch, so they read as one chip over the head. The
+		# caret goes first, its tip under the bar it points at.
+		if i == chosen and not down:
+			var bob := 0.0 if calm else absf(sin(_time * 3.2)) * w * 0.08
+			var tip := at + Vector2(0, h * 0.8 - bob * 0.6)
+			var top := -w * 0.18 - h * 0.6
+			var tri := PackedVector2Array([tip, tip + Vector2(-w * 0.16, top), tip + Vector2(w * 0.16, top)])
+			FxPen.polygon(self, PackedVector2Array([tri[0] + Vector2(0, 3), tri[1] + Vector2(-3, -2),
+				tri[2] + Vector2(3, -2)]), FxSkin.INK_LINE)
+			FxPen.polygon(self, tri, FxSkin.GOLD)
+		var reach := h * 0.95
 		if share < 0.999 or i == chosen or down:
 			var col := FxSkin.SUCCESS if share > 0.5 else (FxSkin.GOLD if share > 0.25 else FxSkin.ALARM)
 			FxIcons.bar(self, Rect2(at + Vector2(-w * 0.5, y), Vector2(w, h)), share, col)
-			y += h + 3.0
+			y += h - 1.0
+			reach = w * 0.5
 		else:
 			# The designs' pip over each of the crew, in its role's colour: whose
 			# side it is on reads at a glance.
@@ -493,17 +506,12 @@ func _draw_crew(replay: RulebornReplay, m: float, calm: bool) -> void:
 		if bag > 0.0:
 			FxIcons.bar(self, Rect2(at + Vector2(-w * 0.5 + h, y), Vector2(w - h, h * 0.8)), bag, FxSkin.GOLD)
 			FxIcons.coin(self, at + Vector2(-w * 0.5 + h * 0.3, y + h * 0.4), h * 0.7)
-		if i == chosen and not down:
-			var bob := 0.0 if calm else absf(sin(_time * 3.2)) * w * 0.08
-			var tip := at + Vector2(0, -h * 0.6 - bob)
-			var tri := PackedVector2Array([tip, tip + Vector2(-w * 0.16, -w * 0.18), tip + Vector2(w * 0.16, -w * 0.18)])
-			FxPen.polygon(self, PackedVector2Array([tri[0] + Vector2(0, 3), tri[1] + Vector2(-3, -2),
-				tri[2] + Vector2(3, -2)]), FxSkin.INK_LINE)
-			FxPen.polygon(self, tri, FxSkin.GOLD)
 		if view.in_sight.has(i):
-			# In a guard's sight: an eye beside the head, blinking open.
+			# In a guard's sight: an eye beside the head, blinking open, against
+			# the bar's or the pip's end.
 			var blink := 1.0 if calm else 0.85 + 0.15 * absf(sin(_time * 4.0))
-			FxIcons.eye(self, at + Vector2(w * 0.62 * side, -h * 0.2), w * 0.55 * blink)
+			var eye := w * 0.55 * blink
+			FxIcons.eye(self, at + Vector2((reach + eye * 0.5 - 2.0) * side, h * 0.5), eye)
 		if names_for > 0.0:
 			_name_tag(at + Vector2(0, -w * 0.45), Strings.term("ROLE", str(mem["role"])))
 
