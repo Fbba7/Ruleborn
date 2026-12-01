@@ -13,6 +13,11 @@ extends WorldView
 ## How far, in pixels at 540 wide, a lower level may stray from the full
 ## mesh before the renderer keeps the fuller one.
 const LOD_PIXELS := 56.0
+## The island's pieces that draw its outline on screen: its ground, rock and
+## roots, its falls and their pools. The islets beside it are sky dressing,
+## as the clouds are: two of them stand out at the sides at any turn, and
+## held in the frame they would shrink the island to half the width.
+const OUTLINE := ["Meadow", "Cliffs", "Roots", "Vines", "Falls", "Pools"]
 
 ## The share of the view's height the panels cover at its bottom and top:
 ## the island is framed in what is left.
@@ -21,6 +26,11 @@ var cover_top := 0.0
 ## How much room the grid takes: 1 fits its corners to the screen's width,
 ## more pulls the camera back, less brings it in past the edges.
 var fill := 1.0
+## Whether the island is framed whole, from where its ground, rock and falls
+## are drawn, rather than from the grid's corners: it then fills the width or
+## the open band, whichever is tighter, centred in them, with `fill` the room
+## round it (1.03 leaves 1.5% each side).
+var frame_whole := false
 ## How far above the grid's centre the camera looks, in metres on screen.
 var look_up := 0.0
 ## The point on the ground the screen centres on, where it is not the grid's
@@ -35,6 +45,11 @@ var layers: Node3D
 
 var _breath := 0.0
 var _lod_frames := 0
+## The island's outline for `frame_whole`, kept for the statics it was read
+## from: a few points round each bearing that can stand furthest out on
+## screen at the home pitch.
+var _rim := PackedVector3Array()
+var _rim_of := -1
 
 
 func _init() -> void:
@@ -109,16 +124,99 @@ func fit() -> void:
 	# The panels' share of the height, the island lifted into the rest;
 	# and a breath of a few centimetres, so the diorama is alive.
 	var breath := 0.0 if Settings.reduced_motion else sin(_breath * 0.5) * 0.04
+	var basis := camera.global_transform.basis if camera.is_inside_tree() else camera.transform.basis
+	var right := basis.x
+	var up := basis.y
+	var open := maxf(0.2, 1.0 - cover_bottom - cover_top)
+	var aspect := maxf(0.1, size.x / maxf(1.0, size.y))
+	var box := _drawn_box(right, up) if frame_whole and size.y > 0.0 else Rect2()
+	if box.size.x > 0.0:
+		camera.size = maxf(box.size.x / aspect, box.size.y / open) * fill * zoom_scale()
+		var mid := box.get_center()
+		camera.v_offset = mid.y + (cover_top - cover_bottom) * 0.5 * camera.size + breath
+		camera.h_offset = mid.x
+		return
 	if _size.x > 0 and size.y > 0.0:
 		var diag := Vector2(_size).length()
-		var open := maxf(0.2, 1.0 - cover_bottom - cover_top)
-		var by_width := diag * fill / maxf(0.1, size.x / size.y)
+		var by_width := diag * fill / aspect
 		var by_height := (diag * sin(deg_to_rad(pitch)) + 2.5) * fill / open
 		camera.size = maxf(by_width, by_height) * zoom_scale()
-	var right := camera.global_transform.basis.x
-	var up := camera.global_transform.basis.y
 	camera.v_offset = (cover_top - cover_bottom) * 0.5 * camera.size + breath + look_up + up.dot(focus)
 	camera.h_offset = right.dot(focus)
+
+
+## Where the island's outline is drawn, in metres across (`right`) and up
+## (`up`) the screen from the camera's centre line; empty with no island.
+func _drawn_box(right: Vector3, up: Vector3) -> Rect2:
+	_read_outline()
+	if _rim.is_empty():
+		return Rect2()
+	var eye := camera.global_position if camera.is_inside_tree() else camera.position
+	var lo := Vector2(INF, INF)
+	var hi := -lo
+	for p: Vector3 in _rim:
+		var at := Vector2(right.dot(p - eye), up.dot(p - eye))
+		lo = lo.min(at)
+		hi = hi.max(at)
+	return Rect2(lo, hi - lo)
+
+
+## The outline read again when the statics are rebuilt. Round each of 180
+## bearings it keeps the vertex furthest out, and the two that stand highest
+## beyond the rim and lowest before it at the home pitch: those are the
+## ones that can be the furthest out on screen, at any turn.
+func _read_outline() -> void:
+	var count := statics.get_child_count()
+	var mark := count * 7919 + (statics.get_child(count - 1).get_instance_id() if count > 0 else 0)
+	if mark == _rim_of:
+		return
+	_rim_of = mark
+	_rim.clear()
+	var c := cos(deg_to_rad(HOME_PITCH))
+	var s := sin(deg_to_rad(HOME_PITCH))
+	# Per bearing and per kind (furthest, highest beyond, lowest before):
+	# the best score so far and its vertex.
+	var best := PackedFloat32Array()
+	best.resize(540)
+	best.fill(-INF)
+	var kept: Array[Vector3] = []
+	kept.resize(540)
+	for mi: MeshInstance3D in outline_pieces(statics):
+		var into := mi.global_transform if mi.is_inside_tree() else statics.transform * mi.transform
+		for k in mi.mesh.get_surface_count():
+			for v: Vector3 in mi.mesh.surface_get_arrays(k)[Mesh.ARRAY_VERTEX]:
+				var p := into * v
+				var r := Vector2(p.x, p.z).length()
+				var at := posmod(floori(atan2(p.z, p.x) / TAU * 180.0), 180) * 3
+				var high := p.y * c + r * s
+				var low := r * s - p.y * c
+				if r > best[at]:
+					best[at] = r
+					kept[at] = p
+				if high > best[at + 1]:
+					best[at + 1] = high
+					kept[at + 1] = p
+				if low > best[at + 2]:
+					best[at + 2] = low
+					kept[at + 2] = p
+	for i in 540:
+		if best[i] > -INF:
+			_rim.append(kept[i])
+
+
+## The pieces of `statics` that draw the island's outline (`OUTLINE`), the
+## ones on their way out left aside; a piece built while its old one is
+## still going has a number after its name.
+static func outline_pieces(statics: Node3D) -> Array[MeshInstance3D]:
+	var out: Array[MeshInstance3D] = []
+	for c in statics.get_children():
+		var mi := c as MeshInstance3D
+		if mi == null or mi.mesh == null or mi.is_queued_for_deletion():
+			continue
+		var label := String(mi.name).lstrip("@").rstrip("0123456789@")
+		if label in OUTLINE:
+			out.append(mi)
+	return out
 
 
 ## How far `WorldView`'s pinch and double tap have zoomed, as a share of

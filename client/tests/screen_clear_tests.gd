@@ -34,6 +34,7 @@ func run() -> void:
 	await _ring()
 	await _picker()
 	await _small()
+	await _realm()
 
 
 ## A heist screen on a phone's frame, landed and its crew sent to sneak, at
@@ -260,3 +261,44 @@ func _small() -> void:
 	Settings.apply()
 	check.call("the heist's slimmer panels shrink no text under 13 points, in the longer language on a narrow phone "
 			+ "(3D1-SC1-screen, §21.8)", small.is_empty(), ", ".join(small))
+
+
+## The realm at home (the audit's realm_home): its island, ground, rock and
+## falls, fills the frame between the header and the bottom keys with
+## nothing cut. Every vertex of the island's pieces is drawn inside the
+## frame's width and the open band, and the island spans most of one or the
+## other (the card's Q11, tools/render/measure.py's island rule).
+func _realm() -> void:
+	UI.root_theme()
+	var frame := SubViewport.new()
+	frame.size = Vector2i(1080, 2340)
+	frame.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	tree.root.add_child(frame)
+	StageFixtures.realm(App.services)
+	var screen: RealmScreen = load("res://scenes/realm.tscn").instantiate()
+	frame.add_child(screen)
+	await tree.process_frame
+	StageFixtures.realm(App.services)
+	for i in 4:
+		await tree.process_frame
+	var view := screen.view
+	view.fit()
+	var lo := Vector2(INF, INF)
+	var hi := -lo
+	var pieces := StageView.outline_pieces(view.statics)
+	for mi: MeshInstance3D in pieces:
+		for s in mi.mesh.get_surface_count():
+			for v: Vector3 in mi.mesh.surface_get_arrays(s)[Mesh.ARRAY_VERTEX]:
+				var at := view.project(mi.global_transform * v) / view.size
+				lo = lo.min(at)
+				hi = hi.max(at)
+	var open := 1.0 - view.cover_top - view.cover_bottom
+	var inside := lo.x >= 0.0 and hi.x <= 1.0 and lo.y >= view.cover_top and hi.y <= 1.0 - view.cover_bottom
+	var fills := pieces.size() >= 6 and maxf(hi.x - lo.x, (hi.y - lo.y) / maxf(0.01, open)) >= 0.85
+	var band := Vector2(view.cover_top, 1.0 - view.cover_bottom)
+	frame.queue_free()
+	await tree.process_frame
+	check.call("the realm at home fills the frame between the header and the bottom keys, its rock and falls with "
+			+ "nothing cut (3D1-SC1-screen, realm_home's Q11)", inside and fills,
+			"%d pieces, island x %.3f..%.3f, y %.3f..%.3f, band %.3f..%.3f"
+			% [pieces.size(), lo.x, hi.x, lo.y, hi.y, band.x, band.y])

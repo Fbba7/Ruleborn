@@ -9,12 +9,12 @@
   "task_state": "claimed",
   "claimed_at": "2026-12-01T11:05:00Z",
   "lease_until": "2026-12-01T14:05:00Z",
-  "updated_at": "2026-12-01T11:05:00Z",
-  "expected_next_update_by": "2026-12-01T11:50:00Z",
+  "updated_at": "2026-12-01T11:25:00Z",
+  "expected_next_update_by": "2026-12-01T12:10:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "c5a5f4bf617db24d1322a7001da2f572f9d1ed05",
-    "next_step": "resync (cycle 231 send-back): merge main, frame realm_home, win back 5 frame draw calls at heist sneak"
+    "next_step": "realm_home framed (three rounds done, q11 clear); next: heist sneak frame draw calls, then checks"
   },
   "precheck": {
     "sha": "c5a5f4bf617db24d1322a7001da2f572f9d1ed05",
@@ -74,5 +74,5 @@
       "answer": "granted in cycle 226 (layout and marker lines only; list changed line ranges)"
     }
   ],
-  "next_step": "merge main; realm_home framing in realm_screen.gd/stage_view.gd; frame draw calls"
+  "next_step": "heist sneak frame draw calls (125 to 120); full checks; review; handoff"
 }
