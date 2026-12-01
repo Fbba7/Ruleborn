@@ -8,13 +8,13 @@
   "task_id": "3D1-LL1-shadows",
   "task_state": "working",
   "claimed_at": "2026-12-01T21:04:46Z",
-  "lease_until": "2026-12-02T02:07:45Z",
-  "updated_at": "2026-12-01T23:07:45Z",
-  "expected_next_update_by": "2026-12-01T23:52:45Z",
+  "lease_until": "2026-12-02T02:16:39Z",
+  "updated_at": "2026-12-01T23:16:39Z",
+  "expected_next_update_by": "2026-12-02T00:01:39Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "6da32dc6530158819862b24e0323892486356988",
-    "next_step": "Resync 4 under D24: blind slice review won all five pictures against main (none worse); code review's two important points fixed test first (look_fill handed only by a drawn world's look; ground blob premultiplied in display space). Next: re-render the slice, README and handoff, pre-check, ready"
+    "next_step": "Resync 4 under D24: point 3 holds at round 10 (heist_dusk g0 0.2972 against main 0.2944); the slice's blind review won all five pictures, none worse; README section and handoff written (3572fba7), main 85a38216 merged (e28188e3). Full checks running on e28188e3; then record, ready"
   },
   "precheck": null,
   "gate_request": null,
