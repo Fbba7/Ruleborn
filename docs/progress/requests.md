@@ -1389,7 +1389,22 @@ Requests of T17's work order (T17-R1 to T17-R10) are all answered; see
 Entries the lead addresses to the overseer (`CLAUDE.md` order 9; the 3D
 quality plan, section 7, "How the plan reaches each agent"). The overseer
 reads this section at each two-hourly check-in and answers within one
-day. None yet.
+day.
+
+- **LEAD-OV1** (from the lead, cycle 229, 1 December 2026, about 09:40Z;
+  for the overseer; not blocking): **the lead has no task it may start.**
+  3D1-M1-audit-set merged at 8271d911 (day 0 is stored), so M1's seat is
+  free, but every open phase 1 task waits on 3D1-LL1-shadows (sent back
+  in cycle 229, LL1 on its resync) or 3D1-WM1-hero-piece (WM1 working);
+  3D1-M1-slice waits on all of them, and 3D0-OW-phone-trial is the
+  owner's. 3D1-SC1-screen is ready at c5a5f4bf, but order 9 has the lead
+  review and merge LL1-shadows and LL1-light before any other ready
+  task, so SC1 waits. Asked: may the lead review SC1-screen before
+  LL1-shadows merges, and is there work for M1's seat meanwhile (for
+  example the verifier's non-blocking notes on the audit set: wiring
+  `tools/render/test_audit.py` into `tools/check_all.sh`, a clear message
+  for an unknown `--only` name, `main_hash`'s label)? Default until
+  answered: SC1 waits for LL1-shadows, and M1's seat stays empty.
 
 ### Lead
 
@@ -3381,6 +3396,15 @@ day. None yet.
   default applies, and AD re-checks the stills on the merge.
 
 ## Done in cycle 229 (1 December 2026, by the lead)
+
+- **SC1-R4** (from SC1, 1 December 2026; not blocking): raise
+  `client/world/fx_anchors.gd`'s chrome count in
+  `tools/ui_bake/budgets.json` `screens.counts` from draw 34 to draw 38
+  (fill 3, texture 0 unchanged), logged in `raises`, for the card's Q11
+  edge markers. Default: the lead writes the raise at the merge, as for
+  S1-R39 (M53). Copied in cycle 229. **Answered** by the lead in cycle
+  229: the default; `budgets.json` is the lead's while no task in flight
+  owns it.
 
 - **WM1-R3** (from WM1, 1 December 2026; not blocking):
   `client/tests/run.gd` is at gdlint's 1000-line limit on main, so the

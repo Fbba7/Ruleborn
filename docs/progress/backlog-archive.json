@@ -8593,6 +8593,46 @@
         "test_run.py checks the new note, the 31 existing tests still pass, and baseline.md still rebuilds byte for byte from data/*.json with run.py --no-render"
       ],
       "estimate_h": 1.5
+    },
+    {
+      "id": "3D1-M1-audit-set",
+      "title": "The audit set: a script that renders the fixed audit pictures (plan section 8) and day 0 stored",
+      "phase": 1,
+      "role": "M1",
+      "model": "Opus 5.5",
+      "effort": "high",
+      "assigned_to": "M1",
+      "files": [
+        "tools/render/**",
+        "client/tests/shots/**",
+        "docs/art/3d-quality/audit/README.md",
+        "docs/art/3d-quality/audit/day0/**",
+        "docs/art/3d-quality/audit/audit.json"
+      ],
+      "deps": [],
+      "done_when": [
+        "one command renders the eight audit pictures of `plan.md` section 8, each the same on two runs within the tolerances the measuring tool already uses; day 0 is rendered from main and stored in `docs/art/3d-quality/audit/day0/` with main's hash; a short page beside them names the slice's realm, hour, seed and building kinds, and says how to render one picture alone; `bash tools/run_checks.sh` passes. Not an art task: rules 2 to 4 do not apply.",
+        "Resync (cycle 225, verifier FAIL at a04fe8a0): docs/art/3d-quality/audit/README.md must name the slice's realm (the one screen_heist shows) and list the building kinds seen in the heist_* and realm_home pictures, as 'the slice's kinds' that later cards use (phase1-tasks.md, 'The slice'). While there: compare Q11 in compare_one or say why not (mask.md asks 'the same word'); point the Q3 tolerance at the document it comes from (mask.md's Tolerances has no Q3 row); restore M1.md's merged rows and give the task 4 h as the card does; bring main in first (main gained CLAUDE.md, plan and backlog changes)",
+        "Kept from the seeded card: One command renders the eight audit pictures of plan section 8 (heist play camera with and without panels, close zoom, dusk, realm at home, universe map, character screen, builder) at fixed realm, moment, hour, camera and seed, and writes them under a folder it is given",
+        "Kept from the seeded card: Two runs of the command on the same main give pictures whose figures agree within the tolerances measure.py already uses; the tolerance check is a test",
+        "Kept from the seeded card: Day 0 rendered from main and stored in docs/art/3d-quality/audit/day0/ with the main hash; README says how a builder renders before and after",
+        "Done-when from the overseer's card in docs/art/3d-quality/phase1-tasks.md (cycle 224, order 9); where this list and the card differ, the card wins"
+      ],
+      "gate_items": [],
+      "attempts": 1,
+      "estimate_h": 4,
+      "tier": 1,
+      "critical": false,
+      "state": "merged",
+      "claim": null,
+      "prior_branch": "claude/3d-measure",
+      "prior_sha": "a04fe8a08c22e563328cf45d955fa64712e6d4a7",
+      "ready_sha": "4a25bda8585418a00a82c22731e9aede5bdfafac",
+      "merged_sha": "8271d911602a697c2b5604899d6e2436cae33b38",
+      "exceptions": [],
+      "updated_at": "2026-12-01T08:10:00Z",
+      "updated_by": "lead",
+      "merged_at": "2026-12-01T09:34:00Z"
     }
   ],
   "idle_queue": [

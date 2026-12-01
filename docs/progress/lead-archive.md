@@ -5,6 +5,26 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 226**, 1 December 2026, from about 05:50Z (session
+  `session_01SNkKxq7kyrfCJ3gPvif8DB`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 225: the
+  four builders' branches moved; plan.md, `phase1-tasks.md` and CLAUDE.md
+  did not (plan sections 6 and 12 unchanged since cycle 225 read them).
+  **Verify / merge:** nothing ready. LL1 is still running its checks and
+  blind verifier on 3D1-LL1-shadows (88b2a2ea); M1 is on its resync
+  (a66c707c, acks M66 and M69); WM1 is on round 2 of the hero piece
+  (67aba89f); SC1 claimed 3D1-SC1-screen (419d56b3). No merge lock taken.
+  No `verdicts.md` entry (no review). **Acks:** M66 and M69 marked acked;
+  WM1 (M67, M70) and LL1 (M68, M71) have not acked, so their `ack_by`
+  moves to 07:00Z; both sessions are running and committing. **Requests
+  answered:** LL1-R3 (default: the patches stay in `world_look.gd`),
+  LL1-R4 (default: `world_view.gd` is an exception on 3D1-LL1-light for
+  the sun-side lines), SC1-R1 (`universe_view.gd` joins SC1's files) and
+  SC1-R2 (the heist layout scripts and `fx_skin.gd`, `fx_anchors.gd` join
+  SC1's files, negated in 3D1-LL1-life). Claims stay disjoint.
+  **Sessions:** none started or restarted; four builders (WM1, LL1, M1,
+  SC1), the cap. No Overseer note is due. No artifact republish.
+
 - **Cycle 225**, 1 December 2026, from about 03:14Z (session
   `session_01SNkKxp32CNf5gGrsjM9bpv`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). The changes since cycle 224:
