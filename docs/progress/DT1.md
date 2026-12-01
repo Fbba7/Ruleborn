@@ -1,24 +1,49 @@
 # DT1 data track: progress
 
-- Status: Working: 3D3-DT1-sight claimed on `claude/3d-sight`.
+- Status: Working: 3D3-DT1-sight built on `claude/3d-sight`; full checks
+  and a review are running.
 - Progress: 0 of 2 phase 3 tasks merged (3D3-DT1-sight, then
   3D3-DT1-orders); phase 0's 3D0-DT1-data-spec is merged.
-- Done: nothing yet on this task.
-- Next: failing tests, then `sight_zones`, `cover_tiles`, `Guard::heard()`
-  and the extension's `zones()`, `cover()` and `heard`.
+- Done: the sim's zone helper, `sight_zones`, `cover_tiles` and
+  `Guard::heard()`; the extension's `zones()`, `cover()` and `heard`; the
+  timing in the spec's section 8.
+- Next: record the pre-check and act on the review, then hand off.
 - Blocked by: none.
 - Owner decision needed: none.
 
 | Deliverable | Weight (h) | Status | Evidence |
 |---|---:|---|---|
-| Sim: zone helper, `sight_zones`, `cover_tiles`, `Guard::heard()`, tests | 2.0 | open | — |
-| Extension: `zones()`, `cover()`, `heard`; byte-for-byte test reads them | 1.0 | open | — |
-| `zones()` timed on the pilot realm's largest island; spec section 8 | 0.5 | open | — |
+| Sim: zone helper, `sight_zones`, `cover_tiles`, `Guard::heard()`, tests | 2.0 | done | `602ac5c5`; 366 sim tests pass, goldens unchanged |
+| Extension: `zones()`, `cover()`, `heard`; byte-for-byte test reads them | 1.0 | done | `bbd9c254`; 7 tests pass, golden 697 bytes unchanged |
+| `zones()` timed on the pilot realm's largest island; spec section 8 | 0.5 | done | `bbbd1f72`; 15.8 µs mean, 30.1 µs worst |
 
 ## Handoff
 
 - 3D3-DT1-sight claimed 2026-12-01T15:55Z, branch `claude/3d-sight` from
-  main `c40b39ce`.
+  main `c40b39ce`; main merged at `76819c96` (clean).
+- **One helper.** `World::sight_zone(gi, at)` (private, `sim/src/lib.rs`)
+  holds the cone, the sight floor, the line of sight and the zone pick.
+  `noticed()` calls it and then applies the hides (grass, the hide beyond,
+  the bush); `sight_zones(gi)` calls it on every tile centre. The checks
+  are pure and keep their order, so `noticed()` gives the same answers,
+  and the goldens pass unchanged.
+- **The bytes.** `sight_zones`: the zone (1 near, 2 mid, 3 far) in bits 0
+  and 1, bit 2 for the corner of the eye, 0 when the tile is not seen;
+  empty for a bad index or a guard that is not awake. `cover_tiles`: bit 0
+  unlit, bit 1 lit (an ember vent's burst included), bit 2 tall grass or
+  bush (the feature alone; the bush's crew count is `noticed()`'s), bit 3
+  a hide beyond. The spec's section 5 says both notes.
+- **The tests** (`sim/src/tests.rs`) run over every tick of four heists:
+  the planned one, the planned one with a lantern, a thicket, a bush and
+  dark tiles placed around guard 0, the example island, and a generated
+  level-5 island. Zoned tiles with bit 2 clear equal `seen_tiles`. A
+  raider placed on any tile that does not hide it is noticed exactly when
+  the tile has a zone, and the near zone fills faster than the mid. Every
+  cover bit matches the private functions it comes from. A guard's
+  `heard` is the sound's tile.
+- **Timing** (release profile, as the client builds): one `zones()` on the
+  Heart's level-5 island (196 tiles) takes 15.8 µs on average and 30.1 µs
+  at worst; `cover()` takes 1.0 µs. The GDScript boundary is not included.
 
 ## Phase 0 history (3D0-DT1-data-spec, merged)
 
