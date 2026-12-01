@@ -217,8 +217,10 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxosBrsTLov1YAW5vFq` (cycle 239,
-1 December 2026 from about 19:14Z, started by the Opus 5.5 launcher).
+Latest lead cycle session: `session_01SNkKxomBTZ41JYHC8z38Tc` (cycle 240,
+1 December 2026 from about 19:35Z, started by the Opus 5.5 launcher).
+Cycle 239's was `session_01SNkKxosBrsTLov1YAW5vFq` (1 December, from
+about 19:14Z).
 Cycle 238's was `session_01SNkKxrLMo9GJodBzMJ33s8` (1 December, from
 about 18:39Z).
 Cycle 237's was `session_01SNkKxof37w2o4uXN9TobjR` (1 December, from
@@ -499,7 +501,8 @@ Agent sessions (on the repository at main, tagged `ruleborn:ui-wave` and
 
 | Agent | Session | Task | Branch | Created |
 |---|---|---|---|---|
-| DT1 | `session_01SNkKxmwMpsZkUpcqco1gPn` (Opus 5.5, effort high) | 3D3-DT1-orders (start, cycle 237: 3D3-DT1-sight merged at a2aff30a; its dep merged, no phase 1 art task can start while LL1-shadows is on its resync; Opus 5.5 high by order 7, it changes `sim/` and spans `sim/` and `client/`) | `claude/3d-sight` | 2026-12-01 18:19Z |
+| SM1 | `session_01SNkKxoK4pZ5NcUrnCEqW91` (Opus 5.5, effort medium) | 3D3-SM1-stealth (start, cycle 240: DT1's seat freed by 3D3-DT1-orders' merge at d9a0f5a9; deps merged, no phase 1 art task waits for a seat; Opus 5.5 medium by its card, order 7) | `claude/3d-stealth-markers` | 2026-12-01 20:21Z |
+| DT1 | `session_01SNkKxmwMpsZkUpcqco1gPn` (Opus 5.5, effort high; idle, task merged at d9a0f5a9 in cycle 240) | 3D3-DT1-orders (start, cycle 237: 3D3-DT1-sight merged at a2aff30a; its dep merged, no phase 1 art task can start while LL1-shadows is on its resync; Opus 5.5 high by order 7, it changes `sim/` and spans `sim/` and `client/`) | `claude/3d-sight` | 2026-12-01 18:19Z |
 | DT1 | `session_01SNkKxpfpmdocjJs6vhZe7U` (Opus 5.5, effort high; idle, task merged at a2aff30a in cycle 237) | 3D3-DT1-sight (start, cycle 233: SC1's seat freed by 3D1-SC1-screen's merge at ecdaf351; LEAD-OV1's answer, DT1-sight takes the first seat no phase 1 art task waits for; Opus 5.5 high by order 7, it changes `sim/` and spans `sim/` and `client/`) | `claude/3d-sight` | 2026-12-01 15:51Z |
 | GR1 | `session_01SNkKxnxYJcEde7r7hCoTYv` (Opus 5.5, effort medium) | 3D1-GR1-ground (start, cycle 231: seat freed by the hero piece's merge at cec2fbe6; D19, no deps; Opus 5.5 medium by order 7, judgement on looks) | `claude/3d-ground` | 2026-12-01 12:04Z |
 | SC1 | `session_01SNkKxpcfmB6VgFvaWXP49M` (Opus 5.5, effort high; idle, task merged in cycle 233) | 3D1-SC1-screen (restart, cycle 231: the verifier sent it back at c5a5f4bf (realm_home not framed, 125 against 120 frame draw calls at heist sneak); resync, Opus 5.5 high by order 7; `realm_screen.gd` and `stage_view.gd` granted) | `claude/3d-screen` | 2026-12-01 10:58Z |
@@ -1202,6 +1205,24 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
+- **Cycle 240**, 1 December 2026, from about 19:35Z (session
+  `session_01SNkKxomBTZ41JYHC8z38Tc`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). DT1 handed off 3D3-DT1-orders
+  (19ffb196). **Verify / merge:** the candidate d0cb8512 (main 83147daa +
+  19ffb196) first failed its full checks on the container (client/build.sh
+  could not write the Godot cache); after one `bash client/build.sh` the
+  re-run passed (sim 369/369, server 677/677, client 506/506). The verifier
+  (Opus 5.5, effort high) said MERGE; merged at d9a0f5a9 with the
+  exception for sim/systems.json. Its non-blocking notes: the added text in
+  the frozen data spec's sections 6 and 7 and the two new pub items
+  (World::silent, Gait::from_command) went to the overseer as LEAD-OV6;
+  the extension's wall-pass test does not cross a wall; timing under the
+  4 ms bar. No verdicts.md entry (a data task with no picture, as
+  DT1-sight). **Sessions:** SM1 started on 3D3-SM1-stealth
+  (`session_01SNkKxoK4pZ5NcUrnCEqW91`, Opus 5.5 medium by its card), its
+  prompt in "### SM1". Three builders (LL1, GR1, SM1), the cap while the
+  seven-day bar reads `allowed_warning`. LL1's full checks run on 6da32dc6
+  (shadows resync 3, `ready_sha` null); GR1 waits for LL1's two tasks.
 - **Cycle 239**, 1 December 2026, from about 19:14Z (session
   `session_01SNkKxosBrsTLov1YAW5vFq`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). The changes since cycle 238: LL1
