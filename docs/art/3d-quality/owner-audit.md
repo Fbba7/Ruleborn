@@ -79,6 +79,7 @@ Short clips join the set when the motion work starts: a sneak, a walk, a run, th
 - 3D1-WM1-hero-piece (cec2fbe6, 10:59Z): clear at the play camera, large at the close zoom. Review R1.
 - 3D1-SC1-screen (ecdaf351, 15:50Z): clear on the heist screen, slight to clear at home. Review R2.
 - 3D1-M1-audit-set (8271d911, 08:51Z): the tool that renders the audit pictures and stores day 0. It changes no picture.
+- 3D3-DT1-sight (a2aff30a, 18:18Z), phase 3: the simulation now hands the screen each guard's sight zones, cover and hearing (the frozen data spec). Data only: no picture changes until the stealth tasks draw it, so it has no review.
 
 **Pictures,** rendered from main at 40af4c16 with `tools/render/audit.py`, day 0 beside today:
 
@@ -92,7 +93,7 @@ Short clips join the set when the motion work starts: a sneak, a walk, a run, th
 - **The close zoom:** the vault's gain is large here; nothing else moved.
 - **The realm at home:** the island is now whole, but drawn smaller, with empty sky below (review R2's weak point).
 
-**Hours:** 26 hours of estimates merged today, all of them picture-changing (the hero piece 16, the clear screen 10), besides the audit tool. Since day 0 (this morning): the same 26.
+**Hours:** 33 hours of estimates merged today: 26 of them changed a picture (the hero piece 16, the clear screen 10), 7 are the sight data of phase 3, besides the audit tool. Since day 0 (this morning): the same 33, 79% of them picture-changing.
 
 **Numbers:** the heist frame holds at 120 draw calls and 91,889 triangles; no building throws a sun shadow yet (0 triangles in shadows at heist_play).
 
