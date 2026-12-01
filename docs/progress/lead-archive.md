@@ -5,6 +5,30 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 223**, 1 December 2026, from about 02:14Z (session
+  `session_01SNkKxrPGRP2rqq8WThM4ih`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 222:
+  the overseer's revised plan (edfe3450) and its second revision
+  (1b72bbbf: the bar is Clash of Clans level; buildings and props
+  sculpted in advance), `owner-audit.md` and `CLAUDE.md` order 9's
+  updates (41cd0988). The docs check passes again. **Verify / merge:**
+  nothing ready; no merge lock taken. **Seeded:** phase 1 from the
+  plan's section 6 (cce985b9): 3D1-M1-audit-set (1), 3D1-WM1-hero-piece
+  (H), 3D1-LL1-shadows (2), 3D1-LL1-light (3), 3D1-GR1-ground (4),
+  3D1-WM1-buildings (5), 3D1-KT1-props (6), 3D1-AC1-actors (7),
+  3D1-LL1-life (8), 3D1-SC1-screen (9), 3D1-M1-slice (10); tasks 4 to 9
+  wait on 2 and 3, 5 and 6 also on H and the owner's verdict on it.
+  Every art task merges only after the audit set's day 0 is stored and
+  its blind comparison rates "clear" or "large" (section 8).
+  Backlog phase 1, `stop_at` 8 December 21:00Z. New agents WM1, LL1,
+  GR1, KT1, AC1, SC1 in `agents`; prompts written for WM1 and LL1 (the
+  others are written when their tasks open). **Started:** M1 on the
+  audit set (Sonnet 5.5 medium), WM1 on the hero piece (Opus 5.5 high),
+  LL1 on shadows (Opus 5.5 medium). The fourth seat stays free until
+  task 2 or 3 merges (the plan puts them before the rest).
+  **Requests:** SPbt01-R2 and SPbt01-R3 stay open. No page republished:
+  no merge.
+
 - **Cycle 222**, 1 December 2026, from about 00:39Z (session
   `session_01SNkKxqG8mJpRTiXTKPS2MJ`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). The changes since cycle 221:

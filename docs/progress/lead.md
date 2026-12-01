@@ -217,8 +217,10 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxp32CNf5gGrsjM9bpv` (cycle 225,
-1 December 2026 from about 03:14Z, started by the Opus 5.5 launcher).
+Latest lead cycle session: `session_01SNkKxq7kyrfCJ3gPvif8DB` (cycle 226,
+1 December 2026 from about 05:50Z, started by the Opus 5.5 launcher).
+Cycle 225's was `session_01SNkKxp32CNf5gGrsjM9bpv` (1 December, from
+about 03:14Z).
 Cycle 224's was `session_01SNkKxodowWH5mc7UQd8PKe` (1 December, from
 about 02:39Z).
 Cycle 223's was `session_01SNkKxrPGRP2rqq8WThM4ih` (1 December, from
@@ -1131,6 +1133,25 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
+- **Cycle 226**, 1 December 2026, from about 05:50Z (session
+  `session_01SNkKxq7kyrfCJ3gPvif8DB`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 225: the
+  four builders' branches moved; plan.md, `phase1-tasks.md` and CLAUDE.md
+  did not (plan sections 6 and 12 unchanged since cycle 225 read them).
+  **Verify / merge:** nothing ready. LL1 is still running its checks and
+  blind verifier on 3D1-LL1-shadows (88b2a2ea); M1 is on its resync
+  (a66c707c, acks M66 and M69); WM1 is on round 2 of the hero piece
+  (67aba89f); SC1 claimed 3D1-SC1-screen (419d56b3). No merge lock taken.
+  No `verdicts.md` entry (no review). **Acks:** M66 and M69 marked acked;
+  WM1 (M67, M70) and LL1 (M68, M71) have not acked, so their `ack_by`
+  moves to 07:00Z; both sessions are running and committing. **Requests
+  answered:** LL1-R3 (default: the patches stay in `world_look.gd`),
+  LL1-R4 (default: `world_view.gd` is an exception on 3D1-LL1-light for
+  the sun-side lines), SC1-R1 (`universe_view.gd` joins SC1's files) and
+  SC1-R2 (the heist layout scripts and `fx_skin.gd`, `fx_anchors.gd` join
+  SC1's files, negated in 3D1-LL1-life). Claims stay disjoint.
+  **Sessions:** none started or restarted; four builders (WM1, LL1, M1,
+  SC1), the cap. No Overseer note is due. No artifact republish.
 - **Cycle 225**, 1 December 2026, from about 03:14Z (session
   `session_01SNkKxp32CNf5gGrsjM9bpv`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). The changes since cycle 224:
@@ -1189,30 +1210,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   name the reference, the plan's sections and their cards. **Started:**
   nothing; three builders run, and the fourth seat waits for task 2 or 3
   to merge. No page republished: no merge.
-
-- **Cycle 223**, 1 December 2026, from about 02:14Z (session
-  `session_01SNkKxrPGRP2rqq8WThM4ih`, started by the Opus 5.5 launcher,
-  Opus 5.5 at effort medium by order 7). The changes since cycle 222:
-  the overseer's revised plan (edfe3450) and its second revision
-  (1b72bbbf: the bar is Clash of Clans level; buildings and props
-  sculpted in advance), `owner-audit.md` and `CLAUDE.md` order 9's
-  updates (41cd0988). The docs check passes again. **Verify / merge:**
-  nothing ready; no merge lock taken. **Seeded:** phase 1 from the
-  plan's section 6 (cce985b9): 3D1-M1-audit-set (1), 3D1-WM1-hero-piece
-  (H), 3D1-LL1-shadows (2), 3D1-LL1-light (3), 3D1-GR1-ground (4),
-  3D1-WM1-buildings (5), 3D1-KT1-props (6), 3D1-AC1-actors (7),
-  3D1-LL1-life (8), 3D1-SC1-screen (9), 3D1-M1-slice (10); tasks 4 to 9
-  wait on 2 and 3, 5 and 6 also on H and the owner's verdict on it.
-  Every art task merges only after the audit set's day 0 is stored and
-  its blind comparison rates "clear" or "large" (section 8).
-  Backlog phase 1, `stop_at` 8 December 21:00Z. New agents WM1, LL1,
-  GR1, KT1, AC1, SC1 in `agents`; prompts written for WM1 and LL1 (the
-  others are written when their tasks open). **Started:** M1 on the
-  audit set (Sonnet 5.5 medium), WM1 on the hero piece (Opus 5.5 high),
-  LL1 on shadows (Opus 5.5 medium). The fourth seat stays free until
-  task 2 or 3 merges (the plan puts them before the rest).
-  **Requests:** SPbt01-R2 and SPbt01-R3 stay open. No page republished:
-  no merge.
 
 - **Restart, 25 November 2026** (the overseer). The owner restarted the
   program on the 3D quality plan ("Based on the plan made by Fable, let's
