@@ -1,15 +1,15 @@
 # WM1 world models: progress
 
-- Status: Green. 3D1-WM1-hero-piece: four render-look-revise rounds done, scored 13 of 14 (18.6 of 20) by my own reading; pre-check next.
+- Status: Green. 3D1-WM1-hero-piece: four render-look-revise rounds done, scored 13 of 14 (18.6 of 20) by my own reading; full checks green on 6dc0502f.
 - Progress: 0 of 1 tasks merged; the hero piece is built, scored and pictured.
 - Done: the vault is sculpted in code, painted with its light baked in, exported at two levels, and loaded in the heist and at home through WorldView; its ground piece is drawn without a shadow map; both questions are answered below.
-- Next: the full checks on 6dc0502f, then ready once request WM1-R4 (an exception for `client/tests/world_tests.gd`) is granted.
+- Next: ready once request WM1-R4 (an exception for `client/tests/world_tests.gd`) is granted. The full checks passed on 6dc0502f (client 499 of 499, server 677 of 677 and 362 of 362), recorded; main of cycle 229 (docs only) is merged since.
 - Blocked by: request WM1-R4 (the owners diff). Merges after 3D1-M1-audit-set and day 0 (the brief's order).
 - Owner decision needed: none.
 
 | Deliverable | Weight (h) | Status | Evidence |
 |---|---:|---|---|
-| 3D1-WM1-hero-piece | 16 | in progress (pre-check) | `docs/art/3d-quality/audit/hero/round1` to `round4`; handoff below |
+| 3D1-WM1-hero-piece | 16 | in progress (checks green; waits on WM1-R4) | `docs/art/3d-quality/audit/hero/round1` to `round4`; handoff below |
 
 ## Handoff
 
@@ -138,8 +138,7 @@ with a tint mask wins.
   changes one line of it, not adds one: `KitTests.new(check).run()`
   becomes `await WorldModelTests.new(self, check).run()`, and
   `WorldModelTests.run()` runs the kit's tests first (as `fix_tests.gd`
-  groups several). Request WM1-R3 to the lead: default, the lead keeps it
-  so; or it splits `run.gd` when another task needs a line.
+  groups several). Request WM1-R3, answered in cycle 229: the default, the swap stays.
 - **`client/tests/world_tests.gd` names the world's kit of materials**,
   and its test ("every model in the world carries the toon kit's
   material") failed on the vault's own shaders (the full checks on
