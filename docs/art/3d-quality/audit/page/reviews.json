@@ -146,7 +146,7 @@
  {
   "id": "R2",
   "day": "2026-12-01",
-  "askedAt": "2026-12-01T16:20:00Z",
+  "askedAt": "2026-12-01T16:06:00Z",
   "component": "The clear heist screen (slimmer panels)",
   "task": "3D1-SC1-screen",
   "oneLine": "A layout change, not new art: the panels on the heist screen are slimmer, so more of the island shows. The models, ground and light are the same as before.",
@@ -170,16 +170,72 @@
   "sheet": {
    "cols": [
     "Day 0, whole scene",
-    "After this task, verifier"
+    "Whole scene now, overseer",
+    "This task, verifier"
    ],
    "rows": [
     [
+     "Outline",
+     1,
+     1,
+     null
+    ],
+    [
+     "Three tones",
+     0,
+     0,
+     null
+    ],
+    [
+     "Grounding",
+     0,
+     0,
+     null
+    ],
+    [
+     "Materials",
+     0,
+     0,
+     null
+    ],
+    [
+     "Three sizes of detail",
+     0,
+     0,
+     null
+    ],
+    [
+     "Accent",
+     1,
+     1,
+     null
+    ],
+    [
+     "Chunky, bevelled form",
+     1,
+     1,
+     null
+    ],
+    [
+     "Ground",
+     0,
+     0,
+     null
+    ],
+    [
      "Density",
      0,
+     1,
      1
+    ],
+    [
+     "Life and effects",
+     0,
+     0,
+     null
     ]
    ],
-   "note": "This task is judged on one line of the scoring sheet, line 9 (density). The other nine lines are other tasks' work."
+   "note": "This task is judged on line 9 only. The whole scene moved from 3 to 4: the screen's layout does not change the models, ground or light."
   },
   "facts": [
    [
@@ -209,6 +265,10 @@
    [
     "Verifier score",
     "Line 9 (density): 1 of 2, below the bar"
+   ],
+   [
+    "Whole scene, overseer",
+    "4 of 20, far below (day 0: 3)"
    ]
   ],
   "weak": [
@@ -221,6 +281,27 @@
    "3D1-GR1-ground: its checks pass; it waits for shadows and light to merge first."
   ],
   "decision": "Kept: the heist screen is clearly clearer, and that is the screen you play on. The smaller home island is a step back, and it is fixed in phase 4 (realm screens), unless you say it should be fixed now.",
-  "next": "The next review should be the shadow pass, once it passes review, then the first of the sculpted buildings, with the vault at its new size."
+  "next": "The next review should be the shadow pass, once it passes review, then the first of the sculpted buildings, with the vault at its new size.",
+  "bar": {
+   "max": 20,
+   "marks": [
+    {
+     "at": 3,
+     "kind": "scene",
+     "label": "Day 0, the whole heist scene"
+    },
+    {
+     "at": 4,
+     "kind": "scene",
+     "label": "The whole heist scene now, overseer: the vault and the clearer screen, nothing else yet"
+    },
+    {
+     "at": 16,
+     "kind": "target",
+     "label": "Where the slice must end: 16 of 20, no line at 0 (your verdict on this review, D21)"
+    }
+   ],
+   "note": "Scored on all ten lines of the sheet, at the play camera. From now on every review shows this number."
+  }
  }
 ]

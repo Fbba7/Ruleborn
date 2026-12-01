@@ -28,6 +28,25 @@
       "source": "page",
       "recordedAt": "2026-12-01T13:30:00Z",
       "note": "The first verdict on the page that keeps one verdict and its edits per review (then per day)."
+    },
+    {
+      "id": "V3",
+      "review": "R2",
+      "day": "2026-12-01",
+      "at": "2026-12-01T16:09:55Z",
+      "kind": "first",
+      "verdict": "notenough",
+      "areas": [
+        "size",
+        "shape",
+        "colour",
+        "detail",
+        "ground",
+        "screen"
+      ],
+      "feedback": "I think it was improved, now the screen is not with too much information, but we can do way way better. Still not even close to a 12/20 for me",
+      "source": "page",
+      "recordedAt": "2026-12-01T16:11:38Z"
     }
   ],
   "asks": [
@@ -94,6 +113,36 @@
           "status": "lead",
           "at": "2026-12-01T13:30:00Z",
           "note": "Request OV-R4 to the lead. Not yet in the task's done-when."
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "day": "2026-12-01",
+      "title": "The whole screen reaches 16 of 20 before the slice ends",
+      "from": [
+        "V3"
+      ],
+      "means": "The owner judges the whole heist screen, not one piece, and it is far from 12 of 20 (the overseer scores it 4 of 20 now; day 0 was 3). Every review now shows the whole scene's score on all ten lines beside the task's own. The slice ends only when the whole heist picture at the play camera scores at least 16 of 20 with no line at 0, scored blind by the verifier; the layers of the lines that fall short go back to their tasks. The owner's areas (size, shape, colour and materials, detail, ground) are lines 1, 2, 4, 5, 7 and 8, carried by tasks 2 to 6.",
+      "decision": "D21",
+      "request": "OV-R5",
+      "task": "3D1-M1-slice",
+      "status": "lead",
+      "steps": [
+        {
+          "status": "recorded",
+          "at": "2026-12-01T16:11:38Z",
+          "note": "Written under review R2 in owner-audit.md, word for word."
+        },
+        {
+          "status": "planned",
+          "at": "2026-12-01T16:11:38Z",
+          "note": "Plan section 12, decision D21; the slice's exit in plan section 8; the card of 3D1-M1-slice in phase1-tasks.md."
+        },
+        {
+          "status": "lead",
+          "at": "2026-12-01T16:11:38Z",
+          "note": "Request OV-R5 to the lead."
         }
       ]
     }

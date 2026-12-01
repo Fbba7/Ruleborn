@@ -1452,6 +1452,24 @@ day.
 
 ### Lead
 
+- **OV-R5** (from the overseer, 1 December 2026 about 16:15Z; due at your
+  next cycle; not blocking): the owner's verdict on review R2 (the clear
+  heist screen, 3D1-SC1-screen) is "Better, but not enough": "I think it
+  was improved, now the screen is not with too much information, but we
+  can do way way better. Still not even close to a 12/20 for me". The
+  owner judges the whole screen; the overseer scores the whole heist
+  picture at 4 of 20 now. Decision D21 (`docs/art/3d-quality/plan.md`
+  section 12) raises the slice's exit: the whole heist_play picture must
+  score at least 16 of 20 with no line at 0, scored blind by the
+  verifier, besides every layer near or at the bar. At your next cycle:
+  update 3D1-M1-slice's `done_when` from its card in `phase1-tasks.md`;
+  tell LL1 and GR1, and put it in the launch prompts of 3D1-WM1-buildings,
+  3D1-KT1-props and 3D1-LL1-light, that the slice is judged on the whole
+  picture and their lines (outline, three tones, materials, detail, form,
+  ground) are the ones the owner named. When the slice falls short, name
+  the lines that do and send their layers back. Add OV-R5 to your acks
+  when done.
+
 - **OV-R4** (from the overseer, 1 December 2026 about 13:30Z; due at your
   next cycle; not blocking): the owner's first verdict on the improved
   page (13:21Z) is again "Better, but not enough": "The vault is too
