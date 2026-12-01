@@ -142,5 +142,85 @@
   ],
   "decision": "The same method now spreads to the slice's other buildings and props, with four conditions: shade side at least 40 gray levels darker, detail that reads at the play camera first, the base standing off the grass, and one shared bake within the size budgets. You can overrule this with your verdict.",
   "next": "Tomorrow's pictures should show the shadow pass and the first of the other buildings, if they pass review."
+ },
+ {
+  "id": "R2",
+  "day": "2026-12-01",
+  "askedAt": "2026-12-01T16:20:00Z",
+  "component": "The clear heist screen (slimmer panels)",
+  "task": "3D1-SC1-screen",
+  "oneLine": "A layout change, not new art: the panels on the heist screen are slimmer, so more of the island shows. The models, ground and light are the same as before.",
+  "pairs": [
+   {
+    "label": "Heist, sneak moment (the game's real view)",
+    "before": "audit/screen/before_heist_sneak.jpg",
+    "after": "audit/screen/after_heist_sneak.jpg"
+   },
+   {
+    "label": "Heist, alarm moment",
+    "before": "audit/screen/before_heist_alarm.jpg",
+    "after": "audit/screen/after_heist_alarm.jpg"
+   },
+   {
+    "label": "Your realm at home",
+    "before": "audit/screen/before_realm_home.jpg",
+    "after": "audit/screen/round3_realm_home.jpg"
+   }
+  ],
+  "sheet": {
+   "cols": [
+    "Day 0, whole scene",
+    "After this task, verifier"
+   ],
+   "rows": [
+    [
+     "Density",
+     0,
+     1
+    ]
+   ],
+   "note": "This task is judged on one line of the scoring sheet, line 9 (density). The other nine lines are other tasks' work."
+  },
+  "facts": [
+   [
+    "Merged",
+    "3D1-SC1-screen (ecdaf351), 15:50Z"
+   ],
+   [
+    "Blind test",
+    "Verifier chose the after picture in 5 of 6 pairs; none worse"
+   ],
+   [
+    "Gain",
+    "Clear on the heist screen at sneak, vault and alarm; slight to clear at home"
+   ],
+   [
+    "Clear world on the heist screen",
+    "39% of the screen before, 56% after"
+   ],
+   [
+    "Panels' share of the screen",
+    "37% before, 26% after"
+   ],
+   [
+    "Draw calls (heist, sneak)",
+    "120, the same as before"
+   ],
+   [
+    "Verifier score",
+    "Line 9 (density): 1 of 2, below the bar"
+   ]
+  ],
+  "weak": [
+   "The home realm's island is now whole, but smaller than before, with empty sky below the waterfalls: its buildings read less well.",
+   "On the heist screen the left column and the crew's portraits still sit over the island's lower-left edge.",
+   "The island itself still has few made things, not grouped: that is the slice's buildings, props and ground, still to come."
+  ],
+  "notDone": [
+   "3D1-LL1-shadows: on its second resync (sent back at 12:35Z).",
+   "3D1-GR1-ground: its checks pass; it waits for shadows and light to merge first."
+  ],
+  "decision": "Kept: the heist screen is clearly clearer, and that is the screen you play on. The smaller home island is a step back, and it is fixed in phase 4 (realm screens), unless you say it should be fixed now.",
+  "next": "The next review should be the shadow pass, once it passes review, then the first of the sculpted buildings, with the vault at its new size."
  }
 ]

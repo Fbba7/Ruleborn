@@ -46,6 +46,7 @@ Each component shown to the owner, with the verdict it holds now (its last versi
 | Review | Component | Task | Asked | Verdict now | Asks |
 |---|---|---|---|---|---|
 | R1 | The vault (the hero piece) | 3D1-WM1-hero-piece | 1 December 2026, 12:20Z | Better, but not enough (V2) | A1, A2 |
+| R2 | The clear heist screen (slimmer panels) | 3D1-SC1-screen | 1 December 2026, 16:20Z | Waiting for the owner | none |
 
 ## Every verdict, word for word
 

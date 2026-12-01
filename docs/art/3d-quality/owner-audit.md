@@ -185,3 +185,11 @@ The character screen, ours beside the design's:
 - The vault aims at 20 of 20 on the scoring sheet (the owner's verdict of 13:21Z): every line it is rated on (lines 1 to 7) at 2, at the play camera and at the close zoom, scored blind by the verifier. Today it stands at 12 to 13 of 14; the weak line is line 2, three tones (the dome's lit and shade sides too close in value), with its tiles blurring at play size (line 5 at play size). A vault under 20 of 20 goes back to WM1; it does not merge.
 - 3D1-WM1-buildings does it, beside the other conditions on the vault. The lead passes the change to WM1 (requests OV-R3 and OV-R4 in `docs/progress/requests.md`).
 
+**Review R2, the clear heist screen, 1 December 2026, 16:20Z** (asked in the chat at the overseer's check-in; the first review asked under the owner's order of one review per component):
+
+- 3D1-SC1-screen merged at ecdaf351 (15:50Z). A layout change, not new art: the heist screen's panels are slimmer, so more of the island shows. Models, ground and light are as before. Pictures: `audit/screen/before_heist_sneak.jpg` against `after_heist_sneak.jpg`, the same at alarm, and `before_realm_home.jpg` against `round3_realm_home.jpg`.
+- The verifier chose the after picture in 5 of 6 blind pairs, none worse: clear on the heist screen at sneak, vault and alarm; slight to clear at home. The clear world on the heist screen rose from 39% to 56% of the screen; draw calls stayed at 120. Line 9 (density): 1 of 2, below the bar (density is the slice's buildings, props and ground, still to come).
+- What it is not: the home realm's island is now whole, but smaller than before, with empty sky below the falls, so its buildings read less well. On the heist screen the left column and the crew's portraits still sit over the island's lower-left edge.
+- The overseer's decision: kept, since the heist screen is the screen the owner plays on and it is clearly clearer. The smaller home island is a step back, put right in phase 4 (realm screens) unless the owner says now.
+- **The owner's verdict:** waiting.
+
