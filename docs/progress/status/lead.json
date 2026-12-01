@@ -1,9 +1,16 @@
 {
   "agent": "lead",
-  "updated_at": "2026-12-01T20:23:16Z",
+  "updated_at": "2026-12-01T20:44:42Z",
   "expected_next_update_by": "2026-12-01T23:23:16Z",
   "cycle": 240,
-  "merging": null,
+  "merging": {
+    "candidate_sha": "7b8a47c951f79bb7efd7ae66af10f0fe1b6e9e2a",
+    "task_ids": [
+      "3D1-LL1-shadows"
+    ],
+    "started_at": "2026-12-01T20:44:42Z",
+    "expires_at": "2026-12-01T22:14:42Z"
+  },
   "last_merged": "3D3-DT1-orders at d9a0f5a9 (cycle 240)",
   "acks": [
     "M15",
