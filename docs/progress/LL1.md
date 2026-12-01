@@ -1,19 +1,85 @@
 # LL1 light and look track: progress
 
-- Status: Green. 3D1-LL1-shadows resync ready at efd9e4e4 (full checks PASS, owners diff clean).
+- Status: Green. 3D1-LL1-shadows resync 2 ready at 4e5a3cfe (full checks PASS, owners diff clean).
 - Progress: 0 of 3 tasks merged (3D1-LL1-shadows, then 3D1-LL1-light and 3D1-LL1-life).
-- Done: the verifier's send-back (M73), all three points: home and realm pictures before and after at 12, 19 and 23; Q12's building count explained and accepted as a note; the patches follow what stands, with a test that failed first.
-- Next: the verifier's second review of 3D1-LL1-shadows (it merges only after 3D1-M1-audit-set).
+- Done: the verifier's second send-back (1 December 2026, 12:35Z), all four points: the Vault's shadow (client 517/517), Emberreach at 19, the home walls over main, Q3 within 0.03 of main (worst +0.022). The first send-back (M73) is below.
+- Next: the verifier's review of 3D1-LL1-shadows resync 2; it merges before 3D1-LL1-light.
 - Blocked by: none.
 - Owner decision needed: none.
 
 | Deliverable | Weight (h) | Status | Evidence |
 |---|---:|---|---|
-| 3D1-LL1-shadows: shadows and grounding (F1) | | ready (efd9e4e4, resync) | docs/art/3d-quality/audit/shadows/README.md |
+| 3D1-LL1-shadows: shadows and grounding (F1) | | ready (4e5a3cfe, resync 2) | docs/art/3d-quality/audit/shadows/README.md |
 | 3D1-LL1-light: three tones, key light | | not started | |
 | 3D1-LL1-life: glow and life | | not started | |
 
 ## Handoff
+
+### The second resync (send-back of 1 December 2026, 12:35Z), point by point
+Ready at **4e5a3cfe** (full checks below). The branch contains main
+35d62220 (merge 5c50db58, with 3D1-SC1-screen); main has since gained only
+the overseer's audit-page docs (5d4fad8f, 539d656d), which touch no file of
+this task and nothing the full checks run. Pictures and tables:
+`docs/art/3d-quality/audit/shadows/README.md`, section "Resync (send-back
+of 1 December 2026, 12:35Z)", and `audit/shadows/resync/` (main on the
+left). The four audit pictures are main 35d62220 against round 8, rendered
+with `tools/render/audit.py`; `realms.jpg` and `ember-19.jpg` are main
+a622ec09 against round 5 (rounds 6 to 8 change nothing they show).
+1. **The Vault (client 508/509 on the candidate).** The sculpted vault casts
+   no shadow map (D4) and carries its own painted contact, so
+   `LookShadowPatches` lays a soft disc under it and a long patch thrown
+   away from the sun, and turns the vault's painted contact to the same sun
+   at each redraw (it leaned toward the realm's table sun, 31° to 101° off).
+   F1's casters test accepts the vault's patch and its turned painted
+   contact in place of a cast shadow; the turned check failed before the
+   fix. WM1's `world_model.gd` is untouched. Client tests 517 of 517 on the
+   merged branch.
+2. **Emberreach at 19.** Four low-sun changes in `toon_light.gdshaderinc`
+   and the patches: the shadowed step lifted partway back toward the lit one
+   as the sun nears the horizon; the cast take-back eased to a quarter
+   there; the light taken back mostly the sun's grey, so the pools keep the
+   ground's warmth (red-brown, not navy); the thrown patches at 0.7 of their
+   alpha. Noon and the other realms unchanged (`resync/realms.jpg`,
+   `resync/ember-19.jpg`).
+3. **Home over main.** Walls of house 2, the well and house 7: on main
+   35d62220's farther home camera, 115 / 150 / 113 against main's
+   112 / 151 / 111 (on main a622ec09's framing, round 7: 103 / 153 / 109
+   against 101 / 158 / 108; round 1 of this resync was 99 / 144 / 100). The
+   sun stands 70° round to the left from the camera's back
+   (`WorldLook.SUN_ROUND`), so shadows fall right of each building and a
+   little away from the camera; a wall facing the camera is lit partway
+   toward the view (`front_fill` 0.35), never below the sun's own, and its
+   own shade is not counted as a cast shadow. The well's box takes in part
+   of its own thrown shadow.
+4. **Q3.** Against main 35d62220 the worst rise is +0.022 (heist_dusk's
+   guard g0), under the 0.03 tolerance; the crew's worst is +0.011
+   (heist_world c1); the carrier c2 drops 0.03 to 0.05 and the builder's
+   guards 0.06 and 0.10. The figures get a front fill too (0.6). Run noise
+   is up to 0.004.
+- **Rounds:** eight, each the full audit set (rounds 1 to 5 also the
+  realms), scored on lines 2, 3 and 6 (README, "Rounds of the resync").
+  Last round 2 / 2 / 1 on the home, heist dusk and Emberreach shots.
+- **Code review (before hand-off), with fixes (receiving-code-review):**
+  (1) the vault's painted contact and its patch pointed different ways:
+  turned to one sun (above). (2) The front fill reached the studios' rim
+  lights, behind the subject: it now fades as the light turns from the
+  camera (`smoothstep(-0.1, 0.3, dot(LIGHT, VIEW))`; the world's sun reads
+  0.33 or more, so the world is unchanged; studio keys keep it). (3) The
+  shadow-map override on a face turned from the sun no longer hangs on
+  `front_fill`. (4) Wording: the sun stands behind the camera, round to its
+  left. A fifth change, reading the figures' sheen from the sun alone, sent
+  the dusk guard to +0.036 in two re-renders (round 6) and was dropped.
+- **Checks:** client 517 of 517, gdlint clean, no SHADER ERROR in the audit
+  or test logs; full checks PASS on 4e5a3cfe (finished 2026-12-01T16:40:42Z, precheck in
+  `status/LL1.json`); owners diff clean (every changed path is inside the
+  task's files).
+- **Watch points for 3D1-LL1-light:** world_model's `by_hour` should take
+  WorldLook's sun, so both read one sun; `SUN_ROUND` makes the sun's
+  azimuth the same in every realm (each keeps only its height); the porch
+  floor in a house's own shadow reads dark violet. Untested headless: the
+  shader's fill and low-sun terms (renders only); grass (kind 8) may be
+  bent toward the up twice where `lit_from_above` also applies; the
+  patches' redraw keys pieces by a string of their path.
 
 ### The resync (send-back M73), point by point
 1. **Home and the realms.** Rendered before (main) and after at 12, 19 and

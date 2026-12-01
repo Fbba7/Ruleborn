@@ -9,22 +9,22 @@
   "task_state": "ready",
   "claimed_at": "2026-12-01T08:12:42Z",
   "lease_until": "2026-12-01T11:12:42Z",
-  "updated_at": "2026-12-01T10:27:04Z",
+  "updated_at": "2026-12-01T16:41:15Z",
   "expected_next_update_by": null,
   "long_run": null,
   "progress_marker": {
-    "last_green_sha": "efd9e4e41f42864dfe979216d10d02f3178256c4",
-    "next_step": "Wait for the verifier's second review of 3D1-LL1-shadows (merge after 3D1-M1-audit-set)"
+    "last_green_sha": "4e5a3cfe58be7179a7cf30142d4117188b3a2495",
+    "next_step": "Wait for the verifier's review of 3D1-LL1-shadows resync 2 (merge before 3D1-LL1-light)"
   },
   "precheck": {
-    "sha": "efd9e4e41f42864dfe979216d10d02f3178256c4",
+    "sha": "4e5a3cfe58be7179a7cf30142d4117188b3a2495",
     "state": "PASS",
     "exit": 0,
-    "finished_at": "2026-12-01T10:26:40Z",
+    "finished_at": "2026-12-01T16:40:42Z",
     "summary": "All checks passed."
   },
   "gate_request": null,
-  "ready_sha": "efd9e4e41f42864dfe979216d10d02f3178256c4",
+  "ready_sha": "4e5a3cfe58be7179a7cf30142d4117188b3a2495",
   "stop_at": "2026-12-08T21:00:00Z",
   "acks": [
     {
@@ -57,6 +57,11 @@
       "id": "M73",
       "state": "acked: resync on the three points (home and realm pictures, Q12 exception or fix, patches follow statics with a failing test first)",
       "at": "2026-12-01T08:12:42Z"
+    },
+    {
+      "id": "send-back 2026-12-01 12:35Z",
+      "state": "acked and done: Vault fixed (client 517/517), Emberreach at 19 eased, home walls over main, Q3 worst +0.022 against main 35d62220",
+      "at": "2026-12-01T16:41:15Z"
     }
   ],
   "requests": [
@@ -116,6 +121,6 @@
     }
   ],
   "answers": [],
-  "notes": "Resync of 3D1-LL1-shadows on Opus 5.5 at effort high (order 7, a resync). The card in docs/art/3d-quality/phase1-tasks.md (3D1-LL1-shadows, task 2) wins over the seeded done_when, as CLAUDE.md order 9 says.",
-  "next_step": "Wait for the verifier's second review of 3D1-LL1-shadows (merge after 3D1-M1-audit-set)"
+  "notes": "Second resync of 3D1-LL1-shadows on Opus 5.5 at effort high (order 7, a resync), after the verifier's send-back of 1 December 2026, 12:35Z. The branch contains main 35d62220 (merge 5c50db58). The card in docs/art/3d-quality/phase1-tasks.md wins over the seeded done_when.",
+  "next_step": "Wait for the verifier's review of 3D1-LL1-shadows resync 2 (merge before 3D1-LL1-light)"
 }
