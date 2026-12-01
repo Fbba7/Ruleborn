@@ -5,6 +5,25 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 228**, 1 December 2026, from about 06:40Z (session
+  `session_01SNkKxrDz55ETCK4ePSnbd5`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 227:
+  SC1 pushed the edge markers and slimmer heist panels (bca84c6f); WM1
+  pushed round 3 of the hero piece (76dd6aa9, its own score 17/20,
+  "near"); M1's status was late. plan.md, `phase1-tasks.md` and
+  CLAUDE.md did not move (plan sections 6 and 12 unchanged). **Verify /
+  merge:** nothing ready (no `ready_sha` on any branch); no merge lock,
+  no `verdicts.md` entry. **Acks:** LL1 has still not acked M68 and M71
+  (`ack_by` 09:00Z, not passed; its session is running). **Requests:**
+  WM1-R2 copied and answered (the default: the lead adds the
+  `export_world.test.mjs` line to `tools/check_all.sh` at the merge,
+  with `npm ci` in `tools/art`). **Sessions:** M1 restarted on
+  3D1-M1-audit-set (`session_01SNkKxpv4HRrcrYNhkmGMBP`, Opus 5.5 high):
+  its status file read 04:05Z with `expected_next_update_by` 05:00Z and
+  its last session was idle since 06:06Z, after pushing e7bf9299 without
+  a `ready_sha`. Four builders (WM1, LL1, M1, SC1), the cap. No Overseer
+  note is due. No artifact republish.
+
 - **Cycle 227**, 1 December 2026, from about 06:14Z (session
   `session_01SNkKxr6TPEZsU2kDyn98vN`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). The changes since cycle 226: the

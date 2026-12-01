@@ -675,7 +675,7 @@
       "tier": 2,
       "critical": false,
       "state": "open",
-      "claim": "GR1",
+      "claim": null,
       "prior_branch": null,
       "prior_sha": null,
       "ready_sha": null,
