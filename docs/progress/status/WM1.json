@@ -9,12 +9,12 @@
   "task_state": "ready",
   "claimed_at": "2026-12-01T02:25:00Z",
   "lease_until": "2026-12-01T12:00:00Z",
-  "updated_at": "2026-12-01T11:29:00Z",
-  "expected_next_update_by": "2026-12-01T12:14:00Z",
+  "updated_at": "2026-12-01T12:00:00Z",
+  "expected_next_update_by": "2026-12-01T12:45:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "721a48de80117d7954f40b6f940140037e6afad5",
-    "next_step": "ready at 721a48de; the verifier passed it and the lead holds the merge lock (cycle 231, part 2); waiting for the merge"
+    "next_step": "ready at 721a48de; verifier passed; the lead's merge of it is in progress (merging: 3D1-WM1-hero-piece, cycle 231); waiting for the merge"
   },
   "precheck": {
     "sha": "721a48de80117d7954f40b6f940140037e6afad5",
