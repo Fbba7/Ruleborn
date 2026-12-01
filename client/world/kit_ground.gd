@@ -250,13 +250,13 @@ func paint(u: float, v: float, lvl: int, on_wet: bool) -> Array:
 	var pw := noise(u + 5.0, v + 3.0, 0.22) * 0.65 + noise(u - 11.0, v + 7.0, 0.5) * 0.35
 	var patch := clampf((pw - 0.5) * 2.4, -1.0, 1.0)
 	if patch > 0.0:
-		c = c.lerp(IslandBuilder.hsl(grass, 0.012, -0.03, 0.07), patch)
+		c = c.lerp(IslandBuilder.hsl(grass, -0.025, 0.02, 0.06), patch)
 	else:
-		c = c.lerp(IslandBuilder.hsl(grass, -0.015, 0.0, -0.06), -patch)
+		c = c.lerp(IslandBuilder.hsl(grass, 0.03, 0.02, -0.05), -patch)
 	# The play area's middle catches the light; the grass darkens toward the
 	# grid's edge, and meets the island's at the palette's own grass.
 	var edge := minf(minf(u, v), minf(size.x - u, size.y - v))
-	c = c.lightened(0.18 * smoothstep(1.0, 3.0, edge))
+	c = c.lightened(0.22 * smoothstep(1.0, 3.0, edge))
 	# Lush ground (moss, tall grass, thickets) is deeper and cooler.
 	var lush := maxf(blob("lush", u, v, 0.8), field("lush", u, v) * 0.5)
 	c = c.lerp(grass.darkened(0.2).lerp(Color("#3E8A5A"), 0.15), clampf(lush * 1.2, 0.0, 1.0) * 0.8)
