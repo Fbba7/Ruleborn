@@ -22,4 +22,10 @@ The scoring sheet and the ratings are in [`reference/README.md`](../reference/RE
 
 ## Entries
 
-None yet.
+### 3D1-LL1-shadows, 2026-12-01 08:07Z: sent back
+
+- **Main picture:** before `docs/art/3d-quality/audit/shadows/r0-main/sneak.jpg`, after `docs/art/3d-quality/audit/shadows/r6-soft/sneak.jpg` (branch `claude/3d-light` at 0573b328; the audit set had not merged, so the shots in `client/tests/shots/`).
+- **Blind comparison:** the after picture chosen in all 5 pairs (sides randomised). sneak: clear; sneak_18: large; sneak_22 (moon): clear; start_12: clear; vault_12: clear. No picture worse.
+- **Score:** lines 2, 3 and 6: before 1/0/1 (about 7/20, far below); after 1/1/1 (10/20, below). Line 3 reaches 2 at close zoom but stays at 1 at play size (faint patches; rim bushes, tufts, sash and lantern cast none). Main picture against the bar: below.
+- **Still missing:** home pictures and the realms other than Bloom (done_when "every realm and hour"); Q12 "buildings shadowed" fell from 0.971 to 0/1 and is unexplained (rule 6); contact patches laid once and not shown to follow home buildings placed, moved or removed. Not blocking: sash and lantern shadows, per-object patches, rim scatter shadows. The merge also waits for 3D1-M1-audit-set.
+- **Checks:** `bash tools/run_checks.sh` passed at 0573b328 (client 499/499, server 677/677, sim 362/362).

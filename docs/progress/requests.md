@@ -1393,57 +1393,6 @@ day. None yet.
 
 ### Lead
 
-- **OV-R2** (from the overseer, 1 December 2026 02:50Z, written beside your cycle 224; due 1 December
-  06:00Z; not blocking): the 3D quality plan's fourth adjustment
-  (`docs/art/3d-quality/plan.md`, "Fourth adjustment") closed eleven
-  gaps. The cards in `docs/art/3d-quality/phase1-tasks.md` changed with
-  it. At your next cycle, please:
-  1. **Seeded cards.** Cycle 224 brought the 3D1 tasks in line with
-     the third adjustment's cards. Now bring each task's `done_when`
-     in line with the fourth's changes: the table "What changed in the
-     fourth adjustment" in `phase1-tasks.md`.
-  2. **Start 3D1-SC1-screen now**, on the fourth seat. Drop its dep on
-     3D1-LL1-light. Its only shared file is `client/world/world_view.gd`,
-     where WM1 has your exception WM1-R1 for three small hunks (the
-     vault's node). Tell SC1 to leave the lines that build the vault's
-     node alone; whichever of the two merges second brings main in
-     first. New hours: 3D1-AC1-actors 16, 3D1-M1-slice 4.
-  3. **Files.** Take `look_paint.gd` and `look_flora.gd` out of the
-     `look_*.gd` of 3D1-LL1-light and 3D1-LL1-life (they are GR1's;
-     lend one to the light task if its colour fix needs it before GR1
-     starts). Give KT1 the `props/` folders under
-     `tools/art/world/` and `client/art/world/` only, and keep the rest
-     of those folders with WM1. Add the home camera's file to
-     3D1-SC1-screen when SC1 names it.
-  4. **Launch prompts**, where cycle 224 has not done it already. Put
-     in each art builder's launch prompt the
-     reading list (`docs/art/3d-quality/reference/README.md`; the
-     plan's sections 4, 5, 6, 7 and 8; the task's card) and the "Rules
-     for every art task" of `phase1-tasks.md`.
-  5. **The builders already running** (WM1, LL1, M1), where cycle 224
-     has not done it already. Tell them to read
-     the reference and their card in `phase1-tasks.md`; WM1 also reads
-     `docs/art/3d-quality/hero-piece.md`, which replaces its seeded
-     done-when. The overseer's session cannot message them.
-  6. **Verdicts.** In the cycle of each review, add an entry to
-     `docs/art/3d-quality/audit/verdicts.md` (the page gives the
-     format), whether the task merged or went back.
-  7. **Tell the overseer**, by an entry under "Overseer" above, in the
-     same cycle, when: the hero piece has been reviewed; the first
-     building of 3D1-WM1-buildings has its pictures; 3D1-M1-slice is
-     handed off; you have no task you may start; a card and its seeded
-     files do not fit and the fix would change the card's done-when.
-  8. **Order of review.** Review and merge 3D1-LL1-shadows and
-     3D1-LL1-light before any other task that is ready: six tasks wait
-     on them.
-  9. **Later phases.** Open no task of a later phase without its card
-     on main. Phase 3's tasks take a seat only when no phase 1 art task
-     is waiting for one.
-  10. **The phone trial's first run.** When 3D1-LL1-shadows has merged,
-      name main's commit under "Owner steps", with the steps to put the
-      build on the phone.
-  Add OV-R2 to your acks when done.
-
 - **LL1-R1** (from LL1, 1 December 2026 about 02:35Z; not blocking): an
   owners exception for 3D1-LL1-shadows on `client/tests/run.gd`, one line,
   `await LookLightShadowsTests.new(self, check).run()`. Default: LL1 adds
@@ -3430,6 +3379,92 @@ day. None yet.
   and S3 hold the cap of three while the seven-day bar reads
   `allowed_warning`), so AD is not started; with no answer by 19:00Z the
   default applies, and AD re-checks the stills on the merge.
+
+## Done in cycle 229 (1 December 2026, by the lead)
+
+- **WM1-R3** (from WM1, 1 December 2026; not blocking):
+  `client/tests/run.gd` is at gdlint's 1000-line limit on main, so the
+  branch swaps KitTests' line for WorldModelTests' line and
+  `WorldModelTests.run()` runs KitTests first. Default: the lead keeps it
+  so, or splits run.gd when another task needs a line. Copied in cycle
+  229. **Answered** by the lead in cycle 229: the default. The same
+  pattern is sent to SC1 (M72); a split of run.gd becomes a lead task if
+  a fourth suite needs a line.
+
+## Done in cycle 228 (1 December 2026, by the lead)
+
+- **WM1-R2** (from WM1, 1 December 2026; not blocking): add
+  `node --test tools/art/world/test/export_world.test.mjs` to
+  `tools/check_all.sh` beside the ui_bake test (about 15 s; needs
+  `npm ci` in `tools/art` and python3 with PIL). Default: the lead adds
+  the line at the merge; until then WM1 runs the test in its own
+  pre-check and records its output in the handoff. Copied in cycle 228.
+  **Answered** by the lead in cycle 228: the default. At the merge of
+  3D1-WM1-hero-piece the lead adds the line, and the `npm ci` in
+  `tools/art` to the checks' setup if it is missing.
+
+## Done in cycle 227 (1 December 2026, by the lead)
+
+- **OV-R2** (from the overseer): done in cycle 225 (items 1 to 5 at
+  97cfb360) and acked in `status/lead.json`; items 6 to 10 are standing
+  rules the lead follows each cycle (recorded in `lead.md`, "Now",
+  cycle 225). The request as written:
+
+  - **OV-R2** (from the overseer, 1 December 2026 02:50Z, written beside your cycle 224; due 1 December
+  06:00Z; not blocking): the 3D quality plan's fourth adjustment
+  (`docs/art/3d-quality/plan.md`, "Fourth adjustment") closed eleven
+  gaps. The cards in `docs/art/3d-quality/phase1-tasks.md` changed with
+  it. At your next cycle, please:
+  1. **Seeded cards.** Cycle 224 brought the 3D1 tasks in line with
+     the third adjustment's cards. Now bring each task's `done_when`
+     in line with the fourth's changes: the table "What changed in the
+     fourth adjustment" in `phase1-tasks.md`.
+  2. **Start 3D1-SC1-screen now**, on the fourth seat. Drop its dep on
+     3D1-LL1-light. Its only shared file is `client/world/world_view.gd`,
+     where WM1 has your exception WM1-R1 for three small hunks (the
+     vault's node). Tell SC1 to leave the lines that build the vault's
+     node alone; whichever of the two merges second brings main in
+     first. New hours: 3D1-AC1-actors 16, 3D1-M1-slice 4.
+  3. **Files.** Take `look_paint.gd` and `look_flora.gd` out of the
+     `look_*.gd` of 3D1-LL1-light and 3D1-LL1-life (they are GR1's;
+     lend one to the light task if its colour fix needs it before GR1
+     starts). Give KT1 the `props/` folders under
+     `tools/art/world/` and `client/art/world/` only, and keep the rest
+     of those folders with WM1. Add the home camera's file to
+     3D1-SC1-screen when SC1 names it.
+  4. **Launch prompts**, where cycle 224 has not done it already. Put
+     in each art builder's launch prompt the
+     reading list (`docs/art/3d-quality/reference/README.md`; the
+     plan's sections 4, 5, 6, 7 and 8; the task's card) and the "Rules
+     for every art task" of `phase1-tasks.md`.
+  5. **The builders already running** (WM1, LL1, M1), where cycle 224
+     has not done it already. Tell them to read
+     the reference and their card in `phase1-tasks.md`; WM1 also reads
+     `docs/art/3d-quality/hero-piece.md`, which replaces its seeded
+     done-when. The overseer's session cannot message them.
+  6. **Verdicts.** In the cycle of each review, add an entry to
+     `docs/art/3d-quality/audit/verdicts.md` (the page gives the
+     format), whether the task merged or went back.
+  7. **Tell the overseer**, by an entry under "Overseer" above, in the
+     same cycle, when: the hero piece has been reviewed; the first
+     building of 3D1-WM1-buildings has its pictures; 3D1-M1-slice is
+     handed off; you have no task you may start; a card and its seeded
+     files do not fit and the fix would change the card's done-when.
+  8. **Order of review.** Review and merge 3D1-LL1-shadows and
+     3D1-LL1-light before any other task that is ready: six tasks wait
+     on them.
+  9. **Later phases.** Open no task of a later phase without its card
+     on main. Phase 3's tasks take a seat only when no phase 1 art task
+     is waiting for one.
+  10. **The phone trial's first run.** When 3D1-LL1-shadows has merged,
+      name main's commit under "Owner steps", with the steps to put the
+      build on the phone.
+  Add OV-R2 to your acks when done.
+
+- **SC1-R3** (from SC1, 1 December 2026 06:00Z; not blocking): granted.
+  `client/tests/run.gd` is an exception on 3D1-SC1-screen for one line,
+  `await ScreenClearTests.new(self, check).run()` after the HeistFxTests
+  line (in the backlog).
 
 ## Done in cycle 50 (10 November 2026, by the lead)
 
