@@ -51,6 +51,7 @@ HEIGHT_TOL = 0.08  # a figure's height, run against run: 8%
 Q3_TOL = 0.03      # baseline.md: Q3 moved by up to 2 points between runs
 SHADER_RACE = "at: initialize (drivers/gles3/shader_gles3.cpp:"
 BUDGET = re.compile(r"^budget: (.*)$", re.M)
+DRAWS = re.compile(r"^(draw calls \d+, primitives \d+)$", re.M)
 NUMS = re.compile(r"(\d+) triangles(?: \(| ;|;)|(\d+) draw calls")
 
 
@@ -85,8 +86,11 @@ def figures(out: Path, name: str) -> dict:
         shutil.copy(beauty, out / f"{name}.png")
         rec["still"] = f"{name}.png"
     log = d / "godot.log"
-    m = BUDGET.search(log.read_text(errors="replace")) if log.exists() else None
-    rec["budget"] = "budget: " + m.group(1) if m else None
+    text = log.read_text(errors="replace") if log.exists() else ""
+    m, d2 = BUDGET.search(text), DRAWS.search(text)
+    # The heist, realm and builder shots print a `budget:` line; the character
+    # and map shots print the frame's own draw calls and primitives.
+    rec["budget"] = "budget: " + m.group(1) if m else (d2.group(1) if d2 else None)
     mp = d / "measure.json"
     rec["measure"] = summarise(json.loads(mp.read_text())) if mp.exists() else None
     return rec
