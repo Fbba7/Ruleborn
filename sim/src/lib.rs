@@ -2395,8 +2395,9 @@ impl World {
     /// One byte a tile, this tick: bit 0 unlit ground no lantern lights,
     /// bit 1 inside a lantern post's or a vent's light, bit 2 tall grass or a
     /// bush, bit 3 a feature that hides anyone inside beyond some tiles (a
-    /// thicket, a shade canopy, a hot spring's steam). The light and hides
-    /// `noticed` reads. Data-spec section 5.
+    /// thicket, a shade canopy, a hot spring's steam), bit 4 a still crew
+    /// member standing there now is hidden (`hides_still(tile, false)`). The
+    /// light and hides `noticed` reads. Data-spec section 5.
     pub fn cover_tiles(&self) -> Vec<u8> {
         (0..self.grid.len()).map(|i| {
             let tile = i as grid::TileIndex;
@@ -2412,7 +2413,7 @@ impl World {
 
     /// Whether `tile`'s own feature hides a still crew member standing on it
     /// this tick: the cover check `noticed` makes, moved here so `cover_tiles`
-    /// draws the same rule (data-spec.md, section 6, bit 4). "Standing still
+    /// draws the same rule (data-spec.md, section 5, bit 4). "Standing still
     /// in tall grass makes you invisible until a guard walks into the tile",
     /// so grass hides unless `guard_here`; a bush "hides one still character
     /// completely", so it hides while no more than one active crew member

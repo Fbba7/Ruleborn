@@ -7465,7 +7465,7 @@ fn cover_flags_are_the_lights_and_hides_of_each_tile_this_tick() {
     assert!(bits.iter().all(|&n| n > 0), "the heists show the dark, a lantern's light and both hides: {bits:?}");
 }
 
-// 3D3-DT1-cover (data-spec.md, section 6, bit 4; plan section 12, D23): the
+// 3D3-DT1-cover (data-spec.md, section 5, bit 4; plan section 12, D23): the
 // tiles that hide a still crew member now are the ones `noticed` hides one on.
 
 /// Every tick of a heist on the example realm with the crew hiding about the
@@ -7504,7 +7504,7 @@ fn hiding_worlds() -> Vec<World> {
 
 #[test]
 fn hides_now_is_where_noticed_hides_a_still_crew_member() {
-    // Section 6, bit 4: "a still crew member standing here this tick is
+    // Section 5, bit 4: "a still crew member standing here this tick is
     // hidden by the tile's feature, with the bush rule applied". On every
     // tick, a still crew member is stood on each tile with a feature in an
     // awake guard's zones (the one already there, or another moved in, as
@@ -7524,6 +7524,10 @@ fn hides_now_is_where_noticed_hides_a_still_crew_member() {
             if w.grid.feature(tile).is_none() {
                 assert_eq!(c & 16, 0, "tick {} tile {t}: bare ground hides nobody", w.tick);
             }
+            // Bit 4 only on tall grass or a bush (bit 2), never in the light
+            // (bit 1): a thicket, a canopy or steam never sets it.
+            assert!(c & 16 == 0 || (c & 4 != 0 && c & 2 == 0),
+                    "tick {} tile {t}: bit 4 outside grass and bushes, or lit ({c:#010b})", w.tick);
         }
         for gi in 0..w.guards.len() {
             if !w.guards[gi].awake(w.tick) {
@@ -7563,6 +7567,11 @@ fn hides_now_is_where_noticed_hides_a_still_crew_member() {
                     (Feature::Bush, true, _) => 5,
                     _ => continue,
                 };
+                // The rule itself, apart from `hides_still`: grass and a bush
+                // with one crew member (or one stepping into an empty one)
+                // hide; two in a bush, or the light, do not.
+                assert_eq!(hidden, [true, false, true, false, true, false][n],
+                           "tick {} guard {gi} tile {t}: case {n}", w.tick);
                 seen[n] += 1;
             }
         }

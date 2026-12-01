@@ -1072,7 +1072,7 @@ impl RulebornReplay {
     /// by row: bit 0 unlit, bit 1 lantern-lit, bit 2 tall grass or a bush,
     /// bit 3 a feature that hides anyone beyond some tiles, bit 4 a still
     /// crew member standing there now is hidden (the bush counts the crew in
-    /// it). `World::cover_tiles` (docs/art/3d-quality/data-spec.md, section 6).
+    /// it). `World::cover_tiles` (docs/art/3d-quality/data-spec.md, section 5).
     #[func]
     fn cover(&self) -> PackedByteArray {
         let Some(w) = self.w() else { return PackedByteArray::new() };

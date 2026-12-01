@@ -297,10 +297,12 @@ One byte of flags per tile, row by row, **this tick**:
 - **Bit 4 is the tile's, for a guard on another tile** (3D3-DT1-cover).
   `World::hides_still(tile, guard_here)` is the check `noticed()` makes for
   a still crew member, and `cover()` asks it with `guard_here` false. Tall
-  grass hides unless a guard stands on the tile. A bush hides while no more
-  than one active crew member stands in it: one crew member alone there is
-  hidden, an empty bush is set (whoever steps in is alone), and a bush with
-  two is clear. Inside a lantern's light (bit 1) bit 4 is clear. A thicket,
+  grass sets it; a guard who walks into the tile sees the crew member there,
+  which bit 4 does not show. A bush sets it while no more than one active
+  crew member stands in it: one crew member alone there is hidden, an empty
+  bush is set (whoever steps in is alone), and a bush with two is clear. On
+  a bush with one crew member in it, bit 4 is about that crew member: a
+  second one stepping in shows both. Inside a lantern's light (bit 1) bit 4 is clear. A thicket,
   a shade canopy and steam hide only beyond some tiles, which depends on the
   guard, so they stay bit 3 and never set bit 4. Bit 4 does not include the
   stillness law, a tunnel or Mirage: they are not the tile's.
