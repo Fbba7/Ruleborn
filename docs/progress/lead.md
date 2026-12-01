@@ -1166,8 +1166,9 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   (`session_01SNkKxmtK2RnnkqeC7o2mL9`, Opus 5.5 high). M1's seat is free
   and no task may start (every open phase 1 task waits on LL1-shadows or
   the hero piece), so the **Overseer note LEAD-OV1** is written in
-  `requests.md`. Three builders (WM1, LL1, SC1). The audit and roadmap
-  pages are republished (main's code moved).
+  `requests.md`. Three builders (WM1, LL1, SC1). No artifact republish:
+  the merge left `docs/audit/index.html` and `docs/roadmap/index.html`
+  unchanged (last changed in cycle 206).
 - **Cycle 228**, 1 December 2026, from about 06:40Z (session
   `session_01SNkKxrDz55ETCK4ePSnbd5`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). The changes since cycle 227:
