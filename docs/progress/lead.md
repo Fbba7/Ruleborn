@@ -217,10 +217,10 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxqnwfpHHzPHsgXRMgf` (cycle 246,
-1 December 2026 from about 23:14Z, started by the Opus 5.5 launcher).
-Cycle 245's was `session_01SNkKxn2yBLXzqTb5PaoUkq` (1 December, from
-about 22:39Z).
+Latest lead cycle session: `session_01SNkKxo1KjKSBhvPkrZNBom` (cycle 247,
+1 December 2026 from about 23:40Z, started by the Opus 5.5 launcher).
+Cycle 246's was `session_01SNkKxqnwfpHHzPHsgXRMgf` (1 December, from
+about 23:14Z).
 Cycle 243's was `session_01SNkKxogZePhrWiYdwih7Hr` (1 December, from
 about 21:39Z).
 Cycle 242's was `session_01SNkKxpBzDHFMRZGA5Cpe4P` (1 December, from
@@ -1215,6 +1215,20 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
+- **Cycle 247**, 1 December 2026, from about 23:40Z (session
+  `session_01SNkKxo1KjKSBhvPkrZNBom`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 246: LL1
+  merged main into resync 4 of 3D1-LL1-shadows (e28188e3; round 10 holds
+  point 3, heist_dusk g0 Q3 0.2972 against main 0.2944; the blind slice
+  review won all five pictures) and runs the full checks on it,
+  `ready_sha` null. DT1 finished 3D3-DT1-cover's code and its own review's
+  five fixes (3bdd8f13) and runs the pre-check, `ready_sha` null; its
+  DT1-R4 (the card cites data-spec section 6 for `cover()`, which is in
+  section 5) is passed to the overseer as LEAD-OV7. GR1 and SM1 stay idle,
+  waiting. **Verify / merge:** nothing ready. **Sessions:** none started;
+  three builders (LL1, GR1, DT1), the cap while the seven-day bar reads
+  `allowed_warning`.
+
 - **Cycle 246**, 1 December 2026, from about 23:14Z (session
   `session_01SNkKxqnwfpHHzPHsgXRMgf`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). The changes since cycle 245: LL1
@@ -1248,23 +1262,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   while the seven-day bar reads `allowed_warning` (LL1's and SM1's
   sessions show it). DT1 takes SM1's seat for 3D3-DT1-cover when SM1's
   turn ends.
-
-- **Cycle 244**, 1 December 2026, from about 22:10Z (session
-  `session_01SNkKxprtXNijj79xU6Jzod`, started by the Opus 5.5 launcher,
-  Opus 5.5 at effort medium by order 7). The overseer's OV-R6 and OV-R7
-  are applied (acked). **OV-R7 (D24):** 3D1-LL1-shadows' and
-  3D1-LL1-light's `done_when` updated from their cards; the shadow pass is
-  judged on the slice's pictures with the measured tolerances, point 3 of
-  the 21:05Z send-back (heist_dusk g0 Q3 within 0.03 of main) still
-  blocks, and points 1 and 2 (emberreach at 19 by the vault, verdant at
-  23) are now the light task's; M76 tells LL1. **OV-R6 (D23):**
-  3D3-DT1-cover seeded from its card (DT1's seat, Opus 5.5 at effort high,
-  2 hours, deps 3D3-DT1-orders, merged); 3D3-SM1-stealth's deps gain it
-  and its hiding places come from `cover()` bit 4; M77 tells SM1 to push
-  the rest, set waiting and end its turn, and DT1 then takes that seat for
-  3D3-DT1-cover. **Verify / merge:** nothing ready. **Sessions:** none
-  started; three builders (LL1, GR1, SM1), the cap while the seven-day bar
-  reads `allowed_warning`.
 
 - **Restart, 25 November 2026** (the overseer). The owner restarted the
   program on the 3D quality plan ("Based on the plan made by Fable, let's

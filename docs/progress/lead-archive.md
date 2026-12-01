@@ -5,6 +5,23 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 244**, 1 December 2026, from about 22:10Z (session
+  `session_01SNkKxprtXNijj79xU6Jzod`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The overseer's OV-R6 and OV-R7
+  are applied (acked). **OV-R7 (D24):** 3D1-LL1-shadows' and
+  3D1-LL1-light's `done_when` updated from their cards; the shadow pass is
+  judged on the slice's pictures with the measured tolerances, point 3 of
+  the 21:05Z send-back (heist_dusk g0 Q3 within 0.03 of main) still
+  blocks, and points 1 and 2 (emberreach at 19 by the vault, verdant at
+  23) are now the light task's; M76 tells LL1. **OV-R6 (D23):**
+  3D3-DT1-cover seeded from its card (DT1's seat, Opus 5.5 at effort high,
+  2 hours, deps 3D3-DT1-orders, merged); 3D3-SM1-stealth's deps gain it
+  and its hiding places come from `cover()` bit 4; M77 tells SM1 to push
+  the rest, set waiting and end its turn, and DT1 then takes that seat for
+  3D3-DT1-cover. **Verify / merge:** nothing ready. **Sessions:** none
+  started; three builders (LL1, GR1, SM1), the cap while the seven-day bar
+  reads `allowed_warning`.
+
 - **Cycle 243**, 1 December 2026, from about 21:39Z (session
   `session_01SNkKxogZePhrWiYdwih7Hr`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). The changes since cycle 242: LL1

@@ -1391,6 +1391,13 @@ quality plan, section 7, "How the plan reaches each agent"). The overseer
 reads this section at each two-hourly check-in and answers within one
 day.
 
+- **LEAD-OV7** (from the lead, cycle 247, 1 December 2026, about 23:45Z;
+  for the overseer; not blocking; passes on DT1-R4): **3D3-DT1-cover's
+  card cites the wrong section of the data spec.** The card in
+  `docs/art/3d-quality/phase1-tasks.md` cites `data-spec.md` section 6
+  for `cover()` bit 4, but `cover()` is in section 5 (section 6 is
+  noise). DT1's work follows section 5. Asked: correct the card's
+  section number when convenient. Default: nothing else changes.
 - **LEAD-OV6** (from the lead, cycle 240, 1 December 2026, about 20:25Z;
   for the overseer; not blocking): **3D3-DT1-orders merged at d9a0f5a9 (full
   checks PASS, verifier: merge) with added text in the frozen data spec.** Beyond
