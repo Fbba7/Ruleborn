@@ -9,11 +9,41 @@ On 1 December 2026 the owner looked at the style frames and raised the bar, in t
 
 - "The plan is not about matching the design quality is about doing way better. Closer to clash of clans level in the 3D part" (on reading the first revision).
 
-This document is the plan as revised that day by the overseer, twice, under `CLAUDE.md` order 9. The lead follows it. The owner audits its results once a day in [`owner-audit.md`](owner-audit.md), and the plan changes with what the owner says.
+This document is the plan as revised that day by the overseer, three times, under `CLAUDE.md` order 9. The lead follows it. The owner audits its results once a day in [`owner-audit.md`](owner-audit.md), and the plan changes with what the owner says.
 
 Hours, targets and dates are estimates and proposals, and are marked as such. The measurements were made on this branch (`0304219a` and `7223743a` for the stills of 25 November; phase 0's baseline in [`baseline.md`](baseline.md)).
 
 ## What changed in this revision
+
+### Third adjustment, 1 December 2026: the overseer decides, and the owner's pictures
+
+The owner read the second revision's open decisions and answered, in the chat of the overseer session: "Then you need to be the one deciding." The owner then sent five pictures of Clash of Clans, with the words "Here are the images to help".
+
+So the overseer decided every open decision that needs no phone and no money. Each is written in section 12. The owner's verdict in the daily audit overrules any of them.
+
+| Decision | What the overseer decided |
+|---|---|
+| D4, the renderer | Today's renderer stays. Task 2 spends at most 3 hours on the sun's shadow map; if it does not show, the shadows are drawn as soft dark flat pieces. Sculpted models carry their own |
+| D12, glow | No full-screen pass on the phone. Glow is drawn with light cards and bright paint |
+| D13, the budgets | The budgets of §21.3 hold. Each model gets a starting budget (section 5, L3), adjusted from the hero piece's numbers |
+| D15, the slice is the bar | The overseer scores the slice with the scoring sheet and decides. The owner sees it the same day, and the owner's word overrules |
+| D16, shading | Buildings, props and ground are shaded softly, with no ink outline. The owner's pictures show exactly that. Whether figures keep their thin outline is decided in task 7, on one picture |
+| D17, the owner's pictures | Received. [`reference/README.md`](reference/README.md) says what they show and gives the scoring sheet |
+| D18, another route | The overseer decides after the hero piece. A free route is tried first |
+
+**What stays the owner's alone:** the phone trial (it needs a phone), any spending of money, lowering the bar, and the daily verdict.
+
+**The owner's pictures are not in this repository.** The repository is public and the pictures show another company's game. The written reference stands in for them. The overseer adds them only if the owner says so.
+
+**Three new documents carry the plan to the agents:**
+
+- [`reference/README.md`](reference/README.md): the bar in words, and a scoring sheet of ten lines that every art builder, the verifier and the overseer use. Day 0 scores 3 of 20.
+- [`hero-piece.md`](hero-piece.md): the brief for task H.
+- [`phase1-tasks.md`](phase1-tasks.md): the slice's eleven task cards, under the task names the lead seeded in its cycle 223. They give each task's done-when after the third adjustment.
+
+**A phase's exit no longer waits for the owner's words.** The overseer decides it with the scoring sheet, records it in [`owner-audit.md`](owner-audit.md) and shows the owner. The owner's "not better" still stops the work and changes it (section 8).
+
+Where the third adjustment differs from the text below, the third adjustment wins.
 
 ### Second revision, 1 December 2026: the bar is Clash of Clans level
 
@@ -57,14 +87,14 @@ It replaced the plan of 25 November. Where the second revision differs (the bar,
 | The hero piece | One building and the ground round it are taken to the bar in the first days, to show whether the route can reach Clash of Clans level at all |
 | The target slice | One realm is brought to the full bar and shown to the owner before any hour is spent spreading it |
 | The visible-jump test | An art task merges only when a blind before-and-after comparison rates the gain "clear" or "large" |
-| The owner's daily audit | The owner sees before and after pictures every day; the plan adjusts to the verdict; two "not better" verdicts in a row change the approach |
+| The owner's daily audit | The owner sees before and after pictures every day; the plan adjusts to the verdict; two "not better" verdicts in a row change the approach. The overseer decides the open decisions; the owner's verdict overrules |
 
 **The phases (section 6).**
 
 | Phase | What | Hours (estimate) | Exit |
 |---|---|---|---|
 | 0. Measure and choose | The measuring tools, the baseline, the data spec, the style frames | 58.5 (done but for the owner's phone trial) | The phone trial is done |
-| 1. The target slice | One realm's heist and its home view at the full bar: the hero piece, shadows, light, ground, sculpted buildings and props, characters in the scene, life, effects, a clear screen | 150 | Every layer rated "near" or "at" the bar; the owner says the slice is the bar (D15) |
+| 1. The target slice | One realm's heist and its home view at the full bar: the hero piece, shadows, light, ground, sculpted buildings and props, characters in the scene, life, effects, a clear screen | 150 | Every layer rated "near" or "at" the bar; the overseer decides that the slice is the bar, and the owner has not said otherwise (D15) |
 | 2. The six realms | The slice's finish in every realm: every building kind and level sculpted, each realm with its own palette and signature | 250 | The finish targets pass in all six realms; the owner's audit agrees |
 | 3. Stealth and orders | What a guard sees, how close the crew are to being seen, what an order will do. Runs beside phases 1 and 2 | 40 | Q7 and Q8 pass; find-it at 90% |
 | 4. Realm screens and universe | Every other screen that shows an island, and the universe map | 70 | F12 and Q11 pass on every screen |
@@ -72,7 +102,7 @@ It replaced the plan of 25 November. Where the second revision differs (the bar,
 | 6. Polish and audits | Performance on a phone, two blind audits, the owner's board | 30 | Both audits done; the owner plays on a phone |
 | | **Total** | **about 680** | |
 
-**The owner's decisions (section 12).** The table is there. The ones still open: D4 (the renderer), D12 (glow), D13 (the budgets), D15 (the slice is the bar), D16 (toon shading or soft painted shading), D17 (the owner's own reference pictures) and D18 (another route, asked only if the hero piece falls short). D14 is changed by the owner's bar: sculpted buildings are now the default.
+**The decisions (section 12).** The table is there. On 1 December the owner told the overseer to decide ("Then you need to be the one deciding"). The overseer decided D4, D12, D13, D15, D16 and D18, and D17 is answered by the owner's five pictures. Four things stay the owner's alone: the phone trial, any spending of money, lowering the bar, and the daily verdict, which overrules any decision of the overseer.
 
 **What nobody can promise.** No plan makes a result 100% sure. Nobody yet knows whether models sculpted in code by agents can reach the finish of a game made by a studio of artists. The hero piece answers that in the first days, for about 16 hours of work. After it, a miss shows within a day and its cost is capped: one task (at most 26 hours) before the blind comparison catches it, and one day before the owner sees it.
 
@@ -217,7 +247,7 @@ The owner's bar, in their words: "Closer to clash of clans level in the 3D part"
 
 **What is taken from it is the level of finish, not the look.** Ruleborn keeps its own world: floating islands in a violet sky, its own creatures, buildings and palettes. Nothing of Clash of Clans is copied: no model, shape, character, texture or layout.
 
-**What that finish is made of.** This table is written from knowledge of the game. No picture of it was looked at for this revision (section 14).
+**What that finish is made of.** This table was written from knowledge of the game. On 1 December the owner sent five pictures of it, and the overseer checked the table against them. [`reference/README.md`](reference/README.md) says what the pictures show, in more detail, and gives the scoring sheet. Where the two differ, the reference wins.
 
 | Part | Clash of Clans level | Ours today |
 |---|---|---|
@@ -236,8 +266,8 @@ The owner's bar, in their words: "Closer to clash of clans level in the 3D part"
 
 - Every finish target below is written to this level.
 - Every art task's main picture is rated against it (section 8): far below, below, near, or at the bar.
-- The slice closes only when every layer is rated "near" or "at", and the owner agrees.
-- The owner may send the pictures they hold as the bar (D17). Until then the table above stands in for them.
+- The slice closes only when every layer is rated "near" or "at" on the scoring sheet. The overseer decides it and shows the owner; the owner's word overrules.
+- The owner sent five pictures of the bar on 1 December (D17). They are not in this repository, which is public. [`reference/README.md`](reference/README.md) stands in for them.
 
 ### 4.1 Finish: thirteen targets
 
@@ -257,7 +287,7 @@ Each is written to the level of the reference above. Each is judged on the audit
 | F10 | **Life.** The world moves | Petals, fireflies, birds | Wind in grass and trees, flowing water, smoke, flags, cloud shadows that drift over the ground; at least five kinds of ambient motion in any realm view |
 | F11 | **Effects.** Events show | Few have an effect | Each thing the player causes or suffers has an effect that reads at play size: loot taken, the vault opening, the alarm, a guard's state changing, a law firing, an order answered |
 | F12 | **Universe.** Islands are places | Small islands, plain blocks | Each island reads as its realm from the map; the player's own is found at once |
-| F13 | **It holds on a phone.** | Not measured on a phone | The frame time the phone trial sets; the budgets of D13 |
+| F13 | **It holds on a phone.** | Not measured on a phone | The frame time the phone trial sets; the budgets of §21.3 and of L3 (D13) |
 
 ### 4.2 Reading: the fourteen qualities, after D3
 
@@ -282,14 +312,14 @@ Each is written to the level of the reference above. Each is judged on the audit
 
 Nine layers. The first two lift everything on screen at once, so they come first.
 
-**L1. Shadow and light** (`world_look.gd`, `toon_light.gdshaderinc`, the shaders, `project.godot` only if D4 says so).
+**L1. Shadow and light** (`world_look.gd`, `toon_light.gdshaderinc`, the shaders, a new shadow file; `project.godot` is not changed, D4).
 
-- Find why the sun's shadows do not show, starting from a bare scene and adding one thing at a time, and make them show. If the renderer cannot do it, draw them another way (a shadow pass of our own), or move to the Mobile renderer if the phone trial allows it (D4). One way or another, F1 is met.
+- Shadows that show, on today's renderer (D4). Spend at most 3 hours finding why the sun's shadow map does not show, starting from a bare scene and adding one thing at a time. If it does not show by then, or costs more than the budget allows, draw the shadows: a soft dark flat piece under each object, shaped from its footprint and pushed along the sun's direction. The sculpted models bring their own dark patch and shadow piece (L3). One way or another, F1 is met.
 - Shade worked out in advance in every model. The sculpted models get it from their export (L3). The kit's assembled models get a simple version (darker creases, undersides and wall feet, stored in the colours they already carry) so the five realms not yet rebuilt look better while they wait. This stop-gap is kept small: at most 3 hours.
 - Fix the colour error so the design's colours show as designed.
 - A light rig per realm and hour: key, fill and rim; a tone curve with richer darks; lit windows and lamps; warm pools of light at night.
-- Glow, tried and shown with and without (D12).
-- Soft painted shading shown beside the toon ramp and outlines, on the same picture (D16).
+- Glow drawn with light cards and bright paint: a soft bright card behind each window, lamp, fire and effect, and a warm patch on the ground under it. No full-screen pass (D12).
+- Soft painted shading on buildings, props and ground: a lit top, a middle side and a dark side from one key light, with no steps and no ink outline (D16). Figures keep their thin outline until task 7 shows them with and without it.
 
 **L2. Ground with form** (`island_builder.gd`, `kit_ground.gd`, `look_paint.gd`, `look_flora.gd`).
 
@@ -300,14 +330,17 @@ Nine layers. The first two lift everything on screen at once, so they come first
 - Walkable tiles kept quiet during a heist; a faint tile grid so distance can be judged.
 - Richer cliffs and underside.
 
-**L3. Buildings and props, sculpted** (new sculpt modules and their export under `tools/art/`; a loader for them in the client; `building_kit.gd` and `realm_kit.gd` to place them).
+**L3. Buildings and props, sculpted** (new sculpt modules and their export in `tools/art/world/`; the finished models in `client/art/world/`; a loader, `client/world/world_model.gd`; `building_kit.gd` and `realm_kit.gd` to place them).
 
 This is the largest change of the second revision (D14).
 
 - **Each building and prop is sculpted in code**, the way the characters are: shaped as clay, with thick rounded edges, uneven planks and stones, chips and dents, and parts that overlap and lean. The sculpt is turned into a model at export time.
 - **Each is painted, material by material.** Stone, timber, metal, cloth, thatch and gold each get their own painted surface, with lighter worn edges and darker joints. The look rules allow hand-painted textures and nothing photographic (§21.2). A relief texture carries the fine detail the triangles cannot.
 - **Each carries its own soft light.** Deep shade where parts meet and under overhangs, and a warm tint from the ground, worked out at export and stored in the model's texture.
-- **Each level is a clear step up**: new materials, more parts, more gold. A stronger silhouette for each of the 17 kinds.
+- **Each look is a clear step up**: new materials, more parts, more gold. A stronger silhouette for each of the 17 kinds. The kit has four looks per kind, at levels 1, 4, 7 and 10 (`LOOKS` in `building_kit.gd`), so the full set is 68 building models.
+- **Two detail levels**, as the kit has: `FULL` for the heist and `MID` for the home camera.
+- **Realm and school colours.** Today a building takes its wall, roof, stone and trim colours from the realm and its trims from the school. The hero piece tries one neutral bake with a mask texture that the game tints, against a full-colour bake per realm, and the overseer picks from the pictures ([`hero-piece.md`](hero-piece.md), question 1).
+- **Starting budgets per model** (D13), adjusted by the overseer from the hero piece's numbers: a building at most about 1,800 triangles at `FULL` and about 700 at `MID`; a prop at most about 400; one 512 × 512 paint and one mask per look; a relief texture only on the largest pieces; about 25 MB for all building and prop models together.
 - **The game loads finished models.** It no longer assembles buildings from plain shapes. Until a kind's sculpt exists, its assembled version stays in place.
 - **The owner's design files are not edited.** The new sculpt modules live in a folder of their own, not in `art/design/`. They may read the characters' kit; they change nothing in it.
 - **The hero piece comes first** (phase 1, task H). It tests whether this route reaches the bar before the route is spread.
@@ -366,7 +399,7 @@ A phase's building tasks start when the phase before has met its exit, with two 
 
 Done: the mask tool ([`mask.md`](mask.md)), the baseline ([`baseline.md`](baseline.md)), the find-it test ([`find-it.md`](find-it.md)), the data spec ([`data-spec.md`](data-spec.md)), the style frames ([`style-frames.md`](style-frames.md)), and the owner's pick ("Today").
 
-Open: **the owner's phone trial** (3D0-OW-phone-trial). It now matters more than before, because it decides how much the phone can carry (D4, D12, D13). The lead names two builds for it when phase 1's shadow task has merged: one on today's renderer and one on the Mobile renderer, both with shadows. The owner reports frame rate, heat, and which looks better.
+Open: **the owner's phone trial** (3D0-OW-phone-trial). It measures how much the phone can carry. The renderer is decided (D4: today's), so the lead names **one** build for it when phase 1's shadow task has merged, and one more at the end of the slice. The owner reports frame rate and heat. If the phone does not hold the frame rate, the overseer lowers the budgets of L3 from those numbers.
 
 **Exit:** the phone trial is done.
 
@@ -374,32 +407,32 @@ Open: **the owner's phone trial** (3D0-OW-phone-trial). It now matters more than
 
 One realm, the one the heist shots use, brought to the full bar in two views: its heist at today's camera, and the same realm at home. The replay and result screens share the heist's view and follow it.
 
-**First tasks, in order.** The lead seeds them from this table. Task H starts at once and runs beside tasks 1 to 3, in its own files. Tasks 2 and 3 come before the rest because they lift every later picture. From task 4 on, up to four run at once, each in its own files.
+**First tasks, in order.** The lead seeded them in its cycle 223, under its own task names. [`phase1-tasks.md`](phase1-tasks.md) writes this table out as task cards under those names, with their scoring lines and their done-when. Where a seeded card differs, the card in `phase1-tasks.md` wins. Task H starts at once and runs beside tasks 1 to 3, in its own files. Tasks 2 and 3 come before the rest because they lift every later picture. From task 4 on, up to four run at once, each in its own files.
 
 | # | Task | What the owner will see | Hours (estimate) | Tier (order 7; the lead decides) |
 |---|---|---|---|---|
 | 1 | **The audit set.** A script that renders the fixed audit pictures (section 8); day 0 rendered and stored before any art task merges | Day 0's pictures, to compare everything against | 4 | Sonnet 5.5 medium |
-| H | **The hero piece** (L3). The vault and the patch of ground round it, sculpted, painted and lit as far as the route can go, and loaded into the game. Shown at the close zoom and at the play camera, with toon shading and with soft shading (D16) | One building at the bar, or the proof that this route does not reach it | 16 | Opus 5.5 high (it spans `tools/` and `client/`) |
+| H | **The hero piece** (L3). The vault and the patch of ground round it, sculpted, painted and lit as far as the route can go, and loaded into the game. Shown at the close zoom and at the play camera, shaded softly with no ink outline (D16). The brief is [`hero-piece.md`](hero-piece.md) | One building at the bar, or the proof that this route does not reach it | 16 | Opus 5.5 high (it spans `tools/` and `client/`) |
 | 2 | **Shadows that show** (L1). Find the cause, fix it, or draw them another way | Every building, tree and figure casts a shadow | 10 | Opus 5.5 medium; high if it stalls |
-| 3 | **Colour, form and light** (L1). The colour fix, the light rig, the tone curve, lit windows, the stop-gap shade on the kit; glow shown with and without (D12); soft shading shown beside toon shading (D16) | Rich colour, depth in every shape, a mood per hour | 14 | Opus 5.5 medium |
+| 3 | **Colour, form and light** (L1). The colour fix, the light rig, the tone curve, lit windows, the stop-gap shade on the kit; glow drawn with light cards, no full-screen pass (D12); soft shading with no ink outline on buildings, props and ground (D16) | Rich colour, depth in every shape, a mood per hour | 14 | Opus 5.5 medium |
 | 4 | **Ground with form** (L2) | Paths, a plaza, banks, a shore, painted ground, every object sitting in the ground, quiet play tiles | 18 | Opus 5.5 medium |
 | 5 | **Buildings to the bar** (L3): the slice's other building kinds, sculpted by the route the hero piece proved | Buildings that look made, each material told at a glance | 26 | Opus 5.5 high (it spans `tools/` and `client/`) |
 | 6 | **Props and composition** (L4): the slice's props, trees and rocks sculpted; the realm composed; its edge dressed | A village, not a lawn | 16 | Opus 5.5 medium |
 | 7 | **Characters in the scene** (L5), and the sneak clip for the slice's cast (L6) | Figures that stand out, stand on the ground and sneak | 14 | Opus 5.5 high (it spans `tools/` and `client/`) |
 | 8 | **Life and effects** (L7) | Wind, water, smoke, cloud shadows, buildings that work; an effect for each event | 16 | Opus 5.5 medium |
 | 9 | **A clear screen** (L8): slimmer panels, edge markers, the marker rules; text at 200% and high contrast re-checked | More world, less panel | 10 | Opus 5.5 medium |
-| 10 | **The slice, assembled.** The budget made to hold (a simpler figure at distance, outlines only where they read), the board of before and after with each layer's rating against the bar, the phone builds | The whole slice, before and after, on a phone | 6 | Opus 5.5 medium |
+| 10 | **The slice, assembled.** The budget made to hold (a simpler figure at distance, outlines only where they read), the board of before and after with each layer's score on the scoring sheet, the phone build | The whole slice, before and after, on a phone | 6 | Opus 5.5 medium |
 | | **Total** | | **150** | |
 
-**The hero piece decides the route.** When task H is done, the overseer shows its pictures to the owner in the chat, without waiting for the daily report.
+**The hero piece decides the route.** When task H is done, the overseer scores its pictures with the scoring sheet (lines 1 to 7), writes the route decision here and in section 12, and shows the pictures to the owner in the chat the same day, without waiting for the daily report. The owner's word overrules the overseer's score.
 
-- **The owner says it is at the bar, or near it:** tasks 5 and 6 follow the same route.
-- **The owner says it is not:** tasks 5 and 6 do not start. The overseer puts other routes to the owner (D18) and the owner picks. Tasks 2 to 4 and 7 to 9 go on meanwhile, since every route needs them.
-- **The owner says nothing yet:** task 5 may start on the same route, and its first building is shown the same way.
+- **Near or at the bar (14 of 20 or more, no line at 0):** tasks 5 and 6 follow the same route, inside the budgets the overseer sets from the hero piece's numbers.
+- **Below the bar:** tasks 5 and 6 do not start. The overseer says what is missing. If one more round on the same route can fix it, the hero piece gets that round (at most 8 hours). If not, the overseer tries the free route first: the same sculpts, lit and rendered by an offline tool (D18, route a). A route that costs money, or a lower bar, is put to the owner, who alone decides it. Tasks 2 to 4 and 7 to 9 go on meanwhile, since every route needs them.
+- **Until the overseer has written the decision:** task 5 does not start. The overseer writes it within one day of the hero piece's hand-off.
 
 Task H also measures how many hours one sculpted building takes. Phase 2's hours are corrected from that figure, and the correction is recorded in section 10.
 
-**Exit:** F1 to F7, F9 to F11 and F13 pass on the slice; Q1, Q3 to Q6, Q11 and Q14 pass; every layer is rated "near" or "at" the bar (section 8); the owner has seen the slice in the daily audit and on a phone, and says it is the bar (D15). If the owner says it is not, the work stays in the slice and the overseer revises the plan from what the owner said.
+**Exit:** F1 to F7 and F9 to F11 pass on the slice; Q1, Q3 to Q6, Q11 and Q14 pass; every layer is rated "near" or "at" the bar on the scoring sheet (section 8); the overseer has scored the slice, decided that it is the bar (D15), recorded that in `owner-audit.md` and shown the owner. F13 passes when the owner has run the phone build; until then the spread starts on the budgets as they stand. If the owner says the slice is not the bar, the work stays in the slice and the overseer revises the plan from what the owner said.
 
 ### Phase 2. The six realms (about 250 hours)
 
@@ -407,7 +440,7 @@ The slice's finish in Crystalline, Emberreach, Lanternvale, Skyfield, Tidehold a
 
 | Piece | Hours (estimate) |
 |---|---|
-| The 17 building kinds and their four levels, sculpted to the slice's bar (about 7 hours a kind; the slice's kinds gain their other levels here) | 120 |
+| The 17 building kinds at their four looks by level (68 models), sculpted to the slice's bar (about 7 hours a kind; the slice's kinds gain their other levels here) | 120 |
 | The terrain features and props, about 39, sculpted | 40 |
 | Five realms' ground, palette, light rig, signature, composition and dressed edge (about 14 hours each) | 70 |
 | The realms' boards, ratings against the bar, budgets and re-checks | 20 |
@@ -461,6 +494,13 @@ Shared files have one holder at a time, and the lead orders the tasks so: `toon_
 
 About 50 tasks in all (estimate): eleven in the slice, and tasks of 6 to 26 hours after it.
 
+**How the plan reaches each agent.**
+
+- **Every art builder** reads, before it starts: [`reference/README.md`](reference/README.md) (the bar and the scoring sheet), sections 4, 5, 6, 7 and 8 of this plan, and its task card. In phase 1 the cards are in [`phase1-tasks.md`](phase1-tasks.md); task H also has [`hero-piece.md`](hero-piece.md).
+- **The verifier** reads the reference and sections 4 and 8, runs the blind comparison, and scores the task's lines on the scoring sheet without reading the builder's score.
+- **The lead** seeded phase 1 in its cycle 223, before the cards were on main. At its next cycle it brings each seeded task's `done_when` in line with its card in `phase1-tasks.md`, puts the reading list above and the "Rules for every art task" in each art builder's launch prompt, and tells the builders already running to read them. It does not change a card's done-when without asking the overseer in `docs/progress/requests.md`. While phase 1 runs it reads sections 6 and 12 at the start of each cycle, because the overseer writes its decisions there.
+- **The overseer** writes each decision in section 12 on the day it is made, and writes the cards for each later phase before that phase opens.
+
 ## 8. How it is checked
 
 ### The audit set
@@ -482,18 +522,18 @@ Short clips (two to four seconds) join the set when motion work starts: a sneak,
 
 ### The visible-jump test (at every merge of an art task)
 
-1. **The builder looks.** An art task is done by rendering, looking at the picture beside its reference, and revising, at least three rounds. The rounds' pictures are kept in the task's folder under `docs/art/3d-quality/audit/`. A builder that changes code and never looks at the result has not done the task.
+1. **The builder looks.** An art task is done by rendering, scoring the picture with the scoring sheet of [`reference/README.md`](reference/README.md) on the task's lines, writing what is missing, and revising, at least three rounds. The rounds' pictures are kept in the task's folder under `docs/art/3d-quality/audit/`. A builder that changes code and never looks at the result has not done the task.
 2. **Before and after.** The task ships the audit pictures its work touches, rendered before (from main where it started) and after, at the same settings.
 3. **The blind comparison.** The lead's verifier (Opus 5.5 at effort high, order 7) is given each pair unlabelled and in random order. For each it says which is better, names what differs, and rates the gain: none, slight, clear or large.
 4. **The rule.** The task merges only if the verifier picks the "after" in every pair the task meant to change, rates the gain "clear" or "large" on the task's main picture, and finds no picture worse. A "slight" goes back to the builder with what is missing.
 5. **The numbers.** The mask tool's figures (Q1, Q3 to Q6, Q11, Q12) and the `budget:` line must not get worse.
-6. **The rating against the bar.** The verifier also rates the task's main picture against section 4's reference, for the layer the task owns: far below, below, near, or at the bar. It says what is still missing. The rating is recorded with the task and shown in the daily audit. It does not block a merge on its own: a task that takes a layer from "far below" to "below" with a clear gain still merges. It blocks the slice's exit, where every layer must be "near" or "at".
+6. **The rating against the bar.** The verifier also rates the task's main picture with the scoring sheet of [`reference/README.md`](reference/README.md), on the lines the task's layer owns, without reading the builder's score: far below, below, near, or at the bar. It says what is still missing. The rating is recorded with the task and shown in the daily audit. It does not block a merge on its own: a task that takes a layer from "far below" to "below" with a clear gain still merges. It blocks the slice's exit, where every layer must be "near" or "at".
 
 Tasks that change no picture (tools, data, performance) skip steps 1 to 4 and 6. They may take at most 20% of a phase's hours.
 
-The first plan said "no automated judge of looks", because the interface programme's judge missed its target on all eight qualities when asked to score a screen. This test asks an easier question: of two pictures of the same view, which is better, and by how much. It is a filter that stops small changes from merging as if they were large ones. It is not the bar. The bar is the owner's eye.
+The first plan said "no automated judge of looks", because the interface programme's judge missed its target on all eight qualities when asked to score a screen. This test asks an easier question: of two pictures of the same view, which is better, and by how much. It is a filter that stops small changes from merging as if they were large ones. It is not the bar. The bar is the owner's pictures, as the reference describes them, and the owner's eye.
 
-The rating in step 6 is rougher still. The verifier rates from the written table of section 4, and from the owner's own pictures once they are sent (D17). It can say that a flat box is far below the bar. It cannot be trusted to tell "near" from "at". That call is the owner's.
+The rating in step 6 is rougher still. The scoring sheet tells a flat box from a made object. It does not prove that a picture is as good as the owner's pictures. So the overseer scores the hero piece and the slice itself, decides, and shows the owner. The owner's word overrules every score.
 
 ### The owner's daily audit
 
@@ -501,8 +541,8 @@ Set out in [`owner-audit.md`](owner-audit.md). Once a day the overseer shows the
 
 - **"Better", with or without notes:** the work goes on; notes become tasks or change targets.
 - **"Not better" or "barely":** the overseer says the same day what will change. The next day's work is aimed at that.
-- **Two such verdicts in a row:** the approach changes, not only the tasks. The lead starts no new task of the kind judged; the overseer puts a different route to the owner with pictures (for example the routes of D18, the other renderer, a different composition) and the owner picks.
-- **No verdict that day:** the work goes on inside the current phase. It does not pass a phase's exit without the owner's words.
+- **Two such verdicts in a row:** the approach changes, not only the tasks. The lead starts no new task of the kind judged. The overseer picks a different route (for example route (a) of D18, or a different composition), shows it to the owner with pictures, and goes on with it. A route that costs money, or a lower bar, is the owner's to decide.
+- **No verdict that day:** the work goes on. A phase's exit is decided by the overseer with the scoring sheet, recorded in `owner-audit.md` and shown to the owner. It does not wait for the owner's words; a later "not better" from the owner reopens it.
 
 ### The checks that stay
 
@@ -555,7 +595,7 @@ The new fields are additions to one dictionary in `client/ext/src/lib.rs`. They 
 
 **Kept.**
 
-- The look rules of §21.1 to §21.3: picture-book dioramas in a violet sky, chunky toy-like shapes, silhouette first, violet-tinted shadows, hand-painted textures and nothing photographic. The four-step toon ramp and the ink outlines stay unless the owner picks otherwise (D16).
+- The look rules of §21.1 to §21.3: picture-book dioramas in a violet sky, chunky toy-like shapes, silhouette first, violet-tinted shadows, hand-painted textures and nothing photographic. Buildings, props and ground are shaded softly with no ink outline (D16, decided 1 December). The four-step toon ramp and the thin outline stay on the figures until task 7 decides.
 - Everything is made in code. The sculpted buildings and props are code, as the characters are.
 - Ruleborn's own world. The bar is a level of finish. Nothing of Clash of Clans is copied.
 - The heist camera at 15 tiles, and figures at their true size (D3).
@@ -563,63 +603,63 @@ The new fields are additions to one dictionary in `client/ext/src/lib.rs`. They 
 - Each track stays in its files. Nothing merges without the full checks.
 - The owner's orders in `CLAUDE.md`: the stop switch, the cap of four builders, the models and efforts of order 7, the skills of order 8.
 
-**Put to the owner, each on a picture or a phone measurement, never changed silently.**
+**Decided by the overseer on 1 December 2026, as the owner told it to. None is changed silently, and the owner's verdict overrules each.**
 
-- "Never full-screen post-processing on the phone" (§21.2), for glow only (D12).
-- The triangle budgets of §21.3 (D13).
-- The Compatibility renderer (D4).
-- The four-step toon ramp and the ink outlines, against soft painted shading (D16).
-- Any route that is not made in code: bought models, a model-generation service, a human artist (D18, asked only if the hero piece falls short).
+- "Never full-screen post-processing on the phone" (§21.2) is kept. Glow is drawn with light cards and bright paint (D12).
+- The triangle and draw-call budgets of §21.3 are kept (D13).
+- The Compatibility renderer is kept (D4).
+- The four-step toon ramp and the ink outlines of §21.2 give way to soft painted shading on buildings, props and ground (D16). This is the one look rule that changes.
+- **Still the owner's alone:** any route that costs money (bought models, a model-generation service, a human artist) and any lowering of the bar (D18).
 
 ## 12. The owner's decisions
 
 | # | Decision | State | Default if not decided |
 |---|---|---|---|
-| D1 | Approve the plan and its size | Approved 25 November; revised twice on 1 December under order 9. The second revision raises the size from about 470 to about 680 hours | The owner changes anything through the daily audit, and can cap the hours |
+| D1 | Approve the plan and its size | Approved 25 November; revised twice on 1 December under order 9, and adjusted a third time the same day (the overseer decides; the owner's pictures). The second revision raises the size from about 470 to about 680 hours | The owner changes anything through the daily audit, and can cap the hours |
 | D2 | The definition of done | **Changed by the owner's words of 1 December:** the 3D is at Clash of Clans level of finish (section 4, F1 to F13) and plays easily (Q1 to Q14), judged by the owner once a day | Adopted |
 | D3 | Draw crew and guards larger, or bring the camera closer | **Decided 1 Dec 2026: no.** The owner picked "Today": true-size figures, 15-tile camera (`style-frames.md`; `CLAUDE.md` order 9) | |
-| D4 | The renderer: today's (Compatibility) or Mobile | Open; on the phone trial's two builds | Stay on today's. Shadows must show either way (F1) |
+| D4 | The renderer: today's (Compatibility) or Mobile | **Decided by the overseer, 1 December: today's.** The sun's shadow map gets at most 3 hours in task 2; if it does not show, shadows are drawn as soft dark flat pieces, and sculpted models carry their own. The phone trial gets one build | Shadows must show either way (F1) |
 | D5 | Hand the screen more of what the simulation computes | Adopted; frozen in `data-spec.md` | |
 | D6 | The detection spec (`docs/design/spec/detection.md`) as what the screen must show | Treated as the target | |
 | D7 | The builder cap | Four (order 3) | |
 | D8 | Models and efforts | Order 7; the verifier is always Opus 5.5 at effort high | |
 | D9 | The parked work: the BT track, icon batches 3 and 4 | Stays parked | |
-| D10 | The owner's time | A few minutes a day for the audit; the phone trial; a short play session at the end of phases 1, 4 and 6 | Without a verdict the work stays inside its phase |
+| D10 | The owner's time | A few minutes a day for the audit; the phone trial; a short play session at the end of phases 1, 4 and 6 | Without a verdict the work goes on, and the overseer decides a phase's exit; a later "not better" reopens it |
 | D11 | Move and slim the heist's panels | Allowed: layout only, the kit's components unchanged | |
-| D12 | Glow (soft light round windows, lamps and effects) on the phone, against the rule "never full-screen post-processing on the phone" | Open; shown with and without in the slice | Off, unless the owner says yes and the phone holds the frame rate |
-| D13 | The triangle and draw-call budgets | Open; the slice reports what the bar costs, the phone trial what the phone carries | Today's budgets hold; the room comes from simpler far figures and fewer outlines |
+| D12 | Glow (soft light round windows, lamps and effects) on the phone, against the rule "never full-screen post-processing on the phone" | **Decided by the overseer, 1 December: no full-screen pass.** Glow is drawn with light cards and bright paint | The rule of §21.2 holds |
+| D13 | The triangle and draw-call budgets | **Decided by the overseer, 1 December: the budgets of §21.3 hold.** Each model has a starting budget (section 5, L3). The overseer adjusts it from the hero piece's numbers, and lowers it if the phone trial shows the phone does not hold | The room comes from simpler far figures and fewer outlines |
 | D14 | Buildings and props sculpted, painted and lit in advance as the characters are, or assembled from plain shapes | **Changed by the owner's bar (1 Dec 2026):** sculpted. Assembled shapes cannot reach Clash of Clans level. The hero piece tests the route first | Sculpted |
-| D15 | The slice is the bar | Open; at the end of phase 1 | No spread to the other realms without the owner's word |
-| D16 | Shading: the four-step toon ramp with ink outlines (§21.2), or soft painted shading as Clash of Clans uses | Open; shown both ways on the hero piece and in task 3 | The toon ramp and outlines stay |
-| D17 | The owner's own pictures of the bar | Open; the owner may send three to five pictures in the chat at any time. They are kept in `docs/art/3d-quality/reference/` for the builders and the verifier to look at. Nothing is copied from them | Section 4's written table stands in for them |
-| D18 | Another route, if the hero piece falls short of the bar | Asked only then. The routes: (a) the same sculpts, lit and rendered by an offline tool such as Blender (not installed here, not tried); (b) a model-generation service (it needs an account, a key and money; licence and consistency not checked); (c) models bought, or made by a human 3D artist, for the hero buildings (money; it ends "everything made in code"); (d) a lower bar | No route is taken without the owner's word |
+| D15 | The slice is the bar | **The overseer decides, at the end of phase 1,** with the scoring sheet on all ten lines; it shows the owner the same day | The owner's word overrules. A "not better" on the slice stops the spread |
+| D16 | Shading: the four-step toon ramp with ink outlines (§21.2), or soft painted shading as the owner's pictures show | **Decided by the overseer, 1 December: soft painted shading, no ink outline, on buildings, props and ground.** Whether figures keep their thin outline is decided by the overseer in task 7, on one picture with both | Figures keep the outline until then |
+| D17 | The owner's own pictures of the bar | **Answered, 1 December:** the owner sent five pictures ("Here are the images to help"). They are not committed, because this repository is public and they show another company's game. [`reference/README.md`](reference/README.md) says what they show. Nothing is copied from them | The overseer adds the pictures only if the owner says so |
+| D18 | Another route, if the hero piece falls short of the bar | **The overseer decides after the hero piece.** The routes: (a) the same sculpts, lit and rendered by an offline tool such as Blender (free; not installed here, not tried); (b) a model-generation service (it needs an account, a key and money; licence and consistency not checked); (c) models bought, or made by a human 3D artist, for the hero buildings (money; it ends "everything made in code"); (d) a lower bar. The overseer tries (a) first | Routes (b) and (c), and (d), are the owner's alone: no money is spent and the bar is not lowered without the owner's word |
 
 ## 13. Risks
 
 | Risk | What the plan does |
 |---|---|
 | The work still improves each thing only a little | The visible-jump test stops a small change from merging; the daily audit shows the owner within a day; two "not better" verdicts change the approach |
-| Shadows cannot be made to show on today's renderer | A shadow pass of our own, or the Mobile renderer on the phone trial's evidence (D4). F1 is not dropped |
-| Models sculpted in code by agents cannot reach Clash of Clans level | Nobody knows yet. The hero piece shows it within about 16 hours of work, before the route is spread. If it falls short, D18 puts other routes to the owner |
-| The verifier cannot judge "Clash of Clans level" | Its rating is an aid, not the bar. The owner's own pictures (D17) sharpen it. The owner judges the hero piece and the slice |
-| Sculpted, textured models cost more triangles, memory and draw calls than plain shapes | Shared texture sheets and instancing; simpler models at distance; D13 on the phone trial's numbers |
-| The world's finish outruns the characters', or their toon look clashes with it | D16 is decided on one picture with both in it; phase 5 has a finish pass |
+| Shadows cannot be made to show on today's renderer | Task 2 draws them instead: soft dark flat pieces under each object, and the sculpted models carry their own (D4). F1 is not dropped |
+| Models sculpted in code by agents cannot reach Clash of Clans level | Nobody knows yet. The hero piece shows it within about 16 hours of work, before the route is spread. If it falls short, the overseer tries the free route (a) of D18; money or a lower bar goes to the owner |
+| The verifier cannot judge "Clash of Clans level" | Its rating is an aid, not the bar. The scoring sheet written from the owner's pictures (D17) sharpens it. The overseer scores the hero piece and the slice, and the owner's word overrules |
+| Sculpted, textured models cost more triangles, memory and draw calls than plain shapes | Shared texture sheets and instancing; simpler models at distance; a budget per model (D13), lowered if the phone trial says so |
+| The world's finish outruns the characters', or their toon look clashes with it | Task 7 shows the figures with and without their outline on the softly shaded world, and the overseer picks (D16); phase 5 has a finish pass |
 | A builder cannot judge its own picture | Three rounds of render-and-look against section 4's reference are part of the task; the blind comparison and the owner's eye sit after it |
-| The pictures here come from a software renderer, and a phone may look different | Phone builds at the shadow task and at the end of the slice; the owner's trial compares them |
+| The pictures here come from a software renderer, and a phone may look different | A phone build at the shadow task and one at the end of the slice; the owner's trial reports on them |
 | Richer art breaks the budgets | Nearly half the heist's triangles are figures 80 pixels tall, and a third of the drawing is outlines: both are cut first. Then D13 on phone numbers |
 | Denser ground makes the heist harder to read | Q3, Q5 and the find-it test run on every candidate; walkable tiles stay quiet |
 | The hours overrun | The expected range is stated; the hero piece measures the real rate; the slice proves the bar before the larger spend; the owner can cap the hours |
-| The owner has no time on a given day | The work stays inside its phase and does not pass an exit |
+| The owner has no time on a given day | The work goes on. The overseer decides the exit and records it; the owner's later verdict can reopen it |
 | Moving the panels breaks interface checks | Layout only; text at 200% and high contrast re-checked on every candidate |
 
 ## 14. What was not checked
 
 - **Why the shadows do not show.** The code that should draw them was read and the baseline gives two leads (section 3); the cause was not found. It is the slice's task 2.
 - **The frame time on a real phone.** It needs a device and the owner's trial.
-- **Whether today's renderer can draw glow on the phone at speed.** To be tried in the slice.
+- **Whether light cards give enough glow.** No full-screen glow is used (D12). Task 3 shows what light cards and bright paint give.
 - **Whether sculpting in code reaches Clash of Clans level.** Not known. The characters show the route makes good models; no building has been made by it. The hero piece is the test.
 - **How long the sculpted route takes for a building.** The hero piece measures it. Phase 2's 120 hours for buildings rest on a guess of about 7 hours a kind.
-- **Clash of Clans itself.** No picture of it was looked at for this revision. Section 4's table is written from knowledge of the game. How its art is made is stated only as far as is publicly known.
+- **Clash of Clans itself.** The overseer looked at the five pictures the owner sent on 1 December, and at no others. How its art is made is stated only as far as is publicly known.
 - **The other routes of D18.** None was tried. Blender is not installed in this session's container.
 - **Other realms.** The stills here are from one realm. Phase 0's baseline measured the rest; nobody has judged their finish.
 - **The hours.** They are estimates. The backlog records no hours actually spent.
