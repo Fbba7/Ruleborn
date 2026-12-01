@@ -8,7 +8,7 @@
   "task_state": "in_progress",
   "claimed_at": "2026-12-01T20:25:00Z",
   "lease_until": "2026-12-01T23:25:00Z",
-  "updated_at": "2026-12-01T21:08:00Z",
+  "updated_at": "2026-12-01T21:15:00Z",
   "expected_next_update_by": "2026-12-01T21:53:00Z",
   "long_run": null,
   "progress_marker": {
@@ -35,5 +35,6 @@
     "client/tests/stealth_tests.gd",
     "client/tests/stealth_shots_tests.gd",
     "and their .uid files"
-  ]
+  ],
+  "next_update_by": "2026-12-01T22:00:00Z"
 }
