@@ -1,8 +1,8 @@
 # GR1 ground: progress
 
 - Status: Working. 3D1-GR1-ground (phase 1, task 4, layer L2), Opus 5.5 at effort medium.
-- Progress: ground with form in place (terraces, shore, worn patches, patches of tone, clumped grass, darker rim); 9 of 9 ground tests green; four render rounds.
-- Next: rim rocks, foam at the waterfall pools; then wait for 3D1-LL1-shadows and 3D1-LL1-light on main, merge main, retune, re-render.
+- Progress: ground with form in place (terraces, shore, worn patches, patches of tone, clumped grass, darker rim); 11 of 11 ground tests green; six render rounds.
+- Next: the plaza (open), the far terraces' read; then wait for 3D1-LL1-shadows and 3D1-LL1-light on main, merge main, retune, re-render.
 - Blocked by: merge waits on 3D1-LL1-shadows and 3D1-LL1-light (the card's rule).
 - Owner decision needed: none.
 
@@ -17,7 +17,8 @@
 | Soft dark ring where objects meet the grass | done | `paint()` contact ring |
 | Faint tile grid | already on main | `kit_ground.gdshader` seam |
 | Flowers in drifts at the edges | done, tested | test 9; `LookFlora.drifts()` (same bush count) |
-| Rim rocks, foam | open | |
+| Boulders breaking the rim | done, tested | test 10; `IslandBuilder.rim_rocks()` |
+| Foam where the falls leave their pools | done, tested | test 11; `IslandBuilder._churn()` |
 | Paths and plaza | on main already (paths); plaza open | |
 
 ## Rounds
@@ -29,16 +30,18 @@ Pictures in `docs/art/3d-quality/audit/ground/roundN/`, same settings as the bef
 - Round 2: lighter still (#96B47A) with a lighter middle. Q3 rose (see "Tried and failed").
 - Round 3: grass back near main's luma (#8AA272), only the grid's outer row darkened. heist_play Q3 back within tolerance; heist_dusk better than main.
 - Round 4: a little more green at the same luma (#86A46C), less gray-olive.
+- Round 5 (not kept): flowering bushes in drifts at the edges; a boulder leading each rim cluster. The boulders read as flat reddish plates in the dirt colour.
+- Round 6: the boulders grayer stone, a little smaller and sunk deeper; white water churning where each fall leaves its pool (blobs in the water shader's foam band: at UV.x 0 it paints the bank's wall, sandy, as a first try showed).
 
-Mask figures against main (`audit.py compare before round4`; the first number is main's):
+Mask figures against main (`audit.py compare before round6`; the first number is main's):
 heist_play, heist_world, heist_dusk and realm_home have no Q3 regression. **heist_close c2 (the fox) is 0.153 on main and 0.185 to 0.197 on mine (two renders of the same code differ by 0.012, so this figure's Q3 is noisy run to run), over the 0.03 tolerance.** The cause is local: a light grass patch lands behind the fox's head where main had darker grass. It moves with patch placement and with light; the retune after LL1's light is on main must close it before ready.
 
-Budget, all no worse than main: heist 84107 triangles at 70 draw calls (main 84602, 70); heist_close 75921 at 71 (main 76416, 71); heist_dusk 84155 (main 84650); realm_home 27915 at 74 (main 29207, 74).
+Budget, all no worse than main (round 6): heist 84427 triangles at 70 draw calls (main 84602, 70); heist_close 76241 at 71 (main 76416, 71); heist_dusk 84475 (main 84650); realm_home 28171 at 74 (main 29207, 74).
 
 ## Score (scoring sheet, my own reading; the verifier scores blind)
 
 - Line 3, grounding: 2 of 5. Worn patches and contact rings ground buildings and props; figures still rely on their rings.
-- Line 8, ground: 2 of 5. Tone patches and terraces give form; rim rocks and foam are still missing, and the far terraces read faintly at today's camera.
+- Line 8, ground: 2 of 5. Tone patches and terraces give form; boulders break the rim and foam marks the falls; the plaza is missing and the far terraces read faintly at today's camera.
 
 ## Tried and failed
 
