@@ -7309,3 +7309,172 @@ fn sim_13_moving_the_vault_onto_a_guard_hidden_in_tall_grass_takes_the_grass_too
     assert_eq!(island.tile(spot.0, spot.1).and_then(|t| t.feature), None, "and the grass with it");
     assert!(island.check().is_empty(), "the Vault on bare ground: {:?}", island.check());
 }
+
+// 3D3-DT1-sight (docs/art/3d-quality/data-spec.md, section 5): the zones and
+// cover flags the client draws are the simulation's own rules, per tile.
+
+/// Every tick of three heists, each world as it stands before its step: the
+/// planned heist, the example realm with a crew member walking into the
+/// south guard's sight, and a generated level-5 realm (the largest grid).
+fn sight_worlds() -> Vec<World> {
+    use crate::island::Island;
+    let mut out = Vec::new();
+    let mut run = |mut w: World, ticks: u32, walk: Option<(u32, i16, i16)>| {
+        while w.tick < ticks {
+            if let Some((at, x, y)) = walk {
+                if w.tick == at {
+                    assert!(w.give(0, Kind::MoveTo, x, y), "the walk");
+                }
+            }
+            out.push(w.clone());
+            w.step();
+        }
+    };
+    let p = planned();
+    run(World::from_heist(&p), p.ticks, None);
+    // The planned heist again, with a lantern post, a thicket, a bush and a
+    // dark patch about the first guard's post, for the cover flags.
+    let mut w = World::from_heist(&p);
+    let g = w.grid.tile_at(w.guards[0].at.x, w.guards[0].at.y).expect("a guard on the grid");
+    let (gx, gy) = w.grid.coords(g);
+    let near = |d: i32, n: u16| (gx as i32 + d).clamp(0, n as i32 - 1) as u16;
+    let (gw, gh) = (w.grid.width, w.grid.height);
+    w.grid.place(near(3, gw), gy, Feature::LanternPost);
+    w.grid.place(gx, near(3, gh), Feature::Thicket);
+    w.grid.place(near(-2, gw), gy, Feature::Bush);
+    for d in 1..4 {
+        w.grid.darken(near(-d, gw), near(-2, gh));
+    }
+    run(w, p.ticks, None);
+    for (island, walk) in [(Island::example(), (30, 2 * 256 + 128, 8 * 256 + 128)),
+                           (Island::generated(11, 5), (30, 7 * 256 + 128, 7 * 256 + 128))] {
+        let heist = Heist { seed: 7, island: island.digest(), rules: crate::rules_version(), ticks: crate::MIN_TICKS,
+                            crew: 3, era: None, manifest: None, commands: Vec::new(), checksums: Vec::new() };
+        let mut w = World::from_island(&island, &heist);
+        let (lx, ly) = island.landings()[0];
+        assert!(w.give(0, Kind::Land, lx as i16 * 256 + 128, ly as i16 * 256 + 128), "the landing");
+        run(w, heist.ticks, Some(walk));
+    }
+    out
+}
+
+#[test]
+fn sight_zones_less_the_corner_of_the_eye_are_the_drawn_cone() {
+    // Section 5: "The tiles with a non-zero zone and bit 2 clear must equal
+    // `seen_tiles(gi)`; a sim test asserts it."
+    let (mut zoned, mut corner, mut zone_kinds) = (0, 0, [false; 4]);
+    for w in sight_worlds() {
+        for gi in 0..w.guards.len() + 1 {
+            let zones = w.sight_zones(gi);
+            let seen = w.seen_tiles(gi);
+            if gi == w.guards.len() || !w.guards[gi].awake(w.tick) {
+                assert!(zones.is_empty(), "tick {}: guard {gi} out of range or asleep", w.tick);
+                continue;
+            }
+            assert_eq!(zones.len(), w.grid.len(), "tick {}: one byte a tile", w.tick);
+            for (t, &z) in zones.iter().enumerate() {
+                assert_eq!(z & !7, 0, "tick {} tile {t}: only bits 0 to 2", w.tick);
+                assert!(z & 3 != 0 || z == 0, "tick {} tile {t}: the corner of the eye without a zone", w.tick);
+                zone_kinds[(z & 3) as usize] = true;
+                corner += (z & 4 != 0) as usize;
+            }
+            let cone: Vec<u32> = (0..zones.len() as u32).filter(|&t| {
+                let z = zones[t as usize];
+                z & 3 != 0 && z & 4 == 0
+            }).collect();
+            assert_eq!(cone, seen, "tick {}: guard {gi}", w.tick);
+            zoned += cone.len();
+        }
+    }
+    assert!(zoned > 0 && corner > 0, "the heists show the cone ({zoned}) and the corner of the eye ({corner})");
+    assert_eq!(zone_kinds, [true; 4], "the heists show every zone");
+}
+
+#[test]
+fn a_crew_member_on_a_zoned_tile_is_noticed_and_off_one_is_not() {
+    // The zone tests in `sight_zones` are the ones `noticed` runs: a crew
+    // member standing on any tile is noticed there exactly when the tile has
+    // a zone, and the near zone fills fastest. Tiles that hide a crew member
+    // (tall grass, a bush, a thicket and the like) are left out: they are
+    // `cover`'s, not the zones'.
+    let mut checked = [0usize; 4];
+    for (n, w) in sight_worlds().into_iter().enumerate().filter(|(n, _)| n % 97 == 0) {
+        let Some(ri) = (0..w.raiders.len()).find(|&ri| w.raiders[ri].active()) else { continue };
+        for gi in 0..w.guards.len() {
+            let zones = w.sight_zones(gi);
+            let mut fill = [None::<i32>; 4];
+            for (t, &z) in zones.iter().enumerate() {
+                let tile = t as crate::grid::TileIndex;
+                if matches!(w.grid.feature(tile), Some(Feature::TallGrass | Feature::Bush))
+                    || w.grid.feature(tile).is_some_and(|f| f.hides_beyond().is_some())
+                {
+                    continue;
+                }
+                let mut moved = w.clone();
+                let (x, y) = moved.grid.centre(tile);
+                let r = &mut moved.raiders[ri];
+                r.at = Point { x, y };
+                r.route.clear();
+                r.along = 0;
+                r.prev_tile = None;
+                r.still_for = 0;
+                let got = moved.noticed(gi, ri);
+                assert_eq!(got.is_some(), z != 0, "world {n} guard {gi} tile {t}: zone byte {z}, noticed {got:?}");
+                let Some((per_tick, at)) = got else { continue };
+                assert_eq!(at, tile);
+                checked[(z & 3) as usize] += 1;
+                // In the cone, on plain lit ground, a zone fills at one rate.
+                if z & 4 == 0 && w.grid.feature(tile).is_none() && !w.unlit(tile) {
+                    fill[(z & 3) as usize].get_or_insert(per_tick);
+                }
+            }
+            if let (Some(near), Some(mid)) = (fill[1], fill[2]) {
+                assert!(near > mid, "world {n} guard {gi}: near fills {near}, mid {mid}");
+            }
+        }
+    }
+    assert!(checked[1] > 0 && checked[2] > 0, "near and mid tiles were stood on: {checked:?}");
+}
+
+#[test]
+fn cover_flags_are_the_lights_and_hides_of_each_tile_this_tick() {
+    // Section 5, `cover()`: bit 0 unlit and not lantern-lit, bit 1 lit by a
+    // lantern post, bit 2 tall grass or a bush, bit 3 a feature that hides
+    // anyone beyond some tiles.
+    let mut bits = [0usize; 4];
+    for w in sight_worlds().into_iter().step_by(13) {
+        let cover = w.cover_tiles();
+        assert_eq!(cover.len(), w.grid.len());
+        for (t, &c) in cover.iter().enumerate() {
+            let tile = t as crate::grid::TileIndex;
+            let lit = w.lantern_lit(tile);
+            let f = w.grid.feature(tile);
+            let want = (w.unlit(tile) && !lit) as u8
+                | (lit as u8) << 1
+                | (matches!(f, Some(Feature::TallGrass | Feature::Bush)) as u8) << 2
+                | (f.is_some_and(|f| f.hides_beyond().is_some()) as u8) << 3;
+            assert_eq!(c, want, "tick {} tile {t}", w.tick);
+            for (b, n) in bits.iter_mut().enumerate() {
+                *n += (c >> b & 1) as usize;
+            }
+        }
+    }
+    assert!(bits.iter().all(|&n| n > 0), "the heists show the dark, a lantern's light and both hides: {bits:?}");
+}
+
+#[test]
+fn a_guards_heard_tile_is_where_the_sound_came_from_this_tick() {
+    // Section 6, "A live key for guards that heard": `Guard::heard()` is the
+    // tile of the sound the guard heard this tick, which `phase_noise` sets.
+    let mut heard = 0;
+    for w in sight_worlds() {
+        for g in &w.guards {
+            assert_eq!(g.heard(), g.heard);
+            if let Some(t) = g.heard() {
+                assert!((t as usize) < w.grid.len(), "tick {}: a tile on the grid", w.tick);
+                heard += 1;
+            }
+        }
+    }
+    assert!(heard > 0, "a guard hears something in the heists");
+}
