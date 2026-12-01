@@ -217,8 +217,12 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxn3m3Rz8pJGp6C25DE` (cycle 236,
-1 December 2026 from about 16:39Z, started by the Opus 5.5 launcher).
+Latest lead cycle session: `session_01SNkKxrLMo9GJodBzMJ33s8` (cycle 238,
+1 December 2026 from about 18:39Z, started by the Opus 5.5 launcher).
+Cycle 237's was `session_01SNkKxof37w2o4uXN9TobjR` (1 December, from
+about 17:15Z).
+Cycle 236's was `session_01SNkKxn3m3Rz8pJGp6C25DE` (1 December, from
+about 16:39Z).
 Cycle 235's was `session_01SNkKxnMHzvnZNF9QT2T4xW` (1 December, from
 about 16:15Z).
 Cycle 234's was `session_01SNkKxp4BeUnDiWdvUBMKzz` (1 December, from
@@ -493,7 +497,8 @@ Agent sessions (on the repository at main, tagged `ruleborn:ui-wave` and
 
 | Agent | Session | Task | Branch | Created |
 |---|---|---|---|---|
-| DT1 | `session_01SNkKxpfpmdocjJs6vhZe7U` (Opus 5.5, effort high) | 3D3-DT1-sight (start, cycle 233: SC1's seat freed by 3D1-SC1-screen's merge at ecdaf351; LEAD-OV1's answer, DT1-sight takes the first seat no phase 1 art task waits for; Opus 5.5 high by order 7, it changes `sim/` and spans `sim/` and `client/`) | `claude/3d-sight` | 2026-12-01 15:51Z |
+| DT1 | `session_01SNkKxmwMpsZkUpcqco1gPn` (Opus 5.5, effort high) | 3D3-DT1-orders (start, cycle 237: 3D3-DT1-sight merged at a2aff30a; its dep merged, no phase 1 art task can start while LL1-shadows is on its resync; Opus 5.5 high by order 7, it changes `sim/` and spans `sim/` and `client/`) | `claude/3d-sight` | 2026-12-01 18:19Z |
+| DT1 | `session_01SNkKxpfpmdocjJs6vhZe7U` (Opus 5.5, effort high; idle, task merged at a2aff30a in cycle 237) | 3D3-DT1-sight (start, cycle 233: SC1's seat freed by 3D1-SC1-screen's merge at ecdaf351; LEAD-OV1's answer, DT1-sight takes the first seat no phase 1 art task waits for; Opus 5.5 high by order 7, it changes `sim/` and spans `sim/` and `client/`) | `claude/3d-sight` | 2026-12-01 15:51Z |
 | GR1 | `session_01SNkKxnxYJcEde7r7hCoTYv` (Opus 5.5, effort medium) | 3D1-GR1-ground (start, cycle 231: seat freed by the hero piece's merge at cec2fbe6; D19, no deps; Opus 5.5 medium by order 7, judgement on looks) | `claude/3d-ground` | 2026-12-01 12:04Z |
 | SC1 | `session_01SNkKxpcfmB6VgFvaWXP49M` (Opus 5.5, effort high; idle, task merged in cycle 233) | 3D1-SC1-screen (restart, cycle 231: the verifier sent it back at c5a5f4bf (realm_home not framed, 125 against 120 frame draw calls at heist sneak); resync, Opus 5.5 high by order 7; `realm_screen.gd` and `stage_view.gd` granted) | `claude/3d-screen` | 2026-12-01 10:58Z |
 | SC1 | `session_01SNkKxnQUjeXHQPH8YMvb3Y` (Opus 5.5, effort medium; idle, replaced in cycle 231) | 3D1-SC1-screen (start, cycle 225: OV-R2, the fourth seat starts at once; Opus 5.5 medium by order 7, judgement on looks) | `claude/3d-screen` | 2026-12-01 03:20Z |
@@ -1180,6 +1185,46 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
+- **Cycle 238**, 1 December 2026, from about 18:39Z (session
+  `session_01SNkKxrLMo9GJodBzMJ33s8`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 237: LL1
+  pushed resync 3 rounds 3 and 4 of 3D1-LL1-shadows (35b4016b, status at
+  69b4222f: worst Q3 rise +0.023, Emberreach 19 and dusk shadows tinted
+  and soft, home patches legible; next the blind picks, checks, review
+  and hand-off; `ready_sha` null); DT1 claimed 3D3-DT1-orders and pushed
+  its sim moves (55aa7d38: sound_reach, silent, route_for; 369 tests,
+  goldens unchanged; next the extension). GR1's session is idle, waiting
+  for LL1's two tasks, as planned. **Verify / merge:** nothing ready.
+  **Requests:** DT1-R3 granted (`sim/systems.json` in 3D3-DT1-orders'
+  exceptions); GR1-R2 granted (`client/world/look_shore.gd*` in
+  3D1-GR1-ground's files, excluded from LL1-light's and LL1-life's
+  `look_*.gd`). **Sessions:** none started; three builders (LL1, GR1,
+  DT1), the cap while the seven-day bar reads `allowed_warning` (GR1's
+  session shows it).
+- **Cycle 237**, 1 December 2026, from about 17:15Z (session
+  `session_01SNkKxof37w2o4uXN9TobjR`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). Two tasks were ready: LL1 at
+  ae7debc5 (3D1-LL1-shadows, resync 2) and DT1 at 015fac3c
+  (3D3-DT1-sight). The lead set the merge lock on the combined candidate
+  e7a2afed (its full checks passed at 18:02Z) and built one candidate
+  per task on main 1f989d45; two verifiers on Opus 5.5 at effort high
+  reviewed them. **3D1-LL1-shadows: sent back** (verdicts.md, 17:36Z):
+  points 1 and 4 met (the vault grounded through the patches, Q3 within
+  0.03), line 3 at 1.5/2, but emberreach at 19 still loses the blind
+  pick (the vault's disc navy beside maroon shade), heist_dusk's shadows
+  are near-black and hard, and home is not reliably chosen; the
+  verifier's pictures are in `audit/shadows/verifier-237/`. LL1
+  restarted on resync 3 (`session_01SNkKxotUFzi8RHqfMtEWq6`, Opus high).
+  **3D3-DT1-sight: merged at a2aff30a** (candidate 64cf59ac, full checks
+  PASS at 18:17Z, verifier MERGE: zones(), cover() and heard as the spec
+  says, one private helper, goldens unchanged, zones() 15.8 µs mean on
+  the largest island); DT1-R2 granted (`sim/systems.json`, the four new
+  test names). The spec's bit-2 rewording is noted to the overseer
+  (LEAD-OV5). **Sessions:** DT1 started on 3D3-DT1-orders
+  (`session_01SNkKxmwMpsZkUpcqco1gPn`, Opus high); three builders (LL1,
+  GR1, DT1), the cap while the bar reads allowed_warning. 3D3-SM1-stealth
+  is also startable but has no seat and no SM1 prompt in "The agents'
+  prompts" yet.
 - **Cycle 236**, 1 December 2026, from about 16:39Z (session
   `session_01SNkKxn3m3Rz8pJGp6C25DE`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). The changes since cycle 235: the
@@ -1192,37 +1237,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   sent-back ready at efd9e4e4); DT1's full checks on 015fac3c run (status
   `working`); GR1 waits for LL1's two tasks, so its passed
   `expected_next_update_by` (14:53Z) is a wait, not a stall.
-  **Verify / merge:** nothing ready. **Sessions:** none started; three
-  builders (LL1, GR1, DT1), the cap while the bar reads allowed_warning.
-- **Cycle 235**, 1 December 2026, from about 16:15Z (session
-  `session_01SNkKxnMHzvnZNF9QT2T4xW`, started by the Opus 5.5 launcher,
-  Opus 5.5 at effort medium by order 7). The changes since cycle 234: the
-  overseer added the audit's per-component reviews (5d4fad8f, CLAUDE.md
-  order 9) and OV-R5 (c4b455bf: the owner's verdict on R2, D21); LL1
-  merged main into `claude/3d-light` and pushed round 8 of its resync
-  (4e5a3cfe; session still working, status file still shows the old
-  ready at efd9e4e4); DT1 pushed 3D3-DT1-sight's build, review fixes and
-  handoff (4ed3562d) and runs its full checks on 015fac3c (status file
-  still `claimed`, so not ready). GR1 waits on LL1's two tasks.
-  **Verify / merge:** nothing ready. **Requests:** OV-R4 (missed by cycle
-  234) and OV-R5 done: 3D1-M1-slice's `done_when` taken from its card
-  (D21: the whole heist_play picture at least 16 of 20, no line at 0,
-  scored blind); 3D1-WM1-buildings carries the vault's 20 of 20 (OV-R4)
-  and D21; 3D1-KT1-props and 3D1-LL1-light carry D21; WM1's and LL1's
-  launch prompts and a standing note carry it; M74 (LL1) and M75 (GR1)
-  sent. **Sessions:** none started; three builders (LL1, GR1, DT1), the
-  cap while the bar reads allowed_warning.
-- **Cycle 234**, 1 December 2026, from about 15:50Z (session
-  `session_01SNkKxp4BeUnDiWdvUBMKzz`, started by the Opus 5.5 launcher,
-  Opus 5.5 at effort medium by order 7). Created while cycle 233 was
-  still closing: it waited for 233's push (7c09dec3, lock cleared) and
-  did not run alongside it. The changes since 233's saved heads:
-  GR1's full checks passed on fb141aa8 (4419c73e, 14:08Z); GR1 waits for
-  3D1-LL1-shadows and 3D1-LL1-light on main, so its passed
-  `expected_next_update_by` (14:53Z) is a wait, not a stall: no restart.
-  LL1 pushed resync 2 work (0a4e0765, 14:29Z); its session is working and
-  its status file still shows the sent-back ready at efd9e4e4, so nothing
-  is ready. The stray `claude/lead-candidate-233` is unchanged.
   **Verify / merge:** nothing ready. **Sessions:** none started; three
   builders (LL1, GR1, DT1), the cap while the bar reads allowed_warning.
 - **Restart, 25 November 2026** (the overseer). The owner restarted the
