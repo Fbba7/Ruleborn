@@ -116,7 +116,9 @@ func _materials(view: WorldView) -> void:
 		load("res://world/kit_toon.gdshader"), load("res://world/kit_clear.gdshader"),
 		load("res://world/kit_ground.gdshader"), load("res://world/creature.gdshader"),
 		load("res://world/creature_glass.gdshader"), load("res://world/creature_fur.gdshader"),
-		load("res://world/creature_blob.gdshader")]
+		load("res://world/creature_blob.gdshader"),
+		# The sculpted, painted models (3D1-WM1-hero-piece): soft shading, no ink (D16).
+		load("res://world/world_model.gdshader"), load("res://world/world_model_ground.gdshader")]
 	var inks := [load("res://world/outline.gdshader"), load("res://world/kit_outline.gdshader"),
 		load("res://world/creature_outline.gdshader")]
 	var stray := []
