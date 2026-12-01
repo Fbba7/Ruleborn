@@ -5,6 +5,61 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 233**, 1 December 2026, from about 13:10Z (session
+  `session_01SNkKxrMUmHdUi3sAVKgiu3`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 232: SC1
+  marked 3D1-SC1-screen ready at 6fd9ce66; the overseer added D20 (the
+  vault's size, the owner's verdict) and asked OV-R3. **Verify / merge:**
+  merge lock on the candidate 6e5fc751 (main 0a98027f, 6fd9ce66 and the
+  SC1-R4 raise of `fx_anchors.gd`'s draw budget, 34 to 38, approved by the
+  lead). A verifier (Opus 5.5 high) passed it: blind gain clear on
+  heist_sneak, after chosen in 5 of 6 pairs, no picture worse; realm_home
+  now whole; frame draw calls 120 at heist sneak (equal to main); line 9
+  scored 1/2 (below the bar, not blocking). The first full-checks run
+  failed only because this container lacked `tools/art/node_modules` for
+  the world models' export test (the same environment fault as the hero
+  piece's f185fccc); after `npm ci` in `tools/art` the re-run passed
+  (14:43Z). **3D1-SC1-screen merged at ecdaf351** (main had gained only
+  docs commits; the docs check passed on the merge). `verdicts.md` entry
+  written; `budgets.json` added to the task's `exceptions`. The lock ran
+  past 14:35Z and was extended to 15:35Z (c40b39ce); it is cleared now.
+  The stray remote branch `claude/lead-candidate-233` (6e5fc751) could not
+  be deleted (403). **Requests:** OV-R3 acknowledged; D20 is in
+  3D1-WM1-buildings' done-when (ba69a53b) and goes into WM1's launch
+  prompt when it starts. **Sessions:** DT1 started on 3D3-DT1-sight
+  (`session_01SNkKxpfpmdocjJs6vhZe7U`, Opus 5.5 high, branch
+  `claude/3d-sight`), on SC1's freed seat (LEAD-OV1's answer: DT1-sight
+  takes the first seat no phase 1 art task waits for; WM1-buildings,
+  KT1-props and AC1-actors all wait on LL1's tasks, not on a seat). Three
+  builders (LL1, GR1, DT1), the cap while the bar reads allowed_warning.
+  Artifacts republished: main's code moved.
+
+- **Cycle 232**, 1 December 2026, from about 12:15Z (session
+  `session_01SNkKxntnpSMyfoUNoLyFKW`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 231: the
+  overseer answered LEAD-OV2 (7dd21e20: the hero piece is near the bar,
+  the route spreads, D18; four conditions on the buildings and props
+  cards); GR1 claimed 3D1-GR1-ground and asked GR1-R1; SC1 pushed its
+  resync's fixes and runs its full checks on ee2ea3d4. Cycle 231 missed
+  that LL1 had marked 3D1-LL1-shadows ready at efd9e4e4. **Verify /
+  merge:** a verifier (Opus 5.5 high) reviewed 3D1-LL1-shadows on the
+  candidate 0ff060bf (main 2b28ba5a plus efd9e4e4) and **sent it back**:
+  the full checks fail (client 508/509, F1's casters test, because the hero
+  piece turned the vault's shadow casting off and the branch never took
+  main); the blind result was after in 8 of 10, but emberreach at 19 is
+  clearly worse and home slightly worse; Q3 is worse than main; line 3
+  scored 1/2 (10/20, below). `verdicts.md` entry written; task to
+  `resync` with `prior_sha` efd9e4e4. Nothing merged; no merge lock
+  taken. **Requests:** GR1-R1 granted (`world_model_tests.gd` in
+  3D1-GR1-ground's `exceptions`); LEAD-OV2's answer acknowledged, the
+  route decision's conditions written into the done-when of
+  3D1-WM1-buildings and 3D1-KT1-props (both open as seats come free).
+  **Sessions:** LL1 restarted at Opus 5.5 high
+  (`session_01SNkKxpC6f3CqyH2XKq1Aa3`, resync 2: make the vault's
+  grounding in LL1's own files, soften emberreach's dusk, home, Q3).
+  Three builders (LL1, SC1, GR1), the cap while the bar reads
+  allowed_warning. No artifact republish: main's code did not move.
+
 - **Cycle 231**, 1 December 2026, from about 10:10Z (session
   `session_01SNkKxnFr4xPrshr4Fwow8h`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). The changes since cycle 230: WM1

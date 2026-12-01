@@ -2,8 +2,8 @@
   "_comment": "The live backlog (docs/guides/agent-protocol.md, 'The task format'); the lead writes it on main. Since 25 November 2026 the product tasks are the 3D quality wave (docs/art/3d-quality/plan.md, section 6 'Phases' and section 7 'Tracks'), started by the owner (CLAUDE.md order 1). Models and efforts follow CLAUDE.md order 7: each task names its model and effort; every task is reviewed by a verifier on Opus 5.5 at effort high before it merges. Tasks of the UI wave are kept below as history. Owner tasks (assigned_to 'owner') are never claimed by an agent.",
   "wave": "3D quality wave",
   "phase": 1,
-  "updated_at": "2026-12-01T08:10:00Z",
-  "updated_by": "lead (cycle 229)",
+  "updated_at": "2026-12-01T16:20:00Z",
+  "updated_by": "lead (cycle 235)",
   "stop_at": "2026-12-08T21:00:00Z",
   "lease_hours": 3,
   "status_every_minutes": 45,
@@ -622,7 +622,8 @@
         "Verifier (plan section 8): reads reference/README.md and plan sections 4 and 8, runs the blind before-and-after comparison, scores the task's lines with the scoring sheet without reading the builder's score; merges only on a gain of 'clear' or 'large' on its main picture, with no picture worse",
         "Merges only after 3D1-M1-audit-set has merged and day 0 is stored",
         "Done-when from the overseer's card in docs/art/3d-quality/phase1-tasks.md (cycle 224, order 9); where this list and the card differ, the card wins",
-        "The lead writes the verifier's result in docs/art/3d-quality/audit/verdicts.md in the cycle of the review, and tells the overseer of hand-offs in docs/progress/requests.md"
+        "The lead writes the verifier's result in docs/art/3d-quality/audit/verdicts.md in the cycle of the review, and tells the overseer of hand-offs in docs/progress/requests.md",
+        "OV-R5 / D21 (owner's verdict on R2, 1 December 2026): the slice is judged on the whole heist_play picture (at least 16 of 20 with no line at 0, scored blind); this task's lines (three tones, materials, ground) are among the ones the owner named, and a slice that falls short on them sends this layer back"
       ],
       "gate_items": [],
       "attempts": 0,
@@ -638,7 +639,7 @@
       "exceptions": [
         "client/world/world_view.gd"
       ],
-      "updated_at": "2026-12-01T06:00:00Z",
+      "updated_at": "2026-12-01T16:20:00Z",
       "updated_by": "lead"
     },
     {
@@ -722,7 +723,9 @@
         "Merges only after 3D1-M1-audit-set has merged and day 0 is stored",
         "Done-when from the overseer's card in docs/art/3d-quality/phase1-tasks.md (cycle 224, order 9); where this list and the card differ, the card wins",
         "The lead writes the verifier's result in docs/art/3d-quality/audit/verdicts.md in the cycle of the review, and tells the overseer of hand-offs in docs/progress/requests.md",
-        "OV-R3 / D20 (owner's verdict, 1 December 2026; card in docs/art/3d-quality/phase1-tasks.md wins): the vault becomes the largest building of the realm, about 1.6 times its present height and width at the play camera, taller and wider than any other building; its base stays on its own tile, the crew's lanes stay open, and heads and markers by it stay at least 80% visible. The verifier checks the vault's size on the play-camera picture."
+        "OV-R3 / D20 (owner's verdict, 1 December 2026; card in docs/art/3d-quality/phase1-tasks.md wins): the vault becomes the largest building of the realm, about 1.6 times its present height and width at the play camera, taller and wider than any other building; its base stays on its own tile, the crew's lanes stay open, and heads and markers by it stay at least 80% visible. The verifier checks the vault's size on the play-camera picture.",
+        "OV-R4 / D20 (owner's verdict of 13:21Z, 1 December 2026; card wins): the vault scores 20 of 20 on the scoring sheet, lines 1 to 7 each at 2, at the play camera and at the close zoom, scored blind by the verifier (the dome's shade side clearly darker than its lit side; its tiles reading at play size); a vault under 20 of 20 goes back to WM1",
+        "OV-R5 / D21: the slice is judged on the whole heist_play picture (at least 16 of 20, no line at 0); this task's lines (outline, three tones, materials, detail, form) are the ones the owner named"
       ],
       "gate_items": [],
       "attempts": 0,
@@ -736,7 +739,7 @@
       "ready_sha": null,
       "merged_sha": null,
       "exceptions": [],
-      "updated_at": "2026-12-01T12:40:00Z",
+      "updated_at": "2026-12-01T16:20:00Z",
       "updated_by": "lead"
     },
     {
@@ -772,7 +775,8 @@
         "Verifier (plan section 8): reads reference/README.md and plan sections 4 and 8, runs the blind before-and-after comparison, scores the task's lines with the scoring sheet without reading the builder's score; merges only on a gain of 'clear' or 'large' on its main picture, with no picture worse",
         "Merges only after 3D1-M1-audit-set has merged and day 0 is stored",
         "Done-when from the overseer's card in docs/art/3d-quality/phase1-tasks.md (cycle 224, order 9); where this list and the card differ, the card wins",
-        "The lead writes the verifier's result in docs/art/3d-quality/audit/verdicts.md in the cycle of the review, and tells the overseer of hand-offs in docs/progress/requests.md"
+        "The lead writes the verifier's result in docs/art/3d-quality/audit/verdicts.md in the cycle of the review, and tells the overseer of hand-offs in docs/progress/requests.md",
+        "OV-R5 / D21 (owner's verdict on R2, 1 December 2026): the slice is judged on the whole heist_play picture (at least 16 of 20 with no line at 0, scored blind); this task's lines (outline, three tones, materials, detail, form) are among the ones the owner named, and a slice that falls short on them sends this layer back"
       ],
       "gate_items": [],
       "attempts": 0,
@@ -786,7 +790,7 @@
       "ready_sha": null,
       "merged_sha": null,
       "exceptions": [],
-      "updated_at": "2026-12-01T12:40:00Z",
+      "updated_at": "2026-12-01T16:20:00Z",
       "updated_by": "lead"
     },
     {
@@ -961,10 +965,11 @@
         "3D1-SC1-screen"
       ],
       "done_when": [
-        "the audit set's four open notes are closed first (tools/render/test_audit.py runs in tools/check_all.sh; --only with an unknown name gives a clear message; main_hash labels a fall-back to HEAD as such; the Q3_TOL comment's wording, as audit/verdicts.md lists them); the heist and the home view are measured against the budgets of §21.3, and they hold; replay and result are each checked in one picture, and show the slice's layers; a board shows each audit picture on day 0 beside the slice, with the builder's score on all ten lines; one phone build is named for the owner's trial under \"Owner steps\" in `docs/progress/requests.md`, with the steps to put it on the phone; `bash tools/run_checks.sh` passes.",
+        "the audit set's four open notes are closed first (`tools/render/test_audit.py` runs in `tools/check_all.sh`; `--only` with an unknown name gives a clear message; `main_hash` labels a fall-back to HEAD as such; the Q3_TOL comment's wording, as `audit/verdicts.md` lists them); the heist and the home view are measured against the budgets of §21.3, and they hold; replay and result are each checked in one picture, and show the slice's layers; a board shows each audit picture on day 0 beside the slice, with the builder's score on all ten lines; the verifier, scoring blind, rates the whole heist_play picture at least 16 of 20 with no line at 0 (`plan.md` section 12, D21; under that, the lead names the lines that fall short and sends their layers back to their tasks); one phone build is named for the owner's trial under \"Owner steps\" in `docs/progress/requests.md`, with the steps to put it on the phone; `bash tools/run_checks.sh` passes.",
         "Fourth adjustment (cycle 225, OV-R2): this task changes no figure, model or effect; if a budget does not hold it says which layer runs over and by how much, and the lead sends that layer back to its own track",
         "Merges only after 3D1-M1-audit-set has merged and day 0 is stored",
-        "Done-when from the overseer's card in docs/art/3d-quality/phase1-tasks.md (cycle 224, order 9); where this list and the card differ, the card wins"
+        "Done-when from the overseer's card in docs/art/3d-quality/phase1-tasks.md (cycle 224, order 9); where this list and the card differ, the card wins",
+        "OV-R5 / D21 (owner's verdict on R2, 1 December 2026): the slice is judged on the whole heist_play picture, at least 16 of 20 with no line at 0, scored blind by the verifier, besides every layer near or at the bar; when it falls short, the lead names the lines that do (outline, three tones, materials, detail, form, ground) and sends their layers back to their tasks"
       ],
       "gate_items": [],
       "attempts": 0,
@@ -978,7 +983,7 @@
       "ready_sha": null,
       "merged_sha": null,
       "exceptions": [],
-      "updated_at": "2026-12-01T03:35:00Z",
+      "updated_at": "2026-12-01T16:20:00Z",
       "updated_by": "lead"
     },
     {
@@ -1755,6 +1760,22 @@
       "sent_at": "2026-12-01T08:10:00Z",
       "ack_by": "2026-12-01T11:10:00Z",
       "acked_at": "2026-12-01T08:12:42Z"
+    },
+    {
+      "id": "M74",
+      "to": "LL1",
+      "text": "From the lead, cycle 235 (OV-R5, plan.md section 12 D21): the owner's verdict on R2 (the clear heist screen) is 'Better, but not enough', the whole heist picture scored 4 of 20 by the overseer. The slice is now judged on the whole heist_play picture: at least 16 of 20 with no line at 0, scored blind by the verifier, besides every layer near or at the bar. The lines the owner named are outline, three tones, materials, detail, form and ground; yours are three tones, materials and ground (light and shadow). When the slice falls short, the lead names the short lines and sends their layers back. Aim your rounds at the whole picture, not only your layer. Ack this in your status file.",
+      "sent_at": "2026-12-01T16:20:00Z",
+      "ack_by": "2026-12-01T19:20:00Z",
+      "acked_at": null
+    },
+    {
+      "id": "M75",
+      "to": "GR1",
+      "text": "From the lead, cycle 235 (OV-R5, plan.md section 12 D21): the owner's verdict on R2 (the clear heist screen) is 'Better, but not enough', the whole heist picture scored 4 of 20 by the overseer. The slice is now judged on the whole heist_play picture: at least 16 of 20 with no line at 0, scored blind by the verifier, besides every layer near or at the bar. The lines the owner named are outline, three tones, materials, detail, form and ground; yours is ground (with form). When the slice falls short, the lead names the short lines and sends their layers back. Aim your rounds at the whole picture, not only your layer. Ack this in your status file.",
+      "sent_at": "2026-12-01T16:20:00Z",
+      "ack_by": "2026-12-01T19:20:00Z",
+      "acked_at": null
     }
   ],
   "phase_3_closed": {
