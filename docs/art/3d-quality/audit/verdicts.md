@@ -22,6 +22,15 @@ The scoring sheet and the ratings are in [`reference/README.md`](../reference/RE
 
 ## Entries
 
+### 3D1-LL1-shadows, 2026-12-01 17:36Z: sent back
+
+- **Main picture:** heist_play, rendered with the audit set by the verifier: before from main 1f989d45, after from the merge candidate 5db3bf9e (main plus `claude/3d-light` at ae7debc5). The verifier's pictures are in `docs/art/3d-quality/audit/shadows/verifier-237/`.
+- **Blind comparison:** heist_play (main) clear for the after; heist_world, heist_close and heist_dusk clear; tidehold at 12 and crystalline at 12 clear; verdant at 23 and lanternvale at 16 slight; heart at 19 slight to clear. **Two pictures are not better:** realm_home mixed (the before chosen on the crop); emberreach at 19 the before chosen (slight: the vault's thrown disc is navy beside the maroon shadow-map shade).
+- **Score:** line 3 (grounding), the card's line: 1.5/2 (15/20, near the bar). Main picture against the bar: below, close to it. The verifier did not read LL1's score.
+- **Met:** send-back point 1: the vault is grounded through `look_shadow_patches.gd` (under-disc, thrown disc, the Ground shader's sun set at runtime), `world_model.gd` untouched; point 4: Q3 within 0.03 of main (heist_dusk within ±0.009, heist_close c2 .130 to .157); heist draw calls 70 to 89 (budget 150); 56,842 mesh triangles (under 60k); the handoff explains why the sun's shadow map did not show (48 m reach against about 74 m of camera distance); thrown shadows in every realm and hour rendered; home's buildings not dimmed.
+- **Still missing (blocking):** (1) emberreach at 19 is still worse than main: tint the vault's patch and every thrown disc from the realm's shade colour, as the shadow-map shade is taken, re-render, and get a blind pick for the candidate; (2) heist_dusk's shadows are near-black and hard-edged: lift their colour toward the dusk tint, soften the edge at a low sun, and make the house's shadow read as a tinted shade, not a black block; (3) home is not reliably chosen over main: make the patches legible at play size (ground the well and the statue) without dimming the buildings, and get a clear pick on the full picture and the crop. Not blocking: the heist_close door wall goes navy; the shadow pass adds about 63k triangles at heist_play; realm_home's frame has 164 draw calls; the rim's small rocks and blossoms have no patch.
+- **Checks:** the full checks on the combined candidate e7a2afed (with 3D3-DT1-sight) were still running when the verdict was given; the send-back stands whatever their result.
+
 ### 3D1-SC1-screen, 2026-12-01 15:55Z: merged at ecdaf351
 
 - **Main picture:** heist_sneak, before `docs/art/3d-quality/audit/screen/before_heist_sneak.jpg`, after `after_heist_sneak.jpg` (SC1's committed pictures predate 6fd9ce66; the verifier rendered main 0a98027f and the candidate 6e5fc751 itself with `tools/render/audit.py` at the same settings, and its fresh pictures agree with them; realm_home's after is `round3_realm_home.jpg`).
