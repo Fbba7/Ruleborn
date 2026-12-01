@@ -8,13 +8,13 @@
   "task_id": "3D1-LL1-shadows",
   "task_state": "working",
   "claimed_at": "2026-12-01T21:04:46Z",
-  "lease_until": "2026-12-02T00:04:46Z",
-  "updated_at": "2026-12-01T21:04:46Z",
-  "expected_next_update_by": "2026-12-01T21:49:46Z",
+  "lease_until": "2026-12-02T00:30:28Z",
+  "updated_at": "2026-12-01T21:30:28Z",
+  "expected_next_update_by": "2026-12-01T22:15:28Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "6da32dc6530158819862b24e0323892486356988",
-    "next_step": "Resync 4: tighten the vault's patches at emberreach 19, ease night shadows (verdant 23), bring heist_dusk g0 Q3 within 0.03"
+    "next_step": "Resync 4 in progress: vault patches tight and caster-shaped (emberreach 19), night eased (verdant 23), heist_dusk Q3 +0.019 of main; now a fill-aware shadow floor (look_fill global) for heist_close's near-black shade and lanternvale, then renders, rounds 2-3, blind picks"
   },
   "precheck": null,
   "gate_request": null,
@@ -131,5 +131,5 @@
   ],
   "answers": [],
   "notes": "Fourth resync of 3D1-LL1-shadows on Opus 5.5 at effort high (resync), after the verifier's send-back of 1 December 2026, 21:05Z.",
-  "next_step": "Resync 4: tighten the vault's patches at emberreach 19, ease night shadows (verdant 23), bring heist_dusk g0 Q3 within 0.03"
+  "next_step": "Resync 4 in progress: vault patches tight and caster-shaped (emberreach 19), night eased (verdant 23), heist_dusk Q3 +0.019 of main; now a fill-aware shadow floor (look_fill global) for heist_close's near-black shade and lanternvale, then renders, rounds 2-3, blind picks"
 }

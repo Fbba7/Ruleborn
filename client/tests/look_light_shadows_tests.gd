@@ -43,8 +43,11 @@ func run() -> void:
 	_casters(view)
 	_depth()
 	_dusk()
+	_night()
+	_fill(view)
 	_drift()
 	_patches(view)
+	_vault_shape(view)
 	_ground_reading()
 	view.queue_free()
 	await tree.process_frame
@@ -250,7 +253,7 @@ func _dusk() -> void:
 	# Lifted well past a third of the way back: at 0.45 the dusk guard's
 	# own shade and the box's patch behind him still sank toward the
 	# ground's gray (Q3 +0.043 against main, resync 3).
-	var lift_at := RegEx.create_from_string("lit = mix\\(lit, toon_ramp\\(ndl\\), ([0-9.]+) \\* low\\)").search(code)
+	var lift_at := RegEx.create_from_string("lit = mix\\(lit, toon_ramp\\(ndl\\), ([0-9.]+) \\* (?:low|ease)\\)").search(code)
 	var lift := lift_at.get_string(1).to_float() if lift_at != null else 0.0
 	check.call("under a low or warm sun the shadowed step is lifted most of the way back (dusk's soft pools)",
 		lift >= 0.6 and lift <= 0.8, "lift %.2f" % lift)
@@ -272,6 +275,125 @@ func _dusk() -> void:
 		figure, "warmth read %s, eased in the figure's shade %s" % [bwarm >= 0, figure])
 	_warm_hours(code, "world")
 	_warm_hours(body, "figure")
+
+
+## Night's shadows lie as soft shade under the moon, never as black pools:
+## the moon is a dim light on a dim fill, and taking back as much of the fill
+## under it as under the sun crushed a tree's shadow and its own far side to
+## black (verdant at 23, send-back of 1 December 2026, 21:05Z). A dim light
+## is eased as a low one is: its edge softened, its shadowed step lifted and
+## its cast take-back cut. Every realm's moon is read as dim, and no realm's
+## day or dusk sun (Lantern Vale, twilight at every hour, is dim at all).
+func _night() -> void:
+	var code := FileAccess.get_file_as_string("res://world/toon_light.gdshaderinc")
+	var at := RegEx.create_from_string("float dim = 1\\.0 - smoothstep\\(([0-9.]+), ([0-9.]+), strength\\)").search(code)
+	if at == null:
+		check.call("a dim light (the moon) is read as dim by the toon light", false, "no dim smoothstep found")
+		return
+	var from := at.get_string(1).to_float()
+	var to := at.get_string(2).to_float()
+	var wrong: Array[String] = []
+	for realm: String in REALMS:
+		for hour: int in [4, 12, 16, 19, 23]:
+			var l: Array = RealmPalette.light_at(hour, realm)
+			var sun := (l[0] as Color).srgb_to_linear() * float(l[1])
+			var dim := 1.0 - smoothstep(from, to, maxf(sun.r, maxf(sun.g, sun.b)))
+			var night := RealmPalette.hour_key(hour) == "night"
+			if night and dim < 0.99 or not night and realm != "lanternvale" and dim > 0.01:
+				wrong.append("%s at %d: %.2f" % [realm, hour, dim])
+	check.call("every realm's moon is read as a dim light, and no realm's day or dusk sun",
+		wrong.is_empty(), "edges %.2f to %.2f; wrong: %s" % [from, to, ", ".join(wrong) if wrong else "none"])
+	var eased := code.find("float ease = max(low, dim)")
+	var soft := eased >= 0 and code.find("float shade = smoothstep(mix(0.2, 0.0, ease), mix(0.8, 1.0, ease)", eased) > eased
+	var lifted := eased >= 0 and code.find("lit = mix(lit, toon_ramp(ndl), 0.65 * ease)", eased) > eased
+	var cut_at := RegEx.create_from_string("cast \\*= mix\\(1\\.0, ([0-9.]+), dim\\)").search(code)
+	var cut := cut_at.get_string(1).to_float() if cut_at != null else 1.0
+	check.call("under the moon a shadow's edge is softened, its step lifted and its take-back cut to at most a third",
+		soft and lifted and cut <= 0.34, "softened %s, lifted %s, cast under a dim light %.2f" % [soft, lifted, cut])
+	# A light's own sum never takes back more than its share: a face both
+	# self-shadowed and in the cast lost more than the light gave it, and
+	# under the moon read black on its whole side (verdant's trees at 23).
+	var floor_at := RegEx.create_from_string("vec3 least = -([0-9.]+) \\* LIGHT_COLOR / PI;").search(code)
+	if code.find("DIFFUSE_LIGHT += max(given - taken, least)") < 0:
+		floor_at = null
+	var floor_v := floor_at.get_string(1).to_float() if floor_at != null else 9.0
+	check.call("a light's shadow never takes back more than a set share of that light (no black under the moon)",
+		floor_at != null and floor_v <= 0.4, "floor %s" % (("-%.2f of the light" % floor_v) if floor_at != null else "none"))
+
+
+
+## A sun's cast shadow never takes a face below a set share of what the sun
+## and the sky give it (send-back of 1 December 2026, 21:05Z: heist_close's
+## shadows read near black). The take-back was set where the sky's fill is
+## strong (Verdant at noon, about half the sun); where the fill is weak (the
+## Heart at noon about a fifth, Emberreach at dusk a twentieth, Lantern Vale
+## at every hour) taking back the fill left nothing under the shadow. The
+## look hands the toon light the sky's fill, which the light cannot read.
+func _fill(view: WorldView) -> void:
+	var declared := ProjectSettings.has_setting("shader_globals/look_fill")
+	var code := FileAccess.get_file_as_string("res://world/toon_light.gdshaderinc")
+	var uses := code.find("global uniform vec3 look_fill;") >= 0
+	var at := RegEx.create_from_string(
+			"least = max\\(least, ([0-9.]+) \\* \\(look_fill \\+ LIGHT_COLOR / PI \\* toon_ramp\\(ndl\\)\\) - look_fill\\)").search(code)
+	var share := at.get_string(1).to_float() if at != null else 0.0
+	check.call("a sun's shadow keeps a set share of the sun and sky a face gets (never near black where the sky is dim)",
+		declared and uses and share >= 0.18 and share <= 0.3,
+		"declared %s, read %s, share %s" % [declared, uses, ("%.2f" % share) if at != null else "none"])
+	var look := view.look
+	var keep := look.realm
+	var wrong: Array[String] = []
+	for realm: String in REALMS:
+		look.realm = realm
+		for hour: int in [12, 19, 23]:
+			look.set_hour(hour)
+			var hemi: Array = RealmPalette.hemisphere_at(hour, realm)
+			var light: Array = RealmPalette.light_at(hour, realm)
+			var want := (hemi[0] as Color).srgb_to_linear() * float(light[3])
+			var got := look.fill
+			if absf(got.x - want.r) > 0.002 or absf(got.y - want.g) > 0.002 or absf(got.z - want.b) > 0.002:
+				wrong.append("%s at %d: %s, not %s" % [realm, hour, got, Vector3(want.r, want.g, want.b)])
+	look.realm = keep
+	look.set_hour(12)
+	var wired := FileAccess.get_file_as_string("res://world/world_look.gd").find(
+			"RenderingServer.global_shader_parameter_set(\"look_fill\", fill)") >= 0
+	check.call("the look hands the toon light each realm's and hour's sky fill (linear, times its energy)",
+		wired and wrong.is_empty(), "set %s; wrong: %s" % [wired, ", ".join(wrong) if wrong else "none"])
+
+## The Vault's patches have the shape of its cast shadow (send-back of 1
+## December 2026, 21:05Z: at Emberreach's dusk they read as soft dark-red
+## smudges): the one under it no wider than its footprint, the thrown one a
+## rounded strip no wider than the vault, both with a defined core that
+## softens only at the edge.
+func _vault_shape(view: WorldView) -> void:
+	var node := view.statics.get_node_or_null("Patches") as LookShadowPatches
+	var v := view._vault
+	if node == null or v == null:
+		check.call("the vault's patches have its shadow's shape", false, "no patches or no vault")
+		return
+	var box := LookShadowPatches._box(v, view.statics)
+	var wide := maxf(box.size.x, box.size.z)
+	var at := Vector2(box.get_center().x, box.get_center().z)
+	var under := ""
+	var thrown := ""
+	for i in node.laid.size():
+		var d := Vector2(node.laid[i].x, node.laid[i].z) - at
+		if d.length() > 3.0 or i >= node.cut.size():
+			continue
+		var c := node.cut[i]
+		if d.length() < 0.05:
+			under = "%.2f wide (vault %.2f), core %.2f" % [maxf(c.x, c.y), wide, c.w]
+			if maxf(c.x, c.y) > wide * 1.1 or c.w < 0.35:
+				under = "too soft or wide: " + under
+		elif c.z >= 1.2:
+			thrown = "strip %.2f long by %.2f across (vault %.2f), core %.2f" % [c.x, c.y, wide, c.w]
+			if c.y > wide * 0.95 or c.w < 0.35 or c.x / c.y < 1.2 or not is_equal_approx(c.z, c.x / c.y):
+				thrown = "too soft or wide: " + thrown
+	var code: String = (node.material_override as ShaderMaterial).shader.code if node.material_override is ShaderMaterial else ""
+	var shaped: bool = code.contains("INSTANCE_CUSTOM.zw") and code.contains("max(abs(q.x) - (shape.x - 1.0), 0.0)")
+	check.call("the vault's patches have its shadow's shape: a footprint under it and a rounded strip thrown away,"
+		+ " each with a defined core",
+		under != "" and not under.begins_with("too") and thrown != "" and not thrown.begins_with("too") and shaped,
+		"under: %s; thrown: %s; strip drawn in the shader %s" % [under if under else "none", thrown if thrown else "none", shaped])
 
 
 ## Only dusk's sun is read as warm. The renderer hands a light's colour to the

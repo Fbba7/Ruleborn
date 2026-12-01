@@ -54,6 +54,11 @@ var _haze := Vector2(0.6, 0.0)
 var _standing: Array[Vector3] = []
 ## The statics' grounding patches (LookShadowPatches), told where the sun is.
 var _patches: LookShadowPatches
+## The sky's fill on an upward face, linear and times its energy: handed to
+## the toon light (the global look_fill), which cannot read the ambient, so a
+## sun's cast shadow never takes a face below a set share of the sun and sky
+## it gets (3D1-LL1-shadows).
+var fill := Vector3.ONE
 
 
 ## One warm sun with its shadow, a sky by the hour, ambient light from the
@@ -151,6 +156,9 @@ func set_hour(new_hour: int) -> void:
 	var hemi := RealmPalette.hemisphere_at(hour, realm)
 	hemi_material.set_shader_parameter("above", hemi[0])
 	hemi_material.set_shader_parameter("below", hemi[1])
+	var above := (hemi[0] as Color).srgb_to_linear() * float(light[3])
+	fill = Vector3(above.r, above.g, above.b)
+	RenderingServer.global_shader_parameter_set("look_fill", fill)
 	var at := RealmPalette.sun_from(hour, realm)
 	# The light comes from the camera's left and a little toward it: never
 	# from behind its shoulder, where the shadows hide behind their own

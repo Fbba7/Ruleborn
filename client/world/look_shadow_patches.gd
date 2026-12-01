@@ -56,6 +56,14 @@ const THROWN_MIN := 0.9
 const THROWN_MAX := 2.2
 const THROWN_ALPHA := 1.0
 const THROWN_LOW_ALPHA := 0.8
+## A sculpted model's patches have its cast shadow's shape, not a smudge's
+## (send-back of 1 December 2026, 21:05Z: the Vault at Emberreach's dusk):
+## the one under it as wide as its footprint, the thrown one a rounded strip
+## MODEL_ACROSS of its width across, and both dense out to MODEL_CORE of
+## their radius before they soften.
+const MODEL_UNDER := 1.05
+const MODEL_ACROSS := 0.8
+const MODEL_CORE := 0.5
 
 static var _shader: Shader
 
@@ -67,6 +75,9 @@ var scatter: Array[Vector3] = []
 var laid := PackedVector3Array()
 ## Each patch's ground colour and density, as last drawn (for the same reason).
 var drawn := PackedColorArray()
+## Each patch's (length, width, length over width, core), as last drawn: 0
+## for the last two is the plain soft disc.
+var cut := PackedVector4Array()
 ## The direction toward the sun (WorldLook.set_hour sets it): a model's
 ## thrown patch falls away from it.
 var sun := Vector3(-0.4, 0.8, 0.45):
@@ -148,14 +159,18 @@ func _draw(pieces: Array[MeshInstance3D]) -> void:
 	var at: Array[Transform3D] = []
 	var alpha: Array[float] = []
 	var held: Array[float] = []
+	# Per patch, (length over width, core): a disc with the old soft core
+	# unless a model's patch sets them.
+	var shape: Array[Vector2] = []
 	for i in range(0, scatter.size(), 2):
 		var r := scatter[i + 1].x * 1.5 + 0.2
 		at.append(Transform3D(Basis().scaled(Vector3(r * 2.0, 1, r * 2.0)), scatter[i] + Vector3(0, 0.04, 0)))
 		alpha.append(clampf(scatter[i + 1].y / 1.5, 0.45, 1.0))
 		held.append(OCCLUSION * 0.5)
+		shape.append(Vector2.ZERO)
 	for mi in pieces:
 		if kind_of(mi) == "model":
-			_model(mi, at, alpha, held)
+			_model(mi, at, alpha, held, shape)
 	for spot: Vector4 in _spots(parts):
 		var w := 1.3 + 0.45 * clampf(spot.w / 3.0, 0.0, 1.0)
 		# Under a figure's own blob, 2 cm up (WorldView._blob), so the
@@ -163,9 +178,11 @@ func _draw(pieces: Array[MeshInstance3D]) -> void:
 		at.append(Transform3D(Basis().scaled(Vector3(w, 1, w)), Vector3(spot.x, spot.y + LIFT, spot.z)))
 		alpha.append(DENSITY * clampf(0.55 + spot.w / 3.0, 0.7, 1.0))
 		held.append(OCCLUSION)
+		shape.append(Vector2.ZERO)
 	multimesh.instance_count = at.size()
 	laid.resize(at.size())
 	drawn.resize(at.size())
+	cut.resize(at.size())
 	for i in at.size():
 		multimesh.set_instance_transform(i, at[i])
 		laid[i] = at[i].origin
@@ -175,7 +192,8 @@ func _draw(pieces: Array[MeshInstance3D]) -> void:
 		c.a = clampf(alpha[i], 0.0, 1.0)
 		multimesh.set_instance_color(i, c)
 		drawn[i] = c
-		multimesh.set_instance_custom_data(i, Color(g[1], held[i], 0.0, 0.0))
+		multimesh.set_instance_custom_data(i, Color(g[1], held[i], shape[i].x, shape[i].y))
+		cut[i] = Vector4(at[i].basis.x.length(), at[i].basis.z.length(), shape[i].x, shape[i].y)
 	visible = not at.is_empty()
 
 
@@ -252,30 +270,35 @@ func _match(pieces: Array[MeshInstance3D]) -> void:
 		return
 
 
-## A sculpted model's two patches: a soft disc under its footprint, and a
-## long one from its foot away from the sun, as long as the sun is low.
-func _model(mi: MeshInstance3D, at: Array[Transform3D], alpha: Array[float], held: Array[float]) -> void:
+## A sculpted model's two patches: a disc under its footprint, and a rounded
+## strip from under it away from the sun, as long as the sun is low.
+func _model(mi: MeshInstance3D, at: Array[Transform3D], alpha: Array[float], held: Array[float],
+		shape: Array[Vector2]) -> void:
 	var box := _box(mi, _statics)
 	var foot := Vector3(box.get_center().x, box.position.y + LIFT, box.get_center().z)
 	var wide := maxf(box.size.x, box.size.z)
-	at.append(Transform3D(Basis().scaled(Vector3(wide * 1.3, 1, wide * 1.3)), foot))
+	var under := wide * MODEL_UNDER
+	at.append(Transform3D(Basis().scaled(Vector3(under, 1, under)), foot))
 	alpha.append(1.0)
 	held.append(OCCLUSION)
+	shape.append(Vector2(1.0, MODEL_CORE))
 	var flat := Vector2(sun.x, sun.z)
 	if flat.length() < 0.05:
 		return
 	var away := -flat.normalized()
 	var reach := clampf(box.size.y * flat.length() / maxf(sun.y, 0.15), THROWN_MIN, THROWN_MAX)
-	var long := reach + wide * 0.9
-	var across := wide * 1.05
-	# The disc's x along `away`, its z across it; its middle half its length
-	# out from the foot, so it starts under the model.
+	var across := wide * MODEL_ACROSS
+	# From the model's middle out past its far side by the reach.
+	var long := reach + across * 1.1
+	# The strip's x along `away`, its z across it; its near cap's middle at
+	# the foot, so it starts under the model.
 	var x := Vector3(away.x, 0, away.y)
 	var b := Basis(x * long, Vector3.UP, Vector3(-away.y, 0, away.x) * across)
-	at.append(Transform3D(b, foot + x * (long * 0.5 - wide * 0.35)))
+	at.append(Transform3D(b, foot + x * (long - across) * 0.5))
 	var high := smoothstep(0.2, 0.7, sun.normalized().y)
 	alpha.append(lerpf(THROWN_LOW_ALPHA, THROWN_ALPHA, high))
 	held.append(0.0)
+	shape.append(Vector2(long / across, MODEL_CORE))
 	# The model's own painted contact (WorldModel's "Ground") leans away from
 	# the realm's table sun; turn it to the sun the world is lit by, as this
 	# thrown patch is. Redrawn whenever the sun changes, so it stays turned.
@@ -429,15 +452,17 @@ static func kind_of(mi: MeshInstance3D) -> String:
 	return ""
 
 
-## A piece as it stands now: which node, which mesh, where, and how it reads.
-static func _key(mi: MeshInstance3D) -> String:
-	return "%d|%d|%s|%s" % [mi.get_instance_id(), mi.mesh.get_rid().get_id(), mi.global_transform, kind_of(mi)]
+## A piece as it stands now: which node, which mesh, where, and how it reads
+## (a hash, not a formatted string: it is read for every piece at each look).
+static func _key(mi: MeshInstance3D) -> int:
+	return hash([mi.get_instance_id(), mi.mesh.get_rid().get_id(), mi.global_transform, kind_of(mi)])
 
 
 static func _signature(pieces: Array[MeshInstance3D]) -> int:
-	var keys := PackedStringArray()
-	for mi in pieces:
-		keys.append(_key(mi))
+	var keys := PackedInt64Array()
+	keys.resize(pieces.size())
+	for i in pieces.size():
+		keys[i] = _key(pieces[i])
 	return hash(keys)
 
 
@@ -467,15 +492,22 @@ varying vec3 world_pos;
 // x: how much of the paint shows on this tile; y: how much light the
 // ground under what stands takes back at the middle.
 varying vec2 ground;
+// x: the patch's length over its width (a rounded strip; 1 is a disc);
+// y: how far out it stays dense before it softens (a model's cast shape).
+varying vec2 shape;
 
 void vertex() {
 	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	ground = INSTANCE_CUSTOM.xy;
+	vec2 zw = INSTANCE_CUSTOM.zw;
+	shape = vec2(max(zw.x, 1.0), zw.y > 0.0 ? zw.y : 0.15);
 }
 
 void fragment() {
-	float r = length(UV - vec2(0.5)) * 2.0;
-	float a = (1.0 - smoothstep(0.15, 1.0, r));
+	// The distance out from the strip's middle line, in half-widths.
+	vec2 q = (UV - vec2(0.5)) * 2.0 * vec2(shape.x, 1.0);
+	float r = length(vec2(max(abs(q.x) - (shape.x - 1.0), 0.0), q.y));
+	float a = (1.0 - smoothstep(shape.y, 1.0, r));
 	a *= a;
 	float p = texture(paint, world_pos.xz / world_scale).r;
 	vec3 albedo = COLOR.rgb * mix(1.0, p * 1.25, ground.x);
