@@ -4,24 +4,24 @@
   "branch": "claude/3d-screen",
   "model": "Opus 5.5",
   "effort": "medium",
-  "agent_state": "active",
+  "agent_state": "waiting",
   "task_id": "3D1-SC1-screen",
-  "task_state": "in_progress",
+  "task_state": "ready",
   "claimed_at": "2026-12-01T05:52:32Z",
   "lease_until": "2026-12-01T10:40:00Z",
-  "updated_at": "2026-12-01T08:40:00Z",
-  "expected_next_update_by": "2026-12-01T09:25:00Z",
+  "updated_at": "2026-12-01T09:20:00Z",
+  "expected_next_update_by": null,
   "long_run": null,
-  "progress_marker": "full checks on c5a5f4bf failed only check_screens' fx_anchors.gd line (38 against 34, SC1-R4); the runner stops there, so the rest is running on a local-only commit with the raise applied (97c8b7de, not pushed)",
+  "progress_marker": "ready at c5a5f4bf: full checks fail only check_screens' fx_anchors.gd line (38 against 34, raise requested in SC1-R4); with the raise applied all checks pass; main 91bb79a2 merged after (lead.json only); owners diff clean",
   "precheck": {
     "sha": "c5a5f4bf617db24d1322a7001da2f572f9d1ed05",
     "state": "FAIL",
     "exit": 1,
     "finished_at": "2026-12-01T08:46:01Z",
-    "summary": "== the UI kit's screens add no chrome of their own, and its planted fails (K1-R3) ==: check_screens: FAIL, 1 rises: draw this chrome through the kit (kit-spec.md section 6.5) or ask K1 for a component"
+    "summary": "== the UI kit's screens add no chrome of their own, and its planted fails (K1-R3) ==: check_screens: FAIL, 1 rises: draw this chrome through the kit (kit-spec.md section 6.5) or ask K1 for a component | the same code with SC1-R4's raise applied (local-only 97c8b7de, not pushed): All checks passed, exit 0"
   },
   "gate_request": null,
-  "ready_sha": null,
+  "ready_sha": "c5a5f4bf617db24d1322a7001da2f572f9d1ed05",
   "stop_at": "2026-12-08T21:00:00Z",
   "acks": [
     "cycle-225-start",
@@ -70,5 +70,5 @@
       "answer": "granted in cycle 226 (layout and marker lines only; list changed line ranges)"
     }
   ],
-  "next_step": "when the local-only run passes, set ready on c5a5f4bf's code under SC1-R4's default"
+  "next_step": "wait for the verifier and the lead (SC1-R4 default: lead writes the raise at the merge)"
 }
