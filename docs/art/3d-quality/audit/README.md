@@ -35,22 +35,25 @@ The realm, hour and buildings that phase 1's "slice"
   the palette names dusk.
 - **Seed: none.** Every world comes from those fixed fixtures; `audit.json`
   records each picture's settings.
-- **The slice's kinds**, the building kinds seen in the `heist_*` and
-  `realm_home` pictures, which later cards use by this name:
+- **The slice's kinds**, the building kinds (of the 17 in
+  `content/buildings.json`) seen in the `heist_*` and `realm_home` pictures,
+  which later cards use by this name:
 
-  | Kind | Seen in |
-  |---|---|
-  | Vault | every `heist_*` picture and `realm_home` |
-  | Hearth | every `heist_*` picture and `realm_home` |
-  | Star Well | `realm_home` |
-  | Garden | `realm_home` |
-  | Storehouse | `realm_home` |
+  | Kind | In the heist pictures | In `realm_home` |
+  |---|---|---|
+  | Vault | 1 | 1 |
+  | Hearth | 1 | 1 |
+  | Ward | 2 (static coil, lantern glare) | 3 (static coil, lantern glare, thorn hedge) |
+  | Guardian Post | 2 | 2 |
+  | Law Pylon | 1 (Bloom) | 2 (Bloom, Slow Rivers) |
+  | Star Well | | 1 |
+  | Garden | | 1 |
+  | Storehouse | | 1 |
 
-  The same pictures also show the realm's other works, which are not
-  building kinds: in the heist the wards static coil and lantern glare, the
-  law pylon of Bloom and two guard posts; at home the ward thorn hedge and
-  the laws Bloom and Slow Rivers. The universe fixture's Library is not
-  placed, so it is not in the slice.
+  The Vault, the wards, the guard posts and the law pylons are written by
+  their own lists in the island, not by its buildings list
+  (`sim/src/island.rs`), but they are building kinds all the same. The
+  universe fixture's Library is not placed, so it is not in the slice.
 
 ### Render one picture alone
 
@@ -83,16 +86,17 @@ Copy the pictures your task touches into your task's folder under
 how the figures of two runs on the same main are checked: it fails when a
 `budget:` line differs, a Q1 figure moves by more than one point, a figure's
 height by more than 8% (both from `docs/art/3d-quality/mask.md`,
-"Tolerances"), a Q3 share by more than three points, or a Q11 rating changes
-word (mask.md: "the same word"). mask.md has no Q3 row: the three points
-come from [`baseline.md`](../baseline.md), whose two runs moved
-`screen_laws`' Q3 by 2 points, with one point of slack. The Q11 word is the
-island rating `measure.json` records for `realm_home`, `universe_map` and
-`builder`. The heist's Q11 figures (the chosen crew member, the nearest
-guard, the guards, the vault, the island's edges) and the character's (its
-share against `THIRD`) are not compared: mask.md warns that a rating near a
-threshold (the island's edges, `THIRD`) can change word between runs, and
-the blind review judges that framing on the pictures. The tolerance logic is tested
+"Tolerances"), a Q3 share by more than three points, or any Q11 rating
+changes word (mask.md: "the same word"). mask.md has no Q3 row: the three
+points come from [`baseline.md`](../baseline.md), whose two runs moved
+`screen_laws`' Q3 by 2 points, with one point of slack. The Q11 words are
+every rating `measure.json` records: the island on `realm_home`,
+`universe_map` and `builder`, the character on `character`, and on the heist
+pictures the chosen crew member, the nearest guard, each guard and the vault
+(`target`). mask.md warns that a rating near a threshold (the island's
+edges, `THIRD`) can change word between runs, so a changed word is a reason
+to look at the two pictures, not by itself proof that the art moved.
+The tolerance logic is tested
 without a render by `python3 tools/render/test_audit.py`.
 
 An art task is judged blind on its pairs by the lead's verifier (plan

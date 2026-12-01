@@ -10,7 +10,7 @@ import audit  # noqa: E402
 PIC = {
     "name": "heist_play", "budget": "budget: Heist: 85446 triangles (1 mesh); 86 draw calls",
     "measure": {"band": 0.39, "panels": 0.375, "heights": {"c0": 26.0, "g0": 30.0},
-                "q3": {"g0": 0.5}, "q11": "clear"},
+                "q3": {"g0": 0.5}, "q11": {"chosen": "clear", "guard g0": "clear", "target": "clear"}},
 }
 
 
@@ -44,9 +44,23 @@ class Tolerances(unittest.TestCase):
     def test_q11_must_keep_the_same_word(self):
         # mask.md, "Tolerances": Q11 ratings, "the same word".
         b = copy.deepcopy(PIC)
-        b["measure"]["q11"] = "cut"
+        b["measure"]["q11"]["chosen"] = "cut"
         why = audit.compare(run_of(PIC), run_of(b)).get("heist_play", [])
-        self.assertTrue(any(w.startswith("Q11") for w in why), why)
+        self.assertTrue(any(w.startswith("Q11 chosen") for w in why), why)
+
+    def test_summarise_records_every_q11_word(self):
+        heist = {"Q11": {"chosen": {"name": "c0", "rating": "clear"},
+                         "nearest_guard": {"name": "g1", "rating": "cut"},
+                         "guards": {"g0": "clear", "g1": "cut"},
+                         "target": {"name": "vault", "rating": "under panel"},
+                         "island_at_edges": {"left": True}, "largest_figure_share": 0.06}}
+        self.assertEqual(audit.summarise(heist)["q11"],
+                         {"chosen": "clear", "nearest_guard": "cut", "guard g0": "clear",
+                          "guard g1": "cut", "target": "under panel"})
+        realm = {"Q11": {"island": {"rating": "cut"}, "island_at_edges": {}, "pass": False}}
+        self.assertEqual(audit.summarise(realm)["q11"], {"island": "cut"})
+        character = {"Q11": {"character": {"name": "c5", "rating": "clear", "third": False}}}
+        self.assertEqual(audit.summarise(character)["q11"], {"character": "clear"})
 
     def test_budget_must_match_exactly(self):
         b = copy.deepcopy(PIC)

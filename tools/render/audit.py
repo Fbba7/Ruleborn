@@ -12,11 +12,9 @@ OUTDIR/<name>.png (the still) and OUTDIR/audit.json (the settings, the main
 hash, each picture's figures). The mask tool's folders stay in
 OUTDIR/work/<name>/. `compare` checks two runs' figures against the
 tolerances of docs/art/3d-quality/mask.md ("Tolerances": Q1, Q2 heights, the
-Q11 word) and, for Q3, the spread docs/art/3d-quality/baseline.md measured
-between two runs. Q11 is the island rating the realm, map and builder
-pictures record; the heist's own Q11 figures are not compared (see
-README.md). README.md beside the stored day 0 says how a builder renders
-before and after.
+Q11 words) and, for Q3, the spread docs/art/3d-quality/baseline.md measured
+between two runs. README.md beside the stored day 0 says how a builder
+renders before and after.
 """
 import json
 import os
@@ -120,8 +118,19 @@ def summarise(m: dict) -> dict:
         "band": q1.get("band"), "panels": q1.get("panels_share"),
         "heights": {f["name"]: f["points"] for k in ("crew", "guards", "characters") for f in q2.get(k, [])},
         "q3": {f["name"]: f["share"] for f in q3.get("figures", [])},
-        "q11": (m.get("Q11", {}).get("island") or {}).get("rating"),
+        "q11": q11_words(m.get("Q11", {})),
     }
+
+
+def q11_words(q: dict) -> dict:
+    """Every Q11 rating a picture records, as {what: word}: the island on a
+    realm or universe screen, the character on a character screen, and on
+    the heist the chosen crew member, the nearest guard, each guard and the
+    vault (`target`). Not the island-at-edges flags or the shares."""
+    words = {k: q[k]["rating"] for k in ("island", "character", "chosen", "nearest_guard", "target")
+             if isinstance(q.get(k), dict) and q[k].get("rating")}
+    words.update({f"guard {n}": w for n, w in (q.get("guards") or {}).items()})
+    return words
 
 
 def budget_numbers(line):
@@ -152,8 +161,10 @@ def compare_one(a: dict, b: dict) -> list:
         if o is not None and abs(s - o) > Q3_TOL:
             why.append(f"Q3 {n} {s} vs {o}")
     # mask.md, "Tolerances": Q11 ratings keep "the same word".
-    if ma.get("q11") != mb.get("q11"):
-        why.append(f"Q11 {ma.get('q11')} vs {mb.get('q11')}")
+    qa, qb = ma.get("q11") or {}, mb.get("q11") or {}
+    for k in sorted(set(qa) | set(qb)):
+        if qa.get(k) != qb.get(k):
+            why.append(f"Q11 {k} {qa.get(k)} vs {qb.get(k)}")
     return why
 
 
