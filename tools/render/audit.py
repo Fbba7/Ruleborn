@@ -124,12 +124,14 @@ def summarise(m: dict) -> dict:
 
 def q11_words(q: dict) -> dict:
     """Every Q11 rating a picture records, as {what: word}: the island on a
-    realm or universe screen, the character on a character screen, and on
-    the heist the chosen crew member, the nearest guard, each guard and the
-    vault (`target`). Not the island-at-edges flags or the shares."""
+    realm or universe screen, the character on a character screen (and each
+    character of a group with none chosen), and on the heist the chosen crew
+    member, the nearest guard, each guard and the vault (`target`). Not the
+    island-at-edges flags or the shares."""
     words = {k: q[k]["rating"] for k in ("island", "character", "chosen", "nearest_guard", "target")
              if isinstance(q.get(k), dict) and q[k].get("rating")}
     words.update({f"guard {n}": w for n, w in (q.get("guards") or {}).items()})
+    words.update({f"character {n}": w for n, w in (q.get("characters") or {}).items()})
     return words
 
 

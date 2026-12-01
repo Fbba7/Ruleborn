@@ -61,6 +61,10 @@ class Tolerances(unittest.TestCase):
         self.assertEqual(audit.summarise(realm)["q11"], {"island": "cut"})
         character = {"Q11": {"character": {"name": "c5", "rating": "clear", "third": False}}}
         self.assertEqual(audit.summarise(character)["q11"], {"character": "clear"})
+        group = {"Q11": {"characters": {"h0": "clear", "h1": "off"},
+                         "character": {"name": "h1", "rating": "off", "third": True}}}
+        self.assertEqual(audit.summarise(group)["q11"],
+                         {"character": "off", "character h0": "clear", "character h1": "off"})
 
     def test_budget_must_match_exactly(self):
         b = copy.deepcopy(PIC)

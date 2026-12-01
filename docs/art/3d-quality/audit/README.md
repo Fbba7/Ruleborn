@@ -91,7 +91,8 @@ changes word (mask.md: "the same word"). mask.md has no Q3 row: the three
 points come from [`baseline.md`](../baseline.md), whose two runs moved
 `screen_laws`' Q3 by 2 points, with one point of slack. The Q11 words are
 every rating `measure.json` records: the island on `realm_home`,
-`universe_map` and `builder`, the character on `character`, and on the heist
+`universe_map` and `builder`, the character on `character` (each character
+when a group has none chosen), and on the heist
 pictures the chosen crew member, the nearest guard, each guard and the vault
 (`target`). mask.md warns that a rating near a threshold (the island's
 edges, `THIRD`) can change word between runs, so a changed word is a reason
@@ -106,13 +107,16 @@ get worse.
 ## Day 0
 
 `day0/` holds the eight pictures and `audit.json` rendered from main at the
-hash `audit.json` names, before any art task of phase 1 merged. They are the
-"before" of every later comparison until a phase's own folder replaces them.
-Since that hash, main has changed only documents and `CLAUDE.md`
-(`git diff --stat 84d2dcf9 <main> -- . ':!docs'`), so day 0 stands for main
-as it is when this task merged.
+hash `audit.json` names (`main`, 3bc56915), before any art task of phase 1
+merged. They are the "before" of every later comparison until a phase's own
+folder replaces them. The render ran on this task's branch (`head`) merged
+with that main, whose files outside `docs/` differ from main's only by the
+audit tool itself and one draw-call print in `universe_screens.gd`
+(`git diff --stat 3bc56915 <head> -- . ':!docs'`).
 
-A second full run, rendered in another container from this task's branch,
-agrees with `day0/` within the tolerances above
-(`python3 tools/render/audit.py compare day0 <run>` exits 0), Q11 words
-included.
+Two full runs in the same container (llvmpipe), rendered from this task's
+branch, agree within the tolerances above, Q11 words included:
+`python3 tools/render/audit.py compare day0 <the other run>` exits 0. Every
+`budget:` line is the same in both, and so is each Q11 word (the heist's
+`g0` reads "off" at `heist_close`, where the closer camera leaves that guard
+out of the frame, in both runs).
