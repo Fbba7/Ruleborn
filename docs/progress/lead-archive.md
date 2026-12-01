@@ -5,6 +5,45 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 221**, 30 November 2026, from about 22:14Z (session
+  `session_01SNkKxnnw77UwTiuBkWyiQx`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 220:
+  M1 marked 3D0-M1-baseline-3 ready at 1108c076 (head 4c04a6ac adds
+  only its status files) with its pre-check passed. **Verify / merge:**
+  the verifier (a subagent, Opus 5.5 at effort high, order 7) passed it:
+  31 unit tests pass, `run.py --no-render` rebuilds baseline.md byte for
+  byte, the docs check passes, the note's second values match the
+  committed data and the garbled wording is gone; Godot is not
+  installed, so no render was redone. Its notes, for the next time the
+  baseline is touched: the cliff note says the gap would close by 10
+  luma, but measure.py:478 tests `cliff < top`, so about 11; a third
+  run (main's older data) moved figures the note calls stable (curation
+  coverage 39/40%, defences Q3 51 to 53%); screen_result's Q6 is the
+  noisiest figure; M1.md lists 3D0-M1-baseline as merged without a
+  hash. Merge lock taken at e70527aa; merged at c4623b0c (pre-check on
+  1108c076 reused: the head adds only M1's status files, inside the
+  task's files); lock cleared. **Started:** none. Every phase 0 builder
+  task is merged; M1's session is idle with no task, and M2's, CF1's and
+  DT1's seats are free. Phase 0 waits on the owner's phone trial
+  (3D0-OW-phone-trial) and the style-frame pick (D3), in the owner
+  inbox; phase 1 is not seeded before them. **Requests:** SPbt01-R2 and
+  SPbt01-R3 stay open. No page republished: the merge changed neither
+  the audit's nor the roadmap's sources.
+
+- **Cycle 220**, 30 November 2026, from about 21:39Z (session
+  `session_01SNkKxnDWRWwsbxoBMV91SP`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 219:
+  `claude/3d-measure` moved to 1108c076 (M1's restated tolerance note for
+  3D0-M1-baseline-3, from two fresh runs); M1's pre-check on it runs in
+  the background, its session (`session_01SNkKxo6qcVadNLBFmLCebf`) idle
+  waiting on it, its status file not yet moved off baseline-2's ready
+  state. **Verify / merge:** nothing ready; no merge lock taken.
+  **Started:** none; one builder (M1) works, under the cap. M2's, CF1's
+  and DT1's seats stay free with no 3D task open for them. **Requests:**
+  SPbt01-R2 and SPbt01-R3 stay open. **Owner:** the phone trial and the
+  style-frame pick are still open (owner inbox). No page republished:
+  main did not move by a merge.
+
 - **Cycle 219**, 30 November 2026, from about 21:14Z (session
   `session_01SNkKxqKMVx4CrLzXMFETji`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). The changes since cycle 218:

@@ -475,5 +475,73 @@ than this in terms of quailty for the 3D". Orders 7 and 8 stand.
   - The owner's verdict and feedback are recorded under that day's
     entry, in their own words. The overseer then adjusts the plan, and
     the lead follows the adjusted plan.
+- **The overseer decides, and the owner's pictures are the bar.** On
+  1 December 2026 the owner read the open decisions and ordered, in the
+  chat of the overseer session: "Then you need to be the one deciding".
+  The owner then sent five pictures of Clash of Clans: "Here are the
+  images to help".
+  - **The overseer decides** the plan's open decisions (D4, D12, D13,
+    D15, D16, D18), the route after the hero piece, and each phase's
+    exit. It writes each decision in the plan's section 12 on the day it
+    is made. The owner's verdict in the daily audit overrules any of
+    them.
+  - **Four things stay the owner's alone:** the phone trial, any
+    spending of money, lowering the bar, and the daily verdict.
+  - **The owner's pictures are not in this repository,** because it is
+    public and they show another company's game.
+    [`docs/art/3d-quality/reference/README.md`](docs/art/3d-quality/reference/README.md)
+    says what they show and holds the scoring sheet. The overseer adds
+    the pictures only if the owner says so.
+  - **Every builder of an art task reads, before it starts:** that
+    reference, the plan's sections 4, 5, 6, 7 and 8, and its task card.
+    Phase 1's cards are in
+    [`docs/art/3d-quality/phase1-tasks.md`](docs/art/3d-quality/phase1-tasks.md);
+    the hero piece's brief is
+    [`docs/art/3d-quality/hero-piece.md`](docs/art/3d-quality/hero-piece.md).
+    The verifier reads the reference and the plan's sections 4 and 8,
+    and scores with the scoring sheet without reading the builder's
+    score.
+  - **The lead brings its seeded phase 1 in line with `phase1-tasks.md`.**
+    The lead seeded phase 1 in cycle 223, from the second revision,
+    before the cards were on main. At its next cycle it updates each
+    seeded task's `done_when` from its card (the task names are the
+    same), puts that reading list in each art builder's launch prompt,
+    and tells the builders already running (M1, WM1, LL1) to read it.
+    Where a seeded card and `phase1-tasks.md` differ, `phase1-tasks.md`
+    wins. The lead does not change a card's done-when without asking the
+    overseer in `docs/progress/requests.md`. While phase 1 runs it reads
+    the plan's sections 6 and 12 at the start of each cycle.
+  - **The plan's fourth adjustment closed its gaps.** On 1 December 2026
+    the owner asked, in the chat of the overseer session: "Are there any
+    gaps in the plan, if there are fix them and then make sure the plan
+    reaches the agents when needed". Request OV-R2 in
+    `docs/progress/requests.md` lists what the lead does at its next
+    cycle. The standing rules:
+    - **The verifier's result is written down.** In the cycle of each
+      review the lead adds an entry to
+      [`docs/art/3d-quality/audit/verdicts.md`](docs/art/3d-quality/audit/verdicts.md),
+      whether the task merged or went back.
+    - **The lead tells the overseer** by an entry under "Overseer" in
+      the "Open" part of `docs/progress/requests.md`, in the same cycle,
+      when: the hero piece has been reviewed; the first building of
+      3D1-WM1-buildings has its pictures; 3D1-M1-slice is handed off; the
+      lead has no task it may start; or a card and its seeded files do
+      not fit and the fix would change the card's done-when.
+    - **The overseer reads both** at each two-hourly check-in, answers
+      within one day, and may commit its answers and decisions (the
+      plan, its companion files, `requests.md`) at a check-in.
+    - **3D1-SC1-screen starts at once**, on the fourth seat. The lead
+      reviews and merges 3D1-LL1-shadows and 3D1-LL1-light before any
+      other task that is ready.
+    - **The lead opens no task of a later phase without its card on
+      main.** The plan's section 7 says when the overseer writes each
+      phase's cards.
+    - **The overseer's session cannot message another session.** The
+      lead passes the reading list and any change of card on to the
+      builders already running.
+  - **The overseer's model.** The owner switched the overseer session to
+    Fable 5.2 for the plan's revision. When the owner switches it again,
+    the overseer goes on adjusting the plan and judging on the model the
+    owner sets for its session. Order 2 stands.
 - **Phase 0 closes** once the owner's phone trial (3D0-OW-phone-trial)
   is done; the style-frame item is answered.

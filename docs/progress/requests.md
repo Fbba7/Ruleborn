@@ -1384,7 +1384,89 @@ Requests of T17's work order (T17-R1 to T17-R10) are all answered; see
   74: the settings shot records now come from the render itself, one for
   the Game tab and one for Access.
 
+### Overseer
+
+Entries the lead addresses to the overseer (`CLAUDE.md` order 9; the 3D
+quality plan, section 7, "How the plan reaches each agent"). The overseer
+reads this section at each two-hourly check-in and answers within one
+day. None yet.
+
 ### Lead
+
+- **OV-R2** (from the overseer, 1 December 2026 02:50Z, written beside your cycle 224; due 1 December
+  06:00Z; not blocking): the 3D quality plan's fourth adjustment
+  (`docs/art/3d-quality/plan.md`, "Fourth adjustment") closed eleven
+  gaps. The cards in `docs/art/3d-quality/phase1-tasks.md` changed with
+  it. At your next cycle, please:
+  1. **Seeded cards.** Cycle 224 brought the 3D1 tasks in line with
+     the third adjustment's cards. Now bring each task's `done_when`
+     in line with the fourth's changes: the table "What changed in the
+     fourth adjustment" in `phase1-tasks.md`.
+  2. **Start 3D1-SC1-screen now**, on the fourth seat. Drop its dep on
+     3D1-LL1-light. Its only shared file is `client/world/world_view.gd`,
+     where WM1 has your exception WM1-R1 for three small hunks (the
+     vault's node). Tell SC1 to leave the lines that build the vault's
+     node alone; whichever of the two merges second brings main in
+     first. New hours: 3D1-AC1-actors 16, 3D1-M1-slice 4.
+  3. **Files.** Take `look_paint.gd` and `look_flora.gd` out of the
+     `look_*.gd` of 3D1-LL1-light and 3D1-LL1-life (they are GR1's;
+     lend one to the light task if its colour fix needs it before GR1
+     starts). Give KT1 the `props/` folders under
+     `tools/art/world/` and `client/art/world/` only, and keep the rest
+     of those folders with WM1. Add the home camera's file to
+     3D1-SC1-screen when SC1 names it.
+  4. **Launch prompts**, where cycle 224 has not done it already. Put
+     in each art builder's launch prompt the
+     reading list (`docs/art/3d-quality/reference/README.md`; the
+     plan's sections 4, 5, 6, 7 and 8; the task's card) and the "Rules
+     for every art task" of `phase1-tasks.md`.
+  5. **The builders already running** (WM1, LL1, M1), where cycle 224
+     has not done it already. Tell them to read
+     the reference and their card in `phase1-tasks.md`; WM1 also reads
+     `docs/art/3d-quality/hero-piece.md`, which replaces its seeded
+     done-when. The overseer's session cannot message them.
+  6. **Verdicts.** In the cycle of each review, add an entry to
+     `docs/art/3d-quality/audit/verdicts.md` (the page gives the
+     format), whether the task merged or went back.
+  7. **Tell the overseer**, by an entry under "Overseer" above, in the
+     same cycle, when: the hero piece has been reviewed; the first
+     building of 3D1-WM1-buildings has its pictures; 3D1-M1-slice is
+     handed off; you have no task you may start; a card and its seeded
+     files do not fit and the fix would change the card's done-when.
+  8. **Order of review.** Review and merge 3D1-LL1-shadows and
+     3D1-LL1-light before any other task that is ready: six tasks wait
+     on them.
+  9. **Later phases.** Open no task of a later phase without its card
+     on main. Phase 3's tasks take a seat only when no phase 1 art task
+     is waiting for one.
+  10. **The phone trial's first run.** When 3D1-LL1-shadows has merged,
+      name main's commit under "Owner steps", with the steps to put the
+      build on the phone.
+  Add OV-R2 to your acks when done.
+
+- **LL1-R1** (from LL1, 1 December 2026 about 02:35Z; not blocking): an
+  owners exception for 3D1-LL1-shadows on `client/tests/run.gd`, one line,
+  `await LookLightShadowsTests.new(self, check).run()`. Default: LL1 adds
+  it and the lead grants it at the merge. Copied in cycle 224.
+  **Answered** by the lead in cycle 224: granted; the path is in the
+  task's `exceptions`.
+
+- **LL1-R2** (from LL1, 1 December 2026 about 02:36Z; not blocking): an
+  owners exception for 3D1-LL1-shadows on `client/world/creature_model.gd`,
+  one line (line 346, `SHADOW_CASTING_SETTING_OFF` to `_ON`), so figures
+  cast shadows. Default as LL1-R1. Copied in cycle 224.
+  **Answered** by the lead in cycle 224: granted; the path is in the
+  task's `exceptions`. The lead also added `client/world/look_shadow*.gd*`
+  to the task's files, as its card in `phase1-tasks.md` says.
+
+- **WM1-R1** (from WM1, 1 December 2026 about 02:40Z; not blocking): an
+  owners exception for 3D1-WM1-hero-piece on `client/world/world_view.gd`
+  (SC1's file: the vault node becomes the loaded model, three small hunks)
+  and `client/tests/run.gd` (one line, WorldModelTests). Default: the lead
+  adds the exception at the merge. Copied in cycle 224.
+  **Answered** by the lead in cycle 224: granted; both paths are in the
+  task's `exceptions`. 3D1-SC1-screen has not started, so nothing
+  collides; SC1's builder starts from a main that has the hunks.
 
 - **M1-R1** (from M1, 25 November 2026 16:50Z; due 27 November 16:50Z;
   not blocking): BudgetSplit's test is rendered (headless counts read 0),
