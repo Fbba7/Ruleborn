@@ -9,12 +9,12 @@
   "task_state": "in_progress",
   "claimed_at": "2026-12-01T02:25:00Z",
   "lease_until": "2026-12-01T12:00:00Z",
-  "updated_at": "2026-12-01T06:28:00Z",
-  "expected_next_update_by": "2026-12-01T07:13:00Z",
+  "updated_at": "2026-12-01T06:37:12Z",
+  "expected_next_update_by": "2026-12-01T07:22:12Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": null,
-    "next_step": "round 2 committed (4c211fec; 13/20, mask figures back and matching main). Round 3 in progress: warmer stone, darker plinth, mossy flagstone pad, brighter warm light with a lighter violet shade, stronger thrown shadow, MID budget moved to the dome (575/675 tris). Then question 1 pictures, the handoff and the pre-check"
+    "next_step": "round 3 revisions committed (e471c997); the MID lid vanished at home through the importer's own LODs, fixed test-first (abfda618, no LODs on the vault's glbs). Rendering round 3's pictures, then question 1, the handoff and the pre-check"
   },
   "precheck": null,
   "gate_request": null,
