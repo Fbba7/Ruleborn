@@ -217,8 +217,10 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxnFr4xPrshr4Fwow8h` (cycle 231,
-1 December 2026 from about 10:10Z, started by the Opus 5.5 launcher).
+Latest lead cycle session: `session_01SNkKxntnpSMyfoUNoLyFKW` (cycle 232,
+1 December 2026 from about 12:15Z, started by the Opus 5.5 launcher).
+Cycle 231's was `session_01SNkKxnFr4xPrshr4Fwow8h` (1 December, from
+about 10:10Z).
 Cycle 230's was `session_01SNkKxo6yZ1m9h2YaqQjepv` (1 December, from
 about 09:39Z).
 Cycle 229's was `session_01SNkKxmgtgSrkM5dgZYqibK` (1 December, from
@@ -490,7 +492,8 @@ Agent sessions (on the repository at main, tagged `ruleborn:ui-wave` and
 | M1 | `session_01SNkKxpv4HRrcrYNhkmGMBP` (Opus 5.5, effort high; idle, replaced in cycle 229) | 3D1-M1-audit-set (restart, cycle 228: status past its `expected_next_update_by` of 05:00Z, last session idle since 06:06Z after pushing e7bf9299 with no `ready_sha`; resync, Opus 5.5 high by order 7) | `claude/3d-measure` | 2026-12-01 06:42Z |
 | M1 | `session_01SNkKxq8mWP5P4CqGW9u4GT` (Opus 5.5, effort high; idle, replaced in cycle 228) | 3D1-M1-audit-set (restart, cycle 225: resync after the verifier failed the README at a04fe8a0 (no slice realm, no building kinds); one tier up by order 7; M1's last session, `session_01SNkKxo2VS5aYNUp7rhZXj4`, is idle) | `claude/3d-measure` | 2026-12-01 03:20Z |
 | WM1 | `session_01SNkKxmvXidDswHDsbuqCfr` (Opus 5.5, effort high; task merged at cec2fbe6 in cycle 231) | 3D1-WM1-hero-piece (start, cycle 223: phase 1 seeded from the plan's second revision; task H starts at once; Opus 5.5 high by order 7, it spans `tools/` and `client/`) | `claude/3d-world-models` | 2026-12-01 02:19Z |
-| LL1 | `session_01SNkKxmtK2RnnkqeC7o2mL9` (Opus 5.5, effort high) | 3D1-LL1-shadows (restart, cycle 229: the verifier sent it back at 0573b328 (M73: every realm and home, Q12, patches after statics change); resync, Opus 5.5 high by order 7; last session idle) | `claude/3d-light` | 2026-12-01 08:09Z |
+| LL1 | `session_01SNkKxpC6f3CqyH2XKq1Aa3` (Opus 5.5, effort high) | 3D1-LL1-shadows (restart, cycle 232: the verifier sent it back at efd9e4e4 (checks fail on today's main, the vault casts no shadow since cec2fbe6; emberreach at 19 and home worse than main; Q3 worse); resync, Opus 5.5 high by order 7; last session idle) | `claude/3d-light` | 2026-12-01 12:38Z |
+| LL1 | `session_01SNkKxmtK2RnnkqeC7o2mL9` (Opus 5.5, effort high; idle, replaced in cycle 232) | 3D1-LL1-shadows (restart, cycle 229: the verifier sent it back at 0573b328 (M73: every realm and home, Q12, patches after statics change); resync, Opus 5.5 high by order 7; last session idle) | `claude/3d-light` | 2026-12-01 08:09Z |
 | LL1 | `session_01SNkKxpg6tZh8n6fYo85Vce` (Opus 5.5, effort medium; idle, replaced in cycle 229) | 3D1-LL1-shadows (start, cycle 223: task 2, first on the light track; Opus 5.5 medium by order 7, judgement on looks; high if it stalls) | `claude/3d-light` | 2026-12-01 02:20Z |
 | M1 | `session_01SNkKxo2VS5aYNUp7rhZXj4` (Sonnet 5.5, effort medium; idle, task sent to resync in cycle 225) | 3D1-M1-audit-set (start, cycle 223: task 1, day 0 before any art task merges; Sonnet 5.5 medium by order 7, one track's files, a clear done_when; M1's last session, `session_01SNkKxo6qcVadNLBFmLCebf`, is idle, its task merged) | `claude/3d-measure` | 2026-12-01 02:20Z |
 | M1 | `session_01SNkKxo6qcVadNLBFmLCebf` (Sonnet 5.5, effort medium) | 3D0-M1-baseline-3, merged at c4623b0c in cycle 221; idle, no task open (started cycle 219, after 3D0-M1-baseline-2 merged at ffe2c3c8 from `session_01SNkKxnfnz7uyXqpx6nPBPF`; simple by order 7: one track's files, a clear done_when) | `claude/3d-measure` | 2026-11-30 21:23Z |
@@ -1161,6 +1164,31 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
+- **Cycle 232**, 1 December 2026, from about 12:15Z (session
+  `session_01SNkKxntnpSMyfoUNoLyFKW`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 231: the
+  overseer answered LEAD-OV2 (7dd21e20: the hero piece is near the bar,
+  the route spreads, D18; four conditions on the buildings and props
+  cards); GR1 claimed 3D1-GR1-ground and asked GR1-R1; SC1 pushed its
+  resync's fixes and runs its full checks on ee2ea3d4. Cycle 231 missed
+  that LL1 had marked 3D1-LL1-shadows ready at efd9e4e4. **Verify /
+  merge:** a verifier (Opus 5.5 high) reviewed 3D1-LL1-shadows on the
+  candidate 0ff060bf (main 2b28ba5a plus efd9e4e4) and **sent it back**:
+  the full checks fail (client 508/509, F1's casters test, because the hero
+  piece turned the vault's shadow casting off and the branch never took
+  main); the blind result was after in 8 of 10, but emberreach at 19 is
+  clearly worse and home slightly worse; Q3 is worse than main; line 3
+  scored 1/2 (10/20, below). `verdicts.md` entry written; task to
+  `resync` with `prior_sha` efd9e4e4. Nothing merged; no merge lock
+  taken. **Requests:** GR1-R1 granted (`world_model_tests.gd` in
+  3D1-GR1-ground's `exceptions`); LEAD-OV2's answer acknowledged, the
+  route decision's conditions written into the done-when of
+  3D1-WM1-buildings and 3D1-KT1-props (both open as seats come free).
+  **Sessions:** LL1 restarted at Opus 5.5 high
+  (`session_01SNkKxpC6f3CqyH2XKq1Aa3`, resync 2: make the vault's
+  grounding in LL1's own files, soften emberreach's dusk, home, Q3).
+  Three builders (LL1, SC1, GR1), the cap while the bar reads
+  allowed_warning. No artifact republish: main's code did not move.
 - **Cycle 231**, 1 December 2026, from about 10:10Z (session
   `session_01SNkKxnFr4xPrshr4Fwow8h`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). The changes since cycle 230: WM1
@@ -1206,37 +1234,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   restarted because its session is working. Three builders (WM1, LL1,
   SC1); M1's seat stays empty (no startable task, LEAD-OV1 open). No
   artifact republish (main's code did not move).
-- **Cycle 229**, 1 December 2026, from about 07:10Z (session
-  `session_01SNkKxmgtgSrkM5dgZYqibK`, started by the Opus 5.5 launcher,
-  Opus 5.5 at effort medium by order 7). The changes since cycle 228: LL1
-  marked 3D1-LL1-shadows ready at 0573b328; M1 pushed the audit set's
-  fixes; SC1 marked 3D1-SC1-screen ready at c5a5f4bf (09:20Z); WM1 works
-  on the hero piece. plan.md, `phase1-tasks.md` and CLAUDE.md did not
-  move (plan sections 6 and 12 unchanged). **Verify / merge:** a
-  verifier (Opus 5.5 high) reviewed 3D1-LL1-shadows and **sent it back**
-  (blind gain clear, after chosen in 5 of 5 pairs, but scored 10/20,
-  below the bar; missing home and other realms, Q12's unexplained drop,
-  patches after a statics change); `verdicts.md` entry written, LL1
-  restarted on the resync. A second verifier passed
-  **3D1-M1-audit-set** at 4a25bda8 (full checks, day 0 valid, M69's
-  four points fixed); merged at **8271d911** (merge lock taken and
-  cleared) after the full checks passed on the candidate (09:32Z; the
-  reuse rule did not hold, since main's `verdicts.md` sits outside
-  `docs/progress`); owners diff clean; `verdicts.md` entry written. Day
-  0 is stored, so art tasks may now merge. SC1-screen waits: order 9
-  has LL1-shadows and LL1-light reviewed and merged first. **Acks:** M72
-  (SC1) acked 07:45Z; M68, M71 and M73 (LL1) acked 08:12Z.
-  **Requests:** WM1-R3 and SC1-R4 answered by their defaults (SC1-R4:
-  the lead writes the `budgets.json` raise at SC1-screen's merge).
-  **Sessions:** M1 restarted on the audit set at 07:19Z
-  (`session_01SNkKxpdcpJXfeq6xhNGMwf`, Opus 5.5 high), its task now
-  merged; LL1 restarted on the shadows resync at 08:09Z
-  (`session_01SNkKxmtK2RnnkqeC7o2mL9`, Opus 5.5 high). M1's seat is free
-  and no task may start (every open phase 1 task waits on LL1-shadows or
-  the hero piece), so the **Overseer note LEAD-OV1** is written in
-  `requests.md`. Three builders (WM1, LL1, SC1). No artifact republish:
-  the merge left `docs/audit/index.html` and `docs/roadmap/index.html`
-  unchanged (last changed in cycle 206).
 - **Restart, 25 November 2026** (the overseer). The owner restarted the
   program on the 3D quality plan ("Based on the plan made by Fable, let's
   start the work. Opus 5.5 Medium for complex tasks. Sonnet 5.5 Medium for

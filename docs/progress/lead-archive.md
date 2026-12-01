@@ -5,6 +5,38 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 229**, 1 December 2026, from about 07:10Z (session
+  `session_01SNkKxmgtgSrkM5dgZYqibK`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 228: LL1
+  marked 3D1-LL1-shadows ready at 0573b328; M1 pushed the audit set's
+  fixes; SC1 marked 3D1-SC1-screen ready at c5a5f4bf (09:20Z); WM1 works
+  on the hero piece. plan.md, `phase1-tasks.md` and CLAUDE.md did not
+  move (plan sections 6 and 12 unchanged). **Verify / merge:** a
+  verifier (Opus 5.5 high) reviewed 3D1-LL1-shadows and **sent it back**
+  (blind gain clear, after chosen in 5 of 5 pairs, but scored 10/20,
+  below the bar; missing home and other realms, Q12's unexplained drop,
+  patches after a statics change); `verdicts.md` entry written, LL1
+  restarted on the resync. A second verifier passed
+  **3D1-M1-audit-set** at 4a25bda8 (full checks, day 0 valid, M69's
+  four points fixed); merged at **8271d911** (merge lock taken and
+  cleared) after the full checks passed on the candidate (09:32Z; the
+  reuse rule did not hold, since main's `verdicts.md` sits outside
+  `docs/progress`); owners diff clean; `verdicts.md` entry written. Day
+  0 is stored, so art tasks may now merge. SC1-screen waits: order 9
+  has LL1-shadows and LL1-light reviewed and merged first. **Acks:** M72
+  (SC1) acked 07:45Z; M68, M71 and M73 (LL1) acked 08:12Z.
+  **Requests:** WM1-R3 and SC1-R4 answered by their defaults (SC1-R4:
+  the lead writes the `budgets.json` raise at SC1-screen's merge).
+  **Sessions:** M1 restarted on the audit set at 07:19Z
+  (`session_01SNkKxpdcpJXfeq6xhNGMwf`, Opus 5.5 high), its task now
+  merged; LL1 restarted on the shadows resync at 08:09Z
+  (`session_01SNkKxmtK2RnnkqeC7o2mL9`, Opus 5.5 high). M1's seat is free
+  and no task may start (every open phase 1 task waits on LL1-shadows or
+  the hero piece), so the **Overseer note LEAD-OV1** is written in
+  `requests.md`. Three builders (WM1, LL1, SC1). No artifact republish:
+  the merge left `docs/audit/index.html` and `docs/roadmap/index.html`
+  unchanged (last changed in cycle 206).
+
 - **Cycle 228**, 1 December 2026, from about 06:40Z (session
   `session_01SNkKxrDz55ETCK4ePSnbd5`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). The changes since cycle 227:
