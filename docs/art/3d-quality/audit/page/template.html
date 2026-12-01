@@ -1,0 +1,271 @@
+<title>3D Daily Audit</title>
+<style>
+:root{
+  --bg:#f6f3ee;--surface:#fffdf9;--ink:#1f1b16;--muted:#6b6258;--line:#e2dbd0;
+  --accent:#b8641b;--accent-ink:#fff;--good:#2f7a3d;--warn:#a36a00;--bad:#b23b2e;--shift:#5a4bb0;
+  --radius:12px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#161411;--surface:#201d19;--ink:#efe9e0;--muted:#a79d90;--line:#36312a;
+  --accent:#e08a3c;--accent-ink:#1a120a;--good:#5fbf6e;--warn:#e0a63c;--bad:#e8705f;--shift:#9d8ff0;
+}}
+:root[data-theme="dark"]{
+  --bg:#161411;--surface:#201d19;--ink:#efe9e0;--muted:#a79d90;--line:#36312a;
+  --accent:#e08a3c;--accent-ink:#1a120a;--good:#5fbf6e;--warn:#e0a63c;--bad:#e8705f;--shift:#9d8ff0;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:24px 16px 64px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:20px}
+h1{font-size:26px;line-height:1.2;margin:0}
+h2{font-size:20px;margin:0 0 4px}
+h3{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:28px 0 10px}
+.sub{color:var(--muted);margin:4px 0 0}
+select{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.oneline{font-size:18px;margin:8px 0 0}
+.pair{margin-top:16px}
+.pair-label{font-weight:600;margin:0 0 8px}
+.grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:600px){.grid{grid-template-columns:1fr 1fr}}
+figure{margin:0;position:relative}
+figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line);cursor:zoom-in}
+figcaption{position:absolute;top:8px;left:8px;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(0,0,0,.6);color:#fff}
+figcaption.after{background:var(--accent);color:var(--accent-ink)}
+table{width:100%;border-collapse:collapse}
+td{padding:8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{color:var(--muted);width:38%;padding-right:12px}
+ul{margin:0;padding-left:20px}
+li{margin:4px 0}
+.verdicts{display:grid;grid-template-columns:1fr;gap:10px;margin-top:4px}
+@media (min-width:600px){.verdicts{grid-template-columns:1fr 1fr}}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:14px;border:2px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer}
+.opt input{margin-top:4px;accent-color:var(--accent)}
+.opt b{display:block}
+.opt span{color:var(--muted);font-size:14px}
+.opt:has(input:checked){border-color:var(--accent)}
+.opt[data-v="good"] b{color:var(--good)}.opt[data-v="notenough"] b{color:var(--warn)}
+.opt[data-v="worse"] b{color:var(--bad)}.opt[data-v="change"] b{color:var(--shift)}
+textarea{width:100%;min-height:120px;font:inherit;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);margin-top:12px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:12px}
+button{font:inherit;font-weight:600;padding:10px 20px;border-radius:10px;border:0;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+.status{color:var(--muted);font-size:14px}
+.saved{border-left:4px solid var(--accent);padding:10px 14px;margin-top:14px;background:var(--bg);border-radius:6px}
+.saved p{margin:4px 0;white-space:pre-wrap}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+fieldset:disabled .opt{cursor:default}
+fieldset:disabled .opt:not(:has(input:checked)){opacity:.55}
+fieldset:disabled textarea{opacity:.8}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.note{color:var(--muted);font-size:14px;margin:0 0 12px}
+.hist{list-style:none;padding:0;margin:0}
+.hist li{border-left:3px solid var(--line);padding:6px 12px;margin:8px 0}
+.hist li:first-child{border-left-color:var(--accent)}
+.hist .when{color:var(--muted);font-size:13px}
+.hist q{display:block;white-space:pre-wrap;margin-top:2px}
+dialog{border:0;padding:0;background:transparent;max-width:96vw}
+dialog img{max-width:96vw;max-height:92vh;border-radius:8px}
+dialog::backdrop{background:rgba(0,0,0,.8)}
+</style>
+
+<main>
+  <header>
+    <div>
+      <h1>3D Daily Audit</h1>
+      <p class="sub">Look at the pictures, then give your verdict. The overseer reads it and adjusts the plan.</p>
+    </div>
+    <label id="pickWrap" hidden>Day <select id="pick"></select></label>
+  </header>
+
+  <section class="card" id="entry"></section>
+
+  <h3>Your verdict</h3>
+  <section class="card">
+    <p class="note" id="rule">One verdict per day. After you save it you can edit it; every version is kept and sent to the overseer.</p>
+    <form id="form">
+      <fieldset id="fields">
+        <div class="verdicts">
+          <label class="opt" data-v="good"><input type="radio" name="v" value="good"><div><b>Good, keep going</b><span>The gain is real and the direction is right.</span></div></label>
+          <label class="opt" data-v="notenough"><input type="radio" name="v" value="notenough"><div><b>Better, but not enough</b><span>Right direction, push harder or faster.</span></div></label>
+          <label class="opt" data-v="worse"><input type="radio" name="v" value="worse"><div><b>Not better</b><span>I don't see a real gain, or it got worse.</span></div></label>
+          <label class="opt" data-v="change"><input type="radio" name="v" value="change"><div><b>Change direction</b><span>Stop this route and try something else.</span></div></label>
+        </div>
+        <textarea id="fb" placeholder="What you think, in your own words (optional): what to fix, what you like, what to try."></textarea>
+      </fieldset>
+      <div class="row">
+        <button id="save" type="submit" disabled>Save verdict</button>
+        <button id="edit" type="button" hidden>Edit verdict</button>
+        <button id="cancel" type="button" class="ghost" hidden>Cancel</button>
+        <span class="status" id="status">Connecting…</span>
+      </div>
+    </form>
+    <div id="histBox"></div>
+  </section>
+</main>
+<dialog id="zoom"><img alt=""></dialog>
+
+<script>
+const DAYS = /*DAYS*/[];
+const LABEL = {good:"Good, keep going", notenough:"Better, but not enough", worse:"Not better", change:"Change direction"};
+const $ = s => document.querySelector(s);
+const el = (tag, text, cls) => { const n = document.createElement(tag); if (text != null) n.textContent = text; if (cls) n.className = cls; return n; };
+
+let current = DAYS[0] ? DAYS[0].date : null;
+let saved = {};          // date -> verdict doc
+let db = null, canWrite = false, editing = false, dirty = false, busy = false, comments = null;
+
+function renderEntry(){
+  const d = DAYS.find(x => x.date === current), box = $("#entry");
+  box.replaceChildren();
+  if (!d){ box.append(el("p","No entry yet.")); return; }
+  box.append(el("h2", d.title), el("p", d.oneLine, "oneline"));
+  for (const p of d.pairs){
+    const wrap = el("div", null, "pair"); wrap.append(el("p", p.label, "pair-label"));
+    const g = el("div", null, "grid");
+    for (const [src, cap, cls] of [[p.beforeSrc,"Before",""],[p.afterSrc,"After","after"]]){
+      const f = el("figure"), img = el("img"); img.src = src; img.alt = p.label + ", " + cap.toLowerCase(); img.loading = "lazy";
+      img.onclick = () => { $("#zoom img").src = src; $("#zoom").showModal(); };
+      f.append(img, el("figcaption", cap, cls)); g.append(f);
+    }
+    wrap.append(g); box.append(wrap);
+  }
+  const sec = (t, node) => { box.append(el("h3", t), node); };
+  const t = el("table"); for (const [k,v] of d.facts){ const r = el("tr"); r.append(el("td",k), el("td",v)); t.append(r); }
+  sec("The numbers", t);
+  const list = a => { const u = el("ul"); a.forEach(x => u.append(el("li", x))); return u; };
+  if (d.weak?.length) sec("Still weak", list(d.weak));
+  if (d.notDone?.length) sec("Not done or sent back", list(d.notDone));
+  if (d.decision) sec("The overseer's decision", el("p", d.decision));
+  if (d.next) sec("Next", el("p", d.next));
+}
+
+// Every version of a day's verdict, oldest first (an older doc without a history counts as one version).
+function versions(s){
+  if (!s || !LABEL[s.verdict]) return [];
+  if (Array.isArray(s.history) && s.history.length) return s.history.filter(h => h && LABEL[h.verdict]);
+  return [{ verdict: s.verdict, feedback: s.feedback || "", at: s.savedAt, kind: "first" }];
+}
+const kindName = (h, i) => i === 0 ? "First verdict" : "Edit " + i;
+const when = at => at ? new Date(at).toLocaleString() : "";
+
+function fillForm(s){
+  document.querySelectorAll('input[name=v]').forEach(i => i.checked = !!s && i.value === s.verdict);
+  $("#fb").value = s && typeof s.feedback === "string" ? s.feedback : "";
+}
+
+function render(){
+  const s = saved[current], has = versions(s).length > 0;
+  if (!dirty) fillForm(s);
+  const open = !has || editing;
+  $("#fields").disabled = !open || !canWrite || busy;
+  $("#save").hidden = !open;
+  $("#save").textContent = has ? "Save changes" : "Save verdict";
+  $("#edit").hidden = open || !canWrite;
+  $("#cancel").hidden = !(has && editing);
+  // History
+  const box = $("#histBox"), vs = versions(s);
+  box.replaceChildren();
+  if (vs.length){
+    box.append(el("h3", vs.length > 1 ? "History (" + vs.length + " versions)" : "Saved"));
+    const ul = el("ul", null, "hist");
+    vs.map((h, i) => [h, i]).reverse().forEach(([h, i]) => {
+      const li = el("li");
+      li.append(el("div", kindName(h, i) + (when(h.at) ? " · " + when(h.at) : ""), "when"), el("b", LABEL[h.verdict]));
+      if (h.feedback) li.append(el("q", h.feedback));
+      ul.append(li);
+    });
+    box.append(ul);
+  }
+  updateButton();
+}
+
+function updateButton(){
+  const picked = document.querySelector('input[name=v]:checked'), s = saved[current];
+  const fb = $("#fb").value.trim();
+  const same = s && picked && picked.value === s.verdict && fb === (s.feedback || "");
+  $("#save").disabled = !(db && canWrite && picked && current && !busy && !same);
+}
+
+function select(date){ current = date; editing = false; dirty = false; render(); }
+
+// Day picker
+if (DAYS.length > 1){
+  $("#pickWrap").hidden = false;
+  for (const d of DAYS){ const o = el("option", d.title); o.value = d.date; $("#pick").append(o); }
+  $("#pick").onchange = e => select(e.target.value);
+}
+$("#form").addEventListener("input", () => { dirty = true; updateButton(); });
+$("#edit").onclick = () => { editing = true; dirty = false; $("#status").textContent = ""; render(); $("#fb").focus(); };
+$("#cancel").onclick = () => { editing = false; dirty = false; $("#status").textContent = ""; render(); };
+$("#zoom").onclick = () => $("#zoom").close();
+renderEntry(); render();
+
+// Shared storage
+(async () => {
+  const timer = setTimeout(() => { if (!db) $("#status").textContent = "Can't reach the saved verdicts yet."; }, 10000);
+  try {
+    if (!window.claude?.use){ clearTimeout(timer); $("#status").textContent = "Open this page in Claude to save a verdict."; return; }
+    const [dbNs, user, cm] = await Promise.all([claude.use("db"), claude.use("user"), claude.use("comments")]);
+    comments = cm;
+    if (!dbNs){ clearTimeout(timer); $("#status").textContent = "Sign in to Claude to save a verdict."; return; }
+    canWrite = user ? !!(await user.isOwner()) : false;
+    dbNs.collection("verdicts").onSnapshot(snap => {
+      db = dbNs;
+      if (!snap.metadata.fromCache){ clearTimeout(timer); if (!busy) $("#status").textContent = canWrite ? $("#status").textContent.replace(/^Connecting…$/, "") : "Only the owner can save a verdict here."; }
+      saved = {}; snap.docs.forEach(doc => { saved[doc.id] = doc.data() || {}; });
+      render();
+    }, err => { clearTimeout(timer); $("#status").textContent = "Saved verdicts are unavailable (" + (err?.code || "error") + ")."; });
+  } catch (e){ clearTimeout(timer); $("#status").textContent = "Saved verdicts are unavailable."; }
+})();
+
+// Cut a string to at most n bytes of UTF-8, without splitting a character.
+function cutBytes(str, n){
+  const enc = new TextEncoder();
+  if (enc.encode(str).length <= n) return str;
+  let lo = 0, hi = str.length;
+  while (lo < hi){ const mid = (lo + hi + 1) >> 1; if (enc.encode(str.slice(0, mid)).length <= n) lo = mid; else hi = mid - 1; }
+  return str.slice(0, lo) + "…";
+}
+const clean = t => t.replace(/\r/g, "").replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, "");
+
+$("#form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const picked = document.querySelector('input[name=v]:checked');
+  if (!db || !canWrite || !picked || !current || busy) return;
+  const s = saved[current], prev = versions(s);
+  const feedback = $("#fb").value.trim().slice(0, 4000);
+  const at = new Date().toISOString();
+  const n = prev.length;                      // 0: first verdict; n: edit n
+  const history = prev.concat([{ verdict: picked.value, feedback, at, kind: n ? "edit" : "first" }]);
+  const doc = { verdict: picked.value, feedback, savedAt: at, firstSavedAt: (s && s.firstSavedAt) || (prev[0] && prev[0].at) || at, edits: n, history };
+  busy = true; render(); $("#status").textContent = "Saving…";
+  // Tell the overseer right away: a comment sent to Claude wakes its session.
+  let told = Promise.resolve(false);
+  if (comments){
+    told = (async () => {
+      if ((await comments.canSendToClaude()) !== "available") return false;
+      const anchor = await comments.anchorFor($("#form"));
+      const last = prev[n - 1];
+      const head = n
+        ? "Owner's verdict for " + current + ", edit " + n + ": " + LABEL[picked.value] + " (was: " + LABEL[last.verdict] + ")"
+        : "Owner's verdict for " + current + ", first verdict: " + LABEL[picked.value];
+      const fb = feedback ? "\nFeedback: " + clean(feedback) : "\nFeedback: (none)";
+      const was = n && last.feedback && last.feedback !== feedback ? "\nEarlier feedback: " + clean(last.feedback) : "";
+      await comments.sendToClaude({ anchor, text: cutBytes(head + fb + was, 3800) });
+      return true;
+    })().catch(() => false);
+  }
+  try {
+    await db.doc("verdicts/" + current).set(doc);
+    saved[current] = doc; editing = false; dirty = false; busy = false;
+    $("#status").textContent = (await told)
+      ? (n ? "Edit saved and sent to the overseer." : "Saved and sent to the overseer.")
+      : (n ? "Edit saved. The overseer will read it at the next check-in." : "Saved. The overseer will read it at the next check-in.");
+  } catch (err){
+    busy = false;
+    $("#status").textContent = err?.code === "permission_denied" ? "Only the owner can save a verdict here." : "Couldn't save (" + (err?.code || "error") + "). Try again.";
+  }
+  render();
+});
+</script>

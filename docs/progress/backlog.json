@@ -571,21 +571,21 @@
         "The lead writes the verifier's result in docs/art/3d-quality/audit/verdicts.md in the cycle of the review, and tells the overseer of hand-offs in docs/progress/requests.md"
       ],
       "gate_items": [],
-      "attempts": 1,
+      "attempts": 2,
       "estimate_h": 10,
       "tier": 2,
       "critical": true,
       "state": "resync",
       "claim": null,
       "prior_branch": "claude/3d-light",
-      "prior_sha": "0573b328f2446a955d75342c9f0bf5ab32a7321e",
+      "prior_sha": "efd9e4e41f42864dfe979216d10d02f3178256c4",
       "ready_sha": null,
       "merged_sha": null,
       "exceptions": [
         "client/tests/run.gd",
         "client/world/creature_model.gd"
       ],
-      "updated_at": "2026-12-01T08:10:00Z",
+      "updated_at": "2026-12-01T12:35:00Z",
       "updated_by": "lead"
     },
     {
@@ -721,7 +721,8 @@
         "Verifier (plan section 8): reads reference/README.md and plan sections 4 and 8, runs the blind before-and-after comparison, scores the task's lines with the scoring sheet without reading the builder's score; merges only on a gain of 'clear' or 'large' on its main picture, with no picture worse",
         "Merges only after 3D1-M1-audit-set has merged and day 0 is stored",
         "Done-when from the overseer's card in docs/art/3d-quality/phase1-tasks.md (cycle 224, order 9); where this list and the card differ, the card wins",
-        "The lead writes the verifier's result in docs/art/3d-quality/audit/verdicts.md in the cycle of the review, and tells the overseer of hand-offs in docs/progress/requests.md"
+        "The lead writes the verifier's result in docs/art/3d-quality/audit/verdicts.md in the cycle of the review, and tells the overseer of hand-offs in docs/progress/requests.md",
+        "OV-R3 / D20 (owner's verdict, 1 December 2026; card in docs/art/3d-quality/phase1-tasks.md wins): the vault becomes the largest building of the realm, about 1.6 times its present height and width at the play camera, taller and wider than any other building; its base stays on its own tile, the crew's lanes stay open, and heads and markers by it stay at least 80% visible. The verifier checks the vault's size on the play-camera picture."
       ],
       "gate_items": [],
       "attempts": 0,
