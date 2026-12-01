@@ -186,8 +186,10 @@ ground. r6 answers the first two; the rest is in the hand-off.
 
 The verifier sent the task back at efd9e4e4 on four points. Every picture
 in `resync/` comes from `tools/render/audit.py` (its audit set, rendered at
-1080 × 2340 and stored at half size) or the realm shots below, rendered from
-main at a622ec09 (before) and from this branch (after), main on the left.
+1080 × 2340 and stored at half size) or the realm shots below, main on the
+left. The four audit pictures are main at 35d62220 (with 3D1-SC1-screen,
+which moved the heist and home cameras) against this branch with that main
+merged in (round 8); the realm shots are main at a622ec09 against round 5.
 
 | Picture | What it shows |
 |---|---|
@@ -253,7 +255,19 @@ Mean luma (0 to 255) of the walls Q3's home crop looks at, `realm_home.png`:
 | after (round 7) | 103.1 | 152.9 | 109.3 |
 
 (Boxes on the 1080 × 2340 still: house 2 at 630,900 to 720,970; the well at
-380,870 to 510,930; house 7 at 620,1150 to 770,1250.) The well's box takes in
+380,870 to 510,930; house 7 at 620,1150 to 770,1250.)
+
+3D1-SC1-screen, merged to main at 35d62220, set the home camera farther
+back, so the same walls sit smaller and higher in the frame. On that main,
+against this branch with it merged in (round 8):
+
+| | house 2 (wall) | the well | house 7 (wall) |
+|---|---:|---:|---:|
+| main (35d62220) | 111.6 | 150.7 | 111.2 |
+| after (round 8) | 115.2 | 149.7 | 112.9 |
+
+(Boxes: house 2 at 590,810 to 645,850; the well at 410,795 to 500,840;
+house 7 at 585,995 to 700,1060.) The well's box takes in
 part of the well's own thrown shadow, which is where it now falls; its stone
 in the sun reads as main's. Between rounds 5 and 7 the well's box moves by
 falling petals only (a pixel diff of the two stills shows petals and the
@@ -275,38 +289,41 @@ A watch point: the porch floor in the house's own shadow reads dark violet.
 ### Point 4: Q3
 
 Q3 (each figure's distance from the ground's gray; lower is better), main
-against after, the audit's own measure:
+at 35d62220 against round 8 (this branch with that main merged in), the
+audit's own measure:
 
 | Shot | Figure | Main | Resync | Change |
 |---|---|---|---|---|
-| heist_play | c0 | 0.127 | 0.124 | -0.004 |
-| heist_play | c1 | 0.180 | 0.193 | +0.013 |
-| heist_play | c2 | 0.154 | 0.150 | -0.004 |
+| heist_play | c0 | 0.127 | 0.128 | +0.001 |
+| heist_play | c1 | 0.184 | 0.193 | +0.009 |
+| heist_play | c2 | 0.159 | 0.124 | -0.034 |
 | heist_play | g0 | 0.320 | 0.286 | -0.034 |
-| heist_play | g1 | 0.183 | 0.162 | -0.021 |
-| heist_world | c0 | 0.130 | 0.123 | -0.007 |
+| heist_play | g1 | 0.188 | 0.162 | -0.026 |
+| heist_world | c0 | 0.128 | 0.123 | -0.005 |
 | heist_world | c1 | 0.182 | 0.193 | +0.011 |
-| heist_world | c2 | 0.161 | 0.148 | -0.012 |
-| heist_world | g0 | 0.321 | 0.286 | -0.035 |
-| heist_world | g1 | 0.179 | 0.163 | -0.017 |
-| heist_close | c0 | 0.140 | 0.141 | +0.001 |
-| heist_close | c1 | 0.212 | 0.228 | +0.016 |
-| heist_close | c2 | 0.155 | 0.135 | -0.021 |
-| heist_close | g1 | 0.180 | 0.184 | +0.004 |
-| heist_dusk | c0 | 0.048 | 0.052 | +0.004 |
-| heist_dusk | c1 | 0.152 | 0.153 | +0.001 |
-| heist_dusk | c2 | 0.177 | 0.170 | -0.006 |
-| heist_dusk | g0 | 0.282 | 0.301 | +0.018 |
-| heist_dusk | g1 | 0.162 | 0.158 | -0.005 |
+| heist_world | c2 | 0.155 | 0.120 | -0.035 |
+| heist_world | g0 | 0.321 | 0.285 | -0.036 |
+| heist_world | g1 | 0.183 | 0.163 | -0.020 |
+| heist_close | c0 | 0.138 | 0.142 | +0.004 |
+| heist_close | c1 | 0.218 | 0.215 | -0.003 |
+| heist_close | c2 | 0.162 | 0.110 | -0.052 |
+| heist_close | g1 | 0.180 | 0.178 | -0.002 |
+| heist_dusk | c0 | 0.049 | 0.051 | +0.002 |
+| heist_dusk | c1 | 0.154 | 0.146 | -0.007 |
+| heist_dusk | c2 | 0.171 | 0.133 | -0.038 |
+| heist_dusk | g0 | 0.287 | 0.309 | +0.022 |
+| heist_dusk | g1 | 0.160 | 0.159 | -0.000 |
 | character | h0 | 0.045 | 0.052 | +0.007 |
-| builder | g0 | 0.307 | 0.208 | -0.099 |
-| builder | g1 | 0.271 | 0.257 | -0.015 |
+| builder | g0 | 0.311 | 0.209 | -0.101 |
+| builder | g1 | 0.280 | 0.225 | -0.055 |
 
 No figure rises by more than the 0.03 tolerance; the worst rise is
-+0.018 (heist_dusk's guard g0); the crew's worst is +0.016 (heist_close's
++0.022 (heist_dusk's guard g0); the crew's worst is +0.011 (heist_world's
 c1), and several figures drop well below main's (the builder's guards by
-0.02 to 0.10). Run against run, the same code moves a figure by up to 0.004
-(heist_dusk and heist_close rendered twice in round 6).
+0.06 and 0.10, the carrier c2 by 0.03 to 0.05). Run against run, the same
+code moves a figure by up to 0.004 (heist_dusk and heist_close rendered
+twice in round 6). Against main at a622ec09, round 7 (before the merge)
+stood at a worst of +0.018, the same guard.
 
 ### Rounds of the resync
 
@@ -324,7 +341,8 @@ against main.
 | 4 | a1a7f2fc: the wall fill eased to 0.35, so the side away from both sun and view keeps the dark step | 103 / 155 / 110 | +0.023 | Three tones on the buildings again, walls still at or above main; Emberreach at 19 still darker than main | 2 | 2 | 1 |
 | 5 | 0a4e0765: the four low-sun changes of point 2 | 103 / 155 / 110 | +0.026 | Emberreach's shadows soft red-brown, like main's; noon and the other realms unchanged | 2 | 2 | 1 |
 | 6 | the code review's fixes (below), with the figures' sheen read from the sun alone | 104 / 153 / 109 | +0.036 | The dusk guard g0 at 0.315 and 0.318 in two re-renders: over tolerance, not noise | 2 | 2 | 1 |
-| 7 | this commit: the review's fixes, the sheen back on the lit tone (fill included) | 103 / 153 / 109 | +0.018 | Q3 within tolerance; the Vault's painted contact turned to the sun at home and in the heist | 2 | 2 | 1 |
+| 7 | c5008c65: the review's fixes, the sheen back on the lit tone (fill included) | 103 / 153 / 109 | +0.018 | Q3 within tolerance; the Vault's painted contact turned to the sun at home and in the heist | 2 | 2 | 1 |
+| 8 | 5c50db58: main at 35d62220 (3D1-SC1-screen) merged in; no change of look | 115 / 150 / 113 (new framing; main 112 / 151 / 111) | +0.022 | Against the new main: the shadows still read beside each building and under each figure at the farther camera | 2 | 2 | 1 |
 
 Line 6 does not move: the accent is the pieces' own colour, which this task
 does not touch.
@@ -362,9 +380,10 @@ A fifth change, reading the figures' sheen from the sun alone, cost Q3
 
 ### Checks
 
-- Client tests: 510 of 510 (`python3 client/status.py`), with the Vault
-  test failing before fix 1 and passing after.
+- Client tests: 517 of 517 (`python3 client/status.py`) on round 8 (510
+  of 510 on round 7, before main's new tests came in), with the Vault test
+  failing before fix 1 and passing after.
 - `gdlint` from `client/` (as `tools/check_all.sh` runs it): no problems.
-- No "SHADER ERROR" in any audit log of round 7.
+- No "SHADER ERROR" in any audit log of rounds 7 and 8, nor in the client tests' log.
 - The full checks (`tools/run_checks.sh`) on the hand-off commit: in
   `docs/progress/LL1.md` and `docs/progress/status/LL1.json`.
