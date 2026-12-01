@@ -537,21 +537,23 @@ func rim_rocks() -> Array:
 	var rock_cols: Array[Color] = []
 	var rock: Color = (palette["cliff"] as Color).lerp(palette["dirt"], 0.3)
 	var mixed := rock.lerp(palette["dirt"], 0.5)
+	# The boulders are weathered stone, grayer than the earthy rocks around them.
+	var boulder: Color = (palette["stone"] as Color).lerp(palette["cliff"], 0.35)
 	for i in _few(14, 0.5):
 		var q := _rng.randf() * TAU
 		var e := edge(q) - 0.1
 		var n := 2 + _rng.randi() % 3
 		for kk in n:
 			var f := _rng.randf()
-			var sz := 0.18 + f * 0.26 if kk > 0 else 0.62 + f * 0.25
+			var sz := 0.18 + f * 0.26 if kk > 0 else 0.58 + f * 0.18
 			var p := Vector3(cos(q) * e + (_rng.randf() - 0.5) * 0.5, -0.06 + _rng.randf() * 0.16,
 				sin(q) * e + (_rng.randf() - 0.5) * 0.5)
 			if kk == 0:
 				p = Vector3(cos(q) * (e - 0.15), 0.0, sin(q) * (e - 0.15))
-				p.y = height(p.x, p.z) - 0.12 * sz
+				p.y = height(p.x, p.z) - 0.22 * sz
 			rocks.append(Transform3D(Basis(Vector3(_rng.randf(), 1, _rng.randf()).normalized(), _rng.randf() * TAU)
-				.scaled(Vector3(1.0, 0.75, 1.0) * sz), p))
-			rock_cols.append(rock if kk % 2 == 1 else mixed)
+				.scaled(Vector3(1.0, 0.8 if kk == 0 else 0.75, 1.0) * sz), p))
+			rock_cols.append(boulder.darkened(0.12 * (i % 3)) if kk == 0 else rock if kk % 2 == 1 else mixed)
 	return [rocks, rock_cols]
 
 
@@ -883,6 +885,7 @@ func waterfalls() -> Array:
 			# UV.x is how far from the shore, as the water shader reads it.
 			pools.tri(pool_c, pool_c + Vector3(cos(a0), 0, sin(a0)) * 0.8, pool_c + Vector3(cos(a1), 0, sin(a1)) * 0.8,
 				Color.WHITE, Vector3.UP, Vector2(1, 0), Vector2.ZERO, Vector2.ZERO)
+		_churn(pools, pool_c, Vector3(ca, 0, sa), Vector3(-sa, 0, ca))
 		for st in 9:
 			var sa2 := TAU * (st + _rng.randf() * 0.4) / 9.0
 			var sp := pool_c + Vector3(cos(sa2), -0.02, sin(sa2)) * (0.8 + _rng.randf() * 0.1)
@@ -912,6 +915,26 @@ func waterfalls() -> Array:
 			prev_r = r
 		feet.append(Vector3(ca * (e + 0.4), -7.2 * s, sa * (e + 0.4)))
 	return [ribbons.mesh(), pools.mesh(), feet, stones]
+
+
+## White water where a fall leaves its pool: small blobs of foam along both
+## sides of the outflow, from inside the pool out to the lip. Every corner has
+## UV.x 0, so the water shader paints them all foam. No random draws, so the
+## rest of the island keeps its seeds.
+func _churn(pools: LookMesh, pool_c: Vector3, out: Vector3, side: Vector3) -> void:
+	for k in 8:
+		for sgn: float in [-1.0, 1.0]:
+			var j := sin(k * 12.9898 + sgn * 4.1) * 0.5 + 0.5
+			var d := 0.15 + 1.0 * k / 7.0
+			var w := 0.3 + 0.18 * j + 0.1 * d
+			var c := pool_c + out * d + side * sgn * w
+			c.y = maxf(pool_c.y + 0.012, height(c.x, c.z) + 0.035)
+			var r := 0.1 + 0.08 * (1.0 - j) + 0.04 * (1.0 - d)
+			for i in 6:
+				var a0 := TAU * i / 6.0 + j
+				var a1 := TAU * (i + 1) / 6.0 + j
+				pools.tri(c, c + Vector3(cos(a0), 0, sin(a0)) * r, c + Vector3(cos(a1), 0, sin(a1)) * r,
+					Color.WHITE, Vector3.UP, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO)
 
 
 ## A point `u` of the way along a Catmull-Rom curve through `pts`.

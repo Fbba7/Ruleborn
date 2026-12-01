@@ -27,6 +27,7 @@ func run() -> void:
 	_banks(kit)
 	_drifts(kit)
 	_breakers(kit)
+	_foam(kit)
 
 
 ## A realm whose grid has three levels, a pond and a path, so its tops,
@@ -367,3 +368,31 @@ func _breakers(kit: RealmKit) -> void:
 			seated += 1
 	check.call("boulders break the rim, seated on the ground (3D1-GR1-ground)",
 		big >= 5 and seated == big, "%d boulders, %d seated" % [big, seated])
+
+
+## A shore with foam: where each waterfall leaves its pool, the water churns
+## white (faces the water shader paints all foam, UV.x 0 at every corner)
+## out toward the lip.
+func _foam(kit: RealmKit) -> void:
+	var isl := IslandBuilder.new(kit.size, kit.island_seed, kit.palette)
+	var falls := isl.waterfalls()
+	var angles := isl.fall_angles()
+	var arrays := (falls[1] as ArrayMesh).surface_get_arrays(0)
+	var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var uvs: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV]
+	var lips := 0
+	for a in angles:
+		var dir := Vector2(cos(a), sin(a))
+		var e := isl.edge(a)
+		var churn := 0
+		for i in range(0, verts.size(), 3):
+			if uvs[i].x > 0.0 or uvs[i + 1].x > 0.0 or uvs[i + 2].x > 0.0:
+				continue
+			var c := (verts[i] + verts[i + 1] + verts[i + 2]) / 3.0
+			var along := Vector2(c.x, c.z).dot(dir)
+			if along > e - 1.2 and along < e and absf(Vector2(c.x, c.z).dot(dir.orthogonal())) < 0.9:
+				churn += 1
+		if churn >= 12:
+			lips += 1
+	check.call("foam churns where each waterfall leaves its pool (3D1-GR1-ground)",
+		angles.size() > 0 and lips == angles.size(), "%d of %d falls churn" % [lips, angles.size()])
