@@ -87,10 +87,14 @@ func _init(world: Node3D) -> void:
 	world.add_child(env_node)
 	sun = DirectionalLight3D.new()
 	sun.shadow_enabled = true
-	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
-	# Shadows fitted to one island under the orthographic camera, soft
+	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
+	# Four splits, not orthogonal: under the Compatibility renderer an
+	# orthogonal directional shadow draws nothing (3D1-LL1-shadows). The
+	# distance is measured from the camera, and the heist camera stands
+	# about 75 m from what it looks at, so it must reach past that and
+	# over the island; 48 left the whole heist without a shadow. Soft
 	# enough that pieces sit on the ground (§21.1's "toy-like").
-	sun.directional_shadow_max_distance = 48.0
+	sun.directional_shadow_max_distance = 120.0
 	sun.shadow_blur = 1.6
 	sun.shadow_bias = 0.04
 	sun.shadow_normal_bias = 1.2
@@ -135,6 +139,10 @@ func set_hour(new_hour: int) -> void:
 	hemi_material.set_shader_parameter("above", hemi[0])
 	hemi_material.set_shader_parameter("below", hemi[1])
 	var at := RealmPalette.sun_from(hour, realm)
+	# The light comes from the camera's left (the default heist and island
+	# views look along yaw 45°), never from behind its shoulder, where the
+	# shadows hide behind their own casters (3D1-LL1-shadows).
+	at.x = -absf(at.x)
 	sun.basis = Basis.looking_at(-at, Vector3.UP if absf(at.y) < 0.99 else Vector3.FORWARD)
 	# The fog takes the sky's middle, lifted toward its horizon.
 	environment.fog_light_color = sky[1].lerp(sky[2], 0.45)

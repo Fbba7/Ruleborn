@@ -1,0 +1,149 @@
+class_name LookLightShadowsTests
+extends RefCounted
+## The sun's shadows in the heist (world/world_look.gd, 3D1-LL1-shadows, F1):
+## every building, tree and figure casts one that shows at the play camera.
+## Headless, so checked from the settings and the geometry that decide it:
+## a shadow mode the Compatibility renderer draws, a shadow distance that
+## reaches all the ground the camera sees, a sun that stands to the camera's
+## side (behind it, each shadow hides behind its own caster), and casters
+## that cast.
+
+## How far round from the camera's back the sun must stand, seen from above.
+const SIDE_DEGREES := 60.0
+const REALMS := ["heart", "skyfield", "crystalline", "tidehold", "emberreach", "verdant", "lanternvale"]
+
+var tree: SceneTree
+var check: Callable
+
+
+func _init(t: SceneTree, c: Callable) -> void:
+	tree = t
+	check = c
+
+
+func run() -> void:
+	var replay := RulebornReplay.new()
+	replay.start("7", 4500, 3, WorldTests.island())
+	var view := WorldView.new()
+	view.size = Vector2(540, 1170)
+	tree.root.add_child(view)
+	view.show_replay(replay)
+	await tree.process_frame
+	_mode(view)
+	_reach(view)
+	_side(view)
+	_casters(view)
+	_depth()
+	view.queue_free()
+	await tree.process_frame
+
+
+## Under the Compatibility renderer an orthogonal directional shadow draws
+## nothing; the split modes do.
+func _mode(view: WorldView) -> void:
+	var mode := view.sun.directional_shadow_mode
+	check.call("the sun casts shadows in a mode the Compatibility renderer draws (split, not orthogonal)",
+		view.sun.shadow_enabled and mode != DirectionalLight3D.SHADOW_ORTHOGONAL, "mode %d" % mode)
+
+
+## The shadow distance is measured from the camera, so it must reach the
+## farthest ground in the frame at every heist zoom (the perspective heist
+## camera stands far back: about 75 m at the play zoom).
+func _reach(view: WorldView) -> void:
+	view.heist = true
+	view.follow = [0]
+	var far := 0.0
+	for zoom: int in [0, 1, 2]:
+		view.set_zoom(zoom)
+		view._aimed = false
+		view._frame_camera()
+		far = maxf(far, _farthest_ground(view.camera))
+	view.follow = []
+	view.set_zoom(1)
+	var reach := view.sun.directional_shadow_max_distance
+	check.call("the sun's shadows reach the farthest ground the heist camera shows at every zoom",
+		far > 0.0 and far <= reach, "farthest %.1f m, shadows reach %.1f m" % [far, reach])
+
+
+## The farthest point of the ground (y = 0) that the frame's corners and
+## edge middles look at, from the camera.
+func _farthest_ground(camera: Camera3D) -> float:
+	var rect := camera.get_viewport().get_visible_rect()
+	var far := 0.0
+	for fx: float in [0.0, 0.5, 1.0]:
+		for fy: float in [0.0, 0.5, 1.0]:
+			var p := rect.position + rect.size * Vector2(fx, fy)
+			var from := camera.project_ray_origin(p)
+			var dir := camera.project_ray_normal(p)
+			if dir.y >= -0.01:
+				return INF
+			var t := -from.y / dir.y
+			far = maxf(far, (from + dir * t).distance_to(camera.global_position))
+	return far
+
+
+## Seen from above, the sun stands well to the side of the default camera's
+## back in every realm at every hour, so a caster's shadow falls beside it.
+func _side(view: WorldView) -> void:
+	var look := view.look
+	var keep := [look.realm, look.hour]
+	var back := Vector2(sin(deg_to_rad(45.0)), cos(deg_to_rad(45.0)))
+	var worst := 180.0
+	var where := ""
+	for realm: String in REALMS:
+		look.realm = realm
+		for hour in 24:
+			look.set_hour(hour)
+			# The direction toward the sun: the light shines along -Z.
+			var toward := view.sun.global_transform.basis.z
+			var flat := Vector2(toward.x, toward.z)
+			if flat.length() < 0.05:
+				continue
+			var angle := rad_to_deg(absf(back.angle_to(flat)))
+			if angle < worst:
+				worst = angle
+				where = "%s at %d" % [realm, hour]
+	look.realm = keep[0]
+	look.set_hour(keep[1])
+	check.call("the sun stands to the heist camera's side, not behind it, in every realm at every hour, so shadows "
+			+ "fall beside their casters", worst >= SIDE_DEGREES,
+		"nearest %.0f degrees from the camera's back (%s)" % [worst, where])
+
+
+## Figures (the character models and the stand-ins), the Vault and the kit's
+## standing pieces (its buildings and trees) cast.
+func _casters(view: WorldView) -> void:
+	var model := CreatureModel.make(&"archivist")
+	var skins: Array[String] = []
+	for mi: Node in model.find_children("*", "MeshInstance3D", true, false):
+		if (mi as MeshInstance3D).skin != null or (mi as MeshInstance3D).skeleton != NodePath():
+			skins.append("%s %d" % [mi.name, (mi as GeometryInstance3D).cast_shadow])
+	var model_casts := not skins.is_empty()
+	for s: String in skins:
+		model_casts = model_casts and not s.ends_with(" 0")
+	model.free()
+	var stand_in := true
+	var bodies := 0
+	for body: Node in view.find_children("Body", "MeshInstance3D", true, false):
+		bodies += 1
+		stand_in = stand_in and (body as GeometryInstance3D).cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var vault := view._vault.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var standing := 0
+	for mi: MeshInstance3D in view.statics.find_children("*", "MeshInstance3D", false, false):
+		if mi.mesh != null and mi.mesh.get_aabb().size.y > 1.0 \
+				and mi.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:
+			standing += 1
+	check.call("every figure, the Vault and the kit's buildings and trees cast the sun's shadow (F1)",
+		model_casts and bodies > 0 and stand_in and vault and standing >= 2,
+		"model %s, stand-ins %d %s, vault %s, standing casters %d" % [skins, bodies, stand_in, vault, standing])
+
+
+## The sun is a small share of the light beside the sky's fill, so a cast
+## shadow that only took the sun away read as nothing at the play camera:
+## the toon light takes back part of the fill in the shadow too.
+func _depth() -> void:
+	var code := FileAccess.get_file_as_string("res://world/toon_light.gdshaderinc")
+	var found := RegEx.create_from_string("uniform float shadow_depth[^=]*=\\s*([0-9.]+)").search(code)
+	var depth := found.get_string(1).to_float() if found != null else 0.0
+	check.call("a cast shadow reads at the play camera: the toon light darkens it past the sun's own small share (F1)",
+		depth >= 1.0 and code.contains("shadow_depth *"), "shadow_depth %.2f" % depth)

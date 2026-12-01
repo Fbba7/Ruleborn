@@ -9,6 +9,12 @@
 uniform vec4 shadow_tint : source_color = vec4(0.55, 0.47, 0.82, 1.0);
 uniform vec4 rim_colour : source_color = vec4(1.0, 0.86, 0.96, 1.0);
 uniform float rim_strength : hint_range(0.0, 1.0) = 0.28;
+// How deep a cast shadow reads (3D1-LL1-shadows). The sun is a small share
+// of the light beside the sky's fill, so its shadow alone took a lit face
+// down by barely a tenth and read as nothing at the play camera. A cast
+// shadow also takes back part of the fill, toward violet, on faces turned
+// to the sun: those are the ones a shadow falls across.
+uniform float shadow_depth : hint_range(0.0, 3.0) = 1.4;
 
 vec3 saturated(vec3 c) {
 	float l = dot(c, vec3(0.299, 0.587, 0.114));
@@ -31,6 +37,10 @@ void light() {
 	// Shade falls toward violet, not toward black.
 	vec3 tint = mix(shadow_tint.rgb, vec3(1.0), lit);
 	DIFFUSE_LIGHT += LIGHT_COLOR / PI * lit * tint;
+	if (LIGHT_IS_DIRECTIONAL) {
+		float cast = (1.0 - shade) * smoothstep(-0.05, 0.25, ndl);
+		DIFFUSE_LIGHT -= LIGHT_COLOR / PI * cast * shadow_depth * (vec3(1.0) - shadow_tint.rgb * 0.5);
+	}
 	// A soft rim on the lit side.
 	float rim = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0) * step(0.0, ndl) * shade;
 	SPECULAR_LIGHT += LIGHT_COLOR / PI * rim_colour.rgb * rim * rim_strength;
