@@ -9,16 +9,16 @@
   "task_state": "in_progress",
   "claimed_at": "2026-12-01T02:25:00Z",
   "lease_until": "2026-12-01T12:00:00Z",
-  "updated_at": "2026-12-01T07:27:00Z",
-  "expected_next_update_by": "2026-12-01T08:12:00Z",
+  "updated_at": "2026-12-01T07:38:00Z",
+  "expected_next_update_by": "2026-12-01T08:23:00Z",
   "long_run": {
-    "what": "bash tools/run_checks.sh on eb6256a4 (1e636664 failed world_tests' kit-material test on the vault's shaders; fixed)",
-    "started_at": "2026-12-01T07:25:30Z",
-    "log": "/tmp/check-eb6256a40763249ebdaff44b9ebc787300a7330d.log"
+    "what": "bash tools/run_checks.sh on 6dc0502f (eb6256a4: world_tests' inked count 7 of 8 without the assembled vault's ink; the sculpted body now counts only with no ink)",
+    "started_at": "2026-12-01T07:37:00Z",
+    "log": "/tmp/check-6dc0502f4961dc4b375e1f8dbbd17c68b166608a.log"
   },
   "progress_marker": {
     "last_green_sha": null,
-    "next_step": "full checks on eb6256a4; ready once WM1-R4 is granted (owners diff names only client/tests/world_tests.gd)"
+    "next_step": "full checks on 6dc0502f; ready once WM1-R4 is granted (owners diff names only client/tests/world_tests.gd)"
   },
   "precheck": null,
   "gate_request": null,
@@ -58,7 +58,7 @@
     {
       "id": "WM1-R4",
       "to": "lead",
-      "ask": "owners exception for 3D1-WM1-hero-piece on client/tests/world_tests.gd: its kit-material list (_materials) gains world_model.gdshader and world_model_ground.gdshader, two lines, so 'every model in the world carries the toon kit's material' accepts the vault's soft D16 shader and its ground piece; nothing else in the test changes",
+      "ask": "owners exception for 3D1-WM1-hero-piece on client/tests/world_tests.gd, _materials only: the kit list gains world_model.gdshader and world_model_ground.gdshader, and a mesh in world_model.gdshader counts toward the 8 figures and hero features only with no next pass (D16: soft, no ink); its count was 7 of 8 in the full run once the assembled vault's ink went. The 8, the ink width and the sky check are unchanged",
       "default": "the lead adds the exception to the task in backlog.json; I mark ready (the full checks green) at the next status update after it is granted"
     }
   ],
