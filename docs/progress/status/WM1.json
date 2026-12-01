@@ -8,19 +8,30 @@
   "task_id": "3D1-WM1-hero-piece",
   "task_state": "in_progress",
   "claimed_at": "2026-12-01T02:25:00Z",
-  "lease_until": "2026-12-01T08:00:00Z",
-  "updated_at": "2026-12-01T05:58:00Z",
-  "expected_next_update_by": "2026-12-01T06:43:00Z",
+  "lease_until": "2026-12-01T12:00:00Z",
+  "updated_at": "2026-12-01T06:00:00Z",
+  "expected_next_update_by": "2026-12-01T06:45:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": null,
-    "next_step": "round 1 committed (0786e73c); round 2 exporting: deeper roof, warmer drum stone split from the plinth by a shadow band, the pad darkening into the grass at its rim; then the D16 toon|soft pair"
+    "next_step": "rework to hero-piece.md (main merged at 07199415): soft look only, FULL <=1800 and MID <=700 triangles, 512 maps, a ground piece (contact patch, worn patch, thrown shadow), wall/roof/trim/glow tint mask vs a full-colour bake, deterministic export with a test; then rounds 2 and 3 with the brief's pictures"
   },
   "precheck": null,
   "gate_request": null,
   "ready_sha": null,
   "stop_at": "2026-12-08T21:00:00Z",
-  "acks": [],
+  "acks": [
+    {
+      "id": "M67",
+      "acked_at": "2026-12-01T06:00:00Z",
+      "note": "read reference/README.md, plan 4-8, phase1-tasks.md and hero-piece.md; D16 soft only, no outline"
+    },
+    {
+      "id": "M70",
+      "acked_at": "2026-12-01T06:00:00Z",
+      "note": "props/ folders left to KT1; vault node lines in world_view.gd only; merge main first if second"
+    }
+  ],
   "requests": [
     {
       "id": "WM1-R1",
@@ -29,5 +40,6 @@
       "default": "the lead adds the exception at merge"
     }
   ],
-  "answers": []
+  "answers": [],
+  "notes": "The game places the vault through WorldView's vault piece (world_view.gd, the heist and StageView's home both), not through BuildingKit; the swap stays there (WM1-R1) with the kit's detail level choosing FULL or MID. BuildingKit's own 'vault' kind (universe islands, the builder's town) stays assembled."
 }
