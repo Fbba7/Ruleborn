@@ -145,6 +145,7 @@ func _on_the_heist() -> void:
 	_once(view, replay)
 	_markers(view, replay)
 	_heard(view)
+	_fresh(view, replay)
 	view.queue_free()
 	await tree.process_frame
 
@@ -198,8 +199,11 @@ func _markers(view: WorldView, replay: RulebornReplay) -> void:
 		g["heard"] = Vector2i(0, 0)
 		var mk := a.marker(g, Vector2(300, 300), 40.0, gi, Vector2(40, 600))
 		var chip: Rect2 = mk["bounds"]
-		if chip.size.x > 40.0 * 1.4 or chip.size.y > 40.0 * 1.4 or not chip.has_point(Vector2(300, 300) + mk["at"]
-				- Vector2(300, 300)):
+		# The heard pointer is part of the chip: its bounds take in more than
+		# the same chip with nothing heard.
+		var plain: Rect2 = a.marker(guards[gi], Vector2(300, 300), 40.0, gi)["bounds"]
+		if chip.size.x > 40.0 * 1.4 or chip.size.y > 40.0 * 1.4 or not mk.has("heard") \
+				or chip.get_area() <= plain.get_area() + 1.0:
 			bad.append("%d %s" % [gi, chip])
 	check.call("each guard's meter, state icon and heard mark are one marker over its head, no wider than 1.4 "
 			+ "of its size (Q6)", bad.is_empty() and guards.size() > 0, ", ".join(bad))
@@ -220,6 +224,36 @@ func _heard(view: WorldView) -> void:
 	check.call("a guard that heard a sound points toward the tile it came from, from guards()' heard, which also "
 			+ "ripples on the ground; one that heard nothing shows neither (Q7)",
 		not quiet.has("heard") and towards and ripples, str(heard.get("heard", "none")))
+
+
+## A new replay starts the stealth parts afresh, even at the same tick: no
+## sound heard in the last one, no swell remembered from it, and a second
+## view's sight leaves this view's heard sounds alone.
+func _fresh(view: WorldView, replay: RulebornReplay) -> void:
+	StealthZones.sight(view)
+	StealthZones.hold_for_tests(view, 0, Vector2i(2, 2), replay.tick())
+	var kept := StealthZones.held(view, 0) == Vector2i(2, 2)
+	var other_view := WorldView.new()
+	other_view.size = Vector2(540, 1170)
+	tree.root.add_child(other_view)
+	other_view.show_replay(replay)
+	StealthZones.sight(other_view)
+	var apart := StealthZones.held(view, 0) == Vector2i(2, 2)
+	other_view.free()
+	var a: StealthAnchors = view.anchors
+	a.follow(replay)
+	a._seen_state[0] = {"state": "Alerted", "t": a._time}
+	var other := RulebornReplay.new()
+	other.start("7", 4500, 3, WorldTests.island())
+	while other.tick() < replay.tick():
+		other.step()
+	view.show_replay(other)
+	StealthZones.sight(view)
+	a.follow(other)
+	var fresh := StealthZones.held(view, 0) == Vector2i(-1, -1) and a._seen_state.is_empty()
+	check.call("a new replay starts the stealth marks afresh, even at the same tick: no sound heard and no swell "
+			+ "carried over, and one view's sight leaves another's heard sounds alone (Q7)",
+		kept and apart and fresh, "%s %s %s" % [kept, apart, fresh])
 
 
 func _guard(state: String, suspicion: int) -> Dictionary:

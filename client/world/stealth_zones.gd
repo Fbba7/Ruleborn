@@ -43,9 +43,10 @@ static var marks := {}
 static var _key := []
 static var _zones := PackedByteArray()
 static var _cover := PackedByteArray()
-## The sounds heard and still shown: guard index -> {tile: Vector2i, tick: int}.
+## The sounds heard and still shown, per view: view id -> {replay: replay id,
+## guards: {guard index -> {tile: Vector2i, tick: int}}}. A new replay on the
+## view clears them, and each view keeps its own.
 static var _held := {}
-static var _held_for := 0
 
 
 ## The vertex alpha a zone byte is drawn at: 0 for a tile not seen.
@@ -86,9 +87,30 @@ static func ripples(g: Dictionary) -> Array[Vector2i]:
 
 ## The tile guard `index` heard a sound from and still shows, or (-1, -1).
 static func held(view: WorldView, index: int) -> Vector2i:
-	if _held_for != view.get_instance_id() or not _held.has(index):
+	var mine := _mine(view)
+	if not mine.has(index):
 		return Vector2i(-1, -1)
-	return _held[index]["tile"]
+	return mine[index]["tile"]
+
+
+## For the tests: holds a sound guard `index` heard at `tile` on `tick`.
+static func hold_for_tests(view: WorldView, index: int, tile: Vector2i, tick: int) -> void:
+	_mine(view)[index] = {"tile": tile, "tick": tick}
+
+
+## The view's held sounds, emptied when its replay is not the one they were
+## heard in; views gone are dropped.
+static func _mine(view: WorldView) -> Dictionary:
+	var id := view.get_instance_id()
+	var rid := view.replay.get_instance_id() if view.replay != null else 0
+	var entry: Dictionary = _held.get(id, {})
+	if entry.get("replay", -1) != rid:
+		for k: int in _held.keys():
+			if not is_instance_id_valid(k):
+				_held.erase(k)
+		entry = {"replay": rid, "guards": {}}
+		_held[id] = entry
+	return entry["guards"]
 
 
 ## The shown guard's zones and the tick's cover, read once for a view, a
@@ -107,16 +129,14 @@ static func _read(view: WorldView, shown: int) -> void:
 ## Holds each heard sound for HEARD_SECONDS; a scrub back clears them.
 static func _hold(view: WorldView, guards: Array) -> void:
 	var now := view.replay.tick()
-	if _held_for != view.get_instance_id():
-		_held.clear()
-		_held_for = view.get_instance_id()
-	for i: int in _held.keys():
-		var age: int = now - int(_held[i]["tick"])
+	var mine := _mine(view)
+	for i: int in mine.keys():
+		var age: int = now - int(mine[i]["tick"])
 		if age < 0 or age > int(HEARD_SECONDS * WorldView.TPS) or i >= guards.size() or guards[i]["down"]:
-			_held.erase(i)
+			mine.erase(i)
 	for i in guards.size():
 		for tile in ripples(guards[i]):
-			_held[i] = {"tile": tile, "tick": now}
+			mine[i] = {"tile": tile, "tick": now}
 
 
 static func sight(view: WorldView) -> void:
@@ -150,8 +170,9 @@ static func sight(view: WorldView) -> void:
 		if mark != "":
 			marks[t] = mark
 			_cover_at(edge, c, mark)
-	for i: int in _held:
-		_rings_at(edge, view, _held[i]["tile"], view.replay.tick() - int(_held[i]["tick"]))
+	var mine := _mine(view)
+	for i: int in mine:
+		_rings_at(edge, view, mine[i]["tile"], view.replay.tick() - int(mine[i]["tick"]))
 	for i in guards.size():
 		var gd: Dictionary = guards[i]
 		if i == shown or gd["down"] or i >= view._guards.size():

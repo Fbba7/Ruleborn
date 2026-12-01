@@ -40,6 +40,17 @@ const MARK_MIN := 38.0
 
 ## Each guard's last state and when it changed: index -> {state, t}.
 var _seen_state := {}
+## The replay `_seen_state` belongs to.
+var _seen_for := 0
+
+
+## Forgets the last states when the view shows another replay, so no guard
+## swells on a new replay's first frame for a change it never made.
+func follow(replay: RulebornReplay) -> void:
+	var id := replay.get_instance_id() if replay != null else 0
+	if id != _seen_for:
+		_seen_state.clear()
+		_seen_for = id
 
 
 ## The share of each of the meter's three steps that `suspicion` fills.
@@ -115,6 +126,7 @@ func marker(g: Dictionary, at: Vector2, s: float, index: int, heard_at := FxAnch
 
 
 func _draw_guards(replay: RulebornReplay, m: float, calm: bool) -> void:
+	follow(replay)
 	var nodes: Array[Node3D] = view._guards
 	var guards := replay.guards()
 	for i in mini(guards.size(), nodes.size()):
