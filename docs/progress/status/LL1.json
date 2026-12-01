@@ -4,17 +4,17 @@
   "branch": "claude/3d-light",
   "model": "Opus 5.5",
   "effort": "high",
-  "agent_state": "waiting",
+  "agent_state": "active",
   "task_id": "3D1-LL1-shadows",
-  "task_state": "ready",
-  "claimed_at": "2026-12-01T08:12:42Z",
-  "lease_until": "2026-12-01T11:12:42Z",
-  "updated_at": "2026-12-01T16:41:42Z",
-  "expected_next_update_by": null,
+  "task_state": "working",
+  "claimed_at": "2026-12-01T17:40:10Z",
+  "lease_until": "2026-12-01T20:40:10Z",
+  "updated_at": "2026-12-01T17:40:10Z",
+  "expected_next_update_by": "2026-12-01T18:25:10Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "4e5a3cfe58be7179a7cf30142d4117188b3a2495",
-    "next_step": "Wait for the verifier's review of 3D1-LL1-shadows resync 2 (merge before 3D1-LL1-light)"
+    "next_step": "Resync 3: tint patches from the realm shade colour, soften dusk shadows, ground the well and statue at home"
   },
   "precheck": {
     "sha": "4e5a3cfe58be7179a7cf30142d4117188b3a2495",
@@ -24,7 +24,7 @@
     "summary": "All checks passed."
   },
   "gate_request": null,
-  "ready_sha": "4e5a3cfe58be7179a7cf30142d4117188b3a2495",
+  "ready_sha": null,
   "stop_at": "2026-12-08T21:00:00Z",
   "acks": [
     {
@@ -67,6 +67,11 @@
       "id": "M74",
       "state": "acked: D21 read; the slice is judged on the whole heist_play picture (16 of 20, no line at 0); LL1's lines are three tones, materials and ground. Resync 2 of 3D1-LL1-shadows was ready before M74 arrived and stays as handed off; 3D1-LL1-light's rounds aim at the whole picture",
       "at": "2026-12-01T16:41:42Z"
+    },
+    {
+      "id": "send-back 2026-12-01 17:36Z",
+      "state": "acked: resync 3 on the three blocking points (emberreach 19 tint from the realm's shade, heist_dusk tinted and soft, home patches legible at play size); branch brought onto main 3661f17a",
+      "at": "2026-12-01T17:40:10Z"
     }
   ],
   "requests": [
@@ -126,6 +131,6 @@
     }
   ],
   "answers": [],
-  "notes": "Second resync of 3D1-LL1-shadows on Opus 5.5 at effort high (order 7, a resync), after the verifier's send-back of 1 December 2026, 12:35Z. The branch contains main 35d62220 (merge 5c50db58). The card in docs/art/3d-quality/phase1-tasks.md wins over the seeded done_when.",
-  "next_step": "Wait for the verifier's review of 3D1-LL1-shadows resync 2 (merge before 3D1-LL1-light)"
+  "notes": "Third resync of 3D1-LL1-shadows on Opus 5.5 at effort high (order 7, a resync), after the verifier's send-back of 1 December 2026, 17:36Z. The branch contains main 3661f17a (merge a7dc4b4b).",
+  "next_step": "Resync 3: tint patches from the realm shade colour, soften dusk shadows, ground the well and statue at home"
 }
