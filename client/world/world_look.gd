@@ -13,12 +13,6 @@ extends RefCounted
 ## and no fireflies or pools of light beyond the realm's signature.
 enum Detail { FULL, LIGHT }
 
-## The soft dark patch where each thing meets the ground (§ the bar's
-## "grounding": a soft dark patch under every object). One MultiMesh of soft
-## violet discs mixed over the ground, so one draw call however many:
-## under the island's standing scatter, and under every tile where the
-## view's buildings, trees and props stand on the ground.
-
 static var _sky: Shader = load("res://world/sky.gdshader")
 static var _toon: Shader = load("res://world/toon.gdshader")
 static var _ground: Shader = load("res://world/look_ground.gdshader")

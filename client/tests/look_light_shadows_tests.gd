@@ -182,13 +182,19 @@ func _depth() -> void:
 
 ## Smoke, sparks and drops (Geo.Anim's rise and fall) hang in the air: a
 ## shadow of theirs lay on the grass as a loose dark blob under nothing, so
-## they cast none (the kit's motion folds them away in the shadow pass).
+## they cast none (the kit's motion folds them away in the shadow pass), and
+## nor do grass, reeds and flower heads (the shiver).
 func _drift() -> void:
 	var code := FileAccess.get_file_as_string("res://world/kit_anim.gdshaderinc")
 	var at := code.find("kind == 9 || kind == 10")
 	var folds := at >= 0 and code.find("IN_SHADOW_PASS", at) > at
 	check.call("rising and falling pieces (smoke, sparks, drops) throw no shadow on the ground beneath them",
 		folds, "shadow pass handled %s" % folds)
+	# Grass, reeds and flower heads (the shiver) stand a hand high: under the
+	# deeper cast shadow theirs speckled a meadow with dark grit.
+	var low := code.find("IN_SHADOW_PASS && kind == 8")
+	check.call("grass, reeds and flower heads throw no speckled shadow on the meadow",
+		low >= 0, "shiver folded in the shadow pass %s" % (low >= 0))
 
 
 ## The bar's grounding: a soft dark patch where each building, tree and prop
@@ -208,6 +214,16 @@ func _patches(view: WorldView) -> void:
 	check.call("a soft dark patch lies where every building, tree and prop meets the ground (the bar's grounding)",
 		spots.size() >= 5 and count >= spots.size() and dark,
 		"%d standing tiles, %d patches, dark %s" % [spots.size(), count, dark])
+	# A figure's own blob lies 2 cm over its tile (WorldView._blob): a patch
+	# laid over it covered the figure's own contact shadow.
+	var laid: PackedVector3Array = node.get("laid") if node != null and "laid" in node else PackedVector3Array()
+	var over := 0.0
+	for spot: Vector4 in spots:
+		for o: Vector3 in laid:
+			if is_equal_approx(o.x, spot.x) and is_equal_approx(o.z, spot.z):
+				over = maxf(over, o.y - spot.y)
+	check.call("the patches lie under a figure's own contact shadow, not over it",
+		not spots.is_empty() and not laid.is_empty() and over < 0.02, "highest patch %.3f m over its ground" % over)
 
 
 ## The patches follow what stands after the island is laid: the home's

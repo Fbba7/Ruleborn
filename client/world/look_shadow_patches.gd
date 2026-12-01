@@ -16,6 +16,8 @@ const NAME := "Patches"
 const TINT := Color(0.09, 0.07, 0.18, 0.55)
 ## How often what stands is looked over, in seconds.
 const EVERY := 0.25
+## How high a tile's patch lies over its ground, in metres.
+const LIFT := 0.012
 ## The island's own pieces: drawn with it, never under a patch of their own.
 const ISLAND_PIECES := ["Cliffs", "Roots", "Vines", "Scatter", "Falls", "Pools", "PoolStones", "Islets", "Clouds",
 	"Mists", NAME]
@@ -94,7 +96,9 @@ func _draw(pieces: Array[MeshInstance3D]) -> void:
 	_tiles = kept
 	for spot: Vector4 in _spots(parts):
 		var w := 1.25 + 0.35 * clampf(spot.w / 3.0, 0.0, 1.0)
-		at.append(Transform3D(Basis().scaled(Vector3(w, 1, w)), Vector3(spot.x, spot.y + 0.035, spot.z)))
+		# Under a figure's own blob, 2 cm up (WorldView._blob), so the
+		# figure's contact shadow lies over the patch, not under it.
+		at.append(Transform3D(Basis().scaled(Vector3(w, 1, w)), Vector3(spot.x, spot.y + LIFT, spot.z)))
 		alpha.append(clampf(spot.w / 2.0, 0.5, 1.0))
 	multimesh.instance_count = at.size()
 	laid.resize(at.size())
