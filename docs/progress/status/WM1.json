@@ -6,21 +6,28 @@
   "effort": "high",
   "agent_state": "working",
   "task_id": "3D1-WM1-hero-piece",
-  "task_state": "claimed",
+  "task_state": "in_progress",
   "claimed_at": "2026-12-01T02:25:00Z",
-  "lease_until": "2026-12-01T05:25:00Z",
-  "updated_at": "2026-12-01T02:25:00Z",
-  "expected_next_update_by": "2026-12-01T03:10:00Z",
+  "lease_until": "2026-12-01T05:40:46Z",
+  "updated_at": "2026-12-01T02:40:46Z",
+  "expected_next_update_by": "2026-12-01T03:25:46Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": null,
-    "next_step": "failing test: the vault in the heist and home scenes is the loaded model, foot on the ground"
+    "next_step": "failing test committed (8a9c00ed); building tools/art/world/ (sculpt, paint, bake, glb export)"
   },
   "precheck": null,
   "gate_request": null,
   "ready_sha": null,
   "stop_at": "2026-12-08T21:00:00Z",
   "acks": [],
-  "requests": [],
+  "requests": [
+    {
+      "id": "WM1-R1",
+      "to": "lead",
+      "ask": "owners exception for 3D1-WM1-hero-piece on client/world/world_view.gd (SC1's: the vault node becomes the loaded model, 3 small hunks) and client/tests/run.gd (one line, WorldModelTests)",
+      "default": "the lead adds the exception at merge"
+    }
+  ],
   "answers": []
 }
