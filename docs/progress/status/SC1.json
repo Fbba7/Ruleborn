@@ -9,19 +9,19 @@
   "task_state": "claimed",
   "claimed_at": "2026-12-01T11:05:00Z",
   "lease_until": "2026-12-01T14:05:00Z",
-  "updated_at": "2026-12-01T11:44:41Z",
-  "expected_next_update_by": "2026-12-01T12:44:41Z",
+  "updated_at": "2026-12-01T12:27:39Z",
+  "expected_next_update_by": "2026-12-01T13:27:39Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "c5a5f4bf617db24d1322a7001da2f572f9d1ed05",
-    "next_step": "both send-back items done (realm home framed whole 95487fe; heist 120 draw calls d5db1f9); full checks running on ee2ea3d4; code review running"
+    "next_step": "review fixes in 6fd9ce6; full checks there fail only on SC1-R4's line (fx_anchors 38 vs 34); full run on a local-only commit with that raise running"
   },
   "precheck": {
-    "sha": "c5a5f4bf617db24d1322a7001da2f572f9d1ed05",
+    "sha": "6fd9ce664ed791deac98d44094e3489d049ecfaa",
     "state": "FAIL",
     "exit": 1,
-    "finished_at": "2026-12-01T08:46:01Z",
-    "summary": "== the UI kit's screens add no chrome of their own, and its planted fails (K1-R3) ==: check_screens: FAIL, 1 rises: draw this chrome through the kit (kit-spec.md section 6.5) or ask K1 for a component | the same code with SC1-R4's raise applied (local-only 97c8b7de, not pushed): All checks passed, exit 0"
+    "finished_at": "2026-12-01T12:26:40Z",
+    "summary": "== the UI kit's screens add no chrome of their own, and its planted fails (K1-R3) ==: check_screens: FAIL, 1 rises: draw this chrome through the kit (kit-spec.md section 6.5) or ask K1 for a component"
   },
   "gate_request": null,
   "ready_sha": null,
@@ -74,5 +74,5 @@
       "answer": "granted in cycle 226 (layout and marker lines only; list changed line ranges)"
     }
   ],
-  "next_step": "full checks and review; then ready"
+  "next_step": "local raise run ends; then ready at 6fd9ce6"
 }
