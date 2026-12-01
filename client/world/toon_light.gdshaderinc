@@ -39,6 +39,10 @@ void light() {
 	DIFFUSE_LIGHT += LIGHT_COLOR / PI * lit * tint;
 	if (LIGHT_IS_DIRECTIONAL) {
 		float cast = (1.0 - shade) * smoothstep(-0.05, 0.25, ndl);
+		// A low sun's long shadows cover much of the frame: ease them to two
+		// thirds as the sun nears the horizon, so dusk stays readable.
+		float height = (INV_VIEW_MATRIX * vec4(LIGHT, 0.0)).y;
+		cast *= mix(0.65, 1.0, smoothstep(0.15, 0.6, height));
 		DIFFUSE_LIGHT -= LIGHT_COLOR / PI * cast * shadow_depth * (vec3(1.0) - shadow_tint.rgb * 0.5);
 	}
 	// A soft rim on the lit side.
