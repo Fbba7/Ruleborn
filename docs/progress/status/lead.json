@@ -1,9 +1,9 @@
 {
   "agent": "lead",
-  "updated_at": "2026-12-01T09:50:00Z",
+  "updated_at": "2026-12-01T11:00:00Z",
   "expected_next_update_by": "2026-12-01T12:50:00Z",
-  "cycle": 230,
-  "merging": null,
+  "cycle": 231,
+  "merging": "3D1-WM1-hero-piece",
   "last_merged": {
     "task_id": "3D1-M1-audit-set",
     "merged_sha": "8271d911",

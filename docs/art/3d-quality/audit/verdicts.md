@@ -22,6 +22,15 @@ The scoring sheet and the ratings are in [`reference/README.md`](../reference/RE
 
 ## Entries
 
+### 3D1-SC1-screen, 2026-12-01 10:55Z: sent back
+
+- **Main picture:** before `docs/art/3d-quality/audit/screen/before_heist_sneak.jpg`, after `docs/art/3d-quality/audit/screen/after_heist_sneak.jpg` (branch `claude/3d-screen` at c5a5f4bf; rendered with the shots in `client/tests/shots/`, before the audit set merged).
+- **Blind comparison:** the after picture chosen in 5 of 6 pairs (sides randomised). heist_sneak (main): clear; heist_vault: clear; heist_alarm: clear (the vault no longer sits under the hint and Walk panel); heist_sneak_hc: clear; heist_sneak_full: clear; heist_sneak_t200: no gain, not worse (not meant to change). No picture worse.
+- **Score:** line 9 (the card's line): 1/2 (10/20, below); the open play area reads clearly, but the island carries few made things and they are not grouped. Main picture against the bar: below. The verifier had read the audit folder's README, which carries the builder's line 9 figure, before scoring; it did not open the status file or the handoff.
+- **Met:** Q1 world band 0.391 to 0.553 at all three moments; no marker under 80% (main had one at alarm); Q11 edge chips for guards and the vault off frame, behind the camera or under a panel; Q6 one chip per actor; text at 200% unchanged (0.177), high contrast 0.393 to 0.554; no frozen contract changed; WM1's vault-node lines in `world_view.gd` untouched. The `fx_anchors.gd` draw raise 34 to 38 (SC1-R4) is justified: the four calls draw the Q11 chips with the existing FxPen and FxIcons.
+- **Still missing (blocking):** (1) the realm at home is not framed between the panels: the builder rendered the universe map (`universe_home.gd`) instead of `realm_home` (`screen_realm.gd`), where day 0 shows the island cut at both sides (band 0.4573); the camera is in `client/scripts/realm_screen.gd`, which was not in the task's files and is now. (2) The budget line is worse than main: 125 frame draw calls against 120 at heist sneak (rule 6). Not blocking: the left Side column sits over the island's left edge; density is line 9's work beyond this task.
+- **Checks:** `bash tools/run_checks.sh` passed at 1b1fba79 (c5a5f4bf plus the SC1-R4 raise, a local commit of the verifier's). It merges onto main b8d49b11 with no conflicts; owners diff clean.
+
 ### 3D1-M1-audit-set, 2026-12-01 09:34Z: merged at 8271d911
 
 - **Main picture:** none; a tooling task (`tools/render/audit.py` and its day 0 set in `docs/art/3d-quality/audit/day0/`), so no blind comparison and no score.

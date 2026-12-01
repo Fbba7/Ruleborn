@@ -884,7 +884,7 @@
       "phase": 1,
       "role": "SC1",
       "model": "Opus 5.5",
-      "effort": "medium",
+      "effort": "high",
       "assigned_to": "SC1",
       "files": [
         "client/world/world_view.gd",
@@ -897,7 +897,9 @@
         "client/scripts/heist_hud.gd",
         "client/scripts/heist_hand.gd",
         "client/world/fx_skin.gd",
-        "client/world/fx_anchors.gd"
+        "client/world/fx_anchors.gd",
+        "client/scripts/realm_screen.gd",
+        "client/world/stage_view.gd"
       ],
       "deps": [],
       "done_when": [
@@ -908,23 +910,24 @@
         "Verifier (plan section 8): reads reference/README.md and plan sections 4 and 8, runs the blind before-and-after comparison, scores the task's lines with the scoring sheet without reading the builder's score; merges only on a gain of 'clear' or 'large' on its main picture, with no picture worse",
         "Merges only after 3D1-M1-audit-set has merged and day 0 is stored",
         "Done-when from the overseer's card in docs/art/3d-quality/phase1-tasks.md (cycle 224, order 9); where this list and the card differ, the card wins",
-        "The lead writes the verifier's result in docs/art/3d-quality/audit/verdicts.md in the cycle of the review, and tells the overseer of hand-offs in docs/progress/requests.md"
+        "The lead writes the verifier's result in docs/art/3d-quality/audit/verdicts.md in the cycle of the review, and tells the overseer of hand-offs in docs/progress/requests.md",
+        "Send-back of cycle 231 (verifier, verdicts.md): (1) frame the realm at home (audit picture realm_home, client/tests/shots/screen_realm.gd; camera in client/scripts/realm_screen.gd _build(), view.fill on StageView in client/world/stage_view.gd, both now in this task's files) so the island fills the space between the header and the bottom buttons with nothing cut; before and after realm_home pictures at the same settings, q11 and band no worse than day 0, its budget line no worse than main (147 frame draw calls); (2) win back the 5 frame draw calls at heist sneak (125 against main's 120) by merging the Side column and the hint plate into existing plates, or ask the lead in your status file for an exception with the reason. The fx_anchors.gd raise 34 to 38 (SC1-R4) is judged justified and is applied at the merge"
       ],
       "gate_items": [],
-      "attempts": 0,
+      "attempts": 1,
       "estimate_h": 10,
       "tier": 2,
       "critical": false,
-      "state": "ready",
+      "state": "resync",
       "claim": null,
-      "prior_branch": null,
-      "prior_sha": null,
-      "ready_sha": "c5a5f4bf617db24d1322a7001da2f572f9d1ed05",
+      "prior_branch": "claude/3d-screen",
+      "prior_sha": "c5a5f4bf617db24d1322a7001da2f572f9d1ed05",
+      "ready_sha": null,
       "merged_sha": null,
       "exceptions": [
         "client/tests/run.gd"
       ],
-      "updated_at": "2026-12-01T06:00:00Z",
+      "updated_at": "2026-12-01T11:00:00Z",
       "updated_by": "lead"
     },
     {
