@@ -9,12 +9,12 @@
   "task_state": "working",
   "claimed_at": "2026-12-01T17:40:10Z",
   "lease_until": "2026-12-01T20:40:10Z",
-  "updated_at": "2026-12-01T17:40:10Z",
-  "expected_next_update_by": "2026-12-01T18:25:10Z",
+  "updated_at": "2026-12-01T17:48:40Z",
+  "expected_next_update_by": "2026-12-01T18:33:40Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "4e5a3cfe58be7179a7cf30142d4117188b3a2495",
-    "next_step": "Resync 3: tint patches from the realm shade colour, soften dusk shadows, ground the well and statue at home"
+    "next_step": "Resync 3: failing tests written (patch lit as the cast shade and coloured from its ground; warm dusk eased); implementing the lit patch, before renders running"
   },
   "precheck": {
     "sha": "4e5a3cfe58be7179a7cf30142d4117188b3a2495",
@@ -132,5 +132,5 @@
   ],
   "answers": [],
   "notes": "Third resync of 3D1-LL1-shadows on Opus 5.5 at effort high (order 7, a resync), after the verifier's send-back of 1 December 2026, 17:36Z. The branch contains main 3661f17a (merge a7dc4b4b).",
-  "next_step": "Resync 3: tint patches from the realm shade colour, soften dusk shadows, ground the well and statue at home"
+  "next_step": "Resync 3: failing tests written (patch lit as the cast shade and coloured from its ground; warm dusk eased); implementing the lit patch, before renders running"
 }
