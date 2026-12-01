@@ -217,8 +217,10 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxntnpSMyfoUNoLyFKW` (cycle 232,
-1 December 2026 from about 12:15Z, started by the Opus 5.5 launcher).
+Latest lead cycle session: `session_01SNkKxrMUmHdUi3sAVKgiu3` (cycle 233,
+1 December 2026 from about 13:10Z, started by the Opus 5.5 launcher).
+Cycle 232's was `session_01SNkKxntnpSMyfoUNoLyFKW` (1 December, from
+about 12:15Z).
 Cycle 231's was `session_01SNkKxnFr4xPrshr4Fwow8h` (1 December, from
 about 10:10Z).
 Cycle 230's was `session_01SNkKxo6yZ1m9h2YaqQjepv` (1 December, from
@@ -485,8 +487,9 @@ Agent sessions (on the repository at main, tagged `ruleborn:ui-wave` and
 
 | Agent | Session | Task | Branch | Created |
 |---|---|---|---|---|
+| DT1 | `session_01SNkKxpfpmdocjJs6vhZe7U` (Opus 5.5, effort high) | 3D3-DT1-sight (start, cycle 233: SC1's seat freed by 3D1-SC1-screen's merge at ecdaf351; LEAD-OV1's answer, DT1-sight takes the first seat no phase 1 art task waits for; Opus 5.5 high by order 7, it changes `sim/` and spans `sim/` and `client/`) | `claude/3d-sight` | 2026-12-01 15:51Z |
 | GR1 | `session_01SNkKxnxYJcEde7r7hCoTYv` (Opus 5.5, effort medium) | 3D1-GR1-ground (start, cycle 231: seat freed by the hero piece's merge at cec2fbe6; D19, no deps; Opus 5.5 medium by order 7, judgement on looks) | `claude/3d-ground` | 2026-12-01 12:04Z |
-| SC1 | `session_01SNkKxpcfmB6VgFvaWXP49M` (Opus 5.5, effort high) | 3D1-SC1-screen (restart, cycle 231: the verifier sent it back at c5a5f4bf (realm_home not framed, 125 against 120 frame draw calls at heist sneak); resync, Opus 5.5 high by order 7; `realm_screen.gd` and `stage_view.gd` granted) | `claude/3d-screen` | 2026-12-01 10:58Z |
+| SC1 | `session_01SNkKxpcfmB6VgFvaWXP49M` (Opus 5.5, effort high; idle, task merged in cycle 233) | 3D1-SC1-screen (restart, cycle 231: the verifier sent it back at c5a5f4bf (realm_home not framed, 125 against 120 frame draw calls at heist sneak); resync, Opus 5.5 high by order 7; `realm_screen.gd` and `stage_view.gd` granted) | `claude/3d-screen` | 2026-12-01 10:58Z |
 | SC1 | `session_01SNkKxnQUjeXHQPH8YMvb3Y` (Opus 5.5, effort medium; idle, replaced in cycle 231) | 3D1-SC1-screen (start, cycle 225: OV-R2, the fourth seat starts at once; Opus 5.5 medium by order 7, judgement on looks) | `claude/3d-screen` | 2026-12-01 03:20Z |
 | M1 | `session_01SNkKxpdcpJXfeq6xhNGMwf` (Opus 5.5, effort high) | 3D1-M1-audit-set (restart, cycle 229: status past its `expected_next_update_by` of 06:20Z, last session idle since 06:46Z after pushing handoff 9a6f8227 with the pre-check of 4a25bda unrecorded and no `ready_sha`; resync, Opus 5.5 high by order 7; told to wait for its checks in the foreground; task merged at 8271d911 in cycle 229, seat free) | `claude/3d-measure` | 2026-12-01 07:19Z |
 | M1 | `session_01SNkKxpv4HRrcrYNhkmGMBP` (Opus 5.5, effort high; idle, replaced in cycle 229) | 3D1-M1-audit-set (restart, cycle 228: status past its `expected_next_update_by` of 05:00Z, last session idle since 06:06Z after pushing e7bf9299 with no `ready_sha`; resync, Opus 5.5 high by order 7) | `claude/3d-measure` | 2026-12-01 06:42Z |
@@ -1076,16 +1079,16 @@ Your session was created with the repository checked out at main; work in that c
 ### DT1
 
 ```text
-You are agent DT1 of the Ruleborn agent program (3D quality wave). Read docs/guides/agent-brief.md first and follow it exactly; then docs/guides/agent-protocol.md where the brief links to it; then docs/art/3d-quality/plan.md, sections 6 and 7.
+You are agent DT1 of the Ruleborn agent program (3D quality wave). Read docs/guides/agent-brief.md first and follow it exactly; then docs/guides/agent-protocol.md where the brief links to it; then docs/art/3d-quality/plan.md, sections 4.2, 6, 7 and 9; then docs/art/3d-quality/data-spec.md, whole; then docs/art/3d-quality/phase3-tasks.md (its rules 1 to 6 and your task's card; the card wins over the seeded done_when).
 
-Agent: DT1            Role: data track: the data spec and guards() fields        Model: Opus 5.5, effort high
-Branch: claude/3d-data
+Agent: DT1            Role: data track: the data spec, guards() fields and sight data        Model: Opus 5.5, effort high
+Branch: claude/3d-sight
 Owned files: only the files each DT1 task lists in the backlog, docs/progress/DT1.md, docs/progress/status/DT1.json
-Tasks: 3D0-DT1-data-spec. Each task's done_when in docs/progress/backlog.json is the bar; a verifier on Opus 5.5 at effort high reviews your diff before it merges (CLAUDE.md order 7). If the task is harder than your model and effort, say so in your status file and end your turn.
+Tasks: 3D3-DT1-sight, then 3D3-DT1-orders. Each task's done_when in docs/progress/backlog.json is the bar; the data spec is frozen and the simulation's results do not change (golden replays and the extension's byte-for-byte test pass unchanged). A verifier on Opus 5.5 at effort high reviews your diff before it merges (CLAUDE.md order 7). Use the Superpowers skills of CLAUDE.md order 8 (docs/process/superpowers/README.md). If the task is harder than your model and effort, say so in your status file and end your turn.
 STOP_AT: 2026-12-02T21:00:00Z
-Wave plan: docs/art/3d-quality/plan.md section 6     Phase: 0
+Wave plan: docs/art/3d-quality/plan.md section 6     Phase: 3
 
-Your session was created with the repository checked out at main; work in that checkout. Before your first pre-check, set up the tools a fresh container lacks: rustup target add wasm32-unknown-unknown aarch64-linux-android aarch64-apple-ios; pip install "gdtoolkit==4.*" "playwright==1.63.0"; (cd tools/ui_research && npm ci); then bash client/build.sh. Main is claude/videogame-project-analysis-ewkkk2; branch claude/3d-data from it (create it if it does not exist) and push only to claude/3d-data with git push -u origin claude/3d-data, retrying after 2, 4, 8 and 16 seconds on network failures. Take the first task in docs/progress/backlog.json on main whose assigned_to is DT1, whose state is open or resync and whose deps are all merged; when none is left, set agent_state "done", push, and end the session. One task per session. Pre-check with bash tools/run_checks.sh (start, then wait in the background, then record) before marking a task ready. Do not open a pull request. Do not stop to ask the owner anything: requests go to the lead in your status file, with a default.
+Your session was created with the repository checked out at main; work in that checkout. Before your first pre-check, set up the tools a fresh container lacks: rustup target add wasm32-unknown-unknown aarch64-linux-android aarch64-apple-ios; pip install "gdtoolkit==4.*" "playwright==1.63.0"; (cd tools/ui_research && npm ci); (cd tools/art && npm ci); then bash client/build.sh. Main is claude/videogame-project-analysis-ewkkk2; branch claude/3d-sight from it (create it if it does not exist; claude/3d-data holds phase 0's old history and is not used) and push only to claude/3d-sight with git push -u origin claude/3d-sight, retrying after 2, 4, 8 and 16 seconds on network failures. Take the first task in docs/progress/backlog.json on main whose assigned_to is DT1, whose state is open or resync and whose deps are all merged; when none is left, set agent_state "done", push, and end the session. One task per session. Pre-check with bash tools/run_checks.sh (start, then wait in the background, then record) before marking a task ready. Do not open a pull request. Do not stop to ask the owner anything: requests go to the lead in your status file, with a default.
 ```
 
 ### WM1
@@ -1164,6 +1167,34 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
+- **Cycle 233**, 1 December 2026, from about 13:10Z (session
+  `session_01SNkKxrMUmHdUi3sAVKgiu3`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 232: SC1
+  marked 3D1-SC1-screen ready at 6fd9ce66; the overseer added D20 (the
+  vault's size, the owner's verdict) and asked OV-R3. **Verify / merge:**
+  merge lock on the candidate 6e5fc751 (main 0a98027f, 6fd9ce66 and the
+  SC1-R4 raise of `fx_anchors.gd`'s draw budget, 34 to 38, approved by the
+  lead). A verifier (Opus 5.5 high) passed it: blind gain clear on
+  heist_sneak, after chosen in 5 of 6 pairs, no picture worse; realm_home
+  now whole; frame draw calls 120 at heist sneak (equal to main); line 9
+  scored 1/2 (below the bar, not blocking). The first full-checks run
+  failed only because this container lacked `tools/art/node_modules` for
+  the world models' export test (the same environment fault as the hero
+  piece's f185fccc); after `npm ci` in `tools/art` the re-run passed
+  (14:43Z). **3D1-SC1-screen merged at ecdaf351** (main had gained only
+  docs commits; the docs check passed on the merge). `verdicts.md` entry
+  written; `budgets.json` added to the task's `exceptions`. The lock ran
+  past 14:35Z and was extended to 15:35Z (c40b39ce); it is cleared now.
+  The stray remote branch `claude/lead-candidate-233` (6e5fc751) could not
+  be deleted (403). **Requests:** OV-R3 acknowledged; D20 is in
+  3D1-WM1-buildings' done-when (ba69a53b) and goes into WM1's launch
+  prompt when it starts. **Sessions:** DT1 started on 3D3-DT1-sight
+  (`session_01SNkKxpfpmdocjJs6vhZe7U`, Opus 5.5 high, branch
+  `claude/3d-sight`), on SC1's freed seat (LEAD-OV1's answer: DT1-sight
+  takes the first seat no phase 1 art task waits for; WM1-buildings,
+  KT1-props and AC1-actors all wait on LL1's tasks, not on a seat). Three
+  builders (LL1, GR1, DT1), the cap while the bar reads allowed_warning.
+  Artifacts republished: main's code moved.
 - **Cycle 232**, 1 December 2026, from about 12:15Z (session
   `session_01SNkKxntnpSMyfoUNoLyFKW`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). The changes since cycle 231: the
@@ -1216,24 +1247,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   WM1's freed seat (`session_01SNkKxnxYJcEde7r7hCoTYv`, Opus 5.5 medium,
   3D1-GR1-ground, prompt added under "The agents' prompts"). Three
   builders (LL1, SC1, GR1), the cap while the bar reads allowed_warning.
-- **Cycle 230**, 1 December 2026, from about 09:39Z (session
-  `session_01SNkKxo6yZ1m9h2YaqQjepv`, started by the Opus 5.5 launcher,
-  Opus 5.5 at effort medium by order 7). The changes since cycle 229: WM1
-  merged main (audit set and day 0) into the hero piece and runs its full
-  checks on 721a48de; LL1 pushed the resync's fixes (80b822f2: home and
-  realm pictures, Q12 note, patches after the island is laid) and runs
-  its pre-check, its status file late (09:12Z) but its session working.
-  plan.md, `phase1-tasks.md` and CLAUDE.md did not move (plan sections 6
-  and 12 unchanged). **Verify / merge:** nothing reviewed. 3D1-SC1-screen
-  stays ready at c5a5f4bf and waits: order 9 has LL1-shadows and LL1-light
-  merged first, and the overseer has not yet answered LEAD-OV1 (its
-  default holds). No merge lock, no `verdicts.md` entry. **Requests:**
-  WM1-R4 copied and granted (`client/tests/world_tests.gd`, `_materials`
-  only, in the hero piece's exceptions; the verifier checks it loosens
-  no check). **Sessions:** none started or restarted; LL1 is not
-  restarted because its session is working. Three builders (WM1, LL1,
-  SC1); M1's seat stays empty (no startable task, LEAD-OV1 open). No
-  artifact republish (main's code did not move).
 - **Restart, 25 November 2026** (the overseer). The owner restarted the
   program on the 3D quality plan ("Based on the plan made by Fable, let's
   start the work. Opus 5.5 Medium for complex tasks. Sonnet 5.5 Medium for

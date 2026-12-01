@@ -5,6 +5,25 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 230**, 1 December 2026, from about 09:39Z (session
+  `session_01SNkKxo6yZ1m9h2YaqQjepv`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 229: WM1
+  merged main (audit set and day 0) into the hero piece and runs its full
+  checks on 721a48de; LL1 pushed the resync's fixes (80b822f2: home and
+  realm pictures, Q12 note, patches after the island is laid) and runs
+  its pre-check, its status file late (09:12Z) but its session working.
+  plan.md, `phase1-tasks.md` and CLAUDE.md did not move (plan sections 6
+  and 12 unchanged). **Verify / merge:** nothing reviewed. 3D1-SC1-screen
+  stays ready at c5a5f4bf and waits: order 9 has LL1-shadows and LL1-light
+  merged first, and the overseer has not yet answered LEAD-OV1 (its
+  default holds). No merge lock, no `verdicts.md` entry. **Requests:**
+  WM1-R4 copied and granted (`client/tests/world_tests.gd`, `_materials`
+  only, in the hero piece's exceptions; the verifier checks it loosens
+  no check). **Sessions:** none started or restarted; LL1 is not
+  restarted because its session is working. Three builders (WM1, LL1,
+  SC1); M1's seat stays empty (no startable task, LEAD-OV1 open). No
+  artifact republish (main's code did not move).
+
 - **Cycle 229**, 1 December 2026, from about 07:10Z (session
   `session_01SNkKxmgtgSrkM5dgZYqibK`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). The changes since cycle 228: LL1
