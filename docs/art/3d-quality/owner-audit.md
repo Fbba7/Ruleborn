@@ -1,0 +1,132 @@
+# The owner's daily audit of the 3D
+
+The owner asked for this document on 1 December 2026, in the chat of the overseer session: "Maybe we should develop a document where in this chat you reports to me and I audit the quality improvements once a day. Based on my feedback the plan adjusts". It is `CLAUDE.md` order 9.
+
+Once a day the overseer shows the owner what the 3D gained that day. The owner says whether it is better. The plan ([`plan.md`](plan.md)) changes with what the owner says, and the lead follows the changed plan.
+
+## How it works
+
+1. **The report.** Once a day the overseer reports in the chat of the overseer session and records the same report here as a dated entry, newest first.
+2. **The pictures.** Each report shows the audit set (below): the same views, rendered the same way, from main as it stands that day. Each picture is shown beside the same picture from the entry before, and beside day 0 when that helps. The pictures are kept under `docs/art/3d-quality/audit/`, one folder per day.
+3. **The owner's verdict.** The owner answers in the chat, in a word or at length. The overseer records the answer under the entry in the owner's own words, with the date.
+4. **The adjustment.** The overseer writes under the same entry what changes in the plan because of the answer, and makes that change in `plan.md` the same day. The lead reads both.
+
+**What a verdict does** (plan, section 8):
+
+| The owner says | What happens |
+|---|---|
+| Better | The work goes on. Any notes become tasks or change targets |
+| Not better, or barely | The overseer says the same day what will change; the next day's work is aimed at that |
+| Not better, two days in a row | The approach changes, not only the tasks. The lead starts no new task of the kind judged. The overseer puts a different route to the owner, with pictures, and the owner picks |
+| Nothing that day | The work goes on inside the current phase. It does not pass a phase's exit without the owner's words |
+
+**What a report must not do.** It does not call a change an improvement unless the picture shows it. Where a day changed no picture, the entry says so in its first line and says why.
+
+## The audit set
+
+The fixed pictures. The first task of the plan's phase 1 builds the script that renders them and stores day 0.
+
+| # | Picture | What the owner judges on it |
+|---|---|---|
+| 1 | The heist at the play camera, with panels | The picture the player sees |
+| 2 | The same, panels hidden | The world alone |
+| 3 | The heist at the close zoom, panels hidden | Finish up close: buildings, ground, figures |
+| 4 | The heist at dusk | Light, windows, lamps |
+| 5 | The same realm at home | Composition and density |
+| 6 | The universe map | Whether the islands read as places |
+| 7 | A character screen | The character, large and well lit |
+| 8 | The builder | How a realm screen frames its island |
+
+Short clips join the set when the motion work starts: a sneak, a walk, a run, the vault opening.
+
+## What each entry holds
+
+```
+## <date>: day <n>
+
+**In one line:** what the 3D gained today, or "no picture changed today" and why.
+
+**Merged today:** each task, with the gain the blind comparison rated (clear or large).
+
+**Pictures:** the audit set, yesterday beside today. Only the pictures that changed are shown large.
+
+**Hours:** estimated hours merged today and since day 0; the share that changed a picture.
+
+**Numbers:** the plan's measures that moved (shadows, figure separation, world share, triangles, draw calls).
+
+**Not done, or went wrong:** tasks sent back, and why.
+
+**Next:** what tomorrow's picture should show.
+
+**The owner's verdict (<date>):** the owner's words.
+
+**What changes in the plan:** the adjustments made because of the verdict.
+```
+
+## Entries
+
+### 1 December 2026: day 0 (the starting point)
+
+**In one line:** no picture changed today. The owner judged the current look, and the plan was revised to aim far higher.
+
+**The pictures, as the game looks now.** These are the stills the plan already holds. The audit set's own day-0 pictures are rendered by the first task of phase 1 and added to this entry then.
+
+The heist, at the camera the owner chose:
+
+![The heist today, at twice the phone's size](style-frames/today-2x.jpg)
+
+The heist's play area, and the same in grayscale:
+
+![The heist's play area, and the same in grayscale](stills/heist-play-band.jpg)
+
+The realm at home, ours beside the design's:
+
+![Our realm screen beside the design's](stills/realm-vs-design.jpg)
+
+The universe map, ours beside the design's:
+
+![Our universe map beside the design's](stills/universe-vs-design.jpg)
+
+The character screen, ours beside the design's:
+
+![Our character screen beside the design's](stills/character-vs-design.jpg)
+
+**What they show** (plan, section 2):
+
+- The ground is a flat green disc with decoration scattered evenly.
+- Nothing casts a shadow.
+- The realm is sparse: a few plain buildings on a lawn.
+- The figures are the smallest and faintest things on the heist screen.
+- Large panels cover the top quarter and the bottom third.
+
+**Merged today:** nothing that changes a picture.
+
+**Hours:** phase 0's eleven tasks, 58.5 hours of estimates. None of them changed a picture; they built the measuring tools, the baseline and the style frames.
+
+**Numbers at day 0** ([`baseline.md`](baseline.md), the heist row):
+
+| Measure | Day 0 |
+|---|---|
+| Buildings with a shadow on the ground | 0 of 1 |
+| Triangles drawn into the sun's shadow map | 0 |
+| Figure pixels near the ground's gray, worst figure | 32% |
+| Crew and guard height | 24.2 and 38.9 points |
+| Clear world band | 39% |
+| Mesh triangles; draw calls | 56,480; 120 |
+| Find-it test, right answers | 7 of 50 |
+
+**The owner's verdict (1 December 2026), in the chat of the overseer session:**
+
+- On the style frames: "Today, but we need to do way way better than this in terms of quailty for the 3D".
+- On the plan: "I turned on Fable 5.2 to improve the plan so we make 100% sure this is way better in terms of 3D art, world characters and everything. We cannot have this amount of hours just barely improving each thing."
+
+**What changes in the plan** (done the same day; plan, "What changed in this revision"):
+
+- The camera stays at 15 tiles and the figures at true size. The closer-camera work is removed.
+- Thirteen finish targets (F1 to F13) are added beside the reading targets.
+- Phase 1 becomes one realm brought to the full bar, shown to the owner before the work spreads.
+- An art task merges only when a blind before-and-after comparison rates its gain "clear" or "large".
+- About 50 large tasks replace about 210 small ones; at least 80% of each phase's hours must change a picture.
+- The shadows, the renderer, glow, the budgets and sculpted buildings become questions the owner decides on a picture or a phone (D4, D12 to D14).
+
+**Next:** the audit set's day-0 pictures; then shadows that show, and colour, form and light (the slice's tasks 2 and 3). Those two are the first pictures that should look clearly different.

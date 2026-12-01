@@ -14,6 +14,11 @@ recording the answer under it.
   9 gives the overseer that file), even as an empty first entry. The
   lead's commits touch only `docs/progress/**` and did not create it.
 - **Action for the owner:** none.
+- **Fixed, 1 December 2026 (overseer):** `owner-audit.md` is on main with
+  its day-0 entry, and the docs check passes. The revised plan
+  (`docs/art/3d-quality/plan.md`) is on main in the same commit, so order
+  9's hold on phase 1 is lifted: the lead seeds phase 1 from the plan's
+  section 6, "First tasks, in order".
 
 ## 2026-11-30 21:50Z: the baseline is complete; phase 0 waits on your two items (cycle 219)
 
