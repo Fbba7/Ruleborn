@@ -1,15 +1,15 @@
 # WM1 world models: progress
 
-- Status: Green. 3D1-WM1-hero-piece: four render-look-revise rounds done, scored 13 of 14 (18.6 of 20) by my own reading; full checks green on 6dc0502f.
+- Status: Green. 3D1-WM1-hero-piece: ready at 721a48de; four render-look-revise rounds, scored 13 of 14 (18.6 of 20) by my own reading; full checks green.
 - Progress: 0 of 1 tasks merged; the hero piece is built, scored and pictured.
 - Done: the vault is sculpted in code, painted with its light baked in, exported at two levels, and loaded in the heist and at home through WorldView; its ground piece is drawn without a shadow map; both questions are answered below.
-- Next: ready once request WM1-R4 (an exception for `client/tests/world_tests.gd`) is granted. The full checks passed on 6dc0502f (client 499 of 499, server 677 of 677 and 362 of 362), recorded; main of cycle 229 (docs only) is merged since.
-- Blocked by: request WM1-R4 (the owners diff). 3D1-M1-audit-set and day 0 are on main (8271d911) and merged into the branch; full checks on that merge (721a48de) running.
+- Next: the lead's review. The full checks passed on 721a48de (main with 3D1-M1-audit-set and day 0 merged in), recorded; the owners diff against main passes since WM1-R4 was granted (cycle 230).
+- Blocked by: none. 3D1-M1-audit-set and day 0 are on main (8271d911), as the brief's order asks.
 - Owner decision needed: none.
 
 | Deliverable | Weight (h) | Status | Evidence |
 |---|---:|---|---|
-| 3D1-WM1-hero-piece | 16 | in progress (checks green; waits on WM1-R4) | `docs/art/3d-quality/audit/hero/round1` to `round4`; handoff below |
+| 3D1-WM1-hero-piece | 16 | ready at 721a48de | `docs/art/3d-quality/audit/hero/round1` to `round4`; handoff below |
 
 ## Handoff
 
@@ -149,9 +149,7 @@ with a tint mask wins.
   body counts as a hero feature only in its soft shader with no next
   pass: an inked sculpted model is a stray. The rest (a known material on
   every model, the 1.5-pixel ink, the 8, §21.2's sky) is unchanged. The file
-  is outside the task's files: request WM1-R4 to the lead, default the
-  lead grants it as an exception. Until then the owners diff names that
-  one path, so the task is not marked ready.
+  is outside the task's files: request WM1-R4, granted in cycle 230 as an exception.
 
 **Asks.**
 

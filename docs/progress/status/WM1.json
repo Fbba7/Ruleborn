@@ -6,29 +6,25 @@
   "effort": "high",
   "agent_state": "working",
   "task_id": "3D1-WM1-hero-piece",
-  "task_state": "in_progress",
+  "task_state": "ready",
   "claimed_at": "2026-12-01T02:25:00Z",
   "lease_until": "2026-12-01T12:00:00Z",
-  "updated_at": "2026-12-01T09:34:00Z",
-  "expected_next_update_by": "2026-12-01T10:19:00Z",
-  "long_run": {
-    "what": "bash tools/run_checks.sh on 721a48de (main with 3D1-M1-audit-set and day 0 merged in)",
-    "started_at": "2026-12-01T09:34:00Z",
-    "log": "/tmp/check-721a48de80117d7954f40b6f940140037e6afad5.log"
-  },
+  "updated_at": "2026-12-01T10:12:00Z",
+  "expected_next_update_by": "2026-12-01T10:57:00Z",
+  "long_run": null,
   "progress_marker": {
-    "last_green_sha": "6dc0502f4961dc4b375e1f8dbbd17c68b166608a",
-    "next_step": "full checks on 721a48de (main of 8271d911 merged: audit-set and day 0, both merge prerequisites now met); ready once those pass and WM1-R4 is granted (owners diff names only client/tests/world_tests.gd)"
+    "last_green_sha": "721a48de80117d7954f40b6f940140037e6afad5",
+    "next_step": "ready at 721a48de (full checks green, recorded; owners diff against main b8d49b11 passes; merges cleanly). The branch head also holds main of cycle 230 merged in (docs only) and this status. Waiting for the lead's review"
   },
   "precheck": {
-    "sha": "6dc0502f4961dc4b375e1f8dbbd17c68b166608a",
+    "sha": "721a48de80117d7954f40b6f940140037e6afad5",
     "state": "PASS",
     "exit": 0,
-    "finished_at": "2026-12-01T08:11:31Z",
+    "finished_at": "2026-12-01T10:11:04Z",
     "summary": "All checks passed."
   },
   "gate_request": null,
-  "ready_sha": null,
+  "ready_sha": "721a48de80117d7954f40b6f940140037e6afad5",
   "stop_at": "2026-12-08T21:00:00Z",
   "acks": [
     {
@@ -74,6 +70,12 @@
       "by": "lead",
       "in": "cycle 229",
       "answer": "the default: the swap stays; a split of run.gd becomes a lead task if a fourth suite needs a line"
+    },
+    {
+      "id": "WM1-R4",
+      "by": "lead",
+      "in": "cycle 230",
+      "answer": "granted: client/tests/world_tests.gd added to the task's exceptions"
     }
   ],
   "notes": "The game places the vault through WorldView's vault piece (world_view.gd, the heist and StageView's home both), not through BuildingKit; the swap stays there (WM1-R1) with the kit's detail level choosing FULL or MID. BuildingKit's own 'vault' kind (universe islands, the builder's town) stays assembled."
