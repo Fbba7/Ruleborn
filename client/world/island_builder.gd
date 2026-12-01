@@ -501,23 +501,8 @@ func scatter() -> Array:
 		var hang: Color = _dim(grass, 0.85) if kind != "emberreach" else palette["dirt"]
 		cone_cols.append(hang.lerp(grass, _rng.randf() * 0.3))
 	out.append([_hang_mesh(), cones, cone_cols, 0.0, 0.0])
-	# Rocks on the rim, in small clusters.
-	var rocks: Array[Transform3D] = []
-	var rock_cols: Array[Color] = []
-	rock = rock.lerp(palette["dirt"], 0.3)
-	var mixed := rock.lerp(palette["dirt"], 0.5)
-	for i in _few(14, 0.5):
-		var q := _rng.randf() * TAU
-		var e := edge(q) - 0.1
-		var n := 2 + _rng.randi() % 3
-		for kk in n:
-			var sz := 0.18 + _rng.randf() * 0.26
-			var p := Vector3(cos(q) * e + (_rng.randf() - 0.5) * 0.5, -0.06 + _rng.randf() * 0.16,
-				sin(q) * e + (_rng.randf() - 0.5) * 0.5)
-			rocks.append(Transform3D(Basis(Vector3(_rng.randf(), 1, _rng.randf()).normalized(), _rng.randf() * TAU)
-				.scaled(Vector3(1.0, 0.75, 1.0) * sz), p))
-			rock_cols.append(rock if kk % 2 == 1 else mixed)
-	out.append([ico_mesh(), rocks, rock_cols, 0.0, 0.0])
+	var rim := rim_rocks()
+	out.append([ico_mesh(), rim[0], rim[1], 0.0, 0.0])
 	out.append_array(LookFlora.parts(self))
 	out.append_array(signature())
 	if kind != "emberreach" and kind != "lanternvale":
@@ -543,6 +528,31 @@ func scatter() -> Array:
 				Vector3(cos(a) * d, 1.6 + _rng.randf() * 2.4, sin(a) * d)))
 		out.append([_bird_mesh(), birds, _pick(birds.size(), [Color.WHITE]), 0.0, 0.0, "bird"])
 	return out
+
+
+## Rocks on the rim, in small clusters, each led by a boulder big enough
+## to break the island's outline, seated on the ground: [transforms, colours].
+func rim_rocks() -> Array:
+	var rocks: Array[Transform3D] = []
+	var rock_cols: Array[Color] = []
+	var rock: Color = (palette["cliff"] as Color).lerp(palette["dirt"], 0.3)
+	var mixed := rock.lerp(palette["dirt"], 0.5)
+	for i in _few(14, 0.5):
+		var q := _rng.randf() * TAU
+		var e := edge(q) - 0.1
+		var n := 2 + _rng.randi() % 3
+		for kk in n:
+			var f := _rng.randf()
+			var sz := 0.18 + f * 0.26 if kk > 0 else 0.62 + f * 0.25
+			var p := Vector3(cos(q) * e + (_rng.randf() - 0.5) * 0.5, -0.06 + _rng.randf() * 0.16,
+				sin(q) * e + (_rng.randf() - 0.5) * 0.5)
+			if kk == 0:
+				p = Vector3(cos(q) * (e - 0.15), 0.0, sin(q) * (e - 0.15))
+				p.y = height(p.x, p.z) - 0.12 * sz
+			rocks.append(Transform3D(Basis(Vector3(_rng.randf(), 1, _rng.randf()).normalized(), _rng.randf() * TAU)
+				.scaled(Vector3(1.0, 0.75, 1.0) * sz), p))
+			rock_cols.append(rock if kk % 2 == 1 else mixed)
+	return [rocks, rock_cols]
 
 
 ## A bird: a V of two wings, 0.36 m across, flying along -Z.

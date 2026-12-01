@@ -26,6 +26,7 @@ func run() -> void:
 	_clumps(kit)
 	_banks(kit)
 	_drifts(kit)
+	_breakers(kit)
 
 
 ## A realm whose grid has three levels, a pond and a path, so its tops,
@@ -348,3 +349,21 @@ func _drifts(kit: RealmKit) -> void:
 	var share := float(close) / maxf(1.0, at.size())
 	check.call("the flowers past the grid lie in drifts: most bushes have another within 0.9 m (3D1-GR1-ground)",
 		at.size() >= 8 and share >= 0.7, "%d bushes, %.2f with a neighbour" % [at.size(), share])
+
+
+## Rocks breaking the rim: each cluster of rim rocks has a boulder big
+## enough to break the island's outline, seated on the ground, not sunk.
+func _breakers(kit: RealmKit) -> void:
+	var isl := IslandBuilder.new(kit.size, kit.island_seed, kit.palette)
+	var big := 0
+	var seated := 0
+	var rocks: Array = isl.rim_rocks()[0]
+	for t: Transform3D in rocks:
+		var r := Vector2(t.origin.x, t.origin.z).length()
+		if r < isl.edge(atan2(t.origin.z, t.origin.x)) - 0.6 or t.basis.get_scale().x < 0.45:
+			continue
+		big += 1
+		if t.origin.y + t.basis.get_scale().y * 0.5 > isl.height(t.origin.x, t.origin.z):
+			seated += 1
+	check.call("boulders break the rim, seated on the ground (3D1-GR1-ground)",
+		big >= 5 and seated == big, "%d boulders, %d seated" % [big, seated])
