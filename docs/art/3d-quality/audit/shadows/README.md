@@ -1,0 +1,56 @@
+# 3D1-LL1-shadows: render, look, revise
+
+The heist's sun shadows (finish target F1: every building, tree and figure
+casts a visible shadow at the play camera). Every picture here comes from
+`client/tests/shots/screen_heist.gd` through `tools/render/shoot.sh`, at
+1080 × 2340, the heist realm and island replay, the default play camera:
+3D1-M1-audit-set had not merged, so its audit set was not available.
+
+| Picture | Settings |
+|---|---|
+| `sneak.jpg` | `MOMENT=sneak`, the shot's own hour |
+| `start_12.jpg` | `MOMENT=start HOUR=12` |
+| `vault_12.jpg` | `MOMENT=vault HOUR=12` |
+| `sneak_18.jpg` | `MOMENT=sneak HOUR=18` (dusk) |
+| `sneak_22.jpg` | `MOMENT=sneak HOUR=22` (night, moon) |
+
+## Rounds
+
+| Folder | Code | What it showed |
+|---|---|---|
+| `r0-main/` | main at 3e2efd70 (before) | No cast shadow anywhere: the orthogonal shadow mode draws nothing under the Compatibility renderer, its 48 m reach stops short of the 74 m camera, and figures cast nothing. Only the contact discs ground the figures. |
+| `r1-no-depth/` | four splits, reach 120 m, the sun moved off the camera's back, figures cast | Shadows exist but read as a faint tint: the sun is a small share of the light beside the sky's fill. |
+| `r2-fix/` | r1 plus `shadow_depth` 1.4 in `toon_light.gdshaderinc` | Shadows clear at every moment and hour, moon shadows at night, no acne. At dusk the long shadows were very dark and covered much of the frame. |
+| `r3-eased/` | r2 with the cast term eased to two thirds as the sun nears the horizon | Dusk keeps its long shadows but lighter, so the ground and figures in them stay readable; noon and night barely change. The final state. |
+
+`crop-dusk-r0-r2-r3.jpg` and `crop-noon-r0-r2-r3.jpg` show the same crop
+(the house, tree, hedges and the crew) from r0, r2 and r3, left to right.
+
+The signpost lantern swings, so it differs between any two runs, main
+included.
+
+## Budget
+
+| | heist draw calls | frame draw calls | triangles in shadows | mesh triangles |
+|---|---:|---:|---:|---:|
+| main (r0) | 70 | 120 | 0 | 56,480 (sneak) |
+| r3 | 91 | 141 | 65,688 | 56,480 (sneak), 56,900 (start), 56,680 (vault) |
+
+Both under the limits of 150 draw calls and 60,000 mesh triangles.
+
+## Mask figures (sneak), main against r3
+
+| | main | r3 |
+|---|---|---|
+| Q1 | band 39.1%, strict 32.4%, panels 37.2% | the same |
+| Q3 (worst figure near the ground's gray) | 0.320 (least 0.128) | 0.282 (least 0.155) |
+| Q4 | least seen 0.082 (fail) | 0.080 (fail; the heist's markers, not light) |
+| Q5 | 4.1%, 1 of 1 buildings on one path | the same |
+| Q6 | 13 markers on one object, covering 0.697 | the same |
+| Q11 | all clear, largest figure 6.2% | the same |
+| Q12 | figure shadows 4/5; house foot 0.971 of the ground's mean; cliffs 108.5 vs 114.1 | figure shadows 4/5; house foot 0.911; cliffs 98.1 vs 112.6 |
+
+Q12's figure count reads the contact discs of the id pass, so it does not
+move. The house's cast shadow falls to its right (the sun from the
+camera's left), not below its foot, so the foot ratio falls only to 0.911,
+above the 0.85 the measure counts as shadowed.
