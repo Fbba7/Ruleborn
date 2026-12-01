@@ -1,24 +1,76 @@
 # DT1 data track: progress
 
-- Status: Green: full checks pass on `1657b290`; 3D0-DT1-data-spec is
-  ready again after its second resync.
-- Progress: 0 of 1 tasks merged; 3D0-DT1-data-spec in its second resync
-  (cycle 200).
-- Done: `guards()` adds `near`, `mid`, `peripheral` and `suspicion`, with a
-  byte-for-byte replay test; a heist shot with a Suspicious guard; the data
-  spec ([`docs/art/3d-quality/data-spec.md`](../art/3d-quality/data-spec.md)),
-  section 3 rebuilt from the sim source and now with the realm's watch.
-- Next: the verifier reviews the diff; then the lead merges.
+- Status: Ready: 3D3-DT1-sight, ready_sha `015fac3c` (full checks pass,
+  2026-12-01T16:48Z); waiting for the lead's verifier.
+- Progress: 0 of 2 phase 3 tasks merged (3D3-DT1-sight, then
+  3D3-DT1-orders); phase 0's 3D0-DT1-data-spec is merged.
+- Done: the sim's zone helper, `sight_zones`, `cover_tiles` and
+  `Guard::heard()`; the extension's `zones()`, `cover()` and `heard`; the
+  timing in the spec's section 8.
+- Next: the lead's verifier; then 3D3-DT1-orders, in a later session.
 - Blocked by: none.
 - Owner decision needed: none.
 
 | Deliverable | Weight (h) | Status | Evidence |
 |---|---:|---|---|
-| `guards()`: near, mid, peripheral, suspicion; the replay test | 1.0 | done | `81706999` |
-| The shot of a Suspicious guard | 1.0 | done | `fdf380a0` |
-| The data spec | 1.5 | done | `docs/art/3d-quality/data-spec.md` |
+| Sim: zone helper, `sight_zones`, `cover_tiles`, `Guard::heard()`, tests | 2.0 | done | `602ac5c5`; 366 sim tests pass, goldens unchanged |
+| Extension: `zones()`, `cover()`, `heard`; byte-for-byte test reads them | 1.0 | done | `bbd9c254`; 7 tests pass, golden 697 bytes unchanged |
+| `zones()` timed on the pilot realm's largest island; spec section 8 | 0.5 | done | `bbbd1f72`; 15.8 µs mean, 30.1 µs worst |
 
 ## Handoff
+
+- **Last verified commit: `015fac3c`** (pre-check green, the ready_sha).
+  Later commits change only `docs/progress/`. `owners.py diff` names one
+  path outside the task's files, `sim/systems.json` (DT1-R2). Main has
+  moved since (cycles 235 and 236, docs and the audit page only); not
+  merged here, so the ready_sha stays the checked tree.
+- 3D3-DT1-sight claimed 2026-12-01T15:55Z, branch `claude/3d-sight` from
+  main `c40b39ce`; main merged at `76819c96` (clean).
+- **One helper.** `World::sight_zone(gi, at)` (private, `sim/src/lib.rs`)
+  holds the cone, the sight floor, the line of sight and the zone pick.
+  `noticed()` calls it and then applies the hides (grass, the hide beyond,
+  the bush); `sight_zones(gi)` calls it on every tile centre. The checks
+  are pure and keep their order, so `noticed()` gives the same answers,
+  and the goldens pass unchanged.
+- **The bytes.** `sight_zones`: the zone (1 near, 2 mid, 3 far) in bits 0
+  and 1, bit 2 for the corner of the eye, 0 when the tile is not seen;
+  empty for a bad index or a guard that is not awake. `cover_tiles`: bit 0
+  unlit, bit 1 lit (an ember vent's burst included), bit 2 tall grass or
+  bush (the feature alone; the bush's crew count is `noticed()`'s), bit 3
+  a hide beyond. The spec's section 5 says both notes.
+- **The tests** (`sim/src/tests.rs`) run over every tick of four heists:
+  the planned one, the planned one with a lantern, a thicket, a bush and
+  dark tiles placed around guard 0, the example island, and a generated
+  level-5 island. Zoned tiles with bit 2 clear equal `seen_tiles`. A
+  raider placed on any tile that does not hide it is noticed exactly when
+  the tile has a zone, and the near zone fills faster than the mid. Every
+  cover bit matches the private functions it comes from. A guard's
+  `heard` is the sound's tile.
+- **`sim/systems.json`.** `sim/status.py` fails on a test no system
+  claims, so the four new tests are named there: three under "Line of
+  sight", the heard test under "Noise". The file is outside the task's
+  files; see DT1-R2.
+- **The spec's section 5, bit 2 of `cover()`.** The table read "tall
+  grass, a bush with one crew member"; the bit is the feature alone, so
+  the row now says the bush hides while one crew member stands in it, and
+  a note under the table says why. That spells out the existing source
+  (`Grid::feature`) and adds no rule.
+- **Review** (Superpowers `requesting-code-review`, a fresh subagent):
+  ready, nothing critical or important. Fixed from its minor list: the
+  heard test now runs each tick by hand up to the noise phase and checks
+  the heard tile is a crew member's tile there, and that the full step
+  agrees; the extension test checks that a bad index or a guard that is
+  not awake gives no bytes, and an awake guard one per tile; the stale
+  "checked last" comment in `noticed()`; the spec row above. Left as is:
+  the cover test's expected bits use the same private functions as the
+  code, because the spec defines the bits by them; `seen_tiles` keeps its
+  own sight tests, held to `sight_zones` by the equality test.
+- **Timing** (release profile, as the client builds): one `zones()` on the
+  Heart's level-5 island (196 tiles) takes 15.8 µs on average and 30.1 µs
+  at worst; `cover()` takes 1.0 µs. The GDScript boundary is not included.
+
+## Phase 0 history (3D0-DT1-data-spec, merged)
+
 
 - Last verified commit: `1657b290` (pre-check green, 2026-11-25T20:30Z;
   the ready_sha). Main's cycle 201 bookkeeping (only `docs/progress/`) is
@@ -97,6 +149,10 @@
 
 ## Requests
 
+- **DT1-R2** (to the lead, not blocking): `sim/systems.json` gains the
+  four new tests' names (four lines), which `sim/status.py` requires;
+  it is outside 3D3-DT1-sight's files and no live task holds it. Default:
+  the lead adds `sim/systems.json` to the task's `exceptions` at merge.
 - **DT1-R1** (to the lead, not blocking): Godot writes
   `client/tests/shots/heist_suspicious.gd.uid` on the first run. It is
   outside DT1's files and left untracked; every other shot's `.uid` is

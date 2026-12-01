@@ -80,6 +80,8 @@ struct GuardView {
     state: sim::guard::State,
     /// Knocked out.
     down: bool,
+    /// The tile of the sound it heard this tick, if it heard one.
+    heard: Option<(i32, i32)>,
 }
 
 fn guard_views(w: &World) -> Vec<GuardView> {
@@ -94,7 +96,20 @@ fn guard_views(w: &World) -> Vec<GuardView> {
         suspicion: g.suspicion,
         state: g.state,
         down: g.knocked_out,
+        heard: g.heard().map(|t| {
+            let (x, y) = w.grid.coords(t);
+            (x as i32, y as i32)
+        }),
     }).collect()
+}
+
+/// Guard `index`'s sight zones, one byte a tile, by `World::sight_zones`;
+/// empty for a negative index. Plain types, so a cargo test can read it.
+fn zone_bytes(w: &World, index: i64) -> Vec<u8> {
+    if index < 0 {
+        return Vec::new();
+    }
+    w.sight_zones(index as usize)
 }
 
 /// An island from its bundle bytes, or the fixture realm for none.
@@ -796,6 +811,9 @@ impl RulebornReplay {
             d.set("suspicion", g.suspicion as i64);
             d.set("state", &GString::from(&format!("{:?}", g.state)));
             d.set("down", g.down);
+            if let Some((x, y)) = g.heard {
+                d.set("heard", Vector2i::new(x, y));
+            }
             out.push(&d);
         }
         out
@@ -899,6 +917,27 @@ impl RulebornReplay {
             return PackedInt32Array::new();
         }
         w.seen_tiles(index as usize).into_iter().map(|t| t as i32).collect()
+    }
+
+    /// Guard `index`'s three zones on the ground, one byte a tile, row by
+    /// row: bits 0 and 1 the zone (0 unseen, 1 near, 2 mid, 3 far), bit 2 the
+    /// corner of the eye only. `World::sight_zones`, the tests `noticed` runs;
+    /// empty for a sleeping or stunned guard or an index out of range
+    /// (docs/art/3d-quality/data-spec.md, section 5).
+    #[func]
+    fn zones(&self, index: i64) -> PackedByteArray {
+        let Some(w) = self.w() else { return PackedByteArray::new() };
+        PackedByteArray::from(zone_bytes(w, index).as_slice())
+    }
+
+    /// Each tile's light and hides this tick, one byte of flags a tile, row
+    /// by row: bit 0 unlit, bit 1 lantern-lit, bit 2 tall grass or a bush,
+    /// bit 3 a feature that hides anyone beyond some tiles.
+    /// `World::cover_tiles` (docs/art/3d-quality/data-spec.md, section 5).
+    #[func]
+    fn cover(&self) -> PackedByteArray {
+        let Some(w) = self.w() else { return PackedByteArray::new() };
+        PackedByteArray::from(w.cover_tiles().as_slice())
     }
 
     #[func]
@@ -1043,7 +1082,7 @@ impl RulebornStability {
 mod guard_view_tests {
     //! `guards`' fields (3D0-DT1-data-spec): reading them every tick leaves
     //! the heist, and so the replay, byte for byte what it was.
-    use super::{guard_views, RulebornReplay};
+    use super::{guard_views, zone_bytes, RulebornReplay};
     use ruleborn_sim as sim;
     use sim::guard::State;
     use sim::island::Island;
@@ -1062,12 +1101,14 @@ mod guard_view_tests {
     /// of the example realm and, at one second, one of them walks down the
     /// west side into the south guard's sight, which fills its meter
     /// through Suspicious to Alerted.
-    fn heist(read: bool) -> (RulebornReplay, Vec<u64>, Vec<State>) {
+    fn heist(read: bool) -> (RulebornReplay, Vec<u64>, Vec<State>, [usize; 3]) {
         let island = Island::example();
         let mut r = played(&island, 7, sim::MIN_TICKS, 3);
         let (lx, ly) = island.landings()[0];
         assert!(r.give(0, Kind::Land as i64, lx as i64 * 256 + 128, ly as i64 * 256 + 128), "the landing");
         let (mut sums, mut seen) = (Vec::new(), Vec::new());
+        // Ticks with a zoned tile, a covered tile and a guard that heard.
+        let mut shown = [0usize; 3];
         loop {
             if r.w().unwrap().tick == 30 {
                 assert!(r.give(0, Kind::MoveTo as i64, 2 * 256 + 128, 8 * 256 + 128), "the walk");
@@ -1086,19 +1127,43 @@ mod guard_view_tests {
                         seen.push(g.state);
                     }
                 }
+                // The ground's sight (3D3-DT1-sight): every guard's zones,
+                // one past the last and a negative index, and the cover.
+                let w = r.w().unwrap();
+                let tiles = (w.grid.width as usize) * (w.grid.height as usize);
+                let views = guard_views(w);
+                for gi in -1..=views.len() as i64 {
+                    let z = zone_bytes(w, gi);
+                    let awake = usize::try_from(gi).ok()
+                        .and_then(|i| w.guards.get(i))
+                        .is_some_and(|g| g.awake(w.tick));
+                    assert_eq!(z.len(), if awake { tiles } else { 0 }, "guard {gi}: one byte a tile, or none");
+                    assert!(z.iter().all(|b| b & !7 == 0), "guard {gi}: bits 0 to 2");
+                    shown[0] += z.iter().any(|&b| b != 0) as usize;
+                }
+                let c = w.cover_tiles();
+                assert_eq!(c.len(), tiles);
+                shown[1] += c.iter().any(|&b| b != 0) as usize;
+                for g in &views {
+                    if let Some((x, y)) = g.heard {
+                        assert!(x >= 0 && y >= 0 && (x as u16) < w.grid.width && (y as u16) < w.grid.height, "{g:?}");
+                        shown[2] += 1;
+                    }
+                }
             }
             sums.push(r.w().unwrap().checksum());
             if !r.step() {
                 break;
             }
         }
-        (r, sums, seen)
+        (r, sums, seen, shown)
     }
 
     #[test]
     fn reading_the_guards_every_tick_leaves_the_replay_byte_for_byte() {
-        let (read, read_sums, seen) = heist(true);
-        let (unread, unread_sums, _) = heist(false);
+        let (read, read_sums, seen, shown) = heist(true);
+        let (unread, unread_sums, _, _) = heist(false);
+        assert!(shown.iter().all(|&n| n > 0), "the heist shows zones, cover and a guard that heard: {shown:?}");
         assert_eq!(read_sums, unread_sums, "the world drifted once its guards were read");
         let (a, b) = (read.recorded(), unread.recorded());
         assert!(!a.is_empty(), "a replay was recorded");

@@ -280,7 +280,7 @@ One byte of flags per tile, row by row, **this tick**:
 |---|---|---|
 | 0 | Unlit: the fill is halved | `World::unlit(tile) && !World::lantern_lit(tile)` |
 | 1 | Lit by a lantern post: nothing hides there | `World::lantern_lit` |
-| 2 | Hides a still crew member: tall grass, a bush with one crew member | `Grid::feature` |
+| 2 | Hides a still crew member: tall grass, a bush (it hides while one crew member stands in it) | `Grid::feature` |
 | 3 | Hides anyone beyond some tiles: a thicket, a shade canopy, steam | `Feature::hides_beyond` |
 
 - **Why the simulation.** "Unlit" changes with the tick: Flicker's bright
@@ -290,6 +290,11 @@ One byte of flags per tile, row by row, **this tick**:
   `World::hiding_tiles()` (the Hush harmony and Iron bell), so a phase 1
   key gives it per tile only if the markers track asks for it. The default
   is the flag alone.
+- **Bit 2 is the feature alone.** It is set on every tall grass and bush
+  tile. Whether a bush hides depends on how many crew members stand in it,
+  which `noticed()` checks; the client reads that from where the crew stand.
+- **Bit 1 includes an ember vent's burst**, which `lantern_lit` counts as
+  light for its second.
 - **Sim source.** A new pub `World::cover_tiles() -> Vec<u8>`, made public
   over the existing private `unlit` and `lantern_lit`.
 - **Cost.** O(tiles × lanterns), once a tick group.
@@ -476,6 +481,33 @@ These were measured on this container on 25 November 2026:
   is tiles × sight line. Phase 1's first task on `zones()` and `foresee()`
   re-measures them on the pilot realm's largest island, in the client's
   build.
+
+### `zones()` on the pilot realm's largest island (3D3-DT1-sight)
+
+Measured on this container on 1 December 2026:
+
+- **The build.** The extension crate in its release profile, the profile
+  `client/build.sh` builds the client with; a temporary benchmark (not
+  committed) calling the extension's own `zones()` body.
+- **The island.** The pilot realm is the Heart. Its largest island is realm
+  level 5, 14 × 14 = 196 tiles (`Island::generated(seed, 5)`, seeds 1 to 8).
+  The slice's level-3 island (12 × 12 = 144 tiles) is measured beside it.
+- **The heist.** A crew of 3 landed, `MIN_TICKS` stepped, every guard timed
+  every 10th tick. Each figure is the best of 5 calls, so the mean is
+  of quiet calls.
+
+| Operation | Island | Mean | Worst | Used by |
+|---|---|---|---|---|
+| `World::sight_zones`, one guard | level 5, 196 tiles | 15.8 µs | 30.1 µs | `zones()` |
+| `World::sight_zones`, one guard | level 3, 144 tiles | 12.2 µs | 33.1 µs | `zones()` |
+| `World::cover_tiles` | level 5, 196 tiles | 1.0 µs | — | `cover()` |
+| `World::cover_tiles` | level 3, 144 tiles | 0.8 µs | — | `cover()` |
+
+- **What it means.** One `zones()` call costs well under 0.1 ms. It is
+  called for one guard, on a change of guard or of tick group, so it needs
+  no cache.
+- **Not included.** The GDScript boundary: copying the bytes into a
+  `PackedByteArray`, O(tiles), small next to the above.
 
 ## 9. Freeze rules
 
