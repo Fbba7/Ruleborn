@@ -3,23 +3,37 @@
   "role": "data track",
   "branch": "claude/3d-sight",
   "model": "Opus 5.5, effort high",
-  "agent_state": "working",
+  "agent_state": "waiting",
   "task_id": "3D3-DT1-sight",
-  "task_state": "claimed",
+  "task_state": "ready",
   "claimed_at": "2026-12-01T15:55:00Z",
   "lease_until": "2026-12-01T18:55:00Z",
-  "updated_at": "2026-12-01T15:55:00Z",
-  "expected_next_update_by": "2026-12-01T17:55:00Z",
+  "updated_at": "2026-12-01T16:55:00Z",
+  "expected_next_update_by": null,
   "long_run": null,
   "progress_marker": {
-    "last_green_sha": null,
-    "next_step": "failing tests for sight_zones, cover_tiles, Guard::heard and the extension's zones()/cover()/heard"
+    "last_green_sha": "015fac3c34c02c627b11438639c9a1c5e6fcf106",
+    "next_step": "the lead's verifier reviews 3D3-DT1-sight; then 3D3-DT1-orders"
   },
-  "precheck": null,
+  "precheck": {
+    "sha": "015fac3c34c02c627b11438639c9a1c5e6fcf106",
+    "state": "PASS",
+    "exit": 0,
+    "finished_at": "2026-12-01T16:48:43Z",
+    "summary": "All checks passed."
+  },
   "gate_request": null,
-  "ready_sha": null,
+  "ready_sha": "015fac3c34c02c627b11438639c9a1c5e6fcf106",
   "stop_at": "2026-12-02T21:00:00Z",
   "acks": [],
-  "requests": [],
+  "requests": [
+    {
+      "id": "DT1-R2",
+      "to": "lead",
+      "blocking": false,
+      "text": "sim/systems.json gains the four new tests' names, which sim/status.py requires; it is outside the task's files and no live task holds it.",
+      "default": "the lead adds sim/systems.json to 3D3-DT1-sight's exceptions at merge"
+    }
+  ],
   "answers": []
 }

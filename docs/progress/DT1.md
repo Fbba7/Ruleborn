@@ -1,13 +1,13 @@
 # DT1 data track: progress
 
-- Status: Working: 3D3-DT1-sight built on `claude/3d-sight`; full checks
-  and a review are running.
+- Status: Ready: 3D3-DT1-sight, ready_sha `015fac3c` (full checks pass,
+  2026-12-01T16:48Z); waiting for the lead's verifier.
 - Progress: 0 of 2 phase 3 tasks merged (3D3-DT1-sight, then
   3D3-DT1-orders); phase 0's 3D0-DT1-data-spec is merged.
 - Done: the sim's zone helper, `sight_zones`, `cover_tiles` and
   `Guard::heard()`; the extension's `zones()`, `cover()` and `heard`; the
   timing in the spec's section 8.
-- Next: record the pre-check and act on the review, then hand off.
+- Next: the lead's verifier; then 3D3-DT1-orders, in a later session.
 - Blocked by: none.
 - Owner decision needed: none.
 
@@ -19,6 +19,11 @@
 
 ## Handoff
 
+- **Last verified commit: `015fac3c`** (pre-check green, the ready_sha).
+  Later commits change only `docs/progress/`. `owners.py diff` names one
+  path outside the task's files, `sim/systems.json` (DT1-R2). Main has
+  moved since (cycles 235 and 236, docs and the audit page only); not
+  merged here, so the ready_sha stays the checked tree.
 - 3D3-DT1-sight claimed 2026-12-01T15:55Z, branch `claude/3d-sight` from
   main `c40b39ce`; main merged at `76819c96` (clean).
 - **One helper.** `World::sight_zone(gi, at)` (private, `sim/src/lib.rs`)
