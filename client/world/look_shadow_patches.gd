@@ -16,9 +16,24 @@ extends MultiMeshInstance3D
 ## carries its own painted contact. The patches lay a soft disc under it and
 ## a long one thrown away from the sun, as its cast shadow would fall, so it
 ## sits on the ground as the kit's buildings do.
+##
+## Each patch is the ground under it lit in full shade by the one toon light
+## (toon_light.gdshaderinc, TOON_FULL_SHADE): its colour is that tile's
+## ground colour, painted and brushed as the meadow is. So it is exactly the
+## shade a cast shadow would leave there, in the realm's and the hour's own
+## hue (Emberreach's maroon, a meadow's green-violet), never one navy for
+## every realm, and where a real cast shadow already lies it adds nothing.
+## The tiles' and the footprints' patches also take a little of the fill at
+## their middle (OCCLUSION), as the ground under a building does.
 
 const NAME := "Patches"
-const TINT := Color(0.09, 0.07, 0.18, 0.55)
+## How dense a tile's patch is at most: 1 lays the full cast shade.
+const DENSITY := 0.95
+## How much of the light a footprint takes back at its middle, over the
+## cast shade (the ground's own occlusion under what stands).
+const OCCLUSION := 0.22
+## The ground colour where no ground was read (the meadow's mean green).
+const FALLBACK := Color(0.47, 0.62, 0.34)
 ## How often what stands is looked over, in seconds.
 const EVERY := 0.25
 ## How high a tile's patch lies over its ground, in metres.
@@ -35,8 +50,8 @@ const GROUND_PIECES := ["Meadow"]
 ## as a soft pool, not a dark hole (Emberreach's dusk sun is the lowest).
 const THROWN_MIN := 0.9
 const THROWN_MAX := 2.2
-const THROWN_ALPHA := 1.25
-const THROWN_LOW_ALPHA := 0.7
+const THROWN_ALPHA := 1.0
+const THROWN_LOW_ALPHA := 0.8
 
 static var _shader: Shader
 
@@ -46,6 +61,8 @@ var scatter: Array[Vector3] = []
 ## Where each patch lies, in the statics' space, as last drawn (the headless
 ## renderer does not hand a MultiMesh's transforms back).
 var laid := PackedVector3Array()
+## Each patch's ground colour and density, as last drawn (for the same reason).
+var drawn := PackedColorArray()
 ## The direction toward the sun (WorldLook.set_hour sets it): a model's
 ## thrown patch falls away from it.
 var sun := Vector3(-0.4, 0.8, 0.45):
@@ -57,7 +74,8 @@ var _statics: Node3D
 var _seen := 0
 var _drawn := false
 var _wait := 0.0
-## Per piece as it stands: {"ground": {tile: height}, "low": {...}, "high": {...}}.
+## Per piece as it stands: {"ground": {tile: height}, "low": {...}, "high": {...},
+## "colour": {tile: [summed rgb, count]}, "paint": {tile: [summed weight, count]}}.
 var _tiles := {}
 
 
@@ -72,6 +90,7 @@ func _init(statics: Node3D, standing: Array[Vector3]) -> void:
 	multimesh = MultiMesh.new()
 	multimesh.transform_format = MultiMesh.TRANSFORM_3D
 	multimesh.use_colors = true
+	multimesh.use_custom_data = true
 	# An ArrayMesh, not the PlaneMesh itself, so the budget's count can read
 	# its length (LookTests.count).
 	var plane := PlaneMesh.new()
@@ -103,12 +122,6 @@ func follow() -> void:
 
 
 func _draw(pieces: Array[MeshInstance3D]) -> void:
-	var at: Array[Transform3D] = []
-	var alpha: Array[float] = []
-	for i in range(0, scatter.size(), 2):
-		var r := scatter[i + 1].x * 1.5 + 0.2
-		at.append(Transform3D(Basis().scaled(Vector3(r * 2.0, 1, r * 2.0)), scatter[i] + Vector3(0, 0.04, 0)))
-		alpha.append(clampf(scatter[i + 1].y / 1.5, 0.45, 1.0))
 	var kept := {}
 	var parts: Array[Dictionary] = []
 	for mi in pieces:
@@ -121,34 +134,92 @@ func _draw(pieces: Array[MeshInstance3D]) -> void:
 		parts.append(_tiles[key])
 	# Only what still stands is kept for the next redraw.
 	_tiles = kept
+	var ground := _ground_of(parts)
+	_match(pieces)
+	var at: Array[Transform3D] = []
+	var alpha: Array[float] = []
+	var held: Array[float] = []
+	for i in range(0, scatter.size(), 2):
+		var r := scatter[i + 1].x * 1.5 + 0.2
+		at.append(Transform3D(Basis().scaled(Vector3(r * 2.0, 1, r * 2.0)), scatter[i] + Vector3(0, 0.04, 0)))
+		alpha.append(clampf(scatter[i + 1].y / 1.5, 0.45, 1.0))
+		held.append(OCCLUSION * 0.5)
 	for mi in pieces:
 		if kind_of(mi) == "model":
-			_model(mi, at, alpha)
+			_model(mi, at, alpha, held)
 	for spot: Vector4 in _spots(parts):
-		var w := 1.25 + 0.35 * clampf(spot.w / 3.0, 0.0, 1.0)
+		var w := 1.3 + 0.45 * clampf(spot.w / 3.0, 0.0, 1.0)
 		# Under a figure's own blob, 2 cm up (WorldView._blob), so the
 		# figure's contact shadow lies over the patch, not under it.
 		at.append(Transform3D(Basis().scaled(Vector3(w, 1, w)), Vector3(spot.x, spot.y + LIFT, spot.z)))
-		alpha.append(clampf(spot.w / 2.0, 0.5, 1.0))
+		alpha.append(DENSITY * clampf(0.55 + spot.w / 3.0, 0.7, 1.0))
+		held.append(OCCLUSION)
 	multimesh.instance_count = at.size()
 	laid.resize(at.size())
+	drawn.resize(at.size())
 	for i in at.size():
 		multimesh.set_instance_transform(i, at[i])
 		laid[i] = at[i].origin
-		var c := TINT
-		c.a *= alpha[i]
+		var key := Vector2i(floori(at[i].origin.x), floori(at[i].origin.z))
+		var g: Array = ground.get(key, [FALLBACK, 0.0])
+		var c: Color = g[0]
+		c.a = clampf(alpha[i], 0.0, 1.0)
 		multimesh.set_instance_color(i, c)
+		drawn[i] = c
+		multimesh.set_instance_custom_data(i, Color(g[1], held[i], 0.0, 0.0))
 	visible = not at.is_empty()
+
+
+## Each tile's top ground: its mean colour and how much of the meadow's
+## painted texture shows there, as [Color, weight].
+func _ground_of(parts: Array[Dictionary]) -> Dictionary:
+	var top := {}
+	var sums := {}
+	for part in parts:
+		for key: Vector2i in part["colour"]:
+			var h: float = part["ground"][key]
+			var c: Array = part["colour"][key]
+			var p: Array = part["paint"][key]
+			# Two grounds meeting on a tile (the meadow at the grid's edge) both
+			# show there; a lower one, under the other, does not.
+			if not top.has(key) or h > top[key] + 0.05:
+				top[key] = h
+				sums[key] = [c[0], c[1], p[0]]
+			elif h > top[key] - 0.05:
+				sums[key][0] += c[0]
+				sums[key][1] += c[1]
+				sums[key][2] += p[0]
+	var out := {}
+	for key: Vector2i in sums:
+		var mean: Vector3 = sums[key][0] / float(sums[key][1])
+		out[key] = [Color(mean.x, mean.y, mean.z), sums[key][2] / float(sums[key][1])]
+	return out
+
+
+## The patch material takes the meadow's paint, brush and shade, so a patch
+## on it is the meadow's own ground in shade.
+func _match(pieces: Array[MeshInstance3D]) -> void:
+	var m := material_override as ShaderMaterial
+	for mi in pieces:
+		if str(mi.name) != "Meadow" or not mi.material_override is ShaderMaterial:
+			continue
+		var from := mi.material_override as ShaderMaterial
+		for uniform: String in ["paint", "world_scale", "brush", "shadow_tint", "shadow_depth"]:
+			var v: Variant = from.get_shader_parameter(uniform)
+			if v != null:
+				m.set_shader_parameter(uniform, v)
+		return
 
 
 ## A sculpted model's two patches: a soft disc under its footprint, and a
 ## long one from its foot away from the sun, as long as the sun is low.
-func _model(mi: MeshInstance3D, at: Array[Transform3D], alpha: Array[float]) -> void:
+func _model(mi: MeshInstance3D, at: Array[Transform3D], alpha: Array[float], held: Array[float]) -> void:
 	var box := _box(mi, _statics)
 	var foot := Vector3(box.get_center().x, box.position.y + LIFT, box.get_center().z)
 	var wide := maxf(box.size.x, box.size.z)
 	at.append(Transform3D(Basis().scaled(Vector3(wide * 1.3, 1, wide * 1.3)), foot))
 	alpha.append(1.0)
+	held.append(OCCLUSION)
 	var flat := Vector2(sun.x, sun.z)
 	if flat.length() < 0.05:
 		return
@@ -163,6 +234,7 @@ func _model(mi: MeshInstance3D, at: Array[Transform3D], alpha: Array[float]) -> 
 	at.append(Transform3D(b, foot + x * (long * 0.5 - wide * 0.35)))
 	var high := smoothstep(0.2, 0.7, sun.normalized().y)
 	alpha.append(lerpf(THROWN_LOW_ALPHA, THROWN_ALPHA, high))
+	held.append(0.0)
 	# The model's own painted contact (WorldModel's "Ground") leans away from
 	# the realm's table sun; turn it to the sun the world is lit by, as this
 	# thrown patch is. Redrawn whenever the sun changes, so it stays turned.
@@ -245,18 +317,53 @@ static func _read(mi: MeshInstance3D, statics: Node3D) -> Dictionary:
 	var high := {}
 	var into := statics.global_transform.affine_inverse() * mi.global_transform \
 		if mi.is_inside_tree() and statics.is_inside_tree() else mi.transform
+	var colour := {}
+	var paint := {}
 	var is_ground := kind_of(mi) == "ground"
+	var tint := Color.WHITE
+	var painted := 0.0
+	var blend := 0.0
+	var m := mi.material_override as ShaderMaterial
+	if is_ground and m != null:
+		if m.get_shader_parameter("tint") is Color:
+			tint = m.get_shader_parameter("tint")
+		if m.get_shader_parameter("paint") != null:
+			var strength: Variant = m.get_shader_parameter("paint_strength")
+			painted = strength if strength is float else 1.0
+			var b: Variant = m.get_shader_parameter("grid_blend")
+			blend = b if b is float else 0.0
 	for s in mi.mesh.get_surface_count():
-		var verts: PackedVector3Array = mi.mesh.surface_get_arrays(s)[Mesh.ARRAY_VERTEX]
-		for v0: Vector3 in verts:
-			var v := into * v0
+		var arrays := mi.mesh.surface_get_arrays(s)
+		var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		var colours: PackedColorArray = arrays[Mesh.ARRAY_COLOR] if is_ground and arrays[Mesh.ARRAY_COLOR] != null \
+			else PackedColorArray()
+		var uvs: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV] if is_ground and arrays[Mesh.ARRAY_TEX_UV] != null \
+			else PackedVector2Array()
+		for j in verts.size():
+			var v := into * verts[j]
 			var key := Vector2i(floori(v.x), floori(v.z))
-			if is_ground:
-				ground[key] = maxf(ground.get(key, -INF), v.y)
-			else:
+			if not is_ground:
 				low[key] = minf(low.get(key, INF), v.y)
 				high[key] = maxf(high.get(key, -INF), v.y)
-	return {"ground": ground, "low": low, "high": high}
+				continue
+			if colours.size() != verts.size():
+				ground[key] = maxf(ground.get(key, -INF), v.y)
+				continue
+			# The top ground's vertices on the tile, within 5 cm of its highest:
+			# a lower one (the meadow under the grid) is not what shows.
+			var c: Color = colours[j] * tint
+			var near := 1.0 - smoothstep(0.0, blend, uvs[j].x) if blend > 0.0 and j < uvs.size() else 0.0
+			var w := painted * (1.0 - near)
+			if not ground.has(key) or v.y > ground[key] + 0.05:
+				ground[key] = v.y
+				colour[key] = [Vector3(c.r, c.g, c.b), 1]
+				paint[key] = [w, 1]
+			elif v.y > ground[key] - 0.05:
+				colour[key][0] += Vector3(c.r, c.g, c.b)
+				colour[key][1] += 1
+				paint[key][0] += w
+				paint[key][1] += 1
+	return {"ground": ground, "low": low, "high": high, "colour": colour, "paint": paint}
 
 
 ## "ground" for what the patches lie on, "stand" for what they lie under,
@@ -295,15 +402,43 @@ static func shader() -> Shader:
 		return _shader
 	_shader = Shader.new()
 	_shader.code = """shader_type spatial;
-render_mode blend_mix, unshaded, cull_disabled, depth_draw_never, shadows_disabled, fog_disabled;
-// A soft disc of the shadow's colour laid over the ground: densest at the
-// middle, gone at the rim. (Multiplied blending draws nothing under the
-// Compatibility renderer, so the disc is mixed in by its alpha.)
+render_mode blend_mix, diffuse_toon, specular_disabled, cull_disabled, depth_draw_never, shadows_disabled;
+// A soft disc of the ground under it, lit in full shade by the one toon
+// light: densest at the middle, gone at the rim, so over open ground it lays
+// the very shade a cast shadow would, and over a cast shadow it adds
+// nothing. (Multiplied blending draws nothing under the Compatibility
+// renderer, so the disc is mixed in by its alpha.)
+#define TOON_FULL_SHADE
+#include "res://world/toon_light.gdshaderinc"
+#include "res://world/look_brush.gdshaderinc"
+
+// The meadow's paint and brush (LookShadowPatches._match), so a patch on it
+// is the meadow's own painted ground.
+uniform sampler2D paint : source_color, filter_linear_mipmap, repeat_enable;
+uniform float world_scale = 4.2;
+uniform float brush = 0.0;
+
+varying vec3 world_pos;
+// x: how much of the paint shows on this tile; y: how much light the
+// ground under what stands takes back at the middle.
+varying vec2 ground;
+
+void vertex() {
+	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	ground = INSTANCE_CUSTOM.xy;
+}
+
 void fragment() {
 	float r = length(UV - vec2(0.5)) * 2.0;
 	float a = (1.0 - smoothstep(0.15, 1.0, r));
 	a *= a;
-	ALBEDO = COLOR.rgb;
+	float p = texture(paint, world_pos.xz / world_scale).r;
+	vec3 albedo = COLOR.rgb * mix(1.0, p * 1.25, ground.x);
+	if (brush > 0.0) {
+		albedo = look_brush(albedo, world_pos.xz, brush);
+	}
+	albedo *= 1.0 - ground.y * (1.0 - smoothstep(0.0, 0.7, r));
+	ALBEDO = saturated(albedo);
 	ALPHA = COLOR.a * a;
 }
 """

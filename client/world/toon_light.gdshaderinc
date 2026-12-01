@@ -58,9 +58,28 @@ void light() {
 	// stretches the shadow map's texels along its long shadows.
 	float height = LIGHT_IS_DIRECTIONAL ? (INV_VIEW_MATRIX * vec4(LIGHT, 0.0)).y : 1.0;
 	float low = 1.0 - smoothstep(0.2, 0.7, height);
+	// Dusk's sun is warm (RealmPalette.light_at blends the hour's amber in),
+	// and its shadows must lie as tinted shade, never as black blocks, even
+	// where the realm keeps the sun high (the heart at 19 stands at about
+	// 0.6, so `low` alone barely eases it). A day sun's blue is near its red,
+	// the moon's above it; dusk's falls well below. It is read as a low sun.
+	if (LIGHT_IS_DIRECTIONAL) {
+		float warm = 1.0 - LIGHT_COLOR.b / max(LIGHT_COLOR.r, 0.001);
+		low = max(low, 0.7 * smoothstep(0.2, 0.34, warm));
+	}
+	// The shadow map's own dark, or full shade for a piece that stands in
+	// for a cast shadow (LookShadowPatches: lit exactly as the shade it
+	// lies in, so it matches the realm's and hour's shade and never doubles
+	// a real shadow under it).
+	float att = ATTENUATION;
+#ifdef TOON_FULL_SHADE
+	if (LIGHT_IS_DIRECTIONAL) {
+		att = 0.0;
+	}
+#endif
 	// A soft-edged shadow: half a step of blur, so pieces sit on the ground;
 	// wider under a low sun, so its stretched edge reads soft, not ragged.
-	float shade = smoothstep(mix(0.2, 0.0, low), mix(0.8, 1.0, low), ATTENUATION);
+	float shade = smoothstep(mix(0.2, 0.0, low), mix(0.8, 1.0, low), att);
 	// A face turned from the sun is in its own shade, which its facing already
 	// gives; the shadow map's dark there is that same shade, not a shadow cast
 	// on it, so the fill still lights it (a house's camera-facing wall).

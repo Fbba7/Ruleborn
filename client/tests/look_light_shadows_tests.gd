@@ -42,6 +42,7 @@ func run() -> void:
 	_side(view)
 	_casters(view)
 	_depth()
+	_dusk()
 	_drift()
 	_patches(view)
 	view.queue_free()
@@ -234,6 +235,19 @@ func _depth() -> void:
 		depth >= 1.0 and code.contains("shadow_depth *"), "shadow_depth %.2f" % depth)
 
 
+## Dusk's shadows lie as tinted shade, never as black blocks: its warm sun
+## is read as a low one, whatever its height (the heart's dusk sun stands at
+## about 0.6), so its shadow is eased, softened and leans to the ground's
+## warmth (send-back of 1 December 2026, 17:36Z: heist_dusk near-black).
+func _dusk() -> void:
+	var code := FileAccess.get_file_as_string("res://world/toon_light.gdshaderinc")
+	var warm := code.find("LIGHT_COLOR.b / max(LIGHT_COLOR.r")
+	var eased := warm >= 0 and code.find("low = max(low,", warm) > warm \
+		and code.find("float shade = smoothstep(", warm) > warm
+	check.call("a warm dusk sun's shadows are eased and softened as a low sun's, so they read as tinted shade",
+		eased, "warmth read %s, eased before the shade %s" % [warm >= 0, eased])
+
+
 ## Smoke, sparks and drops (Geo.Anim's rise and fall) hang in the air: a
 ## shadow of theirs lay on the grass as a loose dark blob under nothing, so
 ## they cast none (the kit's motion folds them away in the shadow pass), and
@@ -263,11 +277,19 @@ func _patches(view: WorldView) -> void:
 	if node is MultiMeshInstance3D and (node as MultiMeshInstance3D).multimesh != null:
 		var mm := (node as MultiMeshInstance3D).multimesh
 		count = mm.instance_count
-		dark = count > 0 and mm.get_instance_color(count - 1).v < 0.4 \
+		# Dark as the realm's own cast shade, not a fixed colour: the patch
+		# is the ground lit in full shade by the one toon light (a navy disc
+		# read wrong beside Emberreach's maroon shade, send-back of 1
+		# December 2026, 17:36Z).
+		var m := (node as GeometryInstance3D).material_override as ShaderMaterial
+		var code := m.shader.code if m != null and m.shader != null else ""
+		dark = count > 0 and code.contains("#define TOON_FULL_SHADE") and code.contains("toon_light.gdshaderinc") \
+			and not code.contains("unshaded") \
 			and (node as GeometryInstance3D).cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	check.call("a soft dark patch lies where every building, tree and prop meets the ground (the bar's grounding)",
 		spots.size() >= 5 and count >= spots.size() and dark,
-		"%d standing tiles, %d patches, dark %s" % [spots.size(), count, dark])
+		"%d standing tiles, %d patches, lit as the cast shade %s" % [spots.size(), count, dark])
+	_patch_colours(view, spots, node)
 	# A figure's own blob lies 2 cm over its tile (WorldView._blob): a patch
 	# laid over it covered the figure's own contact shadow.
 	var laid: PackedVector3Array = node.get("laid") if node != null and "laid" in node else PackedVector3Array()
@@ -278,6 +300,67 @@ func _patches(view: WorldView) -> void:
 				over = maxf(over, o.y - spot.y)
 	check.call("the patches lie under a figure's own contact shadow, not over it",
 		not spots.is_empty() and not laid.is_empty() and over < 0.02, "highest patch %.3f m over its ground" % over)
+
+
+## Each tile's patch takes the colour of the ground it lies on (its vertex
+## colour and the material's tint), so lit in full shade it is that ground's
+## own shade: maroon on Emberreach, green-violet on a meadow, never one
+## navy for every realm.
+func _patch_colours(view: WorldView, spots: Array, node: Node) -> void:
+	var laid: PackedVector3Array = node.get("laid") if node != null and "laid" in node else PackedVector3Array()
+	# As drawn: the headless renderer hands no MultiMesh colour back.
+	var drawn: PackedColorArray = node.get("drawn") if node != null and "drawn" in node else PackedColorArray()
+	var ground := _ground_colours(view.statics)
+	var compared := 0
+	var worst := 0.0
+	for spot: Vector4 in spots:
+		var key := Vector2i(floori(spot.x), floori(spot.z))
+		if not ground.has(key):
+			continue
+		for i in laid.size():
+			if is_equal_approx(laid[i].x, spot.x) and is_equal_approx(laid[i].z, spot.z) and i < drawn.size():
+				var c := drawn[i]
+				var g: Color = ground[key]
+				worst = maxf(worst, maxf(absf(c.r - g.r), maxf(absf(c.g - g.g), absf(c.b - g.b))))
+				compared += 1
+	check.call("each patch takes the colour of the ground under it, so it reads as that realm's own shade",
+		compared >= 5 and worst < 0.06, "%d patches against their ground, worst channel off by %.3f" % [compared, worst])
+
+
+## The top ground's mean colour on each tile: its vertex colour times its
+## material's tint, over the ground pieces (the meadow, the grid's ground).
+func _ground_colours(statics: Node3D) -> Dictionary:
+	var top := {}
+	var sums := {}
+	for mi: MeshInstance3D in LookShadowPatches.pieces_of(statics):
+		if LookShadowPatches.kind_of(mi) != "ground":
+			continue
+		var into := statics.global_transform.affine_inverse() * mi.global_transform
+		var tint := Color.WHITE
+		var m := mi.material_override as ShaderMaterial
+		if m != null and m.get_shader_parameter("tint") is Color:
+			tint = m.get_shader_parameter("tint")
+		for s in mi.mesh.get_surface_count():
+			var arrays := mi.mesh.surface_get_arrays(s)
+			var colours: Variant = arrays[Mesh.ARRAY_COLOR]
+			if not colours is PackedColorArray or (colours as PackedColorArray).is_empty():
+				continue
+			var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+			for j in verts.size():
+				var v := into * verts[j]
+				var key := Vector2i(floori(v.x), floori(v.z))
+				var c: Color = colours[j] * tint
+				if not top.has(key) or v.y > top[key] + 0.05:
+					top[key] = v.y
+					sums[key] = [Vector3(c.r, c.g, c.b), 1]
+				elif v.y > top[key] - 0.05:
+					sums[key][0] += Vector3(c.r, c.g, c.b)
+					sums[key][1] += 1
+	var out := {}
+	for key: Vector2i in sums:
+		var mean: Vector3 = sums[key][0] / float(sums[key][1])
+		out[key] = Color(mean.x, mean.y, mean.z)
+	return out
 
 
 ## The patches follow what stands after the island is laid: the home's
