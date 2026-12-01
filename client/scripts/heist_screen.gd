@@ -855,6 +855,12 @@ func _slim(column: VBoxContainer, foot: HBoxContainer) -> void:
 	hint_panel.reparent(left)
 	hint_panel.custom_minimum_size.x = 0.0
 	hint_panel.size_flags_horizontal = Control.SIZE_FILL
+	# Its leather thinner top and bottom (as §20.8's large text has it,
+	# HeistHud._tight), so its wrapped words end above the clear band.
+	var box := hint_panel.get_theme_stylebox("panel").duplicate() as StyleBox
+	box.content_margin_top = UI.px(3)
+	box.content_margin_bottom = UI.px(3)
+	hint_panel.add_theme_stylebox_override("panel", box)
 	var side := VBoxContainer.new()
 	side.name = "Side"
 	side.mouse_filter = Control.MOUSE_FILTER_IGNORE

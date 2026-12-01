@@ -185,8 +185,8 @@ static func _tight(p: PanelContainer, sides := true, side := 5.0) -> void:
 ## is too narrow for it whole (pt_BR's wider "Alarme" beside it), its size
 ## steps down, to 80% at most, rather than the name breaking in two and the
 ## banner standing a line taller, which pushed the loot into the tray (M26).
-static func _one_line(l: Label) -> void:
-	if l == null or Settings.text_scale <= 130:
+static func _one_line(l: Label, slim := false) -> void:
+	if l == null or (Settings.text_scale <= 130 and not slim):
 		return
 	# Measured afresh at each width the column gives it, so a narrow pass
 	# mid-layout leaves no name smaller than it needs; its face and full size
@@ -534,10 +534,11 @@ func _build_loot(rows: Array, bags: float, load_words: String, vault: Array) -> 
 	# the clock's, never the kit's gold, which says "act here" (AD-R62);
 	# baked, with §20.8's large text, in the numerals' white tinted cream.
 	_tight(piece, true, 10.0)
-	if beside_alarm():
+	if beside_alarm() or Settings.text_scale <= 100:
 		# "Load to 100%" keeps one line in the narrower column, as a law's
-		# name does beside the alarm.
-		_one_line(piece.find_child("Caption", true, false) as Label)
+		# name does beside the alarm; at 100% text too, where its second line
+		# would take a row of world from the clear band (3D1-SC1-screen, Q1).
+		_one_line(piece.find_child("Caption", true, false) as Label, Settings.text_scale <= 100)
 	var numbers: Array = piece.get_meta("numbers", []).duplicate()
 	_vault_count = _vault_words(piece, vault)
 	if _vault_count != null:
