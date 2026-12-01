@@ -262,7 +262,8 @@
         "a_rock_pillar_takes_the_tiles_behind_it_out_of_the_drawn_cone",
         "sight_zones_less_the_corner_of_the_eye_are_the_drawn_cone",
         "a_crew_member_on_a_zoned_tile_is_noticed_and_off_one_is_not",
-        "cover_flags_are_the_lights_and_hides_of_each_tile_this_tick"
+        "cover_flags_are_the_lights_and_hides_of_each_tile_this_tick",
+        "hides_now_is_where_noticed_hides_a_still_crew_member"
       ]
     },
     {

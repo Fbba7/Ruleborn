@@ -1070,8 +1070,9 @@ impl RulebornReplay {
 
     /// Each tile's light and hides this tick, one byte of flags a tile, row
     /// by row: bit 0 unlit, bit 1 lantern-lit, bit 2 tall grass or a bush,
-    /// bit 3 a feature that hides anyone beyond some tiles.
-    /// `World::cover_tiles` (docs/art/3d-quality/data-spec.md, section 5).
+    /// bit 3 a feature that hides anyone beyond some tiles, bit 4 a still
+    /// crew member standing there now is hidden (the bush counts the crew in
+    /// it). `World::cover_tiles` (docs/art/3d-quality/data-spec.md, section 6).
     #[func]
     fn cover(&self) -> PackedByteArray {
         let Some(w) = self.w() else { return PackedByteArray::new() };
@@ -1293,7 +1294,8 @@ mod guard_view_tests {
         let (lx, ly) = island.landings()[0];
         assert!(r.give(0, Kind::Land as i64, lx as i64 * 256 + 128, ly as i64 * 256 + 128), "the landing");
         let (mut sums, mut seen) = (Vec::new(), Vec::new());
-        // Ticks with a zoned tile, a covered tile and a guard that heard.
+        // Ticks with a zoned tile, a tile that hides a still crew member now
+        // (cover's bit 4) and a guard that heard.
         let mut shown = [0usize; 3];
         loop {
             if r.w().unwrap().tick == 30 {
@@ -1329,7 +1331,8 @@ mod guard_view_tests {
                 }
                 let c = w.cover_tiles();
                 assert_eq!(c.len(), tiles);
-                shown[1] += c.iter().any(|&b| b != 0) as usize;
+                assert!(c.iter().all(|&b| b >> 5 == 0), "cover: bits 0 to 4");
+                shown[1] += c.iter().any(|&b| b & 16 != 0) as usize;
                 for g in &views {
                     if let Some((x, y)) = g.heard {
                         assert!(x >= 0 && y >= 0 && (x as u16) < w.grid.width && (y as u16) < w.grid.height, "{g:?}");

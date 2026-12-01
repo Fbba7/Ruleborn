@@ -282,7 +282,7 @@ One byte of flags per tile, row by row, **this tick**:
 | 1 | Lit by a lantern post: nothing hides there | `World::lantern_lit` |
 | 2 | Hides a still crew member: tall grass, a bush (it hides while one crew member stands in it) | `Grid::feature` |
 | 3 | Hides anyone beyond some tiles: a thicket, a shade canopy, steam | `Feature::hides_beyond` |
-| 4 | Hides now: a still crew member standing here this tick is hidden by the tile's feature, with the bush rule applied (a bush hides while one crew member stands in it). Added on 1 December 2026 (plan section 12, D23) | the cover check `noticed()` makes, moved into a pub helper that `noticed()` calls (3D3-DT1-cover) |
+| 4 | Hides now: a still crew member standing here this tick is hidden by the tile's feature, with the bush rule applied (a bush hides while one crew member stands in it). Added on 1 December 2026 (plan section 12, D23) | the cover check `noticed()` makes, moved into a pub helper that `noticed()` calls (3D3-DT1-cover): `World::hides_still(tile, false)` |
 
 - **Why the simulation.** "Unlit" changes with the tick: Flicker's bright
   and dark seconds, Tempest's lightning and the bands of Northern lights.
@@ -294,6 +294,16 @@ One byte of flags per tile, row by row, **this tick**:
 - **Bit 2 is the feature alone.** It is set on every tall grass and bush
   tile. Whether a bush hides depends on how many crew members stand in it,
   which `noticed()` checks. The client does not count the crew itself: it reads bit 4, which applies that rule (D23, an addition under section 9).
+- **Bit 4 is the tile's, for a guard on another tile** (3D3-DT1-cover).
+  `World::hides_still(tile, guard_here)` is the check `noticed()` makes for
+  a still crew member, and `cover()` asks it with `guard_here` false. Tall
+  grass hides unless a guard stands on the tile. A bush hides while no more
+  than one active crew member stands in it: one crew member alone there is
+  hidden, an empty bush is set (whoever steps in is alone), and a bush with
+  two is clear. Inside a lantern's light (bit 1) bit 4 is clear. A thicket,
+  a shade canopy and steam hide only beyond some tiles, which depends on the
+  guard, so they stay bit 3 and never set bit 4. Bit 4 does not include the
+  stillness law, a tunnel or Mirage: they are not the tile's.
 - **Bit 1 includes an ember vent's burst**, which `lantern_lit` counts as
   light for its second.
 - **Sim source.** A new pub `World::cover_tiles() -> Vec<u8>`, made public
@@ -588,7 +598,8 @@ From the end of phase 0:
   - `sound_reach`;
   - `route_for`;
   - `Guard::heard()`;
-  - `World::silent()` and `Gait::from_command`, moved from existing code by 3D3-DT1-orders (listed on 1 December 2026, the overseer's answer to LEAD-OV6).
+  - `World::silent()` and `Gait::from_command`, moved from existing code by 3D3-DT1-orders (listed on 1 December 2026, the overseer's answer to LEAD-OV6);
+  - `World::hides_still`, the tall grass and bush check moved out of `noticed()` by 3D3-DT1-cover for `cover()`'s bit 4 (plan section 12, D23).
 
   The simulation's golden replay tests and the extension's byte-for-byte
   test must pass unchanged on each.
