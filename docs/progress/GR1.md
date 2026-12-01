@@ -41,7 +41,7 @@ Budget, all no worse than main (round 6): heist 84427 triangles at 70 draw calls
 ## Score (scoring sheet, my own reading; the verifier scores blind)
 
 - Line 3, grounding: 2 of 5. Worn patches and contact rings ground buildings and props; figures still rely on their rings.
-- Line 8, ground: 2 of 5. Tone patches and terraces give form; boulders break the rim and foam marks the falls; the plaza is missing and the far terraces read faintly at today's camera.
+- Line 8, ground: 2 of 5. Tone patches and terraces give form; boulders break the rim and foam marks the falls; trails and the Keeper's courtyard come from main; the far terraces read faintly at today's camera.
 
 ## Tried and failed
 
