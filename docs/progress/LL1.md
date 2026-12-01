@@ -82,8 +82,9 @@
   `building_kit.gd`, which LL1 does not own.
 - With the camera turned (`world_view` turns=3) the sun can stand behind the
   camera again: request LL1-R4, default handled in 3D1-LL1-light.
-- Requests LL1-R3 (patches stay inside world_look.gd) and LL1-R4 stay open
-  with their defaults.
+- Requests LL1-R3 and LL1-R4 were answered by the lead in cycle 226 with
+  their defaults (patches stay in world_look.gd; the sun's side follows the
+  camera's turn in 3D1-LL1-light).
 
 ## Tried and failed
 - `blend_mul` for the ground patches: under the Compatibility renderer it drew
