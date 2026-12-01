@@ -15,6 +15,10 @@ uniform float rim_strength : hint_range(0.0, 1.0) = 0.28;
 // shadow also takes back part of the fill, toward violet, on faces turned
 // to the sun: those are the ones a shadow falls across.
 uniform float shadow_depth : hint_range(0.0, 3.0) = 1.0;
+// Grass and flowers are lit as the ground they grow from, not by their own
+// thin blades: a blade turned from the sun read as a dark mark, and a meadow
+// of them as black speckles under a side light (3D1-LL1-shadows).
+uniform float lit_from_above : hint_range(0.0, 1.0) = 0.0;
 
 vec3 saturated(vec3 c) {
 	float l = dot(c, vec3(0.299, 0.587, 0.114));
@@ -30,28 +34,42 @@ float toon_ramp(float ndl) {
 }
 
 void light() {
-	float ndl = dot(NORMAL, LIGHT);
-	// A soft-edged shadow: half a step of blur, so pieces sit on the ground.
-	float shade = smoothstep(0.2, 0.8, ATTENUATION);
+	vec3 n = NORMAL;
+	if (lit_from_above > 0.0) {
+		n = normalize(mix(NORMAL, (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz, lit_from_above));
+	}
+	float ndl = dot(n, LIGHT);
+	// How high the light stands (1 overhead, 0 on the horizon): a low sun
+	// stretches the shadow map's texels along its long shadows.
+	float height = LIGHT_IS_DIRECTIONAL ? (INV_VIEW_MATRIX * vec4(LIGHT, 0.0)).y : 1.0;
+	float low = 1.0 - smoothstep(0.15, 0.6, height);
+	// A soft-edged shadow: half a step of blur, so pieces sit on the ground;
+	// wider under a low sun, so its stretched edge reads soft, not ragged.
+	float shade = smoothstep(mix(0.2, 0.0, low), mix(0.8, 1.0, low), ATTENUATION);
 	float lit = toon_ramp(mix(min(ndl, -0.12), ndl, shade));
 	// Shade falls toward violet, not toward black.
 	vec3 tint = mix(shadow_tint.rgb, vec3(1.0), lit);
 	DIFFUSE_LIGHT += LIGHT_COLOR / PI * lit * tint;
 	if (LIGHT_IS_DIRECTIONAL) {
 		float cast = (1.0 - shade) * smoothstep(-0.05, 0.25, ndl);
-		// A low sun's long shadows cover much of the frame: ease them to two
-		// thirds as the sun nears the horizon, so dusk stays readable.
-		float height = (INV_VIEW_MATRIX * vec4(LIGHT, 0.0)).y;
-		cast *= mix(0.66, 1.0, smoothstep(0.15, 0.6, height));
+		// A low sun's long shadows cover much of the frame: ease them to under
+		// half as the sun nears the horizon, so dusk stays readable and its
+		// shadows lie as soft pools, not dark holes.
+		cast *= mix(1.0, 0.38, low);
 		// A dim light (the moon) sits on a dim fill: taking back as much of it
 		// crushes the shadow to black, so ease it a little there (a dusk sun
 		// is dim too, and its long shadows must still show).
 		float strength = max(LIGHT_COLOR.r, max(LIGHT_COLOR.g, LIGHT_COLOR.b));
 		cast *= mix(0.75, 1.0, smoothstep(0.15, 0.6, strength));
 		// Cool: the fill's blue is taken back least, so a shadow reads violet.
-		DIFFUSE_LIGHT -= LIGHT_COLOR / PI * cast * shadow_depth * (vec3(1.0) - shadow_tint.rgb * 0.9);
+		// A dusk sun is deep orange, and taking back its own hue left only the
+		// fill's blue (navy pools): under a low sun the light taken back is
+		// mostly its grey, and leans less toward violet, so the shadow keeps
+		// the ground's warmth.
+		vec3 take = mix(LIGHT_COLOR, vec3(dot(LIGHT_COLOR, vec3(0.299, 0.587, 0.114))), 0.8 * low);
+		DIFFUSE_LIGHT -= take / PI * cast * shadow_depth * (vec3(1.0) - shadow_tint.rgb * mix(0.9, 0.6, low));
 	}
 	// A soft rim on the lit side.
-	float rim = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0) * step(0.0, ndl) * shade;
+	float rim = pow(1.0 - clamp(dot(n, VIEW), 0.0, 1.0), 3.0) * step(0.0, ndl) * shade;
 	SPECULAR_LIGHT += LIGHT_COLOR / PI * rim_colour.rgb * rim * rim_strength;
 }

@@ -29,6 +29,11 @@ func run() -> void:
 	tree.root.add_child(view)
 	view.show_replay(replay)
 	await tree.process_frame
+	# The patches draw on their first look (their _process): look now, so the
+	# checks below do not hang on which frame that falls in.
+	var patches := view.statics.get_node_or_null("Patches")
+	if patches != null and patches.has_method("follow"):
+		patches.call("follow")
 	_mode(view)
 	_reach(view)
 	_side(view)
@@ -146,15 +151,45 @@ func _casters(view: WorldView) -> void:
 			if (mi as GeometryInstance3D).cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:
 				stand_in = false
 				dark.append(str(figure.get_path_to(mi)))
-	var vault := view._vault.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var vault := _vault_grounded(view)
 	var standing := 0
 	for mi: MeshInstance3D in view.statics.find_children("*", "MeshInstance3D", false, false):
 		if mi.mesh != null and mi.mesh.get_aabb().size.y > 1.0 \
 				and mi.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:
 			standing += 1
-	check.call("every figure, the Vault and the kit's buildings and trees cast the sun's shadow (F1)",
-		model_casts and bodies > 0 and stand_in and vault and standing >= 2,
+	check.call("every figure and the kit's buildings and trees cast the sun's shadow, and the sculpted Vault"
+		+ " lies on its painted contact with a patch thrown away from the sun (F1)",
+		model_casts and bodies > 0 and stand_in and vault.begins_with("grounded") and standing >= 2,
 		"model %s, figures %d %s %s, vault %s, standing casters %d" % [skins, bodies, stand_in, dark, vault, standing])
+
+
+## How the Vault is grounded: "grounded, ..." if it is, else what it lacks. The sculpted vault
+## (WorldModel.vault, D4) casts no shadow map: it carries its own painted
+## contact patch (its "Ground" piece), and the look lays a soft patch under
+## it and one thrown away from the sun, as its cast shadow would fall. A
+## vault that casts the sun's shadow itself is grounded too.
+func _vault_grounded(view: WorldView) -> String:
+	var v := view._vault
+	if v.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:
+		return "grounded, casts"
+	var ground := v.get_node_or_null("Ground") as MeshInstance3D
+	var painted := ground != null and ground.material_override is ShaderMaterial \
+		and (ground.material_override as ShaderMaterial).shader.resource_path.contains("ground")
+	var node := view.statics.get_node_or_null("Patches")
+	var laid: PackedVector3Array = node.get("laid") if node != null and "laid" in node else PackedVector3Array()
+	var at := view.statics.global_transform.affine_inverse() * v.global_position
+	# The light shines along its -Z: toward the sun is its +Z, seen from above.
+	var to_sun := Vector2(view.look.sun.global_basis.z.x, view.look.sun.global_basis.z.z).normalized()
+	var under := false
+	var thrown := false
+	for o: Vector3 in laid:
+		var d := Vector2(o.x - at.x, o.z - at.z)
+		if d.length() < 0.35:
+			under = true
+		elif d.length() < 3.0 and d.normalized().dot(-to_sun) > 0.8:
+			thrown = true
+	return "%s, painted contact %s, patch under it %s, thrown %s" % [
+		"grounded" if painted and under and thrown else "not grounded", painted, under, thrown]
 
 
 

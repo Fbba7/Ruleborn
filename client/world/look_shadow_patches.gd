@@ -11,6 +11,11 @@ extends MultiMeshInstance3D
 ## the patches watch what stands, a few times a second, and redraw when any
 ## of it is placed, moved, swapped or taken away. Each piece's tiles are kept
 ## by what it is and where it stands, so a redraw reads only what changed.
+##
+## A sculpted model (WorldModel: the vault) casts no shadow map (D4): it
+## carries its own painted contact. The patches lay a soft disc under it and
+## a long one thrown away from the sun, as its cast shadow would fall, so it
+## sits on the ground as the kit's buildings do.
 
 const NAME := "Patches"
 const TINT := Color(0.09, 0.07, 0.18, 0.55)
@@ -23,6 +28,11 @@ const ISLAND_PIECES := ["Cliffs", "Roots", "Vines", "Scatter", "Falls", "Pools",
 	"Mists", NAME]
 ## What the patches lie on, by name.
 const GROUND_PIECES := ["Meadow"]
+## A sculpted model's thrown patch: how long it reaches per metre of height
+## under the sun's slope, kept between these lengths (metres), and how dense.
+const THROWN_MIN := 0.9
+const THROWN_MAX := 2.2
+const THROWN_ALPHA := 0.85
 
 static var _shader: Shader
 
@@ -32,6 +42,13 @@ var scatter: Array[Vector3] = []
 ## Where each patch lies, in the statics' space, as last drawn (the headless
 ## renderer does not hand a MultiMesh's transforms back).
 var laid := PackedVector3Array()
+## The direction toward the sun (WorldLook.set_hour sets it): a model's
+## thrown patch falls away from it.
+var sun := Vector3(-0.4, 0.8, 0.45):
+	set(v):
+		if not v.is_equal_approx(sun):
+			sun = v
+			_drawn = false
 var _statics: Node3D
 var _seen := 0
 var _drawn := false
@@ -91,6 +108,8 @@ func _draw(pieces: Array[MeshInstance3D]) -> void:
 	var kept := {}
 	var parts: Array[Dictionary] = []
 	for mi in pieces:
+		if kind_of(mi) == "model":
+			continue
 		var key := _key(mi)
 		if not _tiles.has(key):
 			_tiles[key] = _read(mi, _statics)
@@ -98,6 +117,9 @@ func _draw(pieces: Array[MeshInstance3D]) -> void:
 		parts.append(_tiles[key])
 	# Only what still stands is kept for the next redraw.
 	_tiles = kept
+	for mi in pieces:
+		if kind_of(mi) == "model":
+			_model(mi, at, alpha)
 	for spot: Vector4 in _spots(parts):
 		var w := 1.25 + 0.35 * clampf(spot.w / 3.0, 0.0, 1.0)
 		# Under a figure's own blob, 2 cm up (WorldView._blob), so the
@@ -113,6 +135,36 @@ func _draw(pieces: Array[MeshInstance3D]) -> void:
 		c.a *= alpha[i]
 		multimesh.set_instance_color(i, c)
 	visible = not at.is_empty()
+
+
+## A sculpted model's two patches: a soft disc under its footprint, and a
+## long one from its foot away from the sun, as long as the sun is low.
+func _model(mi: MeshInstance3D, at: Array[Transform3D], alpha: Array[float]) -> void:
+	var box := _box(mi, _statics)
+	var foot := Vector3(box.get_center().x, box.position.y + LIFT, box.get_center().z)
+	var wide := maxf(box.size.x, box.size.z)
+	at.append(Transform3D(Basis().scaled(Vector3(wide * 1.3, 1, wide * 1.3)), foot))
+	alpha.append(1.0)
+	var flat := Vector2(sun.x, sun.z)
+	if flat.length() < 0.05:
+		return
+	var away := -flat.normalized()
+	var reach := clampf(box.size.y * flat.length() / maxf(sun.y, 0.15), THROWN_MIN, THROWN_MAX)
+	var long := reach + wide * 0.9
+	var across := wide * 1.05
+	# The disc's x along `away`, its z across it; its middle half its length
+	# out from the foot, so it starts under the model.
+	var x := Vector3(away.x, 0, away.y)
+	var b := Basis(x * long, Vector3.UP, Vector3(-away.y, 0, away.x) * across)
+	at.append(Transform3D(b, foot + x * (long * 0.5 - wide * 0.35)))
+	alpha.append(THROWN_ALPHA)
+
+
+## A piece's box in the statics' space.
+static func _box(mi: MeshInstance3D, statics: Node3D) -> AABB:
+	var into := statics.global_transform.affine_inverse() * mi.global_transform \
+		if mi.is_inside_tree() and statics.is_inside_tree() else mi.transform
+	return into * mi.get_aabb()
 
 
 ## What the patches lie on or under: the statics' own meshes, and the meshes
@@ -148,7 +200,8 @@ static func _keep(parent: Node, out: Array[MeshInstance3D]) -> void:
 static func spots_of(statics: Node3D, pieces: Array[MeshInstance3D]) -> Array[Vector4]:
 	var parts: Array[Dictionary] = []
 	for mi in pieces:
-		parts.append(_read(mi, statics))
+		if kind_of(mi) != "model":
+			parts.append(_read(mi, statics))
 	return _spots(parts)
 
 
@@ -196,10 +249,13 @@ static func _read(mi: MeshInstance3D, statics: Node3D) -> Dictionary:
 
 
 ## "ground" for what the patches lie on, "stand" for what they lie under,
-## "" for neither (water, see-through pieces, the island's own pieces).
+## "model" for a sculpted model (its own patches), "" for neither (water,
+## see-through pieces, the island's own pieces).
 static func kind_of(mi: MeshInstance3D) -> String:
 	if str(mi.name) in GROUND_PIECES:
 		return "ground"
+	if mi.has_meta("model"):
+		return "model"
 	var m := mi.material_override as ShaderMaterial
 	if m == null or m.shader == null:
 		return ""

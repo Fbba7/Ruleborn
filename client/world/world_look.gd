@@ -48,6 +48,8 @@ var _haze := Vector2(0.6, 0.0)
 ## The island's own standing scatter (trees, rocks, bushes) as footprints on
 ## the ground, xz centre and radius, for the contact patches.
 var _standing: Array[Vector3] = []
+## The statics' grounding patches (LookShadowPatches), told where the sun is.
+var _patches: LookShadowPatches
 
 
 ## One warm sun with its shadow, a sky by the hour, ambient light from the
@@ -151,6 +153,8 @@ func set_hour(new_hour: int) -> void:
 	# shadows hide behind their own casters (3D1-LL1-shadows).
 	at.x = -absf(at.x)
 	sun.basis = Basis.looking_at(-at, Vector3.UP if absf(at.y) < 0.99 else Vector3.FORWARD)
+	if is_instance_valid(_patches):
+		_patches.sun = at
 	# The fog takes the sky's middle, lifted toward its horizon.
 	environment.fog_light_color = sky[1].lerp(sky[2], 0.45)
 	environment.fog_light_energy = 1.0
@@ -260,14 +264,16 @@ func island(statics: Node3D, grid: Vector2i, seed_from: int, colours: Dictionary
 			Vector3(cos(a) * d, -6.5 - rng.randf() * 3.0, sin(a) * d)))
 		mist_alpha.append(0.45)
 	_add(statics, "Mists", _mists_of(mist_at, mist_alpha))
-	set_hour(hour)
 	# The view adds its buildings, trees and props after the island, and
 	# changes them as it goes: the patches watch what stands and follow it.
 	var old := statics.get_node_or_null(LookShadowPatches.NAME)
 	if old != null:
 		old.name = "Gone"
 		old.queue_free()
-	statics.add_child(LookShadowPatches.new(statics, _standing))
+	_patches = LookShadowPatches.new(statics, _standing)
+	statics.add_child(_patches)
+	# The hour's light and colours, the patches' sun among them.
+	set_hour(hour)
 
 
 ## One kind of the builder's scatter, drawn as its tag asks (IslandBuilder.
@@ -281,6 +287,9 @@ func _scatter_part(part: Array) -> MultiMeshInstance3D:
 		return _sparks_of(part, tag)
 	var mi := _scatter(part[0], part[1], part[2], part[3], part[4])
 	var m := mi.material_override as ShaderMaterial
+	# Grass and flowers (the swaying meadow scatter) are lit as the ground.
+	if tag == null and float(part[3]) > 0.0:
+		m.set_shader_parameter("lit_from_above", 0.85)
 	if tag is String:
 		match tag:
 			"twinkle":
