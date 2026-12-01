@@ -8,7 +8,7 @@ Once a day the overseer shows the owner what the 3D gained that day. The owner s
 
 1. **The report.** Once a day the overseer reports in the chat of the overseer session and records the same report here as a dated entry, newest first.
 2. **The pictures.** Each report shows the audit set (below): the same views, rendered the same way, from main as it stands that day. Each picture is shown beside the same picture from the entry before, and beside day 0 when that helps. The pictures are kept under `docs/art/3d-quality/audit/`, one folder per day.
-3. **The owner's verdict.** The owner answers in the chat, in a word or at length. The overseer records the answer under the entry in the owner's own words, with the date.
+3. **The owner's verdict.** The owner picks a verdict on the audit page the overseer shares in the chat ("Good, keep going", "Better, but not enough", "Not better" or "Change direction", with feedback in their own words), or answers in the chat itself. Only the owner can save a verdict on the page. The overseer copies the verdict under the entry in the owner's own words, with the date. The page's source is [`audit/page/`](audit/page/): `days.json` holds each day, and `build_page.py` builds the page from it.
 4. **The adjustment.** The overseer writes under the same entry what changes in the plan because of the answer, and makes that change in `plan.md` the same day. The lead reads both.
 
 **When the report comes.** A scheduled check-in (`trig_01XKZCMfkPcD6dazT1JdyWRj`) wakes the overseer session once a day at 18:47 UTC. The owner can ask for another time, or for a report at once, in the chat. While the program is stopped (`CLAUDE.md` order 1) there is no report.
