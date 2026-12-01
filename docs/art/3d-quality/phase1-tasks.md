@@ -1,0 +1,212 @@
+# Phase 1: the task cards
+
+The eleven tasks of the target slice ([`plan.md`](plan.md), section 6). The overseer wrote these cards under `CLAUDE.md` order 9.
+
+**How these cards relate to the backlog.** The lead seeded the eleven tasks in its cycle 223, from the plan's second revision, a few minutes before these cards were on main. This page uses the lead's task names.
+
+- **The lead's cards stand for:** the task's name, seat, model and effort, files, audit folder and deps.
+- **This page stands for:** what the task must reach (its done-when), its scoring lines, and the rules below.
+- **Where a seeded `done_when` differs from this page, this page wins.** The lead updates the seeded card at its next cycle. A builder that finds a difference follows this page and says so in its status file.
+- The lead does not change a done-when on this page without asking the overseer in `docs/progress/requests.md`.
+
+**What changed since the lead seeded** (the plan's third adjustment):
+
+| Seeded card said | Now |
+|---|---|
+| Show toon shading beside soft shading, for the owner (hero piece, light) | Decided (D16): soft painted shading, no ink outline, on buildings, props and ground. Nothing is shown both ways |
+| Show glow with and without, for the owner (light) | Decided (D12): no full-screen pass. Glow is drawn with light cards and bright paint |
+| `project.godot` changes if D4 needs it (shadows) | Decided (D4): today's renderer stays. If the sun's shadow map does not show within 3 hours, the shadows are drawn |
+| Buildings and props start after the owner's verdict on the hero piece | They start after the overseer's route decision (plan, section 6), written within one day of the hero piece's hand-off |
+| Phone builds named for the owner (slice) | One phone build |
+| The verifier rates against the bar in words | Builder and verifier score with the scoring sheet in [`reference/README.md`](reference/README.md) |
+
+**What changed in the fourth adjustment** (1 December 2026, after the lead seeded). Request OV-R2 in `docs/progress/requests.md` asks the lead to bring its cards in line.
+
+| Card | Change |
+|---|---|
+| 3D1-SC1-screen | No deps: it starts at once, on the fourth seat. It gains the markers' part of Q4 and the home framing |
+| 3D1-AC1-actors | Gains the simpler far figure and the heads' part of Q4. 16 hours (was 14) |
+| 3D1-M1-slice | Measures the budget and changes no figure. Checks replay and result. 4 hours (was 6) |
+| 3D1-LL1-life | Gains smoke, flames and lit windows on the buildings. Holds `fx_*.gd` and `law_fx*.gd` |
+| 3D1-LL1-light and 3D1-LL1-life | Their `look_*.gd` does not include `look_paint.gd` and `look_flora.gd`, which are the ground's |
+| 3D1-KT1-props | Holds the `props/` folders. Asks WM1 for any change in the shared sculpting and export code |
+| 3D1-WM1-buildings | The first building's pictures go to the overseer through the lead; WM1 does not wait for the answer |
+| Every art task | The lead writes the verifier's result in [`audit/verdicts.md`](audit/verdicts.md), and tells the overseer of hand-offs in `requests.md` |
+
+## Rules for every art task
+
+These are part of each card's done-when, and the lead puts them in each art builder's launch prompt.
+
+1. **Read first:** [`reference/README.md`](reference/README.md) (the bar and the scoring sheet), then `plan.md` sections 4, 5, 6, 7 and 8, then this card.
+2. **Look and revise, at least three rounds.** Render the task's pictures, score them with the scoring sheet on the task's lines, write what is missing, revise. Keep each round's pictures in the task's audit folder, as the lead's card names it.
+3. **Ship before and after.** The audit pictures the task touches, rendered from main where the task started and from the task's branch, at the same settings.
+4. **Write the score** on the task's lines in the hand-off, with what is still missing.
+5. **Nothing of another game is copied.**
+6. **The numbers do not get worse:** the mask tool's figures and the `budget:` line.
+7. `bash tools/run_checks.sh` passes.
+
+**The verifier** (Opus 5.5 at effort high) reads `reference/README.md` and `plan.md` sections 4 and 8, runs the blind comparison, and scores the task's lines without reading the builder's score. The task merges only on a gain of "clear" or "large" on its main picture.
+
+**The verdict is written down.** In the cycle of the review the lead adds an entry to [`audit/verdicts.md`](audit/verdicts.md): the blind comparison's gain, the verifier's score on each line, what is missing, and whether the task merged or went back.
+
+**What the lead tells the overseer.** By an entry under "Overseer" in the "Open" part of `docs/progress/requests.md`, in the same cycle, when: the hero piece has been reviewed (passed or sent back); the first building of 3D1-WM1-buildings has its pictures in its audit folder; 3D1-M1-slice is handed off; the lead has no task it may start; a card and its seeded files do not fit and the fix would change the card's done-when. The overseer reads that section at each two-hourly check-in and answers within one day.
+
+**A builder whose card lacks a file it needs** says so in its status file and goes on with the rest. The lead adds the file when no running task holds it.
+
+**Decisions already made** (plan, section 12): today's renderer stays (D4); no full-screen glow, glow is drawn with light cards and bright paint (D12); the budgets of §21.3 hold (D13); buildings, props and ground are shaded softly with no ink outline (D16).
+
+## The slice
+
+The realm is the one `screen_heist` shows ([`baseline.md`](baseline.md)). Task 1 names it and lists the building kinds in its heist and home pictures. Those kinds are "the slice's kinds" below.
+
+## The cards
+
+### 3D1-M1-audit-set (task 1)
+
+| Field | Value |
+|---|---|
+| Seat | M1 (measure) |
+| Hours | 4 |
+| Deps | none |
+
+**Done when:** one command renders the eight audit pictures of `plan.md` section 8, each the same on two runs within the tolerances the measuring tool already uses; day 0 is rendered from main and stored in `docs/art/3d-quality/audit/day0/` with main's hash; a short page beside them names the slice's realm, hour, seed and building kinds, and says how to render one picture alone; `bash tools/run_checks.sh` passes. Not an art task: rules 2 to 4 do not apply.
+
+### 3D1-WM1-hero-piece (task H)
+
+| Field | Value |
+|---|---|
+| Seat | WM1 (world models) |
+| Hours | 16 |
+| Deps | none; starts at once |
+| Scoring lines | 1 to 7 |
+
+**Done when:** as [`hero-piece.md`](hero-piece.md) says. The seeded card's "toon shading and soft shading side by side" no longer applies.
+
+### 3D1-LL1-shadows (task 2)
+
+| Field | Value |
+|---|---|
+| Seat | LL1 (light and look) |
+| Hours | 10 |
+| Deps | none |
+| Scoring lines | 3 |
+
+**Done when:** every building, prop, tree and figure in the heist and home pictures has a soft dark patch under it and a soft thrown shadow, on today's renderer, in every realm and hour; the hand-off says why the sun's shadow map did not show; the heist stays under 150 draw calls; rules 1 to 7.
+
+**How.** Spend at most 3 hours on the sun's shadow map. If it does not show by then, or costs more than the budget allows, draw the shadows: a soft dark flat piece under each object, shaped from its footprint and pushed along the sun's direction. The sculpted models bring their own (task H). `project.godot` stays as it is unless the shadow map shows and needs a setting.
+
+**Files.** Drawn shadows need a new file. The lead adds `client/world/look_shadow*.gd*` to the seeded card when LL1 asks for it.
+
+### 3D1-LL1-light (task 3)
+
+| Field | Value |
+|---|---|
+| Seat | LL1 (light and look) |
+| Hours | 14 |
+| Deps | 3D1-LL1-shadows |
+| Scoring lines | 2, 3, 6 |
+
+**Done when:** the design's colours show as designed (the colour error fixed, with a test); buildings, props and ground are shaded softly, with a lit top, a middle side and a dark side from one key light, and no ink outline; figures keep their outline for now (3D1-AC1-actors decides); each of dawn, noon, dusk and night looks different on sight; windows and lamps are lit at dusk and night, with glow drawn by light cards and no full-screen pass; the assembled kit gets darker creases, undersides and wall feet (at most 3 hours); rules 1 to 7.
+
+**Files.** `look_paint.gd` and `look_flora.gd` are the ground's, and this card's `look_*.gd` does not include them. If the colour fix needs one of them before 3D1-GR1-ground has started, LL1 asks the lead, who lends it for this task.
+
+### 3D1-GR1-ground (task 4)
+
+| Field | Value |
+|---|---|
+| Seat | GR1 (ground) |
+| Hours | 18 |
+| Deps | 3D1-LL1-shadows, 3D1-LL1-light |
+| Scoring lines | 3, 8 |
+
+**Done when:** the ground is a middle tone that the buildings stand off in gray; it has broad patches of tone, a worn patch under every building and prop, paths between linked buildings and a plaza; outside the play grid there are banks, terraces and a shore; grass grows in clumps; walkable tiles stay quiet (Q5) and the play grid's heights are unchanged (a test); rules 1 to 7.
+
+### 3D1-WM1-buildings (task 5)
+
+| Field | Value |
+|---|---|
+| Seat | WM1 (world models) |
+| Hours | 26 |
+| Deps | 3D1-WM1-hero-piece, 3D1-LL1-shadows, 3D1-LL1-light, and the overseer's route decision in `plan.md` section 6 |
+| Scoring lines | 1 to 7 |
+
+**Done when:** each of the slice's other building kinds loads from a sculpted model at the look the slice shows, at both detail levels, in the realm's colours; each is named from its gray shape at play size; the models stay inside the budgets the overseer set after the hero piece; rules 1 to 7.
+
+**Does not start** until the overseer has written the route decision. It no longer waits for the owner's verdict.
+
+**The first building.** WM1 puts the first building's pictures in the task's audit folder and says so in its status file. The lead tells the overseer in the same cycle. WM1 goes on with the next building; the overseer answers within one day, and its answer may change the rest.
+
+### 3D1-KT1-props (task 6)
+
+| Field | Value |
+|---|---|
+| Seat | KT1 (kit) |
+| Hours | 16 |
+| Deps | 3D1-WM1-hero-piece, 3D1-LL1-shadows, 3D1-LL1-light, and the route decision |
+| Scoring lines | 8, 9; and 1 to 7 for each prop |
+
+**Done when:** the slice's props, trees and rocks are sculpted models; props sit in groups near buildings and none is scattered evenly; the island's edge is dressed with trees, rocks and scenery, with no bare border; the lanes the crew use stay open (a test); draw calls hold; rules 1 to 7.
+
+**Files.** KT1 holds the `props/` folders under `tools/art/world/` and `client/art/world/`. WM1 holds the rest of those two folders: the shared sculpting and export code, and the loader. KT1 uses them as they are and asks for any change in its hand-off.
+
+### 3D1-AC1-actors (task 7)
+
+| Field | Value |
+|---|---|
+| Seat | AC1 (actors) |
+| Hours | 16 |
+| Deps | 3D1-LL1-shadows, 3D1-LL1-light |
+| Scoring lines | 1, 3, 6 |
+
+**Done when:** each figure in the heist has its own shadow; under 5% of a figure's pixels sit near the ground's gray (Q3); crew are told from guards at a glance; the slice's cast has a sneak clip told apart from walk and run; one picture shows the figures with their thin outline and without it, on the softly shaded world, and the builder recommends one; figures that share a tile or stand together by the vault are drawn apart, so that each head is at least 80% visible (Q4), with no change to where the game's rules place them; a simpler figure is drawn at distance where the budget needs it, with nothing lost at the play camera; `art/design/` is not edited; rules 1 to 7.
+
+### 3D1-LL1-life (task 8)
+
+| Field | Value |
+|---|---|
+| Seat | LL1 (light and look) |
+| Hours | 16 |
+| Deps | 3D1-LL1-light |
+| Scoring lines | 10 |
+
+**Done when:** at least five kinds of ambient motion show in the slice (wind, water, smoke, flags, drifting cloud shadows); the buildings look in use, with smoke from chimneys, flames in braziers and forges, and lit windows at dusk and night; each event the player causes or suffers has an effect that reads at play size (loot taken, the vault opening, the alarm, a guard's state changing, a law firing, an order answered); effects are large, bright and short, with a hot core and a glow on the ground; short clips are shipped beside the pictures; rules 1 to 7.
+
+**Not in this task.** The moving parts of a sculpted model (a wheel, a door, a vault's lid) come with the model, in 3D1-WM1-buildings, 3D1-KT1-props and phase 2.
+
+**Files.** This task holds `fx_*.gd` and `law_fx*.gd`. Its `look_*.gd` does not include `look_paint.gd` and `look_flora.gd`, which are the ground's.
+
+### 3D1-SC1-screen (task 9)
+
+| Field | Value |
+|---|---|
+| Seat | SC1 (screen and markers) |
+| Hours | 10 |
+| Deps | none; starts at once, on the fourth seat |
+| Scoring lines | 9 |
+
+**Done when:** the clear world band on the heist is at least 55% (Q1); a threat out of view has an edge marker (Q11); one marker per actor and one per objective (Q6); every marker is at least 80% visible, by the vault too (Q4, the markers' part); at home the island is framed to fill the space between the panels; text at 200% and high contrast still pass; no frozen contract changes; rules 1 to 7.
+
+**Files.** The home framing may need the file that holds the home camera. SC1 names it in its status file, and the lead adds it to the seeded card when no running task holds it.
+
+### 3D1-M1-slice (task 10)
+
+| Field | Value |
+|---|---|
+| Seat | M1 (measure) |
+| Hours | 4 |
+| Deps | every art task above |
+| Scoring lines | 1 to 10 |
+
+**Done when:** the heist and the home view are measured against the budgets of §21.3, and they hold; replay and result are each checked in one picture, and show the slice's layers; a board shows each audit picture on day 0 beside the slice, with the builder's score on all ten lines; one phone build is named for the owner's trial under "Owner steps" in `docs/progress/requests.md`, with the steps to put it on the phone; `bash tools/run_checks.sh` passes.
+
+**If a budget does not hold.** This task changes no figure, model or effect. It says which layer runs over and by how much, and the lead sends that layer back to its own track.
+
+## Order
+
+- **At once (running since cycle 223):** 3D1-M1-audit-set, 3D1-WM1-hero-piece, 3D1-LL1-shadows.
+- **At once, on the fourth seat:** 3D1-SC1-screen. It shares one file with the hero piece: `client/world/world_view.gd`, where WM1 changes only the lines that build the vault's node. SC1 leaves those lines alone, and whichever of the two merges second brings main in first.
+- **Then:** 3D1-LL1-light. It lifts every later picture.
+- **Shadows and light come first in every cycle.** Six tasks wait on them. The lead reviews and merges them before any other task that is ready.
+- **Then, up to four builders at once:** 3D1-GR1-ground, 3D1-AC1-actors, 3D1-LL1-life; 3D1-WM1-buildings and 3D1-KT1-props after the route decision.
+- **Last:** 3D1-M1-slice.
+- **Phase 3** opens once 3D1-SC1-screen has merged and its cards are on main. Its tasks take a seat only when no task above is waiting for one.
