@@ -217,8 +217,10 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxnMHzvnZNF9QT2T4xW` (cycle 235,
-1 December 2026 from about 16:15Z, started by the Opus 5.5 launcher).
+Latest lead cycle session: `session_01SNkKxn3m3Rz8pJGp6C25DE` (cycle 236,
+1 December 2026 from about 16:39Z, started by the Opus 5.5 launcher).
+Cycle 235's was `session_01SNkKxnMHzvnZNF9QT2T4xW` (1 December, from
+about 16:15Z).
 Cycle 234's was `session_01SNkKxp4BeUnDiWdvUBMKzz` (1 December, from
 about 15:50Z).
 Cycle 233's was `session_01SNkKxrMUmHdUi3sAVKgiu3` (1 December, from
@@ -1177,6 +1179,20 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
+- **Cycle 236**, 1 December 2026, from about 16:39Z (session
+  `session_01SNkKxn3m3Rz8pJGp6C25DE`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 235: the
+  overseer added D22 (8aef3483: the owner's score from 0 to 20 on each
+  review from R3 on; the slice's exit is not declared while the owner's
+  latest whole-screen score is below 14), which binds the overseer's
+  audit and, later, 3D1-M1-slice's exit; no request to the lead. No
+  builder branch moved. LL1's session reports its full checks passed and
+  is writing its status file and handoff (status file still shows the
+  sent-back ready at efd9e4e4); DT1's full checks on 015fac3c run (status
+  `working`); GR1 waits for LL1's two tasks, so its passed
+  `expected_next_update_by` (14:53Z) is a wait, not a stall.
+  **Verify / merge:** nothing ready. **Sessions:** none started; three
+  builders (LL1, GR1, DT1), the cap while the bar reads allowed_warning.
 - **Cycle 235**, 1 December 2026, from about 16:15Z (session
   `session_01SNkKxnMHzvnZNF9QT2T4xW`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). The changes since cycle 234: the
@@ -1208,34 +1224,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   is ready. The stray `claude/lead-candidate-233` is unchanged.
   **Verify / merge:** nothing ready. **Sessions:** none started; three
   builders (LL1, GR1, DT1), the cap while the bar reads allowed_warning.
-- **Cycle 233**, 1 December 2026, from about 13:10Z (session
-  `session_01SNkKxrMUmHdUi3sAVKgiu3`, started by the Opus 5.5 launcher,
-  Opus 5.5 at effort medium by order 7). The changes since cycle 232: SC1
-  marked 3D1-SC1-screen ready at 6fd9ce66; the overseer added D20 (the
-  vault's size, the owner's verdict) and asked OV-R3. **Verify / merge:**
-  merge lock on the candidate 6e5fc751 (main 0a98027f, 6fd9ce66 and the
-  SC1-R4 raise of `fx_anchors.gd`'s draw budget, 34 to 38, approved by the
-  lead). A verifier (Opus 5.5 high) passed it: blind gain clear on
-  heist_sneak, after chosen in 5 of 6 pairs, no picture worse; realm_home
-  now whole; frame draw calls 120 at heist sneak (equal to main); line 9
-  scored 1/2 (below the bar, not blocking). The first full-checks run
-  failed only because this container lacked `tools/art/node_modules` for
-  the world models' export test (the same environment fault as the hero
-  piece's f185fccc); after `npm ci` in `tools/art` the re-run passed
-  (14:43Z). **3D1-SC1-screen merged at ecdaf351** (main had gained only
-  docs commits; the docs check passed on the merge). `verdicts.md` entry
-  written; `budgets.json` added to the task's `exceptions`. The lock ran
-  past 14:35Z and was extended to 15:35Z (c40b39ce); it is cleared now.
-  The stray remote branch `claude/lead-candidate-233` (6e5fc751) could not
-  be deleted (403). **Requests:** OV-R3 acknowledged; D20 is in
-  3D1-WM1-buildings' done-when (ba69a53b) and goes into WM1's launch
-  prompt when it starts. **Sessions:** DT1 started on 3D3-DT1-sight
-  (`session_01SNkKxpfpmdocjJs6vhZe7U`, Opus 5.5 high, branch
-  `claude/3d-sight`), on SC1's freed seat (LEAD-OV1's answer: DT1-sight
-  takes the first seat no phase 1 art task waits for; WM1-buildings,
-  KT1-props and AC1-actors all wait on LL1's tasks, not on a seat). Three
-  builders (LL1, GR1, DT1), the cap while the bar reads allowed_warning.
-  Artifacts republished: main's code moved.
 - **Restart, 25 November 2026** (the overseer). The owner restarted the
   program on the 3D quality plan ("Based on the plan made by Fable, let's
   start the work. Opus 5.5 Medium for complex tasks. Sonnet 5.5 Medium for
