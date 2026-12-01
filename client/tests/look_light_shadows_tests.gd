@@ -46,6 +46,7 @@ func run() -> void:
 	_halo()
 	_night()
 	_fill(view)
+	_fill_owner()
 	_drift()
 	_patches(view)
 	_vault_shape(view)
@@ -291,9 +292,17 @@ func _halo() -> void:
 	var frag := code.find("void fragment()")
 	var halo := code.find("if (face_camera)", frag)
 	var adds := frag >= 0 and halo > frag and code.find("halo_adds", halo) > halo
-	var blob := frag >= 0 and code.find("ALBEDO = shade.rgb * a;", frag) > frag
+	# The renderer blends in display (sRGB) space, so a colour premultiplied
+	# in linear came out lighter than the plain blend: about a third at the
+	# blob's centre, and more violet (code review of resync 4). The blob's
+	# colour is premultiplied in display space, so it lays as dark as before.
+	var shown := frag >= 0 and code.find("to_linear(to_srgb(shade.rgb) * a)", frag) > frag
+	var helpers := RegEx.create_from_string("vec3 to_srgb\\(vec3 c\\)[^}]*12\\.92[^}]*2\\.4").search(code) != null \
+		and RegEx.create_from_string("vec3 to_linear\\(vec3 c\\)[^}]*12\\.92[^}]*2\\.4").search(code) != null
+	var blob := shown and helpers
 	check.call("a lantern's halo adds its light over what lies under it, and the blob under a figure stays a plain blend",
-		premul and adds and blob, "premultiplied %s, halo adds %s, blob blended %s" % [premul, adds, blob])
+		premul and adds and blob, "premultiplied %s, halo adds %s, blob blended in display space %s (helpers %s)"
+			% [premul, adds, shown, helpers])
 
 
 ## Night's shadows lie as soft shade under the moon, never as black pools:
@@ -388,6 +397,42 @@ func _fill(view: WorldView) -> void:
 			"RenderingServer.global_shader_parameter_set(\"look_fill\", fill)") >= 0
 	check.call("the look hands the toon light each realm's and hour's sky fill (linear, times its energy)",
 		wired and wrong.is_empty(), "set %s; wrong: %s" % [wired, ", ".join(wrong) if wrong else "none"])
+
+## The sky's fill is handed to the toon light only by a look whose world is
+## drawn, and taken back when that world leaves: the universe map draws with
+## the same toon light, and the stand-in look its realm close-up builds (never
+## drawn) left the map's shadows floored by that realm's fill, which changed
+## with the island opened last (code review of resync 4).
+func _fill_owner() -> void:
+	var start := WorldLook.published_fill
+	var stand_in := Node3D.new()
+	var unseen := WorldLook.new(stand_in)
+	unseen.realm = "emberreach"
+	unseen.set_hour(19)
+	var kept := WorldLook.published_fill == start
+	stand_in.free()
+	var first := Node3D.new()
+	tree.root.add_child(first)
+	var shown := WorldLook.new(first)
+	shown.realm = "emberreach"
+	shown.set_hour(19)
+	var handed := WorldLook.published_fill == shown.fill and shown.fill != Vector3.ONE
+	# A second drawn world takes over; the first leaving does not undo it.
+	var second := Node3D.new()
+	tree.root.add_child(second)
+	var next := WorldLook.new(second)
+	next.realm = "verdant"
+	next.set_hour(12)
+	tree.root.remove_child(first)
+	var held := WorldLook.published_fill == next.fill
+	tree.root.remove_child(second)
+	var cleared := WorldLook.published_fill == Vector3.ONE
+	first.free()
+	second.free()
+	check.call("only a drawn world's look hands the toon light its sky fill, and it is taken back when that world leaves",
+		kept and handed and held and cleared,
+		"stand-in kept it %s, drawn handed %s, next held %s, cleared %s" % [kept, handed, held, cleared])
+
 
 ## The Vault's patches have the shape of its cast shadow (send-back of 1
 ## December 2026, 21:05Z: at Emberreach's dusk they read as soft dark-red

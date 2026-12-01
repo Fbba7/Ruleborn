@@ -29,6 +29,13 @@ static var _bird: Shader = load("res://world/look_bird.gdshader")
 static var _streak: Shader = load("res://world/look_streak.gdshader")
 static var _vignette: Shader = load("res://world/look_vignette.gdshader")
 static var _spark: Shader = load("res://world/look_spark.gdshader")
+## The fill the toon light was last handed, and by which look. The global is
+## the project's, and the universe map draws with the same toon light: only a
+## look whose world is drawn hands its fill on, and it hands back the declared
+## one (no floor) when that world leaves, so a stand-in look (UniverseClose's)
+## or a closed screen's never floors the map's shadows with its realm's sky.
+static var published_fill := Vector3.ONE
+static var _fill_from := 0
 
 var environment: Environment
 var sun: DirectionalLight3D
@@ -47,6 +54,7 @@ var hemi_material: ShaderMaterial
 ## sun's cast shadow never takes a face below a set share of the sun and sky
 ## it gets (3D1-LL1-shadows).
 var fill := Vector3.ONE
+var _world: Node3D
 var _mists: Array[ShaderMaterial] = []
 var _clouds: ShaderMaterial
 ## What shows only after dark: its share by the hour.
@@ -64,6 +72,9 @@ var _patches: LookShadowPatches
 ## One warm sun with its shadow, a sky by the hour, ambient light from the
 ## sky so shade is violet, not black, fog and a vignette; added to `world`.
 func _init(world: Node3D) -> void:
+	_world = world
+	world.tree_entered.connect(_hand_fill)
+	world.tree_exiting.connect(_take_back_fill)
 	environment = Environment.new()
 	# The sky is a gradient over the whole screen, at the far plane.
 	environment.background_mode = Environment.BG_COLOR
@@ -158,7 +169,7 @@ func set_hour(new_hour: int) -> void:
 	hemi_material.set_shader_parameter("below", hemi[1])
 	var above := (hemi[0] as Color).srgb_to_linear() * float(light[3])
 	fill = Vector3(above.r, above.g, above.b)
-	RenderingServer.global_shader_parameter_set("look_fill", fill)
+	_hand_fill()
 	var at := RealmPalette.sun_from(hour, realm)
 	# The light comes from the camera's left and a little toward it: never
 	# from behind its shoulder, where the shadows hide behind their own
@@ -192,6 +203,25 @@ func set_hour(new_hour: int) -> void:
 	edge.a = 0.42
 	vm.set_shader_parameter("edge", edge)
 	_apply_haze(sky)
+
+
+## Hands the toon light this look's sky fill while its world is drawn.
+func _hand_fill() -> void:
+	if not (is_instance_valid(_world) and _world.is_inside_tree()):
+		return
+	_fill_from = get_instance_id()
+	published_fill = fill
+	RenderingServer.global_shader_parameter_set("look_fill", fill)
+
+
+## Hands back the declared fill when this look's world leaves, unless another
+## drawn look has handed its own since.
+func _take_back_fill() -> void:
+	if _fill_from != get_instance_id():
+		return
+	_fill_from = 0
+	published_fill = Vector3.ONE
+	RenderingServer.global_shader_parameter_set("look_fill", published_fill)
 
 
 ## A haze over the lower part of the world (look_vignette.gdshader), from

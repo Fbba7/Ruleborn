@@ -49,15 +49,13 @@ const ISLAND_PIECES := ["Cliffs", "Roots", "Vines", "Scatter", "Falls", "Pools",
 const GROUND_PIECES := ["Meadow"]
 ## A sculpted model's thrown patch: how long it reaches per metre of height
 ## under the sun's slope, kept between these lengths (metres), and how dense.
-## A low sun's thrown patch lies on its long shadow-map shadow, so it may
-## thin toward THROWN_LOW_ALPHA as the sun nears the horizon. Thinned evenly
-## (to a quarter, round 6 of resync 4) it still read as a smudge beside the
-## Vault at Emberreach's dusk: what reads as a thrown shadow is its fade
-## along its length (THROWN_FADE), not a thinner pool.
+## It keeps one density at every hour: thinned under a low sun (to a quarter,
+## round 6 of resync 4) it still read as a smudge beside the Vault at
+## Emberreach's dusk, since what reads as a thrown shadow is its fade along
+## its length (THROWN_FADE), not a thinner pool.
 const THROWN_MIN := 0.9
 const THROWN_MAX := 2.2
 const THROWN_ALPHA := 1.0
-const THROWN_LOW_ALPHA := 1.0
 ## A sculpted model's patches have its cast shadow's shape, not a smudge's
 ## (send-back of 1 December 2026, 21:05Z: the Vault at Emberreach's dusk):
 ## the one under it as wide as its footprint and dense out to MODEL_CORE of
@@ -318,8 +316,7 @@ func _model(mi: MeshInstance3D, at: Array[Transform3D], alpha: Array[float], hel
 	var x := Vector3(away.x, 0, away.y)
 	var b := Basis(x * long, Vector3.UP, Vector3(-away.y, 0, away.x) * across)
 	at.append(Transform3D(b, foot + x * (long - across) * 0.5))
-	var high := smoothstep(0.2, 0.7, sun.normalized().y)
-	alpha.append(lerpf(THROWN_LOW_ALPHA, THROWN_ALPHA, high))
+	alpha.append(THROWN_ALPHA)
 	held.append(0.0)
 	shape.append(Vector2(long / across, THROWN_CORE))
 	# The model's own painted contact (WorldModel's "Ground") leans away from

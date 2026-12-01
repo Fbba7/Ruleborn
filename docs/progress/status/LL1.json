@@ -1,140 +1,140 @@
 {
- "agent": "LL1",
- "role": "light and look track",
- "branch": "claude/3d-light",
- "model": "Opus 5.5",
- "effort": "high",
- "agent_state": "active",
- "task_id": "3D1-LL1-shadows",
- "task_state": "working",
- "claimed_at": "2026-12-01T21:04:46Z",
- "lease_until": "2026-12-02T01:34:30Z",
- "updated_at": "2026-12-01T22:34:30Z",
- "expected_next_update_by": "2026-12-01T23:19:30Z",
- "long_run": null,
- "progress_marker": {
-  "last_green_sha": "6da32dc6530158819862b24e0323892486356988",
-  "next_step": "Resync 4 under D24 (M76): round 9 (4ed61d4a) holds point 3 (g0 0.3055 against main 0.2958). Next: blind review of the slice's pictures against main, pictures, README, code review and the full pre-check, then ready"
- },
- "precheck": null,
- "gate_request": null,
- "ready_sha": null,
- "stop_at": "2026-12-08T21:00:00Z",
- "acks": [
-  {
-   "id": "LL1-R1",
-   "state": "granted by the lead (cycle 224, main 3e2efd70)"
+  "agent": "LL1",
+  "role": "light and look track",
+  "branch": "claude/3d-light",
+  "model": "Opus 5.5",
+  "effort": "high",
+  "agent_state": "active",
+  "task_id": "3D1-LL1-shadows",
+  "task_state": "working",
+  "claimed_at": "2026-12-01T21:04:46Z",
+  "lease_until": "2026-12-02T02:07:45Z",
+  "updated_at": "2026-12-01T23:07:45Z",
+  "expected_next_update_by": "2026-12-01T23:52:45Z",
+  "long_run": null,
+  "progress_marker": {
+    "last_green_sha": "6da32dc6530158819862b24e0323892486356988",
+    "next_step": "Resync 4 under D24: blind slice review won all five pictures against main (none worse); code review's two important points fixed test first (look_fill handed only by a drawn world's look; ground blob premultiplied in display space). Next: re-render the slice, README and handoff, pre-check, ready"
   },
-  {
-   "id": "LL1-R2",
-   "state": "granted by the lead (cycle 224, main 3e2efd70)"
-  },
-  {
-   "id": "LL1-R3",
-   "state": "answered by the lead (cycle 226): the default"
-  },
-  {
-   "id": "LL1-R4",
-   "state": "answered by the lead (cycle 226): the default"
-  },
-  {
-   "id": "M68",
-   "state": "acked: reading list read (reference README, plan 4-8, phase1-tasks rules and card); D4, LL1-R1, LL1-R2 noted",
-   "at": "2026-12-01T08:12:42Z"
-  },
-  {
-   "id": "M71",
-   "state": "acked: look_paint.gd and look_flora.gd are GR1's; shots in client/tests/shots/ used and named",
-   "at": "2026-12-01T08:12:42Z"
-  },
-  {
-   "id": "M73",
-   "state": "acked: resync on the three points (home and realm pictures, Q12 exception or fix, patches follow statics with a failing test first)",
-   "at": "2026-12-01T08:12:42Z"
-  },
-  {
-   "id": "send-back 2026-12-01 12:35Z",
-   "state": "acked and done: Vault fixed (client 517/517), Emberreach at 19 eased, home walls over main, Q3 worst +0.022 against main 35d62220",
-   "at": "2026-12-01T16:41:15Z"
-  },
-  {
-   "id": "M74",
-   "state": "acked: D21 read; the slice is judged on the whole heist_play picture (16 of 20, no line at 0); LL1's lines are three tones, materials and ground. Resync 2 of 3D1-LL1-shadows was ready before M74 arrived and stays as handed off; 3D1-LL1-light's rounds aim at the whole picture",
-   "at": "2026-12-01T16:41:42Z"
-  },
-  {
-   "id": "send-back 2026-12-01 17:36Z",
-   "state": "acked: resync 3 on the three blocking points (emberreach 19 tint from the realm's shade, heist_dusk tinted and soft, home patches legible at play size); branch brought onto main 3661f17a",
-   "at": "2026-12-01T17:40:10Z"
-  },
-  {
-   "id": "send-back 2026-12-01 21:05Z",
-   "state": "acked: resync 4 on the three blocking points (emberreach 19 vault crop tight and caster-shaped, verdant 23 night eased with self-shadow capped, heist_dusk g0 Q3 within 0.03) and a blind pick on every realm and hour against main",
-   "at": "2026-12-01T21:04:46Z"
-  },
-  {
-   "id": "M76",
-   "state": "acked: OV-R7 and plan.md D24 read. Resync 4 is held to point 3 (heist_dusk g0 Q3 within 0.03 of main: round 9 reads 0.3055 against 0.2958) and to a blind win on the slice's pictures (heist_play, heist_world, heist_close, heist_dusk, realm_home) with none worse; points 1 and 2 are recorded as 3D1-LL1-light's, no more rounds on other realms' low light",
-   "at": "2026-12-01T22:34:30Z"
-  }
- ],
- "requests": [
-  {
-   "id": "LL1-R1",
-   "from": "LL1",
-   "to": "lead",
-   "ask": "The shadow test (client/tests/look_light_shadows_tests.gd) is a new suite, and run.gd calls suites by hand (docs/guides/client.md). Grant client/tests/run.gd as an exception on 3D1-LL1-shadows for one line: `await LookLightShadowsTests.new(self, check).run()` after LookTests. The later LL1 tasks' look_light*_tests suites would want the same.",
-   "files": [
-    "client/tests/run.gd"
-   ],
-   "blocking": false,
-   "created_at": "2026-12-01T02:34:39Z",
-   "due": "2026-12-01T08:34:39Z",
-   "default": "LL1 adds that one line to run.gd on its branch and lists it in the handoff; the lead grants the exception at the merge or adds the line itself",
-   "escalate_to": "lead"
-  },
-  {
-   "id": "LL1-R2",
-   "from": "LL1",
-   "to": "lead",
-   "ask": "F1 asks every figure to cast a shadow, but client/world/creature_model.gd:346 turns the figure mesh's shadow off (and it is not in 3D1-LL1-shadows' files). Grant creature_model.gd as an exception for that one line (SHADOW_CASTING_SETTING_OFF to ON).",
-   "files": [
-    "client/world/creature_model.gd"
-   ],
-   "blocking": false,
-   "created_at": "2026-12-01T02:36:50Z",
-   "due": "2026-12-01T08:36:50Z",
-   "default": "LL1 changes that one line on its branch and lists it in the handoff; the lead grants the exception at the merge",
-   "escalate_to": "lead"
-  },
-  {
-   "id": "LL1-R3",
-   "from": "LL1",
-   "to": "lead",
-   "ask": "The card says a new client/world/look_shadow*.gd* file needs a request. The ground patches were built inside world_look.gd (owned) instead; no new file is needed unless the lead prefers one.",
-   "files": [],
-   "blocking": false,
-   "created_at": "2026-12-01T03:20:24Z",
-   "due": "2026-12-01T09:20:24Z",
-   "default": "The patches stay inside world_look.gd",
-   "escalate_to": "lead"
-  },
-  {
-   "id": "LL1-R4",
-   "from": "LL1",
-   "to": "lead",
-   "ask": "With the heist camera turned (world_view turns=3) the sun can stand behind the camera again, so shadows hide behind their casters. The fix needs world_view.gd (not owned): the sun's side should follow the camera's turn.",
-   "files": [
-    "client/world/world_view.gd"
-   ],
-   "blocking": false,
-   "created_at": "2026-12-01T03:20:24Z",
-   "due": "2026-12-01T09:20:24Z",
-   "default": "Handled in 3D1-LL1-light, with world_view.gd granted then",
-   "escalate_to": "lead"
-  }
- ],
- "answers": [],
- "notes": "Fourth resync of 3D1-LL1-shadows on Opus 5.5 at effort high (resync), after the verifier's send-back of 1 December 2026, 21:05Z.",
- "next_step": "Resync 4, round 9 done (4ed61d4a): the lantern's halo adds its light over its bearer's dusk shadow (creature_blob.gdshader premultiplied, test first); heist_dusk g0 0.3055 against main 0.2958 (+0.010), heist_close c2 0.136 against main 0.181. Next: blind review of all 28 realm cells, the vault crop and heist_dusk against main, pictures, README, code review and the full pre-check"
+  "precheck": null,
+  "gate_request": null,
+  "ready_sha": null,
+  "stop_at": "2026-12-08T21:00:00Z",
+  "acks": [
+    {
+      "id": "LL1-R1",
+      "state": "granted by the lead (cycle 224, main 3e2efd70)"
+    },
+    {
+      "id": "LL1-R2",
+      "state": "granted by the lead (cycle 224, main 3e2efd70)"
+    },
+    {
+      "id": "LL1-R3",
+      "state": "answered by the lead (cycle 226): the default"
+    },
+    {
+      "id": "LL1-R4",
+      "state": "answered by the lead (cycle 226): the default"
+    },
+    {
+      "id": "M68",
+      "state": "acked: reading list read (reference README, plan 4-8, phase1-tasks rules and card); D4, LL1-R1, LL1-R2 noted",
+      "at": "2026-12-01T08:12:42Z"
+    },
+    {
+      "id": "M71",
+      "state": "acked: look_paint.gd and look_flora.gd are GR1's; shots in client/tests/shots/ used and named",
+      "at": "2026-12-01T08:12:42Z"
+    },
+    {
+      "id": "M73",
+      "state": "acked: resync on the three points (home and realm pictures, Q12 exception or fix, patches follow statics with a failing test first)",
+      "at": "2026-12-01T08:12:42Z"
+    },
+    {
+      "id": "send-back 2026-12-01 12:35Z",
+      "state": "acked and done: Vault fixed (client 517/517), Emberreach at 19 eased, home walls over main, Q3 worst +0.022 against main 35d62220",
+      "at": "2026-12-01T16:41:15Z"
+    },
+    {
+      "id": "M74",
+      "state": "acked: D21 read; the slice is judged on the whole heist_play picture (16 of 20, no line at 0); LL1's lines are three tones, materials and ground. Resync 2 of 3D1-LL1-shadows was ready before M74 arrived and stays as handed off; 3D1-LL1-light's rounds aim at the whole picture",
+      "at": "2026-12-01T16:41:42Z"
+    },
+    {
+      "id": "send-back 2026-12-01 17:36Z",
+      "state": "acked: resync 3 on the three blocking points (emberreach 19 tint from the realm's shade, heist_dusk tinted and soft, home patches legible at play size); branch brought onto main 3661f17a",
+      "at": "2026-12-01T17:40:10Z"
+    },
+    {
+      "id": "send-back 2026-12-01 21:05Z",
+      "state": "acked: resync 4 on the three blocking points (emberreach 19 vault crop tight and caster-shaped, verdant 23 night eased with self-shadow capped, heist_dusk g0 Q3 within 0.03) and a blind pick on every realm and hour against main",
+      "at": "2026-12-01T21:04:46Z"
+    },
+    {
+      "id": "M76",
+      "state": "acked: OV-R7 and plan.md D24 read. Resync 4 is held to point 3 (heist_dusk g0 Q3 within 0.03 of main: round 9 reads 0.3055 against 0.2958) and to a blind win on the slice's pictures (heist_play, heist_world, heist_close, heist_dusk, realm_home) with none worse; points 1 and 2 are recorded as 3D1-LL1-light's, no more rounds on other realms' low light",
+      "at": "2026-12-01T22:34:30Z"
+    }
+  ],
+  "requests": [
+    {
+      "id": "LL1-R1",
+      "from": "LL1",
+      "to": "lead",
+      "ask": "The shadow test (client/tests/look_light_shadows_tests.gd) is a new suite, and run.gd calls suites by hand (docs/guides/client.md). Grant client/tests/run.gd as an exception on 3D1-LL1-shadows for one line: `await LookLightShadowsTests.new(self, check).run()` after LookTests. The later LL1 tasks' look_light*_tests suites would want the same.",
+      "files": [
+        "client/tests/run.gd"
+      ],
+      "blocking": false,
+      "created_at": "2026-12-01T02:34:39Z",
+      "due": "2026-12-01T08:34:39Z",
+      "default": "LL1 adds that one line to run.gd on its branch and lists it in the handoff; the lead grants the exception at the merge or adds the line itself",
+      "escalate_to": "lead"
+    },
+    {
+      "id": "LL1-R2",
+      "from": "LL1",
+      "to": "lead",
+      "ask": "F1 asks every figure to cast a shadow, but client/world/creature_model.gd:346 turns the figure mesh's shadow off (and it is not in 3D1-LL1-shadows' files). Grant creature_model.gd as an exception for that one line (SHADOW_CASTING_SETTING_OFF to ON).",
+      "files": [
+        "client/world/creature_model.gd"
+      ],
+      "blocking": false,
+      "created_at": "2026-12-01T02:36:50Z",
+      "due": "2026-12-01T08:36:50Z",
+      "default": "LL1 changes that one line on its branch and lists it in the handoff; the lead grants the exception at the merge",
+      "escalate_to": "lead"
+    },
+    {
+      "id": "LL1-R3",
+      "from": "LL1",
+      "to": "lead",
+      "ask": "The card says a new client/world/look_shadow*.gd* file needs a request. The ground patches were built inside world_look.gd (owned) instead; no new file is needed unless the lead prefers one.",
+      "files": [],
+      "blocking": false,
+      "created_at": "2026-12-01T03:20:24Z",
+      "due": "2026-12-01T09:20:24Z",
+      "default": "The patches stay inside world_look.gd",
+      "escalate_to": "lead"
+    },
+    {
+      "id": "LL1-R4",
+      "from": "LL1",
+      "to": "lead",
+      "ask": "With the heist camera turned (world_view turns=3) the sun can stand behind the camera again, so shadows hide behind their casters. The fix needs world_view.gd (not owned): the sun's side should follow the camera's turn.",
+      "files": [
+        "client/world/world_view.gd"
+      ],
+      "blocking": false,
+      "created_at": "2026-12-01T03:20:24Z",
+      "due": "2026-12-01T09:20:24Z",
+      "default": "Handled in 3D1-LL1-light, with world_view.gd granted then",
+      "escalate_to": "lead"
+    }
+  ],
+  "answers": [],
+  "notes": "Fourth resync of 3D1-LL1-shadows on Opus 5.5 at effort high (resync), after the verifier's send-back of 1 December 2026, 21:05Z.",
+  "next_step": "Resync 4 under D24: blind slice review won all five pictures against main (none worse); code review's two important points fixed test first (look_fill handed only by a drawn world's look; ground blob premultiplied in display space). Next: re-render the slice, README and handoff, pre-check, ready"
 }
