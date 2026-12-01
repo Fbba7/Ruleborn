@@ -7,14 +7,14 @@
   "agent_state": "active",
   "task_id": "3D1-M1-audit-set",
   "task_state": "working",
-  "claimed_at": "2026-12-01T03:30:00Z",
-  "lease_until": "2026-12-01T06:30:00Z",
-  "updated_at": "2026-12-01T04:05:00Z",
-  "expected_next_update_by": "2026-12-01T05:00:00Z",
+  "claimed_at": "2026-12-01T05:20:00Z",
+  "lease_until": "2026-12-01T08:20:00Z",
+  "updated_at": "2026-12-01T05:20:00Z",
+  "expected_next_update_by": "2026-12-01T06:20:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "a04fe8a08c22e563328cf45d955fa64712e6d4a7",
-    "next_step": "resync fixes at 90806919; second full run rendering for compare with day0; code review running; then pre-check"
+    "next_step": "restarted by cycle 228; main b341142 merged (docs only); full pre-check of the branch head, then ready"
   },
   "precheck": {
     "sha": "a04fe8a08c22e563328cf45d955fa64712e6d4a7",
