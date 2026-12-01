@@ -19,8 +19,8 @@ Once a day the overseer shows the owner what the 3D gained that day. The owner s
 |---|---|
 | Better | The work goes on. Any notes become tasks or change targets |
 | Not better, or barely | The overseer says the same day what will change; the next day's work is aimed at that |
-| Not better, two days in a row | The approach changes, not only the tasks. The lead starts no new task of the kind judged. The overseer puts a different route to the owner, with pictures, and the owner picks |
-| Nothing that day | The work goes on inside the current phase. It does not pass a phase's exit without the owner's words |
+| Not better, two days in a row | The approach changes, not only the tasks. The lead starts no new task of the kind judged. The overseer picks a different route, shows it to the owner with pictures, and goes on with it. A route that costs money, or a lower bar, is the owner's to decide |
+| Nothing that day | The work goes on. The overseer decides a phase's exit with the scoring sheet ([`reference/README.md`](reference/README.md)), records it here and shows the owner. A later "not better" reopens it |
 
 **What a report must not do.** It does not call a change an improvement unless the picture shows it. Where a day changed no picture, the entry says so in its first line and says why.
 
@@ -122,6 +122,8 @@ The character screen, ours beside the design's:
 - On the style frames: "Today, but we need to do way way better than this in terms of quailty for the 3D".
 - On the plan: "I turned on Fable 5.2 to improve the plan so we make 100% sure this is way better in terms of 3D art, world characters and everything. We cannot have this amount of hours just barely improving each thing."
 - On the revised plan: "The plan is not about matching the design quality is about doing way better. Closer to clash of clans level in the 3D part".
+- On the open decisions: "Then you need to be the one deciding."
+- With five pictures of Clash of Clans: "Here are the images to help".
 
 **What changes in the plan** (done the same day; plan, "What changed in this revision"):
 
@@ -140,5 +142,14 @@ The character screen, ours beside the design's:
 - Each art task's picture is rated against the bar: far below, below, near, or at. The rating is shown in each day's report.
 - The owner may send their own pictures of the bar (D17), and picks toon shading or soft painted shading on one picture (D16).
 - The hours rise from about 470 to about 680, about 620 of them still to do; about 770 to 970 if they overrun as the interface programme did.
+
+**What changes in the plan after the owner's fourth and fifth messages** (done the same day; plan, "Third adjustment"):
+
+- The overseer decides the open decisions, and writes each in the plan's section 12. The owner's verdict overrules any of them.
+- Decided: today's renderer stays, and shadows are drawn if the sun's shadow map does not show (D4). No full-screen glow; glow is drawn with light cards and bright paint (D12). The budgets hold, with a starting budget per model (D13). Buildings, props and ground are shaded softly with no ink outline, as the owner's pictures show (D16).
+- The overseer scores the hero piece and the slice with a scoring sheet and decides the route and the slice's exit (D15, D18). It shows the owner the same day.
+- Only the owner decides: the phone trial, any spending of money, lowering the bar, and the daily verdict.
+- The owner's five pictures are described in [`reference/README.md`](reference/README.md), with a scoring sheet of ten lines. The pictures are not committed, because the repository is public. Day 0 scores 3 of 20 on the sheet: far below.
+- The hero piece has a brief ([`hero-piece.md`](hero-piece.md)), and the slice's eleven tasks are written as cards ([`phase1-tasks.md`](phase1-tasks.md)). The lead had seeded the tasks a few minutes earlier, from the second revision; it brings them in line with the cards at its next cycle.
 
 **Next:** the audit set's day-0 pictures; the hero piece (task H); shadows that show, and colour, form and light (the slice's tasks 2 and 3). The hero piece shows whether the bar can be reached. Tasks 2 and 3 are the first pictures of the whole scene that should look clearly different.
