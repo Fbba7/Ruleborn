@@ -4,27 +4,21 @@
   "branch": "claude/3d-light",
   "model": "Opus 5.5",
   "effort": "high",
-  "agent_state": "waiting",
+  "agent_state": "active",
   "task_id": "3D1-LL1-shadows",
-  "task_state": "ready",
-  "claimed_at": "2026-12-01T17:40:10Z",
-  "lease_until": "2026-12-01T21:51:33Z",
-  "updated_at": "2026-12-01T19:51:33Z",
-  "expected_next_update_by": null,
+  "task_state": "working",
+  "claimed_at": "2026-12-01T21:04:46Z",
+  "lease_until": "2026-12-02T00:04:46Z",
+  "updated_at": "2026-12-01T21:04:46Z",
+  "expected_next_update_by": "2026-12-01T21:49:46Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "6da32dc6530158819862b24e0323892486356988",
-    "next_step": "Resync 3 of 3D1-LL1-shadows ready at 6da32dc6 (full checks PASS, owners diff clean); waiting for the verifier"
+    "next_step": "Resync 4: tighten the vault's patches at emberreach 19, ease night shadows (verdant 23), bring heist_dusk g0 Q3 within 0.03"
   },
-  "precheck": {
-    "sha": "6da32dc6530158819862b24e0323892486356988",
-    "state": "PASS",
-    "exit": 0,
-    "finished_at": "2026-12-01T19:50:58Z",
-    "summary": "All checks passed."
-  },
+  "precheck": null,
   "gate_request": null,
-  "ready_sha": "6da32dc6530158819862b24e0323892486356988",
+  "ready_sha": null,
   "stop_at": "2026-12-08T21:00:00Z",
   "acks": [
     {
@@ -72,6 +66,11 @@
       "id": "send-back 2026-12-01 17:36Z",
       "state": "acked: resync 3 on the three blocking points (emberreach 19 tint from the realm's shade, heist_dusk tinted and soft, home patches legible at play size); branch brought onto main 3661f17a",
       "at": "2026-12-01T17:40:10Z"
+    },
+    {
+      "id": "send-back 2026-12-01 21:05Z",
+      "state": "acked: resync 4 on the three blocking points (emberreach 19 vault crop tight and caster-shaped, verdant 23 night eased with self-shadow capped, heist_dusk g0 Q3 within 0.03) and a blind pick on every realm and hour against main",
+      "at": "2026-12-01T21:04:46Z"
     }
   ],
   "requests": [
@@ -131,6 +130,6 @@
     }
   ],
   "answers": [],
-  "notes": "Third resync of 3D1-LL1-shadows on Opus 5.5 at effort high (order 7, a resync), after the verifier's send-back of 1 December 2026, 17:36Z. Ready at 6da32dc6, which contains main c5d885f2.",
-  "next_step": "Resync 3 of 3D1-LL1-shadows ready at 6da32dc6 (full checks PASS, owners diff clean); waiting for the verifier"
+  "notes": "Fourth resync of 3D1-LL1-shadows on Opus 5.5 at effort high (resync), after the verifier's send-back of 1 December 2026, 21:05Z.",
+  "next_step": "Resync 4: tighten the vault's patches at emberreach 19, ease night shadows (verdant 23), bring heist_dusk g0 Q3 within 0.03"
 }
