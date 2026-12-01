@@ -70,7 +70,37 @@ Short clips join the set when the motion work starts: a sneak, a walk, a run, th
 
 ## Entries
 
-### 1 December 2026: day 0 (the starting point)
+### 1 December 2026: the day's report (18:50Z)
+
+**In one line:** two things changed in the heist today: the vault is a sculpted, painted model, and the panels are slimmer so more of the island shows. The ground, the other buildings, the trees and the light look as they did at day 0. The whole heist screen scores 4 of 20 (day 0: 3).
+
+**Merged today** (with the gain its blind comparison rated):
+
+- 3D1-WM1-hero-piece (cec2fbe6, 10:59Z): clear at the play camera, large at the close zoom. Review R1.
+- 3D1-SC1-screen (ecdaf351, 15:50Z): clear on the heist screen, slight to clear at home. Review R2.
+- 3D1-M1-audit-set (8271d911, 08:51Z): the tool that renders the audit pictures and stores day 0. It changes no picture.
+
+**Pictures,** rendered from main at 40af4c16 with `tools/render/audit.py`, day 0 beside today:
+
+| Picture | Day 0 | Today |
+|---|---|---|
+| The heist at the play camera | ![day 0](audit/2026-12-01/heist_play_day0.jpg) | ![today](audit/2026-12-01/heist_play.jpg) |
+| The heist at the close zoom | ![day 0](audit/2026-12-01/heist_close_day0.jpg) | ![today](audit/2026-12-01/heist_close.jpg) |
+| The realm at home | ![day 0](audit/2026-12-01/realm_home_day0.jpg) | ![today](audit/2026-12-01/realm_home.jpg) |
+
+- **The heist at the play camera:** the panels take less of the screen (the clear world rose from 39% to 56%), and the vault is a made object with tiles, a lid and gold trim. At this size the vault is still small, and the rest of the island is unchanged.
+- **The close zoom:** the vault's gain is large here; nothing else moved.
+- **The realm at home:** the island is now whole, but drawn smaller, with empty sky below (review R2's weak point).
+
+**Hours:** 26 hours of estimates merged today, all of them picture-changing (the hero piece 16, the clear screen 10), besides the audit tool. Since day 0 (this morning): the same 26.
+
+**Numbers:** the heist frame holds at 120 draw calls and 91,889 triangles; no building throws a sun shadow yet (0 triangles in shadows at heist_play).
+
+**Not done, or went wrong:** the shadow pass (3D1-LL1-shadows) went back three times (10:55Z, 12:35Z, 17:36Z). The last send-back: emberreach at dusk is worse than main, the heist's dusk shadows are near-black and hard, and home is not yet reliably better. Five tasks wait on it. The overseer let the loop run, since its line is near the bar (15 of 20); a fourth send-back would make it consider splitting the task.
+
+**Next:** the shadow pass, then the light task, then the sculpted buildings with the vault at its new size. Tomorrow's pictures should show the shadows, if they pass review.
+
+**The owner's verdicts today:** R1 (the vault) and R2 (the clear screen), both "Better, but not enough", recorded under their reviews below. From R3 on, each review also asks for the owner's score (D22).
 
 **In one line:** no picture changed today. The owner judged the current look, and the plan was revised to aim far higher.
 
