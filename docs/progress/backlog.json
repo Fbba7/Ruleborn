@@ -122,6 +122,10 @@
     "SC1": {
       "branch": "claude/3d-screen",
       "model": "by task (order 7)"
+    },
+    "SM1": {
+      "branch": "claude/3d-stealth-markers",
+      "model": "by task (order 7)"
     }
   },
   "strings_owner": "lead",
@@ -483,45 +487,6 @@
       "exceptions": []
     },
     {
-      "id": "3D1-M1-audit-set",
-      "title": "The audit set: a script that renders the fixed audit pictures (plan section 8) and day 0 stored",
-      "phase": 1,
-      "role": "M1",
-      "model": "Opus 5.5",
-      "effort": "high",
-      "assigned_to": "M1",
-      "files": [
-        "tools/render/**",
-        "client/tests/shots/**",
-        "docs/art/3d-quality/audit/README.md",
-        "docs/art/3d-quality/audit/day0/**",
-        "docs/art/3d-quality/audit/audit.json"
-      ],
-      "deps": [],
-      "done_when": [
-        "one command renders the eight audit pictures of `plan.md` section 8, each the same on two runs within the tolerances the measuring tool already uses; day 0 is rendered from main and stored in `docs/art/3d-quality/audit/day0/` with main's hash; a short page beside them names the slice's realm, hour, seed and building kinds, and says how to render one picture alone; `bash tools/run_checks.sh` passes. Not an art task: rules 2 to 4 do not apply.",
-        "Resync (cycle 225, verifier FAIL at a04fe8a0): docs/art/3d-quality/audit/README.md must name the slice's realm (the one screen_heist shows) and list the building kinds seen in the heist_* and realm_home pictures, as 'the slice's kinds' that later cards use (phase1-tasks.md, 'The slice'). While there: compare Q11 in compare_one or say why not (mask.md asks 'the same word'); point the Q3 tolerance at the document it comes from (mask.md's Tolerances has no Q3 row); restore M1.md's merged rows and give the task 4 h as the card does; bring main in first (main gained CLAUDE.md, plan and backlog changes)",
-        "Kept from the seeded card: One command renders the eight audit pictures of plan section 8 (heist play camera with and without panels, close zoom, dusk, realm at home, universe map, character screen, builder) at fixed realm, moment, hour, camera and seed, and writes them under a folder it is given",
-        "Kept from the seeded card: Two runs of the command on the same main give pictures whose figures agree within the tolerances measure.py already uses; the tolerance check is a test",
-        "Kept from the seeded card: Day 0 rendered from main and stored in docs/art/3d-quality/audit/day0/ with the main hash; README says how a builder renders before and after",
-        "Done-when from the overseer's card in docs/art/3d-quality/phase1-tasks.md (cycle 224, order 9); where this list and the card differ, the card wins"
-      ],
-      "gate_items": [],
-      "attempts": 1,
-      "estimate_h": 4,
-      "tier": 1,
-      "critical": false,
-      "state": "ready",
-      "claim": null,
-      "prior_branch": "claude/3d-measure",
-      "prior_sha": "a04fe8a08c22e563328cf45d955fa64712e6d4a7",
-      "ready_sha": "4a25bda8585418a00a82c22731e9aede5bdfafac",
-      "merged_sha": null,
-      "exceptions": [],
-      "updated_at": "2026-12-01T08:10:00Z",
-      "updated_by": "lead"
-    },
-    {
       "id": "3D1-WM1-hero-piece",
       "title": "The hero piece (L3): the vault and its ground, sculpted, painted and lit in code, exported and loaded into the game; toon against soft shading (D16)",
       "phase": 1,
@@ -567,7 +532,8 @@
       "merged_sha": null,
       "exceptions": [
         "client/world/world_view.gd",
-        "client/tests/run.gd"
+        "client/tests/run.gd",
+        "client/tests/world_tests.gd"
       ],
       "updated_at": "2026-12-01T03:35:00Z",
       "updated_by": "lead"
@@ -693,16 +659,13 @@
         "client/tests/ground*_tests.gd*",
         "docs/art/3d-quality/audit/ground/**"
       ],
-      "deps": [
-        "3D1-LL1-shadows",
-        "3D1-LL1-light"
-      ],
+      "deps": [],
       "done_when": [
         "the ground is a middle tone that the buildings stand off in gray; it has broad patches of tone, a worn patch under every building and prop, paths between linked buildings and a plaza; outside the play grid there are banks, terraces and a shore; grass grows in clumps; walkable tiles stay quiet (Q5) and the play grid's heights are unchanged (a test); rules 1 to 7.",
         "Kept from the seeded card: Plan section 5, L2, met on the slice's realm; the play grid's heights do not change (a test)",
         "Rules 1 to 7 of docs/art/3d-quality/phase1-tasks.md: read reference/README.md (the bar and the scoring sheet), plan.md sections 4 to 8 and the card first; at least three look-and-revise rounds scored with the scoring sheet on the task's lines, each round's pictures kept in the task's audit folder; before (from the main it started on) and after pictures of every audit picture it touches, same settings; the score on the task's lines in the handoff, with what is still missing; nothing of another game copied; mask figures and the budget: line no worse than main; bash tools/run_checks.sh passes",
         "Verifier (plan section 8): reads reference/README.md and plan sections 4 and 8, runs the blind before-and-after comparison, scores the task's lines with the scoring sheet without reading the builder's score; merges only on a gain of 'clear' or 'large' on its main picture, with no picture worse",
-        "Merges only after 3D1-M1-audit-set has merged and day 0 is stored",
+        "To start: no deps (D19, cycle 231). To merge: 3D1-LL1-shadows and 3D1-LL1-light are on main, and the pictures are rendered on that main",
         "Done-when from the overseer's card in docs/art/3d-quality/phase1-tasks.md (cycle 224, order 9); where this list and the card differ, the card wins",
         "The lead writes the verifier's result in docs/art/3d-quality/audit/verdicts.md in the cycle of the review, and tells the overseer of hand-offs in docs/progress/requests.md"
       ],
@@ -921,7 +884,7 @@
       "phase": 1,
       "role": "SC1",
       "model": "Opus 5.5",
-      "effort": "medium",
+      "effort": "high",
       "assigned_to": "SC1",
       "files": [
         "client/world/world_view.gd",
@@ -934,7 +897,9 @@
         "client/scripts/heist_hud.gd",
         "client/scripts/heist_hand.gd",
         "client/world/fx_skin.gd",
-        "client/world/fx_anchors.gd"
+        "client/world/fx_anchors.gd",
+        "client/scripts/realm_screen.gd",
+        "client/world/stage_view.gd"
       ],
       "deps": [],
       "done_when": [
@@ -945,23 +910,24 @@
         "Verifier (plan section 8): reads reference/README.md and plan sections 4 and 8, runs the blind before-and-after comparison, scores the task's lines with the scoring sheet without reading the builder's score; merges only on a gain of 'clear' or 'large' on its main picture, with no picture worse",
         "Merges only after 3D1-M1-audit-set has merged and day 0 is stored",
         "Done-when from the overseer's card in docs/art/3d-quality/phase1-tasks.md (cycle 224, order 9); where this list and the card differ, the card wins",
-        "The lead writes the verifier's result in docs/art/3d-quality/audit/verdicts.md in the cycle of the review, and tells the overseer of hand-offs in docs/progress/requests.md"
+        "The lead writes the verifier's result in docs/art/3d-quality/audit/verdicts.md in the cycle of the review, and tells the overseer of hand-offs in docs/progress/requests.md",
+        "Send-back of cycle 231 (verifier, verdicts.md): (1) frame the realm at home (audit picture realm_home, client/tests/shots/screen_realm.gd; camera in client/scripts/realm_screen.gd _build(), view.fill on StageView in client/world/stage_view.gd, both now in this task's files) so the island fills the space between the header and the bottom buttons with nothing cut; before and after realm_home pictures at the same settings, q11 and band no worse than day 0, its budget line no worse than main (147 frame draw calls); (2) win back the 5 frame draw calls at heist sneak (125 against main's 120) by merging the Side column and the hint plate into existing plates, or ask the lead in your status file for an exception with the reason. The fx_anchors.gd raise 34 to 38 (SC1-R4) is judged justified and is applied at the merge"
       ],
       "gate_items": [],
-      "attempts": 0,
+      "attempts": 1,
       "estimate_h": 10,
       "tier": 2,
       "critical": false,
-      "state": "open",
+      "state": "resync",
       "claim": null,
-      "prior_branch": null,
-      "prior_sha": null,
+      "prior_branch": "claude/3d-screen",
+      "prior_sha": "c5a5f4bf617db24d1322a7001da2f572f9d1ed05",
       "ready_sha": null,
       "merged_sha": null,
       "exceptions": [
         "client/tests/run.gd"
       ],
-      "updated_at": "2026-12-01T06:00:00Z",
+      "updated_at": "2026-12-01T11:00:00Z",
       "updated_by": "lead"
     },
     {
@@ -988,7 +954,7 @@
         "3D1-SC1-screen"
       ],
       "done_when": [
-        "the heist and the home view are measured against the budgets of §21.3, and they hold; replay and result are each checked in one picture, and show the slice's layers; a board shows each audit picture on day 0 beside the slice, with the builder's score on all ten lines; one phone build is named for the owner's trial under \"Owner steps\" in `docs/progress/requests.md`, with the steps to put it on the phone; `bash tools/run_checks.sh` passes.",
+        "the audit set's four open notes are closed first (tools/render/test_audit.py runs in tools/check_all.sh; --only with an unknown name gives a clear message; main_hash labels a fall-back to HEAD as such; the Q3_TOL comment's wording, as audit/verdicts.md lists them); the heist and the home view are measured against the budgets of §21.3, and they hold; replay and result are each checked in one picture, and show the slice's layers; a board shows each audit picture on day 0 beside the slice, with the builder's score on all ten lines; one phone build is named for the owner's trial under \"Owner steps\" in `docs/progress/requests.md`, with the steps to put it on the phone; `bash tools/run_checks.sh` passes.",
         "Fourth adjustment (cycle 225, OV-R2): this task changes no figure, model or effect; if a budget does not hold it says which layer runs over and by how much, and the lead sends that layer back to its own track",
         "Merges only after 3D1-M1-audit-set has merged and day 0 is stored",
         "Done-when from the overseer's card in docs/art/3d-quality/phase1-tasks.md (cycle 224, order 9); where this list and the card differ, the card wins"
@@ -1006,6 +972,202 @@
       "merged_sha": null,
       "exceptions": [],
       "updated_at": "2026-12-01T03:35:00Z",
+      "updated_by": "lead"
+    },
+    {
+      "id": "3D3-DT1-sight",
+      "title": "Sight data: zones(), cover() and heard, from the frozen data spec",
+      "phase": 3,
+      "role": "DT1",
+      "model": "Opus 5.5",
+      "effort": "high",
+      "assigned_to": "DT1",
+      "files": [
+        "sim/src/lib.rs",
+        "sim/src/guard.rs",
+        "sim/src/tests.rs",
+        "client/ext/src/lib.rs",
+        "client/ext/src/tests.rs",
+        "docs/art/3d-quality/data-spec.md"
+      ],
+      "deps": [
+        "3D1-SC1-screen"
+      ],
+      "done_when": [
+        "zones(index), cover() and the heard key of guards() exist as data-spec.md sections 5 and 6 describe them; the zone tests are one private helper that noticed() and sight_zones both call; a sim test shows that the tiles with a zone and bit 2 clear equal seen_tiles; the golden replay tests pass unchanged; the extension's byte-for-byte test also reads zones() and cover() every tick and still passes; zones() is timed on the pilot realm's largest island in the client's build, and the figure is added to the spec's section 8; bash tools/run_checks.sh passes",
+        "Rules 1 to 6 of docs/art/3d-quality/phase3-tasks.md (read data-spec.md whole, plan.md sections 4.2 and 9, then the card; the data spec is frozen; the simulation's results do not change; the slice's gains Q1, Q4, Q6 are kept; before and after pictures of marker tasks in docs/art/3d-quality/audit/<task>/; the Superpowers skills and the verifier of orders 7 and 8)",
+        "Opens not before 3D1-SC1-screen has merged, and only on a seat no phase 1 art task is waiting for (phase3-tasks.md, 'When these tasks may start')",
+        "Done-when from the overseer's card in docs/art/3d-quality/phase3-tasks.md (seeded in cycle 231); where this list and the card differ, the card wins"
+      ],
+      "gate_items": [],
+      "attempts": 0,
+      "estimate_h": 7,
+      "tier": 2,
+      "critical": false,
+      "state": "open",
+      "claim": null,
+      "prior_branch": null,
+      "prior_sha": null,
+      "ready_sha": null,
+      "merged_sha": null,
+      "exceptions": [],
+      "updated_at": "2026-12-01T11:00:00Z",
+      "updated_by": "lead"
+    },
+    {
+      "id": "3D3-DT1-orders",
+      "title": "Order previews: noise(), route() and foresee(), from the frozen data spec",
+      "phase": 3,
+      "role": "DT1",
+      "model": "Opus 5.5",
+      "effort": "high",
+      "assigned_to": "DT1",
+      "files": [
+        "sim/src/lib.rs",
+        "sim/src/guard.rs",
+        "sim/src/tests.rs",
+        "client/ext/src/lib.rs",
+        "client/ext/src/tests.rs",
+        "docs/art/3d-quality/data-spec.md"
+      ],
+      "deps": [
+        "3D3-DT1-sight"
+      ],
+      "done_when": [
+        "noise(x, y, gait), route(actor, x, y) and foresee(actor, x, y, ticks) exist as the spec's sections 6 and 7 describe them; phase_noise calls sound_reach and MoveTo calls route_for; a preview never spends a wall pass (a test); foresee never touches the heist's own world, its command log or its replay (a test comparing the replay's bytes before and after 1,000 calls); a test shows foresee's seen_tick and arrives equal what then happens; foresee at its cap of 300 ticks is timed on the pilot realm's largest island in the client's build and the figure added to section 8 (over 4 ms: say so in requests.md, lower nothing); the golden replay tests pass unchanged; bash tools/run_checks.sh passes",
+        "Rules 1 to 6 of docs/art/3d-quality/phase3-tasks.md (read data-spec.md whole, plan.md sections 4.2 and 9, then the card; the data spec is frozen; the simulation's results do not change; the slice's gains Q1, Q4, Q6 are kept; before and after pictures of marker tasks in docs/art/3d-quality/audit/<task>/; the Superpowers skills and the verifier of orders 7 and 8)",
+        "Opens not before 3D1-SC1-screen has merged, and only on a seat no phase 1 art task is waiting for (phase3-tasks.md, 'When these tasks may start')",
+        "Done-when from the overseer's card in docs/art/3d-quality/phase3-tasks.md (seeded in cycle 231); where this list and the card differ, the card wins"
+      ],
+      "gate_items": [],
+      "attempts": 0,
+      "estimate_h": 8,
+      "tier": 2,
+      "critical": false,
+      "state": "open",
+      "claim": null,
+      "prior_branch": null,
+      "prior_sha": null,
+      "ready_sha": null,
+      "merged_sha": null,
+      "exceptions": [],
+      "updated_at": "2026-12-01T11:00:00Z",
+      "updated_by": "lead"
+    },
+    {
+      "id": "3D3-SM1-stealth",
+      "title": "Stealth markers (Q7): three zones, hiding places, the suspicion meter, six state icons, heard",
+      "phase": 3,
+      "role": "SM1",
+      "model": "Opus 5.5",
+      "effort": "medium",
+      "assigned_to": "SM1",
+      "files": [
+        "client/world/stealth_*.gd",
+        "client/tests/stealth*_tests.gd*",
+        "docs/art/3d-quality/audit/3D3-SM1-stealth/**"
+      ],
+      "deps": [
+        "3D3-DT1-sight",
+        "3D1-SC1-screen"
+      ],
+      "done_when": [
+        "Q7: three zones of the chosen (or nearest) guard on the ground from zones(), told apart by tone, the corner of the eye fainter, other guards a thin cone; hiding places from cover() marked only inside a shown zone; each guard's suspicion as one meter on its own marker toward 200, 600, 1000; six states with their own icons, told apart in gray at play size, a change seen within half a second, the screen never computes the state; heard shows where a sound came from; proof: one picture per state, zones on flat ground and across a height change, a 10-second clip Unaware to Alerted and back; text at 200% and high contrast pass; no frozen contract changes",
+        "Files: new files of its own beside fx_ground.gd in client/world/ (named in its status file; the lead widens the claim to those names), and the calls that hook them into world_view.gd and overlay_hud.gd (lead exceptions at the merge); it does not edit fx_*.gd or law_fx*.gd (3D1-LL1-life holds them)",
+        "Rules 1 to 6 of docs/art/3d-quality/phase3-tasks.md (read data-spec.md whole, plan.md sections 4.2 and 9, then the card; the data spec is frozen; the simulation's results do not change; the slice's gains Q1, Q4, Q6 are kept; before and after pictures of marker tasks in docs/art/3d-quality/audit/<task>/; the Superpowers skills and the verifier of orders 7 and 8)",
+        "Opens not before 3D1-SC1-screen has merged, and only on a seat no phase 1 art task is waiting for (phase3-tasks.md, 'When these tasks may start')",
+        "Done-when from the overseer's card in docs/art/3d-quality/phase3-tasks.md (seeded in cycle 231); where this list and the card differ, the card wins"
+      ],
+      "gate_items": [],
+      "attempts": 0,
+      "estimate_h": 11,
+      "tier": 2,
+      "critical": false,
+      "state": "open",
+      "claim": null,
+      "prior_branch": null,
+      "prior_sha": null,
+      "ready_sha": null,
+      "merged_sha": null,
+      "exceptions": [],
+      "updated_at": "2026-12-01T11:00:00Z",
+      "updated_by": "lead"
+    },
+    {
+      "id": "3D3-SM1-orders",
+      "title": "Order previews on screen (Q8): path, where the crew will be seen, how loud",
+      "phase": 3,
+      "role": "SM1",
+      "model": "Opus 5.5",
+      "effort": "medium",
+      "assigned_to": "SM1",
+      "files": [
+        "client/world/stealth_*.gd",
+        "client/tests/stealth*_tests.gd*",
+        "docs/art/3d-quality/audit/3D3-SM1-orders/**"
+      ],
+      "deps": [
+        "3D3-DT1-orders",
+        "3D3-SM1-stealth"
+      ],
+      "done_when": [
+        "Q8: while aiming, the path from route() is drawn before confirming (no path or across a wall shown as such); the point from foresee() is marked with the guard that sees it, a safe path reads safe at a glance; the noise reach from noise() for the chosen gait drawn on the ground, a guard inside it marked; foresee() called when the target tile changes, not every frame, and the heist holds its §21.3 frame budget while dragging, on the pilot realm's largest island; a test gives the order after a preview and shows the crew is seen where the mark said (or not when safe); proof: three pictures (safe, seen, loud) and one clip of a dragged target",
+        "Files: new files of its own beside fx_ground.gd in client/world/ (named in its status file; the lead widens the claim to those names), and the calls that hook them into world_view.gd and overlay_hud.gd (lead exceptions at the merge); it does not edit fx_*.gd or law_fx*.gd (3D1-LL1-life holds them)",
+        "Rules 1 to 6 of docs/art/3d-quality/phase3-tasks.md (read data-spec.md whole, plan.md sections 4.2 and 9, then the card; the data spec is frozen; the simulation's results do not change; the slice's gains Q1, Q4, Q6 are kept; before and after pictures of marker tasks in docs/art/3d-quality/audit/<task>/; the Superpowers skills and the verifier of orders 7 and 8)",
+        "Opens not before 3D1-SC1-screen has merged, and only on a seat no phase 1 art task is waiting for (phase3-tasks.md, 'When these tasks may start')",
+        "Done-when from the overseer's card in docs/art/3d-quality/phase3-tasks.md (seeded in cycle 231); where this list and the card differ, the card wins"
+      ],
+      "gate_items": [],
+      "attempts": 0,
+      "estimate_h": 10,
+      "tier": 2,
+      "critical": false,
+      "state": "open",
+      "claim": null,
+      "prior_branch": null,
+      "prior_sha": null,
+      "ready_sha": null,
+      "merged_sha": null,
+      "exceptions": [],
+      "updated_at": "2026-12-01T11:00:00Z",
+      "updated_by": "lead"
+    },
+    {
+      "id": "3D3-M1-findit",
+      "title": "The find-it test again (Q9), with the stealth and order questions",
+      "phase": 3,
+      "role": "M1",
+      "model": "Sonnet 5.5",
+      "effort": "medium",
+      "assigned_to": "M1",
+      "files": [
+        "docs/art/3d-quality/find-it.md",
+        "tools/render/**",
+        "docs/art/3d-quality/audit/findit/**"
+      ],
+      "deps": [
+        "3D3-SM1-orders",
+        "3D1-M1-slice"
+      ],
+      "done_when": [
+        "the find-it test of find-it.md is run again on main, same 50 questions and scoring against the mask, plus the stealth and order questions the builder adds and lists; the result is written in find-it.md beside phase 0's 14%; each wrong answer listed with its picture; no game code changes; done when run and reported honestly whatever the score; under 90% the lead tells the overseer in requests.md",
+        "Rules 1 to 6 of docs/art/3d-quality/phase3-tasks.md (read data-spec.md whole, plan.md sections 4.2 and 9, then the card; the data spec is frozen; the simulation's results do not change; the slice's gains Q1, Q4, Q6 are kept; before and after pictures of marker tasks in docs/art/3d-quality/audit/<task>/; the Superpowers skills and the verifier of orders 7 and 8)",
+        "Opens not before 3D1-SC1-screen has merged, and only on a seat no phase 1 art task is waiting for (phase3-tasks.md, 'When these tasks may start')",
+        "Done-when from the overseer's card in docs/art/3d-quality/phase3-tasks.md (seeded in cycle 231); where this list and the card differ, the card wins"
+      ],
+      "gate_items": [],
+      "attempts": 0,
+      "estimate_h": 4,
+      "tier": 2,
+      "critical": false,
+      "state": "open",
+      "claim": null,
+      "prior_branch": null,
+      "prior_sha": null,
+      "ready_sha": null,
+      "merged_sha": null,
+      "exceptions": [],
+      "updated_at": "2026-12-01T11:00:00Z",
       "updated_by": "lead"
     }
   ],
@@ -1544,7 +1706,8 @@
       "to": "LL1",
       "text": "From the lead, cycle 224: Order 9 (CLAUDE.md): before going on, read docs/art/3d-quality/reference/README.md (the bar and the scoring sheet), plan.md sections 4, 5, 6, 7 and 8 and docs/art/3d-quality/phase1-tasks.md (its rules 1 to 7 and your card, which win over the seeded done_when; backlog updated in cycle 224). D4 is decided: today's renderer stays; at most 3 hours on the sun's shadow map, then draw the shadows. LL1-R1 (client/tests/run.gd, one line) and LL1-R2 (client/world/creature_model.gd line 346, one line) are granted in the task's exceptions, and client/world/look_shadow*.gd* is added to its files. Every building, prop, tree and figure needs a soft patch under it and a thrown shadow in every realm and hour; the heist stays under 150 draw calls. Ack this in your status file.",
       "sent_at": "2026-12-01T02:45:00Z",
-      "ack_by": "2026-12-01T09:00:00Z"
+      "ack_by": "2026-12-01T09:00:00Z",
+      "acked_at": "2026-12-01T08:12:42Z"
     },
     {
       "id": "M69",
@@ -1567,7 +1730,8 @@
       "to": "LL1",
       "text": "From the lead, cycle 225 (overseer's OV-R2, the plan's fourth adjustment): look_paint.gd and look_flora.gd are now the ground's (3D1-GR1-ground), out of the look_*.gd of 3D1-LL1-light and 3D1-LL1-life; if the colour fix needs one before GR1 starts, ask the lead in your status file and it is lent for that task. 3D1-LL1-life also holds fx_*.gd and law_fx*.gd (smoke from chimneys, flames in braziers and forges, lit windows). The lead reviews shadows and light before any other ready task. The audit set has not merged yet (sent back for a README fix): keep using the shots in client/tests/shots/ for before and after and say which. Ack this in your status file.",
       "sent_at": "2026-12-01T03:45:00Z",
-      "ack_by": "2026-12-01T09:00:00Z"
+      "ack_by": "2026-12-01T09:00:00Z",
+      "acked_at": "2026-12-01T08:12:42Z"
     },
     {
       "id": "M72",
@@ -1582,7 +1746,8 @@
       "to": "LL1",
       "text": "From the lead, cycle 229: the verifier (Opus 5.5 high) sent 3D1-LL1-shadows back at 0573b328 (gain real: blind 5 of 5 for the after, sneak.jpg 'clear'; checks PASS; code sound). Fix: (1) done_when 'heist and home pictures in every realm and hour': only Bloom heist pictures exist; render home and the other realms, before and after, same hours; a clear gain with nothing worse, especially where the left sun and contact patches meet home buildings. (2) Rule 6: Q12 'buildings shadowed' 0/1 at r5 against 0.971 on main; prove it a measuring artifact with a picture or probe and record it in the audit README as an accepted exception, or fix the measure. (3) Contact patches are laid once after island(); show they follow home buildings placed, moved or removed, or rebuild on statics change, with a test that fails before. Not blocking (3D1-LL1-light): sash and lantern shadows, per-object patches, rim scatter shadows. The merge still waits for 3D1-M1-audit-set. Ack this in your status file.",
       "sent_at": "2026-12-01T08:10:00Z",
-      "ack_by": "2026-12-01T11:10:00Z"
+      "ack_by": "2026-12-01T11:10:00Z",
+      "acked_at": "2026-12-01T08:12:42Z"
     }
   ],
   "phase_3_closed": {
