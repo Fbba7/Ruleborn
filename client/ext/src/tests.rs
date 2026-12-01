@@ -161,3 +161,220 @@ fn cli_23_preview_refuses_a_clock_past_u32() {
     assert_eq!(r.heist.as_ref().unwrap().ticks, sim::universe::clock_ticks(0), "the clock is unchanged");
     assert!(r.preview(1, false, ticks), "the lease's clock");
 }
+
+// 3D3-DT1-orders: noise(), route() and foresee() (data spec, sections 6 and
+// 7), on their plain-type helpers.
+
+/// The example island's heist with the crew landed and played to `tick`.
+fn landed_at(tick: u32) -> RulebornReplay {
+    let island = Island::example();
+    let (lx, ly) = island.landings()[0];
+    let mut r = played(island, 7, sim::MIN_TICKS, 3);
+    let (x, y) = aim(lx, ly);
+    assert!(r.give(0, Kind::Land as i64, x, y), "the landing");
+    step_to(&mut r, tick);
+    r
+}
+
+/// What happens when the order is really given, through the replay's own
+/// `give` and `step`, read with `foresee`'s definitions: the world before the
+/// first tick and after each.
+fn observed(r: &mut RulebornReplay, actor: usize, x: u8, y: u8, ticks: i64) -> super::Foreseen {
+    let (ax, ay) = aim(x, y);
+    let mut out = super::UNFORESEEN;
+    if !r.give(actor as i64, Kind::MoveTo as i64, ax, ay) {
+        return out;
+    }
+    let to = r.w().unwrap().grid.index(x as u16, y as u16);
+    for k in 0..=ticks {
+        let w = r.w().unwrap();
+        if out.seen_tick < 0 {
+            if let Some((gi, at)) = (0..w.guards.len()).find_map(|gi| w.noticed(gi, actor).map(|(_, at)| (gi, at))) {
+                let (sx, sy) = w.grid.coords(at);
+                out = super::Foreseen { seen_tick: k, seen_at: Some((sx as i32, sy as i32)), seen_by: gi as i64, ..out };
+            }
+        }
+        let here = w.grid.tile_at(w.raiders[actor].at.x, w.raiders[actor].at.y);
+        if out.heard_tick < 0 && here.is_some() && w.guards.iter().any(|g| g.heard() == here) {
+            out.heard_tick = k;
+        }
+        if out.arrives < 0 && here == to {
+            out.arrives = k;
+        }
+        if out.seen_tick >= 0 && out.heard_tick >= 0 && out.arrives >= 0 {
+            break;
+        }
+        if k < ticks && !r.step() {
+            break;
+        }
+    }
+    out
+}
+
+#[test]
+fn foresee_never_touches_the_heist_its_command_log_or_its_replay() {
+    let mut r = landed_at(30);
+    let before = r.recorded();
+    let w = r.w().unwrap();
+    let (tick, sum, log) = (w.tick, w.checksum(), w.commands().len());
+    let side = w.grid.width as i64;
+    let mut answered = 0;
+    for i in 0..1_000i64 {
+        let ticks = if i % 4 == 0 { 300 } else { i % 120 };
+        let f = super::foreseen(r.w().unwrap(), i % 4, (i * 7) % (side + 2) - 1, (i * 11) % side, ticks);
+        answered += (f.arrives >= 0) as u32;
+    }
+    assert!(answered > 0, "no call foresaw anything");
+    let w = r.w().unwrap();
+    assert_eq!((w.tick, w.checksum(), w.commands().len()), (tick, sum, log), "the world moved");
+    assert_eq!(r.recorded(), before, "the replay's bytes changed");
+
+    // And the rest of the heist plays out byte for byte as one never asked.
+    let mut fresh = landed_at(30);
+    for r in [&mut r, &mut fresh] {
+        let (x, y) = aim(2, 8);
+        assert!(r.give(0, Kind::MoveTo as i64, x, y));
+        step_to(r, 400);
+    }
+    assert_eq!(r.recorded(), fresh.recorded(), "the calls changed what came after");
+}
+
+#[test]
+fn foresee_tells_what_then_happens_when_the_order_is_given() {
+    let side = Island::example().side() as u8;
+    let (mut seen, mut arrived, mut heard, mut cases) = (0, 0, 0, 0);
+    for start in [30u32, 90, 200] {
+        for actor in 0..3usize {
+            for (i, (x, y)) in [(2u8, 8u8), (side - 3, 2), (side / 2, side / 2), (1, side - 2), (side - 2, side - 2)]
+                .into_iter()
+                .enumerate()
+            {
+                let ticks = if i % 2 == 0 { 300 } else { 120 };
+                let mut r = landed_at(start);
+                let f = super::foreseen(r.w().unwrap(), actor as i64, x as i64, y as i64, ticks);
+                let o = observed(&mut r, actor, x, y, ticks);
+                assert_eq!(f, o, "crew {actor} to ({x}, {y}) from tick {start}");
+                cases += 1;
+                seen += (f.seen_tick >= 0) as u32;
+                arrived += (f.arrives >= 0) as u32;
+                heard += (f.heard_tick >= 0) as u32;
+            }
+        }
+    }
+    // The sweep must hold cases of each kind, or it proves nothing.
+    assert!(seen >= 3 && seen < cases, "seen in {seen} of {cases}");
+    assert!(arrived >= 3 && arrived < cases, "arrived in {arrived} of {cases}");
+    assert!(heard >= 1, "heard in {heard} of {cases}");
+}
+
+#[test]
+fn foresee_answers_minus_one_for_what_is_not_there() {
+    let r = landed_at(30);
+    let w = r.w().unwrap();
+    let side = w.grid.width as i64;
+    for (actor, x, y) in [(-1, 2, 8), (3, 2, 8), (99, 2, 8), (0, -1, 8), (0, side, 8), (0, 2, side), (0, 1 << 20, 0)] {
+        assert_eq!(super::foreseen(w, actor, x, y, 300), super::UNFORESEEN, "{actor} to ({x}, {y})");
+    }
+    // Zero ticks reads the world as it is: crew 0 stands on its own tile.
+    let at = w.grid.tile_at(w.raiders[0].at.x, w.raiders[0].at.y).unwrap();
+    let (x, y) = w.grid.coords(at);
+    assert_eq!(super::foreseen(w, 0, x as i64, y as i64, 0).arrives, 0);
+    assert_eq!(super::foreseen(w, 0, 2, 8, -5), super::foreseen(w, 0, 2, 8, 0), "negative ticks are 0");
+    assert_eq!(super::foreseen(w, 0, 2, 8, 10_000), super::foreseen(w, 0, 2, 8, 300), "the cap is 300");
+    // An order the clock no longer takes.
+    let mut late = w.clone();
+    late.clock = late.tick;
+    assert_eq!(super::foreseen(&late, 0, 2, 8, 300), super::UNFORESEEN);
+}
+
+#[test]
+fn route_is_the_way_the_order_then_walks() {
+    let side = Island::example().side() as u8;
+    let mut walked = 0;
+    for (x, y) in [(2u8, 8u8), (side - 3, 2), (side / 2, side / 2), (1, side - 2)] {
+        for actor in 0..3usize {
+            let mut r = landed_at(30);
+            let preview = super::route_tiles(r.w().unwrap(), actor as i64, x as i64, y as i64);
+            let (ax, ay) = aim(x, y);
+            assert!(r.give(actor as i64, Kind::MoveTo as i64, ax, ay));
+            assert!(r.step());
+            let w = r.w().unwrap();
+            let route: Vec<(i32, i32)> =
+                w.raiders[actor].route.iter().map(|&t| w.grid.coords(t)).map(|(x, y)| (x as i32, y as i32)).collect();
+            assert_eq!(preview, route, "crew {actor} to ({x}, {y})");
+            walked += !preview.is_empty() as u32;
+        }
+    }
+    assert!(walked >= 4, "only {walked} routes were not empty");
+
+    let r = landed_at(30);
+    let w = r.w().unwrap();
+    let at = w.grid.tile_at(w.raiders[0].at.x, w.raiders[0].at.y).unwrap();
+    let (x, y) = w.grid.coords(at);
+    assert!(super::route_tiles(w, 0, x as i64, y as i64).is_empty(), "its own tile is left out");
+    let side = side as i64;
+    for (actor, x, y) in [(-1, 2, 8), (3, 2, 8), (0, -1, 8), (0, side, 8), (0, 2, side)] {
+        assert!(super::route_tiles(w, actor, x, y).is_empty(), "{actor} to ({x}, {y})");
+    }
+}
+
+#[test]
+fn route_and_foresee_never_spend_a_wall_pass() {
+    let mut r = landed_at(30);
+    for raider in &mut r.world.as_mut().unwrap().raiders {
+        raider.wall_pass = true;
+    }
+    let side = r.w().unwrap().grid.width as i64;
+    for x in 0..side {
+        for y in 0..side {
+            super::route_tiles(r.w().unwrap(), x % 3, x, y);
+            super::foreseen(r.w().unwrap(), y % 3, x, y, 20);
+        }
+    }
+    assert!(r.w().unwrap().raiders.iter().all(|raider| raider.wall_pass), "a preview spent a wall pass");
+}
+
+#[test]
+fn noise_is_what_the_noise_phase_would_spread() {
+    let mut r = landed_at(30);
+    let w = r.w().unwrap();
+    let side = w.grid.width as i64;
+    let (mut reached, mut heard) = (0, 0);
+    for t in 0..w.grid.len() {
+        let (x, y) = w.grid.coords(t as sim::grid::TileIndex);
+        for gait in [0i64, 1, 2] {
+            let view = super::noise_view(w, x as i64, y as i64, gait);
+            if !w.grid.standable(t as sim::grid::TileIndex) {
+                assert_eq!(view, super::NoiseView::default(), "({x}, {y}) is not standable");
+                continue;
+            }
+            let g = sim::Gait::from_command(gait as i16).unwrap();
+            let reach = w.sound_reach(t as sim::grid::TileIndex, g.sound());
+            let field = sim::noise::field(&w.grid, t as sim::grid::TileIndex, reach);
+            assert_eq!(view.reach, reach);
+            let tiles: Vec<i32> =
+                (0..field.len()).filter(|&i| field[i] != sim::noise::UNHEARD).map(|i| i as i32).collect();
+            assert_eq!(view.tiles, tiles);
+            let steps: Vec<u8> = tiles.iter().map(|&i| field[i as usize].min(255) as u8).collect();
+            assert_eq!(view.steps, steps);
+            for (gi, g) in w.guards.iter().enumerate() {
+                let on = w.grid.tile_at(g.at.x, g.at.y).is_some_and(|at| field[at as usize] != sim::noise::UNHEARD);
+                assert_eq!(view.heard_by.contains(&(gi as i32)), on && g.awake(w.tick), "guard {gi}");
+            }
+            reached += !view.tiles.is_empty() as u32;
+            heard += !view.heard_by.is_empty() as u32;
+        }
+    }
+    assert!(reached > 0 && heard > 0, "reached {reached}, heard {heard}");
+    for (x, y, gait) in [(-1, 0, 0), (side, 0, 0), (0, side, 0), (2, 8, 3), (2, 8, -1)] {
+        assert_eq!(super::noise_view(w, x, y, gait), super::NoiseView::default(), "({x}, {y}) gait {gait}");
+    }
+
+    // Under Wild hunt a run makes no sound at all; a walk still does.
+    let w = r.world.as_mut().unwrap();
+    w.combos.chords |= 1 << sim::laws_table::Chord::WildHunt as u16;
+    let at = w.grid.tile_at(w.raiders[0].at.x, w.raiders[0].at.y).unwrap();
+    let (x, y) = w.grid.coords(at);
+    assert_eq!(super::noise_view(w, x as i64, y as i64, 2), super::NoiseView::default(), "a silent run");
+    assert!(!super::noise_view(w, x as i64, y as i64, 0).tiles.is_empty(), "a walk");
+}
