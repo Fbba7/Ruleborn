@@ -3,16 +3,19 @@
   "role": "screen and markers",
   "branch": "claude/3d-screen",
   "model": "Opus 5.5",
-  "effort": "medium",
-  "agent_state": "waiting",
+  "effort": "high",
+  "agent_state": "active",
   "task_id": "3D1-SC1-screen",
-  "task_state": "ready",
-  "claimed_at": "2026-12-01T05:52:32Z",
-  "lease_until": "2026-12-01T10:40:00Z",
-  "updated_at": "2026-12-01T09:20:00Z",
-  "expected_next_update_by": null,
+  "task_state": "claimed",
+  "claimed_at": "2026-12-01T11:05:00Z",
+  "lease_until": "2026-12-01T14:05:00Z",
+  "updated_at": "2026-12-01T11:05:00Z",
+  "expected_next_update_by": "2026-12-01T11:50:00Z",
   "long_run": null,
-  "progress_marker": "ready at c5a5f4bf: full checks fail only check_screens' fx_anchors.gd line (38 against 34, raise requested in SC1-R4); with the raise applied all checks pass; main 91bb79a2 merged after (lead.json only); owners diff clean",
+  "progress_marker": {
+    "last_green_sha": "c5a5f4bf617db24d1322a7001da2f572f9d1ed05",
+    "next_step": "resync (cycle 231 send-back): merge main, frame realm_home, win back 5 frame draw calls at heist sneak"
+  },
   "precheck": {
     "sha": "c5a5f4bf617db24d1322a7001da2f572f9d1ed05",
     "state": "FAIL",
@@ -21,13 +24,14 @@
     "summary": "== the UI kit's screens add no chrome of their own, and its planted fails (K1-R3) ==: check_screens: FAIL, 1 rises: draw this chrome through the kit (kit-spec.md section 6.5) or ask K1 for a component | the same code with SC1-R4's raise applied (local-only 97c8b7de, not pushed): All checks passed, exit 0"
   },
   "gate_request": null,
-  "ready_sha": "c5a5f4bf617db24d1322a7001da2f572f9d1ed05",
+  "ready_sha": null,
   "stop_at": "2026-12-08T21:00:00Z",
   "acks": [
     "cycle-225-start",
     "cycle-226-SC1-R1",
     "cycle-226-SC1-R2",
-    "cycle-229-M72"
+    "cycle-229-M72",
+    "cycle-231-resync"
   ],
   "requests": [
     {
@@ -70,5 +74,5 @@
       "answer": "granted in cycle 226 (layout and marker lines only; list changed line ranges)"
     }
   ],
-  "next_step": "wait for the verifier and the lead (SC1-R4 default: lead writes the raise at the merge)"
+  "next_step": "merge main; realm_home framing in realm_screen.gd/stage_view.gd; frame draw calls"
 }
