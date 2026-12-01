@@ -376,8 +376,12 @@ export function hoard(x, y, z) {
     cylY(x, y, z, CAV_R - 0.005, CAV_Y - 0.01, CAV_Y + 0.07, 0.01),
     0.04,
   ) - 0.004 * (DET * noise3(x * 45, y * 45, z * 45) + 0.6);
-  U(mound, COINS);
-  if (mound < 0.06) {
+  // Closed by a floor inside the drum, so the heap has no open edge to
+  // hold its triangles.
+  U(Math.max(mound, CAV_Y - 0.005 - y), COINS);
+  // The coins are carving: the bake paints them onto the mound, the game
+  // mesh keeps the heap, the bars and the gem.
+  if (mound < 0.06 && DET > 0) {
     for (const c of COIN_LIST) {
       const dc = len3(x - c[0], y - c[1], z - c[2]);
       if (dc - 0.045 > D) continue;
@@ -424,7 +428,10 @@ const hex = (h) => [parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 1
 const lerp3 = (a, b, t) => [mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2], b[2], t)];
 
 // Heart's palette (client/world/kit_style.gd), pushed brighter and given a
-// light, a mid and a shadow tone each, as a painter would mix them.
+// light, a mid and a shadow tone each, as a painter would mix them. The game
+// tints this one bake to every realm (WorldModel); WORLD_REALM=tidehold paints
+// the tidehold palette instead, only for the comparison of hero-piece.md's
+// question 1 (export_world.mjs --realm).
 const PAL = {
   [PAD]: [hex('#E8CDB4'), hex('#C9A68E'), hex('#7E5E62')],
   [PLINTH]: [hex('#C9AFA8'), hex('#9E8088'), hex('#5E4766')],
@@ -440,7 +447,17 @@ const PAL = {
   [COALS]: [hex('#FFD060'), hex('#FF6A1A'), hex('#6A1A10')],
 };
 
-export const EMIT = { [FIRE]: 1.0, [COALS]: 0.8, [GEM]: 0.35, [COINS]: 0.12 };
+const TIDEHOLD = {
+  [PLINTH]: [hex('#BFD0D4'), hex('#8EA2AC'), hex('#4A5A74')],
+  [STONE]: [hex('#F4FFFC'), hex('#D2E8E6'), hex('#7A92A6')],
+  [ROOF]: [hex('#4AB8C8'), hex('#1F7F95'), hex('#0C3248')],
+  [GEM]: [hex('#DFFBFF'), hex('#3CC6D8'), hex('#10708A')],
+};
+if (typeof process !== 'undefined' && process.env.WORLD_REALM === 'tidehold') Object.assign(PAL, TIDEHOLD);
+
+// How much each material glows. Glows under one half take the realm's
+// accent in the game (the gems); fires above it keep their own colour.
+export const EMIT = { [FIRE]: 1.0, [COALS]: 0.8, [GEM]: 0.4, [COINS]: 0.12 };
 
 const SHADE = hex('#5C4A9C'); // the violet of the toon ramp's shadow
 const LX = -0.42, LY = 0.78, LZ = 0.46; // the baked key light (normalised below)
@@ -450,7 +467,8 @@ const VX = 0, VY = 0.72, VZ = 0.69; // the play camera's view, from above and in
 // What the paint knows about a surface point.
 //   m: material, (x,y,z) point, (nx,ny,nz) normal, ao in [0,1] (1 open),
 //   cx: convexity in [0,1] (1 a sharp outer edge).
-// Returns [r, g, b] in 0..1, plus the roof mask and the emission mask.
+// Returns [r, g, b] in 0..1, then the tint mask's four channels: wall
+// (stone and plinth), roof, trim (brass and gold) and glow (EMIT).
 export function paint(m, x, y, z, nx, ny, nz, ao, cx) {
   const pal = PAL[m] || PAL[STONE];
   const ndl = (nx * LX + ny * LY + nz * LZ) / LL;
@@ -567,6 +585,14 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx) {
     col = lerp3(col, [col[0] * SHADE[0] * 1.2, col[1] * SHADE[1] * 1.2, col[2] * SHADE[2] * 1.2], clamp(occ * 1.3, 0, 0.85));
     const edge = smoothstep(0.25, 0.75, cx);
     col = lerp3(col, [Math.min(1, col[0] * 1.25 + 0.08), Math.min(1, col[1] * 1.22 + 0.07), Math.min(1, col[2] * 1.15 + 0.05)], edge * 0.7);
+    // Sky light: what faces up takes a cool lift from the open sky.
+    const sky = clamp(ny, 0, 1) * ao;
+    col = lerp3(col, [col[0] * 0.95 + 0.03, col[1] * 0.99 + 0.04, col[2] * 1.05 + 0.07], sky * 0.35);
+    // Warm bounce from the sunlit ground on what faces out low down.
+    const low = (1 - smoothstep(0.05, 0.42, y)) * clamp(1 - ny, 0, 1);
+    col = lerp3(col, [col[0] * 1.1 + 0.03, col[1] * 1.0 + 0.01, col[2] * 0.86], low * 0.45);
   }
-  return [clamp(col[0], 0, 1), clamp(col[1], 0, 1), clamp(col[2], 0, 1), roof, emit];
+  const wall = m === STONE || m === PLINTH ? 1 : 0;
+  const trim = m === BRASS || m === GOLD ? 1 : 0;
+  return [clamp(col[0], 0, 1), clamp(col[1], 0, 1), clamp(col[2], 0, 1), wall, roof, trim, emit];
 }

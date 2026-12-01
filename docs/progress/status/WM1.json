@@ -9,12 +9,12 @@
   "task_state": "in_progress",
   "claimed_at": "2026-12-01T02:25:00Z",
   "lease_until": "2026-12-01T12:00:00Z",
-  "updated_at": "2026-12-01T06:00:00Z",
-  "expected_next_update_by": "2026-12-01T06:45:00Z",
+  "updated_at": "2026-12-01T06:20:00Z",
+  "expected_next_update_by": "2026-12-01T07:05:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": null,
-    "next_step": "rework to hero-piece.md (main merged at 07199415): soft look only, FULL <=1800 and MID <=700 triangles, 512 maps, a ground piece (contact patch, worn patch, thrown shadow), wall/roof/trim/glow tint mask vs a full-colour bake, deterministic export with a test; then rounds 2 and 3 with the brief's pictures"
+    "next_step": "exporter reworked to hero-piece.md (FULL shut/open 1478/1778 tris, MID 579/679; 512 paint + RGBA tint mask, no relief; 0.32 MB FULL, 0.12 MB MID); next: loader rework (soft only, ground piece, in-game realm tint, MID at home), then the determinism test and rounds 2-3"
   },
   "precheck": null,
   "gate_request": null,

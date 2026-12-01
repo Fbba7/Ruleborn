@@ -1,6 +1,6 @@
 // The bake: every covered texel of the atlas is pulled onto the full-detail
 // surface of its part and painted there (colour with its light), and its
-// relief normal (object space) and masks are stored. Runs on worker threads.
+// tint mask (wall, roof, trim, glow) is stored. Runs on worker threads.
 
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import { clamp } from './sdf.mjs';
@@ -64,12 +64,7 @@ function bakeRows(mod, parts, owner, data, out, size, y0, y1) {
       out.paint[o * 3] = c[0];
       out.paint[o * 3 + 1] = c[1];
       out.paint[o * 3 + 2] = c[2];
-      out.relief[o * 3] = hn[0];
-      out.relief[o * 3 + 1] = hn[1];
-      out.relief[o * 3 + 2] = hn[2];
-      out.mask[o * 3] = c[3];
-      out.mask[o * 3 + 1] = c[4];
-      out.mask[o * 3 + 2] = ao;
+      for (let k = 0; k < 4; k++) out.mask[o * 4 + k] = c[3 + k];
     }
   }
 }
@@ -79,7 +74,7 @@ if (!isMainThread) {
   const mod = await load(w.module);
   const owner = new Int32Array(w.owner);
   const data = new Float32Array(w.data);
-  const out = { paint: new Float32Array(w.paint), relief: new Float32Array(w.relief), mask: new Float32Array(w.mask) };
+  const out = { paint: new Float32Array(w.paint), mask: new Float32Array(w.mask) };
   const ctr = new Int32Array(w.counter);
   for (;;) {
     const y0 = Atomics.add(ctr, 0, w.band);
@@ -90,7 +85,7 @@ if (!isMainThread) {
 }
 
 // owner: Int32Array (part index per texel, -1 empty); data: Float32Array of
-// pos+normal per texel. Returns float images (3 channels each).
+// pos+normal per texel. Returns float images: paint (3 channels) and mask (4).
 export async function bake(modulePath, parts, owner, data, size, threads) {
   const sh = (n, T) => {
     const b = new SharedArrayBuffer(n * T.BYTES_PER_ELEMENT);
@@ -101,19 +96,18 @@ export async function bake(modulePath, parts, owner, data, size, threads) {
   const [db, da] = sh(data.length, Float32Array);
   da.set(data);
   const [pb, pa] = sh(size * size * 3, Float32Array);
-  const [rb, ra] = sh(size * size * 3, Float32Array);
-  const [mb, ma] = sh(size * size * 3, Float32Array);
+  const [mb, ma] = sh(size * size * 4, Float32Array);
   // Workers take bands of rows in turn from a shared counter.
   const band = 8;
   const counter = new SharedArrayBuffer(4);
   await Promise.all(Array.from({ length: threads }, () => new Promise((res, rej) => {
     const wk = new Worker(new URL(import.meta.url), {
-      workerData: { module: modulePath, parts, owner: ob, data: db, paint: pb, relief: rb, mask: mb, size, band, counter },
+      workerData: { module: modulePath, parts, owner: ob, data: db, paint: pb, mask: mb, size, band, counter },
     });
     wk.once('message', () => { wk.terminate(); res(); });
     wk.once('error', rej);
   })));
-  return { paint: pa, relief: ra, mask: ma };
+  return { paint: pa, mask: ma };
 }
 
 export { PART_NAMES };
