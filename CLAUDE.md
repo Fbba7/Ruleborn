@@ -444,6 +444,11 @@ than this in terms of quailty for the 3D". Orders 7 and 8 stand.
     stands (Fable 5.2 is not Fable 5.1).
   - **Until the revised plan is on main, the lead starts no phase 1
     building task.** Phase 0's remaining work goes on.
+  - **The revised plan is on main** (`edfe3450`, 1 December 2026), so
+    this hold is lifted. The lead seeds phase 1 from the plan's section
+    6, "First tasks, in order", and follows the plan's section 8: an art
+    task merges only when its blind before-and-after comparison rates
+    the gain "clear" or "large".
 - **The owner audits the quality once a day.** Same order: "Maybe we
   should develop a document where in this chat you reports to me and I
   audit the quality improvements once a day. Based on my feedback the

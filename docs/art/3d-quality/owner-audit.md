@@ -11,6 +11,8 @@ Once a day the overseer shows the owner what the 3D gained that day. The owner s
 3. **The owner's verdict.** The owner answers in the chat, in a word or at length. The overseer records the answer under the entry in the owner's own words, with the date.
 4. **The adjustment.** The overseer writes under the same entry what changes in the plan because of the answer, and makes that change in `plan.md` the same day. The lead reads both.
 
+**When the report comes.** A scheduled check-in (`trig_01XKZCMfkPcD6dazT1JdyWRj`) wakes the overseer session once a day at 18:47 UTC. The owner can ask for another time, or for a report at once, in the chat. While the program is stopped (`CLAUDE.md` order 1) there is no report.
+
 **What a verdict does** (plan, section 8):
 
 | The owner says | What happens |
