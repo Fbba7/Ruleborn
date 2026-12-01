@@ -8,7 +8,7 @@ Once a day the overseer shows the owner what the 3D gained that day. The owner s
 
 1. **The report.** Once a day the overseer reports in the chat of the overseer session and records the same report here as a dated entry, newest first.
 2. **The pictures.** Each report shows the audit set (below): the same views, rendered the same way, from main as it stands that day. Each picture is shown beside the same picture from the entry before, and beside day 0 when that helps. The pictures are kept under `docs/art/3d-quality/audit/`, one folder per day.
-3. **The owner's verdict.** The owner picks a verdict on the audit page the overseer shares in the chat ("Good, keep going", "Better, but not enough", "Not better" or "Change direction", with feedback in their own words), or answers in the chat itself. Only the owner can save a verdict on the page. The overseer copies the verdict under the entry in the owner's own words, with the date. The page's source is [`audit/page/`](audit/page/): `days.json` holds each day, and `build_page.py` builds the page from it.
+3. **The owner's verdict.** The owner picks a verdict on the audit page the overseer shares in the chat ("Good, keep going", "Better, but not enough", "Not better" or "Change direction", with feedback in their own words), or answers in the chat itself. Only the owner can save a verdict on the page. **One verdict per day, then edits.** After the first save the choice is locked; the owner can then press Edit and save a change. The page keeps every version in that day's history (the first verdict and each edit, with its time), and each save also reaches the overseer as a comment, so nothing waits for a check-in. **How it reaches the agents.** The overseer copies each version under the day's entry in the owner's own words, with its time; changes the plan or the cards the same day if the feedback asks for it, recording the decision in the plan's section 12; and adds an entry under "Lead" in `docs/progress/requests.md` saying what changed. The lead acts on it at its next cycle and passes it to the builders it concerns. The page's source is [`audit/page/`](audit/page/): `days.json` holds each day, `template.html` the page, and `build_page.py` builds the page from them.
 4. **The adjustment.** The overseer writes under the same entry what changes in the plan because of the answer, and makes that change in `plan.md` the same day. The lead reads both.
 
 **When the report comes.** A scheduled check-in (`trig_01XKZCMfkPcD6dazT1JdyWRj`) wakes the overseer session once a day at 18:47 UTC. The owner can ask for another time, or for a report at once, in the chat. While the program is stopped (`CLAUDE.md` order 1) there is no report.
@@ -171,5 +171,12 @@ The character screen, ours beside the design's:
 - The overseer scored 12 of 14 (about 17 of 20): near the bar. Weak: the dome's lit and shade sides are almost the same value, and its tiles blur at play size.
 - Decision (D18): the route spreads to the slice's other buildings and props, with four conditions (plan, section 6). No money route is needed.
 - What it is not: the scene as a whole still looks as before. One small building changed.
-- **The owner's verdict:** not given yet.
+- **The owner's verdict** (saved on the verdict page at 13:07Z): **Better, but not enough.** "The objective needs to be bigger. Since the vault is the objective it seems too small".
+- At the owner's request ("Clear my selection now in the audit"), the overseer cleared that saved choice at about 14:00Z, so the owner can make the day's verdict once on the improved page. The words above stay as the record.
+
+**What changes in the plan after the owner's verdict on the hero piece** (done the same day; plan, section 12, D20):
+
+- The vault, the heist's objective, becomes the largest building in the realm: about 1.6 times its height and width at the play camera, taller and wider than any other building, and the first thing the eye finds on the heist screen.
+- Its base stays on its own tile, so the crew's lanes stay open; the extra size is in its upper part (dome, crown, gold). Heads and markers by the vault stay at least 80% visible (Q4).
+- 3D1-WM1-buildings does it, beside the other conditions on the vault. The lead passes the change to WM1 (request OV-R3 in `docs/progress/requests.md`).
 

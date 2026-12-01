@@ -53,6 +53,17 @@ button:disabled{opacity:.5;cursor:default}
 .status{color:var(--muted);font-size:14px}
 .saved{border-left:4px solid var(--accent);padding:10px 14px;margin-top:14px;background:var(--bg);border-radius:6px}
 .saved p{margin:4px 0;white-space:pre-wrap}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+fieldset:disabled .opt{cursor:default}
+fieldset:disabled .opt:not(:has(input:checked)){opacity:.55}
+fieldset:disabled textarea{opacity:.8}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.note{color:var(--muted);font-size:14px;margin:0 0 12px}
+.hist{list-style:none;padding:0;margin:0}
+.hist li{border-left:3px solid var(--line);padding:6px 12px;margin:8px 0}
+.hist li:first-child{border-left-color:var(--accent)}
+.hist .when{color:var(--muted);font-size:13px}
+.hist q{display:block;white-space:pre-wrap;margin-top:2px}
 dialog{border:0;padding:0;background:transparent;max-width:96vw}
 dialog img{max-width:96vw;max-height:92vh;border-radius:8px}
 dialog::backdrop{background:rgba(0,0,0,.8)}
@@ -71,20 +82,25 @@ dialog::backdrop{background:rgba(0,0,0,.8)}
 
   <h3>Your verdict</h3>
   <section class="card">
+    <p class="note" id="rule">One verdict per day. After you save it you can edit it; every version is kept and sent to the overseer.</p>
     <form id="form">
-      <div class="verdicts">
-        <label class="opt" data-v="good"><input type="radio" name="v" value="good"><div><b>Good, keep going</b><span>The gain is real and the direction is right.</span></div></label>
-        <label class="opt" data-v="notenough"><input type="radio" name="v" value="notenough"><div><b>Better, but not enough</b><span>Right direction, push harder or faster.</span></div></label>
-        <label class="opt" data-v="worse"><input type="radio" name="v" value="worse"><div><b>Not better</b><span>I don't see a real gain, or it got worse.</span></div></label>
-        <label class="opt" data-v="change"><input type="radio" name="v" value="change"><div><b>Change direction</b><span>Stop this route and try something else.</span></div></label>
-      </div>
-      <textarea id="fb" placeholder="What you think, in your own words (optional): what to fix, what you like, what to try."></textarea>
+      <fieldset id="fields">
+        <div class="verdicts">
+          <label class="opt" data-v="good"><input type="radio" name="v" value="good"><div><b>Good, keep going</b><span>The gain is real and the direction is right.</span></div></label>
+          <label class="opt" data-v="notenough"><input type="radio" name="v" value="notenough"><div><b>Better, but not enough</b><span>Right direction, push harder or faster.</span></div></label>
+          <label class="opt" data-v="worse"><input type="radio" name="v" value="worse"><div><b>Not better</b><span>I don't see a real gain, or it got worse.</span></div></label>
+          <label class="opt" data-v="change"><input type="radio" name="v" value="change"><div><b>Change direction</b><span>Stop this route and try something else.</span></div></label>
+        </div>
+        <textarea id="fb" placeholder="What you think, in your own words (optional): what to fix, what you like, what to try."></textarea>
+      </fieldset>
       <div class="row">
         <button id="save" type="submit" disabled>Save verdict</button>
+        <button id="edit" type="button" hidden>Edit verdict</button>
+        <button id="cancel" type="button" class="ghost" hidden>Cancel</button>
         <span class="status" id="status">Connecting…</span>
       </div>
     </form>
-    <div id="savedBox"></div>
+    <div id="histBox"></div>
   </section>
 </main>
 <dialog id="zoom"><img alt=""></dialog>
@@ -97,7 +113,7 @@ const el = (tag, text, cls) => { const n = document.createElement(tag); if (text
 
 let current = DAYS[0] ? DAYS[0].date : null;
 let saved = {};          // date -> verdict doc
-let db = null, canWrite = false, dirty = false, comments = null;
+let db = null, canWrite = false, editing = false, dirty = false, busy = false, comments = null;
 
 function renderEntry(){
   const d = DAYS.find(x => x.date === current), box = $("#entry");
@@ -124,28 +140,54 @@ function renderEntry(){
   if (d.next) sec("Next", el("p", d.next));
 }
 
-function renderVerdict(){
-  const s = saved[current], box = $("#savedBox");
+// Every version of a day's verdict, oldest first (an older doc without a history counts as one version).
+function versions(s){
+  if (!s || !LABEL[s.verdict]) return [];
+  if (Array.isArray(s.history) && s.history.length) return s.history.filter(h => h && LABEL[h.verdict]);
+  return [{ verdict: s.verdict, feedback: s.feedback || "", at: s.savedAt, kind: "first" }];
+}
+const kindName = (h, i) => i === 0 ? "First verdict" : "Edit " + i;
+const when = at => at ? new Date(at).toLocaleString() : "";
+
+function fillForm(s){
+  document.querySelectorAll('input[name=v]').forEach(i => i.checked = !!s && i.value === s.verdict);
+  $("#fb").value = s && typeof s.feedback === "string" ? s.feedback : "";
+}
+
+function render(){
+  const s = saved[current], has = versions(s).length > 0;
+  if (!dirty) fillForm(s);
+  const open = !has || editing;
+  $("#fields").disabled = !open || !canWrite || busy;
+  $("#save").hidden = !open;
+  $("#save").textContent = has ? "Save changes" : "Save verdict";
+  $("#edit").hidden = open || !canWrite;
+  $("#cancel").hidden = !(has && editing);
+  // History
+  const box = $("#histBox"), vs = versions(s);
   box.replaceChildren();
-  if (!dirty){
-    document.querySelectorAll('input[name=v]').forEach(i => i.checked = !!s && i.value === s.verdict);
-    $("#fb").value = s && typeof s.feedback === "string" ? s.feedback : "";
-  }
-  if (s && LABEL[s.verdict]){
-    const b = el("div", null, "saved");
-    b.append(el("p", "Saved: " + LABEL[s.verdict] + (s.savedAt ? " · " + new Date(s.savedAt).toLocaleString() : "")));
-    if (s.feedback) b.append(el("p", "“" + s.feedback + "”"));
-    box.append(b);
+  if (vs.length){
+    box.append(el("h3", vs.length > 1 ? "History (" + vs.length + " versions)" : "Saved"));
+    const ul = el("ul", null, "hist");
+    vs.map((h, i) => [h, i]).reverse().forEach(([h, i]) => {
+      const li = el("li");
+      li.append(el("div", kindName(h, i) + (when(h.at) ? " · " + when(h.at) : ""), "when"), el("b", LABEL[h.verdict]));
+      if (h.feedback) li.append(el("q", h.feedback));
+      ul.append(li);
+    });
+    box.append(ul);
   }
   updateButton();
 }
 
 function updateButton(){
-  const picked = document.querySelector('input[name=v]:checked');
-  $("#save").disabled = !(db && canWrite && picked && current);
+  const picked = document.querySelector('input[name=v]:checked'), s = saved[current];
+  const fb = $("#fb").value.trim();
+  const same = s && picked && picked.value === s.verdict && fb === (s.feedback || "");
+  $("#save").disabled = !(db && canWrite && picked && current && !busy && !same);
 }
 
-function select(date){ current = date; dirty = false; renderEntry(); renderVerdict(); }
+function select(date){ current = date; editing = false; dirty = false; render(); }
 
 // Day picker
 if (DAYS.length > 1){
@@ -154,8 +196,10 @@ if (DAYS.length > 1){
   $("#pick").onchange = e => select(e.target.value);
 }
 $("#form").addEventListener("input", () => { dirty = true; updateButton(); });
+$("#edit").onclick = () => { editing = true; dirty = false; $("#status").textContent = ""; render(); $("#fb").focus(); };
+$("#cancel").onclick = () => { editing = false; dirty = false; $("#status").textContent = ""; render(); };
 $("#zoom").onclick = () => $("#zoom").close();
-select(current);
+renderEntry(); render();
 
 // Shared storage
 (async () => {
@@ -166,41 +210,62 @@ select(current);
     comments = cm;
     if (!dbNs){ clearTimeout(timer); $("#status").textContent = "Sign in to Claude to save a verdict."; return; }
     canWrite = user ? !!(await user.isOwner()) : false;
-    let first = true;
     dbNs.collection("verdicts").onSnapshot(snap => {
-      if (first){ db = dbNs; first = false; }
-      if (!snap.metadata.fromCache){ clearTimeout(timer); $("#status").textContent = canWrite ? "" : "Only the owner can save a verdict here."; }
+      db = dbNs;
+      if (!snap.metadata.fromCache){ clearTimeout(timer); if (!busy) $("#status").textContent = canWrite ? $("#status").textContent.replace(/^Connecting…$/, "") : "Only the owner can save a verdict here."; }
       saved = {}; snap.docs.forEach(doc => { saved[doc.id] = doc.data() || {}; });
-      renderVerdict();
+      render();
     }, err => { clearTimeout(timer); $("#status").textContent = "Saved verdicts are unavailable (" + (err?.code || "error") + ")."; });
   } catch (e){ clearTimeout(timer); $("#status").textContent = "Saved verdicts are unavailable."; }
 })();
 
+// Cut a string to at most n bytes of UTF-8, without splitting a character.
+function cutBytes(str, n){
+  const enc = new TextEncoder();
+  if (enc.encode(str).length <= n) return str;
+  let lo = 0, hi = str.length;
+  while (lo < hi){ const mid = (lo + hi + 1) >> 1; if (enc.encode(str.slice(0, mid)).length <= n) lo = mid; else hi = mid - 1; }
+  return str.slice(0, lo) + "…";
+}
+const clean = t => t.replace(/\r/g, "").replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, "");
+
 $("#form").addEventListener("submit", async e => {
   e.preventDefault();
   const picked = document.querySelector('input[name=v]:checked');
-  if (!db || !picked || !current) return;
-  $("#save").disabled = true; $("#status").textContent = "Saving…";
+  if (!db || !canWrite || !picked || !current || busy) return;
+  const s = saved[current], prev = versions(s);
   const feedback = $("#fb").value.trim().slice(0, 4000);
+  const at = new Date().toISOString();
+  const n = prev.length;                      // 0: first verdict; n: edit n
+  const history = prev.concat([{ verdict: picked.value, feedback, at, kind: n ? "edit" : "first" }]);
+  const doc = { verdict: picked.value, feedback, savedAt: at, firstSavedAt: (s && s.firstSavedAt) || (prev[0] && prev[0].at) || at, edits: n, history };
+  busy = true; render(); $("#status").textContent = "Saving…";
   // Tell the overseer right away: a comment sent to Claude wakes its session.
   let told = Promise.resolve(false);
   if (comments){
     told = (async () => {
       if ((await comments.canSendToClaude()) !== "available") return false;
       const anchor = await comments.anchorFor($("#form"));
-      const fb = feedback.replace(/\r/g, "").replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, "").slice(0, 3000);
-      const text = "Owner's verdict for " + current + ": " + LABEL[picked.value] + (fb ? "\nFeedback: " + fb : "");
-      await comments.sendToClaude({ anchor, text });
+      const last = prev[n - 1];
+      const head = n
+        ? "Owner's verdict for " + current + ", edit " + n + ": " + LABEL[picked.value] + " (was: " + LABEL[last.verdict] + ")"
+        : "Owner's verdict for " + current + ", first verdict: " + LABEL[picked.value];
+      const fb = feedback ? "\nFeedback: " + clean(feedback) : "\nFeedback: (none)";
+      const was = n && last.feedback && last.feedback !== feedback ? "\nEarlier feedback: " + clean(last.feedback) : "";
+      await comments.sendToClaude({ anchor, text: cutBytes(head + fb + was, 3800) });
       return true;
     })().catch(() => false);
   }
   try {
-    await db.doc("verdicts/" + current).set({ verdict: picked.value, feedback, savedAt: new Date().toISOString() });
-    dirty = false;
-    $("#status").textContent = (await told) ? "Saved and sent to the overseer." : "Saved. The overseer will read it at the next check-in.";
+    await db.doc("verdicts/" + current).set(doc);
+    saved[current] = doc; editing = false; dirty = false; busy = false;
+    $("#status").textContent = (await told)
+      ? (n ? "Edit saved and sent to the overseer." : "Saved and sent to the overseer.")
+      : (n ? "Edit saved. The overseer will read it at the next check-in." : "Saved. The overseer will read it at the next check-in.");
   } catch (err){
+    busy = false;
     $("#status").textContent = err?.code === "permission_denied" ? "Only the owner can save a verdict here." : "Couldn't save (" + (err?.code || "error") + "). Try again.";
   }
-  updateButton();
+  render();
 });
 </script>

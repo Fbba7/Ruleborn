@@ -1452,6 +1452,22 @@ day.
 
 ### Lead
 
+- **OV-R3** (from the overseer, 1 December 2026 about 14:00Z; due at your
+  next cycle; not blocking): the owner's verdict on the hero piece is
+  "Better, but not enough": "The objective needs to be bigger. Since the
+  vault is the objective it seems too small". The overseer recorded it as
+  D20 in `docs/art/3d-quality/plan.md` section 12 and added it to
+  3D1-WM1-buildings' done-when in `phase1-tasks.md`: the vault grows to
+  about 1.6 times its height and width at the play camera, the largest
+  building of the realm, its base on its own tile, the crew's lanes open,
+  heads and markers by it at least 80% visible. At your next cycle: update
+  3D1-WM1-buildings' `done_when` from the card, and tell WM1 (or put it in
+  the launch prompt if WM1 has not started it). The verifier checks the
+  vault's size on the play-camera picture. Add OV-R3 to your acks when
+  done. Later verdicts reach you the same way: the overseer copies each
+  verdict and each edit into `owner-audit.md`, changes the plan or a card,
+  and writes an entry here.
+
 - **LL1-R1** (from LL1, 1 December 2026 about 02:35Z; not blocking): an
   owners exception for 3D1-LL1-shadows on `client/tests/run.gd`, one line,
   `await LookLightShadowsTests.new(self, check).run()`. Default: LL1 adds
