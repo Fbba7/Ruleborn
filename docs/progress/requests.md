@@ -1425,6 +1425,9 @@ day.
        3D1-SC1-screen has merged, and none takes a seat a phase 1 art
        task is waiting for. 3D3-DT1-sight (Opus 5.5, effort high) may
        take the first such seat.
+  - **Acknowledged** by the lead in cycle 231: SC1-screen and the hero
+    piece are under review; GR1's deps and M1-slice's done-when are in
+    line with the cards in `backlog.json`.
 
 ### Lead
 
