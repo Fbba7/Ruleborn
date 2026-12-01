@@ -1,0 +1,22 @@
+{
+  "generator": "tools/art/world/export_world.mjs",
+  "size": 2048,
+  "buildings": {
+    "vault": {
+      "tris": {
+        "Base": 2194,
+        "Lid": 1300,
+        "Hoard": 717
+      },
+      "size": 2048,
+      "files": [
+        "vault.glb",
+        "vault_paint.jpg",
+        "vault_relief.jpg",
+        "vault_mask.png"
+      ],
+      "source": "tools/art/world/vault.mjs",
+      "source_sha1": "b710b0ef806c9eaa21d445e7ca56b9902b06d1c8"
+    }
+  }
+}

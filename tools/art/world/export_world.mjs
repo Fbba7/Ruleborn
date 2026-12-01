@@ -16,7 +16,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import os from 'node:os';
 import {
-  surfaceNets, project, fieldNormals, orient, orientAll, meshNormals, decimate, compact, dropUnderside, unwrap, rasterise, dilate,
+  surfaceNets, project, fieldNormals, orientAll, meshNormals, decimate, compact, dropUnderside, unwrap, rasterise, dilate,
 } from './mesh.mjs';
 import { bake } from './bake.mjs';
 import { writeGlb, writePng } from './glb.mjs';
@@ -76,7 +76,7 @@ async function exportBuilding(name, spec) {
     const dense = surfaceNets(P.sdf, P.min, P.max, ps.cell);
     project(P.sdf, dense.pos, 2, ps.cell);
     let nrm = fieldNormals(P.sdf, dense.pos, ps.cell * 1.5);
-    const f1 = orientAll(dense.pos, nrm, dense.idx);
+    orientAll(dense.pos, nrm, dense.idx);
     // The underside never shows: dropped before decimating, so the budget
     // goes to what the camera sees.
     let idx = dense.idx;
@@ -95,38 +95,12 @@ async function exportBuilding(name, spec) {
     const c = compact(dense.pos, idx);
     // The low mesh's own normals: the relief map carries the detail.
     nrm = meshNormals(c.pos, c.idx);
-    const f2 = 0;
-    if (process.env.WM_DEBUG) log('debug', part, 'orient flips', f1, f2);
-    if (process.env.WM_DEBUG) {
-      let flip = 0, sliver = 0;
-      const P = c.pos, I = c.idx;
-      for (let t = 0; t < I.length; t += 3) {
-        const a = I[t] * 3, b = I[t + 1] * 3, d = I[t + 2] * 3;
-        const ux = P[b] - P[a], uy = P[b + 1] - P[a + 1], uz = P[b + 2] - P[a + 2];
-        const vx = P[d] - P[a], vy = P[d + 1] - P[a + 1], vz = P[d + 2] - P[a + 2];
-        const fx = uy * vz - uz * vy, fy = uz * vx - ux * vz, fz = ux * vy - uy * vx;
-        const fl = Math.hypot(fx, fy, fz);
-        const nx = nrm[a] + nrm[b] + nrm[d], ny = nrm[a + 1] + nrm[b + 1] + nrm[d + 1], nz = nrm[a + 2] + nrm[b + 2] + nrm[d + 2];
-        if (fx * nx + fy * ny + fz * nz < 0) flip++;
-        const per = Math.hypot(ux, uy, uz) + Math.hypot(vx, vy, vz) + Math.hypot(P[d] - P[b], P[d + 1] - P[b + 1], P[d + 2] - P[b + 2]);
-        if (fl / (per * per) < 0.01) sliver++;
-      }
-      log('debug', part, 'flipped', flip, 'slivers', sliver, 'of', I.length / 3);
-    }
     meshes.push({ pos: c.pos, nrm, idx: c.idx });
     log(name, part, 'dense', dense.idx.length / 3, '->', c.idx.length / 3, 'triangles,', c.pos.length / 3, 'vertices');
   }
   if (mod.setDetail) mod.setDetail(1);
   const atlas = await unwrap(meshes, SIZE, Math.max(2, Math.round(SIZE / 256)));
   log(name, "atlas", atlas.width, "x", atlas.height, "count", atlas.count);
-  if (process.env.WM_DEBUG) for (const [i, m] of atlas.meshes.entries()) {
-    const n = m.pos.length / 3, par = new Int32Array(n).map((_, k) => k);
-    const f = (x) => { while (par[x] !== x) { par[x] = par[par[x]]; x = par[x]; } return x; };
-    for (let t = 0; t < m.idx.length; t += 3) { par[f(m.idx[t])] = f(m.idx[t + 1]); par[f(m.idx[t + 1])] = f(m.idx[t + 2]); }
-    const cs = new Map(); for (let t = 0; t < m.idx.length; t += 3) { const r = f(m.idx[t]); cs.set(r, (cs.get(r) || 0) + 1); }
-    const v = [...cs.values()].sort((a, b) => b - a);
-    log('debug', names[i], 'islands', v.length, 'tiny(<=4 tris)', v.filter((x) => x <= 4).length, 'top', v.slice(0, 6).join(','));
-  }
   const size = SIZE;
   const { owner, data } = rasterise(atlas.meshes, size);
   let covered = 0;

@@ -124,7 +124,7 @@ var effects: Node3D
 var law_fx: LawFx
 
 var _static_key := ""
-var _vault: MeshInstance3D
+var _vault: Node3D
 ## The pylons and the wards, merged into one mesh (§21.3's draw calls),
 ## rebuilt when one breaks or goes down; `_piece_key` is what it shows.
 var _pieces: MeshInstance3D
@@ -315,7 +315,9 @@ func _build_statics() -> void:
 	RealmKit.by_hour(statics, look.hour)
 	# The Vault, the pylons and the wards change as the heist goes, so each
 	# is its own piece.
-	_vault = _instance(PieceKit.vault(false, realm_type), RealmKit.material("toon", true))
+	# The vault is sculpted and painted in advance (3D quality plan, task H).
+	_vault = WorldModel.vault(false, realm_type)
+	WorldModel.by_hour(_vault, look.hour)
 	statics.add_child(_vault)
 	_pieces = _instance(null, RealmKit.material("toon", true))
 	statics.add_child(_pieces)
@@ -755,8 +757,7 @@ func _sync_pieces() -> void:
 		_vault.position = world_at(v["at"])
 		var open: bool = v["open"]
 		if _vault.get_meta("open", false) != open:
-			_vault.mesh = PieceKit.vault(open, realm_type)
-			_vault.set_meta("open", open)
+			WorldModel.set_open(_vault, open)
 	FxGround.pieces(self)
 	var walls := replay.walls()
 	var g := Geo.new()

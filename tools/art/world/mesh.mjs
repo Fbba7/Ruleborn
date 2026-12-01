@@ -300,7 +300,7 @@ function surfaceArea(meshes) {
 // Chart growth: normals may bend further inside one chart than xatlas's
 // default, so the decimated mesh's small facets join big charts instead of
 // shattering into thousands of islands.
-const CHARTS = JSON.parse(process.env.WM_CHARTS || 'null') || {
+const CHARTS = {
   maxIterations: 2, normalDeviationWeight: 0.6, roundnessWeight: 0.01, straightnessWeight: 3, normalSeamWeight: 4,
   textureSeamWeight: 0.5, maxCost: 8, maxChartArea: 0, maxBoundaryLength: 0,
 };
