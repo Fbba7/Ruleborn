@@ -55,9 +55,21 @@ DRAWS = re.compile(r"^(draw calls \d+, primitives \d+)$", re.M)
 NUMS = re.compile(r"(\d+) triangles(?: \(| ;|;)|(\d+) draw calls")
 
 
+MAIN = "origin/claude/videogame-project-analysis-ewkkk2"
+
+
+def git_hash(ref: str) -> str:
+    r = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--verify", "-q", ref], capture_output=True, text=True)
+    return r.stdout.strip()
+
+
 def main_hash() -> str:
-    r = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], capture_output=True, text=True)
-    return r.stdout.strip() or "unknown"
+    """The main commit the pictures were rendered from: main's tip when this
+    tree has it as an ancestor, otherwise the checked-out commit."""
+    tip = git_hash(MAIN)
+    if tip and subprocess.run(["git", "-C", str(ROOT), "merge-base", "--is-ancestor", tip, "HEAD"]).returncode == 0:
+        return tip
+    return git_hash("HEAD") or "unknown"
 
 
 def render_one(out: Path, name: str) -> dict:
@@ -178,7 +190,7 @@ def main() -> int:
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         with ThreadPoolExecutor(max_workers=int(arg("--jobs", "2"))) as pool:
             recs = list(pool.map(lambda n: render_one(out, n), names))
-    audit = {"main": main_hash(), "size": [1080, 2340], "pictures": recs}
+    audit = {"main": main_hash(), "head": git_hash("HEAD"), "size": [1080, 2340], "pictures": recs}
     (out / "audit.json").write_text(json.dumps(audit, indent=1) + "\n")
     bad = [r["name"] for r in recs if not r.get("still") or not r.get("budget")]
     for r in recs:
