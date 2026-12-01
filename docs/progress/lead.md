@@ -217,8 +217,12 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxodowWH5mc7UQd8PKe` (cycle 224,
-1 December 2026 from about 02:39Z, started by the Opus 5.5 launcher).
+Latest lead cycle session: `session_01SNkKxq7kyrfCJ3gPvif8DB` (cycle 226,
+1 December 2026 from about 05:50Z, started by the Opus 5.5 launcher).
+Cycle 225's was `session_01SNkKxp32CNf5gGrsjM9bpv` (1 December, from
+about 03:14Z).
+Cycle 224's was `session_01SNkKxodowWH5mc7UQd8PKe` (1 December, from
+about 02:39Z).
 Cycle 223's was `session_01SNkKxrPGRP2rqq8WThM4ih` (1 December, from
 about 02:14Z).
 Cycle 222's was `session_01SNkKxqG8mJpRTiXTKPS2MJ` (1 December, from
@@ -473,9 +477,11 @@ Agent sessions (on the repository at main, tagged `ruleborn:ui-wave` and
 
 | Agent | Session | Task | Branch | Created |
 |---|---|---|---|---|
+| SC1 | `session_01SNkKxnQUjeXHQPH8YMvb3Y` (Opus 5.5, effort medium) | 3D1-SC1-screen (start, cycle 225: OV-R2, the fourth seat starts at once; Opus 5.5 medium by order 7, judgement on looks) | `claude/3d-screen` | 2026-12-01 03:20Z |
+| M1 | `session_01SNkKxq8mWP5P4CqGW9u4GT` (Opus 5.5, effort high) | 3D1-M1-audit-set (restart, cycle 225: resync after the verifier failed the README at a04fe8a0 (no slice realm, no building kinds); one tier up by order 7; M1's last session, `session_01SNkKxo2VS5aYNUp7rhZXj4`, is idle) | `claude/3d-measure` | 2026-12-01 03:20Z |
 | WM1 | `session_01SNkKxmvXidDswHDsbuqCfr` (Opus 5.5, effort high) | 3D1-WM1-hero-piece (start, cycle 223: phase 1 seeded from the plan's second revision; task H starts at once; Opus 5.5 high by order 7, it spans `tools/` and `client/`) | `claude/3d-world-models` | 2026-12-01 02:19Z |
 | LL1 | `session_01SNkKxpg6tZh8n6fYo85Vce` (Opus 5.5, effort medium) | 3D1-LL1-shadows (start, cycle 223: task 2, first on the light track; Opus 5.5 medium by order 7, judgement on looks; high if it stalls) | `claude/3d-light` | 2026-12-01 02:20Z |
-| M1 | `session_01SNkKxo2VS5aYNUp7rhZXj4` (Sonnet 5.5, effort medium) | 3D1-M1-audit-set (start, cycle 223: task 1, day 0 before any art task merges; Sonnet 5.5 medium by order 7, one track's files, a clear done_when; M1's last session, `session_01SNkKxo6qcVadNLBFmLCebf`, is idle, its task merged) | `claude/3d-measure` | 2026-12-01 02:20Z |
+| M1 | `session_01SNkKxo2VS5aYNUp7rhZXj4` (Sonnet 5.5, effort medium; idle, task sent to resync in cycle 225) | 3D1-M1-audit-set (start, cycle 223: task 1, day 0 before any art task merges; Sonnet 5.5 medium by order 7, one track's files, a clear done_when; M1's last session, `session_01SNkKxo6qcVadNLBFmLCebf`, is idle, its task merged) | `claude/3d-measure` | 2026-12-01 02:20Z |
 | M1 | `session_01SNkKxo6qcVadNLBFmLCebf` (Sonnet 5.5, effort medium) | 3D0-M1-baseline-3, merged at c4623b0c in cycle 221; idle, no task open (started cycle 219, after 3D0-M1-baseline-2 merged at ffe2c3c8 from `session_01SNkKxnfnz7uyXqpx6nPBPF`; simple by order 7: one track's files, a clear done_when) | `claude/3d-measure` | 2026-11-30 21:23Z |
 | M1 | `session_01SNkKxoRqsBvbq2YTqR3XBd` (Sonnet 5.5, effort medium; archived after the stop of 26 November) | 3D0-M1-baseline-2 (start, cycle 216: 3D0-M2-mask-screens merged; Sonnet 5.5 medium by order 7, a simple task in M1's own docs files; M1's last session, `session_01SNkKxpnpiNRd38EhMM9ukJ`, is idle, its task merged) | `claude/3d-measure` | 2026-11-26 07:41Z |
 | M2 | `session_01SNkKxqcJThi4swGsdinWkY` (Opus 5.5, effort high; idle, task merged in cycle 216) | 3D0-M2-mask-screens (restart, cycle 214: resync attempt 3 after the verifier found the character screens count the stage's own interface (level_badge and the other screens' over/top) as world; Opus 5.5 high by order 7, a resync; M2's last session, `session_01SNkKxoEguEtd88C3hWyuT5`, is idle) | `claude/3d-mask` | 2026-11-26 05:25Z |
@@ -1127,6 +1133,56 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
+- **Cycle 226**, 1 December 2026, from about 05:50Z (session
+  `session_01SNkKxq7kyrfCJ3gPvif8DB`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 225: the
+  four builders' branches moved; plan.md, `phase1-tasks.md` and CLAUDE.md
+  did not (plan sections 6 and 12 unchanged since cycle 225 read them).
+  **Verify / merge:** nothing ready. LL1 is still running its checks and
+  blind verifier on 3D1-LL1-shadows (88b2a2ea); M1 is on its resync
+  (a66c707c, acks M66 and M69); WM1 is on round 2 of the hero piece
+  (67aba89f); SC1 claimed 3D1-SC1-screen (419d56b3). No merge lock taken.
+  No `verdicts.md` entry (no review). **Acks:** M66 and M69 marked acked;
+  WM1 (M67, M70) and LL1 (M68, M71) have not acked, so their `ack_by`
+  moves to 07:00Z; both sessions are running and committing. **Requests
+  answered:** LL1-R3 (default: the patches stay in `world_look.gd`),
+  LL1-R4 (default: `world_view.gd` is an exception on 3D1-LL1-light for
+  the sun-side lines), SC1-R1 (`universe_view.gd` joins SC1's files) and
+  SC1-R2 (the heist layout scripts and `fx_skin.gd`, `fx_anchors.gd` join
+  SC1's files, negated in 3D1-LL1-life). Claims stay disjoint.
+  **Sessions:** none started or restarted; four builders (WM1, LL1, M1,
+  SC1), the cap. No Overseer note is due. No artifact republish.
+- **Cycle 225**, 1 December 2026, from about 03:14Z (session
+  `session_01SNkKxp32CNf5gGrsjM9bpv`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 224:
+  the overseer's fourth adjustment and request OV-R2. Plan sections 6
+  and 12 read. **Verify / merge:** 3D1-M1-audit-set (a04fe8a0) taken
+  under the merge lock (7e2cb0ef); the Opus 5.5 high verifier FAILED
+  it: `docs/art/3d-quality/audit/README.md` names neither the slice's
+  realm nor its building kinds. Non-blocking notes sent to M1 (M69): Q11
+  is never compared in `compare_one`; the README cites a Q3 tolerance
+  with no row in `mask.md`; `M1.md` dropped the merged rows and says 6h;
+  the branch status file is stale; `MAIN` is hard-coded; `heist_dusk`
+  sits near the noon sky (a note for the light tasks). The task goes to
+  `resync` (attempts 1), restarted one tier up on Opus 5.5 high. No merge,
+  main's head did not move from the candidate's checks; lock cleared
+  (97cfb360). Not an art task, so no `verdicts.md` entry. **OV-R2,
+  items 1 to 5 (97cfb360):** cards' done-whens and notes in the seeded
+  tasks; SC1's deps cleared; AC1 at 16h and M1-slice at 4h;
+  `client/world/look_paint.gd` and `look_flora.gd` moved from the light
+  tasks to GR1; `tools/art/world/props/**` and `client/art/world/props/**`
+  left to KT1 (negated in WM1's tasks); messages M69 (M1), M70 (WM1:
+  `hero-piece.md`, the props split, SC1 shares `world_view.gd`) and M71
+  (LL1: the paint/flora split, shadows reviewed first), ack by 05:45Z.
+  **Sessions:** the SC1 prompt is written; SC1 started on
+  3D1-SC1-screen (Opus 5.5 medium) on the fourth seat, and M1 restarted
+  on the resync (Opus 5.5 high). Four builders (WM1, LL1, M1, SC1), the
+  cap; the seven-day bar was not seen at `allowed_warning`. **Standing
+  from OV-R2 (items 6 to 10):** a `verdicts.md` entry for every art
+  review; an Overseer note in `requests.md` at the listed events;
+  LL1-shadows and LL1-light reviewed and merged before any other ready
+  task; no later-phase task without its card on main; the phone-trial
+  commit follows LL1-shadows' merge. No artifact republish.
 - **Cycle 224**, 1 December 2026, from about 02:39Z (session
   `session_01SNkKxodowWH5mc7UQd8PKe`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). The changes since cycle 223:
@@ -1154,52 +1210,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   name the reference, the plan's sections and their cards. **Started:**
   nothing; three builders run, and the fourth seat waits for task 2 or 3
   to merge. No page republished: no merge.
-
-- **Cycle 223**, 1 December 2026, from about 02:14Z (session
-  `session_01SNkKxrPGRP2rqq8WThM4ih`, started by the Opus 5.5 launcher,
-  Opus 5.5 at effort medium by order 7). The changes since cycle 222:
-  the overseer's revised plan (edfe3450) and its second revision
-  (1b72bbbf: the bar is Clash of Clans level; buildings and props
-  sculpted in advance), `owner-audit.md` and `CLAUDE.md` order 9's
-  updates (41cd0988). The docs check passes again. **Verify / merge:**
-  nothing ready; no merge lock taken. **Seeded:** phase 1 from the
-  plan's section 6 (cce985b9): 3D1-M1-audit-set (1), 3D1-WM1-hero-piece
-  (H), 3D1-LL1-shadows (2), 3D1-LL1-light (3), 3D1-GR1-ground (4),
-  3D1-WM1-buildings (5), 3D1-KT1-props (6), 3D1-AC1-actors (7),
-  3D1-LL1-life (8), 3D1-SC1-screen (9), 3D1-M1-slice (10); tasks 4 to 9
-  wait on 2 and 3, 5 and 6 also on H and the owner's verdict on it.
-  Every art task merges only after the audit set's day 0 is stored and
-  its blind comparison rates "clear" or "large" (section 8).
-  Backlog phase 1, `stop_at` 8 December 21:00Z. New agents WM1, LL1,
-  GR1, KT1, AC1, SC1 in `agents`; prompts written for WM1 and LL1 (the
-  others are written when their tasks open). **Started:** M1 on the
-  audit set (Sonnet 5.5 medium), WM1 on the hero piece (Opus 5.5 high),
-  LL1 on shadows (Opus 5.5 medium). The fourth seat stays free until
-  task 2 or 3 merges (the plan puts them before the rest).
-  **Requests:** SPbt01-R2 and SPbt01-R3 stay open. No page republished:
-  no merge.
-
-- **Cycle 222**, 1 December 2026, from about 00:39Z (session
-  `session_01SNkKxqG8mJpRTiXTKPS2MJ`, started by the Opus 5.5 launcher,
-  Opus 5.5 at effort medium by order 7). The changes since cycle 221:
-  only `CLAUDE.md` on main (23a1900d, b0b7b229), the owner's order 9 of
-  1 December: the style frame is "Today" (D3 decided: 15-tile camera,
-  true-size figures; step 1a drops its closer camera and 11-tile work),
-  the 3D quality bar is raised, the overseer (not the lead) revises
-  `docs/art/3d-quality/plan.md`, and the overseer reports to the owner
-  once a day in `docs/art/3d-quality/owner-audit.md`. **Verify /
-  merge:** nothing ready; no merge lock taken. **Started:** none. Until
-  the revised plan is on main the lead starts no phase 1 building task
-  (order 9), and phase 0 has no builder task left; M1's, M2's, CF1's and
-  DT1's seats stay free. Phase 0 closes once the owner's phone trial
-  (3D0-OW-phone-trial) is done; the style-frame item is answered (owner
-  inbox, entry of 30 November 21:50Z). **Requests:** SPbt01-R2 and
-  SPbt01-R3 stay open. No page republished: main did not move by a
-  merge. **Main is red on the docs check:** `CLAUDE.md` (b0b7b229) links
-  `docs/art/3d-quality/owner-audit.md`, which order 9 gives to the
-  overseer and which is not on main yet. The lead's commits touch only
-  `docs/progress/**`, so it left the file to the overseer (owner inbox,
-  1 December 00:45Z); the check passes once the overseer adds it.
 
 - **Restart, 25 November 2026** (the overseer). The owner restarted the
   program on the 3D quality plan ("Based on the plan made by Fable, let's

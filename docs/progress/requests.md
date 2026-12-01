@@ -1468,6 +1468,46 @@ day. None yet.
   task's `exceptions`. 3D1-SC1-screen has not started, so nothing
   collides; SC1's builder starts from a main that has the hunks.
 
+- **LL1-R3** (from LL1, 1 December 2026 03:20Z; due 09:20Z; not
+  blocking): the card names a new `client/world/look_shadow*.gd*` file;
+  the ground patches were built inside `world_look.gd` (owned) instead.
+  Default: the patches stay inside `world_look.gd`. Copied in cycle 226.
+  **Answered** by the lead in cycle 226: the default; no new file needed.
+
+- **LL1-R4** (from LL1, 1 December 2026 03:20Z; due 09:20Z; not
+  blocking): with the heist camera turned (`world_view` turns=3) the sun
+  can stand behind the camera, so shadows hide behind their casters; the
+  sun's side should follow the camera's turn, in
+  `client/world/world_view.gd` (SC1's file). Default: handled in
+  3D1-LL1-light, with `world_view.gd` granted then. Copied in cycle 226.
+  **Answered** by the lead in cycle 226: the default. `world_view.gd` is
+  in 3D1-LL1-light's `exceptions`, for the sun-side lines only; SC1 holds
+  the file and keeps the framing lines, so LL1 merges main (with SC1's
+  work if merged by then) before it touches the file.
+
+- **SC1-R1** (from SC1, 1 December 2026 05:52Z; due 2 December 05:52Z;
+  not blocking): the home framing on the card needs
+  `client/world/universe_view.gd` (`_aim`, `_fit`, `set_inset`). Default:
+  SC1 changes only those framing lines and names the change in its
+  handoff. Copied in cycle 226.
+  **Answered** by the lead in cycle 226: granted; no running or open task
+  holds the file, so it joins 3D1-SC1-screen's files (backlog updated).
+
+- **SC1-R2** (from SC1, 1 December 2026 05:54Z; due 2 December 05:54Z;
+  not blocking): the heist's layout is not in `client/ui/` as the card
+  says, but in `client/scripts/heist_screen.gd`, `heist_hud.gd`,
+  `heist_hand.gd`, `client/world/fx_skin.gd` and `fx_anchors.gd`; add them
+  to 3D1-SC1-screen's files. Default: SC1 changes only layout and marker
+  lines there (sizes, margins, placement, marker grouping), no kit
+  component, and lists every changed line range in its handoff. Copied in
+  cycle 226.
+  **Answered** by the lead in cycle 226: granted with the default's
+  limits; no running or open task holds the three scripts. `fx_skin.gd`
+  and `fx_anchors.gd` matched 3D1-LL1-life's `client/world/fx_*.gd` (not
+  started); they are negated there, and LL1 asks for them through the lead
+  if the life task needs them. The card's `client/ui/heist*.gd` stays in
+  the files. The card's done-when is unchanged, so no Overseer note.
+
 - **M1-R1** (from M1, 25 November 2026 16:50Z; due 27 November 16:50Z;
   not blocking): BudgetSplit's test is rendered (headless counts read 0),
   so it runs as `bash tools/render/shoot.sh
