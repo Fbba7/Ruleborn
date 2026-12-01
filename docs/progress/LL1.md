@@ -15,6 +15,80 @@
 
 ## Handoff
 
+### The fourth resync (send-back of 1 December 2026, 21:05Z), point by point
+Ready at the commit named in `docs/progress/status/LL1.json`
+(`ready_sha`; full checks below). The branch contains main
+48ab995f (merge 61c23679, docs only: D23, D24, OV-R7, M76). Pictures and
+tables: `docs/art/3d-quality/audit/shadows/README.md`, section "Resync 4
+(send-back of 1 December 2026, 21:05Z)", and `audit/shadows/resync4/`.
+The slice's pictures (`heist_play.jpg`, `heist_world.jpg`,
+`heist_close.jpg`, `heist_dusk.jpg`, `realm_home.jpg`, half size) are
+main on the left against round 10 (b1e0a86b) on the right; the realm
+cells and the vault crop are main against round 7 (124ac1ed).
+
+**What blocks, under D24 (M76, acked):** only point 3. Points 1 and 2
+move to 3D1-LL1-light and are recorded, not sent back. The pass merges
+when the blind comparison favours it on the five slice pictures, none is
+worse, and the tolerances hold. Following M76, no round after D24 was
+spent on other realms' low light.
+
+3. **heist_dusk's guard, g0 Q3 within 0.03 of main (blocking).** 0.2972
+   against main's 0.2944 (+0.003); it was 0.3269 at round 7. Main's
+   lantern halo is light added over its bearer; the candidate drew it as
+   a plain blend after the guard's shadow, which dimmed him. The halo is
+   now premultiplied with part of its light added (round 9,
+   `creature_blob.gdshader`), and the ground blob is premultiplied in
+   display space as the renderer blends (round 10). Every other figure's
+   rise is within 0.03; `audit.py`'s other flags are falls.
+1. **Emberreach at 19, the vault (moved).** Patches cut to their casters'
+   shapes; the thrown strip a band behind the dome fading toward the
+   pillars. The blind pick still went to main's crop (clear): stair-stepped
+   pillar shadows at the low sun, and the strip loose above the dome. For
+   3D1-LL1-light.
+2. **Verdant at 23 (moved).** The moon is eased as a dim light (edge
+   softened, shadowed step lifted 0.45, take-back cut to half, a floor of
+   0.22 of light plus sky). Blind pick: the candidate, slight.
+
+**Blind review of the slice (main against round 9, shuffled, told nothing
+of the task):** the candidate in all five, none worse. heist_play,
+heist_world, heist_close and heist_dusk large; realm_home clear. Defects
+it named, for 3D1-LL1-light: smudges under grass tufts with no caster, a
+near-black core in a house's shadow at close zoom, a dark indigo on a
+house's shaded wall, a stray dash under the floating gem, a thin streak
+from the statue to house 2.
+
+**Code review:** two important points, both fixed test first in round 10:
+the global `look_fill` is handed out only by a drawn world's look and
+handed back when it leaves (`_fill_owner`), and the ground blob is no
+lighter than main's plain blend (`_halo`). Minor points are in the
+README.
+
+#### Rounds of resync 4 (sheet lines 2, 3 and 6, 0 to 2 each)
+
+| Round | Change | g0 | 2 | 3 | 6 |
+|---|---|---:|---:|---:|---:|
+| 1 | a0a8d95c: caster-shaped vault patches, the moon eased, the fill-aware floor | — | 1 | 2 | 1 |
+| 2 | renders against main: a dark ring round the dome | over | 1 | 1 | 1 |
+| 3 | 5e961146: the vault's patches in one soft band, the strip the dome's width | over | 1 | 2 | 1 |
+| 4 | 73d0896f: discs draw down under a low sun (SPOT_LOW 0.65) | 0.322 | 1 | 2 | 1 |
+| 5 | blind review: lost the night at 23 and the vault | 0.3219 | 1 | 2 | 1 |
+| 6 | 8555b5a1: the moon lifted less, cut to half; the strip thinner | 0.3235 | 1 | 2 | 1 |
+| 7 | 124ac1ed: the strip a band fading along its length | 0.3269 | 1 | 2 | 1 |
+| 8 | the figure's self-shadow eased (reverted, no effect) | 0.3295 | 1 | 2 | 1 |
+| 9 | 4ed61d4a: the halo premultiplied, part of its light added | 0.3042 | 1 | 2 | 2 |
+| 10 | b1e0a86b: the code review's fixes | 0.2972 | 1 | 2 | 2 |
+
+**Score at hand-off** (the blind reviewer's, heist_play): lines 2 / 3 / 6
+at 1 / 2 / 2 against main's 1 / 0 / 1.
+
+**Budget, round 10:** heist 89 draw calls and 56,890 mesh triangles
+(62,932 in the shadow map), heist_close 81 and 52,040, realm_home 93 and
+23,662; limits 150 and 60,000.
+
+**Checks:** `look_light_shadows_tests.gd` 33 of 33; client tests and
+`gdlint` green on round 10. The full checks (`tools/run_checks.sh`) on
+the ready commit: its `precheck` in `docs/progress/status/LL1.json`.
+
 ### The third resync (send-back of 1 December 2026, 17:36Z), point by point
 Ready at **6da32dc6** (full checks below). The branch contains main c5d885f2 (merged at 6da32dc6) and, before it, main
 3661f17a (merge a7dc4b4b). Pictures and tables:

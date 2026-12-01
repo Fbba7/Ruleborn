@@ -602,3 +602,169 @@ A review of resync 3's diff found eight points. Seven are fixed in round
 - No "SHADER ERROR" in round 5's audit, per-shot and Emberreach logs.
 - The full checks (`tools/run_checks.sh`) on the hand-off commit: in
   `docs/progress/LL1.md` and `docs/progress/status/LL1.json`.
+
+## Resync 4 (send-back of 1 December 2026, 21:05Z)
+
+The verifier sent the task back at resync 3's hand-off on three points:
+Emberreach at 19 (the vault's patches loose and not shaped to their
+casters), Verdant at 23 (black pools under the moon) and heist_dusk (the
+guard's g0 Q3 more than 0.03 over main). The overseer's decision D24
+(OV-R7, the lead's M76, main 48ab995f) then held the merge to point 3
+alone: points 1 and 2 move to 3D1-LL1-light and are recorded here, not
+sent back. The pass merges when a blind comparison favours it on
+heist_play, heist_world, heist_close, heist_dusk and realm_home, no slice
+picture is worse, and the tolerances hold.
+
+The slice's pictures in `resync4/` are main (48ab995f's client) on the
+left against round 10 of this resync (b1e0a86b) on the right, from
+`tools/render/audit.py` (rendered at 1080 × 2340, stored at half size).
+The realm cells are main on the left against round 7 (124ac1ed) on the
+right, from the realm shot (`CELL=540x960`); rounds 8 to 10 change only
+the figures' blobs and halo and which look hands out the sky's fill, none
+of which these cells show.
+
+| Picture | What it shows |
+|---|---|
+| `resync4/heist_play.jpg`, `heist_world.jpg`, `heist_close.jpg`, `heist_dusk.jpg` | The audit's heist shots, main and round 10 |
+| `resync4/realm_home.jpg` | The audit's home shot, main and round 10 |
+| `resync4/ember-19.jpg`, `vault-19.jpg` | Emberreach at 19, and the vault crop (main left, round 7 right) |
+| `resync4/ember-23.jpg`, `verdant-23.jpg` | Emberreach and Verdant at night |
+| `resync4/heart-19.jpg`, `lanternvale-19.jpg` | Two more low-light cells, for 3D1-LL1-light |
+
+### Point 3: heist_dusk's guard (blocking)
+
+Q3 is the shade's upper quartile of luma over each figure, as `audit.py`
+measures it (`pictures[].measure.q3`); the tolerance is 0.03 above main.
+
+| Figure | main | round 7 | round 9 | round 10 |
+|---|---:|---:|---:|---:|
+| heist_dusk g0 (the guard) | 0.2944 | 0.3269 | 0.3042 | **0.2972** (+0.003) |
+| heist_dusk c2 | 0.1567 | — | 0.176 | 0.1715 (+0.015) |
+| heist_close c1 | 0.217 | — | — | 0.1841 (−0.033, lighter shade read) |
+| heist_close c2 | 0.1814 | — | 0.1356 | 0.0987 |
+| heist_play g0 | 0.3206 | — | — | 0.2434 |
+| heist_world g0 | 0.3207 | — | — | 0.2431 |
+
+Every rise is within the tolerance; the flags `audit.py` raises on the
+other figures are falls (the guard and carriers read cleaner against
+their shade). Two changes brought the guard down. Round 9 found that main's
+lantern halo is light added over its bearer, while the candidate drew the
+halo as a plain blend after the guard's shadow and so dimmed him: the halo
+is now drawn premultiplied, with part of its light added
+(`creature_blob.gdshader`, `halo_adds`). Round 10's code review then drew
+the ground blob premultiplied in display space, as the renderer blends.
+
+### Points 1 and 2: moved to 3D1-LL1-light (D24)
+
+Rounds 1 to 7 worked on both before D24 (below and in `LL1.md`'s "Tried
+and failed"). Where they stand at hand-off, for 3D1-LL1-light:
+
+- **Emberreach at 19, the vault (point 1).** The patches are now cut to
+  their casters' shapes and the thrown strip is a band behind the dome
+  that fades toward the pillars (round 7). The blind review still picked
+  main's vault crop (`vault-19.jpg`, clear): the candidate's pillar
+  shadows are stair-stepped (the shadow map's texels stretched by the low
+  sun) and its strip reads as a loose patch above the dome. Scores on
+  lines 2 / 3 / 6: main 2 / 2 / 1, candidate 1 / 1 / 1. The whole
+  Emberreach cell at 19 and at 23 went to main, slight.
+- **Verdant at 23 (point 2).** A dim light (the moon, at most 0.15 of
+  energy) is now eased as a low sun is: its edge softened, its shadowed
+  step lifted 0.45, its take-back of the fill cut to half, and a floor of
+  0.22 of what the light and sky give keeps the shade from black. The
+  blind review picked the candidate, slight (`verdant-23.jpg`).
+
+### Rounds of resync 4
+
+Scored by this builder on the sheet's lines 2 (three tones), 3 (grounding)
+and 6 (accent), 0 to 2 each, on heist_dusk, heist_play and the vault crop.
+"g0" is heist_dusk's guard Q3; main measured between 0.2944 and 0.2958
+across runs, so the limit is about 0.324 to 0.326.
+
+| Round | Code | g0 | What it showed | 2 | 3 | 6 |
+|---|---|---:|---|---:|---:|---:|
+| 1 | a0a8d95c: caster-shaped vault patches, the moon eased as a dim light, the fill-aware shadow floor (`look_fill`) | — | Verdant's night pools softer, the vault's shadows fitting their casters | 1 | 2 | 1 |
+| 2 | (renders and the audit against main) | over | The vault's core alone left a dark ring round the dome | 1 | 1 | 1 |
+| 3 | 5e961146: the vault's patches dense to 0.74 in one soft band, the thrown strip as wide as the dome | over | No ring; the strip a broad smudge | 1 | 2 | 1 |
+| 4 | 73d0896f: the discs draw down under a low sun, whole from 0.6 up | 0.325 | SPOT_LOW 0.72 kept g0 over; 0.65 brought it to +0.0275 | 1 | 2 | 1 |
+| 5 | (blind review of 30 pairs) | 0.3219 | 22 of 30 to the candidate; lost the Heart and Verdant at 23 (the night eased too far) and the vault (the strip a blob) | 1 | 2 | 1 |
+| 6 | 8555b5a1: the moon's shade lifted less (0.45) and its take-back cut to half; the strip thinner | 0.3235 | Every realm cell to the candidate or the same; d01 to the candidate; the vault to main | 1 | 2 | 1 |
+| 7 | 124ac1ed: the strip a band with a firm core fading along its length | 0.3269 | A defined band behind the dome; g0 over the limit | 1 | 2 | 1 |
+| 8 | the figure's self-shadow eased 0.85 to 0.95 (reverted) | 0.3295 | No change to the guard's luma | 1 | 2 | 1 |
+| 9 | 4ed61d4a: the lantern's halo premultiplied, part of its light added | 0.3042 | The halo glows over the guard's shadow, as on main | 1 | 2 | 2 |
+| 10 | b1e0a86b: the code review's fixes (below) | 0.2972 | The ground blobs no lighter than main's plain blend; the slice otherwise as round 9 | 1 | 2 | 2 |
+
+**Budget, round 10** (draw calls, mesh triangles; limits 150 and 60,000):
+heist_play, heist_world and heist_dusk 89 and 56,890, with 62,932
+triangles drawn into the shadow map; heist_close 81 and 52,040;
+realm_home 93 and 23,662. The frame's triangles go from about 87,000 to
+92,000 on main to about 137,000 to 155,000 with the shadow pass: noted
+for the phone trial, within every limit the audit sets.
+
+### The blind review of the slice (D24)
+
+A reviewer on Opus 5.5 at effort high saw the five slice pictures as
+shuffled pairs (main against round 9; round 10 differs from it only in
+the ground blobs' blend), was told nothing of the task, and scored with
+the reference's sheet. It picked the candidate in all five, none worse:
+
+| Shot | Pick | Gain | Candidate 2 / 3 / 6 | main 2 / 3 / 6 |
+|---|---|---|---|---|
+| heist_play | candidate | large | 1 / 2 / 2 | 1 / 0 / 1 |
+| heist_world | candidate | large | 1 / 2 / 2 | 1 / 0 / 1 |
+| heist_close | candidate | large | 1 / 1 / 2 | 1 / 0 / 1 |
+| heist_dusk | candidate | large | 1 / 2 / 2 | 1 / 0 / 1 |
+| realm_home | candidate | clear | 1 / 1 / 1 | 1 / 0 / 1 |
+
+Defects it named in the candidate, for 3D1-LL1-light: smudges under grass
+tufts that have no caster; a near-black core in a house's shadow at close
+zoom; a dark indigo on a house's shaded wall; a stray dash under the
+floating gem; and a thin streak from the statue to house 2.
+
+The full blind set of round 7 (every realm at 12, 16, 19 and 23, the
+vault crop and heist_dusk; sides shuffled, 25 distinct scenes since 12
+and 16 render alike in some realms) gave the candidate 22 of the 28 realm
+cells (17 clear, 5 slight), 3 the same (Crystalline, Tidehold and Lantern
+Vale at 23), and main 2, slight (Emberreach at 19 and 23); the vault crop
+went to main and heist_dusk to the candidate, clear to large.
+
+### Code review (before hand-off)
+
+A review of resync 4's diff raised two important points and some minor
+ones. Both important points are fixed in round 10 (b1e0a86b), each with a
+test that failed first:
+
+1. The global `look_fill` was set by any `WorldLook`, so a stand-in look
+   or a closed screen could leave a realm's fill behind and floor the
+   universe map's shadows. Only a drawn world's look now hands out its
+   fill, and it hands the declared one back when it leaves the tree
+   (`_hand_fill`, `_take_back_fill`); `look_light_shadows_tests.gd`'s
+   `_fill_owner` checks both.
+2. The ground blob was premultiplied in linear space, so it read lighter
+   than main's plain blend. It is now premultiplied in display space, as
+   the Compatibility renderer blends: `to_linear(to_srgb(c) · a)` gives
+   exactly main's `to_srgb(c) · a` on screen. The lantern's halo is
+   unchanged (it is light, tuned as written). `_halo` checks the blend.
+
+Minor points, fixed or noted:
+
+- The thrown patch's low-sun density (`THROWN_LOW_ALPHA`) was never read;
+  removed.
+- `fog_disabled` was not added to the blob's `render_mode`: the heist and
+  realm scenes have no fog, and the blob should take it if a scene adds
+  some.
+- The dim light's edge (0.17 to 0.23 of energy) and the warm term's leave
+  thin margins: Lantern Vale's twilight sun (about 0.12) is read as dim
+  at every hour, by intent. 3D1-LL1-light should re-check them if it
+  changes any realm's light.
+- The shadow floor reads one light's share and assumes the fill is the
+  sky's alone; a second shadowing light would floor each separately.
+
+### Checks
+
+- `look_light_shadows_tests.gd`: 33 of 33, with `_fill_owner` and the
+  display-space `_halo` check failing before round 10's fixes.
+- Client tests (`python3 client/status.py`) and `gdlint` from `client/`:
+  green on round 10.
+- No "SHADER ERROR" in round 10's audit logs.
+- The full checks (`tools/run_checks.sh`) on the hand-off commit: in
+  `docs/progress/LL1.md` and `docs/progress/status/LL1.json`.
