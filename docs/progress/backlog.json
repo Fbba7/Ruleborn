@@ -483,45 +483,6 @@
       "exceptions": []
     },
     {
-      "id": "3D1-M1-audit-set",
-      "title": "The audit set: a script that renders the fixed audit pictures (plan section 8) and day 0 stored",
-      "phase": 1,
-      "role": "M1",
-      "model": "Opus 5.5",
-      "effort": "high",
-      "assigned_to": "M1",
-      "files": [
-        "tools/render/**",
-        "client/tests/shots/**",
-        "docs/art/3d-quality/audit/README.md",
-        "docs/art/3d-quality/audit/day0/**",
-        "docs/art/3d-quality/audit/audit.json"
-      ],
-      "deps": [],
-      "done_when": [
-        "one command renders the eight audit pictures of `plan.md` section 8, each the same on two runs within the tolerances the measuring tool already uses; day 0 is rendered from main and stored in `docs/art/3d-quality/audit/day0/` with main's hash; a short page beside them names the slice's realm, hour, seed and building kinds, and says how to render one picture alone; `bash tools/run_checks.sh` passes. Not an art task: rules 2 to 4 do not apply.",
-        "Resync (cycle 225, verifier FAIL at a04fe8a0): docs/art/3d-quality/audit/README.md must name the slice's realm (the one screen_heist shows) and list the building kinds seen in the heist_* and realm_home pictures, as 'the slice's kinds' that later cards use (phase1-tasks.md, 'The slice'). While there: compare Q11 in compare_one or say why not (mask.md asks 'the same word'); point the Q3 tolerance at the document it comes from (mask.md's Tolerances has no Q3 row); restore M1.md's merged rows and give the task 4 h as the card does; bring main in first (main gained CLAUDE.md, plan and backlog changes)",
-        "Kept from the seeded card: One command renders the eight audit pictures of plan section 8 (heist play camera with and without panels, close zoom, dusk, realm at home, universe map, character screen, builder) at fixed realm, moment, hour, camera and seed, and writes them under a folder it is given",
-        "Kept from the seeded card: Two runs of the command on the same main give pictures whose figures agree within the tolerances measure.py already uses; the tolerance check is a test",
-        "Kept from the seeded card: Day 0 rendered from main and stored in docs/art/3d-quality/audit/day0/ with the main hash; README says how a builder renders before and after",
-        "Done-when from the overseer's card in docs/art/3d-quality/phase1-tasks.md (cycle 224, order 9); where this list and the card differ, the card wins"
-      ],
-      "gate_items": [],
-      "attempts": 1,
-      "estimate_h": 4,
-      "tier": 1,
-      "critical": false,
-      "state": "ready",
-      "claim": null,
-      "prior_branch": "claude/3d-measure",
-      "prior_sha": "a04fe8a08c22e563328cf45d955fa64712e6d4a7",
-      "ready_sha": "4a25bda8585418a00a82c22731e9aede5bdfafac",
-      "merged_sha": null,
-      "exceptions": [],
-      "updated_at": "2026-12-01T08:10:00Z",
-      "updated_by": "lead"
-    },
-    {
       "id": "3D1-WM1-hero-piece",
       "title": "The hero piece (L3): the vault and its ground, sculpted, painted and lit in code, exported and loaded into the game; toon against soft shading (D16)",
       "phase": 1,
@@ -567,7 +528,8 @@
       "merged_sha": null,
       "exceptions": [
         "client/world/world_view.gd",
-        "client/tests/run.gd"
+        "client/tests/run.gd",
+        "client/tests/world_tests.gd"
       ],
       "updated_at": "2026-12-01T03:35:00Z",
       "updated_by": "lead"
@@ -952,11 +914,11 @@
       "estimate_h": 10,
       "tier": 2,
       "critical": false,
-      "state": "open",
+      "state": "ready",
       "claim": null,
       "prior_branch": null,
       "prior_sha": null,
-      "ready_sha": null,
+      "ready_sha": "c5a5f4bf617db24d1322a7001da2f572f9d1ed05",
       "merged_sha": null,
       "exceptions": [
         "client/tests/run.gd"
@@ -1544,7 +1506,8 @@
       "to": "LL1",
       "text": "From the lead, cycle 224: Order 9 (CLAUDE.md): before going on, read docs/art/3d-quality/reference/README.md (the bar and the scoring sheet), plan.md sections 4, 5, 6, 7 and 8 and docs/art/3d-quality/phase1-tasks.md (its rules 1 to 7 and your card, which win over the seeded done_when; backlog updated in cycle 224). D4 is decided: today's renderer stays; at most 3 hours on the sun's shadow map, then draw the shadows. LL1-R1 (client/tests/run.gd, one line) and LL1-R2 (client/world/creature_model.gd line 346, one line) are granted in the task's exceptions, and client/world/look_shadow*.gd* is added to its files. Every building, prop, tree and figure needs a soft patch under it and a thrown shadow in every realm and hour; the heist stays under 150 draw calls. Ack this in your status file.",
       "sent_at": "2026-12-01T02:45:00Z",
-      "ack_by": "2026-12-01T09:00:00Z"
+      "ack_by": "2026-12-01T09:00:00Z",
+      "acked_at": "2026-12-01T08:12:42Z"
     },
     {
       "id": "M69",
@@ -1567,7 +1530,8 @@
       "to": "LL1",
       "text": "From the lead, cycle 225 (overseer's OV-R2, the plan's fourth adjustment): look_paint.gd and look_flora.gd are now the ground's (3D1-GR1-ground), out of the look_*.gd of 3D1-LL1-light and 3D1-LL1-life; if the colour fix needs one before GR1 starts, ask the lead in your status file and it is lent for that task. 3D1-LL1-life also holds fx_*.gd and law_fx*.gd (smoke from chimneys, flames in braziers and forges, lit windows). The lead reviews shadows and light before any other ready task. The audit set has not merged yet (sent back for a README fix): keep using the shots in client/tests/shots/ for before and after and say which. Ack this in your status file.",
       "sent_at": "2026-12-01T03:45:00Z",
-      "ack_by": "2026-12-01T09:00:00Z"
+      "ack_by": "2026-12-01T09:00:00Z",
+      "acked_at": "2026-12-01T08:12:42Z"
     },
     {
       "id": "M72",
@@ -1582,7 +1546,8 @@
       "to": "LL1",
       "text": "From the lead, cycle 229: the verifier (Opus 5.5 high) sent 3D1-LL1-shadows back at 0573b328 (gain real: blind 5 of 5 for the after, sneak.jpg 'clear'; checks PASS; code sound). Fix: (1) done_when 'heist and home pictures in every realm and hour': only Bloom heist pictures exist; render home and the other realms, before and after, same hours; a clear gain with nothing worse, especially where the left sun and contact patches meet home buildings. (2) Rule 6: Q12 'buildings shadowed' 0/1 at r5 against 0.971 on main; prove it a measuring artifact with a picture or probe and record it in the audit README as an accepted exception, or fix the measure. (3) Contact patches are laid once after island(); show they follow home buildings placed, moved or removed, or rebuild on statics change, with a test that fails before. Not blocking (3D1-LL1-light): sash and lantern shadows, per-object patches, rim scatter shadows. The merge still waits for 3D1-M1-audit-set. Ack this in your status file.",
       "sent_at": "2026-12-01T08:10:00Z",
-      "ack_by": "2026-12-01T11:10:00Z"
+      "ack_by": "2026-12-01T11:10:00Z",
+      "acked_at": "2026-12-01T08:12:42Z"
     }
   ],
   "phase_3_closed": {

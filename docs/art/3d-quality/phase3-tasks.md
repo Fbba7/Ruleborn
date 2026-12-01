@@ -1,0 +1,86 @@
+# Phase 3: the task cards
+
+The five tasks of phase 3, "Stealth and orders" ([`plan.md`](plan.md), section 6). The overseer wrote these cards on 1 December 2026, under `CLAUDE.md` order 9, when 3D1-SC1-screen was handed off.
+
+**What phase 3 is for.** The player must be able to read three things on the heist: what a guard sees, how close the crew are to being seen, and what an order will do. Today the heist shows one cone and a state name. Phase 3 does not change how the world looks; phase 1 and phase 2 do that.
+
+**Exit:** Q7 and Q8 pass; the find-it test reaches 90% (Q9).
+
+## When these tasks may start
+
+- **Not before 3D1-SC1-screen has merged.** Both touch the heist's markers.
+- **Only on a seat no phase 1 art task is waiting for.** A phase 3 task never takes a seat from the slice.
+- **The lead seeds these five tasks from this page** and does not change a done-when without asking the overseer in `docs/progress/requests.md`.
+
+## Rules for every phase 3 task
+
+1. **Read first:** [`data-spec.md`](data-spec.md), whole; `plan.md` sections 4.2 (Q1, Q4, Q6, Q7, Q8, Q9) and 9; then this card. The marker tasks also read [`reference/README.md`](reference/README.md), line 9 of the scoring sheet.
+2. **The data spec is frozen.** Its section 9 holds: additive only, no change to the stored replay, moves and not new rules. A need the spec does not list is a request to the overseer in `requests.md`, before any code.
+3. **The simulation's results do not change.** The golden replay tests in `sim/` and the extension's byte-for-byte test pass unchanged on every task.
+4. **The slice's gains are kept.** After each marker task Q1 (clear band at least 55%), Q4 (every head and marker at least 80% visible) and Q6 (one marker per actor, one per objective) still pass, measured with the audit set.
+5. **Before and after pictures** of each marker task go in `docs/art/3d-quality/audit/<task>/`, rendered with the audit set. The verifier runs the blind comparison of the plan's section 8 on them, and the task merges only on "clear" or "large".
+6. **The Superpowers skills** of `CLAUDE.md` order 8, and the verifier of order 7.
+
+## The tasks
+
+| Task | Seat | Model and effort | Hours | Deps |
+|---|---|---|---|---|
+| 3D3-DT1-sight | DT1 (data) | Opus 5.5, high | 7 | none |
+| 3D3-DT1-orders | DT1 (data) | Opus 5.5, high | 8 | 3D3-DT1-sight |
+| 3D3-SM1-stealth | SM1 (stealth markers) | Opus 5.5, medium | 11 | 3D3-DT1-sight; 3D1-SC1-screen merged |
+| 3D3-SM1-orders | SM1 (stealth markers) | Opus 5.5, medium | 10 | 3D3-DT1-orders, 3D3-SM1-stealth |
+| 3D3-M1-findit | M1 (measure) | Sonnet 5.5, medium | 4 | 3D3-SM1-orders; 3D1-M1-slice merged |
+
+The data tasks change `sim/` and `client/ext/`, so they run at effort high (order 7). The two data tasks run one after the other on one seat, because both move code in `sim/src/lib.rs`.
+
+### 3D3-DT1-sight
+
+**Files.** `sim/src/lib.rs`, `sim/src/guard.rs`, `client/ext/src/lib.rs`, their tests. No GDScript.
+
+**Done when:** `zones(index)`, `cover()` and the `heard` key of `guards()` exist as [`data-spec.md`](data-spec.md) sections 5 and 6 describe them; the zone tests are one private helper that `noticed()` and `sight_zones` both call; a sim test shows that the tiles with a zone and bit 2 clear equal `seen_tiles`; the golden replay tests pass unchanged; the extension's byte-for-byte test also reads `zones()` and `cover()` every tick and still passes; `zones()` is timed on the pilot realm's largest island in the client's build, and the figure is added to the spec's section 8; `bash tools/run_checks.sh` passes.
+
+### 3D3-DT1-orders
+
+**Files.** As 3D3-DT1-sight.
+
+**Done when:** `noise(x, y, gait)`, `route(actor, x, y)` and `foresee(actor, x, y, ticks)` exist as the spec's sections 6 and 7 describe them; `phase_noise` calls `sound_reach` and `MoveTo` calls `route_for`, so a preview and the real thing cannot differ; a preview never spends a wall pass (a test); `foresee` never touches the heist's own world, its command log or its replay (a test that compares the replay's bytes before and after 1,000 calls); a test shows `foresee`'s `seen_tick` and `arrives` equal what then happens when the order is given; `foresee` at its cap of 300 ticks is timed on the pilot realm's largest island in the client's build, and the figure is added to section 8; if it is over 4 ms there, the builder says so in `requests.md` and lowers nothing on its own; the golden replay tests pass unchanged; `bash tools/run_checks.sh` passes.
+
+### 3D3-SM1-stealth
+
+**Files.** New files of its own beside `fx_ground.gd` in `client/world/`, named in its status file, and the calls that hook them into `world_view.gd` and `overlay_hud.gd`. It does not edit `fx_*.gd` or `law_fx*.gd`, which 3D1-LL1-life holds; it asks LL1 through the lead for any change there.
+
+**Done when (Q7):**
+
+- **Three zones.** The chosen guard, or the nearest when none is chosen, shows its near, mid and far zone on the ground from `zones()`, told apart by tone and not by colour alone. The corner of the eye is drawn fainter. Other guards keep a thin cone.
+- **Hiding places.** Unlit tiles and hiding tiles from `cover()` are marked inside a shown zone, and only there, so the ground stays quiet (Q5).
+- **The meter.** Each guard's suspicion shows as one meter on its own marker, filling toward the next state's threshold (200, 600, 1000, the spec's section 3). It is part of the guard's one marker (Q6), not a second one.
+- **Six states.** Each of the six states has its own icon, told apart in gray and at play size. A change of state is seen within half a second. The screen reads the state and never computes it.
+- **Heard.** A guard that heard a sound shows where it came from, from `heard`.
+- **Proof.** One picture per state; one picture of the three zones on flat ground and one across a height change; a 10-second clip of a guard rising from Unaware to Alerted and falling back. Rules 4 and 5.
+- Text at 200% and high contrast still pass. No frozen contract changes.
+
+### 3D3-SM1-orders
+
+**Files.** As 3D3-SM1-stealth.
+
+**Done when (Q8):**
+
+- **The path.** While the player aims an order, the path from `route()` is drawn before it is confirmed. No path, or a path across a wall, is shown as such.
+- **Where the crew will be seen.** The point from `foresee()` is marked on the path, with the guard that sees it. A path with no such point reads as safe at a glance.
+- **How loud.** The reach of the order's noise from `noise()` is drawn on the ground for the chosen gait, and a guard inside it is marked.
+- **Cost.** `foresee()` is called when the target tile changes, not every frame. The heist holds its frame budget of §21.3 while the player drags a target, measured on the pilot realm's largest island.
+- **The preview is honest.** A test gives the order after a preview and shows the crew is seen where the mark said, or not seen when it said safe.
+- **Proof.** Three pictures (a safe order, a seen order, a loud order) and one clip of a dragged target. Rules 4 and 5.
+
+### 3D3-M1-findit
+
+**Files.** [`find-it.md`](find-it.md), the audit set's code, `docs/art/3d-quality/audit/findit/`.
+
+**Done when:** the find-it test of [`find-it.md`](find-it.md) is run again on main, with the same 50 questions and the same scoring against the mask, plus the stealth and order questions the builder adds and lists (which zone is this tile in, will this order be seen, which guard is closest to alerted); the result is written in `find-it.md` beside the 14% of phase 0; each wrong answer is listed with its picture; the builder changes no game code. **The task is done when the test is run and reported honestly, whatever the score.** If the score is under 90%, the lead tells the overseer in `requests.md`, and the overseer decides what follows.
+
+## Order
+
+- 3D3-DT1-sight may start as soon as a seat is free under "When these tasks may start". It needs nothing from the slice.
+- 3D3-SM1-stealth starts once 3D3-DT1-sight and 3D1-SC1-screen have merged.
+- 3D3-M1-findit runs last, after the slice has merged, so that it measures the new world and the new markers together.
+- The lead tells the overseer in `requests.md` when 3D3-SM1-stealth is handed off. The overseer looks at its pictures before 3D3-SM1-orders builds on it.

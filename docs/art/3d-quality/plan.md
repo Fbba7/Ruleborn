@@ -472,7 +472,7 @@ The 120 hours for buildings is the least certain figure in the plan. Task H meas
 
 ### Phase 3. Stealth and orders (about 40 hours, beside phases 1 and 2)
 
-The data fields of [`data-spec.md`](data-spec.md), the three sight zones, the suspicion meter, the six guard states, the order preview. It starts once the slice's task 9 has merged, since both touch the heist's markers. Its tasks take a seat only when no phase 1 art task is waiting for one. The overseer writes its cards when task 9 is handed off.
+The data fields of [`data-spec.md`](data-spec.md), the three sight zones, the suspicion meter, the six guard states, the order preview. It starts once the slice's task 9 has merged, since both touch the heist's markers. Its tasks take a seat only when no phase 1 art task is waiting for one. The overseer writes its cards when task 9 is handed off (handed off 1 December 09:17Z; the cards are in [`phase3-tasks.md`](phase3-tasks.md)).
 
 **Exit:** Q7 and Q8 pass; the find-it test reaches 90% (Q9).
 
@@ -662,6 +662,7 @@ The new fields are additions to one dictionary in `client/ext/src/lib.rs`. They 
 | D16 | Shading: the four-step toon ramp with ink outlines (§21.2), or soft painted shading as the owner's pictures show | **Decided by the overseer, 1 December: soft painted shading, no ink outline, on buildings, props and ground.** Whether figures keep their thin outline is decided by the overseer in task 7, on one picture with both | Figures keep the outline until then |
 | D17 | The owner's own pictures of the bar | **Answered, 1 December:** the owner sent five pictures ("Here are the images to help"). They are not committed, because this repository is public and they show another company's game. [`reference/README.md`](reference/README.md) says what they show. Nothing is copied from them | The overseer adds the pictures only if the owner says so |
 | D18 | Another route, if the hero piece falls short of the bar | **The overseer decides after the hero piece.** The routes: (a) the same sculpts, lit and rendered by an offline tool such as Blender (free; not installed here, not tried); (b) a model-generation service (it needs an account, a key and money; licence and consistency not checked); (c) models bought, or made by a human 3D artist, for the hero buildings (money; it ends "everything made in code"); (d) a lower bar. The overseer tries (a) first | Routes (b) and (c), and (d), are the owner's alone: no money is spent and the bar is not lowered without the owner's word |
+| D19 | The order of review, and work for a free seat (the lead's LEAD-OV1) | **Decided by the overseer, 1 December 10:10Z.** "Shadows and light first" orders the tasks that are ready in the same cycle; a ready task never waits for one that is not ready, so 3D1-SC1-screen is reviewed now. 3D1-GR1-ground starts on the free seat before shadows and light have merged, in its own files, and merges only after both, with its pictures rendered on that main. The audit set's four open notes are closed in task 10 | |
 
 ## 13. Risks
 

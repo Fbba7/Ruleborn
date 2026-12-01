@@ -22,6 +22,14 @@ The scoring sheet and the ratings are in [`reference/README.md`](../reference/RE
 
 ## Entries
 
+### 3D1-M1-audit-set, 2026-12-01 09:34Z: merged at 8271d911
+
+- **Main picture:** none; a tooling task (`tools/render/audit.py` and its day 0 set in `docs/art/3d-quality/audit/day0/`), so no blind comparison and no score.
+- **Blind comparison:** not applicable. Day 0 was rendered at main 3bc56915; main changed only docs between that render and the merge.
+- **Score:** not applicable. The verifier passed it: all four points of M69 fixed, owners diff clean.
+- **Still missing (not blocking):** `main_hash` falls back to HEAD and labels it "main"; the Q3_TOL comment's wording; `--only` with an unknown name raises a KeyError instead of a clear message; `tools/render/test_audit.py` is not in `tools/check_all.sh`.
+- **Checks:** `bash tools/run_checks.sh` passed at 4a25bda8 (the verifier's run and M1's pre-check) and on the merge candidate 8271d911 (All checks passed, 09:32Z).
+
 ### 3D1-LL1-shadows, 2026-12-01 08:07Z: sent back
 
 - **Main picture:** before `docs/art/3d-quality/audit/shadows/r0-main/sneak.jpg`, after `docs/art/3d-quality/audit/shadows/r6-soft/sneak.jpg` (branch `claude/3d-light` at 0573b328; the audit set had not merged, so the shots in `client/tests/shots/`).
