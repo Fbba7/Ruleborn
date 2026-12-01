@@ -189,8 +189,15 @@ func meadow() -> ArrayMesh:
 	var off: Array[PackedFloat32Array] = []
 	var rings := RINGS if not light else 8
 	var spokes := _spokes()
+	var half := Vector2(size) / 2.0
+	var rock: Color = palette.get("rock", dk)
+	var soil: Color = palette.get("soil", dk)
 	for i in rings + 1:
-		var f := 1.0 - pow(1.0 - float(i) / rings, 1.7)
+		# The centre, one ring just inside the grid's edge (the grid's own
+		# ground hides the rest), then the rings spread over the band past
+		# the grid, closer toward the rim, so the terraces have form.
+		var t := clampf(float(i - 1) / (rings - 1), 0.0, 1.0)
+		var f := 1.0 - pow(1.0 - t, 1.35)
 		var row := PackedVector3Array()
 		var nrow := PackedVector3Array()
 		var crow := PackedColorArray()
@@ -198,7 +205,9 @@ func meadow() -> ArrayMesh:
 		for j in spokes:
 			var a := TAU * j / spokes
 			var e := edge(a)
-			var r := f * e
+			var g := minf(half.x / maxf(absf(cos(a)), 0.001), half.y / maxf(absf(sin(a)), 0.001))
+			g = minf(g - 0.3, e - 1.0)
+			var r := 0.0 if i == 0 else g + f * (e - g)
 			var x := cos(a) * r
 			var z := sin(a) * r
 			var h := height(x, z)
@@ -218,6 +227,12 @@ func meadow() -> ArrayMesh:
 			if kind == "tidehold":
 				# A beach of sand round the rim (:889).
 				c = c.lerp(Color("#E8D9B0"), smoothstep(e - 1.9, e - 1.2, r) * 0.85)
+			# The shore shelf round the rim, worn pale with pebbles; the
+			# terraces' risers show their earth.
+			var shore := smoothstep(e - SHORE - 0.45, e - SHORE - 0.05, r)
+			c = c.lerp(hsl(rock, 0.0, -0.08, 0.16).lerp(gc, 0.35), shore * (0.55 + 0.25 * nn))
+			var steep := 1.0 - smoothstep(0.82, 0.97, nrow[j].y)
+			c = c.lerp(soil.lerp(dk, 0.3), steep * 0.7)
 			c = c.lerp(dk, smoothstep(e - 0.7, e, r) * 0.45)
 			# Next to the grid, the grid ground's own colour (KitGround paints
 			# the grass `grass`), so the meadow runs on under the tiles.
