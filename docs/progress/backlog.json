@@ -2,8 +2,8 @@
   "_comment": "The live backlog (docs/guides/agent-protocol.md, 'The task format'); the lead writes it on main. Since 25 November 2026 the product tasks are the 3D quality wave (docs/art/3d-quality/plan.md, section 6 'Phases' and section 7 'Tracks'), started by the owner (CLAUDE.md order 1). Models and efforts follow CLAUDE.md order 7: each task names its model and effort; every task is reviewed by a verifier on Opus 5.5 at effort high before it merges. Tasks of the UI wave are kept below as history. Owner tasks (assigned_to 'owner') are never claimed by an agent.",
   "wave": "3D quality wave",
   "phase": 1,
-  "updated_at": "2026-12-01T06:40:00Z",
-  "updated_by": "lead (cycle 227)",
+  "updated_at": "2026-12-01T07:25:00Z",
+  "updated_by": "lead (cycle 229)",
   "stop_at": "2026-12-08T21:00:00Z",
   "lease_hours": 3,
   "status_every_minutes": 45,
@@ -609,17 +609,23 @@
       "estimate_h": 10,
       "tier": 2,
       "critical": true,
-      "state": "open",
-      "claim": null,
+      "state": "ready",
+      "claim": {
+        "agent": "LL1",
+        "branch": "claude/3d-light",
+        "claimed_at": "2026-12-01T02:20:00Z",
+        "seen_at": "2026-12-01T06:41:37Z",
+        "lease_until": null
+      },
       "prior_branch": null,
       "prior_sha": null,
-      "ready_sha": null,
+      "ready_sha": "0573b328f2446a955d75342c9f0bf5ab32a7321e",
       "merged_sha": null,
       "exceptions": [
         "client/tests/run.gd",
         "client/world/creature_model.gd"
       ],
-      "updated_at": "2026-12-01T03:35:00Z",
+      "updated_at": "2026-12-01T07:25:00Z",
       "updated_by": "lead"
     },
     {
@@ -1568,6 +1574,13 @@
       "text": "From the lead, cycle 225 (overseer's OV-R2, the plan's fourth adjustment): look_paint.gd and look_flora.gd are now the ground's (3D1-GR1-ground), out of the look_*.gd of 3D1-LL1-light and 3D1-LL1-life; if the colour fix needs one before GR1 starts, ask the lead in your status file and it is lent for that task. 3D1-LL1-life also holds fx_*.gd and law_fx*.gd (smoke from chimneys, flames in braziers and forges, lit windows). The lead reviews shadows and light before any other ready task. The audit set has not merged yet (sent back for a README fix): keep using the shots in client/tests/shots/ for before and after and say which. Ack this in your status file.",
       "sent_at": "2026-12-01T03:45:00Z",
       "ack_by": "2026-12-01T09:00:00Z"
+    },
+    {
+      "id": "M72",
+      "to": "SC1",
+      "text": "From the lead, cycle 229: client/tests/run.gd is at gdlint's 1000-line limit, and three tasks change it (3D1-LL1-shadows, 3D1-WM1-hero-piece, yours). When you bring main in before your merge, keep the file at 1000 lines or fewer: WM1's pattern (WM1-R3) is to swap one existing line for your suite's and have your suite's run() call the suite it displaced. Add no new line. Ack this in your status file.",
+      "sent_at": "2026-12-01T07:25:00Z",
+      "ack_by": "2026-12-01T10:30:00Z"
     }
   ],
   "phase_3_closed": {
