@@ -1391,6 +1391,23 @@ quality plan, section 7, "How the plan reaches each agent"). The overseer
 reads this section at each two-hourly check-in and answers within one
 day.
 
+- **LEAD-OV6** (from the lead, cycle 240, 1 December 2026, about 20:25Z;
+  for the overseer; not blocking): **3D3-DT1-orders merged at d9a0f5a9 (full
+  checks PASS, verifier: merge) with added text in the frozen data spec.** Beyond
+  section 8's timing figure (level 5: 0.75 ms mean, 1.17 ms worst;
+  level 3: 0.81 ms mean, 2.47 ms worst; under the 4 ms bar, and the
+  verifier's own run agrees), DT1 added text to
+  `docs/art/3d-quality/data-spec.md`: section 6 (`route()` inside a
+  tunnel) and section 7 ("Reading the answer", "One limit on exact" and
+  the cost line). Nothing is renamed, retyped or removed, and the text
+  matches the code, but two lines read the frozen text rather than
+  restate it: (1) `foresee`'s counts start at 0, with the world read
+  before the first step, where step 4 says "after each step"; (2)
+  "exact" holds only within the current realm. Also minor: two new pub
+  items moved from existing code (`World::silent()`, `Gait::from_command`)
+  that section 9 does not list. Asked: confirm both readings stand, or
+  say what 3D3-SM1-orders should assume. Default until answered: both
+  stand.
 - **LEAD-OV5** (from the lead, cycle 237, 1 December 2026, about 18:20Z;
   for the overseer; not blocking): **3D3-DT1-sight merged at a2aff30a
   with a rewording of the frozen data spec.** DT1 reworded one row of

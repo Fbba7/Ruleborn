@@ -1,23 +1,83 @@
 # DT1 data track: progress
 
-- Status: Ready: 3D3-DT1-sight, ready_sha `015fac3c` (full checks pass,
-  2026-12-01T16:48Z); waiting for the lead's verifier.
-- Progress: 0 of 2 phase 3 tasks merged (3D3-DT1-sight, then
-  3D3-DT1-orders); phase 0's 3D0-DT1-data-spec is merged.
-- Done: the sim's zone helper, `sight_zones`, `cover_tiles` and
-  `Guard::heard()`; the extension's `zones()`, `cover()` and `heard`; the
-  timing in the spec's section 8.
-- Next: the lead's verifier; then 3D3-DT1-orders, in a later session.
+- Status: In progress: 3D3-DT1-orders (claimed 2026-12-01T18:25Z, branch
+  `claude/3d-sight`). The code, the tests, the timing and the spec are
+  done; the review and the pre-check are next.
+- Progress: 1 of 2 phase 3 data tasks handed off (3D3-DT1-sight, waiting
+  for the lead's verifier); 3D3-DT1-orders in progress.
+- Done: the sim's `sound_reach`, `silent` and `route_for`, called by
+  `phase_noise` and `MoveTo`; the extension's `noise()`, `route()` and
+  `foresee()`; the 300-tick timing in the spec's section 8.
+- Next: review, the pre-check, the handoff.
 - Blocked by: none.
 - Owner decision needed: none.
 
 | Deliverable | Weight (h) | Status | Evidence |
 |---|---:|---|---|
-| Sim: zone helper, `sight_zones`, `cover_tiles`, `Guard::heard()`, tests | 2.0 | done | `602ac5c5`; 366 sim tests pass, goldens unchanged |
-| Extension: `zones()`, `cover()`, `heard`; byte-for-byte test reads them | 1.0 | done | `bbd9c254`; 7 tests pass, golden 697 bytes unchanged |
-| `zones()` timed on the pilot realm's largest island; spec section 8 | 0.5 | done | `bbbd1f72`; 15.8 µs mean, 30.1 µs worst |
+| Sim: `sound_reach`, `silent`, `route_for`; `phase_noise` and `MoveTo` call them; tests | 3.0 | done | `55aa7d38`; 369 sim tests pass, goldens unchanged |
+| Extension: `noise()`, `route()`, `foresee()`; tests (1,000 calls, foresight equals the real run, no wall pass) | 3.5 | done | `120d0ac3`; 13 ext tests pass, golden 697 bytes unchanged |
+| `foresee()` timed at 300 ticks on the largest island; spec sections 7 and 8 | 1.5 | done | `3f8f3dd8`; under 1 ms mean, 2.47 ms worst (under 4 ms) |
 
 ## Handoff
+
+- 3D3-DT1-orders claimed 2026-12-01T18:25Z on `claude/3d-sight`, from main
+  `d52ec289` (3D3-DT1-sight's work included).
+- **The sim moves** (`sim/src/lib.rs`), moved out unchanged:
+  - `World::silent(gait)`: Wild hunt's skip of a running footstep.
+    `phase_noise` checks it first and `continue`s, as before.
+  - `World::sound_reach(tile, sound)`: steps 2 to 5 of the spec's
+    section 6 (surface, `NoiseRadius`, the alarm's extra, the chords).
+    `phase_noise` calls it.
+  - `World::route_for(ri, to) -> (route, crossed_wall)`: the route choice
+    of `MoveTo` (tunnel mouth, `find_over_wall` with a wall pass,
+    `find_through`). It takes `&self`; `MoveTo` calls it and then spends
+    the pass itself (`wall_pass &= !used`).
+  - `Gait::from_command` is pub, for `noise()`'s gait argument.
+- **The extension** (`client/ext/src/lib.rs`): plain-type helpers
+  `noise_view`, `route_tiles` and `foreseen`, and the `#[func]`s `noise`,
+  `route` and `foresee` over them. Coordinates are whole tiles. `foresee`
+  clones `w()`, gives the `MoveTo` at the tile's centre on the copy, and
+  reads it before the first step and after each, up to 300 ticks or the
+  clock, stopping once all three answers are known.
+- **The tests.** Sim (`sim/src/tests.rs`): `sound_reach` and `silent`
+  foretell what the guards then hear; `route_for` spends no wall pass;
+  `route_for` is the route every `MoveTo` takes. Extension
+  (`client/ext/src/tests.rs`): 1,000 `foresee` calls leave the replay's
+  bytes, checksum, log and tick unchanged, and the heist then plays out
+  byte for byte as one never asked; `foresee` equals what the replay's own
+  `give` and `step` then do, over 45 orders (several seen, arrived and
+  heard); `route()` equals the route the order sets; no preview spends a
+  wall pass; `noise()` equals the noise phase's field on every tile and
+  gait, and Wild hunt silences a run. A mutation (reading the copy one
+  tick late) fails the foresight test.
+- **The spec.** Section 7 spells out how `foresee()` is read (additive):
+  tiles, k from 0, guards in index order, `heard()` naming the nearest
+  sound, -1 for what is not there, the current realm only. Section 8 holds
+  the timing.
+- **Timing** (release profile, as the client builds; 1,680 calls an
+  island level at the 300-tick cap, best of 3): level 5 (196 tiles)
+  0.75 ms mean, 1.17 ms worst; level 3 (144 tiles) 0.81 ms mean, 2.47 ms
+  worst. Under the card's 4 ms, so no request in `requests.md`.
+- **`sim/systems.json`** gains the three sim tests' names (DT1-R3).
+- **At merge:** `sim/status.json` predates the three new sim tests;
+  `python3 sim/status.py` on main records them, as cycle 237 did for the
+  sight tests (outside this task's files, so not committed here).
+- **Review** (a fresh reviewer, d52ec289..3f8f3dd8): no critical or
+  important finding; ready. Of its eight minors, fixed:
+  - `phase_noise`'s doc comment had ended up on `silent`: moved back.
+  - `foresee` now refuses what the replay's own `give` refuses (before
+    the landing across a universe; no room left in the replay), through
+    a plain `foresight` method; a test that fails without each guard.
+  - The sim test gains the downed crew member it named.
+  - The foresight test also checks that the guard named really sees on
+    the next tick (`Guard::saw`), not only the same reading.
+  - Spec: `route()` inside a tunnel, the masking of `heard_tick` by a crew
+    member on the same tile, `load`ed replays, the universe limit stated
+    as a limit on "exact", and section 7 citing the worst time (2.47 ms).
+  - Not taken: committing the benchmark (section 8's earlier timings are
+    uncommitted too); the compile-time wall-pass tests stay as guards.
+
+## 3D3-DT1-sight history (handed off, ready_sha `015fac3c`)
 
 - **Last verified commit: `015fac3c`** (pre-check green, the ready_sha).
   Later commits change only `docs/progress/`. `owners.py diff` names one
@@ -70,7 +130,6 @@
   at worst; `cover()` takes 1.0 µs. The GDScript boundary is not included.
 
 ## Phase 0 history (3D0-DT1-data-spec, merged)
-
 
 - Last verified commit: `1657b290` (pre-check green, 2026-11-25T20:30Z;
   the ready_sha). Main's cycle 201 bookkeeping (only `docs/progress/`) is
@@ -149,6 +208,10 @@
 
 ## Requests
 
+- **DT1-R3** (to the lead, not blocking; granted in cycle 238): `sim/systems.json` gains the
+  three new sim tests' names, which `sim/status.py` requires; it is
+  outside 3D3-DT1-orders' files. Default: the lead adds
+  `sim/systems.json` to the task's `exceptions` at merge, as for DT1-R2.
 - **DT1-R2** (to the lead, not blocking): `sim/systems.json` gains the
   four new tests' names (four lines), which `sim/status.py` requires;
   it is outside 3D3-DT1-sight's files and no live task holds it. Default:

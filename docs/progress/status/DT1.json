@@ -3,37 +3,32 @@
   "role": "data track",
   "branch": "claude/3d-sight",
   "model": "Opus 5.5, effort high",
-  "agent_state": "waiting",
-  "task_id": "3D3-DT1-sight",
-  "task_state": "ready",
-  "claimed_at": "2026-12-01T15:55:00Z",
-  "lease_until": "2026-12-01T18:55:00Z",
-  "updated_at": "2026-12-01T16:55:00Z",
-  "expected_next_update_by": null,
+  "agent_state": "active",
+  "task_id": "3D3-DT1-orders",
+  "task_state": "in_progress",
+  "claimed_at": "2026-12-01T18:25:00Z",
+  "lease_until": "2026-12-01T21:25:00Z",
+  "updated_at": "2026-12-01T18:44:00Z",
+  "expected_next_update_by": "2026-12-01T19:29:00Z",
   "long_run": null,
   "progress_marker": {
-    "last_green_sha": "015fac3c34c02c627b11438639c9a1c5e6fcf106",
-    "next_step": "the lead's verifier reviews 3D3-DT1-sight; then 3D3-DT1-orders"
+    "last_green_sha": "120d0ac3",
+    "next_step": "extension's noise(), route(), foresee() done with 6 tests (13 ext tests pass, golden 697 bytes unchanged); next the 300-tick timing of foresee for section 8, then review and the pre-check"
   },
-  "precheck": {
-    "sha": "015fac3c34c02c627b11438639c9a1c5e6fcf106",
-    "state": "PASS",
-    "exit": 0,
-    "finished_at": "2026-12-01T16:48:43Z",
-    "summary": "All checks passed."
-  },
+  "precheck": null,
   "gate_request": null,
-  "ready_sha": "015fac3c34c02c627b11438639c9a1c5e6fcf106",
+  "ready_sha": null,
   "stop_at": "2026-12-02T21:00:00Z",
   "acks": [],
   "requests": [
     {
-      "id": "DT1-R2",
+      "id": "DT1-R3",
       "to": "lead",
       "blocking": false,
-      "text": "sim/systems.json gains the four new tests' names, which sim/status.py requires; it is outside the task's files and no live task holds it.",
-      "default": "the lead adds sim/systems.json to 3D3-DT1-sight's exceptions at merge"
+      "text": "sim/systems.json gains the three new sim tests' names (two under Crew control, one under Noise), which sim/status.py requires; it is outside 3D3-DT1-orders' files. Default: the lead adds sim/systems.json to the task's exceptions at merge, as for DT1-R2."
     }
   ],
-  "answers": []
+  "answers": [],
+  "last_green_sha": "3f8f3dd8",
+  "next_step": "Code review (running), then merge main, the pre-check and the handoff."
 }
