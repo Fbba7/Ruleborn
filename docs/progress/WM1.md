@@ -32,7 +32,7 @@
   occlusion and a cool sky lift).
 - **The game adds the sun softly.** `client/world/world_model.gdshader`
   uses a wrapped light, with no outline (D16).
-- **Its ground piece** (`client/world/world_ground.gdshader`) is one quad
+- **Its ground piece** (`client/world/world_model_ground.gdshader`) is one quad
   multiplied onto the ground. It carries a contact patch, a worn patch
   and a soft thrown shadow that falls away from the sun of the hour. No
   shadow map is used (D4).

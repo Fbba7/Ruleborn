@@ -14,7 +14,7 @@ class_name WorldModel
 ## and any lower level).
 
 const SHADER := preload("res://world/world_model.gdshader")
-const GROUND := preload("res://world/world_ground.gdshader")
+const GROUND := preload("res://world/world_model_ground.gdshader")
 const DIR := "res://art/world/"
 ## The paint was painted in the heart realm's colours: the tint's reference.
 const PAINTED_REALM := "heart"
