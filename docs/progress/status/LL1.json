@@ -6,15 +6,15 @@
   "effort": "medium",
   "agent_state": "active",
   "task_id": "3D1-LL1-shadows",
-  "task_state": "claimed",
+  "task_state": "working",
   "claimed_at": "2026-12-01T02:25:00Z",
-  "lease_until": "2026-12-01T05:25:00Z",
-  "updated_at": "2026-12-01T02:25:00Z",
-  "expected_next_update_by": "2026-12-01T03:10:00Z",
+  "lease_until": "2026-12-01T05:33:33Z",
+  "updated_at": "2026-12-01T02:33:33Z",
+  "expected_next_update_by": "2026-12-01T03:18:33Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": null,
-    "next_step": "Find why the sun's shadows do not show, from a bare scene"
+    "next_step": "Causes found (orthogonal mode, max distance 48 vs a 74 m perspective camera, normal bias lifting the ground out of the shadow); tuning bias, then test and audit rounds"
   },
   "precheck": null,
   "gate_request": null,
