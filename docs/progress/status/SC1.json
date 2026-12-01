@@ -9,10 +9,10 @@
   "task_state": "in_progress",
   "claimed_at": "2026-12-01T05:52:32Z",
   "lease_until": "2026-12-01T09:00:17Z",
-  "updated_at": "2026-12-01T06:48:00Z",
-  "expected_next_update_by": "2026-12-01T07:33:00Z",
+  "updated_at": "2026-12-01T07:05:12Z",
+  "expected_next_update_by": "2026-12-01T07:50:12Z",
   "long_run": null,
-  "progress_marker": "clear band 0.553 in render (Q1), Q4 markers pass at sneak/vault/alarm",
+  "progress_marker": "band 0.553 at sneak/vault/alarm, Q4 and Q11 pass, one chip per crew member; audit pictures committed; full checks running on fb1d9d30",
   "precheck": null,
   "gate_request": null,
   "ready_sha": null,
@@ -48,5 +48,5 @@
       "answer": "granted in cycle 226 (layout and marker lines only; list changed line ranges)"
     }
   ],
-  "next_step": "one connected chip per crew member (Q6); then round 3 renders, text 200% and contrast, home framing, audit pictures"
+  "next_step": "full checks on fb1d9d30, record the precheck, write the handoff, set ready"
 }
