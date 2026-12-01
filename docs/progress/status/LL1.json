@@ -9,12 +9,12 @@
   "task_state": "working",
   "claimed_at": "2026-12-01T17:40:10Z",
   "lease_until": "2026-12-01T20:40:10Z",
-  "updated_at": "2026-12-01T18:37:17Z",
-  "expected_next_update_by": "2026-12-01T19:22:17Z",
+  "updated_at": "2026-12-01T18:43:06Z",
+  "expected_next_update_by": "2026-12-01T19:28:06Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "4e5a3cfe58be7179a7cf30142d4117188b3a2495",
-    "next_step": "Resync 3: round 4 rendered on 35b4016b (worst Q3 rise +0.023 against main, heist_dusk guard; only improvements flagged; Emberreach 19 and dusk shadows tinted and soft; home patches legible); next the blind picks, README, checks, review and hand-off"
+    "next_step": "Resync 3: round 4 (35b4016b) kept; blind picks done (after six of six; home crop clear, full frame slight); README and handoff written; next the client tests, code review, full checks and hand-off"
   },
   "precheck": {
     "sha": "4e5a3cfe58be7179a7cf30142d4117188b3a2495",
@@ -132,5 +132,5 @@
   ],
   "answers": [],
   "notes": "Third resync of 3D1-LL1-shadows on Opus 5.5 at effort high (order 7, a resync), after the verifier's send-back of 1 December 2026, 17:36Z. The branch contains main 3661f17a (merge a7dc4b4b).",
-  "next_step": "Resync 3: round 4 rendered on 35b4016b (worst Q3 rise +0.023 against main, heist_dusk guard; only improvements flagged; Emberreach 19 and dusk shadows tinted and soft; home patches legible); next the blind picks, README, checks, review and hand-off"
+  "next_step": "Resync 3: round 4 (35b4016b) kept; blind picks done (after six of six; home crop clear, full frame slight); README and handoff written; next the client tests, code review, full checks and hand-off"
 }
