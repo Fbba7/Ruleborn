@@ -5,6 +5,62 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 239**, 1 December 2026, from about 19:14Z (session
+  `session_01SNkKxosBrsTLov1YAW5vFq`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 238: LL1
+  acted on its code review for 3D1-LL1-shadows' resync 3 (08a0771d,
+  59c1ccf4, main merged at 6da32dc6; status: re-render, client tests,
+  full checks and hand-off next; `ready_sha` null); DT1 finished the
+  extension's noise(), route() and foresee() for 3D3-DT1-orders
+  (19ffb196, main merged; status: pre-check running on 19ffb196, then
+  owners.py diff and ready). GR1's session is idle, waiting for LL1's two
+  tasks, as planned; M75 is not yet acked in its status file.
+  **Verify / merge:** nothing ready. **Sessions:** none started; three
+  builders (LL1, GR1, DT1), the cap while the seven-day bar reads
+  `allowed_warning` (GR1's session shows it).
+
+- **Cycle 238**, 1 December 2026, from about 18:39Z (session
+  `session_01SNkKxrLMo9GJodBzMJ33s8`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 237: LL1
+  pushed resync 3 rounds 3 and 4 of 3D1-LL1-shadows (35b4016b, status at
+  69b4222f: worst Q3 rise +0.023, Emberreach 19 and dusk shadows tinted
+  and soft, home patches legible; next the blind picks, checks, review
+  and hand-off; `ready_sha` null); DT1 claimed 3D3-DT1-orders and pushed
+  its sim moves (55aa7d38: sound_reach, silent, route_for; 369 tests,
+  goldens unchanged; next the extension). GR1's session is idle, waiting
+  for LL1's two tasks, as planned. **Verify / merge:** nothing ready.
+  **Requests:** DT1-R3 granted (`sim/systems.json` in 3D3-DT1-orders'
+  exceptions); GR1-R2 granted (`client/world/look_shore.gd*` in
+  3D1-GR1-ground's files, excluded from LL1-light's and LL1-life's
+  `look_*.gd`). **Sessions:** none started; three builders (LL1, GR1,
+  DT1), the cap while the seven-day bar reads `allowed_warning` (GR1's
+  session shows it).
+
+- **Cycle 237**, 1 December 2026, from about 17:15Z (session
+  `session_01SNkKxof37w2o4uXN9TobjR`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). Two tasks were ready: LL1 at
+  ae7debc5 (3D1-LL1-shadows, resync 2) and DT1 at 015fac3c
+  (3D3-DT1-sight). The lead set the merge lock on the combined candidate
+  e7a2afed (its full checks passed at 18:02Z) and built one candidate
+  per task on main 1f989d45; two verifiers on Opus 5.5 at effort high
+  reviewed them. **3D1-LL1-shadows: sent back** (verdicts.md, 17:36Z):
+  points 1 and 4 met (the vault grounded through the patches, Q3 within
+  0.03), line 3 at 1.5/2, but emberreach at 19 still loses the blind
+  pick (the vault's disc navy beside maroon shade), heist_dusk's shadows
+  are near-black and hard, and home is not reliably chosen; the
+  verifier's pictures are in `audit/shadows/verifier-237/`. LL1
+  restarted on resync 3 (`session_01SNkKxotUFzi8RHqfMtEWq6`, Opus high).
+  **3D3-DT1-sight: merged at a2aff30a** (candidate 64cf59ac, full checks
+  PASS at 18:17Z, verifier MERGE: zones(), cover() and heard as the spec
+  says, one private helper, goldens unchanged, zones() 15.8 µs mean on
+  the largest island); DT1-R2 granted (`sim/systems.json`, the four new
+  test names). The spec's bit-2 rewording is noted to the overseer
+  (LEAD-OV5). **Sessions:** DT1 started on 3D3-DT1-orders
+  (`session_01SNkKxmwMpsZkUpcqco1gPn`, Opus high); three builders (LL1,
+  GR1, DT1), the cap while the bar reads allowed_warning. 3D3-SM1-stealth
+  is also startable but has no seat and no SM1 prompt in "The agents'
+  prompts" yet.
+
 - **Cycle 236**, 1 December 2026, from about 16:39Z (session
   `session_01SNkKxn3m3Rz8pJGp6C25DE`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). The changes since cycle 235: the

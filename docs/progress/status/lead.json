@@ -1,8 +1,8 @@
 {
   "agent": "lead",
-  "updated_at": "2026-12-01T19:41:19Z",
-  "expected_next_update_by": "2026-12-01T22:20:00Z",
-  "cycle": 239,
+  "updated_at": "2026-12-01T21:16:06Z",
+  "expected_next_update_by": "2026-12-02T00:16:06Z",
+  "cycle": 242,
   "merging": null,
   "last_merged": "3D3-DT1-orders at d9a0f5a9 (cycle 240)",
   "acks": [
@@ -51,7 +51,7 @@
     "OV-R5"
   ],
   "alerts": [
-    "Phase 1 of the 3D quality plan runs (order 9; plan fourth adjustment, OV-R2 done in cycle 225; D19; D18 the route spreads, LEAD-OV2 answered). Builders: LL1 (shadows resync 3 after the cycle 237 send-back, Opus high), GR1 (ground, Opus medium), DT1 (3D3-DT1-orders, Opus high, started cycle 237; 3D3-DT1-sight merged at a2aff30a). 3D1-WM1-hero-piece merged at cec2fbe6 (cycle 231); 3D1-SC1-screen merged at ecdaf351 (cycle 233); WM1-buildings and KT1-props open as seats come free, with the route conditions in their done-when. The card in docs/art/3d-quality/phase1-tasks.md wins over seeded text. Every art review gets a verdicts.md entry; the lead notes the overseer in requests.md at OV-R2's events.",
+    "Phase 1 of the 3D quality plan runs (order 9; plan fourth adjustment, OV-R2 done in cycle 225; D19; D18 the route spreads, LEAD-OV2 answered). Builders: LL1 (shadows resync 4 after the cycle 241 send-back, Opus high), GR1 (ground, Opus medium), SM1 (3D3-SM1-stealth, Opus medium, started cycle 240). 3D3-DT1-orders merged at d9a0f5a9 (cycle 240); 3D3-DT1-sight at a2aff30a; 3D1-WM1-hero-piece at cec2fbe6; 3D1-SC1-screen at ecdaf351. WM1-buildings and KT1-props open as seats come free, with the route conditions in their done-when. The card in docs/art/3d-quality/phase1-tasks.md wins over seeded text. Every art review gets a verdicts.md entry; the lead notes the overseer in requests.md at OV-R2's events.",
     "Restarted by the owner on 30 November 2026 (\"You can continue\"; CLAUDE.md order 1): phase 0 of the 3D quality plan, models by order 7, Superpowers skills by order 8, cap four (three while the seven-day bar reads allowed_warning). The launcher (trig_01NksvDVV7iRJi4zrU7Uf7Te, trig_0155PATecuM4Cm5NGsEsbkX1) and watchdog (trig_01RTRucUN1KoyRtkdMc3BAfH) start the cycles.",
     "Restarted by the owner on 25 November 2026 on the 3D quality plan (CLAUDE.md orders 1 and 7): phase 0 runs. Models by order 7 (Sonnet 5.5 medium for simple tasks, Opus 5.5 medium for complex, Opus 5.5 high for the hardest and for every verifier). Cap three while the seven-day bar reads allowed_warning (order 3). The launcher (trig_01NksvDVV7iRJi4zrU7Uf7Te, trig_0155PATecuM4Cm5NGsEsbkX1) and watchdog (trig_01RTRucUN1KoyRtkdMc3BAfH) are enabled.",
     "Restarted by the owner on 23 November 2026 (\"Continue, first the bugs then the UI\"; CLAUDE.md order 1): bugs first (the open FX tasks), then the UI (P3-S3-settings-4, P4-S1-heist-vault, P4-S2-home-purse, BT). Opus 5.5 at effort high, cap four builders. The working launcher (trig_01NksvDVV7iRJi4zrU7Uf7Te, trig_0155PATecuM4Cm5NGsEsbkX1) and watchdog (trig_01RTRucUN1KoyRtkdMc3BAfH) are re-enabled; every retired scheduled task stays disabled.",
@@ -62,9 +62,9 @@
     "Owner's order of 10 November 2026, 08:28Z: \"Deploy and then stop cleanly\" (CLAUDE.md order 1). The launcher trig_01ChLd51gPMwzsKrXifYfkYj (08:30Z) and the watchdog trig_016aHfeAQkYXB6Z5X361irkE are disabled by the overseer and stay disabled; never re-enable them. One final lead cycle (cycle 50), started by the overseer by hand, merges what is ready; after it the program is stopped.",
     "Restarted by the owner on 9 November 2026, on Fable 5.2 only (CLAUDE.md orders 1 and 4). Launcher trig_01ChLd51gPMwzsKrXifYfkYj and watchdog trig_016aHfeAQkYXB6Z5X361irkE, created at 21:32Z after the restart was on main. The pair created at 20:55Z (trig_015MfKt65r6dHc7ozcWK9gRj, trig_01TrtGdoG6u7tDQe4Yn6BLpF) started no cycle and is disabled, like the older ones; never re-enable any of them (lead.md)."
   ],
-  "next_step": "Phase 1 runs (read plan sections 6 and 12 each cycle). D22: the slice exit is not declared while the owner's latest whole-screen score is below 14. D21 (OV-R5): the slice is judged on the whole heist_play picture, at least 16 of 20 with no line at 0, scored blind; when it falls short name the lines and send their layers back. OV-R4: the verifier scores the vault 20 of 20 in WM1-buildings. Check the M75 ack in GR1's status file (LL1 acked M74). Review 3D3-DT1-orders when DT1's status reads ready with a ready_sha (its pre-check ran on 19ffb196; DT1-R3: sim/systems.json in its exceptions at merge). Review 3D1-LL1-shadows when LL1's status reads ready with a new ready_sha (resync 3: the three blocking points of the verdicts.md entry of 17:36Z: emberreach-19 disc tint, heist_dusk shadow tint and softness, home chosen on full picture and crop). Builders: LL1 on 3D1-LL1-shadows' resync 3 (session_01SNkKxotUFzi8RHqfMtEWq6, Opus high); GR1 on 3D1-GR1-ground (session_01SNkKxnxYJcEde7r7hCoTYv, Opus medium; exception world_model_tests.gd one line, GR1-R1; merges only after LL1-shadows and LL1-light); DT1 on 3D3-DT1-orders (session_01SNkKxmwMpsZkUpcqco1gPn, Opus high, branch claude/3d-sight; DT1-R3 granted: sim/systems.json in its exceptions). GR1-R2 granted: client/world/look_shore.gd* is 3D1-GR1-ground's. 3D3-SM1-stealth is startable (deps merged) but needs a seat and an SM1 prompt in lead.md 'The agents' prompts' (write it from phase3-tasks.md before starting SM1; Opus 5.5 medium, marker task with blind comparison). LEAD-OV5 asks the overseer to confirm DT1's data-spec bit-2 rewording. Review a ready task when it is ready (D19); LL1-shadows and LL1-light first if both are ready. A verifier builds the candidate on current main and re-runs the full checks there; before run_checks.sh, run npm ci in tools/art if tools/art/node_modules is missing (else the export test fails). When LL1's tasks merge, start 3D1-WM1-buildings (its launch prompt carries D20, OV-R3: the vault about 1.6 times its size, the largest building), then 3D1-KT1-props, then 3D1-AC1-actors, as seats come free; a phase 3 task never takes a seat a phase 1 art task waits for. Art tasks: verifier on Opus high reads reference/README.md and plan sections 4 and 8, scores without the builder's score; merge only on blind gain 'clear' or 'large', no picture worse; record each review in verdicts.md. Exceptions at merge: LL1-shadows (run.gd, creature_model.gd line), LL1-light (world_view.gd sun-side lines, LL1-R4), GR1-ground (world_model_tests.gd one line). After LL1-shadows merges, the phone-trial commit under Owner steps (OV-R2 item 10). Overseer notes in requests.md when: WM1-buildings' first building has pictures; M1-slice is handed off; SM1-stealth is handed off; no task can start; a card misfits.",
+  "next_step": "Phase 1 runs (read plan sections 6 and 12 each cycle). D22: the slice exit is not declared while the owner's latest whole-screen score is below 14. D21 (OV-R5): the slice is judged on the whole heist_play picture, at least 16 of 20 with no line at 0, scored blind; when it falls short name the lines and send their layers back. OV-R4: the verifier scores the vault 20 of 20 in WM1-buildings. Check the M75 ack in GR1's status file (LL1 acked M74). Review 3D1-LL1-shadows when LL1's status reads ready with a new ready_sha (resync 4: the three blocking points of the verdicts.md entry of 21:05Z: emberreach-19 vault crop patches tighter and shaped to casters, verdant-23 night shadows eased, heist_dusk g0 Q3 back within 0.03; the verifier also blind-checks every realm and hour, no picture worse). Review 3D3-SM1-stealth when SM1's status reads ready with a ready_sha: blind before-and-after comparison (gain clear or large), line 9 of the scoring sheet, a verdicts.md entry, an overseer note in requests.md at its hand-off; its hook lines (SM1-R1: client/world/world_view.gd lines 182 and 691, client/tests/run.gd line 618; overlay_hud.gd untouched) are lead exceptions at the merge. 3D3-SM1-orders follows on SM1's seat (its dep 3D3-DT1-orders is merged). Builders: LL1 on 3D1-LL1-shadows' resync 4 (session_01SNkKxn55AxBt8AYT8op2c2, Opus high); GR1 on 3D1-GR1-ground (session_01SNkKxnxYJcEde7r7hCoTYv, Opus medium; exception world_model_tests.gd one line, GR1-R1; merges only after LL1-shadows and LL1-light); SM1 on 3D3-SM1-stealth (session_01SNkKxoK4pZ5NcUrnCEqW91, Opus medium, branch claude/3d-stealth-markers). DT1 has no task left (session_01SNkKxmwMpsZkUpcqco1gPn idle). GR1-R2 granted: client/world/look_shore.gd* is 3D1-GR1-ground's. LEAD-OV5 (DT1's data-spec bit-2 rewording) and LEAD-OV6 (DT1-orders' added spec text and two new pub items) wait on the overseer; the default is that both stand. Review a ready task when it is ready (D19); LL1-shadows and LL1-light first if both are ready. A verifier builds the candidate on current main and re-runs the full checks there; in a fresh container run bash client/build.sh once (outside the sandbox: it writes /root/.cache/ruleborn) and npm ci in tools/art before run_checks.sh. When LL1's tasks merge, start 3D1-WM1-buildings (its launch prompt carries D20, OV-R3: the vault about 1.6 times its size, the largest building), then 3D1-KT1-props, then 3D1-AC1-actors, as seats come free; a phase 3 task never takes a seat a phase 1 art task waits for. Art tasks: verifier on Opus high reads reference/README.md and plan sections 4 and 8, scores without the builder's score; merge only on blind gain 'clear' or 'large', no picture worse; record each review in verdicts.md. Exceptions at merge: LL1-shadows (run.gd, creature_model.gd line), LL1-light (world_view.gd sun-side lines, LL1-R4), GR1-ground (world_model_tests.gd one line), SM1-stealth (its hook lines). After LL1-shadows merges, the phone-trial commit under Owner steps (OV-R2 item 10). Overseer notes in requests.md when: WM1-buildings' first building has pictures; M1-slice is handed off; SM1-stealth is handed off; no task can start; a card misfits.",
   "seen": {
-    "at": "2026-12-01T19:17:09Z",
+    "at": "2026-12-01T21:16:13Z",
     "heads": {
       "claude/3d-camera": "18ae7ba4d527593a82b80c10b3c82e0f0d7e1610",
       "claude/3d-character-screens": "6053b249bee313648da3509142eeb2ba738bb62f",
@@ -74,14 +74,15 @@
       "claude/3d-ground": "4419c73eaff562242b6d1e3c71906b44da4cb0bd",
       "claude/3d-kit": "ca2308becc903e76c6709028982e8ca7066e5a08",
       "claude/3d-law-fx": "358a1f08179d315ec69ff5dcb037e34e89ee7a2b",
-      "claude/3d-light": "6da32dc6530158819862b24e0323892486356988",
+      "claude/3d-light": "01efb8b671b25a2fc2941b4d894369fbc46e8dd3",
       "claude/3d-look": "815e381279f5fdb9952b28866ed6dc4121f2b1d5",
       "claude/3d-mask": "d650805b76436d9a529dcdd68da2b1f8728042ce",
       "claude/3d-measure": "d7780abf4370be989ff2a3169b1b42cc8d886062",
       "claude/3d-screen": "bc1b5a2d7620e68d55e7f3cb54f193d90511eee1",
       "claude/3d-screens": "11679b2bf4d2670e7067791d3bbf32cfd64edc2d",
       "claude/3d-screens-world": "ea319807b0a7c177e1b1413c76ae945d63f3f399",
-      "claude/3d-sight": "6cf44cf95b7166781a6dff4893a45f87d9eea8c9",
+      "claude/3d-sight": "6a9a8d58bfe30a898947115cc6488e5e65e8ef33",
+      "claude/3d-stealth-markers": "1eba88592c7cb0ab540b3210433757b5106f98b3",
       "claude/3d-universe": "8d38c65e16196661441a4471fc406d82ce181edc",
       "claude/3d-world-models": "4951b9740417f185e2b302e84387d6684da2679e",
       "claude/auth": "162e29d2b42a74df530e73e5a4db4b5410897275",
@@ -131,6 +132,7 @@
       "lead/candidate-714b24ed52f56133bccc18c82cc879938b53f296": "714b24ed52f56133bccc18c82cc879938b53f296",
       "lead/candidate-723dd2de": "723dd2def4a4fa5bd15073a3df474e97425fc17e",
       "lead/candidate-791aae3c187caf621ace022ed675004678dc0119": "791aae3c187caf621ace022ed675004678dc0119",
+      "lead/candidate-7b8a47c9": "7b8a47c951f79bb7efd7ae66af10f0fe1b6e9e2a",
       "lead/candidate-7e80197fdda972e3e4d71458cb06790f856da509": "7e80197fdda972e3e4d71458cb06790f856da509",
       "lead/candidate-80ffe664": "80ffe664fc74caf5fb8daa3bd0d6d06d55e677e0",
       "lead/candidate-8ca70679": "8ca706791ebb0ab5fd9dc03a434acdc7a0b413d9",
@@ -152,6 +154,7 @@
     "ready": {},
     "startable": [
       "3D1-GR1-ground",
+      "3D3-SM1-stealth",
       "BT-06"
     ],
     "messages": [

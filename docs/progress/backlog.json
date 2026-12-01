@@ -571,21 +571,21 @@
         "The lead writes the verifier's result in docs/art/3d-quality/audit/verdicts.md in the cycle of the review, and tells the overseer of hand-offs in docs/progress/requests.md"
       ],
       "gate_items": [],
-      "attempts": 2,
+      "attempts": 3,
       "estimate_h": 10,
       "tier": 2,
       "critical": true,
       "state": "resync",
       "claim": null,
       "prior_branch": "claude/3d-light",
-      "prior_sha": "efd9e4e41f42864dfe979216d10d02f3178256c4",
+      "prior_sha": "6da32dc6530158819862b24e0323892486356988",
       "ready_sha": null,
       "merged_sha": null,
       "exceptions": [
         "client/tests/run.gd",
         "client/world/creature_model.gd"
       ],
-      "updated_at": "2026-12-01T12:35:00Z",
+      "updated_at": "2026-12-01T21:05:00Z",
       "updated_by": "lead"
     },
     {
