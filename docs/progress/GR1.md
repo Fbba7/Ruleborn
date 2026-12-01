@@ -2,7 +2,7 @@
 
 - Status: Working. 3D1-GR1-ground (phase 1, task 4, layer L2), Opus 5.5 at effort medium.
 - Progress: ground with form in place (terraces, shore, worn patches, patches of tone, clumped grass, darker rim); 11 of 11 ground tests green; six render rounds.
-- Next: the plaza (open), the far terraces' read; then wait for 3D1-LL1-shadows and 3D1-LL1-light on main, merge main, retune, re-render.
+- Next: the far terraces' read; then wait for 3D1-LL1-shadows and 3D1-LL1-light on main, merge main, retune, re-render.
 - Blocked by: merge waits on 3D1-LL1-shadows and 3D1-LL1-light (the card's rule).
 - Owner decision needed: none.
 
@@ -19,7 +19,7 @@
 | Flowers in drifts at the edges | done, tested | test 9; `LookFlora.drifts()` (same bush count) |
 | Boulders breaking the rim | done, tested | test 10; `IslandBuilder.rim_rocks()` |
 | Foam where the falls leave their pools | done, tested | test 11; `IslandBuilder._churn()` |
-| Paths and plaza | on main already (paths); plaza open | |
+| Paths and plaza | on main already | trails `kit_ground.gd` `trail_at`; flagstone courtyard round the Keeper's Spire (`realm_kit.gd:173`, painted at `kit_ground.gd:299`), the Heart's Spire on its clock dial |
 
 ## Rounds
 
