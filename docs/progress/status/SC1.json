@@ -9,10 +9,10 @@
   "task_state": "in_progress",
   "claimed_at": "2026-12-01T05:52:32Z",
   "lease_until": "2026-12-01T09:00:17Z",
-  "updated_at": "2026-12-01T06:36:17Z",
-  "expected_next_update_by": "2026-12-01T07:21:17Z",
+  "updated_at": "2026-12-01T06:48:00Z",
+  "expected_next_update_by": "2026-12-01T07:33:00Z",
   "long_run": null,
-  "progress_marker": "edge markers (Q11) in",
+  "progress_marker": "clear band 0.553 in render (Q1), Q4 markers pass at sneak/vault/alarm",
   "precheck": null,
   "gate_request": null,
   "ready_sha": null,
@@ -48,5 +48,5 @@
       "answer": "granted in cycle 226 (layout and marker lines only; list changed line ranges)"
     }
   ],
-  "next_step": "edge markers for a guard or the Vault out of view (FxAnchors.edge_items, ScreenClearTests' edge test passes); next: one marker per actor (Q6), markers >=80% visible (Q4), home framing, render rounds"
+  "next_step": "one connected chip per crew member (Q6); then round 3 renders, text 200% and contrast, home framing, audit pictures"
 }
