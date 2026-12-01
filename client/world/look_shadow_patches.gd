@@ -134,7 +134,12 @@ static func _keep(parent: Node, out: Array[MeshInstance3D]) -> void:
 		var mi := node as MeshInstance3D
 		if mi == null or mi.mesh == null or not mi.is_visible_in_tree() or str(mi.name) in ISLAND_PIECES:
 			continue
-		if kind_of(mi) != "":
+		var kind := kind_of(mi)
+		# What casts no shadow (the home's pulsing selection ring, smoke) is
+		# not grounded, and its moving never redraws the patches.
+		if kind == "stand" and mi.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:
+			continue
+		if kind != "":
 			out.append(mi)
 
 

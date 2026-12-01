@@ -1,19 +1,57 @@
 # LL1 light and look track: progress
 
-- Status: Green. 3D1-LL1-shadows ready at 0573b328 (full checks PASS, owners diff clean).
+- Status: Green. 3D1-LL1-shadows resync ready at 160497db (full checks PASS, owners diff clean).
 - Progress: 0 of 3 tasks merged (3D1-LL1-shadows, then 3D1-LL1-light and 3D1-LL1-life).
-- Done: the heist's sun shadows show at the play camera in every realm and hour; a soft dark patch lies under every standing tile; figures cast; stray shadows of smoke, sparks and drops removed; seven shadow tests in `client/tests/look_light_shadows_tests.gd`.
-- Next: the verifier's review of 3D1-LL1-shadows (it merges only after 3D1-M1-audit-set).
+- Done: the verifier's send-back (M73), all three points: home and realm pictures before and after at 12, 19 and 23; Q12's building count explained and accepted as a note; the patches follow what stands, with a test that failed first.
+- Next: the verifier's second review of 3D1-LL1-shadows (it merges only after 3D1-M1-audit-set).
 - Blocked by: none.
 - Owner decision needed: none.
 
 | Deliverable | Weight (h) | Status | Evidence |
 |---|---:|---|---|
-| 3D1-LL1-shadows: shadows and grounding (F1) | | ready (0573b328) | docs/art/3d-quality/audit/shadows/README.md |
+| 3D1-LL1-shadows: shadows and grounding (F1) | | ready (160497db, resync) | docs/art/3d-quality/audit/shadows/README.md |
 | 3D1-LL1-light: three tones, key light | | not started | |
 | 3D1-LL1-life: glow and life | | not started | |
 
 ## Handoff
+
+### The resync (send-back M73), point by point
+1. **Home and the realms.** Rendered before (main) and after at 12, 19 and
+   23: `screen_realm.gd` (the home), `look_realms.gd` (the seven realms,
+   dressed) and the heart large; pairs in `audit/shadows/home/` and
+   `audit/shadows/realms/`. Two faults found and fixed on the way: the
+   meadow's grass, reeds and flowers threw a speckled grit of shadow (the
+   shiver, kind 8, now folds away in the shadow pass, a test in `_drift`);
+   the tile patches at 3.5 cm covered the figures' 2 cm blobs in the mask's id
+   pass (now 1.2 cm, `LIFT`, a test in `_patches`). One watch point: at dusk
+   the well's shadow dulls the front of the house beside it (windows still
+   glow); a fill on shaded fronts is 3D1-LL1-light's.
+2. **Q12.** "0/1" and main's "0.971" are not the same figure: 0.971 is
+   main's foot ratio, and main counts 0 of 1 shadowed too. Measured on both
+   (sneak, start-12, sneak-18): the branch is darker under the house at every
+   probe and counts it shadowed at noon and dusk, where main never does; at
+   sneak's own hour the shadow falls right of the band the measure reads.
+   Accepted as a note in the audit README, with `q12-probe.jpg`.
+3. **The patches follow what stands.** `LookShadowPatches` looks over the
+   statics and the view's layers four times a second (a signature of each
+   piece's node, mesh, place and kind) and redraws on any change, keeping
+   each piece's tiles between redraws. `_follow` places, moves and removes a
+   home building and adds a piece to the statics; it failed before
+   (a9c13bef). After the code review: a piece that casts no shadow (the
+   home's selection ring pulses every frame while a building is chosen) is
+   left out, so it no longer redraws the patches four times a second;
+   `_follow` checks it and failed first.
+- **The merge with main** brought `LookTests.count`, which reads
+  `surface_get_array_len`; the patches' `PlaneMesh` has none, so the island
+  counted 0 and the lighter level's test failed. The quad is now an
+  `ArrayMesh` (160497db). The island's budget test now reads 26 draw calls,
+  at its limit of 26 (the patches' one call over main's 25): any further
+  island piece must fold into an existing call.
+- **The home's draw calls** (a realm screen, no limit in the plan): world 76
+  → 97, frame 147 → 168, shadows 3,459 → 7,310 triangles. For the phone trial
+  and 3D1-LL1-light.
+- **Score after the resync** (lines 2, 3, 6): the home 1, 2, 1 (about 13 of
+  20, "below"); main 1, 0, 1 (about 7).
 
 ### Why the sun's shadow map did not show (the card's question)
 1. **The shadow reach fell short of the camera (the main cause).** The sun's

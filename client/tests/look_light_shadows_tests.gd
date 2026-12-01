@@ -265,10 +265,24 @@ func _follow() -> void:
 	view.statics.add_child(post)
 	await _settle()
 	var at_post := _patched(view, Rect2(post.position.x - 0.6, post.position.z - 0.6, 1.2, 1.2))
+	# What casts no shadow (the home's pulsing selection ring, smoke) gets no
+	# patch, and its moving never redraws the patches.
+	var ghost := post.duplicate() as MeshInstance3D
+	ghost.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	ghost.position = view.tile_point(Vector2i(8, 2), 1.0)
+	view.statics.add_child(ghost)
+	await _settle()
+	var patches := view.statics.get_node(LookShadowPatches.NAME) as LookShadowPatches
+	var seen := patches._seen
+	ghost.scale = Vector3.ONE * 1.04
+	await _settle()
+	var at_ghost := _patched(view, Rect2(ghost.position.x - 0.6, ghost.position.z - 0.6, 1.2, 1.2))
+	var still := patches._seen == seen
 	check.call("the contact patches follow the home's buildings placed, moved and taken away, and a piece added to the "
-			+ "statics later", placed > 0 and moved > 0 and left == 0 and gone == 0 and after == bare and at_post > 0,
-		"bare %d; placed %d; moved %d, left behind %d; removed %d (count %d); added piece %d"
-			% [bare, placed, moved, left, gone, after, at_post])
+			+ "statics later, but not what casts no shadow", placed > 0 and moved > 0 and left == 0 and gone == 0
+			and after == bare and at_post > 0 and at_ghost == 0 and still,
+		"bare %d; placed %d; moved %d, left behind %d; removed %d (count %d); added piece %d; non-caster %d, redrawn %s"
+			% [bare, placed, moved, left, gone, after, at_post, at_ghost, not still])
 	view.queue_free()
 	await tree.process_frame
 

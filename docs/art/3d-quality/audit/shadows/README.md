@@ -164,7 +164,11 @@ tiles are kept between redraws, so a redraw reads only what changed. Still
 one MultiMesh, one draw call. The test (`_follow` in
 `client/tests/look_light_shadows_tests.gd`) builds a home, then places,
 moves and removes a building and adds a piece to the statics, and checks the
-patches each time; it failed before the change (a9c13bef).
+patches each time; it failed before the change (a9c13bef). What casts no
+shadow (the home's selection ring, which pulses while a building is chosen,
+and the chimney smoke) is left out, so it gets no patch and its moving never
+redraws them; the same test holds it (it failed before 3D1-LL1-shadows'
+review fix).
 
 ## The blind review (after r5)
 
