@@ -34,6 +34,7 @@ func run() -> void:
 	_side(view)
 	_casters(view)
 	_depth()
+	_drift()
 	_patches(view)
 	view.queue_free()
 	await tree.process_frame
@@ -125,11 +126,19 @@ func _casters(view: WorldView) -> void:
 	for s: String in skins:
 		model_casts = model_casts and not s.ends_with(" 0")
 	model.free()
+	# Every figure in the heist: a character model or the stand-in, whichever
+	# the view was given (`figure_maker`).
 	var stand_in := true
 	var bodies := 0
-	for body: Node in view.find_children("Body", "MeshInstance3D", true, false):
+	for root: Node in view.actors.get_children():
+		var figure := root.get_node_or_null("Rig/Figure")
+		if figure == null:
+			continue
 		bodies += 1
-		stand_in = stand_in and (body as GeometryInstance3D).cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		for mi: Node in figure.find_children("*", "MeshInstance3D", true, false):
+			if (mi as MeshInstance3D).mesh != null and mi.name != &"blob":
+				stand_in = stand_in and (mi as GeometryInstance3D).cast_shadow \
+					!= GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var vault := view._vault.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var standing := 0
 	for mi: MeshInstance3D in view.statics.find_children("*", "MeshInstance3D", false, false):
@@ -138,7 +147,7 @@ func _casters(view: WorldView) -> void:
 			standing += 1
 	check.call("every figure, the Vault and the kit's buildings and trees cast the sun's shadow (F1)",
 		model_casts and bodies > 0 and stand_in and vault and standing >= 2,
-		"model %s, stand-ins %d %s, vault %s, standing casters %d" % [skins, bodies, stand_in, vault, standing])
+		"model %s, figures %d %s, vault %s, standing casters %d" % [skins, bodies, stand_in, vault, standing])
 
 
 ## The sun is a small share of the light beside the sky's fill, so a cast
@@ -150,6 +159,17 @@ func _depth() -> void:
 	var depth := found.get_string(1).to_float() if found != null else 0.0
 	check.call("a cast shadow reads at the play camera: the toon light darkens it past the sun's own small share (F1)",
 		depth >= 1.0 and code.contains("shadow_depth *"), "shadow_depth %.2f" % depth)
+
+
+## Smoke, sparks and drops (Geo.Anim's rise and fall) hang in the air: a
+## shadow of theirs lay on the grass as a loose dark blob under nothing, so
+## they cast none (the kit's motion folds them away in the shadow pass).
+func _drift() -> void:
+	var code := FileAccess.get_file_as_string("res://world/kit_anim.gdshaderinc")
+	var at := code.find("kind == 9 || kind == 10")
+	var folds := at >= 0 and code.find("IN_SHADOW_PASS", at) > at
+	check.call("rising and falling pieces (smoke, sparks, drops) throw no shadow on the ground beneath them",
+		folds, "shadow pass handled %s" % folds)
 
 
 ## The bar's grounding: a soft dark patch where each building, tree and prop

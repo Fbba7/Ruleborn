@@ -8,13 +8,13 @@
   "task_id": "3D1-LL1-shadows",
   "task_state": "working",
   "claimed_at": "2026-12-01T02:25:00Z",
-  "lease_until": "2026-12-01T06:20:24Z",
-  "updated_at": "2026-12-01T05:52:18Z",
-  "expected_next_update_by": "2026-12-01T06:37:18Z",
+  "lease_until": "2026-12-01T06:49:23Z",
+  "updated_at": "2026-12-01T06:04:23Z",
+  "expected_next_update_by": "2026-12-01T06:49:23Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": null,
-    "next_step": "Round 5 rendered (thrown shadows plus soft ground patches, dusk easing retuned); six shadow tests pass. Next: blind verifier on new pairs, handoff in LL1.md, merge main, full checks, owners diff, ready"
+    "next_step": "r6 committed (blind-review fixes: no smoke shadows, lighter softer violet shadows); hand-off in LL1.md. Next: local tests, merge main, full checks, owners diff, ready"
   },
   "precheck": null,
   "gate_request": null,
@@ -88,5 +88,5 @@
   ],
   "answers": [],
   "notes": "The card in docs/art/3d-quality/phase1-tasks.md (3D1-LL1-shadows, task 2) wins over the seeded done_when, as CLAUDE.md order 9 says.",
-  "next_step": "Full checks on 9a49a086 running; blind before-and-after review running; then hand-off in LL1.md, final checks, owners diff, mark ready."
+  "next_step": "r6 committed (blind-review fixes: no smoke shadows, lighter softer violet shadows); hand-off in LL1.md. Next: local tests, merge main, full checks, owners diff, ready"
 }

@@ -112,7 +112,7 @@ func _init(world: Node3D) -> void:
 	sun.directional_shadow_max_distance = 120.0
 	# Faded only past the farthest heist ground (about 109 m at the widest zoom).
 	sun.directional_shadow_fade_start = 0.93
-	sun.shadow_blur = 1.6
+	sun.shadow_blur = 2.4
 	# Enough bias that a round canopy under a low sun or the moon keeps no
 	# speckled self-shadow.
 	sun.shadow_bias = 0.08

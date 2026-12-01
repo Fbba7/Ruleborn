@@ -44,6 +44,11 @@ void kit_move(inout vec3 v, inout vec3 n, vec4 custom, float t) {
 	} else if (kind == 9 || kind == 10) {
 		float f = fract(t * 0.5 + ph * 0.37);
 		float shrink = smoothstep(0.0, 0.15, f) * (1.0 - smoothstep(0.8, 1.0, f));
+		// Smoke, sparks and drops hang in the air: a shadow of theirs lay on
+		// the ground as a loose dark blob under nothing, so they cast none.
+		if (IN_SHADOW_PASS) {
+			shrink = 0.0;
+		}
 		v = pivot + d * shrink;
 		v.y += (kind == 9 ? f : -f) * 0.5;
 	} else if (kind == 7) {

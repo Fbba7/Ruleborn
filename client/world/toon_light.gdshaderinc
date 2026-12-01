@@ -14,7 +14,7 @@ uniform float rim_strength : hint_range(0.0, 1.0) = 0.28;
 // down by barely a tenth and read as nothing at the play camera. A cast
 // shadow also takes back part of the fill, toward violet, on faces turned
 // to the sun: those are the ones a shadow falls across.
-uniform float shadow_depth : hint_range(0.0, 3.0) = 1.4;
+uniform float shadow_depth : hint_range(0.0, 3.0) = 1.0;
 
 vec3 saturated(vec3 c) {
 	float l = dot(c, vec3(0.299, 0.587, 0.114));
@@ -49,7 +49,7 @@ void light() {
 		float strength = max(LIGHT_COLOR.r, max(LIGHT_COLOR.g, LIGHT_COLOR.b));
 		cast *= mix(0.75, 1.0, smoothstep(0.15, 0.6, strength));
 		// Cool: the fill's blue is taken back least, so a shadow reads violet.
-		DIFFUSE_LIGHT -= LIGHT_COLOR / PI * cast * shadow_depth * (vec3(1.0) - shadow_tint.rgb * 0.65);
+		DIFFUSE_LIGHT -= LIGHT_COLOR / PI * cast * shadow_depth * (vec3(1.0) - shadow_tint.rgb * 0.9);
 	}
 	// A soft rim on the lit side.
 	float rim = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0) * step(0.0, ndl) * shade;
