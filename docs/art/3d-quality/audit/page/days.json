@@ -1,29 +1,144 @@
 [
-  {
-    "date": "2026-12-01",
-    "title": "1 December 2026: the hero piece",
-    "oneLine": "One building changed: the vault is now a sculpted, painted model. The rest of the scene still looks as before.",
-    "pairs": [
-      {"label": "Play camera (the game's real view)", "before": "audit/hero/round4/before_play.jpg", "after": "audit/hero/round4/play.jpg"},
-      {"label": "Close zoom", "before": "audit/hero/round4/before_close.jpg", "after": "audit/hero/round4/close.jpg"}
+ {
+  "date": "2026-12-01",
+  "title": "1 December 2026: the hero piece",
+  "subject": "The hero piece",
+  "oneLine": "One building changed: the vault is now a sculpted, painted model. The rest of the scene still looks as before.",
+  "pairs": [
+   {
+    "label": "Play camera (the game's real view)",
+    "before": "audit/hero/round4/before_play.jpg",
+    "after": "audit/hero/round4/play.jpg"
+   },
+   {
+    "label": "Close zoom",
+    "before": "audit/hero/round4/before_close.jpg",
+    "after": "audit/hero/round4/close.jpg",
+    "crop": [
+     0,
+     0,
+     780,
+     960
+    ]
+   }
+  ],
+  "bar": {
+   "max": 20,
+   "marks": [
+    {
+     "at": 3,
+     "kind": "scene",
+     "label": "Day 0, the whole scene"
+    },
+    {
+     "at": 17,
+     "kind": "piece",
+     "label": "The vault alone, overseer: 12 of 14 on the seven lines that judge one building, scaled to 20"
+    },
+    {
+     "at": 18.6,
+     "kind": "piece",
+     "label": "The vault alone, verifier: 13 of 14, scaled to 20"
+    },
+    {
+     "at": 20,
+     "kind": "target",
+     "label": "Your target for the vault: 20 of 20"
+    }
+   ],
+   "note": "The whole scene has not been scored again since day 0: only one building changed. It is scored again once the slice's other buildings are in."
+  },
+  "sheet": {
+   "cols": [
+    "Day 0, whole scene",
+    "The vault, verifier"
+   ],
+   "rows": [
+    [
+     "Outline",
+     1,
+     2
     ],
-    "facts": [
-      ["Merged", "3D1-WM1-hero-piece (cec2fbe6)"],
-      ["Blind test", "Verifier chose the after picture in 4 of 4 pairs"],
-      ["Gain", "Clear at the play camera, large at the close zoom"],
-      ["Verifier score", "13 of 14 (scoring lines 1 to 7)"],
-      ["Overseer score", "12 of 14, about 17 of 20: near the bar"]
+    [
+     "Three tones",
+     0,
+     1
     ],
-    "weak": [
-      "The dome's lit and shade sides are almost the same value (9 gray levels apart; the target is 40).",
-      "The dome's tiles blur at play size: detail reads close up, not yet in the game's own view.",
-      "The scene as a whole has not changed yet: one small building did."
+    [
+     "Grounding",
+     0,
+     2
     ],
-    "notDone": [
-      "3D1-LL1-shadows: sent back, now redone on a stronger setting.",
-      "3D1-SC1-screen: sent back (home realm not framed; 125 draw calls against a budget of 120)."
+    [
+     "Materials",
+     0,
+     2
     ],
-    "decision": "The same method now spreads to the slice's other buildings and props, with four conditions: shade side at least 40 gray levels darker, detail that reads at the play camera first, the base standing off the grass, and one shared bake within the size budgets. You can overrule this with your verdict.",
-    "next": "Tomorrow's pictures should show the shadow pass and the first of the other buildings, if they pass review."
-  }
+    [
+     "Three sizes of detail",
+     0,
+     2
+    ],
+    [
+     "Accent",
+     1,
+     2
+    ],
+    [
+     "Chunky, bevelled form",
+     1,
+     2
+    ],
+    [
+     "Ground",
+     0,
+     null
+    ],
+    [
+     "Density",
+     0,
+     null
+    ],
+    [
+     "Life and effects",
+     0,
+     null
+    ]
+   ],
+   "note": "Lines 8 to 10 judge the scene, not one building."
+  },
+  "facts": [
+   [
+    "Merged",
+    "3D1-WM1-hero-piece (cec2fbe6)"
+   ],
+   [
+    "Blind test",
+    "Verifier chose the after picture in 4 of 4 pairs"
+   ],
+   [
+    "Gain",
+    "Clear at the play camera, large at the close zoom"
+   ],
+   [
+    "Verifier score",
+    "13 of 14 (scoring lines 1 to 7)"
+   ],
+   [
+    "Overseer score",
+    "12 of 14, about 17 of 20: near the bar"
+   ]
+  ],
+  "weak": [
+   "The dome's lit and shade sides are almost the same value (9 gray levels apart; the target is 40).",
+   "The dome's tiles blur at play size: detail reads close up, not yet in the game's own view.",
+   "The scene as a whole has not changed yet: one small building did."
+  ],
+  "notDone": [
+   "3D1-LL1-shadows: sent back, now redone on a stronger setting.",
+   "3D1-SC1-screen: sent back (home realm not framed; 125 draw calls against a budget of 120)."
+  ],
+  "decision": "The same method now spreads to the slice's other buildings and props, with four conditions: shade side at least 40 gray levels darker, detail that reads at the play camera first, the base standing off the grass, and one shared bake within the size budgets. You can overrule this with your verdict.",
+  "next": "Tomorrow's pictures should show the shadow pass and the first of the other buildings, if they pass review."
+ }
 ]
