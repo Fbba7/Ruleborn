@@ -1,0 +1,490 @@
+class_name LookShadowPatches
+extends MultiMeshInstance3D
+## The soft dark patches where what stands meets the ground (3D1-LL1-shadows,
+## the bar's grounding): one MultiMesh of soft discs under the statics, a
+## disc under each of the island's own trees and rocks and one over every
+## tile where a building, tree or prop stands.
+##
+## What stands changes after the island is laid: the view adds its kit
+## pieces after it, the heist's pylons fall, and the home redraws its town
+## (StageTown, under the view's "Layers") without rebuilding the island. So
+## the patches watch what stands, a few times a second, and redraw when any
+## of it is placed, moved, swapped or taken away. Each piece's tiles are kept
+## by what it is and where it stands, so a redraw reads only what changed.
+##
+## A sculpted model (WorldModel: the vault) casts no shadow map (D4): it
+## carries its own painted contact. The patches lay a soft disc under it and
+## a long one thrown away from the sun, as its cast shadow would fall, so it
+## sits on the ground as the kit's buildings do.
+##
+## Each patch is the ground under it lit in full shade by the one toon light
+## (toon_light.gdshaderinc, TOON_FULL_SHADE): its colour is that tile's
+## ground colour, painted and brushed as the meadow is. So it is the shade a
+## cast shadow would leave there, in the realm's and the hour's own hue
+## (Emberreach's maroon, a meadow's green-violet), never one navy for every
+## realm. Where a real cast shadow lies it keeps that shade's tone, but it is
+## a flat disc of the tile's mean colour, so at its middle it smooths the
+## ground's own detail (cobbles, flecks) under what stands.
+## The tiles' and the footprints' patches also take a little of the fill at
+## their middle (OCCLUSION), as the ground under a building does.
+
+const NAME := "Patches"
+## How dense a tile's patch is at most: 1 lays the full cast shade.
+const DENSITY := 0.95
+## How much of the light a footprint takes back at its middle, over the
+## cast shade (the ground's own occlusion under what stands).
+const OCCLUSION := 0.22
+## How far, in tiles, a tile with no ground read looks for the nearest one
+## that was (the meadow is a radial mesh, so a tile between its rings can
+## hold no point of it).
+const REACH := 3
+## How often what stands is looked over, in seconds.
+const EVERY := 0.25
+## How high a tile's patch lies over its ground, in metres.
+const LIFT := 0.012
+## The island's own pieces: drawn with it, never under a patch of their own.
+const ISLAND_PIECES := ["Cliffs", "Roots", "Vines", "Scatter", "Falls", "Pools", "PoolStones", "Islets", "Clouds",
+	"Mists", NAME]
+## What the patches lie on, by name.
+const GROUND_PIECES := ["Meadow"]
+## A sculpted model's thrown patch: how long it reaches per metre of height
+## under the sun's slope, kept between these lengths (metres), and how dense.
+## A low sun's thrown patch lies on its long shadow-map shadow, so it thins
+## toward THROWN_LOW_ALPHA as the sun nears the horizon: a dusk shadow reads
+## as a soft pool, not a dark hole (Emberreach's dusk sun is the lowest).
+const THROWN_MIN := 0.9
+const THROWN_MAX := 2.2
+const THROWN_ALPHA := 1.0
+const THROWN_LOW_ALPHA := 0.8
+
+static var _shader: Shader
+
+## The island's own standing scatter: per piece, its foot and then (radius,
+## height, 0).
+var scatter: Array[Vector3] = []
+## Where each patch lies, in the statics' space, as last drawn (the headless
+## renderer does not hand a MultiMesh's transforms back).
+var laid := PackedVector3Array()
+## Each patch's ground colour and density, as last drawn (for the same reason).
+var drawn := PackedColorArray()
+## The direction toward the sun (WorldLook.set_hour sets it): a model's
+## thrown patch falls away from it.
+var sun := Vector3(-0.4, 0.8, 0.45):
+	set(v):
+		if not v.is_equal_approx(sun):
+			sun = v
+			_drawn = false
+var _statics: Node3D
+var _seen := 0
+var _drawn := false
+var _wait := 0.0
+## Per piece as it stands: {"ground": {tile: highest height}, "band": {tile:
+## the coloured top's height}, "low": {...}, "high": {...},
+## "colour": {tile: [summed rgb, count]}, "paint": {tile: [summed weight, count]}}.
+var _tiles := {}
+
+
+func _init(statics: Node3D, standing: Array[Vector3]) -> void:
+	name = NAME
+	_statics = statics
+	scatter = standing.duplicate()
+	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var m := ShaderMaterial.new()
+	m.shader = shader()
+	# Before the other clear ground pieces (a lamp's warm pool, a figure's
+	# blob), so they lie over a patch and keep their light; still after the
+	# law marks laid under everything (LawFx.UNDER).
+	m.render_priority = -1
+	material_override = m
+	multimesh = MultiMesh.new()
+	multimesh.transform_format = MultiMesh.TRANSFORM_3D
+	multimesh.use_colors = true
+	multimesh.use_custom_data = true
+	# An ArrayMesh, not the PlaneMesh itself, so the budget's count can read
+	# its length (LookTests.count).
+	var plane := PlaneMesh.new()
+	plane.size = Vector2.ONE
+	var quad := ArrayMesh.new()
+	quad.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, plane.get_mesh_arrays())
+	multimesh.mesh = quad
+
+
+func _process(delta: float) -> void:
+	_wait -= delta
+	if _wait > 0.0:
+		return
+	_wait = EVERY
+	follow()
+
+
+## Redraws the patches if what stands has changed since the last look.
+func follow() -> void:
+	if not is_instance_valid(_statics):
+		return
+	var pieces := pieces_of(_statics)
+	var seen := _signature(pieces)
+	if _drawn and seen == _seen:
+		return
+	_seen = seen
+	_drawn = true
+	_draw(pieces)
+
+
+func _draw(pieces: Array[MeshInstance3D]) -> void:
+	var kept := {}
+	var parts: Array[Dictionary] = []
+	for mi in pieces:
+		if kind_of(mi) == "model":
+			continue
+		var key := _key(mi)
+		if not _tiles.has(key):
+			_tiles[key] = _read(mi, _statics)
+		kept[key] = _tiles[key]
+		parts.append(_tiles[key])
+	# Only what still stands is kept for the next redraw.
+	_tiles = kept
+	var ground := _ground_of(parts)
+	_match(pieces)
+	var at: Array[Transform3D] = []
+	var alpha: Array[float] = []
+	var held: Array[float] = []
+	for i in range(0, scatter.size(), 2):
+		var r := scatter[i + 1].x * 1.5 + 0.2
+		at.append(Transform3D(Basis().scaled(Vector3(r * 2.0, 1, r * 2.0)), scatter[i] + Vector3(0, 0.04, 0)))
+		alpha.append(clampf(scatter[i + 1].y / 1.5, 0.45, 1.0))
+		held.append(OCCLUSION * 0.5)
+	for mi in pieces:
+		if kind_of(mi) == "model":
+			_model(mi, at, alpha, held)
+	for spot: Vector4 in _spots(parts):
+		var w := 1.3 + 0.45 * clampf(spot.w / 3.0, 0.0, 1.0)
+		# Under a figure's own blob, 2 cm up (WorldView._blob), so the
+		# figure's contact shadow lies over the patch, not under it.
+		at.append(Transform3D(Basis().scaled(Vector3(w, 1, w)), Vector3(spot.x, spot.y + LIFT, spot.z)))
+		alpha.append(DENSITY * clampf(0.55 + spot.w / 3.0, 0.7, 1.0))
+		held.append(OCCLUSION)
+	multimesh.instance_count = at.size()
+	laid.resize(at.size())
+	drawn.resize(at.size())
+	for i in at.size():
+		multimesh.set_instance_transform(i, at[i])
+		laid[i] = at[i].origin
+		var key := Vector2i(floori(at[i].origin.x), floori(at[i].origin.z))
+		var g: Array = colour_at(ground, key)
+		var c: Color = g[0]
+		c.a = clampf(alpha[i], 0.0, 1.0)
+		multimesh.set_instance_color(i, c)
+		drawn[i] = c
+		multimesh.set_instance_custom_data(i, Color(g[1], held[i], 0.0, 0.0))
+	visible = not at.is_empty()
+
+
+## Each tile's top ground: its mean colour and how much of the meadow's
+## painted texture shows there, as [Color, weight].
+func _ground_of(parts: Array[Dictionary]) -> Dictionary:
+	var top := {}
+	var sums := {}
+	for part in parts:
+		for key: Vector2i in part["colour"]:
+			var h: float = part["band"][key]
+			var c: Array = part["colour"][key]
+			var p: Array = part["paint"][key]
+			# Two grounds meeting on a tile (the meadow at the grid's edge) both
+			# show there; a lower one, under the other, does not.
+			if not top.has(key) or h > top[key] + 0.05:
+				top[key] = h
+				sums[key] = [c[0], c[1], p[0]]
+			elif h > top[key] - 0.05:
+				sums[key][0] += c[0]
+				sums[key][1] += c[1]
+				sums[key][2] += p[0]
+	var out := {}
+	for key: Vector2i in sums:
+		var mean: Vector3 = sums[key][0] / float(sums[key][1])
+		out[key] = [Color(mean.x, mean.y, mean.z), sums[key][2] / float(sums[key][1])]
+	return out
+
+
+## A tile's ground as [Color, weight]: its own, or else the nearest tile's
+## read within REACH, or else the mean of all the ground read. Never one
+## fixed colour, which read as a green disc on Emberreach's maroon.
+static func colour_at(ground: Dictionary, key: Vector2i) -> Array:
+	if ground.has(key):
+		return ground[key]
+	for r in range(1, REACH + 1):
+		var best: Array = []
+		var nearest := INF
+		for dx in range(-r, r + 1):
+			for dz in range(-r, r + 1):
+				if maxi(absi(dx), absi(dz)) != r:
+					continue
+				var at := key + Vector2i(dx, dz)
+				var d := float(dx * dx + dz * dz)
+				if ground.has(at) and d < nearest:
+					nearest = d
+					best = ground[at]
+		if not best.is_empty():
+			return best
+	if ground.is_empty():
+		return [Color(0.5, 0.5, 0.5), 0.0]
+	var sum := Vector3.ZERO
+	var weight := 0.0
+	for g: Array in ground.values():
+		var c: Color = g[0]
+		sum += Vector3(c.r, c.g, c.b)
+		weight += float(g[1])
+	sum /= float(ground.size())
+	return [Color(sum.x, sum.y, sum.z), weight / float(ground.size())]
+
+
+## The patch material takes the meadow's paint, brush and shade, so a patch
+## on it is the meadow's own ground in shade.
+func _match(pieces: Array[MeshInstance3D]) -> void:
+	var m := material_override as ShaderMaterial
+	for mi in pieces:
+		if str(mi.name) != "Meadow" or not mi.material_override is ShaderMaterial:
+			continue
+		var from := mi.material_override as ShaderMaterial
+		for uniform: String in ["paint", "world_scale", "brush", "shadow_tint", "shadow_depth"]:
+			var v: Variant = from.get_shader_parameter(uniform)
+			if v != null:
+				m.set_shader_parameter(uniform, v)
+		return
+
+
+## A sculpted model's two patches: a soft disc under its footprint, and a
+## long one from its foot away from the sun, as long as the sun is low.
+func _model(mi: MeshInstance3D, at: Array[Transform3D], alpha: Array[float], held: Array[float]) -> void:
+	var box := _box(mi, _statics)
+	var foot := Vector3(box.get_center().x, box.position.y + LIFT, box.get_center().z)
+	var wide := maxf(box.size.x, box.size.z)
+	at.append(Transform3D(Basis().scaled(Vector3(wide * 1.3, 1, wide * 1.3)), foot))
+	alpha.append(1.0)
+	held.append(OCCLUSION)
+	var flat := Vector2(sun.x, sun.z)
+	if flat.length() < 0.05:
+		return
+	var away := -flat.normalized()
+	var reach := clampf(box.size.y * flat.length() / maxf(sun.y, 0.15), THROWN_MIN, THROWN_MAX)
+	var long := reach + wide * 0.9
+	var across := wide * 1.05
+	# The disc's x along `away`, its z across it; its middle half its length
+	# out from the foot, so it starts under the model.
+	var x := Vector3(away.x, 0, away.y)
+	var b := Basis(x * long, Vector3.UP, Vector3(-away.y, 0, away.x) * across)
+	at.append(Transform3D(b, foot + x * (long * 0.5 - wide * 0.35)))
+	var high := smoothstep(0.2, 0.7, sun.normalized().y)
+	alpha.append(lerpf(THROWN_LOW_ALPHA, THROWN_ALPHA, high))
+	held.append(0.0)
+	# The model's own painted contact (WorldModel's "Ground") leans away from
+	# the realm's table sun; turn it to the sun the world is lit by, as this
+	# thrown patch is. Redrawn whenever the sun changes, so it stays turned.
+	var ground := mi.get_node_or_null("Ground") as MeshInstance3D
+	if ground != null and ground.material_override is ShaderMaterial:
+		(ground.material_override as ShaderMaterial).set_shader_parameter("sun", sun.normalized())
+
+
+## A piece's box in the statics' space.
+static func _box(mi: MeshInstance3D, statics: Node3D) -> AABB:
+	var into := statics.global_transform.affine_inverse() * mi.global_transform \
+		if mi.is_inside_tree() and statics.is_inside_tree() else mi.transform
+	return into * mi.get_aabb()
+
+
+## What the patches lie on or under: the statics' own meshes, and the meshes
+## of the view's layers (each layer's, and each of its parts', not deeper:
+## the figures standing in a layer move, and carry their own blob).
+static func pieces_of(statics: Node3D) -> Array[MeshInstance3D]:
+	var out: Array[MeshInstance3D] = []
+	_keep(statics, out)
+	var layers := statics.get_parent().get_node_or_null("Layers") if statics.get_parent() != null else null
+	if layers != null:
+		_keep(layers, out)
+		for layer: Node in layers.get_children():
+			_keep(layer, out)
+	return out
+
+
+static func _keep(parent: Node, out: Array[MeshInstance3D]) -> void:
+	for node: Node in parent.get_children():
+		var mi := node as MeshInstance3D
+		if mi == null or mi.mesh == null or not mi.is_visible_in_tree() or str(mi.name) in ISLAND_PIECES:
+			continue
+		var kind := kind_of(mi)
+		# What casts no shadow (the home's pulsing selection ring, smoke) is
+		# not grounded, and its moving never redraws the patches.
+		if kind == "stand" and mi.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:
+			continue
+		if kind != "":
+			out.append(mi)
+
+
+## Where `pieces` meet the ground, a tile at a time: (x, ground height, z,
+## how tall what stands there is), in the statics' space.
+static func spots_of(statics: Node3D, pieces: Array[MeshInstance3D]) -> Array[Vector4]:
+	var parts: Array[Dictionary] = []
+	for mi in pieces:
+		if kind_of(mi) != "model":
+			parts.append(_read(mi, statics))
+	return _spots(parts)
+
+
+## A tile counts when something reaches half a metre over its ground and
+## starts at it, so a canopy over a tile it does not stand on gets none.
+static func _spots(parts: Array[Dictionary]) -> Array[Vector4]:
+	var ground := {}
+	var low := {}
+	var high := {}
+	for part in parts:
+		for key: Vector2i in part["ground"]:
+			ground[key] = maxf(ground.get(key, -INF), part["ground"][key])
+		for key: Vector2i in part["low"]:
+			low[key] = minf(low.get(key, INF), part["low"][key])
+			high[key] = maxf(high.get(key, -INF), part["high"][key])
+	var out: Array[Vector4] = []
+	for key: Vector2i in high:
+		var g: float = ground.get(key, low[key])
+		var tall: float = high[key] - g
+		if tall > 0.5 and low[key] < g + 0.6:
+			out.append(Vector4(key.x + 0.5, g, key.y + 0.5, tall))
+	return out
+
+
+## One piece's tiles: the ground's height on each, or how low and high what
+## stands reaches there.
+static func _read(mi: MeshInstance3D, statics: Node3D) -> Dictionary:
+	var ground := {}
+	var low := {}
+	var high := {}
+	var into := statics.global_transform.affine_inverse() * mi.global_transform \
+		if mi.is_inside_tree() and statics.is_inside_tree() else mi.transform
+	var colour := {}
+	var paint := {}
+	var band := {}
+	var is_ground := kind_of(mi) == "ground"
+	var tint := Color.WHITE
+	var painted := 0.0
+	var blend := 0.0
+	var m := mi.material_override as ShaderMaterial
+	if is_ground and m != null:
+		if m.get_shader_parameter("tint") is Color:
+			tint = m.get_shader_parameter("tint")
+		if m.get_shader_parameter("paint") != null:
+			var strength: Variant = m.get_shader_parameter("paint_strength")
+			painted = strength if strength is float else 1.0
+			var b: Variant = m.get_shader_parameter("grid_blend")
+			blend = b if b is float else 0.0
+	for s in mi.mesh.get_surface_count():
+		var arrays := mi.mesh.surface_get_arrays(s)
+		var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		var colours: PackedColorArray = arrays[Mesh.ARRAY_COLOR] if is_ground and arrays[Mesh.ARRAY_COLOR] != null \
+			else PackedColorArray()
+		var uvs: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV] if is_ground and arrays[Mesh.ARRAY_TEX_UV] != null \
+			else PackedVector2Array()
+		for j in verts.size():
+			var v := into * verts[j]
+			var key := Vector2i(floori(v.x), floori(v.z))
+			if not is_ground:
+				low[key] = minf(low.get(key, INF), v.y)
+				high[key] = maxf(high.get(key, -INF), v.y)
+				continue
+			# The ground's height on a tile is its highest point, coloured or not.
+			ground[key] = maxf(ground.get(key, -INF), v.y)
+			if colours.size() != verts.size():
+				continue
+			# The top ground's colour: its coloured vertices on the tile within
+			# 5 cm of the band's height (`band`), so a lower one (the meadow
+			# under the grid) is not what shows.
+			var c: Color = colours[j] * tint
+			var near := 1.0 - smoothstep(0.0, blend, uvs[j].x) if blend > 0.0 and j < uvs.size() else 0.0
+			var w := painted * (1.0 - near)
+			if not band.has(key) or v.y > band[key] + 0.05:
+				band[key] = v.y
+				colour[key] = [Vector3(c.r, c.g, c.b), 1]
+				paint[key] = [w, 1]
+			elif v.y > band[key] - 0.05:
+				colour[key][0] += Vector3(c.r, c.g, c.b)
+				colour[key][1] += 1
+				paint[key][0] += w
+				paint[key][1] += 1
+	return {"ground": ground, "band": band, "low": low, "high": high, "colour": colour, "paint": paint}
+
+
+## "ground" for what the patches lie on, "stand" for what they lie under,
+## "model" for a sculpted model (its own patches), "" for neither (water,
+## see-through pieces, the island's own pieces).
+static func kind_of(mi: MeshInstance3D) -> String:
+	if str(mi.name) in GROUND_PIECES:
+		return "ground"
+	if mi.has_meta("model"):
+		return "model"
+	var m := mi.material_override as ShaderMaterial
+	if m == null or m.shader == null:
+		return ""
+	var path := m.shader.resource_path
+	if path.contains("ground"):
+		return "ground"
+	if path.contains("toon") and not path.contains("clear"):
+		return "stand"
+	return ""
+
+
+## A piece as it stands now: which node, which mesh, where, and how it reads.
+static func _key(mi: MeshInstance3D) -> String:
+	return "%d|%d|%s|%s" % [mi.get_instance_id(), mi.mesh.get_rid().get_id(), mi.global_transform, kind_of(mi)]
+
+
+static func _signature(pieces: Array[MeshInstance3D]) -> int:
+	var keys := PackedStringArray()
+	for mi in pieces:
+		keys.append(_key(mi))
+	return hash(keys)
+
+
+static func shader() -> Shader:
+	if _shader != null:
+		return _shader
+	_shader = Shader.new()
+	_shader.code = """shader_type spatial;
+render_mode blend_mix, specular_disabled, cull_disabled, depth_draw_never, shadows_disabled;
+// A soft disc of the ground under it, lit in full shade by the one toon
+// light: densest at the middle, gone at the rim, so over open ground it lays
+// the shade a cast shadow would, and over a cast shadow it keeps that
+// shade's tone (as a flat disc of the tile's mean colour). (Multiplied
+// blending draws nothing under the Compatibility renderer, so the disc is
+// mixed in by its alpha.)
+#define TOON_FULL_SHADE
+#include "res://world/toon_light.gdshaderinc"
+#include "res://world/look_brush.gdshaderinc"
+
+// The meadow's paint and brush (LookShadowPatches._match), so a patch on it
+// is the meadow's own painted ground.
+uniform sampler2D paint : source_color, filter_linear_mipmap, repeat_enable;
+uniform float world_scale = 4.2;
+uniform float brush = 0.0;
+
+varying vec3 world_pos;
+// x: how much of the paint shows on this tile; y: how much light the
+// ground under what stands takes back at the middle.
+varying vec2 ground;
+
+void vertex() {
+	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	ground = INSTANCE_CUSTOM.xy;
+}
+
+void fragment() {
+	float r = length(UV - vec2(0.5)) * 2.0;
+	float a = (1.0 - smoothstep(0.15, 1.0, r));
+	a *= a;
+	float p = texture(paint, world_pos.xz / world_scale).r;
+	vec3 albedo = COLOR.rgb * mix(1.0, p * 1.25, ground.x);
+	if (brush > 0.0) {
+		albedo = look_brush(albedo, world_pos.xz, brush);
+	}
+	albedo *= 1.0 - ground.y * (1.0 - smoothstep(0.0, 0.7, r));
+	ALBEDO = saturated(albedo);
+	ALPHA = COLOR.a * a;
+}
+"""
+	return _shader
