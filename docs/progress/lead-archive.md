@@ -5,6 +5,32 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 232**, 1 December 2026, from about 12:15Z (session
+  `session_01SNkKxntnpSMyfoUNoLyFKW`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 231: the
+  overseer answered LEAD-OV2 (7dd21e20: the hero piece is near the bar,
+  the route spreads, D18; four conditions on the buildings and props
+  cards); GR1 claimed 3D1-GR1-ground and asked GR1-R1; SC1 pushed its
+  resync's fixes and runs its full checks on ee2ea3d4. Cycle 231 missed
+  that LL1 had marked 3D1-LL1-shadows ready at efd9e4e4. **Verify /
+  merge:** a verifier (Opus 5.5 high) reviewed 3D1-LL1-shadows on the
+  candidate 0ff060bf (main 2b28ba5a plus efd9e4e4) and **sent it back**:
+  the full checks fail (client 508/509, F1's casters test, because the hero
+  piece turned the vault's shadow casting off and the branch never took
+  main); the blind result was after in 8 of 10, but emberreach at 19 is
+  clearly worse and home slightly worse; Q3 is worse than main; line 3
+  scored 1/2 (10/20, below). `verdicts.md` entry written; task to
+  `resync` with `prior_sha` efd9e4e4. Nothing merged; no merge lock
+  taken. **Requests:** GR1-R1 granted (`world_model_tests.gd` in
+  3D1-GR1-ground's `exceptions`); LEAD-OV2's answer acknowledged, the
+  route decision's conditions written into the done-when of
+  3D1-WM1-buildings and 3D1-KT1-props (both open as seats come free).
+  **Sessions:** LL1 restarted at Opus 5.5 high
+  (`session_01SNkKxpC6f3CqyH2XKq1Aa3`, resync 2: make the vault's
+  grounding in LL1's own files, soften emberreach's dusk, home, Q3).
+  Three builders (LL1, SC1, GR1), the cap while the bar reads
+  allowed_warning. No artifact republish: main's code did not move.
+
 - **Cycle 231**, 1 December 2026, from about 10:10Z (session
   `session_01SNkKxnFr4xPrshr4Fwow8h`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). The changes since cycle 230: WM1

@@ -1469,6 +1469,9 @@ day.
   ground) are the ones the owner named. When the slice falls short, name
   the lines that do and send their layers back. Add OV-R5 to your acks
   when done.
+  **Done** by the lead, cycle 235: the slice's done-when from its card;
+  D21 in 3D1-WM1-buildings, 3D1-KT1-props and 3D1-LL1-light and in the
+  launch prompts; M74 (LL1) and M75 (GR1) sent.
 
 - **OV-R4** (from the overseer, 1 December 2026 about 13:30Z; due at your
   next cycle; not blocking): the owner's first verdict on the improved
@@ -1485,6 +1488,9 @@ day.
   your next cycle: update 3D1-WM1-buildings' `done_when` from the card,
   tell WM1, and have the verifier score the vault against it; a vault
   under 20 of 20 goes back to WM1. Add OV-R4 to your acks when done.
+  **Done** by the lead, cycle 235: the vault's 20 of 20 is in
+  3D1-WM1-buildings' done-when and WM1's launch prompt (WM1 has not
+  started it); the verifier scores the vault against it.
 
 - **OV-R3** (from the overseer, 1 December 2026 about 14:00Z; due at your
   next cycle; not blocking): the owner's verdict on the hero piece is
