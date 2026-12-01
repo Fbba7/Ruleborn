@@ -7466,15 +7466,36 @@ fn cover_flags_are_the_lights_and_hides_of_each_tile_this_tick() {
 fn a_guards_heard_tile_is_where_the_sound_came_from_this_tick() {
     // Section 6, "A live key for guards that heard": `Guard::heard()` is the
     // tile of the sound the guard heard this tick, which `phase_noise` sets.
-    let mut heard = 0;
+    // Every sound in these heists is a crew member's, made where it stands
+    // once it has moved, so each tick is run by hand up to the noise phase:
+    // the heard tile is a crew member's tile there (not where a later phase
+    // may put it), and not always the guard's own. Nothing after the noise
+    // phase changes it.
+    let (mut heard, mut away) = (0, 0);
     for w in sight_worlds() {
-        for g in &w.guards {
+        let mut by_hand = w.clone();
+        by_hand.start_health = by_hand.raiders.iter().map(|r| r.health).collect();
+        by_hand.raiders.iter_mut().for_each(|r| r.healed = 0);
+        by_hand.shared_at = by_hand.start_health.clone();
+        by_hand.phase_inputs();
+        by_hand.phase_laws();
+        by_hand.phase_perception();
+        by_hand.phase_movement();
+        let crew: Vec<_> = by_hand.raiders.iter()
+            .filter_map(|r| by_hand.grid.tile_at(r.at.x, r.at.y)).collect();
+        by_hand.phase_noise();
+        let mut stepped = w.clone();
+        stepped.step();
+        for (gi, g) in by_hand.guards.iter().enumerate() {
             assert_eq!(g.heard(), g.heard);
+            assert_eq!(stepped.guards[gi].heard(), g.heard(), "tick {}, guard {gi}", w.tick);
             if let Some(t) = g.heard() {
-                assert!((t as usize) < w.grid.len(), "tick {}: a tile on the grid", w.tick);
+                assert!(crew.contains(&t), "tick {}, guard {gi}: heard {t}, crew on {crew:?}", w.tick);
+                away += (Some(t) != by_hand.grid.tile_at(g.at.x, g.at.y)) as usize;
                 heard += 1;
             }
         }
     }
     assert!(heard > 0, "a guard hears something in the heists");
+    assert!(away > 0, "a guard hears a sound off its own tile");
 }

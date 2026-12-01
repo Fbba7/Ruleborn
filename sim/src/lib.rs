@@ -2277,7 +2277,8 @@ impl World {
             return None;
         }
         // In range and in the cone is not enough: something between may
-        // stop sight, checked below, last, because it is the costly test.
+        // stop sight. `sight_zone` checks it with the cone, before the hides
+        // below, so the drawn zones and this test share one helper.
         // Mirage: "anything moving appears one tile from where it really
         // is" — a guard sees a walking crew member on the tile it just left.
         let seen_at = match raider.prev_tile {

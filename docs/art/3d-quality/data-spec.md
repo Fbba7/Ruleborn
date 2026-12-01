@@ -280,7 +280,7 @@ One byte of flags per tile, row by row, **this tick**:
 |---|---|---|
 | 0 | Unlit: the fill is halved | `World::unlit(tile) && !World::lantern_lit(tile)` |
 | 1 | Lit by a lantern post: nothing hides there | `World::lantern_lit` |
-| 2 | Hides a still crew member: tall grass, a bush with one crew member | `Grid::feature` |
+| 2 | Hides a still crew member: tall grass, a bush (it hides while one crew member stands in it) | `Grid::feature` |
 | 3 | Hides anyone beyond some tiles: a thicket, a shade canopy, steam | `Feature::hides_beyond` |
 
 - **Why the simulation.** "Unlit" changes with the tick: Flicker's bright

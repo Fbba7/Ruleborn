@@ -1134,7 +1134,10 @@ mod guard_view_tests {
                 let views = guard_views(w);
                 for gi in -1..=views.len() as i64 {
                     let z = zone_bytes(w, gi);
-                    assert!(z.is_empty() || z.len() == tiles, "guard {gi}: one byte a tile");
+                    let awake = usize::try_from(gi).ok()
+                        .and_then(|i| w.guards.get(i))
+                        .is_some_and(|g| g.awake(w.tick));
+                    assert_eq!(z.len(), if awake { tiles } else { 0 }, "guard {gi}: one byte a tile, or none");
                     assert!(z.iter().all(|b| b & !7 == 0), "guard {gi}: bits 0 to 2");
                     shown[0] += z.iter().any(|&b| b != 0) as usize;
                 }
