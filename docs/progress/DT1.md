@@ -41,6 +41,25 @@
   the tile has a zone, and the near zone fills faster than the mid. Every
   cover bit matches the private functions it comes from. A guard's
   `heard` is the sound's tile.
+- **`sim/systems.json`.** `sim/status.py` fails on a test no system
+  claims, so the four new tests are named there: three under "Line of
+  sight", the heard test under "Noise". The file is outside the task's
+  files; see DT1-R2.
+- **The spec's section 5, bit 2 of `cover()`.** The table read "tall
+  grass, a bush with one crew member"; the bit is the feature alone, so
+  the row now says the bush hides while one crew member stands in it, and
+  a note under the table says why. That spells out the existing source
+  (`Grid::feature`) and adds no rule.
+- **Review** (Superpowers `requesting-code-review`, a fresh subagent):
+  ready, nothing critical or important. Fixed from its minor list: the
+  heard test now runs each tick by hand up to the noise phase and checks
+  the heard tile is a crew member's tile there, and that the full step
+  agrees; the extension test checks that a bad index or a guard that is
+  not awake gives no bytes, and an awake guard one per tile; the stale
+  "checked last" comment in `noticed()`; the spec row above. Left as is:
+  the cover test's expected bits use the same private functions as the
+  code, because the spec defines the bits by them; `seen_tiles` keeps its
+  own sight tests, held to `sight_zones` by the equality test.
 - **Timing** (release profile, as the client builds): one `zones()` on the
   Heart's level-5 island (196 tiles) takes 15.8 µs on average and 30.1 µs
   at worst; `cover()` takes 1.0 µs. The GDScript boundary is not included.
@@ -125,6 +144,10 @@
 
 ## Requests
 
+- **DT1-R2** (to the lead, not blocking): `sim/systems.json` gains the
+  four new tests' names (four lines), which `sim/status.py` requires;
+  it is outside 3D3-DT1-sight's files and no live task holds it. Default:
+  the lead adds `sim/systems.json` to the task's `exceptions` at merge.
 - **DT1-R1** (to the lead, not blocking): Godot writes
   `client/tests/shots/heist_suspicious.gd.uid` on the first run. It is
   outside DT1's files and left untracked; every other shot's `.uid` is
