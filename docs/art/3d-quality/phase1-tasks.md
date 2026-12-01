@@ -116,10 +116,12 @@ The realm is the one `screen_heist` shows ([`baseline.md`](baseline.md)). Task 1
 |---|---|
 | Seat | GR1 (ground) |
 | Hours | 18 |
-| Deps | 3D1-LL1-shadows, 3D1-LL1-light |
+| Deps | To start: none (D19). To merge: 3D1-LL1-shadows and 3D1-LL1-light are on main |
 | Scoring lines | 3, 8 |
 
 **Done when:** the ground is a middle tone that the buildings stand off in gray; it has broad patches of tone, a worn patch under every building and prop, paths between linked buildings and a plaza; outside the play grid there are banks, terraces and a shore; grass grows in clumps; walkable tiles stay quiet (Q5) and the play grid's heights are unchanged (a test); rules 1 to 7.
+
+**Starting before the light (D19).** The builder works in the ground's own files and holds `look_paint.gd` and `look_flora.gd`; the light task asks it for any change there. Before the hand-off it brings main in with shadows and light merged, tunes the ground's tones under that light, and renders its before and after pictures on that main. The lead does not review it before then.
 
 ### 3D1-WM1-buildings (task 5)
 
@@ -197,7 +199,7 @@ The realm is the one `screen_heist` shows ([`baseline.md`](baseline.md)). Task 1
 | Deps | every art task above |
 | Scoring lines | 1 to 10 |
 
-**Done when:** the heist and the home view are measured against the budgets of §21.3, and they hold; replay and result are each checked in one picture, and show the slice's layers; a board shows each audit picture on day 0 beside the slice, with the builder's score on all ten lines; one phone build is named for the owner's trial under "Owner steps" in `docs/progress/requests.md`, with the steps to put it on the phone; `bash tools/run_checks.sh` passes.
+**Done when:** the audit set's four open notes are closed first (`tools/render/test_audit.py` runs in `tools/check_all.sh`; `--only` with an unknown name gives a clear message; `main_hash` labels a fall-back to HEAD as such; the Q3_TOL comment's wording, as `audit/verdicts.md` lists them); the heist and the home view are measured against the budgets of §21.3, and they hold; replay and result are each checked in one picture, and show the slice's layers; a board shows each audit picture on day 0 beside the slice, with the builder's score on all ten lines; one phone build is named for the owner's trial under "Owner steps" in `docs/progress/requests.md`, with the steps to put it on the phone; `bash tools/run_checks.sh` passes.
 
 **If a budget does not hold.** This task changes no figure, model or effect. It says which layer runs over and by how much, and the lead sends that layer back to its own track.
 
@@ -206,7 +208,8 @@ The realm is the one `screen_heist` shows ([`baseline.md`](baseline.md)). Task 1
 - **At once (running since cycle 223):** 3D1-M1-audit-set, 3D1-WM1-hero-piece, 3D1-LL1-shadows.
 - **At once, on the fourth seat:** 3D1-SC1-screen. It shares one file with the hero piece: `client/world/world_view.gd`, where WM1 changes only the lines that build the vault's node. SC1 leaves those lines alone, and whichever of the two merges second brings main in first.
 - **Then:** 3D1-LL1-light. It lifts every later picture.
-- **Shadows and light come first in every cycle.** Six tasks wait on them. The lead reviews and merges them before any other task that is ready.
-- **Then, up to four builders at once:** 3D1-GR1-ground, 3D1-AC1-actors, 3D1-LL1-life; 3D1-WM1-buildings and 3D1-KT1-props after the route decision.
+- **Shadows and light come first in every cycle.** Five tasks wait on them. When several tasks are ready in the same cycle, the lead reviews and merges these two first. A ready task never waits for one that is not ready: while shadows or light is with its builder, the lead reviews and merges whatever else is ready (D19).
+- **On any free seat, from 1 December 10:00Z (D19):** 3D1-GR1-ground. It starts before shadows and light have merged, in its own files, and merges only after both.
+- **Then, up to four builders at once:** 3D1-AC1-actors, 3D1-LL1-life; 3D1-WM1-buildings and 3D1-KT1-props after the route decision.
 - **Last:** 3D1-M1-slice.
 - **Phase 3** opens once 3D1-SC1-screen has merged and its cards are on main. Its tasks take a seat only when no task above is waiting for one.

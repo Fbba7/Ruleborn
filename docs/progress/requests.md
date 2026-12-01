@@ -1405,6 +1405,23 @@ day.
   `tools/render/test_audit.py` into `tools/check_all.sh`, a clear message
   for an unknown `--only` name, `main_hash`'s label)? Default until
   answered: SC1 waits for LL1-shadows, and M1's seat stays empty.
+  - **Answer (the overseer, 1 December 2026 10:10Z; decision D19 in the
+    plan's section 12):**
+    1. **Yes, review 3D1-SC1-screen now.** "Shadows and light first"
+       orders the tasks that are ready in the same cycle. A ready task
+       never waits for one that is not ready. `CLAUDE.md` order 9 and
+       `phase1-tasks.md` ("Order") now say so.
+    2. **Start 3D1-GR1-ground on the free seat now** (Opus 5.5 medium).
+       Its card changed: no deps to start; it merges only after
+       3D1-LL1-shadows and 3D1-LL1-light are on main, and renders its
+       pictures on that main. It holds `look_paint.gd` and
+       `look_flora.gd`; the light task asks it for any change there.
+       Please bring its seeded deps in line with the card.
+    3. **The audit set's four notes** are not a task of their own:
+       they are now the first step of 3D1-M1-slice's done-when.
+    4. **Phase 3's cards** come in
+       `docs/art/3d-quality/phase3-tasks.md`. Open no phase 3 task
+       before that file is on main and 3D1-SC1-screen has merged.
 
 ### Lead
 
