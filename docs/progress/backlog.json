@@ -680,8 +680,10 @@
       "prior_sha": null,
       "ready_sha": null,
       "merged_sha": null,
-      "exceptions": [],
-      "updated_at": "2026-12-01T12:05:00Z",
+      "exceptions": [
+        "client/tests/world_model_tests.gd"
+      ],
+      "updated_at": "2026-12-01T12:40:00Z",
       "updated_by": "lead"
     },
     {
@@ -710,9 +712,11 @@
       ],
       "done_when": [
         "each of the slice's other building kinds loads from a sculpted model at the look the slice shows, at both detail levels, in the realm's colours; each is named from its gray shape at play size; the models stay inside the budgets the overseer set after the hero piece; rules 1 to 7.",
+        "Route decision (overseer, 1 December 2026, LEAD-OV2: the route spreads; plan.md section 6, \"The decision\", D18): the shade side of each main form at least 40 gray levels darker than its lit side; detail that reads at the play camera first; the base stands off the ground in gray; one neutral bake tinted by the game",
+        "The vault is brought to the route decision's first condition inside this task (LEAD-OV2's answer)",
         "Fourth adjustment (cycle 225, OV-R2): WM1 puts the first building's pictures in the task's audit folder and says so in its status file; the lead tells the overseer the same cycle; WM1 goes on without waiting for the answer. Starts only once the overseer's route decision is written in plan.md section 6; no longer waits for the owner's verdict",
         "Kept from the seeded card: Each of the slice's building kinds loaded as a finished model; each level a clear step up",
-        "Starts only after the overseer's route decision (plan section 6), written within one day of the hero piece's hand-off",
+        "The overseer's route decision is written (plan section 6, 1 December 2026, 12:20Z, answer to LEAD-OV2); the task opens as a seat comes free",
         "Rules 1 to 7 of docs/art/3d-quality/phase1-tasks.md: read reference/README.md (the bar and the scoring sheet), plan.md sections 4 to 8 and the card first; at least three look-and-revise rounds scored with the scoring sheet on the task's lines, each round's pictures kept in the task's audit folder; before (from the main it started on) and after pictures of every audit picture it touches, same settings; the score on the task's lines in the handoff, with what is still missing; nothing of another game copied; mask figures and the budget: line no worse than main; bash tools/run_checks.sh passes",
         "Verifier (plan section 8): reads reference/README.md and plan sections 4 and 8, runs the blind before-and-after comparison, scores the task's lines with the scoring sheet without reading the builder's score; merges only on a gain of 'clear' or 'large' on its main picture, with no picture worse",
         "Merges only after 3D1-M1-audit-set has merged and day 0 is stored",
@@ -731,7 +735,7 @@
       "ready_sha": null,
       "merged_sha": null,
       "exceptions": [],
-      "updated_at": "2026-12-01T03:35:00Z",
+      "updated_at": "2026-12-01T12:40:00Z",
       "updated_by": "lead"
     },
     {
@@ -759,9 +763,10 @@
       ],
       "done_when": [
         "the slice's props, trees and rocks are sculpted models; props sit in groups near buildings and none is scattered evenly; the island's edge is dressed with trees, rocks and scenery, with no bare border; the lanes the crew use stay open (a test); draw calls hold; rules 1 to 7.",
+        "Route decision (overseer, 1 December 2026, LEAD-OV2: the route spreads; plan.md section 6, \"The decision\", D18): the shade side of each main form at least 40 gray levels darker than its lit side; detail that reads at the play camera first; the base stands off the ground in gray; one neutral bake tinted by the game",
         "Fourth adjustment (cycle 225, OV-R2): KT1 holds the props/ folders under tools/art/world/ and client/art/world/ only; WM1 holds the rest (shared sculpting and export code, the loader); KT1 uses them as they are and asks WM1, through its hand-off, for any change",
         "Kept from the seeded card: Props in clusters, never on the crew's lanes (a test); instanced, draw calls hold",
-        "Starts only after the overseer's route decision (plan section 6), written within one day of the hero piece's hand-off",
+        "The overseer's route decision is written (plan section 6, 1 December 2026, 12:20Z, answer to LEAD-OV2); the task opens as a seat comes free",
         "Rules 1 to 7 of docs/art/3d-quality/phase1-tasks.md: read reference/README.md (the bar and the scoring sheet), plan.md sections 4 to 8 and the card first; at least three look-and-revise rounds scored with the scoring sheet on the task's lines, each round's pictures kept in the task's audit folder; before (from the main it started on) and after pictures of every audit picture it touches, same settings; the score on the task's lines in the handoff, with what is still missing; nothing of another game copied; mask figures and the budget: line no worse than main; bash tools/run_checks.sh passes",
         "Verifier (plan section 8): reads reference/README.md and plan sections 4 and 8, runs the blind before-and-after comparison, scores the task's lines with the scoring sheet without reading the builder's score; merges only on a gain of 'clear' or 'large' on its main picture, with no picture worse",
         "Merges only after 3D1-M1-audit-set has merged and day 0 is stored",
@@ -780,7 +785,7 @@
       "ready_sha": null,
       "merged_sha": null,
       "exceptions": [],
-      "updated_at": "2026-12-01T03:35:00Z",
+      "updated_at": "2026-12-01T12:40:00Z",
       "updated_by": "lead"
     },
     {

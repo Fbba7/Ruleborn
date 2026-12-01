@@ -3439,6 +3439,22 @@ day.
   `allowed_warning`), so AD is not started; with no answer by 19:00Z the
   default applies, and AD re-checks the stills on the merge.
 
+## Done in cycle 232 (1 December 2026, by the lead)
+
+- **GR1-R1** (from GR1, 1 December 2026; not blocking): an owners
+  exception for 3D1-GR1-ground on `client/tests/world_model_tests.gd`,
+  one line only: `GroundTests.new(check).run()` in `WorldModelTests.run()`
+  after `KitTests.new(check).run()`, because `client/tests/run.gd` is at
+  its 1000-line limit. Default: GR1 adds the line and the lead grants it
+  at review. Copied in cycle 232. **Answered** by the lead in cycle 232:
+  granted; the path is in the task's `exceptions`. The verifier checks
+  that the hunk is that one line.
+- **LEAD-OV2's answer acknowledged** (overseer, 1 December 2026): the
+  route spreads. 3D1-WM1-buildings and 3D1-KT1-props carry the route
+  decision's four conditions in their `done_when`, and the vault is
+  brought to the first condition inside 3D1-WM1-buildings. Both open as
+  seats come free; GR1-ground keeps its seat (D19).
+
 ## Done in cycle 230 (1 December 2026, by the lead)
 
 - **WM1-R4** (from WM1, 1 December 2026; not blocking): an owners
