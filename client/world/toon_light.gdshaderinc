@@ -87,19 +87,23 @@ void light() {
 		shade = max(shade, 1.0 - smoothstep(-0.12, 0.02, sun_ndl));
 	}
 	float lit = toon_ramp(mix(min(ndl, -0.12), ndl, shade));
-	// Under a low sun the shadowed step is lifted partway back toward the lit
-	// one: dusk's long shadows lie across open ground, and a full step down
-	// there read as dark holes (Emberreach at 19).
-	lit = mix(lit, toon_ramp(ndl), 0.45 * low);
+	// Under a low sun the shadowed step is lifted most of the way back toward
+	// the lit one: dusk's long shadows lie across open ground, and a full step
+	// down there read as dark holes (Emberreach at 19); less than this left
+	// the dusk guard's own shade and the patch behind him near the ground's
+	// gray (heist_dusk).
+	lit = mix(lit, toon_ramp(ndl), 0.65 * low);
 	// Shade falls toward violet, not toward black.
 	vec3 tint = mix(shadow_tint.rgb, vec3(1.0), lit);
 	DIFFUSE_LIGHT += LIGHT_COLOR / PI * lit * tint;
 	if (LIGHT_IS_DIRECTIONAL) {
 		float cast = (1.0 - shade) * smoothstep(-0.05, 0.25, sun_ndl);
-		// A low sun's long shadows cover much of the frame: ease them to a
-		// quarter as the sun nears the horizon, so dusk stays readable and its
-		// shadows lie as soft pools, not dark holes.
-		cast *= mix(1.0, 0.25, low);
+		// A low sun's long shadows cover much of the frame: ease them to an
+		// eighth as the sun nears the horizon, so dusk stays readable and its
+		// shadows lie as soft pools, not dark holes (at a quarter the dusk
+		// guard's own shadow, under his lantern's clear halo, sank toward the
+		// ground's gray).
+		cast *= mix(1.0, 0.12, low);
 		// A dim light (the moon) sits on a dim fill: taking back as much of it
 		// crushes the shadow to black, so ease it a little there (a dusk sun
 		// is dim too, and its long shadows must still show).

@@ -246,6 +246,20 @@ func _dusk() -> void:
 		and code.find("float shade = smoothstep(", warm) > warm
 	check.call("a warm dusk sun's shadows are eased and softened as a low sun's, so they read as tinted shade",
 		eased, "warmth read %s, eased before the shade %s" % [warm >= 0, eased])
+	# Lifted well past a third of the way back: at 0.45 the dusk guard's
+	# own shade and the box's patch behind him still sank toward the
+	# ground's gray (Q3 +0.043 against main, resync 3).
+	var lift_at := RegEx.create_from_string("lit = mix\\(lit, toon_ramp\\(ndl\\), ([0-9.]+) \\* low\\)").search(code)
+	var lift := lift_at.get_string(1).to_float() if lift_at != null else 0.0
+	check.call("under a low or warm sun the shadowed step is lifted most of the way back (dusk's soft pools)",
+		lift >= 0.6 and lift <= 0.8, "lift %.2f" % lift)
+	# The cast take-back eased to an eighth, not a quarter, near the horizon:
+	# at a quarter the dusk guard's own shadow, under his lantern's clear
+	# halo, still sank toward the ground's gray (Q3 +0.04 against main).
+	var ease_at := RegEx.create_from_string("cast \\*= mix\\(1\\.0, ([0-9.]+), low\\)").search(code)
+	var take_back := ease_at.get_string(1).to_float() if ease_at != null else 1.0
+	check.call("under a low or warm sun a cast shadow takes back at most an eighth of the light (soft dusk pools)",
+		take_back > 0.0 and take_back <= 0.15, "cast ease %.2f" % take_back)
 	# A figure casts its own shadow now, and under a dusk sun its spikes and
 	# lantern speckled its head with it, down to the ground's gray (Q3): a
 	# figure's shadow is eased there as the world's is.
@@ -253,7 +267,7 @@ func _dusk() -> void:
 	var bwarm := body.find("LIGHT_COLOR.b / max(LIGHT_COLOR.r")
 	var lit := body.find("float lit = creature_ramp(")
 	var figure := bwarm >= 0 and lit > bwarm and body.find("mix(mix(0.62,", lit) > lit
-	check.call("under a low or warm sun a figure's own shadow on it is eased, so it does not speckle the figure toward the ground's gray",
+	check.call("under a low or warm sun a figure's own shadow on it is eased, not speckled to the ground's gray",
 		figure, "warmth read %s, eased in the figure's shade %s" % [bwarm >= 0, figure])
 
 
@@ -298,6 +312,13 @@ func _patches(view: WorldView) -> void:
 	check.call("a soft dark patch lies where every building, tree and prop meets the ground (the bar's grounding)",
 		spots.size() >= 5 and count >= spots.size() and dark,
 		"%d standing tiles, %d patches, lit as the cast shade %s" % [spots.size(), count, dark])
+	# Drawn before the other clear ground pieces: laid after the home lamp's
+	# warm pool (kit_features' clear ring), a patch dimmed its light from
+	# [119, 95, 52] to [80, 55, 34] (resync 3).
+	var first := node is GeometryInstance3D and (node as GeometryInstance3D).material_override != null \
+		and (node as GeometryInstance3D).material_override.render_priority < 0
+	check.call("the patches are drawn before the clear pools on the ground, so a lamp's warm pool lies over them",
+		first, "patch render priority below the clear pieces' %s" % first)
 	_patch_colours(view, spots, node)
 	# A figure's own blob lies 2 cm over its tile (WorldView._blob): a patch
 	# laid over it covered the figure's own contact shadow.

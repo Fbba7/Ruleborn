@@ -9,12 +9,12 @@
   "task_state": "working",
   "claimed_at": "2026-12-01T17:40:10Z",
   "lease_until": "2026-12-01T20:40:10Z",
-  "updated_at": "2026-12-01T18:13:23Z",
-  "expected_next_update_by": "2026-12-01T18:58:23Z",
+  "updated_at": "2026-12-01T18:32:52Z",
+  "expected_next_update_by": "2026-12-01T19:17:52Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "4e5a3cfe58be7179a7cf30142d4117188b3a2495",
-    "next_step": "Resync 3: round 2 rendered; dusk's shadowed step lifted to 0.65 under a low sun (heist_dusk guard Q3 +0.030 to main, within tolerance; test fails before, passes after); next the home lamp pool (patches drawn before clear rings), then round 3 and blind picks"
+    "next_step": "Resync 3: round 3 committed (shadowed step lifted 0.65 and cast eased to an eighth under a low sun, heist_dusk guard Q3 about +0.027 to main; patches drawn before the clear pools so the home lamp keeps its light; each with a test failing first); next the final round's renders, blind picks, README and checks"
   },
   "precheck": {
     "sha": "4e5a3cfe58be7179a7cf30142d4117188b3a2495",
@@ -132,5 +132,5 @@
   ],
   "answers": [],
   "notes": "Third resync of 3D1-LL1-shadows on Opus 5.5 at effort high (order 7, a resync), after the verifier's send-back of 1 December 2026, 17:36Z. The branch contains main 3661f17a (merge a7dc4b4b).",
-  "next_step": "Resync 3: round 2 rendered; dusk's shadowed step lifted to 0.65 under a low sun (heist_dusk guard Q3 +0.030 to main, within tolerance; test fails before, passes after); next the home lamp pool (patches drawn before clear rings), then round 3 and blind picks"
+  "next_step": "Resync 3: round 3 committed (shadowed step lifted 0.65 and cast eased to an eighth under a low sun, heist_dusk guard Q3 about +0.027 to main; patches drawn before the clear pools so the home lamp keeps its light; each with a test failing first); next the final round's renders, blind picks, README and checks"
 }

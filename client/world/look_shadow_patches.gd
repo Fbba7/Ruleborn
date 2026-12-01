@@ -86,6 +86,10 @@ func _init(statics: Node3D, standing: Array[Vector3]) -> void:
 	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var m := ShaderMaterial.new()
 	m.shader = shader()
+	# Before the other clear ground pieces (a lamp's warm pool, a figure's
+	# blob), so they lie over a patch and keep their light; still after the
+	# law marks laid under everything (LawFx.UNDER).
+	m.render_priority = -1
 	material_override = m
 	multimesh = MultiMesh.new()
 	multimesh.transform_format = MultiMesh.TRANSFORM_3D
