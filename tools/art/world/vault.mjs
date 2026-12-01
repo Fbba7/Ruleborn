@@ -433,9 +433,9 @@ const lerp3 = (a, b, t) => [mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2], b[
 // the tidehold palette instead, only for the comparison of hero-piece.md's
 // question 1 (export_world.mjs --realm).
 const PAL = {
-  [PAD]: [hex('#E8CDB4'), hex('#C9A68E'), hex('#7E5E62')],
-  [PLINTH]: [hex('#C9AFA8'), hex('#9E8088'), hex('#5E4766')],
-  [STONE]: [hex('#FFE8D2'), hex('#EBC6AE'), hex('#A07C8E')],
+  [PAD]: [hex('#EADBC0'), hex('#BCA88C'), hex('#6A5654')],
+  [PLINTH]: [hex('#B4A0AE'), hex('#806A84'), hex('#3E3050')],
+  [STONE]: [hex('#FFF4DE'), hex('#F8D8B2'), hex('#B98C7C')],
   [BRASS]: [hex('#FFE59A'), hex('#E0A63E'), hex('#8E4F22')],
   [GOLD]: [hex('#FFF6BE'), hex('#FFC531'), hex('#B4621A')],
   [IRON]: [hex('#9E95C0'), hex('#5A5070'), hex('#2C2440')],
@@ -487,11 +487,15 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx) {
       const e = v.edge * 0.24;
       base = lerp3(base, pal[2], (1 - smoothstep(0.0, 0.03, e)) * 0.55);
       base = lerp3(base, pal[0], smoothstep(0.04, 0.1, e) * 0.25);
-      // Moss-free, swept: a few darker speckles.
+      // Swept in the middle: a few darker speckles.
       if (noise3(x * 90, 0, z * 90) > 0.55) base = lerp3(base, pal[2], 0.25);
-      // Fade the far rim into the ground.
+      // Towards the rim moss creeps out of the joints, then over the stones,
+      // and the rim sinks into the grass.
       const r = len2(x, z);
-      base = lerp3(base, lerp3(pal[2], hex('#4E6A3A'), 0.45), smoothstep(0.72, 0.95, r) * 0.7);
+      const moss = hex('#5E7E36');
+      const creep = smoothstep(0.5, 0.9, r + fbm3(x * 9, 0, z * 9, 2) * 0.18);
+      base = lerp3(base, moss, (1 - smoothstep(0.0, 0.05, e)) * creep * 0.8);
+      base = lerp3(base, lerp3(moss, pal[2], 0.35), smoothstep(0.8, 0.98, r) * 0.75);
       break;
     }
     case PLINTH:
@@ -582,7 +586,7 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx) {
     col = lerp3(col, m === ROOF ? PAL[ROOF][0] : [col[0] * 1.15, col[1] * 1.12, col[2] * 1.05], clamp(blot, 0, 1) * 0.35);
     col = lerp3(col, [col[0] * 0.9, col[1] * 0.86, col[2] * 0.92], clamp(-blot, 0, 1) * 0.6);
     const occ = 1 - ao;
-    col = lerp3(col, [col[0] * SHADE[0] * 1.2, col[1] * SHADE[1] * 1.2, col[2] * SHADE[2] * 1.2], clamp(occ * 1.3, 0, 0.85));
+    col = lerp3(col, [col[0] * SHADE[0] * 1.2, col[1] * SHADE[1] * 1.2, col[2] * SHADE[2] * 1.2], clamp(occ * 1.3, 0, 0.72));
     const edge = smoothstep(0.25, 0.75, cx);
     col = lerp3(col, [Math.min(1, col[0] * 1.25 + 0.08), Math.min(1, col[1] * 1.22 + 0.07), Math.min(1, col[2] * 1.15 + 0.05)], edge * 0.7);
     // Sky light: what faces up takes a cool lift from the open sky.

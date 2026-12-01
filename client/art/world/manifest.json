@@ -15,24 +15,24 @@
             "vault_paint.jpg",
             "vault_mask.png"
           ],
-          "bytes": 321378
+          "bytes": 323184
         },
         "mid": {
           "size": 256,
           "tris": {
-            "shut": 579,
-            "open": 679
+            "shut": 575,
+            "open": 675
           },
           "files": [
             "vault_mid.glb",
             "vault_mid_paint.jpg",
             "vault_mid_mask.png"
           ],
-          "bytes": 123080
+          "bytes": 120831
         }
       },
       "source": "tools/art/world/vault.mjs",
-      "source_sha1": "09fc5b7ae4bc0611cec93684a56e93ce47f8730d"
+      "source_sha1": "ff1fff8f7348d4c173c26954e856eb5c1a43bb70"
     }
   }
 }

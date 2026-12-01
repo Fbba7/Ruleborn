@@ -47,7 +47,7 @@ const LEVELS = arg('--levels', 'full,mid').split(',');
 // the brief's ~1,800 (FULL) and ~700 (MID).
 const LEVEL = {
   full: { suffix: '', size: 512, tris: { Base: 960, Lid: 520, Hoard: 300 } },
-  mid: { suffix: '_mid', size: 256, tris: { Base: 380, Lid: 200, Hoard: 100 } },
+  mid: { suffix: '_mid', size: 256, tris: { Base: 300, Lid: 280, Hoard: 100 } },
 };
 
 // Each building: its module, and per part the meshing grid cell.

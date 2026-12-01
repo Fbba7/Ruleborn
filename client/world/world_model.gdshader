@@ -26,7 +26,8 @@ uniform vec4 glow_ref : source_color = vec4(0.878, 0.361, 0.706, 1.0);
 // 0 by day, 1 at night (WorldModel.by_hour): what glows shines brighter.
 uniform float night = 0.0;
 uniform float glow = 1.0;
-uniform vec4 shadow_tint : source_color = vec4(0.55, 0.47, 0.82, 1.0);
+uniform vec4 shadow_tint : source_color = vec4(0.66, 0.6, 0.9, 1.0);
+uniform vec4 lit_tint : source_color = vec4(1.0, 0.96, 0.88, 1.0);
 uniform vec4 rim_colour : source_color = vec4(1.0, 0.86, 0.96, 1.0);
 uniform float rim_strength : hint_range(0.0, 1.0) = 0.22;
 
@@ -50,10 +51,11 @@ void light() {
 	float ndl = dot(NORMAL, LIGHT);
 	float shade = smoothstep(0.2, 0.8, ATTENUATION);
 	// A wrapped, smooth light: the paint already carries the form's shading,
-	// so the sun only lifts and lowers it, and its shade is gentle.
-	float w = smoothstep(-0.6, 1.0, ndl);
-	float lit = mix(0.42, 1.0, w * mix(0.55, 1.0, shade));
-	vec3 tint = mix(shadow_tint.rgb, vec3(1.0), lit);
+	// so the sun lifts the lit side warm and leaves the shade a clear violet
+	// step lower, colour kept.
+	float w = smoothstep(-0.35, 0.85, ndl);
+	float lit = mix(0.5, 1.1, w * mix(0.6, 1.0, shade));
+	vec3 tint = mix(shadow_tint.rgb, lit_tint.rgb, clamp(lit, 0.0, 1.0));
 	DIFFUSE_LIGHT += LIGHT_COLOR / PI * lit * tint;
 	float rim = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0) * step(0.0, ndl) * shade;
 	SPECULAR_LIGHT += LIGHT_COLOR / PI * rim_colour.rgb * rim * rim_strength;

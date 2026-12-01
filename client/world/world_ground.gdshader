@@ -12,10 +12,10 @@ uniform float height = 1.6;
 uniform float radius = 0.92;
 uniform vec4 contact_colour : source_color = vec4(0.45, 0.38, 0.6, 1.0);
 uniform vec4 worn_colour : source_color = vec4(1.0, 0.9, 0.78, 1.0);
-uniform vec4 shadow_colour : source_color = vec4(0.7, 0.64, 0.85, 1.0);
-uniform float contact_strength = 0.6;
+uniform vec4 shadow_colour : source_color = vec4(0.52, 0.47, 0.74, 1.0);
+uniform float contact_strength = 0.7;
 uniform float worn_strength = 0.55;
-uniform float shadow_strength = 0.6;
+uniform float shadow_strength = 0.8;
 
 varying vec2 p;
 
@@ -38,9 +38,9 @@ void fragment() {
 	float worn = (1.0 - smoothstep(radius * 1.15, radius * (1.75 + rag), d)) * (1.0 - contact);
 	// The thrown shadow: as long as the sun is low, falling away from it.
 	vec2 away = -normalize(sun.xz + vec2(1e-4, 0.0));
-	float len = clamp(height * length(sun.xz) / max(sun.y, 0.15), 0.3, 1.35);
+	float len = clamp(height * length(sun.xz) / max(sun.y, 0.15), 0.7, 1.45);
 	float s = capsule(p, vec2(0.0), away * len, radius * 0.72);
-	float thrown = (1.0 - smoothstep(-0.35, 0.3, s)) * (1.0 - contact * 0.6);
+	float thrown = (1.0 - smoothstep(-0.25, 0.22, s)) * (1.0 - contact * 0.6);
 	// Fade at the quad's edge, so it never shows.
 	float edge = 1.0 - smoothstep(1.7, 2.15, max(abs(p.x), abs(p.y)));
 	vec3 c = vec3(1.0);
