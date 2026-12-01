@@ -1,24 +1,27 @@
 # DT1 data track: progress
 
-- Status: Green: full checks pass on `1657b290`; 3D0-DT1-data-spec is
-  ready again after its second resync.
-- Progress: 0 of 1 tasks merged; 3D0-DT1-data-spec in its second resync
-  (cycle 200).
-- Done: `guards()` adds `near`, `mid`, `peripheral` and `suspicion`, with a
-  byte-for-byte replay test; a heist shot with a Suspicious guard; the data
-  spec ([`docs/art/3d-quality/data-spec.md`](../art/3d-quality/data-spec.md)),
-  section 3 rebuilt from the sim source and now with the realm's watch.
-- Next: the verifier reviews the diff; then the lead merges.
+- Status: Working: 3D3-DT1-sight claimed on `claude/3d-sight`.
+- Progress: 0 of 2 phase 3 tasks merged (3D3-DT1-sight, then
+  3D3-DT1-orders); phase 0's 3D0-DT1-data-spec is merged.
+- Done: nothing yet on this task.
+- Next: failing tests, then `sight_zones`, `cover_tiles`, `Guard::heard()`
+  and the extension's `zones()`, `cover()` and `heard`.
 - Blocked by: none.
 - Owner decision needed: none.
 
 | Deliverable | Weight (h) | Status | Evidence |
 |---|---:|---|---|
-| `guards()`: near, mid, peripheral, suspicion; the replay test | 1.0 | done | `81706999` |
-| The shot of a Suspicious guard | 1.0 | done | `fdf380a0` |
-| The data spec | 1.5 | done | `docs/art/3d-quality/data-spec.md` |
+| Sim: zone helper, `sight_zones`, `cover_tiles`, `Guard::heard()`, tests | 2.0 | open | — |
+| Extension: `zones()`, `cover()`, `heard`; byte-for-byte test reads them | 1.0 | open | — |
+| `zones()` timed on the pilot realm's largest island; spec section 8 | 0.5 | open | — |
 
 ## Handoff
+
+- 3D3-DT1-sight claimed 2026-12-01T15:55Z, branch `claude/3d-sight` from
+  main `c40b39ce`.
+
+## Phase 0 history (3D0-DT1-data-spec, merged)
+
 
 - Last verified commit: `1657b290` (pre-check green, 2026-11-25T20:30Z;
   the ready_sha). Main's cycle 201 bookkeeping (only `docs/progress/`) is
