@@ -1,0 +1,25 @@
+{
+  "agent": "SM1",
+  "role": "stealth markers",
+  "branch": "claude/3d-stealth-markers",
+  "model": "Opus 5.5, effort medium",
+  "agent_state": "active",
+  "task_id": "3D3-SM1-stealth",
+  "task_state": "claimed",
+  "claimed_at": "2026-12-01T20:25:00Z",
+  "lease_until": "2026-12-01T23:25:00Z",
+  "updated_at": "2026-12-01T20:25:00Z",
+  "expected_next_update_by": "2026-12-01T21:10:00Z",
+  "long_run": null,
+  "progress_marker": {
+    "last_green_sha": null,
+    "next_step": "Read the markers' code and the audit set, render the before pictures, then the stealth tests first."
+  },
+  "precheck": null,
+  "gate_request": null,
+  "ready_sha": null,
+  "stop_at": "2026-12-08T21:00:00Z",
+  "acks": [],
+  "requests": [],
+  "answers": []
+}
