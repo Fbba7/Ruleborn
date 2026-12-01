@@ -18,13 +18,21 @@ casts a visible shadow at the play camera). Every picture here comes from
 
 | Folder | Code | What it showed |
 |---|---|---|
-| `r0-main/` | main at 3e2efd70 (before) | No cast shadow anywhere: the orthogonal shadow mode draws nothing under the Compatibility renderer, its 48 m reach stops short of the 74 m camera, and figures cast nothing. Only the contact discs ground the figures. |
+| `r0-main/` | main at 3e2efd70 (before) | No cast shadow anywhere: the sun's 48 m shadow reach stops short of the camera, which stands about 74 m from the ground it looks at, so every shadow lay past the reach; the sun also stood near the camera's back, and figures cast nothing. Only the contact discs ground the figures. |
 | `r1-no-depth/` | four splits, reach 120 m, the sun moved off the camera's back, figures cast | Shadows exist but read as a faint tint: the sun is a small share of the light beside the sky's fill. |
 | `r2-fix/` | r1 plus `shadow_depth` 1.4 in `toon_light.gdshaderinc` | Shadows clear at every moment and hour, moon shadows at night, no acne. At dusk the long shadows were very dark and covered much of the frame. |
-| `r3-eased/` | r2 with the cast term eased to two thirds as the sun nears the horizon | Dusk keeps its long shadows but lighter, so the ground and figures in them stay readable; noon and night barely change. The final state. |
+| `r3-eased/` | r2 with the cast term eased to two thirds as the sun nears the horizon | Dusk keeps its long shadows but lighter, so the ground and figures in them stay readable; noon and night barely change. |
+| `r4-patches/` | r3 plus a soft dark patch under every standing tile (one MultiMesh), and the cast term eased further at a low or dim light | The patches ground the house, fence, hedges and markers; but the extra easing nearly wiped the dusk shadows. |
+| `r5-tuned/` | r4 with the easing set back near r3's (two thirds at the horizon, three quarters for a dim light) | Dusk's long shadows are back beside the patches; noon and night as in r3. The final state. |
 
 `crop-dusk-r0-r2-r3.jpg` and `crop-noon-r0-r2-r3.jpg` show the same crop
-(the house, tree, hedges and the crew) from r0, r2 and r3, left to right.
+(the house, tree, hedges and the crew) from r0, r2 and r3, left to right;
+`crop-{dusk,noon,night}-r0-r3-r5.jpg` show it from r0, r3 and r5.
+
+Other views that use the toon light were rendered before and after
+(`universe_home`, `universe_zoom`, `screen_stage`): the stage's figure now
+throws a shadow on its plinth, darker beneath but not black; the universe
+views do not change (their sun casts only at the close zoom).
 
 The signpost lantern swings, so it differs between any two runs, main
 included.
@@ -35,8 +43,9 @@ included.
 |---|---:|---:|---:|---:|
 | main (r0) | 70 | 120 | 0 | 56,480 (sneak) |
 | r3 | 91 | 141 | 65,688 | 56,480 (sneak), 56,900 (start), 56,680 (vault) |
+| r5 | 91 | 141 (140 at vault) | 65,256 | 56,532 (sneak), 56,580 (night), 56,952 (start), 56,732 (vault) |
 
-Both under the limits of 150 draw calls and 60,000 mesh triangles.
+All under the limits of 150 draw calls and 60,000 mesh triangles. Measured at the default play zoom; the patches add one draw call.
 
 ## Mask figures (sneak), main against r3
 

@@ -42,8 +42,14 @@ void light() {
 		// A low sun's long shadows cover much of the frame: ease them to two
 		// thirds as the sun nears the horizon, so dusk stays readable.
 		float height = (INV_VIEW_MATRIX * vec4(LIGHT, 0.0)).y;
-		cast *= mix(0.65, 1.0, smoothstep(0.15, 0.6, height));
-		DIFFUSE_LIGHT -= LIGHT_COLOR / PI * cast * shadow_depth * (vec3(1.0) - shadow_tint.rgb * 0.5);
+		cast *= mix(0.66, 1.0, smoothstep(0.15, 0.6, height));
+		// A dim light (the moon) sits on a dim fill: taking back as much of it
+		// crushes the shadow to black, so ease it a little there (a dusk sun
+		// is dim too, and its long shadows must still show).
+		float strength = max(LIGHT_COLOR.r, max(LIGHT_COLOR.g, LIGHT_COLOR.b));
+		cast *= mix(0.75, 1.0, smoothstep(0.15, 0.6, strength));
+		// Cool: the fill's blue is taken back least, so a shadow reads violet.
+		DIFFUSE_LIGHT -= LIGHT_COLOR / PI * cast * shadow_depth * (vec3(1.0) - shadow_tint.rgb * 0.65);
 	}
 	// A soft rim on the lit side.
 	float rim = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0) * step(0.0, ndl) * shade;

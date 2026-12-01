@@ -3,7 +3,7 @@ extends RefCounted
 ## The sun's shadows in the heist (world/world_look.gd, 3D1-LL1-shadows, F1):
 ## every building, tree and figure casts one that shows at the play camera.
 ## Headless, so checked from the settings and the geometry that decide it:
-## a shadow mode the Compatibility renderer draws, a shadow distance that
+## split shadow maps, a shadow distance that
 ## reaches all the ground the camera sees, a sun that stands to the camera's
 ## side (behind it, each shadow hides behind its own caster), and casters
 ## that cast.
@@ -34,15 +34,16 @@ func run() -> void:
 	_side(view)
 	_casters(view)
 	_depth()
+	_patches(view)
 	view.queue_free()
 	await tree.process_frame
 
 
-## Under the Compatibility renderer an orthogonal directional shadow draws
-## nothing; the split modes do.
+## Over the long reach the heist needs, one orthogonal map grows too coarse
+## for a figure's shadow; the split modes keep the near shadows sharp.
 func _mode(view: WorldView) -> void:
 	var mode := view.sun.directional_shadow_mode
-	check.call("the sun casts shadows in a mode the Compatibility renderer draws (split, not orthogonal)",
+	check.call("the sun casts shadows in split mode, sharp enough near the camera over the long reach (not one orthogonal map)",
 		view.sun.shadow_enabled and mode != DirectionalLight3D.SHADOW_ORTHOGONAL, "mode %d" % mode)
 
 
@@ -60,9 +61,10 @@ func _reach(view: WorldView) -> void:
 		far = maxf(far, _farthest_ground(view.camera))
 	view.follow = []
 	view.set_zoom(1)
-	var reach := view.sun.directional_shadow_max_distance
-	check.call("the sun's shadows reach the farthest ground the heist camera shows at every zoom",
-		far > 0.0 and far <= reach, "farthest %.1f m, shadows reach %.1f m" % [far, reach])
+	# Shadows fade out over the last part of their distance.
+	var reach := view.sun.directional_shadow_max_distance * view.sun.directional_shadow_fade_start
+	check.call("the sun's shadows reach the farthest ground the heist camera shows at every zoom, before they fade",
+		far > 0.0 and far <= reach, "farthest %.1f m, shadows full to %.1f m" % [far, reach])
 
 
 ## The farthest point of the ground (y = 0) that the frame's corners and
@@ -116,7 +118,8 @@ func _casters(view: WorldView) -> void:
 	var model := CreatureModel.make(&"archivist")
 	var skins: Array[String] = []
 	for mi: Node in model.find_children("*", "MeshInstance3D", true, false):
-		if (mi as MeshInstance3D).skin != null or (mi as MeshInstance3D).skeleton != NodePath():
+		# The blob is the figure's painted contact disc: it lies on the ground.
+		if (mi as MeshInstance3D).mesh != null and mi.name != &"blob":
 			skins.append("%s %d" % [mi.name, (mi as GeometryInstance3D).cast_shadow])
 	var model_casts := not skins.is_empty()
 	for s: String in skins:
@@ -147,3 +150,22 @@ func _depth() -> void:
 	var depth := found.get_string(1).to_float() if found != null else 0.0
 	check.call("a cast shadow reads at the play camera: the toon light darkens it past the sun's own small share (F1)",
 		depth >= 1.0 and code.contains("shadow_depth *"), "shadow_depth %.2f" % depth)
+
+
+## The bar's grounding: a soft dark patch where each building, tree and prop
+## meets the ground, beside its thrown shadow. One MultiMesh of soft discs,
+## at least one over every tile where something stands.
+func _patches(view: WorldView) -> void:
+	# Reached by name, so the check fails (not breaks) where the look has none.
+	var spots: Array = view.look.call("tile_patches", view.statics) if view.look.has_method("tile_patches") else []
+	var node := view.statics.get_node_or_null("Patches")
+	var count := 0
+	var dark := false
+	if node is MultiMeshInstance3D and (node as MultiMeshInstance3D).multimesh != null:
+		var mm := (node as MultiMeshInstance3D).multimesh
+		count = mm.instance_count
+		dark = count > 0 and mm.get_instance_color(count - 1).v < 0.4 \
+			and (node as GeometryInstance3D).cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	check.call("a soft dark patch lies where every building, tree and prop meets the ground (the bar's grounding)",
+		spots.size() >= 5 and count >= spots.size() and dark,
+		"%d standing tiles, %d patches, dark %s" % [spots.size(), count, dark])
