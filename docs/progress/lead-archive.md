@@ -5,6 +5,34 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 231**, 1 December 2026, from about 10:10Z (session
+  `session_01SNkKxnFr4xPrshr4Fwow8h`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 230: WM1
+  marked 3D1-WM1-hero-piece ready at 721a48de; the overseer answered
+  LEAD-OV1 with D19 (b5a59032: review the screen task now, start the
+  ground task on a free seat) and wrote phase 3's cards (b8d49b11). The
+  lead set GR1's deps and M1-slice's done-when per D19 and seeded phase 3
+  from its cards (3b6b25ac). **Verify / merge:** a verifier (Opus 5.5 high) reviewed
+  3D1-SC1-screen at c5a5f4bf and **sent it back** (realm_home not framed,
+  universe_home rendered instead; 125 against 120 frame draw calls at
+  heist sneak); task to `resync`, `realm_screen.gd` and `stage_view.gd`
+  added to its files. A verifier (Opus 5.5 high) reviewed
+  3D1-WM1-hero-piece and passed it (blind gain clear at play, large at
+  close; 13/14, 18.6/20, at the bar; not blocking: the dome's light and
+  shade values sit too close). **Merged at cec2fbe6**, with WM1-R2 applied
+  at the merge: the export test's line in `tools/check_all.sh` (f185fccc)
+  and `tools/run_checks.sh` seeding `tools/art/node_modules` into the
+  checks' worktree (674e9a75), since the first run on f185fccc failed for
+  want of it; full checks passed on 674e9a75 (12:03Z). Both reviews have
+  `verdicts.md` entries. Merge lock taken and cleared. **Requests:**
+  LEAD-OV1's answer acknowledged; LEAD-OV2 to the overseer (hero piece
+  reviewed and merged; the route after it is the overseer's, so
+  WM1-buildings is not opened). **Sessions:** SC1 restarted at Opus 5.5
+  high (`session_01SNkKxpcfmB6VgFvaWXP49M`, resync); GR1 started on
+  WM1's freed seat (`session_01SNkKxnxYJcEde7r7hCoTYv`, Opus 5.5 medium,
+  3D1-GR1-ground, prompt added under "The agents' prompts"). Three
+  builders (LL1, SC1, GR1), the cap while the bar reads allowed_warning.
+
 - **Cycle 230**, 1 December 2026, from about 09:39Z (session
   `session_01SNkKxo6yZ1m9h2YaqQjepv`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). The changes since cycle 229: WM1

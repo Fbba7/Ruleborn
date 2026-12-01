@@ -217,8 +217,10 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxrMUmHdUi3sAVKgiu3` (cycle 233,
-1 December 2026 from about 13:10Z, started by the Opus 5.5 launcher).
+Latest lead cycle session: `session_01SNkKxp4BeUnDiWdvUBMKzz` (cycle 234,
+1 December 2026 from about 15:50Z, started by the Opus 5.5 launcher).
+Cycle 233's was `session_01SNkKxrMUmHdUi3sAVKgiu3` (1 December, from
+about 13:10Z).
 Cycle 232's was `session_01SNkKxntnpSMyfoUNoLyFKW` (1 December, from
 about 12:15Z).
 Cycle 231's was `session_01SNkKxnFr4xPrshr4Fwow8h` (1 December, from
@@ -1167,6 +1169,19 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
+- **Cycle 234**, 1 December 2026, from about 15:50Z (session
+  `session_01SNkKxp4BeUnDiWdvUBMKzz`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). Created while cycle 233 was
+  still closing: it waited for 233's push (7c09dec3, lock cleared) and
+  did not run alongside it. The changes since 233's saved heads:
+  GR1's full checks passed on fb141aa8 (4419c73e, 14:08Z); GR1 waits for
+  3D1-LL1-shadows and 3D1-LL1-light on main, so its passed
+  `expected_next_update_by` (14:53Z) is a wait, not a stall: no restart.
+  LL1 pushed resync 2 work (0a4e0765, 14:29Z); its session is working and
+  its status file still shows the sent-back ready at efd9e4e4, so nothing
+  is ready. The stray `claude/lead-candidate-233` is unchanged.
+  **Verify / merge:** nothing ready. **Sessions:** none started; three
+  builders (LL1, GR1, DT1), the cap while the bar reads allowed_warning.
 - **Cycle 233**, 1 December 2026, from about 13:10Z (session
   `session_01SNkKxrMUmHdUi3sAVKgiu3`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). The changes since cycle 232: SC1
@@ -1220,33 +1235,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   grounding in LL1's own files, soften emberreach's dusk, home, Q3).
   Three builders (LL1, SC1, GR1), the cap while the bar reads
   allowed_warning. No artifact republish: main's code did not move.
-- **Cycle 231**, 1 December 2026, from about 10:10Z (session
-  `session_01SNkKxnFr4xPrshr4Fwow8h`, started by the Opus 5.5 launcher,
-  Opus 5.5 at effort medium by order 7). The changes since cycle 230: WM1
-  marked 3D1-WM1-hero-piece ready at 721a48de; the overseer answered
-  LEAD-OV1 with D19 (b5a59032: review the screen task now, start the
-  ground task on a free seat) and wrote phase 3's cards (b8d49b11). The
-  lead set GR1's deps and M1-slice's done-when per D19 and seeded phase 3
-  from its cards (3b6b25ac). **Verify / merge:** a verifier (Opus 5.5 high) reviewed
-  3D1-SC1-screen at c5a5f4bf and **sent it back** (realm_home not framed,
-  universe_home rendered instead; 125 against 120 frame draw calls at
-  heist sneak); task to `resync`, `realm_screen.gd` and `stage_view.gd`
-  added to its files. A verifier (Opus 5.5 high) reviewed
-  3D1-WM1-hero-piece and passed it (blind gain clear at play, large at
-  close; 13/14, 18.6/20, at the bar; not blocking: the dome's light and
-  shade values sit too close). **Merged at cec2fbe6**, with WM1-R2 applied
-  at the merge: the export test's line in `tools/check_all.sh` (f185fccc)
-  and `tools/run_checks.sh` seeding `tools/art/node_modules` into the
-  checks' worktree (674e9a75), since the first run on f185fccc failed for
-  want of it; full checks passed on 674e9a75 (12:03Z). Both reviews have
-  `verdicts.md` entries. Merge lock taken and cleared. **Requests:**
-  LEAD-OV1's answer acknowledged; LEAD-OV2 to the overseer (hero piece
-  reviewed and merged; the route after it is the overseer's, so
-  WM1-buildings is not opened). **Sessions:** SC1 restarted at Opus 5.5
-  high (`session_01SNkKxpcfmB6VgFvaWXP49M`, resync); GR1 started on
-  WM1's freed seat (`session_01SNkKxnxYJcEde7r7hCoTYv`, Opus 5.5 medium,
-  3D1-GR1-ground, prompt added under "The agents' prompts"). Three
-  builders (LL1, SC1, GR1), the cap while the bar reads allowed_warning.
 - **Restart, 25 November 2026** (the overseer). The owner restarted the
   program on the 3D quality plan ("Based on the plan made by Fable, let's
   start the work. Opus 5.5 Medium for complex tasks. Sonnet 5.5 Medium for
