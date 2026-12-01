@@ -1,0 +1,76 @@
+{
+  "agent": "WM1",
+  "role": "world models track",
+  "branch": "claude/3d-world-models",
+  "model": "Opus 5.5",
+  "effort": "high",
+  "agent_state": "working",
+  "task_id": "3D1-WM1-hero-piece",
+  "task_state": "in_progress",
+  "claimed_at": "2026-12-01T02:25:00Z",
+  "lease_until": "2026-12-01T12:00:00Z",
+  "updated_at": "2026-12-01T09:21:00Z",
+  "expected_next_update_by": "2026-12-01T10:06:00Z",
+  "long_run": null,
+  "progress_marker": {
+    "last_green_sha": "6dc0502f4961dc4b375e1f8dbbd17c68b166608a",
+    "next_step": "full checks green on 6dc0502f (main of cycle 229 merged since: docs only); owners diff names only client/tests/world_tests.gd, so ready once WM1-R4 is granted (then merge main, re-run the owners diff and the checks if code moved, set ready_sha)"
+  },
+  "precheck": {
+    "sha": "6dc0502f4961dc4b375e1f8dbbd17c68b166608a",
+    "state": "PASS",
+    "exit": 0,
+    "finished_at": "2026-12-01T08:11:31Z",
+    "summary": "All checks passed."
+  },
+  "gate_request": null,
+  "ready_sha": null,
+  "stop_at": "2026-12-08T21:00:00Z",
+  "acks": [
+    {
+      "id": "M67",
+      "acked_at": "2026-12-01T06:00:00Z",
+      "note": "read reference/README.md, plan 4-8, phase1-tasks.md and hero-piece.md; D16 soft only, no outline"
+    },
+    {
+      "id": "M70",
+      "acked_at": "2026-12-01T06:00:00Z",
+      "note": "props/ folders left to KT1; vault node lines in world_view.gd only; merge main first if second"
+    }
+  ],
+  "requests": [
+    {
+      "id": "WM1-R1",
+      "to": "lead",
+      "ask": "owners exception for 3D1-WM1-hero-piece on client/world/world_view.gd (SC1's: the vault node becomes the loaded model, 3 small hunks) and client/tests/run.gd (one line, WorldModelTests)",
+      "default": "the lead adds the exception at merge"
+    },
+    {
+      "id": "WM1-R2",
+      "to": "lead",
+      "ask": "add `node --test tools/art/world/test/export_world.test.mjs` to tools/check_all.sh beside the ui_bake test (about 15 s; needs tools/art/node_modules, i.e. `npm ci` in tools/art, and python3 with PIL)",
+      "default": "the lead adds the line at merge; until then I run the test in my own pre-check and record its output in the handoff"
+    },
+    {
+      "id": "WM1-R3",
+      "to": "lead",
+      "ask": "client/tests/run.gd is at gdlint's 1000-line limit on main, so the branch swaps KitTests' line for WorldModelTests' line and WorldModelTests.run() runs KitTests first",
+      "default": "the lead keeps it so; or splits run.gd when another task needs a line"
+    },
+    {
+      "id": "WM1-R4",
+      "to": "lead",
+      "ask": "owners exception for 3D1-WM1-hero-piece on client/tests/world_tests.gd, _materials only: the kit list gains world_model.gdshader and world_model_ground.gdshader, and a mesh in world_model.gdshader counts toward the 8 figures and hero features only with no next pass (D16: soft, no ink); its count was 7 of 8 in the full run once the assembled vault's ink went. The 8, the ink width and the sky check are unchanged",
+      "default": "the lead adds the exception to the task in backlog.json; I mark ready (the full checks green) at the next status update after it is granted"
+    }
+  ],
+  "answers": [
+    {
+      "id": "WM1-R3",
+      "by": "lead",
+      "in": "cycle 229",
+      "answer": "the default: the swap stays; a split of run.gd becomes a lead task if a fourth suite needs a line"
+    }
+  ],
+  "notes": "The game places the vault through WorldView's vault piece (world_view.gd, the heist and StageView's home both), not through BuildingKit; the swap stays there (WM1-R1) with the kit's detail level choosing FULL or MID. BuildingKit's own 'vault' kind (universe islands, the builder's town) stays assembled."
+}

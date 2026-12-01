@@ -108,6 +108,7 @@ static func meshes(view: WorldView) -> Array:
 
 func _materials(view: WorldView) -> void:
 	var sky_shader := load("res://world/sky.gdshader")
+	var sculpted := load("res://world/world_model.gdshader")
 	var kit := [load("res://world/toon.gdshader"), load("res://world/toon_clear.gdshader"),
 		load("res://world/water.gdshader"), load("res://world/look_ground.gdshader"),
 		load("res://world/look_fall.gdshader"), load("res://world/look_mist.gdshader"),
@@ -116,7 +117,9 @@ func _materials(view: WorldView) -> void:
 		load("res://world/kit_toon.gdshader"), load("res://world/kit_clear.gdshader"),
 		load("res://world/kit_ground.gdshader"), load("res://world/creature.gdshader"),
 		load("res://world/creature_glass.gdshader"), load("res://world/creature_fur.gdshader"),
-		load("res://world/creature_blob.gdshader")]
+		load("res://world/creature_blob.gdshader"),
+		# The sculpted, painted models (3D1-WM1-hero-piece): soft shading, no ink (D16).
+		sculpted, load("res://world/world_model_ground.gdshader")]
 	var inks := [load("res://world/outline.gdshader"), load("res://world/kit_outline.gdshader"),
 		load("res://world/creature_outline.gdshader")]
 	var stray := []
@@ -128,6 +131,11 @@ func _materials(view: WorldView) -> void:
 			m = mi.get_surface_override_material(0) as ShaderMaterial
 		if m == null or not (m.shader in kit):
 			stray.append(mi.name)
+		elif m.shader == sculpted:
+			# A sculpted hero feature is drawn soft and never inked (D16).
+			outlined += 1
+			if m.next_pass != null:
+				stray.append(mi.name)
 		elif m.next_pass is ShaderMaterial:
 			var o := m.next_pass as ShaderMaterial
 			outlined += 1
@@ -136,7 +144,8 @@ func _materials(view: WorldView) -> void:
 				stray.append(mi.name)
 	var sky := view.look.sky_material.shader == sky_shader
 	check.call("every model in the world carries the toon kit's material, the figures and hero features its "
-			+ "1.5-pixel ink outline, under §21.2's sky (21.3, 21.2, TD.8)",
+			+ "1.5-pixel ink outline (a sculpted hero feature its soft look, no ink: D16), under §21.2's sky "
+			+ "(21.3, 21.2, TD.8)",
 		stray.is_empty() and outlined >= 8 and sky, "%s %d %s" % [stray, outlined, sky])
 
 
