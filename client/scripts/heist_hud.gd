@@ -166,6 +166,45 @@ func _init() -> void:
 	add_child(realm_panel)
 
 
+## Slimmer panels at normal text, so the world runs on between them
+## (3D1-SC1-screen, plan L8: the clear band at least 55% of a phone). The hint
+## reads under the law banner, in the room the clock's and the loot's columns
+## leave there; the gait, with a rehearsal's pause over it, stands as a narrow
+## column at the left edge over the tray, the world beside it; and the hand's
+## two orders stand side by side beside the crew when they fit
+## (HeistHand.fit_tray), so the tray is no taller than the portraits. The tray's
+## and the crew's well's rims are thinner up to 130% (HeistScreen._build).
+## The kit's pieces are the same; only where they stand changes.
+func slim_panels(column: VBoxContainer, foot: HBoxContainer, hint: PanelContainer, gait: Button, pause: Button,
+		hand: HeistHand, tray: Control) -> void:
+	if Settings.text_scale > 100:
+		return
+	var left := find_child("Laws", true, false).get_parent() as VBoxContainer
+	hint.reparent(left)
+	hint.custom_minimum_size.x = 0.0
+	hint.size_flags_horizontal = Control.SIZE_FILL
+	# Its leather thinner top and bottom (as _tight has it for large text),
+	# so its wrapped words end above the clear band.
+	var box := hint.get_theme_stylebox("panel").duplicate() as StyleBox
+	box.content_margin_top = UI.px(3)
+	box.content_margin_bottom = UI.px(3)
+	hint.add_theme_stylebox_override("panel", box)
+	var side := VBoxContainer.new()
+	side.name = "Side"
+	side.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	side.add_theme_constant_override("separation", UI.px(Tokens.number("size", "gap_points")))
+	side.size_flags_horizontal = Control.SIZE_SHRINK_END if Settings.left_handed else Control.SIZE_SHRINK_BEGIN
+	for b: Button in [pause, gait]:
+		if b != null:
+			b.reparent(side)
+			b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	column.add_child(side)
+	column.move_child(side, foot.get_index())
+	foot.free()
+	hand.tray = tray
+	hand.fit_tray()
+
+
 ## With §20.8's large text a panel's leather is thinner (3 points top and
 ## bottom, and 5 at the sides where `sides`), so the HUD's column keeps clear
 ## of the hand's tray and a law's two words keep one line beside the alarm.

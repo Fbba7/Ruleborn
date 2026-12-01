@@ -72,6 +72,8 @@ var keep_soft := Callable()
 var keep_clear := Callable()
 ## Where the last frame drew each bubble, in this layer's pixels.
 var speech_boxes: Array[Rect2] = []
+## The edge markers last drawn (edge_items()).
+var edge_marks: Array[Dictionary] = []
 
 var _time := 0.0
 ## The guards' words placed this frame (_speech_items), and whether they are
@@ -82,8 +84,6 @@ var _said_up := false
 var _vault_plate := Rect2()
 ## Each figure's most health seen, its bar's whole.
 var _most := {}
-## The edge markers last drawn (edge_items()).
-var edge_marks: Array[Dictionary] = []
 
 
 func _init(world_view: WorldView = null) -> void:
@@ -243,6 +243,8 @@ func edge_items() -> Array[Dictionary]:
 	if vault_shown and v.has("at") and not v.get("open", false):
 		targets.append({"who": "vault", "world": view.world_at(v["at"]) + Vector3(0, 1.9, 0), "colour": FxSkin.GOLD})
 	var room := _room().grow(-r * 1.4)
+	# Never a negative size on a short frame: the room shrinks to its middle.
+	room = Rect2(room.get_center() - room.size.max(Vector2.ZERO) * 0.5, room.size.max(Vector2.ZERO))
 	var frame := Rect2(Vector2.ZERO, size)
 	var mid := room.get_center()
 	for t: Dictionary in targets:
@@ -276,7 +278,7 @@ func edge_items() -> Array[Dictionary]:
 				var moved := pb + step
 				if not room.grow(1.0).has_point(moved):
 					moved = pb - step
-				out[a]["at"] = moved
+				out[a]["at"] = _off_panels(Rect2(moved - Vector2.ONE * r, Vector2.ONE * r * 2.0), r).get_center()
 	return out
 
 

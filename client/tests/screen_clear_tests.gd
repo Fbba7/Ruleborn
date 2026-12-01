@@ -28,11 +28,13 @@ func _init(t: SceneTree, c: Callable) -> void:
 func run() -> void:
 	await _band()
 	await _edges()
+	await _ring()
+	await _picker()
 
 
 ## A heist screen on a phone's frame, landed and its crew sent to sneak, at
 ## `text`% text; freed by the caller (its frame with it).
-func _mount(text: int) -> HeistScreen:
+func _mount(text: int, land := true) -> HeistScreen:
 	UI.root_theme()
 	Settings.text_scale = text
 	Settings.apply()
@@ -45,6 +47,10 @@ func _mount(text: int) -> HeistScreen:
 	frame.add_child(screen)
 	await tree.process_frame
 	screen.set_process(false)
+	if not land:
+		screen._refresh()
+		await tree.process_frame
+		return screen
 	screen.controller.land_here()
 	for i in SNEAK.size():
 		var t: Array = SNEAK[i]
@@ -112,7 +118,10 @@ func _band() -> void:
 		var s := span(screen)
 		var share := float(s.y) / 2340.0
 		ok = ok and share >= (BAND if text == 100 else BAND_125)
-		seen.append("%d%%: rows %d..%d, %.3f" % [text, s.x, s.x + s.y, share])
+		# Above 100% the hand keeps its orders one over the other, as on main.
+		ok = ok and (text == 100 or screen.hand.vertical)
+		seen.append("%d%%: rows %d..%d, %.3f, hand %s" % [text, s.x, s.x + s.y, share,
+				"vertical" if screen.hand.vertical else "side by side"])
 		screen.get_parent().queue_free()
 		await tree.process_frame
 	Settings.text_scale = scale
@@ -147,8 +156,11 @@ func _edges() -> void:
 			placed = placed and not r.intersects(box)
 	var whos: Array = all.map(func(it: Dictionary) -> String: return str(it["who"]))
 	var standing := 0
-	for g: Dictionary in screen.view.replay.guards():
-		standing += 0 if g["down"] else 1
+	var each := true
+	var guards: Array = screen.view.replay.guards()
+	for i in guards.size():
+		standing += 0 if guards[i]["down"] else 1
+		each = each and whos.count("g%d" % i) == (0 if guards[i]["down"] else 1)
 	screen.get_parent().queue_free()
 	await tree.process_frame
 	Settings.text_scale = scale
@@ -156,6 +168,58 @@ func _edges() -> void:
 	check.call("a guard or the Vault out of view has one edge marker, inside the frame and off the plates, and "
 			+ "none shows while they stand in view (3D1-SC1-screen, Q11)",
 			calm and one.size() == 1 and str(one[0]["who"]) == "g0" and whos.count("vault") == 1
-			and all.size() == standing + 1 and placed,
+			and all.size() == standing + 1 and each and placed,
 			"calm %s, one %s, all %s, placed %s" % [calm, one.map(func(it: Dictionary) -> String: return str(it["who"])),
 			whos, placed])
+
+
+## Wherever a guard goes off the frame, its edge marker stays off every plate,
+## the narrow gait and pause column at the left edge too (Q4): the guard is
+## carried round the camera's target in sixteen directions.
+func _ring() -> void:
+	var scale := Settings.text_scale
+	var screen := await _mount(100)
+	var anchors: FxAnchors = screen.view.anchors
+	var guard: Node3D = screen.view._guards[0]
+	var was := guard.position
+	var rects := plates(screen)
+	var bad: Array[String] = []
+	var shown := 0
+	for k in 16:
+		var a := TAU * float(k) / 16.0
+		for far: float in [12.0, 30.0]:
+			guard.position = was + Vector3(cos(a), 0, sin(a)) * far
+			for it: Dictionary in anchors.edge_items():
+				if str(it["who"]) != "g0":
+					continue
+				shown += 1
+				var box := Rect2(Vector2(it["at"]) - Vector2.ONE * float(it["r"]), Vector2.ONE * float(it["r"]) * 2.0)
+				var off := Rect2(0, 0, 1080, 2340).encloses(box)
+				for r: Rect2 in rects:
+					off = off and not r.intersects(box)
+				if not off:
+					bad.append("%d/%d at %s" % [k, int(far), Vector2(it["at"]).round()])
+	guard.position = was
+	screen.get_parent().queue_free()
+	await tree.process_frame
+	Settings.text_scale = scale
+	Settings.apply()
+	check.call("a guard's edge marker stays inside the frame and off every plate, the gait's and pause's "
+			+ "column too, in every direction it leaves the frame (3D1-SC1-screen, Q4 and Q11)",
+			shown > 0 and bad.is_empty(), "%d markers, on a plate: %s" % [shown, bad])
+
+
+## While the crew chooses where to land, nothing of the heist's own panels
+## stands over the picker: the gait's pill hides with the hint (as on main).
+func _picker() -> void:
+	var scale := Settings.text_scale
+	var screen := await _mount(100, false)
+	var choosing: bool = screen.controller.choosing
+	var gait := screen.gait_button.is_visible_in_tree()
+	var pause := screen.pause_button != null and screen.pause_button.is_visible_in_tree()
+	screen.get_parent().queue_free()
+	await tree.process_frame
+	Settings.text_scale = scale
+	Settings.apply()
+	check.call("while the crew chooses where to land, the gait's and pause's buttons are hidden (3D1-SC1-screen)",
+			choosing and not gait and not pause, "choosing %s, gait %s, pause %s" % [choosing, gait, pause])

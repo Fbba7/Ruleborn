@@ -385,7 +385,7 @@ func _refresh() -> void:
 	var taps := crew_buttons.size() + (1 if hand.sage_button.visible else 0) + 2 + (1 if pause_button != null else 0)
 	# With §20.8's large text the gait is the held tap's alone, so the hand's
 	# rows stay low in reach.
-	gait_button.visible = taps < 8 and Settings.text_scale <= 130
+	gait_button.visible = taps < 8 and Settings.text_scale <= 130 and not choosing
 	gait_button.accessibility_name = Strings.term("GAIT", me["gait"])
 	gait_button.tooltip_text = gait_button.accessibility_name
 	(gait_button.get_meta("words") as Label).text = gait_button.accessibility_name
@@ -421,7 +421,6 @@ func _refresh() -> void:
 		pause_button.set_meta("icon", "play" if paused else "pause")
 		FxSkin.redraw(pause_button)
 	_fit_hint()
-	_hand_fit()
 	view.describe()
 	view.queue_redraw()
 
@@ -601,7 +600,6 @@ func _build() -> void:
 	next_realm_button = landing.next_realm
 	top_column.add_child(landing.header)
 	column.add_child(picker)
-
 	# §21.8 as the design lays it out: the crew's portraits at the bottom
 	# left; at the bottom right the Sage's disc over Cast over a red Get out
 	# (HeistHand). Halt and the drops are a held tap on a crew member (§12.7);
@@ -643,10 +641,7 @@ func _build() -> void:
 	# The crew in the tray's inner well (layered: the plate's body, its
 	# frame, the well sunk in it), so the portraits sit in a pocket, not on
 	# the plate's face.
-	# Slimmer at normal text (3D1-SC1-screen): the pocket's and the tray's
-	# rims narrower, so the tray stands no taller than the portraits need.
-	var slim := Settings.text_scale <= 130
-	var well := ScreenKit.panel("well", crew_row, 12.0, 1.0 if slim else 4.0)
+	var well := ScreenKit.panel("well", crew_row, 12.0, 1.0 if Settings.text_scale <= 130 else 4.0)
 	well.name = "CrewWell"
 	well.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	well.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -683,7 +678,7 @@ func _build() -> void:
 	# The crew and the hand on one opaque tray, the kit's leather (the plum and
 	# gold frame the loot and alarm plates wear), so the portraits and buttons
 	# keep their value step off the bright world: a plate, not a scrim.
-	var tray := FxSkin.panel("leather", 14.0, 2.0 if slim else 5.0)
+	var tray := FxSkin.panel("leather", 14.0, 2.0 if Settings.text_scale <= 130 else 5.0)
 	tray.name = "Tray"
 	tray.add_child(band)
 	actions_band = tray
@@ -711,8 +706,7 @@ func _build() -> void:
 	foot.add_child(hint)
 	column.add_child(foot)
 	column.move_child(foot, tray.get_index())
-	if Settings.text_scale <= 100:
-		_slim(column, foot)
+	hud.slim_panels(column, foot, hint_panel, gait_button, pause_button, hand, actions_band)
 	# Clear of the bottom corners, where §21.1 puts nothing to tap.
 	column.add_child(FxSkin.corner_clear())
 	# The guards' words on a layer above the panels, moved off them where the
@@ -741,7 +735,7 @@ func _panel_rects(layer: Control, which: int) -> Array:
 		return FxAnchors.rects_of([tray_inside], layer)
 	if which == 2:
 		return FxAnchors.rects_of(crew_buttons, layer) + FxAnchors.words_in([hud, actions_band, hint_panel], layer)
-	var panels: Array = [hud.clock_panel, hud.alarm_panel, hud.loot_panel, hint_panel]
+	var panels: Array = [hud.clock_panel, hud.alarm_panel, hud.loot_panel, hint_panel, gait_button, pause_button]
 	if hud.laws_box != null:
 		panels.append_array(hud.laws_box.get_children())
 	# The panels' words, and the portraits with their names and tags, count
@@ -843,71 +837,6 @@ func _aim_hint() -> String:
 	return Strings.t(key, str(aiming["words"]))
 
 
-## Slimmer panels, so the world runs on between them (3D1-SC1-screen, plan
-## L8: the clear band at least 55% of a phone). The hint reads under the law
-## banner, in the room the clock's and the loot's columns leave there; the
-## gait, with a rehearsal's pause over it, stands as a narrow column at the
-## left edge over the tray, the world beside it; and the hand's two orders
-## stand side by side beside the crew, so the tray is no taller than the
-## portraits. The kit's pieces are the same; only where they stand changes.
-func _slim(column: VBoxContainer, foot: HBoxContainer) -> void:
-	var left := hud.find_child("Laws", true, false).get_parent() as VBoxContainer
-	hint_panel.reparent(left)
-	hint_panel.custom_minimum_size.x = 0.0
-	hint_panel.size_flags_horizontal = Control.SIZE_FILL
-	# Its leather thinner top and bottom (as §20.8's large text has it,
-	# HeistHud._tight), so its wrapped words end above the clear band.
-	var box := hint_panel.get_theme_stylebox("panel").duplicate() as StyleBox
-	box.content_margin_top = UI.px(3)
-	box.content_margin_bottom = UI.px(3)
-	hint_panel.add_theme_stylebox_override("panel", box)
-	var side := VBoxContainer.new()
-	side.name = "Side"
-	side.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	side.add_theme_constant_override("separation", UI.px(Tokens.number("size", "gap_points")))
-	side.size_flags_horizontal = Control.SIZE_SHRINK_END if Settings.left_handed else Control.SIZE_SHRINK_BEGIN
-	if pause_button != null:
-		pause_button.reparent(side)
-		pause_button.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	gait_button.reparent(side)
-	gait_button.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	column.add_child(side)
-	column.move_child(side, foot.get_index())
-	foot.free()
-	hand.alignment = BoxContainer.ALIGNMENT_END
-	_hand_fit()
-
-
-## The hand's two orders side by side beside the crew when the tray has the
-## width for them (with the Sage's disc when it shows), else one over the
-## other, as before (3D1-SC1-screen).
-func _hand_fit() -> void:
-	if hand == null or not (hand.get_parent() is HBoxContainer):
-		return
-	var band := hand.get_parent() as HBoxContainer
-	var sep := float(band.get_theme_constant("separation"))
-	var wide := 0.0
-	var shown := 0
-	for c in band.get_children():
-		if c == hand or not (c as Control).visible:
-			continue
-		wide += (c as Control).get_combined_minimum_size().x
-		shown += 1
-	var orders := 0.0
-	var count := 0
-	for c in hand.get_children():
-		if (c as Control).visible:
-			orders += (c as Control).get_combined_minimum_size().x
-			count += 1
-	orders += float(hand.get_theme_constant("separation")) * maxf(count - 1, 0)
-	wide += orders + sep * shown
-	var tray := actions_band.get_theme_stylebox("panel").get_minimum_size().x if actions_band != null else 0.0
-	var room := get_viewport_rect().size.x - 2.0 * UI.px(Tokens.number("size", "safe_side_points")) - tray
-	var vertical := wide > room
-	if hand.vertical != vertical:
-		hand.vertical = vertical
-
-
 func _get_out() -> void:
 	aiming = {}
 	controller.get_out()
@@ -921,8 +850,7 @@ func _get_out() -> void:
 func _dress_hand() -> void:
 	var lead := HeistHud.cast_leads()
 	var cast := _hand_order("heistcontrols/cast", Strings.t("HEIST_CAST"), hand._open_casts, "gold",
-		Vector2(120, 96) if lead else Vector2(76 if Settings.text_scale <= 100 else 92, 76), 40.0 if lead else 34.0,
-		36.0 if lead else 14.0)
+		Vector2(120, 96) if lead else Vector2(HeistHand.cast_least(), 76), 40.0 if lead else 34.0, 36.0 if lead else 14.0)
 	cast.size_flags_horizontal = Control.SIZE_EXPAND_FILL if lead else Control.SIZE_SHRINK_END
 	var go := _hand_order("heistcontrols/getout", Strings.t("HEIST_GET_OUT"), _get_out, "leather",
 		Vector2(66, 54), 32.0)
