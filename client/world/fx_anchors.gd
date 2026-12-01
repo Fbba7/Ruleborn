@@ -72,6 +72,8 @@ var keep_soft := Callable()
 var keep_clear := Callable()
 ## Where the last frame drew each bubble, in this layer's pixels.
 var speech_boxes: Array[Rect2] = []
+## The edge markers last drawn (edge_items()).
+var edge_marks: Array[Dictionary] = []
 
 var _time := 0.0
 ## The guards' words placed this frame (_speech_items), and whether they are
@@ -167,6 +169,8 @@ func _paint() -> void:
 		_draw_vault(replay, m)
 	_draw_guards(replay, m, calm)
 	_draw_crew(replay, m, calm)
+	edge_marks = edge_items()
+	_draw_edge_marks(calm)
 	_draw_pops(m, calm)
 	# The guards' words here, or on the screen's layer above its panels when
 	# one lies over a panel (a layer of their own costs the frame a call).
@@ -196,6 +200,109 @@ func _paint() -> void:
 				for blob: Vector3 in [Vector3(0, 0, 1.0), Vector3(0.7, 0.15, 0.75), Vector3(-0.7, 0.18, 0.7)]:
 					var c := Vector2(x + blob.x * r, y + blob.y * r + (r * 0.12 if pass_shade else 0.0))
 					FxPen.circle(self, c, r * blob.z, shade if pass_shade else cloud)
+
+
+## The room the world shows between the screen's panels: below the lowest
+## panel of the top half, above the highest of the bottom half.
+func _room() -> Rect2:
+	var top := 0.0
+	var bottom := size.y
+	for r: Rect2 in _all_panels():
+		if r.get_center().y < size.y * 0.5:
+			top = maxf(top, r.end.y)
+		else:
+			bottom = minf(bottom, r.position.y)
+	if bottom - top < size.y * 0.2:
+		return Rect2(Vector2.ZERO, size)
+	return Rect2(0.0, top, size.x, bottom - top)
+
+
+## One marker at the room's edge for each standing guard and the shut Vault
+## out of view (off the frame, behind the camera or under a panel), pointing
+## at it (3D1-SC1-screen, plan L8): {who ("g<i>" or "vault"), at (the chip's
+## middle), to (where the target is drawn, or would be), r, colour}.
+func edge_items() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	var replay: RulebornReplay = view.replay if view != null else null
+	var cam := _cam()
+	if replay == null or cam == null or size.x <= 0.0:
+		return out
+	var m := clampf(_metre(), 18.0, 120.0)
+	var r := clampf(m * 0.42, 30.0, 54.0)
+	var targets: Array[Dictionary] = []
+	var nodes: Array[Node3D] = view._guards
+	var guards := replay.guards()
+	for i in mini(guards.size(), nodes.size()):
+		var g: Dictionary = guards[i]
+		if g["down"] or not nodes[i].visible:
+			continue
+		var head := nodes[i].position + Vector3(0, float(nodes[i].get_meta("head", 1.2)) + 0.25, 0)
+		targets.append({"who": "g%d" % i, "world": head,
+			"colour": STATE_FILL.get(str(g["state"]), Color.WHITE)})
+	var v := replay.vault()
+	if vault_shown and v.has("at") and not v.get("open", false):
+		targets.append({"who": "vault", "world": view.world_at(v["at"]) + Vector3(0, 1.9, 0), "colour": FxSkin.GOLD})
+	var room := _room().grow(-r * 1.4)
+	# Never a negative size on a short frame: the room shrinks to its middle.
+	room = Rect2(room.get_center() - room.size.max(Vector2.ZERO) * 0.5, room.size.max(Vector2.ZERO))
+	var frame := Rect2(Vector2.ZERO, size)
+	var mid := room.get_center()
+	for t: Dictionary in targets:
+		var world: Vector3 = t["world"]
+		var p := cam.unproject_position(world)
+		var behind := cam.is_position_behind(world)
+		if behind:
+			p = mid - (p - mid) * 1000.0
+		elif frame.grow(-r * 0.5).has_point(p) and not _under_panel(p):
+			continue
+		var d := p - mid
+		if d.length() < 0.001:
+			d = Vector2(0, 1)
+		# Along the ray from the room's middle to the room's edge.
+		var k := INF
+		if absf(d.x) > 0.001:
+			k = minf(k, (room.size.x * 0.5) / absf(d.x))
+		if absf(d.y) > 0.001:
+			k = minf(k, (room.size.y * 0.5) / absf(d.y))
+		var at := mid + d * minf(k, 1.0)
+		var box := _off_panels(Rect2(at - Vector2.ONE * r, Vector2.ONE * r * 2.0), r)
+		out.append({"who": t["who"], "at": box.get_center(), "to": p, "r": r, "colour": t["colour"]})
+	# Chips that meet slide apart along the edge they sit on.
+	for a in out.size():
+		for b in a:
+			var pa: Vector2 = out[a]["at"]
+			var pb: Vector2 = out[b]["at"]
+			if pa.distance_to(pb) < r * 2.2:
+				var side := absf(pa.y - room.position.y) < 1.0 or absf(pa.y - room.end.y) < 1.0
+				var step := Vector2(r * 2.3, 0) if side else Vector2(0, r * 2.3)
+				var moved := pb + step
+				if not room.grow(1.0).has_point(moved):
+					moved = pb - step
+				out[a]["at"] = _off_panels(Rect2(moved - Vector2.ONE * r, Vector2.ONE * r * 2.0), r).get_center()
+	return out
+
+
+## The edge markers: a chip in the target's colour, rimmed in ink, a wedge
+## pointing at it, an eye for a guard or a lock for the Vault.
+func _draw_edge_marks(_calm: bool) -> void:
+	for it: Dictionary in edge_marks:
+		var at: Vector2 = it["at"]
+		var r: float = it["r"]
+		var colour: Color = it["colour"]
+		var dir := (Vector2(it["to"]) - at).normalized()
+		if dir == Vector2.ZERO:
+			dir = Vector2.DOWN
+		var side := dir.orthogonal()
+		var tip := at + dir * r * 1.55
+		var wedge := PackedVector2Array([tip, at + side * r * 0.62 + dir * r * 0.6, at - side * r * 0.62 + dir * r * 0.6])
+		FxPen.polygon(self, _grown(wedge, 3.0), FxSkin.INK_LINE)
+		FxPen.polygon(self, wedge, colour)
+		FxPen.circle(self, at, r, FxSkin.INK_LINE)
+		FxPen.circle(self, at, r - 4.0, colour)
+		if str(it["who"]) == "vault":
+			FxIcons.lock(self, at, r * 1.1, false)
+		else:
+			FxIcons.eye(self, at, r * 1.1)
 
 
 ## A soft shade of the night's ink at the top and bottom of a heist, behind
@@ -374,10 +481,23 @@ func _draw_crew(replay: RulebornReplay, m: float, calm: bool) -> void:
 		if down:
 			_stars(at, w * 0.6, calm)
 		var y := 0.0
+		# One mark per actor (3D1-SC1-screen, Q6): the caret, the bars, the
+		# pip and the eye touch, so they read as one chip over the head. The
+		# caret goes first, its tip under the bar it points at.
+		if i == chosen and not down:
+			var bob := 0.0 if calm else absf(sin(_time * 3.2)) * w * 0.08
+			var tip := at + Vector2(0, h * 0.8 - bob * 0.6)
+			var top := -w * 0.18 - h * 0.6
+			var tri := PackedVector2Array([tip, tip + Vector2(-w * 0.16, top), tip + Vector2(w * 0.16, top)])
+			FxPen.polygon(self, PackedVector2Array([tri[0] + Vector2(0, 3), tri[1] + Vector2(-3, -2),
+				tri[2] + Vector2(3, -2)]), FxSkin.INK_LINE)
+			FxPen.polygon(self, tri, FxSkin.GOLD)
+		var reach := h * 0.95
 		if share < 0.999 or i == chosen or down:
 			var col := FxSkin.SUCCESS if share > 0.5 else (FxSkin.GOLD if share > 0.25 else FxSkin.ALARM)
 			FxIcons.bar(self, Rect2(at + Vector2(-w * 0.5, y), Vector2(w, h)), share, col)
-			y += h + 3.0
+			y += h - 1.0
+			reach = w * 0.5
 		else:
 			# The designs' pip over each of the crew, in its role's colour: whose
 			# side it is on reads at a glance.
@@ -388,17 +508,12 @@ func _draw_crew(replay: RulebornReplay, m: float, calm: bool) -> void:
 		if bag > 0.0:
 			FxIcons.bar(self, Rect2(at + Vector2(-w * 0.5 + h, y), Vector2(w - h, h * 0.8)), bag, FxSkin.GOLD)
 			FxIcons.coin(self, at + Vector2(-w * 0.5 + h * 0.3, y + h * 0.4), h * 0.7)
-		if i == chosen and not down:
-			var bob := 0.0 if calm else absf(sin(_time * 3.2)) * w * 0.08
-			var tip := at + Vector2(0, -h * 0.6 - bob)
-			var tri := PackedVector2Array([tip, tip + Vector2(-w * 0.16, -w * 0.18), tip + Vector2(w * 0.16, -w * 0.18)])
-			FxPen.polygon(self, PackedVector2Array([tri[0] + Vector2(0, 3), tri[1] + Vector2(-3, -2),
-				tri[2] + Vector2(3, -2)]), FxSkin.INK_LINE)
-			FxPen.polygon(self, tri, FxSkin.GOLD)
 		if view.in_sight.has(i):
-			# In a guard's sight: an eye beside the head, blinking open.
+			# In a guard's sight: an eye beside the head, blinking open, against
+			# the bar's or the pip's end.
 			var blink := 1.0 if calm else 0.85 + 0.15 * absf(sin(_time * 4.0))
-			FxIcons.eye(self, at + Vector2(w * 0.62 * side, -h * 0.2), w * 0.55 * blink)
+			var eye := w * 0.55 * blink
+			FxIcons.eye(self, at + Vector2((reach + eye * 0.5 - 2.0) * side, h * 0.5), eye)
 		if names_for > 0.0:
 			_name_tag(at + Vector2(0, -w * 0.45), Strings.term("ROLE", str(mem["role"])))
 

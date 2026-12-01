@@ -132,6 +132,16 @@
       },
       "reason": "S1-R45: P4-S1-heist-vault. At 200% text the loot panel says the Vault's progress in words (the kit's Vault icon, the name and the number on one row) and Cast takes the gold primary plate with its cream word (S1-R46, for the gate's Hierarchy fail at 85be2fa8). guard.sh on claude/ui-screens-heist measured heist/200 at 120; heist/100 (120) and heist/hc (121 of 123) keep their records. Textures and words below 4.5:1 unchanged; the heist stays 30 under the cap of 150. Written by the lead at the merge, in cycle 189.",
       "request": "S1-R45"
+    },
+    {
+      "approved_by": "lead, cycle 233 (SC1-R4)",
+      "date": "2026-12-01",
+      "field": "screens.counts draw",
+      "figures": {
+        "client/world/fx_anchors.gd": "34 -> 38"
+      },
+      "reason": "SC1-R4: 3D1-SC1-screen. The card's Q11 edge markers (fx_anchors.gd _draw_edge_marks): an ink-outlined pointing wedge and an ink-ringed chip, four FxPen lines, drawn in the overlay as the other anchors are; no kit component draws a marker pinned to the frame's edge. Judged justified by the verifier of cycle 231. Fill 3 and texture 0 unchanged. Written by the lead at the merge, in cycle 233.",
+      "request": "SC1-R4"
     }
   ],
   "screens": {
@@ -202,7 +212,7 @@
         "texture": 2
       },
       "client/world/fx_anchors.gd": {
-        "draw": 34,
+        "draw": 38,
         "fill": 3,
         "texture": 0
       },
