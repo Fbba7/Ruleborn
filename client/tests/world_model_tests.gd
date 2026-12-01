@@ -24,7 +24,10 @@ func _init(t: SceneTree, c: Callable) -> void:
 	check = c
 
 
+## The assembled realm kit's tests run here too, on run.gd's one line for
+## the world's buildings: run.gd stands at its 1000-line limit.
 func run() -> void:
+	KitTests.new(check).run()
 	await _heist()
 	await _home()
 	_open_and_levels()
