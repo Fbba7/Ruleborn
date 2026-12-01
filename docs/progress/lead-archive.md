@@ -5,6 +5,28 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 222**, 1 December 2026, from about 00:39Z (session
+  `session_01SNkKxqG8mJpRTiXTKPS2MJ`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 221:
+  only `CLAUDE.md` on main (23a1900d, b0b7b229), the owner's order 9 of
+  1 December: the style frame is "Today" (D3 decided: 15-tile camera,
+  true-size figures; step 1a drops its closer camera and 11-tile work),
+  the 3D quality bar is raised, the overseer (not the lead) revises
+  `docs/art/3d-quality/plan.md`, and the overseer reports to the owner
+  once a day in `docs/art/3d-quality/owner-audit.md`. **Verify /
+  merge:** nothing ready; no merge lock taken. **Started:** none. Until
+  the revised plan is on main the lead starts no phase 1 building task
+  (order 9), and phase 0 has no builder task left; M1's, M2's, CF1's and
+  DT1's seats stay free. Phase 0 closes once the owner's phone trial
+  (3D0-OW-phone-trial) is done; the style-frame item is answered (owner
+  inbox, entry of 30 November 21:50Z). **Requests:** SPbt01-R2 and
+  SPbt01-R3 stay open. No page republished: main did not move by a
+  merge. **Main is red on the docs check:** `CLAUDE.md` (b0b7b229) links
+  `docs/art/3d-quality/owner-audit.md`, which order 9 gives to the
+  overseer and which is not on main yet. The lead's commits touch only
+  `docs/progress/**`, so it left the file to the overseer (owner inbox,
+  1 December 00:45Z); the check passes once the overseer adds it.
+
 - **Cycle 221**, 30 November 2026, from about 22:14Z (session
   `session_01SNkKxnnw77UwTiuBkWyiQx`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). The changes since cycle 220:
