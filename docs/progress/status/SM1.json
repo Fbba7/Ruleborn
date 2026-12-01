@@ -5,21 +5,34 @@
   "model": "Opus 5.5, effort medium",
   "agent_state": "active",
   "task_id": "3D3-SM1-stealth",
-  "task_state": "claimed",
+  "task_state": "in_progress",
   "claimed_at": "2026-12-01T20:25:00Z",
   "lease_until": "2026-12-01T23:25:00Z",
-  "updated_at": "2026-12-01T20:25:00Z",
-  "expected_next_update_by": "2026-12-01T21:10:00Z",
+  "updated_at": "2026-12-01T20:58:00Z",
+  "expected_next_update_by": "2026-12-01T21:43:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": null,
-    "next_step": "Read the markers' code and the audit set, render the before pictures, then the stealth tests first."
+    "next_step": "Render the before (main) and after pictures with the audit set, check Q1/Q4/Q6, then the proof pictures, the clip and three line-9 rounds."
   },
   "precheck": null,
   "gate_request": null,
   "ready_sha": null,
   "stop_at": "2026-12-08T21:00:00Z",
   "acks": [],
-  "requests": [],
-  "answers": []
+  "requests": [
+    {
+      "id": "SM1-R1",
+      "to": "lead",
+      "what": "Hook lines outside SM1's files, applied on claude/3d-stealth-markers so the checks run: client/world/world_view.gd line 182 `anchors = StealthAnchors.new(self)` (was FxAnchors.new), line 691 `StealthZones.sight(self)` (was FxGround.sight); client/tests/run.gd line 618 `await StealthTests.new(self, check).run()` (StealthTests runs ScreenClearTests first, as run.gd is at gdlint's 1000 lines). overlay_hud.gd is not touched.",
+      "default": "The lead applies these three lines at the merge as exceptions."
+    }
+  ],
+  "answers": [],
+  "files": [
+    "client/world/stealth_zones.gd",
+    "client/world/stealth_anchors.gd",
+    "client/tests/stealth_tests.gd",
+    "and their .uid files"
+  ]
 }

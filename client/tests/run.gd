@@ -615,7 +615,7 @@ func _run() -> void:
 	await CreatureTests.new(self, check).run()
 	await LawFxTests.new(self, check).run()
 	await LookTests.new(self, check).run()
-	await ScreenClearTests.new(self, check).run()
+	await StealthTests.new(self, check).run()
 	A11yMotionTests.new(check).run()
 	await StageTests.new(self, check, _mount).run()
 	await WorldModelTests.new(self, check).run()
