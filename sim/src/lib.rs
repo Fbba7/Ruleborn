@@ -555,6 +555,12 @@ pub struct Guard {
 }
 
 impl Guard {
+    /// The tile of the sound it heard this tick, if it heard one: the
+    /// client's mark for a guard that heard (data-spec section 6).
+    pub fn heard(&self) -> Option<grid::TileIndex> {
+        self.heard
+    }
+
     /// Neither knocked out nor stunned: able to see, hear, move and act.
     pub fn awake(&self, now: u32) -> bool {
         !self.knocked_out && now >= self.stunned_until
@@ -2271,7 +2277,8 @@ impl World {
             return None;
         }
         // In range and in the cone is not enough: something between may
-        // stop sight, checked below, last, because it is the costly test.
+        // stop sight. `sight_zone` checks it with the cone, before the hides
+        // below, so the drawn zones and this test share one helper.
         // Mirage: "anything moving appears one tile from where it really
         // is" — a guard sees a walking crew member on the tile it just left.
         let seen_at = match raider.prev_tile {
@@ -2281,10 +2288,7 @@ impl World {
             }
             _ => raider.at,
         };
-        let (d, in_cone, from, to) = self.sees_geometry(gi, seen_at)?;
-        if self.below_sight(from, to) {
-            return None;
-        }
+        let (d, in_cone, from, to, zone) = self.sight_zone(gi, seen_at)?;
         // A lantern post: "Lights 3 tiles: nothing hides inside the light".
         let lit = self.lantern_lit(to);
         // "Standing still in tall grass makes you invisible until a
@@ -2309,17 +2313,10 @@ impl World {
             }
             _ => {}
         }
-        if !self.line_clear(from, to) {
-            return None;
-        }
-        let sight = self.sight_at(to);
-        // Beyond mid is the far zone, which height stretches or removes.
-        let zone = if d <= scale(guard.near, sight) {
-            FILL_NEAR
-        } else if d <= scale(guard.mid, sight) {
-            FILL_MID
-        } else {
-            FILL_FAR
+        let zone = match zone {
+            1 => FILL_NEAR,
+            2 => FILL_MID,
+            _ => FILL_FAR,
         };
         let (mut num, mut den) = raider.gait.noticed();
         let (fn_, fd) = here.factor(Param::SuspicionFill);
@@ -2367,6 +2364,67 @@ impl World {
             }
         }
         out
+    }
+
+    /// The zone tests `noticed` and `sight_zones` share: the reach and arcs,
+    /// what ground hides from a guard looking down, and the sight line, then
+    /// which zone the point is in — 1 near, 2 mid, 3 far, which height
+    /// stretches or removes. `None` where the guard cannot see the point at
+    /// all. What hides a crew member on its tile (grass, a bush, a thicket, a
+    /// lantern's light against them) is not here: it is `cover_tiles`'.
+    fn sight_zone(&self, gi: usize, at: Point)
+        -> Option<(Fx, bool, grid::TileIndex, grid::TileIndex, u8)> {
+        let (d, in_cone, from, to) = self.sees_geometry(gi, at)?;
+        if self.below_sight(from, to) || !self.line_clear(from, to) {
+            return None;
+        }
+        let guard = &self.guards[gi];
+        let sight = self.sight_at(to);
+        let zone = if d <= scale(guard.near, sight) {
+            1
+        } else if d <= scale(guard.mid, sight) {
+            2
+        } else {
+            3
+        };
+        Some((d, in_cone, from, to, zone))
+    }
+
+    /// One byte a tile: the zone of a guard's sight each tile's centre falls
+    /// in (bits 0 and 1: 0 unseen, 1 near, 2 mid, 3 far), and bit 2 set where
+    /// only the corner of the eye reaches it. The same tests `noticed` runs,
+    /// through `sight_zone`, so the drawing cannot disagree with the rule; the
+    /// tiles with a zone and bit 2 clear are `seen_tiles`. Empty for a guard
+    /// out of range, asleep or stunned. Data-spec section 5.
+    pub fn sight_zones(&self, gi: usize) -> Vec<u8> {
+        let Some(guard) = self.guards.get(gi) else { return Vec::new() };
+        if !guard.awake(self.tick) {
+            return Vec::new();
+        }
+        (0..self.grid.len()).map(|i| {
+            let (x, y) = self.grid.centre(i as grid::TileIndex);
+            match self.sight_zone(gi, Point { x, y }) {
+                Some((_, in_cone, _, _, zone)) => zone | if in_cone { 0 } else { 4 },
+                None => 0,
+            }
+        }).collect()
+    }
+
+    /// One byte a tile, this tick: bit 0 unlit ground no lantern lights,
+    /// bit 1 inside a lantern post's or a vent's light, bit 2 tall grass or a
+    /// bush, bit 3 a feature that hides anyone inside beyond some tiles (a
+    /// thicket, a shade canopy, a hot spring's steam). The light and hides
+    /// `noticed` reads. Data-spec section 5.
+    pub fn cover_tiles(&self) -> Vec<u8> {
+        (0..self.grid.len()).map(|i| {
+            let tile = i as grid::TileIndex;
+            let lit = self.lantern_lit(tile);
+            let f = self.grid.feature(tile);
+            (self.unlit(tile) && !lit) as u8
+                | (lit as u8) << 1
+                | (matches!(f, Some(Feature::TallGrass | Feature::Bush)) as u8) << 2
+                | (f.is_some_and(|f| f.hides_beyond().is_some()) as u8) << 3
+        }).collect()
     }
 
     /// Whether a guard sees a body. §12.8 (v3.3): "a body is seen exactly as

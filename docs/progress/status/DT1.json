@@ -1,45 +1,38 @@
 {
   "agent": "DT1",
   "role": "data track",
-  "branch": "claude/3d-data",
+  "branch": "claude/3d-sight",
   "model": "Opus 5.5, effort high",
   "agent_state": "waiting",
-  "task_id": "3D0-DT1-data-spec",
+  "task_id": "3D3-DT1-sight",
   "task_state": "ready",
-  "claimed_at": "2026-11-25T15:45:00Z",
-  "lease_until": "2026-11-25T23:00:00Z",
-  "updated_at": "2026-11-25T20:35:00Z",
+  "claimed_at": "2026-12-01T15:55:00Z",
+  "lease_until": "2026-12-01T18:55:00Z",
+  "updated_at": "2026-12-01T16:55:00Z",
   "expected_next_update_by": null,
   "long_run": null,
   "progress_marker": {
-    "last_green_sha": "1657b2903bd2cd39d37382629d0ce5eac9938c57",
-    "next_step": "ready (resync of cycle 200): full checks green on 1657b290; the verifier reviews the realm-watch fixes in data-spec.md"
+    "last_green_sha": "015fac3c34c02c627b11438639c9a1c5e6fcf106",
+    "next_step": "the lead's verifier reviews 3D3-DT1-sight; then 3D3-DT1-orders"
   },
   "precheck": {
-    "sha": "1657b2903bd2cd39d37382629d0ce5eac9938c57",
+    "sha": "015fac3c34c02c627b11438639c9a1c5e6fcf106",
     "state": "PASS",
     "exit": 0,
-    "finished_at": "2026-11-25T20:30:01Z",
+    "finished_at": "2026-12-01T16:48:43Z",
     "summary": "All checks passed."
   },
   "gate_request": null,
-  "ready_sha": "1657b2903bd2cd39d37382629d0ce5eac9938c57",
+  "ready_sha": "015fac3c34c02c627b11438639c9a1c5e6fcf106",
   "stop_at": "2026-12-02T21:00:00Z",
   "acks": [],
   "requests": [
     {
-      "id": "DT1-R1",
-      "from": "DT1",
+      "id": "DT1-R2",
       "to": "lead",
-      "ask": "Commit client/tests/shots/heist_suspicious.gd.uid (Godot writes it on first run; it is outside DT1's files, and every other shot .gd has its .uid tracked)",
-      "files": [
-        "client/tests/shots/heist_suspicious.gd.uid"
-      ],
       "blocking": false,
-      "created_at": "2026-11-25T16:10:00Z",
-      "due": "2026-11-25T22:10:00Z",
-      "default": "The lead adds the .uid at merge; DT1 leaves it untracked",
-      "escalate_to": "lead"
+      "text": "sim/systems.json gains the four new tests' names, which sim/status.py requires; it is outside the task's files and no live task holds it.",
+      "default": "the lead adds sim/systems.json to 3D3-DT1-sight's exceptions at merge"
     }
   ],
   "answers": []
