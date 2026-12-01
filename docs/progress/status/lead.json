@@ -1,8 +1,8 @@
 {
   "agent": "lead",
-  "updated_at": "2026-12-01T00:50:00Z",
-  "expected_next_update_by": "2026-12-01T03:50:00Z",
-  "cycle": 222,
+  "updated_at": "2026-12-01T02:30:00Z",
+  "expected_next_update_by": "2026-12-01T05:30:00Z",
+  "cycle": 223,
   "merging": null,
   "last_merged": {
     "task_id": "3D0-M1-baseline-3",
@@ -43,6 +43,7 @@
     "M65"
   ],
   "alerts": [
+    "Phase 1 of the 3D quality plan seeded in cycle 223 (order 9; plan second revision, the bar is Clash of Clans level). Builders: M1 (audit set), WM1 (hero piece), LL1 (shadows). When the hero piece is ready, the overseer shows it to the owner; tasks 5 and 6 follow the owner's verdict.",
     "Restarted by the owner on 30 November 2026 (\"You can continue\"; CLAUDE.md order 1): phase 0 of the 3D quality plan, models by order 7, Superpowers skills by order 8, cap four (three while the seven-day bar reads allowed_warning). The launcher (trig_01NksvDVV7iRJi4zrU7Uf7Te, trig_0155PATecuM4Cm5NGsEsbkX1) and watchdog (trig_01RTRucUN1KoyRtkdMc3BAfH) start the cycles.",
     "Restarted by the owner on 25 November 2026 on the 3D quality plan (CLAUDE.md orders 1 and 7): phase 0 runs. Models by order 7 (Sonnet 5.5 medium for simple tasks, Opus 5.5 medium for complex, Opus 5.5 high for the hardest and for every verifier). Cap three while the seven-day bar reads allowed_warning (order 3). The launcher (trig_01NksvDVV7iRJi4zrU7Uf7Te, trig_0155PATecuM4Cm5NGsEsbkX1) and watchdog (trig_01RTRucUN1KoyRtkdMc3BAfH) are enabled.",
     "Restarted by the owner on 23 November 2026 (\"Continue, first the bugs then the UI\"; CLAUDE.md order 1): bugs first (the open FX tasks), then the UI (P3-S3-settings-4, P4-S1-heist-vault, P4-S2-home-purse, BT). Opus 5.5 at effort high, cap four builders. The working launcher (trig_01NksvDVV7iRJi4zrU7Uf7Te, trig_0155PATecuM4Cm5NGsEsbkX1) and watchdog (trig_01RTRucUN1KoyRtkdMc3BAfH) are re-enabled; every retired scheduled task stays disabled.",
@@ -53,9 +54,9 @@
     "Owner's order of 10 November 2026, 08:28Z: \"Deploy and then stop cleanly\" (CLAUDE.md order 1). The launcher trig_01ChLd51gPMwzsKrXifYfkYj (08:30Z) and the watchdog trig_016aHfeAQkYXB6Z5X361irkE are disabled by the overseer and stay disabled; never re-enable them. One final lead cycle (cycle 50), started by the overseer by hand, merges what is ready; after it the program is stopped.",
     "Restarted by the owner on 9 November 2026, on Fable 5.2 only (CLAUDE.md orders 1 and 4). Launcher trig_01ChLd51gPMwzsKrXifYfkYj and watchdog trig_016aHfeAQkYXB6Z5X361irkE, created at 21:32Z after the restart was on main. The pair created at 20:55Z (trig_015MfKt65r6dHc7ozcWK9gRj, trig_01TrtGdoG6u7tDQe4Yn6BLpF) started no cycle and is disabled, like the older ones; never re-enable any of them (lead.md)."
   ],
-  "next_step": "Order 9 (1 December 2026): the style frame is \"Today\" (D3 decided); the overseer revises docs/art/3d-quality/plan.md to a raised quality bar, and until that revision is on main the lead starts no phase 1 building task. Phase 0's builder tasks are all merged; phase 0 closes once the owner's phone trial (3D0-OW-phone-trial) is done. When the revised plan lands, seed phase 1 from it (models by order 7, Superpowers by order 8). Verifier notes to keep for the next baseline touch: the cliff note's 10 luma should read about 11 (measure.py:478 uses cliff < top); tolerances may be tighter than a third run shows (curation coverage 39/40%, defences Q3 51 to 53%); screen_result Q6 is the noisiest figure; M1.md lists 3D0-M1-baseline as merged without a hash. Q12 reads 0 buildings on every screen; consider an M2 look at the building-foot check when phase 1 opens.",
+  "next_step": "Phase 1 runs (docs/art/3d-quality/plan.md section 6). Verify and merge 3D1-M1-audit-set first: no art task merges before day 0 is stored. Art tasks need the visible-jump test (section 8): the verifier compares before and after blind, needs 'clear' or 'large' on the main picture, and rates it against the bar. When task 2 or 3 merges, fill the fourth seat (GR1 ground, AC1 actors or SC1 screen; write their prompts). Tasks 5 (WM1 buildings) and 6 (KT1 props) wait on the hero piece and the owner's verdict (owner says nothing yet: task 5 may start). Phase 0 closes once the owner's phone trial is done. Verifier notes for the next baseline touch: the cliff note's 10 luma should read about 11 (measure.py:478 uses cliff < top); tolerances may be tighter than a third run shows; screen_result Q6 is the noisiest figure; M1.md lists 3D0-M1-baseline as merged without a hash; Q12 reads 0 buildings on every screen (consider an M2 look at the building-foot check).",
   "seen": {
-    "at": "2026-12-01T00:41:13Z",
+    "at": "2026-12-01T02:20:38Z",
     "heads": {
       "claude/3d-camera": "18ae7ba4d527593a82b80c10b3c82e0f0d7e1610",
       "claude/3d-character-screens": "6053b249bee313648da3509142eeb2ba738bb62f",
@@ -136,6 +137,9 @@
     },
     "ready": {},
     "startable": [
+      "3D1-LL1-shadows",
+      "3D1-M1-audit-set",
+      "3D1-WM1-hero-piece",
       "BT-05",
       "BT-06",
       "BT-09"
