@@ -1,6 +1,6 @@
 # LL1 light and look track: progress
 
-- Status: Green. 3D1-LL1-shadows is being made ready (r6, after the blind review).
+- Status: Green. 3D1-LL1-shadows ready at 0573b328 (full checks PASS, owners diff clean).
 - Progress: 0 of 3 tasks merged (3D1-LL1-shadows, then 3D1-LL1-light and 3D1-LL1-life).
 - Done: the heist's sun shadows show at the play camera in every realm and hour; a soft dark patch lies under every standing tile; figures cast; stray shadows of smoke, sparks and drops removed; seven shadow tests in `client/tests/look_light_shadows_tests.gd`.
 - Next: the verifier's review of 3D1-LL1-shadows (it merges only after 3D1-M1-audit-set).
@@ -9,7 +9,7 @@
 
 | Deliverable | Weight (h) | Status | Evidence |
 |---|---:|---|---|
-| 3D1-LL1-shadows: shadows and grounding (F1) | | ready (see status file) | docs/art/3d-quality/audit/shadows/README.md |
+| 3D1-LL1-shadows: shadows and grounding (F1) | | ready (0573b328) | docs/art/3d-quality/audit/shadows/README.md |
 | 3D1-LL1-light: three tones, key light | | not started | |
 | 3D1-LL1-life: glow and life | | not started | |
 
