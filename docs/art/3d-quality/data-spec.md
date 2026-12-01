@@ -436,13 +436,33 @@ for `ticks` ticks with no other order.
 
 - **The limit.** `ticks` is capped at 300 (10 seconds). The run stops early
   once all of `seen_tick`, `heard_tick` and `arrives` are known.
+- **Reading the answer** (3D3-DT1-orders; this spells out the steps above
+  and adds no rule):
+  - `x` and `y` are whole tiles, for `route()` and `noise()` too. The
+    order is given at the tile's centre, as a tap gives it.
+  - The copy is read before its first step and after each, so a count of 0
+    means "true now": `arrives` 0 for the tile it stands on.
+  - `seen_tick` k means `noticed` answers on the world after k ticks. The
+    next tick's perception counts that sighting toward the meter, after
+    that tick's laws have run.
+  - Guards are asked in index order, and the lowest index that notices is
+    `seen_by`.
+  - `heard_tick` reads `Guard::heard()`, the nearest sound a guard heard
+    that tick. Another crew member's sound nearer the guard is the one it
+    names, so it can mask this one.
+  - Every key is -1, and `seen_at` and `seen_by` are absent, for a crew
+    member or tile that is not there, or an order the clock no longer
+    takes.
+  - Across a universe the copy is the current realm's world, `w()`: the dry
+    run does not cross a rift.
 - **Cost.** One clone (0.6 µs) plus up to `ticks` steps (2.3 µs each), on
   the example island (section 8): about 0.7 ms at the cap.
   - That is too much for every frame, and enough for every change of the
     target tile.
   - The markers track calls it on that change, not per frame.
   - Larger islands scale with tiles and actors. Phase 1 measures it on the
-    pilot realm's largest island before relying on it.
+    pilot realm's largest island before relying on it: 0.75 ms on average
+    and 1.17 ms at worst there (section 8, 3D3-DT1-orders).
 - **Why a dry run, not a formula.** The moment of being seen depends on
   guards turning, patrolling and hearing while the crew walks. A formula
   over today's cones would be wrong as soon as a guard moves. The dry run
@@ -508,6 +528,36 @@ Measured on this container on 1 December 2026:
   no cache.
 - **Not included.** The GDScript boundary: copying the bytes into a
   `PackedByteArray`, O(tiles), small next to the above.
+
+### `foresee()` on the pilot realm's largest island (3D3-DT1-orders)
+
+Measured on this container on 1 December 2026:
+
+- **The build.** As for `zones()` above: the extension crate in its release
+  profile, and a temporary benchmark (not committed) calling the
+  extension's own `foresee()` body.
+- **The islands.** As above: realm level 5 (196 tiles, the largest) and
+  level 3 (144 tiles), seeds 1 to 8.
+- **The calls.** A crew of 3 landed. Every 300th tick from tick 30, each
+  crew member is foreseen to five tiles (the four corners one tile in, and
+  the centre) at the cap of 300 ticks: 1,680 calls an island level. Each
+  figure is the best of 3 calls. "Full length" counts the calls that did
+  not stop early, that is, ran all 300 ticks or to the clock.
+
+| Calls | Island | Mean | Worst |
+|---|---|---|---|
+| All, 300-tick cap | level 5, 196 tiles | 0.75 ms | 1.17 ms |
+| Full length (1,544 of 1,680) | level 5, 196 tiles | 0.75 ms | 1.17 ms |
+| All, 300-tick cap | level 3, 144 tiles | 0.81 ms | 2.47 ms |
+| Full length (1,328 of 1,680) | level 3, 144 tiles | 0.83 ms | 2.47 ms |
+
+- **What it means.** At its cap `foresee()` stays under the 4 ms the
+  phase 3 card sets, with room to spare, on both islands. As section 7
+  says, it is called on a change of the target tile, not every frame.
+- **Level 3's worst call.** The means of the two levels are close; one
+  level-3 call cost 2.47 ms. Its cause was not looked into; it is still
+  under the 4 ms bar.
+- **Not included.** The GDScript boundary: building the dictionary, O(1).
 
 ## 9. Freeze rules
 
