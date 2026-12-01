@@ -8,13 +8,13 @@
   "task_id": "3D1-WM1-hero-piece",
   "task_state": "in_progress",
   "claimed_at": "2026-12-01T02:25:00Z",
-  "lease_until": "2026-12-01T05:58:00Z",
-  "updated_at": "2026-12-01T03:13:00Z",
-  "expected_next_update_by": "2026-12-01T03:58:00Z",
+  "lease_until": "2026-12-01T08:00:00Z",
+  "updated_at": "2026-12-01T05:58:00Z",
+  "expected_next_update_by": "2026-12-01T06:43:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": null,
-    "next_step": "mesher, unwrap and bake working (Base 2.2k, Lid 1.3k, Hoard 0.7k triangles, one atlas); next the final export to client/art/world/, the game loader (world_model.gd) and the world_view wiring"
+    "next_step": "round 1 committed (0786e73c); round 2 exporting: deeper roof, warmer drum stone split from the plinth by a shadow band, the pad darkening into the grass at its rim; then the D16 toon|soft pair"
   },
   "precheck": null,
   "gate_request": null,
