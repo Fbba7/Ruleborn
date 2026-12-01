@@ -6,8 +6,9 @@
     python3 tools/render/audit.py --self-test
 
 Renders the eight audit pictures, each at a fixed realm, moment, hour, camera
-and seed (the shot scripts build their worlds from fixed fixtures; nothing
-random is left to a seed), through tools/render/mask.py. Writes
+and seed (the shot scripts build their worlds from fixed fixtures, and the
+heist and the realm view play on the constant seed "1"), through
+tools/render/mask.py. Writes
 OUTDIR/<name>.png (the still) and OUTDIR/audit.json (the settings, the main
 hash, each picture's figures). The mask tool's folders stay in
 OUTDIR/work/<name>/. `compare` checks two runs' figures against the

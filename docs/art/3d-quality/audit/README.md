@@ -16,9 +16,9 @@ it touches rendered before and after, at these settings.
 | `builder` | `screen_builder.gd` | Framing on a realm screen |
 
 The shots build their worlds from fixed fixtures (the same realm, crew,
-guards and loot every run), so the realm, the moment, the hour and the
-camera are the whole of the settings; no random number is left to seed. The
-frame is 1080 × 2340.
+guards and loot every run) and fixed seeds (below), so the realm, the moment,
+the hour and the camera are the whole of the settings. The frame is
+1080 × 2340.
 
 ## The slice
 
@@ -33,8 +33,12 @@ The realm, hour and buildings that phase 1's "slice"
   Heart.
 - **Hour: noon (12:00).** `heist_dusk` is the same moment at 19:00, the hour
   the palette names dusk.
-- **Seed: none.** Every world comes from those fixed fixtures; `audit.json`
-  records each picture's settings.
+- **Seed: "1".** The heist is played on the offline heist's seed,
+  `HeistController.SEED` (`client/features/heist/heist_controller.gd`), which
+  `screen_heist` passes to the screen; the realm view's own replay runs on
+  `StageRealm.SEED` (`client/world/stage_realm.gd`), also "1". Both are
+  constants, so every run is the same; `audit.json` records each picture's
+  settings.
 - **The slice's kinds**, the building kinds (of the 17 in
   `content/buildings.json`) seen in the `heist_*` and `realm_home` pictures,
   which later cards use by this name:
@@ -53,7 +57,12 @@ The realm, hour and buildings that phase 1's "slice"
   The Vault, the wards, the guard posts and the law pylons are written by
   their own lists in the island, not by its buildings list
   (`sim/src/island.rs`), but they are building kinds all the same. The
-  universe fixture's Library is not placed, so it is not in the slice.
+  universe fixture's Library is not placed, so it is not in the slice. In
+  `StageFixtures.island()` the thorn hedge ward at (10, 7) is placed on the
+  Storehouse's 2 × 2 footprint at (9, 6), and placing it clears that tile, so
+  the island's own buildings list loses the Storehouse; `realm_home` still
+  draws it from the realm's list, under the ward. A task on the Storehouse
+  should know that the two overlap there.
 
 ### Render one picture alone
 
