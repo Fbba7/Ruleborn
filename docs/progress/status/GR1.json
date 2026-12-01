@@ -8,13 +8,13 @@
   "task_id": "3D1-GR1-ground",
   "task_state": "working",
   "claimed_at": "2026-12-01T12:08:00Z",
-  "lease_until": "2026-12-01T15:31:00Z",
-  "updated_at": "2026-12-01T12:31:00Z",
-  "expected_next_update_by": "2026-12-01T13:15:00Z",
+  "lease_until": "2026-12-01T15:40:00Z",
+  "updated_at": "2026-12-01T12:40:00Z",
+  "expected_next_update_by": "2026-12-01T13:25:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": null,
-    "next_step": "ground tests written and red (6 of 8 fail as expected); implementing look round 1 (palette, patchwork, worn patches, clumped tufts, banks)"
+    "next_step": "8 of 8 ground tests green at 88b474b7; full client suite running; then finer meadow mesh for the terraces, shore and riser colours, round 1 renders"
   },
   "precheck": null,
   "gate_request": null,
