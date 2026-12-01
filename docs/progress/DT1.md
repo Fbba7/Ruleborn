@@ -1,14 +1,15 @@
 # DT1 data track: progress
 
 - Status: Working: 3D3-DT1-cover (branch `claude/3d-sight`). Code and
-  tests done at `0303085f`, main merged at `3560f41a`; pre-check running
-  on `3560f41a`, review in progress.
+  tests done, review fixes at `3bdd8f13`; pre-check running on
+  `3bdd8f13`.
 - Progress: 3 phase 3 data tasks (3D3-DT1-sight merged in cycle 237,
   3D3-DT1-orders merged in cycle 240, 3D3-DT1-cover in review).
 - Done: `World::hides_still`, the tall grass and bush check moved out of
   `noticed()`; `cover_tiles` bit 4 from it; the sim test over every tick;
-  the extension's heist test sees bit 4; the spec (additive).
-- Next: the pre-check's result, the review's fixes, then ready.
+  the extension's heist test sees bit 4; the spec (additive); the
+  review's five fixes.
+- Next: the pre-check's result, then ready.
 - Blocked by: none.
 - Owner decision needed: none.
 
@@ -66,6 +67,24 @@
   (the launch prompt's exception).
 - **At merge:** `python3 sim/status.py` on main records the new test, as
   in cycles 237 and 240.
+- **Review** (Superpowers `requesting-code-review`, a fresh subagent on
+  `0303085f`): ready, nothing critical or important; the refactor is
+  equivalent for every input, the spec edit additive, the extension test
+  stricter. Its five minors, all fixed at `3bdd8f13`:
+  - The cover section is data-spec section 5 (section 6 is noise); the
+    card says "section 6", and the code had followed it. Now section 5
+    everywhere (DT1-R4).
+  - `cover_tiles`' doc comment names bit 4.
+  - The sim test checked only that `cover` and `noticed` agree (both go
+    through `hides_still`); it now also asserts each case's own answer
+    (grass, a lone bush, an empty bush hide; lit grass, a shared bush, a
+    lit bush do not). Two mutants that passed before now fail it: a bush
+    hiding up to two, and no lantern check.
+  - Bit 4 is asserted only on tall grass or a bush and never lit, so a
+    thicket, a canopy or steam setting it would fail.
+  - The spec's bit 4 note: a guard who walks onto the grass tile is not in
+    the bit, and on a bush with one crew member in it the bit is about
+    that crew member.
 
 ## 3D3-DT1-orders history (merged in cycle 240 at `d9a0f5a9`, ready_sha `19ffb196`)
 
@@ -257,6 +276,12 @@
 
 ## Requests
 
+- **DT1-R4** (to the lead, not blocking): the card for 3D3-DT1-cover
+  (`docs/art/3d-quality/phase3-tasks.md`) cites "data-spec section 6" for
+  `cover()`'s bit 4; `cover()` is in section 5 (section 6 is noise). The
+  work follows section 5 and the card's done-when is otherwise met.
+  Default: the lead passes it to the overseer under "Overseer" in
+  `requests.md`; nothing else changes.
 - **DT1-R3** (to the lead, not blocking; granted in cycle 238): `sim/systems.json` gains the
   three new sim tests' names, which `sim/status.py` requires; it is
   outside 3D3-DT1-orders' files. Default: the lead adds
