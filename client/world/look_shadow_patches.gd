@@ -51,8 +51,12 @@ func _init(statics: Node3D, standing: Array[Vector3]) -> void:
 	multimesh = MultiMesh.new()
 	multimesh.transform_format = MultiMesh.TRANSFORM_3D
 	multimesh.use_colors = true
-	var quad := PlaneMesh.new()
-	quad.size = Vector2.ONE
+	# An ArrayMesh, not the PlaneMesh itself, so the budget's count can read
+	# its length (LookTests.count).
+	var plane := PlaneMesh.new()
+	plane.size = Vector2.ONE
+	var quad := ArrayMesh.new()
+	quad.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, plane.get_mesh_arrays())
 	multimesh.mesh = quad
 
 
