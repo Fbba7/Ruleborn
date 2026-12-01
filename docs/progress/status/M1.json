@@ -2,19 +2,19 @@
   "agent": "M1",
   "role": "measure track",
   "branch": "claude/3d-measure",
-  "model": "Sonnet 5.5",
-  "effort": "medium",
-  "agent_state": "waiting",
+  "model": "Opus 5.5",
+  "effort": "high",
+  "agent_state": "active",
   "task_id": "3D1-M1-audit-set",
-  "task_state": "ready",
-  "claimed_at": "2026-12-01T02:34:10Z",
-  "lease_until": "2026-12-02T00:00:00Z",
-  "updated_at": "2026-12-01T03:11:27Z",
-  "expected_next_update_by": "2026-12-02T00:00:00Z",
+  "task_state": "working",
+  "claimed_at": "2026-12-01T03:30:00Z",
+  "lease_until": "2026-12-01T06:30:00Z",
+  "updated_at": "2026-12-01T03:30:00Z",
+  "expected_next_update_by": "2026-12-01T04:15:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "a04fe8a08c22e563328cf45d955fa64712e6d4a7",
-    "next_step": "3D1-M1-audit-set ready; waiting for the lead's verifier"
+    "next_step": "resync (M69): main merged; README names the realm and the slice's kinds; Q11 compared; Q3 tolerance's source; M1.md rows"
   },
   "precheck": {
     "sha": "a04fe8a08c22e563328cf45d955fa64712e6d4a7",
@@ -24,9 +24,12 @@
     "summary": "All checks passed."
   },
   "gate_request": null,
-  "ready_sha": "a04fe8a08c22e563328cf45d955fa64712e6d4a7",
-  "stop_at": "2026-12-02T21:00:00Z",
-  "acks": [],
+  "ready_sha": null,
+  "stop_at": "2026-12-08T21:00:00Z",
+  "acks": [
+    "M66",
+    "M69"
+  ],
   "requests": [
     {
       "id": "M1-R2",
