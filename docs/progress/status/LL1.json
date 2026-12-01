@@ -9,12 +9,12 @@
   "task_state": "working",
   "claimed_at": "2026-12-01T02:25:00Z",
   "lease_until": "2026-12-01T05:33:33Z",
-  "updated_at": "2026-12-01T02:34:39Z",
-  "expected_next_update_by": "2026-12-01T03:19:39Z",
+  "updated_at": "2026-12-01T02:36:50Z",
+  "expected_next_update_by": "2026-12-01T03:21:50Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": null,
-    "next_step": "Causes found (orthogonal mode, max distance 48 vs a 74 m perspective camera, normal bias lifting the ground out of the shadow); tuning bias, then test and audit rounds"
+    "next_step": "Fix in world_look: four splits, a max distance that covers the perspective heist camera, the sun moved off the camera's side so shadows fall beside their casters; then figures, test, audit rounds"
   },
   "precheck": null,
   "gate_request": null,
@@ -34,6 +34,20 @@
       "created_at": "2026-12-01T02:34:39Z",
       "due": "2026-12-01T08:34:39Z",
       "default": "LL1 adds that one line to run.gd on its branch and lists it in the handoff; the lead grants the exception at the merge or adds the line itself",
+      "escalate_to": "lead"
+    },
+    {
+      "id": "LL1-R2",
+      "from": "LL1",
+      "to": "lead",
+      "ask": "F1 asks every figure to cast a shadow, but client/world/creature_model.gd:346 turns the figure mesh's shadow off (and it is not in 3D1-LL1-shadows' files). Grant creature_model.gd as an exception for that one line (SHADOW_CASTING_SETTING_OFF to ON).",
+      "files": [
+        "client/world/creature_model.gd"
+      ],
+      "blocking": false,
+      "created_at": "2026-12-01T02:36:50Z",
+      "due": "2026-12-01T08:36:50Z",
+      "default": "LL1 changes that one line on its branch and lists it in the handoff; the lead grants the exception at the merge",
       "escalate_to": "lead"
     }
   ],
