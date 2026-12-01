@@ -390,7 +390,9 @@ it the crew will be seen.
 The tiles crew member `actor` would walk if ordered to `(x, y)` now, in
 order, from the first tile after its own to `(x, y)`: its own tile is left
 out, as in `path::Route`. It is empty when it is already there or when
-there is no way there (`MoveTo` then leaves it standing).
+there is no way there (`MoveTo` then leaves it standing). Inside a tunnel
+it is at least the far mouth, which the crew member walks out to first
+whatever the target, as `MoveTo` does.
 
 - **Sim source.** A new pub
   `World::route_for(&self, ri, to) -> (Vec<TileIndex>, bool)`: the route,
@@ -450,19 +452,29 @@ for `ticks` ticks with no other order.
   - `heard_tick` reads `Guard::heard()`, the nearest sound a guard heard
     that tick. Another crew member's sound nearer the guard is the one it
     names, so it can mask this one.
+  - `heard_tick` matches the tile the guard heard: another crew member
+    on the same tile (crew pass through one another) also sets it. Rare,
+    and left as it is.
   - Every key is -1, and `seen_at` and `seen_by` are absent, for a crew
-    member or tile that is not there, or an order the clock no longer
-    takes.
-  - Across a universe the copy is the current realm's world, `w()`: the dry
-    run does not cross a rift.
+    member or tile that is not there, or an order the replay's own `give`
+    would refuse: the clock no longer takes it, the replay has no room
+    left, or a universe heist has not landed yet.
+  - On a replay opened with `load`, the log already holds the heist's
+    later orders, and the copy plays them as the real run would.
+- **One limit on "exact"** (3D3-DT1-orders): across a universe the copy is
+  the current realm's world, `w()`, and the dry run does not cross a rift.
+  An answer that needs the crew to pass a rift within `ticks` is the
+  answer for this realm alone, and the markers track should not draw past
+  a rift from it.
 - **Cost.** One clone (0.6 µs) plus up to `ticks` steps (2.3 µs each), on
   the example island (section 8): about 0.7 ms at the cap.
   - That is too much for every frame, and enough for every change of the
     target tile.
   - The markers track calls it on that change, not per frame.
   - Larger islands scale with tiles and actors. Phase 1 measures it on the
-    pilot realm's largest island before relying on it: 0.75 ms on average
-    and 1.17 ms at worst there (section 8, 3D3-DT1-orders).
+    pilot realm's largest island before relying on it: under 1 ms on
+    average and 2.47 ms at worst, on its two largest levels (section 8,
+    3D3-DT1-orders).
 - **Why a dry run, not a formula.** The moment of being seen depends on
   guards turning, patrolling and hearing while the crew walks. A formula
   over today's cones would be wrong as soon as a guard moves. The dry run

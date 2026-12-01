@@ -16,7 +16,7 @@
 |---|---:|---|---|
 | Sim: `sound_reach`, `silent`, `route_for`; `phase_noise` and `MoveTo` call them; tests | 3.0 | done | `55aa7d38`; 369 sim tests pass, goldens unchanged |
 | Extension: `noise()`, `route()`, `foresee()`; tests (1,000 calls, foresight equals the real run, no wall pass) | 3.5 | done | `120d0ac3`; 13 ext tests pass, golden 697 bytes unchanged |
-| `foresee()` timed at 300 ticks on the largest island; spec sections 7 and 8 | 1.5 | done | `3f8f3dd8`; 0.75 ms mean, 1.17 ms worst (under 4 ms) |
+| `foresee()` timed at 300 ticks on the largest island; spec sections 7 and 8 | 1.5 | done | `3f8f3dd8`; under 1 ms mean, 2.47 ms worst (under 4 ms) |
 
 ## Handoff
 
@@ -59,6 +59,23 @@
   0.75 ms mean, 1.17 ms worst; level 3 (144 tiles) 0.81 ms mean, 2.47 ms
   worst. Under the card's 4 ms, so no request in `requests.md`.
 - **`sim/systems.json`** gains the three sim tests' names (DT1-R3).
+- **At merge:** `sim/status.json` predates the three new sim tests;
+  `python3 sim/status.py` on main records them, as cycle 237 did for the
+  sight tests (outside this task's files, so not committed here).
+- **Review** (a fresh reviewer, d52ec289..3f8f3dd8): no critical or
+  important finding; ready. Of its eight minors, fixed:
+  - `phase_noise`'s doc comment had ended up on `silent`: moved back.
+  - `foresee` now refuses what the replay's own `give` refuses (before
+    the landing across a universe; no room left in the replay), through
+    a plain `foresight` method; a test that fails without each guard.
+  - The sim test gains the downed crew member it named.
+  - The foresight test also checks that the guard named really sees on
+    the next tick (`Guard::saw`), not only the same reading.
+  - Spec: `route()` inside a tunnel, the masking of `heard_tick` by a crew
+    member on the same tile, `load`ed replays, the universe limit stated
+    as a limit on "exact", and section 7 citing the worst time (2.47 ms).
+  - Not taken: committing the benchmark (section 8's earlier timings are
+    uncommitted too); the compile-time wall-pass tests stay as guards.
 
 ## 3D3-DT1-sight history (handed off, ready_sha `015fac3c`)
 
@@ -191,7 +208,7 @@
 
 ## Requests
 
-- **DT1-R3** (to the lead, not blocking): `sim/systems.json` gains the
+- **DT1-R3** (to the lead, not blocking; granted in cycle 238): `sim/systems.json` gains the
   three new sim tests' names, which `sim/status.py` requires; it is
   outside 3D3-DT1-orders' files. Default: the lead adds
   `sim/systems.json` to the task's `exceptions` at merge, as for DT1-R2.

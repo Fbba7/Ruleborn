@@ -3077,14 +3077,6 @@ impl World {
         }
     }
 
-    /// Noise. §12.17: a sound carries a walkable distance, and a guard that
-    /// hears one turns toward "the way around, not toward you" and starts
-    /// investigating — the table's "600, or on hearing something".
-    ///
-    /// A raider makes the sound of its gait while it is walking a route; one
-    /// standing still is silent. Raiders are taken in id order and each guard
-    /// keeps the nearest sound it heard, ties to the earlier raider, so two
-    /// sounds at the same distance resolve the same way everywhere.
     /// Wild hunt: "anyone running makes no noise at all". Whether a step
     /// in `gait` is silent, whatever it is walking on.
     pub fn silent(&self, gait: Gait) -> bool {
@@ -3119,8 +3111,10 @@ impl World {
     /// The route a move order to `to` would give crew member `ri` now, and
     /// whether it floats over a wall (Drifting echoes' one pass). A move
     /// order sets this route and spends the pass; a preview only reads it
-    /// (data spec, section 7). Nobody there, nobody active, or no tile at
-    /// either end: no route.
+    /// (data spec, section 7). Nobody there or nobody active: no route.
+    /// Outside a tunnel, no tile at either end or no way there: no route.
+    /// Inside one, the route is at least the far mouth, as a move order
+    /// there always walks the tunnel out first.
     pub fn route_for(&self, ri: usize, to: Option<grid::TileIndex>) -> (Vec<grid::TileIndex>, bool) {
         let Some(raider) = self.raiders.get(ri) else { return (Vec::new(), false) };
         if !raider.active() {
@@ -3149,6 +3143,14 @@ impl World {
         (route, used)
     }
 
+    /// Noise. §12.17: a sound carries a walkable distance, and a guard that
+    /// hears one turns toward "the way around, not toward you" and starts
+    /// investigating — the table's "600, or on hearing something".
+    ///
+    /// A raider makes the sound of its gait while it is walking a route; one
+    /// standing still is silent. Raiders are taken in id order and each guard
+    /// keeps the nearest sound it heard, ties to the earlier raider, so two
+    /// sounds at the same distance resolve the same way everywhere.
     fn phase_noise(&mut self) {
         for guard in self.guards.iter_mut() {
             guard.heard = None;

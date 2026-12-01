@@ -325,6 +325,25 @@ impl RulebornReplay {
         let checksums = vec![0; (heist.ticks / sim::TICKS_PER_SECOND) as usize];
         Heist { commands, checksums, ..heist.clone() }.encode().len() <= sim::replay::MAX_HEIST_BYTES
     }
+
+    /// `foresee` behind the replay's own refusals: where `give` would refuse
+    /// the move (before the landing across a universe, or with no room left
+    /// in the replay), the preview is refused too, so the two cannot differ.
+    fn foresight(&self, actor: i64, x: i64, y: i64, ticks: i64) -> Foreseen {
+        let Some(w) = self.w() else { return UNFORESEEN };
+        if self.universe.is_some() && self.crossing.is_none() {
+            return UNFORESEEN;
+        }
+        let (Ok(a), Some((tx, ty))) = (u8::try_from(actor), x.checked_mul(256).zip(y.checked_mul(256))) else {
+            return UNFORESEEN;
+        };
+        let (Ok(tx), Ok(ty)) = (i16::try_from(tx + 128), i16::try_from(ty + 128)) else { return UNFORESEEN };
+        let order = sim::replay::Command { tick: w.tick, actor: a, kind: sim::replay::Kind::MoveTo, x: tx, y: ty };
+        if a >= 16 || !self.room_for(order) {
+            return UNFORESEEN;
+        }
+        foreseen(w, actor, x, y, ticks)
+    }
 }
 
 #[godot_api]
@@ -1095,7 +1114,7 @@ impl RulebornReplay {
     /// (docs/art/3d-quality/data-spec.md, section 7).
     #[func]
     fn foresee(&self, actor: i64, x: i64, y: i64, ticks: i64) -> VarDictionary {
-        let f = self.w().map_or(UNFORESEEN, |w| foreseen(w, actor, x, y, ticks));
+        let f = self.foresight(actor, x, y, ticks);
         let mut d = VarDictionary::new();
         d.set("seen_tick", f.seen_tick);
         if let Some((sx, sy)) = f.seen_at {

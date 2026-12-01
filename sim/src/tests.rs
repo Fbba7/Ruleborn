@@ -7573,6 +7573,10 @@ fn route_for_previews_the_move_without_spending_the_wall_pass() {
     // Nobody, someone down, off the grid: no route.
     assert_eq!(world.route_for(5, to), (Vec::new(), false));
     assert_eq!(world.route_for(0, None), (Vec::new(), false));
+    // Down, the crew member who had a route over the wall has none.
+    let mut down = before.clone();
+    down.raiders[0].standing = Standing::Out;
+    assert_eq!(down.route_for(0, to), (Vec::new(), false), "someone down");
 }
 
 #[test]

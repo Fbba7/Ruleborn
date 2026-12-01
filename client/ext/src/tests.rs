@@ -192,6 +192,11 @@ fn observed(r: &mut RulebornReplay, actor: usize, x: u8, y: u8, ticks: i64) -> s
             if let Some((gi, at)) = (0..w.guards.len()).find_map(|gi| w.noticed(gi, actor).map(|(_, at)| (gi, at))) {
                 let (sx, sy) = w.grid.coords(at);
                 out = super::Foreseen { seen_tick: k, seen_at: Some((sx as i32, sy as i32)), seen_by: gi as i64, ..out };
+                // Not only the same reading: the next tick's perception
+                // really counts it, the guard named seeing someone.
+                let mut next = w.clone();
+                next.step();
+                assert!(next.guards[gi].saw, "guard {gi} sees at tick {} after noticing at {k}", next.tick);
             }
         }
         let here = w.grid.tile_at(w.raiders[actor].at.x, w.raiders[actor].at.y);
@@ -285,6 +290,45 @@ fn foresee_answers_minus_one_for_what_is_not_there() {
     let mut late = w.clone();
     late.clock = late.tick;
     assert_eq!(super::foreseen(&late, 0, 2, 8, 300), super::UNFORESEEN);
+}
+
+#[test]
+fn foresee_refuses_every_order_the_replays_give_would_refuse() {
+    // A preview and the real tap cannot differ: where the replay's own
+    // `give` refuses the move, `foresee` answers -1 everywhere, though the
+    // bare dry run on the world would have answered.
+    let cases = |r: &mut RulebornReplay, what: &str| {
+        let w = r.w().unwrap().clone();
+        let mut answered = 0;
+        for ri in 0..w.raiders.len() {
+            for (x, y) in [(2, 8), (6, 6), (8, 2)] {
+                answered += (super::foreseen(&w, ri as i64, x, y, 300) != super::UNFORESEEN) as usize;
+                assert_eq!(r.foresight(ri as i64, x, y, 300), super::UNFORESEEN, "{what}: {ri} to ({x}, {y})");
+                let (ax, ay) = aim(x as u8, y as u8);
+                assert!(!r.give(ri as i64, Kind::MoveTo as i64, ax, ay), "{what}: the tap is refused too");
+            }
+        }
+        assert!(answered > 0, "{what}: the dry run alone answers");
+    };
+    // Across a universe, before the landing only Land is taken.
+    let (mut r, _, _) = across(7, 3);
+    cases(&mut r, "before the crossing");
+    // A replay with no room left for one more command.
+    let island = Island::example_open();
+    let side = island.side() as i16;
+    let (lx, ly) = island.landings()[0];
+    let mut r = played(island, 7, sim::MAX_TICKS, 3);
+    let world = r.world.as_mut().unwrap();
+    assert!(world.give(0, Kind::Land, lx as i16 * 256 + 128, ly as i16 * 256 + 128));
+    for i in 0..400i16 {
+        assert!(world.give((i % 3) as u8, Kind::MoveTo, (i * 3) % side * 256 + 128, (i * 7) % side * 256 + 128));
+    }
+    step_to(&mut r, 2);
+    cases(&mut r, "no room");
+    // With room, on one island, the two agree with the bare dry run.
+    let r = landed_at(30);
+    let w = r.w().unwrap();
+    assert_eq!(r.foresight(0, 2, 8, 300), super::foreseen(w, 0, 2, 8, 300));
 }
 
 #[test]
