@@ -65,7 +65,7 @@ func _init(grid: Vector2i, heights: PackedByteArray, surfaces: PackedByteArray, 
 	var n := size.x * size.y
 	levels.resize(n)
 	wet.resize(n)
-	for key: String in ["path", "lush", "apron", "scorch", "stone", "shade", "wet", "bloom", "occ"]:
+	for key: String in ["path", "lush", "apron", "scorch", "stone", "shade", "wet", "bloom", "occ", "foot"]:
 		var f := PackedFloat32Array()
 		f.resize(n)
 		_fields[key] = f
@@ -86,6 +86,9 @@ func _init(grid: Vector2i, heights: PackedByteArray, surfaces: PackedByteArray, 
 		_put("bloom", i, 1.0 if c == RealmKit.F.FLOWER_MEADOW else 0.0)
 		_put("occ", i, 1.0 if c in RealmKit.HERO or blocked.has(t) else 0.0)
 		_put("wet", i, float(wet[i]))
+		# A standing prop's foot: the earth it wears bare round it.
+		_put("foot", i, 1.0 if c in RealmKit.HERO and c not in [RealmKit.F.BUILDING, RealmKit.F.HEDGE,
+			RealmKit.F.FENCE] and not blocked.has(t) else 0.0)
 
 
 func _put(key: String, i: int, v: float) -> void:
@@ -202,6 +205,25 @@ func blob(key: String, u: float, v: float, reach: float) -> float:
 	return clampf(best, 0.0, 1.0)
 
 
+## How far the tile-space point (u, v) lies outside the nearest tile square
+## marked in field `key` (0 inside one), looking `reach` tiles round; 9 when
+## none is near. Worn earth follows a footprint's square, not its centre.
+func near_box(key: String, u: float, v: float, reach := 2) -> float:
+	var f: PackedFloat32Array = _fields[key]
+	var best := 9.0
+	var cx := int(floor(u))
+	var cy := int(floor(v))
+	for dy in range(-reach, reach + 1):
+		for dx in range(-reach, reach + 1):
+			var t := Vector2i(cx + dx, cy + dy)
+			if not inside(t) or f[index(t)] < 0.5:
+				continue
+			var ox := maxf(maxf(t.x - u, u - (t.x + 1)), 0.0)
+			var oy := maxf(maxf(t.y - v, v - (t.y + 1)), 0.0)
+			best = minf(best, Vector2(ox, oy).length())
+	return best
+
+
 ## A smooth seeded noise in [0, 1) over the ground, for the paint.
 static func noise(u: float, v: float, scale: float) -> float:
 	var p := Vector2(u, v) * scale
@@ -223,14 +245,34 @@ func paint(u: float, v: float, lvl: int, on_wet: bool) -> Array:
 	var n2 := noise(u + 17.0, v - 9.0, 1.7)
 	var w := world(u, v, 0.0)
 	var c := meadow(w.x, w.z)
+	# A faint patchwork: broad warm-light and cool-dark patches of grass,
+	# a few tiles across, so the field never reads as one flat sheet.
+	var pw := noise(u + 5.0, v + 3.0, 0.22) * 0.65 + noise(u - 11.0, v + 7.0, 0.5) * 0.35
+	var patch := clampf((pw - 0.5) * 2.4, -1.0, 1.0)
+	if patch > 0.0:
+		c = c.lerp(IslandBuilder.hsl(grass, 0.012, -0.03, 0.07), patch)
+	else:
+		c = c.lerp(IslandBuilder.hsl(grass, -0.015, 0.0, -0.06), -patch)
+	# The play area's middle catches the light; the grass darkens toward the
+	# grid's edge, and meets the island's at the palette's own grass.
+	var edge := minf(minf(u, v), minf(size.x - u, size.y - v))
+	c = c.lightened(0.18 * smoothstep(1.0, 3.0, edge))
 	# Lush ground (moss, tall grass, thickets) is deeper and cooler.
 	var lush := maxf(blob("lush", u, v, 0.8), field("lush", u, v) * 0.5)
 	c = c.lerp(grass.darkened(0.2).lerp(Color("#3E8A5A"), 0.15), clampf(lush * 1.2, 0.0, 1.0) * 0.8)
 	var bloom := field("bloom", u, v)
 	c = c.lerp(grass.lightened(0.12).lerp(palette["accent"], 0.12), bloom * 0.6)
-	# Worn earth where a building stands, fading into the grass.
-	var apron := smoothstep(0.25, 0.7, field("apron", u, v) + (n2 - 0.5) * 0.35)
+	# Worn earth where a building stands, its footprint's shape with a
+	# ragged edge fading into the grass about half a tile out.
+	var ragged := (n2 - 0.5) * 0.3 + (noise(u * 2.3, v * 2.3, 1.9) - 0.5) * 0.15
+	var da := near_box("apron", u, v)
+	var apron := 1.0 - smoothstep(0.3, 0.75, da + ragged)
 	c = c.lerp(dirt.lerp(soil, 0.25), apron * 0.85)
+	# A smaller worn patch under each standing prop (trees, statues, posts).
+	var df := near_box("foot", u, v, 1)
+	var foot := 1.0 - smoothstep(0.25, 0.65, df + ragged)
+	c = c.lerp(soil.lerp(dirt, 0.45).lerp(grass, 0.1), foot * 0.85)
+	apron = maxf(apron, foot)
 	var stone := smoothstep(0.2, 0.7, blob("stone", u, v, 0.7) + (n1 - 0.5) * 0.3)
 	c = c.lerp(palette["rock"].lightened(0.25), stone * 0.6)
 	var scorch := smoothstep(0.0, 0.7, blob("scorch", u, v, 0.75) + (n2 - 0.5) * 0.4) * 0.7
@@ -238,8 +280,9 @@ func paint(u: float, v: float, lvl: int, on_wet: bool) -> Array:
 	var shade := field("shade", u, v)
 	c = c.darkened(0.1 * shade)
 	# A soft contact shade round whatever stands up from the ground.
-	var occ := field("occ", u, v)
-	c = c.darkened(0.09 * smoothstep(0.1, 0.6, occ) * (1.0 - apron))
+	# A soft dark ring where each object meets the ground.
+	var contact := 1.0 - smoothstep(0.0, 0.3, minf(da, df))
+	c = c.darkened(0.12 * contact)
 	# A sandy bank where the grass meets water.
 	var bank := smoothstep(0.25, 0.5, field("wet", u, v) + (n1 - 0.5) * 0.2)
 	c = c.lerp(c.lerp(dirt, 0.5).darkened(0.05), bank * 0.5)
@@ -498,7 +541,17 @@ func _lilies(t: Vector2i) -> void:
 		scatter.moving(Geo.Anim.NONE, Vector3.ZERO)
 
 
-## A couple of grass tufts on an open tile, which shiver in the wind: the
+## How many grass tufts grow on open tile `t`: grass gathers in clumps,
+## thick where a slow noise is high and bare between, so most tiles carry
+## none and a clump's tiles carry several.
+static func tufts_on(t: Vector2i) -> int:
+	var n := noise(t.x + 0.5, t.y + 0.5, 0.42) * 0.8 + RealmKit.jitter(t, 40) * 0.2
+	if n < 0.52:
+		return 0
+	return mini(6, 1 + int((n - 0.52) * 18.0))
+
+
+## Grass tufts in clumps on an open tile, which shiver in the wind: the
 ## ground's texture made solid (§21.10: ambient, never told apart).
 func _tufts(t: Vector2i) -> void:
 	var y := top_y(t)
@@ -506,11 +559,14 @@ func _tufts(t: Vector2i) -> void:
 	var grass: Color = palette["grass"]
 	var plant: Color = palette["plant"]
 	var near_water := field("wet", t.x + 0.5, t.y + 0.5) > 0.12
-	for k in 2:
-		if RealmKit.jitter(t, 40 + k) < 0.25:
-			continue
-		var u := t.x + 0.15 + 0.7 * RealmKit.jitter(t, 50 + k)
-		var v := t.y + 0.15 + 0.7 * RealmKit.jitter(t, 60 + k)
+	var cx := 0.2 + 0.6 * RealmKit.jitter(t, 45)
+	var cz := 0.2 + 0.6 * RealmKit.jitter(t, 46)
+	for k in tufts_on(t):
+		# Gathered round a clump's heart on the tile, not strewn evenly.
+		var a0 := TAU * RealmKit.jitter(t, 50 + k)
+		var r0 := 0.06 + 0.2 * RealmKit.jitter(t, 60 + k)
+		var u := t.x + clampf(cx + cos(a0) * r0, 0.08, 0.92)
+		var v := t.y + clampf(cz + sin(a0) * r0, 0.08, 0.92)
 		if trail_at(u, v) > 0.45:
 			# Kept off the trail's stones.
 			continue

@@ -14,7 +14,7 @@ extends RefCounted
 ## top of the screen down; `light` its sun.
 
 const TYPES := {
-	"heart": {"ground": "#E4D3AE", "grass": "#7FA462", "stone": "#D8CFC2", "rock": "#9C8A7A", "soil": "#8A6A4E",
+	"heart": {"ground": "#E4D3AE", "grass": "#94AE78", "stone": "#D8CFC2", "rock": "#9C8A7A", "soil": "#8A6A4E",
 		"dirt": "#9A6B4F", "cliff": "#6A5C8C", "cliff_deep": "#4B3F6E", "trim": "#F2B43C", "plant": "#5CC46A",
 		"accent": "#E05CB4", "bloom": "#F7A6DA", "light": "#FFD8E8",
 		"sky_top": "#1A0E46", "sky_mid": "#3E2484", "sky_low": "#A65EA6"},

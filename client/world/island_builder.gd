@@ -29,6 +29,10 @@ const SPOKES := 100
 ## Metres from the grid's edge over which the meadow turns from the grid
 ## ground's colour and brush to its own painted texture.
 const GRID_BLEND := 2.5
+## One terrace's step, in metres.
+const TERRACE := 0.16
+## The low shore shelf's width round the rim, in metres.
+const SHORE := 0.7
 
 var size := Vector2i(12, 12)
 var island_seed := 1
@@ -122,8 +126,15 @@ func off_grid(x: float, z: float) -> float:
 func height(x: float, z: float) -> float:
 	var r := Vector2(x, z).length()
 	var e := edge(atan2(z, x))
-	var bank := smoothstep(0.5, 2.2, off_grid(x, z)) * (1.0 - smoothstep(e - 0.75, e - 0.1, r))
-	return TOP - 0.02 + bank * (0.12 + 0.45 * n2(x * 0.66, z * 0.66))
+	var off := off_grid(x, z)
+	# Two terraces up from the grid's level, their risers wandering...
+	var b1 := 0.9 + 0.6 * (n2(x * 0.5 + 4.0, z * 0.5) - 0.5)
+	var b2 := 2.3 + 0.9 * (n2(x * 0.4, z * 0.4 - 6.0) - 0.5)
+	var up := smoothstep(b1 - 0.14, b1 + 0.14, off) + smoothstep(b2 - 0.16, b2 + 0.16, off)
+	# ...each shelf with a faint swell, then a bank down to the low shore
+	# shelf round the rim.
+	var down := smoothstep(e - SHORE - 0.4, e - SHORE, r)
+	return TOP - 0.02 + (up * TERRACE + minf(up, 1.0) * 0.02 * n2(x * 0.9, z * 0.9)) * (1.0 - down)
 
 
 ## A colour darkened by multiplying, as three.js's `multiplyScalar`, still

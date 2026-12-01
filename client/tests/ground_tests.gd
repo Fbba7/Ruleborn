@@ -293,9 +293,11 @@ func _clumps(kit: RealmKit) -> void:
 		"%d open, %d bare, %d thick, %.2f of a thick tile's neighbours grassy" % [open.size(), bare, thick, share])
 
 
-## Banks, terraces and a shore past the grid: the island's top falls away
-## from the grid in steps (at least two flat shelves at different heights
-## between the grid and the shore), and its edge comes down to the water.
+## Banks, terraces and a shore past the grid: the island's top steps up
+## from the grid in terraces (at least two flat shelves at different
+## heights on the island), then comes down to a low flat shore shelf round
+## its rim, well below its highest shelf. (The island floats: its shore is
+## the shelf at the rim, where the falls spill off it.)
 func _banks(kit: RealmKit) -> void:
 	var isl := IslandBuilder.new(kit.size, kit.island_seed, kit.palette)
 	var half := maxf(kit.size.x, kit.size.y) / 2.0
@@ -305,13 +307,15 @@ func _banks(kit: RealmKit) -> void:
 	for r in rays:
 		var ang := TAU * r / rays
 		var dir := Vector2(cos(ang), sin(ang))
-		var prev := isl.height(dir.x * half, dir.y * half)
+		var rim := isl.edge(ang) - 0.05
+		var last := isl.height(dir.x * half, dir.y * half)
 		var flat_run := 0
 		var levels_seen := {}
+		var top := last
 		var d := half + 0.25
-		var last := prev
-		while d < half + 14.0:
+		while d < rim:
 			var y := isl.height(dir.x * d, dir.y * d)
+			top = maxf(top, y)
 			if absf(y - last) < 0.02:
 				flat_run += 1
 				if flat_run == 3:
@@ -322,7 +326,7 @@ func _banks(kit: RealmKit) -> void:
 			d += 0.25
 		if levels_seen.size() >= 2:
 			shelves += 1
-		if last < -0.2:
+		if flat_run >= 2 and last < top - 0.12:
 			shore += 1
 	check.call("past the grid the island steps down in banks and terraces to a shore (3D1-GR1-ground)",
 		shelves >= rays / 2 and shore >= rays / 2, "%d of %d rays terraced, %d reach the shore" % [shelves, rays, shore])
