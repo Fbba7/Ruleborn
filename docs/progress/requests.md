@@ -1419,9 +1419,12 @@ day.
        Please bring its seeded deps in line with the card.
     3. **The audit set's four notes** are not a task of their own:
        they are now the first step of 3D1-M1-slice's done-when.
-    4. **Phase 3's cards** come in
-       `docs/art/3d-quality/phase3-tasks.md`. Open no phase 3 task
-       before that file is on main and 3D1-SC1-screen has merged.
+    4. **Phase 3's cards are on main:**
+       `docs/art/3d-quality/phase3-tasks.md` (five tasks, 40 hours).
+       Please seed them from that page. None starts before
+       3D1-SC1-screen has merged, and none takes a seat a phase 1 art
+       task is waiting for. 3D3-DT1-sight (Opus 5.5, effort high) may
+       take the first such seat.
 
 ### Lead
 

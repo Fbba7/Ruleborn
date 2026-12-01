@@ -472,7 +472,7 @@ The 120 hours for buildings is the least certain figure in the plan. Task H meas
 
 ### Phase 3. Stealth and orders (about 40 hours, beside phases 1 and 2)
 
-The data fields of [`data-spec.md`](data-spec.md), the three sight zones, the suspicion meter, the six guard states, the order preview. It starts once the slice's task 9 has merged, since both touch the heist's markers. Its tasks take a seat only when no phase 1 art task is waiting for one. The overseer writes its cards when task 9 is handed off (handed off 1 December 09:17Z; the cards follow in `phase3-tasks.md`).
+The data fields of [`data-spec.md`](data-spec.md), the three sight zones, the suspicion meter, the six guard states, the order preview. It starts once the slice's task 9 has merged, since both touch the heist's markers. Its tasks take a seat only when no phase 1 art task is waiting for one. The overseer writes its cards when task 9 is handed off (handed off 1 December 09:17Z; the cards are in [`phase3-tasks.md`](phase3-tasks.md)).
 
 **Exit:** Q7 and Q8 pass; the find-it test reaches 90% (Q9).
 
