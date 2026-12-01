@@ -34,6 +34,7 @@ func run() -> void:
 	await _ring()
 	await _picker()
 	await _small()
+	await _hint_clear()
 	await _realm()
 
 
@@ -263,6 +264,44 @@ func _small() -> void:
 			+ "(3D1-SC1-screen, §21.8)", small.is_empty(), ", ".join(small))
 
 
+## The hint under the law banner stays off the HUD's other plates: with
+## three laws standing, the banner reaching below the alarm, it stands under
+## the laws; and when the Vault opens and the loot is built a row shorter, it
+## stays where it was, under the alarm (the resync's review).
+func _hint_clear() -> void:
+	var scale := Settings.text_scale
+	var screen := await _mount(100)
+	var hud := screen.hud
+	var hint := screen.hint_panel
+	var laws := hud.find_child("Laws", true, false) as Control
+	while hud.laws_box.get_child_count() < 3:
+		hud.laws_box.add_child(KitCards.law_chip_fit("", Strings.term("LAW", "tithe")))
+	laws.visible = true
+	for i in 4:
+		await tree.process_frame
+	var seen: Array[String] = []
+	var clear := func(when: String) -> bool:
+		var ok := hint.is_visible_in_tree()
+		for c: Control in [laws, hud.clock_panel, hud.alarm_panel, hud.loot_panel]:
+			if c.is_visible_in_tree() and c.get_global_rect().grow(-1.0).intersects(hint.get_global_rect()):
+				ok = false
+				seen.append("%s: over %s" % [when, c.name])
+		seen.append("%s: hint %s" % [when, hint.get_global_rect()])
+		return ok
+	var three: bool = clear.call("three laws")
+	hud._loot_key = ""
+	hud._build_loot(hud._loot_rows("1", "2"), 0.0, "", [])
+	for i in 4:
+		await tree.process_frame
+	var opened: bool = clear.call("vault open")
+	screen.get_parent().queue_free()
+	await tree.process_frame
+	Settings.text_scale = scale
+	Settings.apply()
+	check.call("the hint stands clear of the laws, the clock, the alarm and the loot, with three laws standing and "
+			+ "after the Vault opens (3D1-SC1-screen)", three and opened, "; ".join(seen))
+
+
 ## The realm at home (the audit's realm_home): its island, ground, rock and
 ## falls, fills the frame between the header and the bottom keys with
 ## nothing cut. Every vertex of the island's pieces is drawn inside the
@@ -282,23 +321,26 @@ func _realm() -> void:
 	for i in 4:
 		await tree.process_frame
 	var view := screen.view
-	view.fit()
-	var lo := Vector2(INF, INF)
-	var hi := -lo
 	var pieces := StageView.outline_pieces(view.statics)
-	for mi: MeshInstance3D in pieces:
-		for s in mi.mesh.get_surface_count():
-			for v: Vector3 in mi.mesh.surface_get_arrays(s)[Mesh.ARRAY_VERTEX]:
-				var at := view.project(mi.global_transform * v) / view.size
-				lo = lo.min(at)
-				hi = hi.max(at)
 	var open := 1.0 - view.cover_top - view.cover_bottom
-	var inside := lo.x >= 0.0 and hi.x <= 1.0 and lo.y >= view.cover_top and hi.y <= 1.0 - view.cover_bottom
-	var fills := pieces.size() >= 6 and maxf(hi.x - lo.x, (hi.y - lo.y) / maxf(0.01, open)) >= 0.85
-	var band := Vector2(view.cover_top, 1.0 - view.cover_bottom)
+	var ok := pieces.size() >= 6
+	var seen: Array[String] = ["%d pieces, band %.3f..%.3f" % [pieces.size(), view.cover_top, 1.0 - view.cover_bottom]]
+	# At each of the four quarter turns (§21.1).
+	for turn in 4:
+		view.turn(1 if turn > 0 else 0)
+		view.fit()
+		var lo := Vector2(INF, INF)
+		var hi := -lo
+		for mi: MeshInstance3D in pieces:
+			for s in mi.mesh.get_surface_count():
+				for v: Vector3 in mi.mesh.surface_get_arrays(s)[Mesh.ARRAY_VERTEX]:
+					var at := view.project(mi.global_transform * v) / view.size
+					lo = lo.min(at)
+					hi = hi.max(at)
+		ok = ok and lo.x >= 0.0 and hi.x <= 1.0 and lo.y >= view.cover_top and hi.y <= 1.0 - view.cover_bottom
+		ok = ok and maxf(hi.x - lo.x, (hi.y - lo.y) / maxf(0.01, open)) >= 0.85
+		seen.append("turn %d: x %.3f..%.3f, y %.3f..%.3f" % [view.turns, lo.x, hi.x, lo.y, hi.y])
 	frame.queue_free()
 	await tree.process_frame
 	check.call("the realm at home fills the frame between the header and the bottom keys, its rock and falls with "
-			+ "nothing cut (3D1-SC1-screen, realm_home's Q11)", inside and fills,
-			"%d pieces, island x %.3f..%.3f, y %.3f..%.3f, band %.3f..%.3f"
-			% [pieces.size(), lo.x, hi.x, lo.y, hi.y, band.x, band.y])
+			+ "nothing cut, at each quarter turn (3D1-SC1-screen, realm_home's Q11)", ok, "; ".join(seen))

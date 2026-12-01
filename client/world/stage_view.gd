@@ -161,13 +161,15 @@ func _drawn_box(right: Vector3, up: Vector3) -> Rect2:
 	return Rect2(lo, hi - lo)
 
 
-## The outline read again when the statics are rebuilt. Round each of 180
+## The outline read again when its pieces are built anew. Round each of 180
 ## bearings it keeps the vertex furthest out, and the two that stand highest
 ## beyond the rim and lowest before it at the home pitch: those are the
 ## ones that can be the furthest out on screen, at any turn.
 func _read_outline() -> void:
-	var count := statics.get_child_count()
-	var mark := count * 7919 + (statics.get_child(count - 1).get_instance_id() if count > 0 else 0)
+	var pieces := outline_pieces(statics)
+	var mark := pieces.size()
+	for mi: MeshInstance3D in pieces:
+		mark = mark * 7919 + mi.get_instance_id()
 	if mark == _rim_of:
 		return
 	_rim_of = mark
@@ -181,7 +183,7 @@ func _read_outline() -> void:
 	best.fill(-INF)
 	var kept: Array[Vector3] = []
 	kept.resize(540)
-	for mi: MeshInstance3D in outline_pieces(statics):
+	for mi: MeshInstance3D in pieces:
 		var into := mi.global_transform if mi.is_inside_tree() else statics.transform * mi.transform
 		for k in mi.mesh.get_surface_count():
 			for v: Vector3 in mi.mesh.surface_get_arrays(k)[Mesh.ARRAY_VERTEX]:

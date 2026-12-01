@@ -196,16 +196,27 @@ func slim_panels(column: VBoxContainer, foot: HBoxContainer, hint: PanelContaine
 	loot_panel.get_parent().add_child(holder)
 	hint.reparent(holder)
 	hint.custom_minimum_size.x = 0.0
+	var laws := find_child("Laws", true, false) as Control
 	var follow := func() -> void:
 		room.visible = hint.visible
-		var from := left.global_position.x
-		hint.global_position = Vector2(from, room.global_position.y)
-		hint.size = Vector2(room.get_global_rect().end.x - from, 0.0)
 		# Before the columns have their widths the words would stand a letter
 		# a line, as tall as the phone.
-		if room.size.x > 0.0:
-			room.custom_minimum_size.y = hint.get_combined_minimum_size().y
+		if room.size.x <= 0.0:
+			return
+		# Under the alarm, or under the laws where more of them stand than
+		# the clock and the alarm are tall; the room grows by as much.
+		var top := room.global_position.y
+		var y := top
+		if laws.is_visible_in_tree():
+			y = maxf(y, laws.get_global_rect().end.y + float(UI.px(3)))
+		var from := left.global_position.x
+		hint.global_position = Vector2(from, y)
+		hint.size = Vector2(room.get_global_rect().end.x - from, 0.0)
+		room.custom_minimum_size.y = hint.get_combined_minimum_size().y + y - top
+	# The holder moves when the loot is built again (a row shorter once the
+	# Vault opens), and the laws grow and shrink as pylons stand and fall.
 	for moved: Signal in [room.item_rect_changed, left.item_rect_changed, item_rect_changed,
+			holder.item_rect_changed, laws.item_rect_changed, laws.visibility_changed,
 			hint.minimum_size_changed, hint.visibility_changed]:
 		moved.connect(func() -> void: follow.call_deferred())
 	# Its leather thinner top and bottom (as _tight has it for large text),
