@@ -51,11 +51,12 @@ const GROUND_PIECES := ["Meadow"]
 ## under the sun's slope, kept between these lengths (metres), and how dense.
 ## A low sun's thrown patch lies on its long shadow-map shadow, so it thins
 ## toward THROWN_LOW_ALPHA as the sun nears the horizon: a dusk shadow reads
-## as a soft pool, not a dark hole (Emberreach's dusk sun is the lowest).
+## as a soft pool, not a dark hole (Emberreach's dusk sun is the lowest, and
+## at 0.8 the Vault's strip over its eased shadow read as a blob there).
 const THROWN_MIN := 0.9
 const THROWN_MAX := 2.2
 const THROWN_ALPHA := 1.0
-const THROWN_LOW_ALPHA := 0.8
+const THROWN_LOW_ALPHA := 0.25
 ## A sculpted model's patches have its cast shadow's shape, not a smudge's
 ## (send-back of 1 December 2026, 21:05Z: the Vault at Emberreach's dusk):
 ## the one under it as wide as its footprint, the thrown one a rounded strip

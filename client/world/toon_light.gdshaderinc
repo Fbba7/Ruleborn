@@ -110,9 +110,10 @@ void light() {
 	// the lit one: dusk's long shadows lie across open ground, and a full step
 	// down there read as dark holes (Emberreach at 19); less than this left
 	// the dusk guard's own shade and the patch behind him near the ground's
-	// gray (heist_dusk). A dim moon's the same, so night's shade lies as its
-	// violet, not as black.
-	lit = mix(lit, toon_ramp(ndl), 0.65 * ease);
+	// gray (heist_dusk). A dim moon's is lifted less: night's shade lies as
+	// its violet, not as black, but lifted as far as dusk's a tree's shadow
+	// under the moon read fainter than before and lost the blind pick.
+	lit = mix(lit, toon_ramp(ndl), max(0.65 * low, 0.45 * dim));
 	// Shade falls toward violet, not toward black.
 	vec3 tint = mix(shadow_tint.rgb, vec3(1.0), lit);
 	vec3 given = LIGHT_COLOR / PI * lit * tint;
@@ -125,9 +126,10 @@ void light() {
 		// guard's own shadow, under his lantern's clear halo, sank toward the
 		// ground's gray).
 		cast *= mix(1.0, 0.12, low);
-		// Under the moon the take-back is cut to under a third: the fill it
-		// takes from is night's own dim one.
-		cast *= mix(1.0, 0.3, dim);
+		// Under the moon the take-back is cut to half: the fill it takes from
+		// is night's own dim one, and the floor below keeps it from black (at
+		// a third a tree's shadow read too faint).
+		cast *= mix(1.0, 0.5, dim);
 		// Cool: the fill's blue is taken back least, so a shadow reads violet.
 		// A dusk sun is deep orange, and taking back its own hue left only the
 		// fill's blue (navy pools): under a low sun the light taken back is

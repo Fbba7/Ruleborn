@@ -48,6 +48,7 @@ func run() -> void:
 	_drift()
 	_patches(view)
 	_vault_shape(view)
+	_low_strip(view)
 	_ground_reading()
 	view.queue_free()
 	await tree.process_frame
@@ -254,7 +255,7 @@ func _dusk() -> void:
 	# own shade and the box's patch behind him still sank toward the
 	# ground's gray (Q3 +0.043 against main, resync 3).
 	var lift_at := RegEx.create_from_string(
-		"lit = mix\\(lit, toon_ramp\\(ndl\\), ([0-9.]+) \\* (?:low|ease)\\)").search(code)
+		"lit = mix\\(lit, toon_ramp\\(ndl\\), (?:max\\()?([0-9.]+) \\* (?:low|ease)[,)]").search(code)
 	var lift := lift_at.get_string(1).to_float() if lift_at != null else 0.0
 	check.call("under a low or warm sun the shadowed step is lifted most of the way back (dusk's soft pools)",
 		lift >= 0.6 and lift <= 0.8, "lift %.2f" % lift)
@@ -307,11 +308,20 @@ func _night() -> void:
 	var eased := code.find("float ease = max(low, dim)")
 	var soft := eased >= 0 \
 		and code.find("float shade = smoothstep(mix(0.2, 0.0, ease), mix(0.8, 1.0, ease)", eased) > eased
-	var lifted := eased >= 0 and code.find("lit = mix(lit, toon_ramp(ndl), 0.65 * ease)", eased) > eased
+	# Lifted less than dusk's, and its take-back cut only to about half: at a
+	# third and lifted as dusk is, a tree's shadow under the moon read
+	# fainter than main's and lost the blind pick (heart and verdant at 23,
+	# resync 4 round 5).
+	var lift_at := RegEx.create_from_string(
+		"lit = mix\\(lit, toon_ramp\\(ndl\\), max\\(([0-9.]+) \\* low, ([0-9.]+) \\* dim\\)\\)").search(code)
+	var dusk_lift := lift_at.get_string(1).to_float() if lift_at != null else 0.0
+	var moon_lift := lift_at.get_string(2).to_float() if lift_at != null else 0.0
+	var lifted := lift_at != null and moon_lift >= 0.3 and moon_lift < dusk_lift
 	var cut_at := RegEx.create_from_string("cast \\*= mix\\(1\\.0, ([0-9.]+), dim\\)").search(code)
 	var cut := cut_at.get_string(1).to_float() if cut_at != null else 1.0
-	check.call("under the moon a shadow's edge is softened, its step lifted and its take-back cut to at most a third",
-		soft and lifted and cut <= 0.34, "softened %s, lifted %s, cast under a dim light %.2f" % [soft, lifted, cut])
+	check.call("under the moon a shadow's edge is softened, its step lifted less than dusk's and its take-back cut to"
+		+ " about half", soft and lifted and cut >= 0.4 and cut <= 0.6,
+		"softened %s, lifted %.2f (dusk %.2f), cast under a dim light %.2f" % [soft, moon_lift, dusk_lift, cut])
 	# A light's own sum never takes back more than its share: a face both
 	# self-shadowed and in the cast lost more than the light gave it, and
 	# under the moon read black on its whole side (verdant's trees at 23).
@@ -403,6 +413,33 @@ func _vault_shape(view: WorldView) -> void:
 		under != "" and not under.begins_with("too") and thrown != "" and not thrown.begins_with("too") and shaped,
 		"under: %s; thrown: %s; strip drawn in the shader %s"
 			% [under if under else "none", thrown if thrown else "none", shaped])
+
+
+## Under Emberreach's dusk sun (0.42 high) the strip thrown from the Vault
+## lies on its own long, eased shadow-map shadow: dense, the two read as a
+## blob between the dome and the pillars, and main won the vault crop's
+## blind pick (resync 4 round 5). It thins to about half there, and stays
+## near whole under the heist's dusk sun (0.61).
+func _low_strip(view: WorldView) -> void:
+	var node := view.statics.get_node_or_null("Patches") as LookShadowPatches
+	if node == null or view._vault == null:
+		check.call("the strip thrown under a low sun is thin", false, "no patches or no vault")
+		return
+	var was := node.sun
+	var dense: Array[float] = []
+	for s: Vector3 in [Vector3(-0.85, 0.42, 0.32), Vector3(-0.75, 0.61, 0.26)]:
+		node.sun = s
+		node.follow()
+		var most := 0.0
+		for i in node.cut.size():
+			if node.cut[i].z >= 1.2:
+				most = maxf(most, node.drawn[i].a)
+		dense.append(most)
+	node.sun = was
+	node.follow()
+	check.call("the strip thrown under a low sun is thin (about half), and near whole under the heist's dusk sun",
+		dense[0] >= 0.35 and dense[0] <= 0.6 and dense[1] >= 0.85,
+		"densest strip %.2f at 0.42 high, %.2f at 0.61" % [dense[0], dense[1]])
 
 
 ## Only dusk's sun is read as warm. The renderer hands a light's colour to the
