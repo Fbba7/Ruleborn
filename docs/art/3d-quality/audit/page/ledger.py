@@ -2,12 +2,18 @@
 """The owner's verdict ledger: check it, render its digest, seed the audit page.
 
 The ledger is ../owner-verdicts.json. It holds every verdict the owner gave in
-the daily audit, word for word, and every ask the overseer split out of them,
-with the steps each ask has taken on its way to the agents.
+the audit, word for word, and every ask the overseer split out of them, with
+the steps each ask has taken on its way to the agents.
+
+The audit is held per review, not per day: each component the overseer
+develops is shown to the owner as its own review (reviews.json, R1, R2, ...),
+as soon as it is ready, and the owner gives that review its own verdict.
+A day can hold any number of reviews. Each verdict names its review.
 
 Usage (from anywhere):
-  ledger.py check                       exit 1 if the ledger is not well formed
+  ledger.py check                       exit 1 if the ledger or reviews.json is not well formed
   ledger.py render                      write ../../owner-feedback.md (the digest)
+  ledger.py reviews                     list each review and whether its verdict is recorded
   ledger.py step ASK STATUS "note"      add a step to an ask, with the time now
   ledger.py seed [--status "text"]      print the audit page's database documents
   ledger.py pushable                    exit 1 while the lead holds the merge lock
@@ -23,6 +29,7 @@ HERE = Path(__file__).resolve().parent
 AUDIT = HERE.parent
 ROOT = AUDIT.parent  # docs/art/3d-quality
 LEDGER = AUDIT / "owner-verdicts.json"
+REVIEWS = HERE / "reviews.json"
 DIGEST = ROOT / "owner-feedback.md"
 LEAD_STATUS = ROOT.parent.parent / "progress" / "status" / "lead.json"
 
@@ -52,25 +59,69 @@ def load() -> dict:
     return json.loads(LEDGER.read_text(encoding="utf-8"))
 
 
+def load_reviews() -> list[dict]:
+    return json.loads(REVIEWS.read_text(encoding="utf-8"))
+
+
+def check_reviews(reviews: list[dict]) -> list[str]:
+    """Each review is one component shown to the owner, with its own pictures."""
+    bad: list[str] = []
+    seen: set[str] = set()
+    last = 0
+    for r in reviews:
+        rid = r.get("id", "?")
+        if not isinstance(rid, str) or not rid.startswith("R") or not rid[1:].isdigit():
+            bad.append(f"review {rid!r}: id must look like R1, R2, ...")
+            continue
+        if rid in seen:
+            bad.append(f"{rid}: review id used twice")
+        seen.add(rid)
+        if int(rid[1:]) <= last:
+            bad.append(f"{rid}: reviews must be listed in the order they were asked (R1, R2, ...)")
+        last = int(rid[1:])
+        for key in ("day", "askedAt", "component", "oneLine"):
+            if not r.get(key):
+                bad.append(f"{rid}: no {key}")
+        try:
+            if r["askedAt"][:10] != r.get("day"):
+                bad.append(f"{rid}: 'askedAt' is not on its day")
+            when(r["askedAt"])
+        except (KeyError, ValueError):
+            bad.append(f"{rid}: askedAt must look like 2026-12-01T13:21:12Z")
+        if not r.get("pairs"):
+            bad.append(f"{rid}: a review needs at least one before-and-after pair")
+        for n, pair in enumerate(r.get("pairs", []), 1):
+            for side in ("label", "before", "after"):
+                if not pair.get(side):
+                    bad.append(f"{rid}: pair {n} has no {side}")
+                elif side != "label" and not (ROOT / pair[side]).is_file():
+                    bad.append(f"{rid}: pair {n}'s {side} picture {pair[side]} is not in docs/art/3d-quality")
+    return bad
+
+
 def when(at: str) -> datetime:
     return datetime.strptime(at, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
 
 
-def check(led: dict) -> list[str]:
-    bad: list[str] = []
-    if led.get("schema") != 1:
-        bad.append("schema must be 1")
+def check(led: dict, reviews: list[dict] | None = None) -> list[str]:
+    reviews = load_reviews() if reviews is None else reviews
+    bad: list[str] = check_reviews(reviews)
+    by_review = {r.get("id"): r for r in reviews}
+    if led.get("schema") != 2:
+        bad.append("schema must be 2 (one verdict per review)")
     seen: set[str] = set()
-    first_of_day: dict[str, int] = {}
     last_at = None
     for v in led.get("verdicts", []):
         vid = v.get("id", "?")
         if vid in seen:
             bad.append(f"{vid}: id used twice")
         seen.add(vid)
-        for key in ("day", "subject", "at", "kind", "verdict", "feedback", "source", "recordedAt"):
+        for key in ("review", "day", "at", "kind", "verdict", "feedback", "source", "recordedAt"):
             if key not in v:
                 bad.append(f"{vid}: no {key}")
+        r = by_review.get(v.get("review"))
+        if v.get("review") is not None and r is None:
+            bad.append(f"{vid}: names review {v.get('review')!r}, which is not in reviews.json")
         if v.get("verdict") not in VERDICTS:
             bad.append(f"{vid}: unknown verdict {v.get('verdict')!r}")
         if v.get("kind") not in ("first", "edit"):
@@ -88,6 +139,8 @@ def check(led: dict) -> list[str]:
             last_at = at
             if v["at"][:10] != v.get("day"):
                 bad.append(f"{vid}: 'at' is not on its day")
+            if r and r.get("askedAt") and at < when(r["askedAt"]):
+                bad.append(f"{vid}: given before its review {r['id']} was asked")
         except (KeyError, ValueError):
             bad.append(f"{vid}: times must look like 2026-12-01T13:21:12Z")
     for a in led.get("asks", []):
@@ -138,12 +191,18 @@ def nice(at: str, approx: bool = False) -> str:
     return f"{t.day} {months[t.month - 1]} {t.year}, {'about ' if approx else ''}{t:%H:%M}Z"
 
 
+def reviews_of(a: dict, verdicts: dict[str, dict]) -> list[str]:
+    """The reviews whose verdicts an ask came from, in order."""
+    return sorted({verdicts[v]["review"] for v in a["from"]}, key=lambda r: int(r[1:]))
+
+
 def ask_doc(a: dict, verdicts: dict[str, dict]) -> dict:
     """An ask as the audit page stores and shows it."""
     return {
-        "schema": 1,
+        "schema": 2,
         "id": a["id"],
         "day": a["day"],
+        "reviews": reviews_of(a, verdicts),
         "title": a["title"],
         "words": [{"at": verdicts[v]["at"], "text": verdicts[v]["feedback"]} for v in a["from"]],
         "means": a["means"],
@@ -163,20 +222,21 @@ def page_asks(led: dict) -> list[dict]:
 
 
 def receipts(led: dict) -> dict[str, dict]:
-    """Per day: what the overseer did with the owner's verdict, for the page to show."""
+    """Per review: what the overseer did with the owner's verdict, for the page to show."""
+    verdicts = {v["id"]: v for v in led["verdicts"]}
     out: dict[str, dict] = {}
-    for day in sorted({v["day"] for v in led["verdicts"]}):
-        mine = [v for v in led["verdicts"] if v["day"] == day]
-        asks = [a for a in led["asks"] if a["day"] == day]
+    for rid in sorted({v["review"] for v in led["verdicts"]}, key=lambda r: int(r[1:])):
+        mine = [v for v in led["verdicts"] if v["review"] == rid]
+        asks = [a for a in led["asks"] if rid in reviews_of(a, verdicts)]
         text = "Recorded word for word in the repository."
         if asks:
             names = "; ".join(f"{a['id']}, {a['title']}" for a in asks)
             text += f" Split into {len(asks)} ask{'s' if len(asks) != 1 else ''}: {names}."
         else:
             text += " It asks for no change."
-        out[day] = {
-            "schema": 1,
-            "day": day,
+        out[rid] = {
+            "schema": 2,
+            "review": rid,
             "lastVerdictAt": mine[-1]["at"],
             "at": max(v["recordedAt"] for v in mine),
             "text": text,
@@ -185,7 +245,8 @@ def receipts(led: dict) -> dict[str, dict]:
     return out
 
 
-def render(led: dict) -> str:
+def render(led: dict, reviews: list[dict] | None = None) -> str:
+    reviews = load_reviews() if reviews is None else reviews
     verdicts = {v["id"]: v for v in led["verdicts"]}
     open_asks = [a for a in led["asks"] if a["status"] not in ("closed", "withdrawn")]
     done_asks = [a for a in led["asks"] if a["status"] in ("closed", "withdrawn")]
@@ -194,7 +255,7 @@ def render(led: dict) -> str:
         "",
         "Generated by `audit/page/ledger.py render` from [`audit/owner-verdicts.json`](audit/owner-verdicts.json). Do not edit it by hand: change the ledger and render again.",
         "",
-        "**Who reads this.** Every builder of an art task, before it starts. The verifier, before each review. The lead, at each cycle. It is the short list of what the owner asked for in the daily audit ([`owner-audit.md`](owner-audit.md)) and has not yet seen fixed.",
+        "**Who reads this.** Every builder of an art task, before it starts. The verifier, before each review. The lead, at each cycle. It is the short list of what the owner asked for in the audit ([`owner-audit.md`](owner-audit.md)) and has not yet seen fixed. The owner judges each component as its own review (R1, R2, ...), as soon as it is ready, so a day can hold several.",
         "",
         "**What to do with it.** If an open ask names your task, it is part of your done-when, even where the seeded task does not say so yet. The verifier checks each open ask that names the task under review, and writes the result in `audit/verdicts.md`.",
         "",
@@ -212,7 +273,7 @@ def render(led: dict) -> str:
         out += ["", f"### {a['id']}. {a['title']}", ""]
         for ref in a["from"]:
             v = verdicts[ref]
-            out.append(f"- **The owner's words** ({ref}, {nice(v['at'], v.get('approx', False))}): \"{v['feedback']}\"")
+            out.append(f"- **The owner's words** ({ref}, review {v['review']}, {nice(v['at'], v.get('approx', False))}): \"{v['feedback']}\"")
         out.append(f"- **What it means:** {a['means']}")
         refs = []
         if a.get("decision"):
@@ -236,16 +297,30 @@ def render(led: dict) -> str:
         out.append("None yet.")
     out += [
         "",
+        "## Every review",
+        "",
+        "Each component shown to the owner, with the verdict it holds now (its last version).",
+        "",
+        "| Review | Component | Task | Asked | Verdict now | Asks |",
+        "|---|---|---|---|---|---|",
+    ]
+    for r in reviews:
+        mine = [v for v in led["verdicts"] if v["review"] == r["id"]]
+        now = f"{VERDICTS[mine[-1]['verdict']]} ({mine[-1]['id']})" if mine else "Waiting for the owner"
+        asks = ", ".join(a["id"] for a in led["asks"] if r["id"] in reviews_of(a, verdicts)) or "none"
+        out.append(f"| {r['id']} | {r['component']} | {r.get('task') or '-'} | {nice(r['askedAt'])} | {now} | {asks} |")
+    out += [
+        "",
         "## Every verdict, word for word",
         "",
-        "| # | Given | Kind | Verdict | The owner's words | Asks |",
-        "|---|---|---|---|---|---|",
+        "| # | Review | Given | Kind | Verdict | The owner's words | Asks |",
+        "|---|---|---|---|---|---|---|",
     ]
     for v in led["verdicts"]:
         asks = ", ".join(a["id"] for a in led["asks"] if v["id"] in a["from"]) or "none"
         words = v["feedback"].replace("|", "/").replace("\n", " ") or "(no words)"
-        kind = "First verdict of the day" if v["kind"] == "first" else "Edit"
-        out.append(f"| {v['id']} | {nice(v['at'], v.get('approx', False))} | {kind} | {VERDICTS[v['verdict']]} | \"{words}\" | {asks} |")
+        kind = "First verdict" if v["kind"] == "first" else "Edit"
+        out.append(f"| {v['id']} | {v['review']} | {nice(v['at'], v.get('approx', False))} | {kind} | {VERDICTS[v['verdict']]} | \"{words}\" | {asks} |")
     notes = [v for v in led["verdicts"] if v.get("note")]
     if notes:
         out.append("")
@@ -263,7 +338,7 @@ def render(led: dict) -> str:
         "| 4 | In the task | The lead: the task's done-when carries it |",
         "| 5 | Being built | The lead: a builder is on the task |",
         "| 6 | In review | The lead: the verifier checks the ask |",
-        "| 7 | Shown to the owner | The overseer: the daily report shows the picture |",
+        "| 7 | Shown to the owner | The overseer: a review on the audit page shows the picture |",
         "| 8 | Closed | The owner marks it fixed on the audit page. \"Not yet\" reopens it |",
         "",
     ]
@@ -305,14 +380,19 @@ def main(argv: list[str]) -> int:
         print("\n".join(problems))
         return 1
     if cmd == "check":
-        print(f"Ledger well formed: {len(led['verdicts'])} verdicts, {len(led['asks'])} asks.")
+        print(f"Ledger well formed: {len(load_reviews())} reviews, {len(led['verdicts'])} verdicts, {len(led['asks'])} asks.")
+    elif cmd == "reviews":
+        for r in load_reviews():
+            mine = [v for v in led["verdicts"] if v["review"] == r["id"]]
+            state = f"{VERDICTS[mine[-1]['verdict']]} ({', '.join(v['id'] for v in mine)})" if mine else "no verdict recorded"
+            print(f"{r['id']}  {r['day']}  {r['component']}: {state}")
     elif cmd == "render":
         DIGEST.write_text(render(led), encoding="utf-8")
         print(f"Wrote {DIGEST.relative_to(ROOT.parent.parent.parent)}")
     elif cmd == "seed":
         writes = [{"op": "set", "collection": "asks", "doc_id": a["id"], "data": a} for a in page_asks(led)]
-        for day, r in receipts(led).items():
-            writes.append({"op": "set", "collection": "overseer", "doc_id": f"receipt-{day}", "data": r})
+        for rid, r in receipts(led).items():
+            writes.append({"op": "set", "collection": "overseer", "doc_id": f"receipt-{rid}", "data": r})
         if "--status" in argv:
             at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
             writes.append({"op": "set", "collection": "overseer", "doc_id": "status", "data": {"schema": 1, "at": at, "text": argv[argv.index("--status") + 1]}})

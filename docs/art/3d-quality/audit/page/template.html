@@ -49,8 +49,9 @@ button:disabled{cursor:default; opacity:.5}
 .pill::before{content:""; width:8px; height:8px; border-radius:50%; background:currentColor}
 .pill.need{background:var(--accent); color:var(--accent-ink); border-color:transparent}
 .pill.ok,.pill.v-good{color:var(--good)} .pill.v-notenough{color:var(--warn)} .pill.bad,.pill.v-worse{color:var(--bad)} .pill.v-change{color:var(--shift)} .pill.hot{color:var(--accent)}
-.days{display:flex; align-items:center; gap:4px}
+.days{display:flex; align-items:center; gap:4px; min-width:0}
 .days select,.days button{font:inherit; font-size:.85rem; padding:4px 8px; border-radius:8px; border:1px solid var(--line); background:var(--surface); color:var(--ink)}
+.days select{max-width:min(52vw, 280px)}
 
 main{padding-block:20px 48px; display:grid; gap:18px}
 .card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px; min-width:0}
@@ -174,6 +175,18 @@ blockquote cite{display:block; font-style:normal; font-size:.8rem; color:var(--m
 .timeline b{color:var(--c)}
 footer{font-size:.8rem; color:var(--muted); text-align:center}
 
+/* every review */
+.revday{font-size:.8rem; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); margin:12px 0 6px}
+.revday:first-of-type{margin-top:0}
+.revlist{list-style:none; margin:0; padding:0; display:grid; gap:6px}
+.revlist button{width:100%; display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:6px 10px; text-align:left; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:var(--surface)}
+@media (max-width:520px){ .revlist button{grid-template-columns:auto 1fr; align-items:start} .revlist .pill{grid-column:2; justify-self:start} }
+.revlist button:hover{background:var(--surface2)}
+.revlist button[aria-current="true"]{border-color:var(--accent); background:var(--accent-soft)}
+.revlist .rname{flex:1; min-width:0; overflow-wrap:anywhere}
+.revlist small{display:block; color:var(--muted); font-size:.8rem}
+.revlist .pill{flex:none}
+
 dialog{width:min(96vw, 1000px); max-height:96dvh; padding:0; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); color:var(--ink)}
 dialog::backdrop{background:rgba(0,0,0,.65)}
 .zbar{display:flex; align-items:center; gap:10px; padding:8px 10px; flex-wrap:wrap}
@@ -189,9 +202,9 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
   <span class="brand">3D Daily Audit</span>
   <button type="button" class="pill" id="pill" hidden></button>
   <div class="days" id="days" hidden>
-    <button type="button" id="prev" aria-label="Earlier day">‹</button>
-    <label class="vh" for="daysel">Day</label><select id="daysel"></select>
-    <button type="button" id="next" aria-label="Later day">›</button>
+    <button type="button" id="prev" aria-label="Earlier review">‹</button>
+    <label class="vh" for="daysel">Review</label><select id="daysel"></select>
+    <button type="button" id="next" aria-label="Later review">›</button>
   </div>
 </div></div>
 
@@ -200,7 +213,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 
   <section class="card" id="verdict" hidden>
     <h2>Your verdict</h2>
-    <p class="hint" id="vhint">One verdict per day. You can edit it afterwards, and every version is kept.</p>
+    <p class="hint" id="vhint">One verdict for this component. You can edit it afterwards, and every version is kept.</p>
     <div id="summary" hidden style="margin-top:12px"></div>
     <form id="form" hidden style="margin-top:14px">
       <fieldset class="opts" id="opts"><legend class="vh">Your verdict</legend></fieldset>
@@ -224,6 +237,12 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
     <div class="asks" id="asks"></div>
   </section>
 
+  <section class="card" id="allbox" hidden>
+    <h2>Every review</h2>
+    <p class="hint" style="margin-bottom:12px">Each component is shown to you as its own review as soon as it is ready, so a day can hold several. Each keeps its own verdict and feedback.</p>
+    <div id="revs"></div>
+  </section>
+
   <footer id="foot"></footer>
 </main>
 
@@ -237,7 +256,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 </dialog>
 
 <script>
-const DAYS = /*DAYS*/[];
+const REVIEWS = /*REVIEWS*/[];  // newest first; one per component shown to the owner
 const ASKS = /*ASKS*/[];
 const BUILT = /*BUILT*/"";
 
@@ -256,7 +275,7 @@ const ORDER = STEPS.map(s => s[0]);
 const STEP_LABEL = Object.assign(Object.fromEntries(STEPS), { reopened: "Reopened", withdrawn: "Withdrawn" });
 const ZONES = [["Far below", "0 to 7", "z0"], ["Below", "8 to 13", "z1"], ["Near", "14 to 17", "z2"], ["At the bar", "18 to 20", "z3"]];
 
-let current = DAYS.length ? DAYS[0].date : null;
+let current = REVIEWS.length ? REVIEWS[0].id : null;  // the review on screen
 let db = null, comments = null, canWrite = false, busy = false, mode = "new";
 let saved = {}, asksDb = {}, checks = {}, over = {};
 let asksDirty = false; const checkEdit = {}, checkNote = {};
@@ -289,7 +308,10 @@ function longDate(date){
   const d = new Date(date + "T12:00:00Z");
   return isNaN(d) ? date : d.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 }
-const day = () => DAYS.find(d => d.date === current) || null;
+const review = () => REVIEWS.find(r => r.id === current) || null;
+const isLatest = () => !!REVIEWS.length && current === REVIEWS[0].id;
+const hasVerdict = id => versions(saved[id]).length > 0;
+const waiting = () => db ? REVIEWS.filter(r => !hasVerdict(r.id)) : [];
 const store = {
   get(k){ try { return localStorage.getItem(k); } catch (e){ return null; } },
   set(k, v){ try { localStorage.setItem(k, v); } catch (e){} },
@@ -304,15 +326,15 @@ function versions(s){
 }
 function lastVersion(s){ const v = versions(s); return v[v.length - 1] || null; }
 
-/* ---------- the day's report (static) ---------- */
+/* ---------- the review's report (static) ---------- */
 function renderDay(){
-  const d = day(), root = $("#day");
+  const d = review(), root = $("#day");
   root.replaceChildren();
-  if (!d){ root.append(h("p", { class: "card", text: "No report yet. The first one comes with the first day's pictures." })); return; }
+  if (!d){ root.append(h("p", { class: "card", text: "No review yet. The first one comes with the first component's pictures." })); return; }
   root.append(
     h("header", { class: "dayhead" },
-      h("p", { class: "eyebrow", text: longDate(d.date) }),
-      h("h1", { text: d.subject || d.title }),
+      h("p", { class: "eyebrow", text: "Review " + d.id + " · " + longDate(d.day) + (fmt(d.askedAt) ? " · asked " + fmt(d.askedAt) : "") }),
+      h("h1", { text: d.component }),
       h("p", { class: "lede", text: d.oneLine }),
       h("p", { class: "onote", id: "onote", hidden: true })),
     pictures(d), d.bar ? bar(d.bar) : null, report(d));
@@ -419,7 +441,7 @@ function fillForm(v){
   $("#fb").value = v ? str(v.feedback) : "";
   updateButton();
 }
-function draftKey(){ return "audit-draft-" + current; }
+function draftKey(){ return "audit-draft-review-" + current; }
 function loadDraft(){ try { const d = JSON.parse(store.get(draftKey()) || "null"); return d && typeof d === "object" ? d : null; } catch (e){ return null; } }
 function saveDraft(){ if (current && mode !== "view") store.set(draftKey(), JSON.stringify({ verdict: picked(), areas: pickedAreas(), feedback: $("#fb").value })); }
 function sameAsSaved(){
@@ -447,6 +469,7 @@ function summaryEl(s){
 function normAsk(x){
   if (!x || typeof x.id !== "string" || !/^A\d{1,4}$/.test(x.id) || !STEP_LABEL[x.status]) return null;
   return { id: x.id, day: str(x.day, 10), title: str(x.title, 200), means: str(x.means, 2000), status: x.status,
+    reviews: (Array.isArray(x.reviews) ? x.reviews : []).filter(r => typeof r === "string" && /^R\d{1,5}$/.test(r)).slice(0, 50),
     words: (Array.isArray(x.words) ? x.words : []).slice(0, 10).map(w => ({ at: str(w && w.at, 40), text: str(w && w.text) })),
     steps: (Array.isArray(x.steps) ? x.steps : []).slice(0, 60).filter(s => s && STEP_LABEL[s.status]).map(s => ({ status: s.status, at: str(s.at, 40), note: str(s.note, 600) })),
     decision: str(x.decision, 40), request: str(x.request, 40), task: str(x.task, 80) };
@@ -454,7 +477,7 @@ function normAsk(x){
 function allAsks(){
   const by = {};
   ASKS.forEach(a => { const n = normAsk(a); if (n) by[n.id] = n; });
-  Object.values(asksDb).forEach(a => { const n = normAsk(a); if (n) by[n.id] = n; });
+  Object.values(asksDb).forEach(a => { const n = normAsk(a); if (n) by[n.id] = Object.assign(n, n.reviews.length ? {} : { reviews: (by[n.id] && by[n.id].reviews) || [] }); });
   return Object.values(by).sort((a, b) => Number(a.id.slice(1)) - Number(b.id.slice(1)));
 }
 function stepOf(a){
@@ -506,20 +529,21 @@ function renderAsks(force){
   const box = $("#asks"), act = document.activeElement;
   if (!force && act && act.tagName === "TEXTAREA" && box.contains(act)){ asksDirty = true; return; }
   asksDirty = false;
-  const all = allAsks(), latest = DAYS.length && current === DAYS[0].date;
-  const mine = all.filter(a => a.day === current);
-  const older = latest ? all.filter(a => a.day < current && a.status !== "closed" && a.status !== "withdrawn") : [];
+  const all = allAsks();
+  const mine = all.filter(a => a.reviews.includes(current));
+  const older = isLatest() ? all.filter(a => !a.reviews.includes(current) && a.status !== "closed" && a.status !== "withdrawn") : [];
   box.replaceChildren();
   mine.forEach(a => box.append(askCard(a)));
-  if (older.length){ box.append(h("p", { class: "subhead", text: "Still open from earlier days" })); older.forEach(a => box.append(askCard(a))); }
+  if (older.length){ box.append(h("p", { class: "subhead", text: "Still open from earlier reviews" })); older.forEach(a => box.append(askCard(a))); }
   $("#askbox").hidden = !(mine.length || older.length);
 }
 $("#asks").addEventListener("focusout", () => { if (asksDirty) setTimeout(() => renderAsks(), 0); });
 
 /* ---------- live parts ---------- */
 function renderLive(){
-  const d = day(), s = d ? saved[current] : null, has = versions(s).length > 0;
+  const d = review(), s = d ? saved[current] : null, has = versions(s).length > 0;
   $("#verdict").hidden = !d;
+  renderNav();
   if (!d) return;
   if (canWrite){
     if (mode === "new" && has && !busy) mode = "view";
@@ -527,9 +551,11 @@ function renderLive(){
   }
   const pill = $("#pill");
   pill.hidden = false;
+  const others = waiting().filter(r => r.id !== current).length;
   if (has){ const v = lastVersion(s); pill.className = "pill v-" + v.verdict; pill.textContent = "Saved · " + VERDICT[v.verdict].label; }
   else if (canWrite){ pill.className = "pill need"; pill.textContent = "Verdict needed"; }
   else { pill.className = "pill"; pill.textContent = "No verdict yet"; }
+  if (canWrite && others) pill.textContent += " · " + others + " more waiting";
 
   const sum = $("#summary");
   sum.replaceChildren();
@@ -538,9 +564,9 @@ function renderLive(){
   $("#form").hidden = !canWrite || mode === "view";
   $("#cancel").hidden = mode !== "edit";
   $("#save").textContent = mode === "edit" ? "Save change" : "Save verdict";
-  $("#vhint").textContent = !canWrite && !has ? "The owner has not given a verdict for this day yet."
+  $("#vhint").textContent = !canWrite && !has ? "The owner has not given a verdict on this component yet."
     : mode === "edit" ? "Change what you want and save. The earlier version stays in the record."
-    : "One verdict per day. You can edit it afterwards, and every version is kept.";
+    : "One verdict for this component (" + d.id + "). You can edit it afterwards, and every version is kept. Other components get their own review.";
   updateButton();
 
   const rc = $("#receipt"), r = over["receipt-" + current];
@@ -563,28 +589,70 @@ function renderLive(){
   if (note){ note.hidden = !(st && str(st.text)); if (!note.hidden) note.textContent = "Overseer" + (fmt(st.at) ? ", " + fmt(st.at) : "") + ": " + str(st.text, 600); }
   renderAsks();
 }
-$("#pill").addEventListener("click", () => $("#verdict").scrollIntoView({ behavior: "smooth", block: "start" }));
+$("#pill").addEventListener("click", () => {
+  const w = waiting();
+  if (canWrite && hasVerdict(current) && w.length) setDay(w[w.length - 1].id, true);  // the oldest review still waiting
+  else $("#verdict").scrollIntoView({ behavior: "smooth", block: "start" });
+});
 
-/* ---------- days ---------- */
-function setDay(date, fromUser){
-  if (!DAYS.some(d => d.date === date)) return;
-  current = date;
-  mode = versions(saved[current]).length ? "view" : "new";
+/* ---------- every review ---------- */
+function stateOf(r){
+  const v = lastVersion(saved[r.id]);
+  if (v) return { cls: "pill v-" + v.verdict, text: VERDICT[v.verdict].label, mark: "" };
+  if (!db) return { cls: "pill", text: "…", mark: "" };
+  return canWrite ? { cls: "pill need", text: "Waiting for you", mark: " ●" } : { cls: "pill", text: "No verdict yet", mark: "" };
+}
+function renderNav(){
+  const sel = $("#daysel");
+  [...sel.querySelectorAll("option")].forEach(o => { const r = REVIEWS.find(x => x.id === o.value); if (r) o.textContent = r.id + " · " + r.component + stateOf(r).mark; });
+  const box = $("#revs");
+  $("#allbox").hidden = REVIEWS.length < 2;
+  if ($("#allbox").hidden) return;
+  box.replaceChildren();
+  let lastDay = null, list = null;
+  REVIEWS.forEach(r => {
+    if (r.day !== lastDay){ lastDay = r.day; box.append(h("p", { class: "revday", text: longDate(r.day) })); list = h("ul", { class: "revlist" }); box.append(list); }
+    const st = stateOf(r);
+    list.append(h("li", {}, h("button", { type: "button", "aria-current": r.id === current ? "true" : "false", onclick: () => setDay(r.id, true) },
+      h("span", { class: "askid", text: r.id }),
+      h("span", { class: "rname" }, r.component, h("small", { text: [r.task, fmt(r.askedAt) && "asked " + fmt(r.askedAt)].filter(Boolean).join(" · ") })),
+      h("span", { class: st.cls, text: st.text }))));
+  });
+}
+
+/* ---------- reviews ---------- */
+let pickedByUser = false;
+function setDay(id, fromUser){
+  if (!REVIEWS.some(r => r.id === id)) return;
+  if (fromUser) pickedByUser = true;
+  current = id;
+  mode = hasVerdict(current) ? "view" : "new";
   fillForm(mode === "new" ? loadDraft() : null);
-  const i = DAYS.findIndex(d => d.date === current);
-  $("#daysel").value = current; $("#next").disabled = i <= 0; $("#prev").disabled = i >= DAYS.length - 1;
-  if (fromUser){ try { location.hash = "d-" + date; } catch (e){} window.scrollTo(0, 0); }
+  const i = REVIEWS.findIndex(r => r.id === current);
+  $("#daysel").value = current; $("#next").disabled = i <= 0; $("#prev").disabled = i >= REVIEWS.length - 1;
+  if (fromUser){ try { location.hash = "r-" + id; } catch (e){} window.scrollTo(0, 0); }
   renderDay(); renderLive();
 }
-if (DAYS.length > 1){
+if (REVIEWS.length > 1){
   $("#days").hidden = false;
-  DAYS.forEach(d => $("#daysel").append(h("option", { value: d.date, text: d.date })));
+  let lastDay = null, group = null;
+  REVIEWS.forEach(r => {
+    if (r.day !== lastDay){ lastDay = r.day; group = h("optgroup", { label: r.day }); $("#daysel").append(group); }
+    group.append(h("option", { value: r.id, text: r.id + " · " + r.component }));
+  });
   $("#daysel").addEventListener("change", e => setDay(e.target.value, true));
-  $("#prev").addEventListener("click", () => { const i = DAYS.findIndex(d => d.date === current); if (DAYS[i + 1]) setDay(DAYS[i + 1].date, true); });
-  $("#next").addEventListener("click", () => { const i = DAYS.findIndex(d => d.date === current); if (DAYS[i - 1]) setDay(DAYS[i - 1].date, true); });
+  $("#prev").addEventListener("click", () => { const i = REVIEWS.findIndex(r => r.id === current); if (REVIEWS[i + 1]) setDay(REVIEWS[i + 1].id, true); });
+  $("#next").addEventListener("click", () => { const i = REVIEWS.findIndex(r => r.id === current); if (REVIEWS[i - 1]) setDay(REVIEWS[i - 1].id, true); });
 }
-function fromHash(){ const m = /^#d-(\d{4}-\d\d-\d\d)$/.exec(location.hash || ""); return m && DAYS.some(d => d.date === m[1]) ? m[1] : null; }
-addEventListener("hashchange", () => { const d = fromHash(); if (d && d !== current) setDay(d, false); });
+function fromHash(){
+  const hash = location.hash || "";
+  const m = /^#r-(R\d{1,5})$/.exec(hash);
+  if (m && REVIEWS.some(r => r.id === m[1])) return m[1];
+  const d = /^#d-(\d{4}-\d\d-\d\d)$/.exec(hash);  // links from before reviews: the day's last review
+  const r = d && REVIEWS.find(x => x.day === d[1]);
+  return r ? r.id : null;
+}
+addEventListener("hashchange", () => { const d = fromHash(); if (d && d !== current){ pickedByUser = true; setDay(d, false); } });
 
 /* ---------- saving ---------- */
 function cutBytes(text, n){
@@ -609,13 +677,14 @@ $("#form").addEventListener("submit", async ev => {
   ev.preventDefault();
   const verdict = picked();
   if (!verdict || busy || !db || !canWrite || !current || sameAsSaved()) return;
-  const s = saved[current], prev = versions(s), n = prev.length, last = prev[n - 1];
+  const r = review(), s = saved[current], prev = versions(s), n = prev.length, last = prev[n - 1];
   const feedback = $("#fb").value.trim(), areas = pickedAreas(), at = new Date().toISOString();
   const history = prev.concat([{ verdict, feedback, areas, at, kind: n ? "edit" : "first" }]);
-  const doc = { schema: 2, verdict, feedback, areas, savedAt: at, firstSavedAt: (s && str(s.firstSavedAt, 40)) || (prev[0] && prev[0].at) || at, edits: n, history };
+  const doc = { schema: 3, review: r.id, day: r.day, component: r.component, verdict, feedback, areas, savedAt: at, firstSavedAt: (s && str(s.firstSavedAt, 40)) || (prev[0] && prev[0].at) || at, edits: n, history };
   busy = true; updateButton(); $("#status").textContent = "Sending…";
-  const head = n ? "Owner's verdict for " + current + ", edit " + n + ": " + VERDICT[verdict].label + " (was: " + VERDICT[last.verdict].label + ")"
-                 : "Owner's verdict for " + current + ", first verdict: " + VERDICT[verdict].label;
+  const what = "review " + r.id + " (" + r.component + (r.task ? ", " + r.task : "") + ")";
+  const head = n ? "Owner's verdict on " + what + ", edit " + n + ": " + VERDICT[verdict].label + " (was: " + VERDICT[last.verdict].label + ")"
+                 : "Owner's verdict on " + what + ", first verdict: " + VERDICT[verdict].label;
   const about = areas.length ? "\nAbout: " + areas.map(a => AREA[a]).join(", ") : "";
   const fb = feedback ? "\nFeedback: " + clean(feedback) : "\nFeedback: (none)";
   const was = n && last.feedback && last.feedback !== feedback ? "\nEarlier feedback: " + clean(last.feedback) : "";
@@ -623,7 +692,9 @@ $("#form").addEventListener("submit", async ev => {
   try {
     await db.doc("verdicts/" + current).set(doc);
     saved[current] = doc; store.del(draftKey()); mode = "view";
-    $("#status").textContent = sent ? "Saved, and sent to the overseer." : "Saved. The message to the overseer could not be sent now; it reads the saved verdict at its next check-in.";
+    const more = waiting().length;
+    $("#status").textContent = (sent ? "Saved, and sent to the overseer." : "Saved. The message to the overseer could not be sent now; it reads the saved verdict at its next check-in.")
+      + (more ? " " + more + " more review" + (more > 1 ? "s wait" : " waits") + " for you: press the button at the top." : "");
   } catch (err){ $("#status").textContent = failText(err); }
   busy = false; renderLive();
 });
@@ -645,9 +716,11 @@ async function saveCheck(a, state, note, card){
 }
 
 /* ---------- start ---------- */
-$("#foot").textContent = (BUILT ? "Page built " + fmt(BUILT) + ". " : "") + "Only the owner can save a verdict. Everything saved here is also recorded in the repository.";
-setDay(fromHash() || current, false);
-if (!DAYS.length){ renderDay(); }
+$("#foot").textContent = (BUILT ? "Page built " + fmt(BUILT) + ". " : "") + "Only the owner can save a verdict. Each review's verdict is recorded separately in the repository.";
+const hashed = fromHash();
+if (hashed) pickedByUser = true;
+setDay(hashed || current, false);
+if (!REVIEWS.length){ renderDay(); }
 
 (async () => {
   const status = $("#status");
@@ -667,7 +740,13 @@ if (!DAYS.length){ renderDay(); }
         clearTimeout(timer);
         if (!busy && /^(Connecting…|Could not reach)/.test(status.textContent)) status.textContent = canWrite ? "" : "Only the owner can save a verdict here.";
       }
-      if (first){ db = dbNs; if (mode === "new" && !$("#fb").value && !picked()) fillForm(loadDraft()); }
+      if (first && !db){
+        db = dbNs;
+        // Open the oldest review still waiting for the owner, unless a link or a click chose one.
+        const w = canWrite && !pickedByUser ? waiting() : [];
+        if (w.length && w[w.length - 1].id !== current) setDay(w[w.length - 1].id, false);
+        else if (mode === "new" && !$("#fb").value && !picked()) fillForm(loadDraft());
+      }
       renderLive();
     }, err => { if (first) fail("Saved verdicts are unavailable (" + ((err && err.code) || "error") + ")."); });
     watch("verdicts", m => { saved = m; }, true);

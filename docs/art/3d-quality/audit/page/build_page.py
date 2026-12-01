@@ -3,15 +3,18 @@
 
   build_page.py OUT_DIR
 
-Writes OUT_DIR/index.html (template.html with the days, the asks and the build
-time filled in) and OUT_DIR/img/<date>/<n>_before.jpg and <n>_after.jpg, the
-pictures of each day's pairs. Prints the map of published files as JSON: the
-overseer passes it to the publish call, with OUT_DIR as its root.
+Writes OUT_DIR/index.html (template.html with the reviews, the asks and the
+build time filled in) and OUT_DIR/img/<review>/<n>_before.jpg and
+<n>_after.jpg, the pictures of each review's pairs. Prints the map of
+published files as JSON: the overseer passes it to the publish call, with
+OUT_DIR as its root.
 
-days.json holds each day's report; its picture paths are relative to
-docs/art/3d-quality, and a pair may carry "crop" (left, top, right, bottom)
-to cut a dead band off both its pictures. The asks come from the ledger (ledger.py), as the page's
-fallback when its database cannot be read.
+reviews.json holds one review per component shown to the owner (R1, R2, ...),
+several a day when several components are ready; the owner gives each its own
+verdict. Its picture paths are relative to docs/art/3d-quality, and a pair may
+carry "crop" (left, top, right, bottom) to cut a dead band off both its
+pictures. The asks come from the ledger (ledger.py), as the page's fallback
+when its database cannot be read.
 """
 import json
 import shutil
@@ -55,24 +58,24 @@ def main() -> int:
     out = Path(sys.argv[1]).resolve()
     out.mkdir(parents=True, exist_ok=True)
     led = ledger.load()
-    problems = ledger.check(led)
+    reviews = ledger.load_reviews()
+    problems = ledger.check(led, reviews)
     if problems:
         print("\n".join(problems), file=sys.stderr)
         return 1
-    days = json.loads((HERE / "days.json").read_text(encoding="utf-8"))
     files: dict[str, str] = {}
-    for day in days:
-        for n, pair in enumerate(day.get("pairs", []), 1):
+    for review in reviews:
+        for n, pair in enumerate(review.get("pairs", []), 1):
             for side in ("before", "after"):
-                rel = f"img/{day['date']}/{n}_{side}.jpg"
+                rel = f"img/{review['id']}/{n}_{side}.jpg"
                 w, h = picture(ROOT / pair[side], out / rel, pair.get("crop"))
                 pair[side + "Src"] = rel
                 files[rel] = rel
             pair["w"], pair["h"] = w, h
-    days.sort(key=lambda d: d["date"], reverse=True)
+    reviews.sort(key=lambda r: int(r["id"][1:]), reverse=True)  # newest first
     built = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     html = (HERE / "template.html").read_text(encoding="utf-8")
-    for mark, value in (("/*DAYS*/[]", days), ("/*ASKS*/[]", ledger.page_asks(led)), ('/*BUILT*/""', built)):
+    for mark, value in (("/*REVIEWS*/[]", reviews), ("/*ASKS*/[]", ledger.page_asks(led)), ('/*BUILT*/""', built)):
         if html.count(mark) != 1:
             print(f"template.html must hold {mark} exactly once", file=sys.stderr)
             return 1

@@ -1,8 +1,10 @@
 [
  {
-  "date": "2026-12-01",
-  "title": "1 December 2026: the hero piece",
-  "subject": "The hero piece",
+  "id": "R1",
+  "day": "2026-12-01",
+  "askedAt": "2026-12-01T12:20:00Z",
+  "component": "The vault (the hero piece)",
+  "task": "3D1-WM1-hero-piece",
   "oneLine": "One building changed: the vault is now a sculpted, painted model. The rest of the scene still looks as before.",
   "pairs": [
    {
