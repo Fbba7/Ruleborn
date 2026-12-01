@@ -3,7 +3,14 @@
   "updated_at": "2026-12-01T02:50:00Z",
   "expected_next_update_by": "2026-12-01T05:50:00Z",
   "cycle": 224,
-  "merging": null,
+  "merging": {
+    "candidate_sha": "b21235af824f571ac3ec1dd97ac2aafd8abe52dd",
+    "task_ids": [
+      "3D1-M1-audit-set"
+    ],
+    "started_at": "2026-12-01T03:25:00Z",
+    "expires_at": "2026-12-01T04:25:00Z"
+  },
   "last_merged": {
     "task_id": "3D0-M1-baseline-3",
     "merged_sha": "c4623b0c",
