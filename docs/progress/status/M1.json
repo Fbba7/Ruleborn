@@ -6,25 +6,25 @@
   "effort": "high",
   "agent_state": "active",
   "task_id": "3D1-M1-audit-set",
-  "task_state": "working",
+  "task_state": "ready",
   "claimed_at": "2026-12-01T05:20:00Z",
   "lease_until": "2026-12-01T08:20:00Z",
-  "updated_at": "2026-12-01T05:20:00Z",
-  "expected_next_update_by": "2026-12-01T06:20:00Z",
+  "updated_at": "2026-12-01T07:25:00Z",
+  "expected_next_update_by": "2026-12-01T10:25:00Z",
   "long_run": null,
   "progress_marker": {
-    "last_green_sha": "a04fe8a08c22e563328cf45d955fa64712e6d4a7",
-    "next_step": "restarted by cycle 228; main b341142 merged (docs only); full pre-check of the branch head, then ready"
+    "last_green_sha": "4a25bda8585418a00a82c22731e9aede5bdfafac",
+    "next_step": "ready at 4a25bda (pre-check PASS 07:20:42Z, owners diff clean); waiting for the verifier"
   },
   "precheck": {
-    "sha": "a04fe8a08c22e563328cf45d955fa64712e6d4a7",
+    "sha": "4a25bda8585418a00a82c22731e9aede5bdfafac",
     "state": "PASS",
     "exit": 0,
-    "finished_at": "2026-12-01T03:11:09Z",
+    "finished_at": "2026-12-01T07:20:42Z",
     "summary": "All checks passed."
   },
   "gate_request": null,
-  "ready_sha": null,
+  "ready_sha": "4a25bda8585418a00a82c22731e9aede5bdfafac",
   "stop_at": "2026-12-08T21:00:00Z",
   "acks": [
     "M66",
