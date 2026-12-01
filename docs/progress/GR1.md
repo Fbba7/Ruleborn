@@ -1,8 +1,8 @@
 # GR1 ground: progress
 
 - Status: Working. 3D1-GR1-ground (phase 1, task 4, layer L2), Opus 5.5 at effort medium.
-- Progress: ground with form in place (terraces, shore, worn patches, patches of tone, clumped grass, darker rim); 8 of 8 ground tests green; four render rounds.
-- Next: rim rocks, foam at the waterfall pools, flowers in drifts at the edges; then wait for 3D1-LL1-shadows and 3D1-LL1-light on main, merge main, retune, re-render.
+- Progress: ground with form in place (terraces, shore, worn patches, patches of tone, clumped grass, darker rim); 9 of 9 ground tests green; four render rounds.
+- Next: rim rocks, foam at the waterfall pools; then wait for 3D1-LL1-shadows and 3D1-LL1-light on main, merge main, retune, re-render.
 - Blocked by: merge waits on 3D1-LL1-shadows and 3D1-LL1-light (the card's rule).
 - Owner decision needed: none.
 
@@ -16,7 +16,8 @@
 | Banks, terraces and a shore past the grid | done, tested | test 8; `client/world/island_builder.gd` `height()`, `meadow()` |
 | Soft dark ring where objects meet the grass | done | `paint()` contact ring |
 | Faint tile grid | already on main | `kit_ground.gdshader` seam |
-| Rim rocks, foam, flower drifts | open | |
+| Flowers in drifts at the edges | done, tested | test 9; `LookFlora.drifts()` (same bush count) |
+| Rim rocks, foam | open | |
 | Paths and plaza | on main already (paths); plaza open | |
 
 ## Rounds
@@ -37,7 +38,7 @@ Budget, all no worse than main: heist 84107 triangles at 70 draw calls (main 846
 ## Score (scoring sheet, my own reading; the verifier scores blind)
 
 - Line 3, grounding: 2 of 5. Worn patches and contact rings ground buildings and props; figures still rely on their rings.
-- Line 8, ground: 2 of 5. Tone patches and terraces give form; rim rocks, foam and flower drifts are still missing, and the far terraces read faintly at today's camera.
+- Line 8, ground: 2 of 5. Tone patches and terraces give form; rim rocks and foam are still missing, and the far terraces read faintly at today's camera.
 
 ## Tried and failed
 

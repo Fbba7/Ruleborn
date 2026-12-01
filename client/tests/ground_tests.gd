@@ -25,6 +25,7 @@ func run() -> void:
 	_rim(kit)
 	_clumps(kit)
 	_banks(kit)
+	_drifts(kit)
 
 
 ## A realm whose grid has three levels, a pond and a path, so its tops,
@@ -330,3 +331,20 @@ func _banks(kit: RealmKit) -> void:
 			shore += 1
 	check.call("past the grid the island steps down in banks and terraces to a shore (3D1-GR1-ground)",
 		shelves >= rays / 2 and shore >= rays / 2, "%d of %d rays terraced, %d reach the shore" % [shelves, rays, shore])
+
+
+## Flowers in drifts at the edges: the flowering bushes past the grid
+## gather in drifts, most of them with another close by, not spread evenly.
+func _drifts(kit: RealmKit) -> void:
+	var isl := IslandBuilder.new(kit.size, kit.island_seed, kit.palette)
+	var parts := LookFlora.parts(isl)
+	var at: Array = parts[1][1] if parts.size() > 1 else []
+	var close := 0
+	for i in at.size():
+		for j in at.size():
+			if i != j and ((at[i] as Transform3D).origin - (at[j] as Transform3D).origin).length() < 0.9:
+				close += 1
+				break
+	var share := float(close) / maxf(1.0, at.size())
+	check.call("the flowers past the grid lie in drifts: most bushes have another within 0.9 m (3D1-GR1-ground)",
+		at.size() >= 8 and share >= 0.7, "%d bushes, %.2f with a neighbour" % [at.size(), share])

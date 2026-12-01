@@ -8,13 +8,13 @@
   "task_id": "3D1-GR1-ground",
   "task_state": "working",
   "claimed_at": "2026-12-01T12:08:00Z",
-  "lease_until": "2026-12-01T15:59:12Z",
-  "updated_at": "2026-12-01T12:59:12Z",
-  "expected_next_update_by": "2026-12-01T13:44:12Z",
+  "lease_until": "2026-12-01T16:02:44Z",
+  "updated_at": "2026-12-01T13:02:44Z",
+  "expected_next_update_by": "2026-12-01T13:47:44Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": null,
-    "next_step": "8 of 8 ground tests green; round 4 rendering. Q3 within tolerance except heist_close c2 (+0.032, local patch behind the fox; to close in the retune after LL1). Next: rim rocks, foam, flower drifts. GR1-R1's default applied (world_model_tests.gd one line)."
+    "next_step": "Flower drifts done (test 9 green, same bush count). Next: rim rocks, foam at the pools; then wait for 3D1-LL1-shadows and 3D1-LL1-light on main, merge main, retune heist_close c2's Q3, re-render."
   },
   "precheck": null,
   "gate_request": null,

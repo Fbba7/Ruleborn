@@ -59,13 +59,36 @@ static func parts(b: IslandBuilder) -> Array:
 	var bloom_cols: Array[Color] = []
 	var body := Color(k["bush"])
 	var bloom := Color(k["bloom"])
-	for p: Vector3 in b.meadow_spots(roundi(int(k["n_bushes"]) * share * area), 0.4):
+	for p: Vector3 in drifts(b, roundi(int(k["n_bushes"]) * share * area), 0.4):
 		var sz := (0.28 + rng.randf() * 0.2) * (1.3 if b.light else 1.0)
 		bush_at.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(sz, sz * 0.85, sz)), p))
 		bush_cols.append(body.lerp(body.darkened(0.2), rng.randf()))
 		bloom_cols.append(bloom.lerp(Color.WHITE, rng.randf() * 0.4))
 	out.append([bush_mesh(), bush_at, bush_cols, 0.06, 0.0])
 	out.append([bloom_mesh(), bush_at.duplicate(), bloom_cols, 0.06, 0.0])
+	return out
+
+
+## `n` spots on the meadow gathered in drifts: a few drift centres near the
+## island's edge, each spot a little way from one, so the flowers grow in
+## swathes at the edges instead of spread evenly.
+static func drifts(b: IslandBuilder, n: int, margin: float) -> PackedVector3Array:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = b.island_seed * 53 + 11
+	var centres := b.meadow_spots(maxi(1, n / 5), margin + 0.6)
+	var out := PackedVector3Array()
+	var tries := 0
+	while out.size() < n and tries < n * 12 and not centres.is_empty():
+		tries += 1
+		var c: Vector3 = centres[out.size() % centres.size()]
+		var a := rng.randf() * TAU
+		var d := 0.35 + rng.randf() * 0.5
+		var x := c.x + cos(a) * d
+		var z := c.z + sin(a) * d
+		var r := Vector2(x, z).length()
+		if b.off_grid(x, z) < margin or r > b.edge(atan2(z, x)) - 0.35:
+			continue
+		out.append(Vector3(x, b.height(x, z), z))
 	return out
 
 
