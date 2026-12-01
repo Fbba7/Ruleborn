@@ -3,18 +3,18 @@
   "role": "light and look track",
   "branch": "claude/3d-light",
   "model": "Opus 5.5",
-  "effort": "medium",
-  "agent_state": "waiting",
+  "effort": "high",
+  "agent_state": "active",
   "task_id": "3D1-LL1-shadows",
-  "task_state": "ready",
-  "claimed_at": "2026-12-01T02:25:00Z",
-  "lease_until": null,
-  "updated_at": "2026-12-01T06:41:37Z",
-  "expected_next_update_by": null,
+  "task_state": "working",
+  "claimed_at": "2026-12-01T08:12:42Z",
+  "lease_until": "2026-12-01T11:12:42Z",
+  "updated_at": "2026-12-01T08:12:42Z",
+  "expected_next_update_by": "2026-12-01T09:12:42Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "0573b328f2446a955d75342c9f0bf5ab32a7321e",
-    "next_step": "Ready at 0573b328 (full checks PASS, owners diff clean). Awaiting the verifier; merges after 3D1-M1-audit-set"
+    "next_step": "Resync after the verifier's send-back (M73): patches that follow home buildings, Q12 explained, home and realm pictures"
   },
   "precheck": {
     "sha": "0573b328f2446a955d75342c9f0bf5ab32a7321e",
@@ -24,7 +24,7 @@
     "summary": "All checks passed."
   },
   "gate_request": null,
-  "ready_sha": "0573b328f2446a955d75342c9f0bf5ab32a7321e",
+  "ready_sha": null,
   "stop_at": "2026-12-08T21:00:00Z",
   "acks": [
     {
@@ -42,6 +42,21 @@
     {
       "id": "LL1-R4",
       "state": "answered by the lead (cycle 226): the default"
+    },
+    {
+      "id": "M68",
+      "state": "acked: reading list read (reference README, plan 4-8, phase1-tasks rules and card); D4, LL1-R1, LL1-R2 noted",
+      "at": "2026-12-01T08:12:42Z"
+    },
+    {
+      "id": "M71",
+      "state": "acked: look_paint.gd and look_flora.gd are GR1's; shots in client/tests/shots/ used and named",
+      "at": "2026-12-01T08:12:42Z"
+    },
+    {
+      "id": "M73",
+      "state": "acked: resync on the three points (home and realm pictures, Q12 exception or fix, patches follow statics with a failing test first)",
+      "at": "2026-12-01T08:12:42Z"
     }
   ],
   "requests": [
@@ -101,6 +116,6 @@
     }
   ],
   "answers": [],
-  "notes": "The card in docs/art/3d-quality/phase1-tasks.md (3D1-LL1-shadows, task 2) wins over the seeded done_when, as CLAUDE.md order 9 says.",
-  "next_step": "Ready at 0573b328 (full checks PASS, owners diff clean). Awaiting the verifier; merges after 3D1-M1-audit-set"
+  "notes": "Resync of 3D1-LL1-shadows on Opus 5.5 at effort high (order 7, a resync). The card in docs/art/3d-quality/phase1-tasks.md (3D1-LL1-shadows, task 2) wins over the seeded done_when, as CLAUDE.md order 9 says.",
+  "next_step": "Resync after the verifier's send-back (M73): patches that follow home buildings, Q12 explained, home and realm pictures"
 }
