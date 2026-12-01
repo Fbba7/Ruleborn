@@ -9,10 +9,10 @@
   "task_state": "in_progress",
   "claimed_at": "2026-12-01T05:52:32Z",
   "lease_until": "2026-12-01T09:00:17Z",
-  "updated_at": "2026-12-01T07:05:12Z",
-  "expected_next_update_by": "2026-12-01T07:50:12Z",
+  "updated_at": "2026-12-01T07:20:00Z",
+  "expected_next_update_by": "2026-12-01T08:05:00Z",
   "long_run": null,
-  "progress_marker": "band 0.553 at sneak/vault/alarm, Q4 and Q11 pass, one chip per crew member; audit pictures committed; full checks running on fb1d9d30",
+  "progress_marker": "review fixes in 202c93ef (gait hidden while choosing, chips off gait/pause, room clamp, flip only at 100%); lint clean; 22 focused ok; band still 0.553; full checks running on 202c93ef",
   "precheck": null,
   "gate_request": null,
   "ready_sha": null,
@@ -48,5 +48,5 @@
       "answer": "granted in cycle 226 (layout and marker lines only; list changed line ranges)"
     }
   ],
-  "next_step": "full checks on fb1d9d30, record the precheck, write the handoff, set ready"
+  "next_step": "wait for the full checks on 202c93ef, record the precheck, set ready"
 }
