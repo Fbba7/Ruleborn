@@ -8,13 +8,13 @@
   "task_id": "3D1-GR1-ground",
   "task_state": "working",
   "claimed_at": "2026-12-01T12:08:00Z",
-  "lease_until": "2026-12-01T15:40:00Z",
-  "updated_at": "2026-12-01T12:40:00Z",
-  "expected_next_update_by": "2026-12-01T13:25:00Z",
+  "lease_until": "2026-12-01T15:59:12Z",
+  "updated_at": "2026-12-01T12:59:12Z",
+  "expected_next_update_by": "2026-12-01T13:44:12Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": null,
-    "next_step": "8 of 8 ground tests green at 88b474b7; full client suite running; then finer meadow mesh for the terraces, shore and riser colours, round 1 renders"
+    "next_step": "8 of 8 ground tests green; round 4 rendering. Q3 within tolerance except heist_close c2 (+0.032, local patch behind the fox; to close in the retune after LL1). Next: rim rocks, foam, flower drifts. GR1-R1's default applied (world_model_tests.gd one line)."
   },
   "precheck": null,
   "gate_request": null,
@@ -30,7 +30,5 @@
       "default": "I add that one line in world_model_tests.gd on my branch and list it as an exception for the lead to grant at review."
     }
   ],
-  "answers": [],
-  "updated": "2026-12-01T12:49:06Z",
-  "next_step": "8 of 8 ground tests green. Round 1 and 2 raised the crew's Q3 against the ground (lighter grass); retuned grass back near main's luma with a narrow darker rim; rendering round 3 to confirm Q3 no worse than main."
+  "answers": []
 }

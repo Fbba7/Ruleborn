@@ -28,6 +28,7 @@ func _init(t: SceneTree, c: Callable) -> void:
 ## the world's buildings: run.gd stands at its 1000-line limit.
 func run() -> void:
 	KitTests.new(check).run()
+	GroundTests.new(check).run()
 	await _heist()
 	await _home()
 	_open_and_levels()
