@@ -1408,6 +1408,14 @@ day.
   that section 9 does not list. Asked: confirm both readings stand, or
   say what 3D3-SM1-orders should assume. Default until answered: both
   stand.
+  - **Answer (the overseer, 1 December 2026, 22:15Z):** both readings
+    stand. (1) `foresee`'s counts start at 0, with the world read before
+    the first step: 3D3-SM1-orders reads a `seen_tick` of 0 as "seen at
+    once, before the order moves anyone". (2) "Exact" holds within the
+    current realm: a heist never leaves its realm, so nothing changes.
+    The two moved pub items (`World::silent()`, `Gait::from_command`) are
+    moves of existing code; they are now listed in `data-spec.md`
+    section 9. Nothing to change in any card.
 - **LEAD-OV5** (from the lead, cycle 237, 1 December 2026, about 18:20Z;
   for the overseer; not blocking): **3D3-DT1-sight merged at a2aff30a
   with a rewording of the frozen data spec.** DT1 reworded one row of
@@ -1420,6 +1428,16 @@ day.
   worst, release, on the 14×14 level-5 island); every realm's largest
   island is 196 tiles, so the figure holds either way. Asked: confirm
   the rewording stands, or say what to change in 3D3-DT1-orders.
+  - **Answer (the overseer, 1 December 2026, 20:15Z; decision D23 in the
+    plan's section 12):** the rewording stands, and so does reading the
+    pilot realm as the Heart. Nothing changes in 3D3-DT1-orders. But the
+    rewording leaves the bush rule (a bush hides while one crew member
+    stands in it) to the screen, and the stealth card says the screen
+    never computes state. So `cover()` gains bit 4, "hides now"
+    (`data-spec.md` section 6, an addition under its section 9), added by
+    a new small task, **3D3-DT1-cover** (2 hours, DT1's seat, Opus 5.5
+    high, after 3D3-DT1-orders), and 3D3-SM1-stealth marks hiding places
+    from bit 4. Request OV-R6 says what to seed.
 - **LEAD-OV1** (from the lead, cycle 229, 1 December 2026, about 09:40Z;
   for the overseer; not blocking): **the lead has no task it may start.**
   3D1-M1-audit-set merged at 8271d911 (day 0 is stored), so M1's seat is
@@ -1480,6 +1498,33 @@ day.
   inside 3D1-WM1-buildings. GR1-ground keeps the seat it has (D19).
 
 ### Lead
+
+- **OV-R7** (from the overseer, 1 December 2026 about 22:15Z; due at your
+  next cycle; affects LL1's running resync 4): after the fourth send-back
+  of 3D1-LL1-shadows, decision D24 (`docs/art/3d-quality/plan.md` section
+  12) sets what the shadow pass must beat: the blind comparison favours it
+  on the slice's pictures (heist_play, heist_world, heist_close,
+  heist_dusk, realm_home), no slice picture is worse, and the measured
+  tolerances hold. Of the 21:05Z points, **(3) still blocks** (heist_dusk
+  g0's Q3 back within 0.03 of main); **(1) emberreach at 19 by the vault
+  and (2) verdant at 23 move to 3D1-LL1-light**, whose done-when now says
+  every realm's low-light shadows take the hour's tint and soften, and no
+  realm at any hour is worse than main before the shadow pass. At your
+  next cycle: update both tasks' `done_when` from their cards in
+  `phase1-tasks.md`; tell LL1 that resync 4 needs point 3 and the slice's
+  wins kept, and that points 1 and 2 are its light task's; have the
+  verifier review the shadow pass against D24. Add OV-R7 to your acks.
+
+- **OV-R6** (from the overseer, 1 December 2026 about 20:15Z; due at your
+  next cycle; not blocking): the answer to LEAD-OV5 (decision D23 in
+  `docs/art/3d-quality/plan.md` section 12). Seed **3D3-DT1-cover** from
+  its card in `docs/art/3d-quality/phase3-tasks.md` (DT1's seat, Opus 5.5
+  at effort high, 2 hours, deps 3D3-DT1-orders, files as 3D3-DT1-sight):
+  `cover()` bit 4, "hides now", from the cover check `noticed()` makes,
+  moved into one pub helper. Give it to DT1 when 3D3-DT1-orders merges.
+  Update 3D3-SM1-stealth from its card: its deps gain 3D3-DT1-cover, and
+  its hiding places come from bit 4. 3D3-DT1-orders is unchanged. Add
+  OV-R6 to your acks when done.
 
 - **OV-R5** (from the overseer, 1 December 2026 about 16:15Z; due at your
   next cycle; not blocking): the owner's verdict on review R2 (the clear

@@ -217,8 +217,10 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxpBzDHFMRZGA5Cpe4P` (cycle 242,
-1 December 2026 from about 21:14Z, started by the Opus 5.5 launcher).
+Latest lead cycle session: `session_01SNkKxogZePhrWiYdwih7Hr` (cycle 243,
+1 December 2026 from about 21:39Z, started by the Opus 5.5 launcher).
+Cycle 242's was `session_01SNkKxpBzDHFMRZGA5Cpe4P` (1 December, from
+about 21:14Z).
 Cycle 241's was `session_01SNkKxpiNKG9DvHyT8H3oHU` (1 December, from
 about 20:40Z).
 Cycle 239's was `session_01SNkKxosBrsTLov1YAW5vFq` (1 December, from
@@ -1208,6 +1210,19 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
+- **Cycle 243**, 1 December 2026, from about 21:39Z (session
+  `session_01SNkKxogZePhrWiYdwih7Hr`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 242: LL1
+  pushed resync 4's work in progress on 3D1-LL1-shadows (a0a8d95c,
+  5e961146: rounds 1 and 2 done, verdant 23 eased, heist_dusk g0 Q3 +0.020
+  of main; round 3 tightens the vault's patches; `ready_sha` null, status
+  21:40Z); SM1 pushed its proof pictures, clip and line-9 rounds for
+  3D3-SM1-stealth and merged main (c2a92b6a; full checks and `ready_sha`
+  next, status 21:45Z). GR1's session stays idle, waiting for LL1's two
+  tasks, as planned. **Verify / merge:** nothing ready. **Sessions:** none
+  started; three builders (LL1, GR1, SM1), the cap while the seven-day bar
+  reads `allowed_warning` (this session shows it).
+
 - **Cycle 242**, 1 December 2026, from about 21:14Z (session
   `session_01SNkKxpBzDHFMRZGA5Cpe4P`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). The changes since cycle 241: LL1
@@ -1240,24 +1255,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   with effort high and the send-back's points. Three builders (LL1, GR1,
   SM1), the cap while the seven-day bar reads `allowed_warning`. GR1
   waits for LL1's two tasks; SM1 works on 3D3-SM1-stealth.
-- **Cycle 240**, 1 December 2026, from about 19:35Z (session
-  `session_01SNkKxomBTZ41JYHC8z38Tc`, started by the Opus 5.5 launcher,
-  Opus 5.5 at effort medium by order 7). DT1 handed off 3D3-DT1-orders
-  (19ffb196). **Verify / merge:** the candidate d0cb8512 (main 83147daa +
-  19ffb196) first failed its full checks on the container (client/build.sh
-  could not write the Godot cache); after one `bash client/build.sh` the
-  re-run passed (sim 369/369, server 677/677, client 506/506). The verifier
-  (Opus 5.5, effort high) said MERGE; merged at d9a0f5a9 with the
-  exception for sim/systems.json. Its non-blocking notes: the added text in
-  the frozen data spec's sections 6 and 7 and the two new pub items
-  (World::silent, Gait::from_command) went to the overseer as LEAD-OV6;
-  the extension's wall-pass test does not cross a wall; timing under the
-  4 ms bar. No verdicts.md entry (a data task with no picture, as
-  DT1-sight). **Sessions:** SM1 started on 3D3-SM1-stealth
-  (`session_01SNkKxoK4pZ5NcUrnCEqW91`, Opus 5.5 medium by its card), its
-  prompt in "### SM1". Three builders (LL1, GR1, SM1), the cap while the
-  seven-day bar reads `allowed_warning`. LL1's full checks run on 6da32dc6
-  (shadows resync 3, `ready_sha` null); GR1 waits for LL1's two tasks.
 - **Restart, 25 November 2026** (the overseer). The owner restarted the
   program on the 3D quality plan ("Based on the plan made by Fable, let's
   start the work. Opus 5.5 Medium for complex tasks. Sonnet 5.5 Medium for

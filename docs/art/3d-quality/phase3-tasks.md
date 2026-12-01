@@ -1,6 +1,6 @@
 # Phase 3: the task cards
 
-The five tasks of phase 3, "Stealth and orders" ([`plan.md`](plan.md), section 6). The overseer wrote these cards on 1 December 2026, under `CLAUDE.md` order 9, when 3D1-SC1-screen was handed off.
+The six tasks of phase 3, "Stealth and orders" ([`plan.md`](plan.md), section 6). The overseer wrote these cards on 1 December 2026, under `CLAUDE.md` order 9, when 3D1-SC1-screen was handed off.
 
 **What phase 3 is for.** The player must be able to read three things on the heist: what a guard sees, how close the crew are to being seen, and what an order will do. Today the heist shows one cone and a state name. Phase 3 does not change how the world looks; phase 1 and phase 2 do that.
 
@@ -10,7 +10,7 @@ The five tasks of phase 3, "Stealth and orders" ([`plan.md`](plan.md), section 6
 
 - **Not before 3D1-SC1-screen has merged.** Both touch the heist's markers.
 - **Only on a seat no phase 1 art task is waiting for.** A phase 3 task never takes a seat from the slice.
-- **The lead seeds these five tasks from this page** and does not change a done-when without asking the overseer in `docs/progress/requests.md`.
+- **The lead seeds these tasks from this page** and does not change a done-when without asking the overseer in `docs/progress/requests.md`.
 
 ## Rules for every phase 3 task
 
@@ -27,11 +27,12 @@ The five tasks of phase 3, "Stealth and orders" ([`plan.md`](plan.md), section 6
 |---|---|---|---|---|
 | 3D3-DT1-sight | DT1 (data) | Opus 5.5, high | 7 | none |
 | 3D3-DT1-orders | DT1 (data) | Opus 5.5, high | 8 | 3D3-DT1-sight |
-| 3D3-SM1-stealth | SM1 (stealth markers) | Opus 5.5, medium | 11 | 3D3-DT1-sight; 3D1-SC1-screen merged |
+| 3D3-DT1-cover | DT1 (data) | Opus 5.5, high | 2 | 3D3-DT1-orders |
+| 3D3-SM1-stealth | SM1 (stealth markers) | Opus 5.5, medium | 11 | 3D3-DT1-sight, 3D3-DT1-cover; 3D1-SC1-screen merged |
 | 3D3-SM1-orders | SM1 (stealth markers) | Opus 5.5, medium | 10 | 3D3-DT1-orders, 3D3-SM1-stealth |
 | 3D3-M1-findit | M1 (measure) | Sonnet 5.5, medium | 4 | 3D3-SM1-orders; 3D1-M1-slice merged |
 
-The data tasks change `sim/` and `client/ext/`, so they run at effort high (order 7). The two data tasks run one after the other on one seat, because both move code in `sim/src/lib.rs`.
+The data tasks change `sim/` and `client/ext/`, so they run at effort high (order 7). The three data tasks run one after the other on one seat, because they all move code in `sim/src/lib.rs`. 3D3-DT1-cover was added on 1 December 2026 (plan section 12, D23), when 3D3-DT1-sight's rewording of the cover table left the bush rule to the screen.
 
 ### 3D3-DT1-sight
 
@@ -45,6 +46,12 @@ The data tasks change `sim/` and `client/ext/`, so they run at effort high (orde
 
 **Done when:** `noise(x, y, gait)`, `route(actor, x, y)` and `foresee(actor, x, y, ticks)` exist as the spec's sections 6 and 7 describe them; `phase_noise` calls `sound_reach` and `MoveTo` calls `route_for`, so a preview and the real thing cannot differ; a preview never spends a wall pass (a test); `foresee` never touches the heist's own world, its command log or its replay (a test that compares the replay's bytes before and after 1,000 calls); a test shows `foresee`'s `seen_tick` and `arrives` equal what then happens when the order is given; `foresee` at its cap of 300 ticks is timed on the pilot realm's largest island in the client's build, and the figure is added to section 8; if it is over 4 ms there, the builder says so in `requests.md` and lowers nothing on its own; the golden replay tests pass unchanged; `bash tools/run_checks.sh` passes.
 
+### 3D3-DT1-cover
+
+**Files.** As 3D3-DT1-sight.
+
+**Done when:** `cover()` sets bit 4, "hides now", as [`data-spec.md`](data-spec.md) section 6 describes it: the cover check `noticed()` makes, the bush's crew count included, is moved into one pub helper that `noticed()` and `cover_tiles` both call (a move, not a new rule); a sim test shows that, on every tick of a heist with crew in tall grass and in bushes (one and two crew members in a bush), the tiles with bit 4 set are exactly the tiles where `noticed()` treats a still crew member as hidden; bits 0 to 3 are unchanged (a test); the golden replay tests and the extension's byte-for-byte test pass unchanged; `bash tools/run_checks.sh` passes.
+
 ### 3D3-SM1-stealth
 
 **Files.** New files of its own beside `fx_ground.gd` in `client/world/`, named in its status file, and the calls that hook them into `world_view.gd` and `overlay_hud.gd`. It does not edit `fx_*.gd` or `law_fx*.gd`, which 3D1-LL1-life holds; it asks LL1 through the lead for any change there.
@@ -52,7 +59,7 @@ The data tasks change `sim/` and `client/ext/`, so they run at effort high (orde
 **Done when (Q7):**
 
 - **Three zones.** The chosen guard, or the nearest when none is chosen, shows its near, mid and far zone on the ground from `zones()`, told apart by tone and not by colour alone. The corner of the eye is drawn fainter. Other guards keep a thin cone.
-- **Hiding places.** Unlit tiles and hiding tiles from `cover()` are marked inside a shown zone, and only there, so the ground stays quiet (Q5).
+- **Hiding places.** Unlit tiles, and the tiles that hide a crew member now (`cover()` bit 4, D23), are marked inside a shown zone, and only there, so the ground stays quiet (Q5). The screen never counts the crew in a bush itself.
 - **The meter.** Each guard's suspicion shows as one meter on its own marker, filling toward the next state's threshold (200, 600, 1000, the spec's section 3). It is part of the guard's one marker (Q6), not a second one.
 - **Six states.** Each of the six states has its own icon, told apart in gray and at play size. A change of state is seen within half a second. The screen reads the state and never computes it.
 - **Heard.** A guard that heard a sound shows where it came from, from `heard`.
