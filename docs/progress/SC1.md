@@ -5,7 +5,7 @@
 | Agent | SC1 |
 | Branch | claude/3d-screen |
 | Task | 3D1-SC1-screen (3D quality plan, phase 1, task 9) |
-| Model | Opus 5.5, effort medium |
+| Model | Opus 5.5, effort medium (first pass); effort high (resync, cycle 231) |
 | Started | 2026-12-01T05:52:32Z |
 | Status file | [status/SC1.json](status/SC1.json) |
 
@@ -13,15 +13,38 @@
 
 | Done when | Where | State |
 |---|---|---|
-| Clear world band on the heist at least 55% (Q1) | `heist_hud.gd` `slim_panels`, loot caption; `heist_hand.gd` `fit_tray`; test `ScreenClearTests._band` | done: 0.553 in the shot at sneak, vault and alarm (main 0.391); the test reads 0.560 on its frame |
+| Clear world band on the heist at least 55% (Q1) | `heist_hud.gd` `slim_panels`, loot caption; `heist_hand.gd` `fit_tray`; test `ScreenClearTests._band` | done: 0.5564 in the shot at sneak, vault and alarm (main 0.391) |
 | Edge marker for a threat out of view (Q11) | `fx_anchors.gd` `edge_items`, `_draw_edges`; test `ScreenClearTests._edges` | done: one per guard and one for the Vault, inside the frame and off the plates; none while they stand in view |
 | One marker per actor and per objective (Q6) | `fx_anchors.gd` `_draw_crew` | done for the crew (one chip each); see "What is still counted" |
 | Every marker at least 80% visible, by the vault too (Q4) | measured | done: no marker under 0.8 at any moment (main had one at alarm) |
-| Home: the island framed to fill the space between the panels | `universe_view.gd` `fit_between` (main) | already met on main; no change (below) |
-| Text at 200% and high contrast still pass | measured | done: nothing clipped; 200% band 0.177 as main; high contrast 0.393 → 0.554 |
+| Realm home: the island fills the space between the header and the bottom keys, nothing cut | `stage_view.gd` `frame_whole`; `realm_screen.gd`; test `ScreenClearTests._realm` | done in the resync: Q11 cut → clear, band 0.4573 unchanged, 147 frame draw calls unchanged (below) |
+| Text at 200% and high contrast still pass | measured | done: nothing clipped; 200% band 0.177 as main; high contrast 0.393 → 0.5573 |
+| Budget no worse than main | `budget:` line of each shot | done in the resync: heist frame draw calls 120 / 119 / 122 (sneak, vault, alarm) and 121 in high contrast, equal to main; realm home 147, equal to main |
 | No frozen contract changes; rules 1 to 7 | `owners.py diff` | done: every changed path is inside the task's files |
 
 ## Handoff
+
+### Resync after the send-back of cycle 231 (verifier at c5a5f4bf)
+
+**Ready again.** Both blocking items are done, with no exception asked.
+
+1. **Realm home is framed whole** (95487fe). On main the realm screen framed the grid's corners, and the island's meadow and cliffs stood out past both sides (Q11 "cut"). `StageView.frame_whole` frames the island from where it is drawn: its outline is read from its own pieces (Meadow, Cliffs, Roots, Vines, Falls, Pools), and the camera fits that box to the width or to the open band between the header and the keys, whichever is tighter. `realm_screen.gd` turns it on, with `fill = 1.03`. The islets beside the island are left out, as the clouds are: in round 1 they set the width and the island shrank to a third of the screen. Figures on the audit set's `realm_home`, against day 0:
+
+   | | Band | Strict band | Island pixels | Q11 | Frame draw calls |
+   |---|---|---|---|---|---|
+   | Before (main) | 0.4573 | 0.2162 | 1,035,956 | cut, left and right | 147 |
+   | Round 1 | 0.4573 | 0.2419 | 296,984 | clear | 147 |
+   | Round 2 | 0.4573 | 0.2735 | 586,736 | clear | 147 |
+   | Round 3 (handed off) | 0.4573 | 0.2752 | 621,512 | clear | 147 |
+
+   **Line 9 (Density) on realm home, the builder's score:** before 1, round 1 0, round 2 1, round 3 1. The island is whole and fills the width; it stays at 1 because it carries few made things (tasks 5 and 6). Pictures: `before_realm_home.jpg`, `round{1,2,3}_realm_home.jpg`.
+
+2. **Heist frame draw calls equal main's** (d5db1f9): sneak 120 (main 120), vault 119, alarm 122, high contrast 121; world 70 draw calls and triangles unchanged. The cause of the 5 extra calls: an outlined Label draws two batches a line (outline glyphs and fill glyphs come from different textures). The hint wrapped to three lines in the laws' column (237 px wide, 487 wanted), so it cost six calls where main's one line costs two. With the hint hidden, main and this branch both give 118, so the slim layout itself costs nothing. The hint now stands on one line under the laws and the clock: a `HintRoom` is kept for it under the alarm in the clock's column, and the hint (in a `HintHolder` drawn after the HUD's plates) is laid over that room and widened left over the laws' foot. The band rose from 0.553 to 0.5564; Q11 is clear and no marker is under 80% at any moment. Re-rendered pictures: `after_heist_*`, `compare_heist_sneak*.jpg`.
+
+**SC1-R4** (fx_anchors' chrome count 34 → 38 in `budgets.json`) is granted; the lead writes it at the merge. So `check_screens` is expected to fail only on that line (see Checks).
+
+### First pass
+
 
 **Ready.** The heist screen leaves 55% of a phone's height as clear world, up from 39%. The kit's pieces are unchanged; only where they stand changed (D11). The pictures, the figures per round and the line-9 score are in [`docs/art/3d-quality/audit/screen/README.md`](../art/3d-quality/audit/screen/README.md).
 
@@ -29,21 +52,21 @@
 
 **Line 9 (Density), the builder's score:** before 0, rounds 1 to 3 1, after 1. The open play area now reads as open. It stays at 1 because the island carries few made things and they are not grouped; this task can clear the space, not fill it. That is for tasks 5 and 6.
 
-**Granted files: every changed line range** (against main `6026c424`; main `ee17c087`, docs only, is merged too, at the ready commit):
+**Granted files: every changed line range** (against main `fbacea68`, merged at e661819):
 
 | File | Grant | Lines |
 |---|---|---|
 | `client/scripts/heist_screen.gd` | SC1-R2 | 388 (gait hidden while choosing), 644 and 681 (rims), 709 (the call to `hud.slim_panels`), 738 (gait and pause among the panels markers keep off), 853 (Cast's least width); one blank line inside `_build` removed (was 603), to keep the file at 1000 lines |
-| `client/scripts/heist_hud.gd` | SC1-R2 | 169-207 (`slim_panels`, the layout moved out of the screen), 227-228, 242-243 (the caption's shrink stops at 13 points), 577, 579-581 (loot caption on one line) |
-| `client/scripts/heist_hand.gd` | SC1-R2 | 38-40 (`tray`), 132 (the call to `fit_tray`), 133-165 (`cast_least`, `fit_tray`) |
-| `client/world/fx_anchors.gd` | SC1-R2 | 75-76, 172-173, 205-307, 484-495, 499-500, 510-516 |
+| `client/scripts/heist_hud.gd` | SC1-R2 | 169-232 (`slim_panels`, the layout moved out of the screen; since the resync, the hint's room and holder), 252-253, 267-268 (the caption's shrink stops at 13 points), 602, 604-606 (loot caption on one line) |
+| `client/scripts/heist_hand.gd` | SC1-R2 | 38-40 (`tray`), 132-165 (the call to `fit_tray`, `cast_least`, `fit_tray`) |
+| `client/world/fx_anchors.gd` | SC1-R2 | 75-76, 172-173, 205-307, 484-495, 499-500, 512-513, 515-516 (one line removed after 510) |
+| `client/world/stage_view.gd` | resync (cycle 231) | 16-20 (`OUTLINE`), 29-33 (`frame_whole`), 48-52, 127-138, 141 (one line removed after 143), 148-221 (`_drawn_box`, `_read_outline`, `outline_pieces`) |
+| `client/scripts/realm_screen.gd` | resync (cycle 231) | 55-58 (`frame_whole = true`, `fill = 1.03`) |
 | `client/tests/run.gd` | SC1-R3 | 618: `await ScreenClearTests.new(self, check).run()`, in place of HeistFxTests' line |
 
-**run.gd's one line (M72).** run.gd stays at 1000 lines. As the lead's M72 asks (WM1-R3's pattern), ScreenClearTests takes HeistFxTests' line, and `ScreenClearTests.run()` runs HeistFxTests first. No line is added.
+`client/world/fx_skin.gd` and `client/world/universe_view.gd` (SC1-R1) were not changed. WM1's vault-node lines in `world_view.gd` were not touched.
 
-`client/world/fx_skin.gd` and `client/world/universe_view.gd` (SC1-R1) were not changed.
-
-**Home.** `UniverseView.fit_between` (called from `home.gd:509`) already frames the islands between the panels on main. In `universe_home.gd` the world spans rows 572 to 1673, and the panels leave rows about 530 to 1660. That is about 96% of the height between them and 86% of the width. So I changed nothing; `home_unchanged.jpg` shows it.
+**Home (first pass).** The universe home (`universe_home.gd`) was already framed between its panels, so the first pass changed nothing there. The verifier's item was the *realm* home (`realm_home`), done in the resync above.
 
 **Renders.** 3D1-M1-audit-set has not merged, so every picture uses the shots in `client/tests/shots/` (`screen_heist.gd` at its three moments, `universe_home.gd`). They go through `tools/render/mask.py` at 1080 by 2340. "Before" is main at `3bc56915`, from a worktree with the same settings.
 
@@ -51,7 +74,7 @@
 - **Q6.** g0 shows two marks: the second is the pylon's school token, the pylon's own objective marker, given to g0 as its nearest actor. At alarm the alarm frame's hairlines, the VAULT plate and c2's 16-pixel mark add to the count. The Bloom petals in the `marks3d` pass count too; no file of this task draws them.
 - **Q4 heads.** c1 at sneak (0.08) and g1 at alarm (0.67) are under 80%, the same as main. A roof and a hedge hide them, not a panel or a marker.
 
-**Budget line: one figure is worse than main.** The heist's figures are the same as main at every moment: 85,446, 85,646 and 85,838 triangles (sneak, vault, alarm) and 70 draw calls. The frame's draw calls are 5 more (sneak 125 against 120), all in "other views", the panels. Moving the hint into the HUD's left column causes them. I measured it by turning each part of `_slim` off in turn. A z-index on the hint or a lighter stylebox did not win them back. It stays under the plan's budget of 150. If the lead wants the frame's draw calls no higher than main, the default is to keep the change: without it the hint's own row comes back over the world.
+**Budget line (first pass).** The first pass left the heist's frame draw calls 5 above main (125 against 120 at sneak). The resync brought them back to main's (above).
 
 **Checks.**
 - Focused: ScreenClearTests, with the HeistFxTests it runs, gives 23 ok and 0 failures.
