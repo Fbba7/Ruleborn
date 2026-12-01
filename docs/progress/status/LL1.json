@@ -8,13 +8,13 @@
   "task_id": "3D1-LL1-shadows",
   "task_state": "working",
   "claimed_at": "2026-12-01T21:04:46Z",
-  "lease_until": "2026-12-02T00:51:04Z",
-  "updated_at": "2026-12-01T21:51:04Z",
-  "expected_next_update_by": "2026-12-01T22:36:04Z",
+  "lease_until": "2026-12-02T01:00:26Z",
+  "updated_at": "2026-12-01T22:00:26Z",
+  "expected_next_update_by": "2026-12-01T22:45:26Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "6da32dc6530158819862b24e0323892486356988",
-    "next_step": "Resync 4, round 4: the discs under what stands draw down under a low sun (Emberreach's dusk pillars at 0.42 high, the halo joined to the Vault's strip), and a sun from 0.6 up keeps them whole (the heist's dusk sun at 0.61: heist_dusk g0 Q3 0.317 against main's 0.294 with them whole, 0.327 with them drawn down); rendering every realm and hour and the audit, then blind picks, README, review and the full pre-check"
+    "next_step": "Resync 4, round 6: round 5 (73d0896) won 22 of 30 blind cells against main, even on 5, but lost heart 23 and verdant 23 (the moon's shadows eased too far, take-back cut to 0.3 and lift 0.65) and the vault crop (the thrown strip at 0.8 over an eased dusk shadow reads as a blob). Round 6: moon take-back about 0.5 with a smaller lift, the strip thinner under a low sun, tests first; then render, audit (heist_dusk g0 within 0.03), re-blind, README, review and the full pre-check"
   },
   "precheck": null,
   "gate_request": null,
@@ -131,5 +131,5 @@
   ],
   "answers": [],
   "notes": "Fourth resync of 3D1-LL1-shadows on Opus 5.5 at effort high (resync), after the verifier's send-back of 1 December 2026, 21:05Z.",
-  "next_step": "Resync 4, round 4: the discs under what stands draw down under a low sun (Emberreach's dusk pillars at 0.42 high, the halo joined to the Vault's strip), and a sun from 0.6 up keeps them whole (the heist's dusk sun at 0.61: heist_dusk g0 Q3 0.317 against main's 0.294 with them whole, 0.327 with them drawn down); rendering every realm and hour and the audit, then blind picks, README, review and the full pre-check"
+  "next_step": "Resync 4, round 6: round 5 (73d0896) won 22 of 30 blind cells against main, even on 5, but lost heart 23 and verdant 23 (the moon's shadows eased too far, take-back cut to 0.3 and lift 0.65) and the vault crop (the thrown strip at 0.8 over an eased dusk shadow reads as a blob). Round 6: moon take-back about 0.5 with a smaller lift, the strip thinner under a low sun, tests first; then render, audit (heist_dusk g0 within 0.03), re-blind, README, review and the full pre-check"
 }
