@@ -5,6 +5,25 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 240**, 1 December 2026, from about 19:35Z (session
+  `session_01SNkKxomBTZ41JYHC8z38Tc`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). DT1 handed off 3D3-DT1-orders
+  (19ffb196). **Verify / merge:** the candidate d0cb8512 (main 83147daa +
+  19ffb196) first failed its full checks on the container (client/build.sh
+  could not write the Godot cache); after one `bash client/build.sh` the
+  re-run passed (sim 369/369, server 677/677, client 506/506). The verifier
+  (Opus 5.5, effort high) said MERGE; merged at d9a0f5a9 with the
+  exception for sim/systems.json. Its non-blocking notes: the added text in
+  the frozen data spec's sections 6 and 7 and the two new pub items
+  (World::silent, Gait::from_command) went to the overseer as LEAD-OV6;
+  the extension's wall-pass test does not cross a wall; timing under the
+  4 ms bar. No verdicts.md entry (a data task with no picture, as
+  DT1-sight). **Sessions:** SM1 started on 3D3-SM1-stealth
+  (`session_01SNkKxoK4pZ5NcUrnCEqW91`, Opus 5.5 medium by its card), its
+  prompt in "### SM1". Three builders (LL1, GR1, SM1), the cap while the
+  seven-day bar reads `allowed_warning`. LL1's full checks run on 6da32dc6
+  (shadows resync 3, `ready_sha` null); GR1 waits for LL1's two tasks.
+
 - **Cycle 239**, 1 December 2026, from about 19:14Z (session
   `session_01SNkKxosBrsTLov1YAW5vFq`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). The changes since cycle 238: LL1
