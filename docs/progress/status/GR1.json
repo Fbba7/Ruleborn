@@ -1,0 +1,26 @@
+{
+  "agent": "GR1",
+  "role": "ground track",
+  "branch": "claude/3d-ground",
+  "model": "Opus 5.5",
+  "effort": "medium",
+  "agent_state": "active",
+  "task_id": "3D1-GR1-ground",
+  "task_state": "claimed",
+  "claimed_at": "2026-12-01T12:08:00Z",
+  "lease_until": "2026-12-01T15:08:00Z",
+  "updated_at": "2026-12-01T12:08:00Z",
+  "expected_next_update_by": "2026-12-01T12:53:00Z",
+  "long_run": null,
+  "progress_marker": {
+    "last_green_sha": null,
+    "next_step": "set up the container, render the before pictures from main 7e24cd6, then the first look round"
+  },
+  "precheck": null,
+  "gate_request": null,
+  "ready_sha": null,
+  "stop_at": "2026-12-08T21:00:00Z",
+  "acks": [],
+  "requests": [],
+  "answers": []
+}
