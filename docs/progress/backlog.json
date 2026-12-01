@@ -2,7 +2,7 @@
   "_comment": "The live backlog (docs/guides/agent-protocol.md, 'The task format'); the lead writes it on main. Since 25 November 2026 the product tasks are the 3D quality wave (docs/art/3d-quality/plan.md, section 6 'Phases' and section 7 'Tracks'), started by the owner (CLAUDE.md order 1). Models and efforts follow CLAUDE.md order 7: each task names its model and effort; every task is reviewed by a verifier on Opus 5.5 at effort high before it merges. Tasks of the UI wave are kept below as history. Owner tasks (assigned_to 'owner') are never claimed by an agent.",
   "wave": "3D quality wave",
   "phase": 1,
-  "updated_at": "2026-12-01T02:40:00Z",
+  "updated_at": "2026-12-01T03:45:00Z",
   "updated_by": "lead",
   "stop_at": "2026-12-08T21:00:00Z",
   "lease_hours": 3,
@@ -487,8 +487,8 @@
       "title": "The audit set: a script that renders the fixed audit pictures (plan section 8) and day 0 stored",
       "phase": 1,
       "role": "M1",
-      "model": "Sonnet 5.5",
-      "effort": "medium",
+      "model": "Opus 5.5",
+      "effort": "high",
       "assigned_to": "M1",
       "files": [
         "tools/render/**",
@@ -500,24 +500,25 @@
       "deps": [],
       "done_when": [
         "one command renders the eight audit pictures of `plan.md` section 8, each the same on two runs within the tolerances the measuring tool already uses; day 0 is rendered from main and stored in `docs/art/3d-quality/audit/day0/` with main's hash; a short page beside them names the slice's realm, hour, seed and building kinds, and says how to render one picture alone; `bash tools/run_checks.sh` passes. Not an art task: rules 2 to 4 do not apply.",
+        "Resync (cycle 225, verifier FAIL at a04fe8a0): docs/art/3d-quality/audit/README.md must name the slice's realm (the one screen_heist shows) and list the building kinds seen in the heist_* and realm_home pictures, as 'the slice's kinds' that later cards use (phase1-tasks.md, 'The slice'). While there: compare Q11 in compare_one or say why not (mask.md asks 'the same word'); point the Q3 tolerance at the document it comes from (mask.md's Tolerances has no Q3 row); restore M1.md's merged rows and give the task 4 h as the card does; bring main in first (main gained CLAUDE.md, plan and backlog changes)",
         "Kept from the seeded card: One command renders the eight audit pictures of plan section 8 (heist play camera with and without panels, close zoom, dusk, realm at home, universe map, character screen, builder) at fixed realm, moment, hour, camera and seed, and writes them under a folder it is given",
         "Kept from the seeded card: Two runs of the command on the same main give pictures whose figures agree within the tolerances measure.py already uses; the tolerance check is a test",
         "Kept from the seeded card: Day 0 rendered from main and stored in docs/art/3d-quality/audit/day0/ with the main hash; README says how a builder renders before and after",
         "Done-when from the overseer's card in docs/art/3d-quality/phase1-tasks.md (cycle 224, order 9); where this list and the card differ, the card wins"
       ],
       "gate_items": [],
-      "attempts": 0,
+      "attempts": 1,
       "estimate_h": 4,
       "tier": 1,
       "critical": false,
-      "state": "open",
+      "state": "resync",
       "claim": null,
-      "prior_branch": null,
-      "prior_sha": null,
+      "prior_branch": "claude/3d-measure",
+      "prior_sha": "a04fe8a08c22e563328cf45d955fa64712e6d4a7",
       "ready_sha": null,
       "merged_sha": null,
       "exceptions": [],
-      "updated_at": "2026-12-01T02:45:00Z",
+      "updated_at": "2026-12-01T03:45:00Z",
       "updated_by": "lead"
     },
     {
@@ -530,7 +531,9 @@
       "assigned_to": "WM1",
       "files": [
         "tools/art/world/**",
+        "!tools/art/world/props/**",
         "client/art/world/**",
+        "!client/art/world/props/**",
         "client/world/world_model*.gd*",
         "client/world/building_kit.gd",
         "client/world/kit_buildings2.gd",
@@ -548,7 +551,8 @@
         "Rules 1 to 7 of docs/art/3d-quality/phase1-tasks.md: read reference/README.md (the bar and the scoring sheet), plan.md sections 4 to 8 and the card first; at least three look-and-revise rounds scored with the scoring sheet on the task's lines, each round's pictures kept in the task's audit folder; before (from the main it started on) and after pictures of every audit picture it touches, same settings; the score on the task's lines in the handoff, with what is still missing; nothing of another game copied; mask figures and the budget: line no worse than main; bash tools/run_checks.sh passes",
         "Verifier (plan section 8): reads reference/README.md and plan sections 4 and 8, runs the blind before-and-after comparison, scores the task's lines with the scoring sheet without reading the builder's score; merges only on a gain of 'clear' or 'large' on its main picture, with no picture worse",
         "Merges only after 3D1-M1-audit-set has merged and day 0 is stored",
-        "Done-when from the overseer's card in docs/art/3d-quality/phase1-tasks.md (cycle 224, order 9); where this list and the card differ, the card wins"
+        "Done-when from the overseer's card in docs/art/3d-quality/phase1-tasks.md (cycle 224, order 9); where this list and the card differ, the card wins",
+        "The lead writes the verifier's result in docs/art/3d-quality/audit/verdicts.md in the cycle of the review, and tells the overseer of hand-offs in docs/progress/requests.md"
       ],
       "gate_items": [],
       "attempts": 0,
@@ -565,7 +569,7 @@
         "client/world/world_view.gd",
         "client/tests/run.gd"
       ],
-      "updated_at": "2026-12-01T02:45:00Z",
+      "updated_at": "2026-12-01T03:35:00Z",
       "updated_by": "lead"
     },
     {
@@ -597,7 +601,8 @@
         "Rules 1 to 7 of docs/art/3d-quality/phase1-tasks.md: read reference/README.md (the bar and the scoring sheet), plan.md sections 4 to 8 and the card first; at least three look-and-revise rounds scored with the scoring sheet on the task's lines, each round's pictures kept in the task's audit folder; before (from the main it started on) and after pictures of every audit picture it touches, same settings; the score on the task's lines in the handoff, with what is still missing; nothing of another game copied; mask figures and the budget: line no worse than main; bash tools/run_checks.sh passes",
         "Verifier (plan section 8): reads reference/README.md and plan sections 4 and 8, runs the blind before-and-after comparison, scores the task's lines with the scoring sheet without reading the builder's score; merges only on a gain of 'clear' or 'large' on its main picture, with no picture worse",
         "Merges only after 3D1-M1-audit-set has merged and day 0 is stored",
-        "Done-when from the overseer's card in docs/art/3d-quality/phase1-tasks.md (cycle 224, order 9); where this list and the card differ, the card wins"
+        "Done-when from the overseer's card in docs/art/3d-quality/phase1-tasks.md (cycle 224, order 9); where this list and the card differ, the card wins",
+        "The lead writes the verifier's result in docs/art/3d-quality/audit/verdicts.md in the cycle of the review, and tells the overseer of hand-offs in docs/progress/requests.md"
       ],
       "gate_items": [],
       "attempts": 0,
@@ -614,7 +619,7 @@
         "client/tests/run.gd",
         "client/world/creature_model.gd"
       ],
-      "updated_at": "2026-12-01T02:45:00Z",
+      "updated_at": "2026-12-01T03:35:00Z",
       "updated_by": "lead"
     },
     {
@@ -633,6 +638,8 @@
         "client/world/kit_anim.gdshaderinc",
         "client/world/creature*.gdshader*",
         "client/world/look_*.gd",
+        "!client/world/look_paint.gd",
+        "!client/world/look_flora.gd",
         "client/tests/look_light*_tests.gd*",
         "docs/art/3d-quality/audit/light/**"
       ],
@@ -641,13 +648,15 @@
       ],
       "done_when": [
         "the design's colours show as designed (the colour error fixed, with a test); buildings, props and ground are shaded softly, with a lit top, a middle side and a dark side from one key light, and no ink outline; figures keep their outline for now (3D1-AC1-actors decides); each of dawn, noon, dusk and night looks different on sight; windows and lamps are lit at dusk and night, with glow drawn by light cards and no full-screen pass; the assembled kit gets darker creases, undersides and wall feet (at most 3 hours); rules 1 to 7.",
+        "Fourth adjustment (cycle 225, OV-R2): look_paint.gd and look_flora.gd are the ground's (3D1-GR1-ground); if the colour fix needs one before GR1 starts, LL1 asks the lead, who lends it for this task",
         "Kept from the seeded card: The design's colours show as designed (colour error fixed, with a test)",
         "Kept from the seeded card: Key, fill and rim per realm and hour; tone curve with richer darks; lit windows and lamps, warm pools at night (dusk audit picture)",
         "Kept from the seeded card: Stop-gap shade on the kit's assembled models, at most 3 hours",
         "Rules 1 to 7 of docs/art/3d-quality/phase1-tasks.md: read reference/README.md (the bar and the scoring sheet), plan.md sections 4 to 8 and the card first; at least three look-and-revise rounds scored with the scoring sheet on the task's lines, each round's pictures kept in the task's audit folder; before (from the main it started on) and after pictures of every audit picture it touches, same settings; the score on the task's lines in the handoff, with what is still missing; nothing of another game copied; mask figures and the budget: line no worse than main; bash tools/run_checks.sh passes",
         "Verifier (plan section 8): reads reference/README.md and plan sections 4 and 8, runs the blind before-and-after comparison, scores the task's lines with the scoring sheet without reading the builder's score; merges only on a gain of 'clear' or 'large' on its main picture, with no picture worse",
         "Merges only after 3D1-M1-audit-set has merged and day 0 is stored",
-        "Done-when from the overseer's card in docs/art/3d-quality/phase1-tasks.md (cycle 224, order 9); where this list and the card differ, the card wins"
+        "Done-when from the overseer's card in docs/art/3d-quality/phase1-tasks.md (cycle 224, order 9); where this list and the card differ, the card wins",
+        "The lead writes the verifier's result in docs/art/3d-quality/audit/verdicts.md in the cycle of the review, and tells the overseer of hand-offs in docs/progress/requests.md"
       ],
       "gate_items": [],
       "attempts": 0,
@@ -661,7 +670,7 @@
       "ready_sha": null,
       "merged_sha": null,
       "exceptions": [],
-      "updated_at": "2026-12-01T02:45:00Z",
+      "updated_at": "2026-12-01T03:35:00Z",
       "updated_by": "lead"
     },
     {
@@ -692,7 +701,8 @@
         "Rules 1 to 7 of docs/art/3d-quality/phase1-tasks.md: read reference/README.md (the bar and the scoring sheet), plan.md sections 4 to 8 and the card first; at least three look-and-revise rounds scored with the scoring sheet on the task's lines, each round's pictures kept in the task's audit folder; before (from the main it started on) and after pictures of every audit picture it touches, same settings; the score on the task's lines in the handoff, with what is still missing; nothing of another game copied; mask figures and the budget: line no worse than main; bash tools/run_checks.sh passes",
         "Verifier (plan section 8): reads reference/README.md and plan sections 4 and 8, runs the blind before-and-after comparison, scores the task's lines with the scoring sheet without reading the builder's score; merges only on a gain of 'clear' or 'large' on its main picture, with no picture worse",
         "Merges only after 3D1-M1-audit-set has merged and day 0 is stored",
-        "Done-when from the overseer's card in docs/art/3d-quality/phase1-tasks.md (cycle 224, order 9); where this list and the card differ, the card wins"
+        "Done-when from the overseer's card in docs/art/3d-quality/phase1-tasks.md (cycle 224, order 9); where this list and the card differ, the card wins",
+        "The lead writes the verifier's result in docs/art/3d-quality/audit/verdicts.md in the cycle of the review, and tells the overseer of hand-offs in docs/progress/requests.md"
       ],
       "gate_items": [],
       "attempts": 0,
@@ -706,7 +716,7 @@
       "ready_sha": null,
       "merged_sha": null,
       "exceptions": [],
-      "updated_at": "2026-12-01T02:45:00Z",
+      "updated_at": "2026-12-01T03:35:00Z",
       "updated_by": "lead"
     },
     {
@@ -719,7 +729,9 @@
       "assigned_to": "WM1",
       "files": [
         "tools/art/world/**",
+        "!tools/art/world/props/**",
         "client/art/world/**",
+        "!client/art/world/props/**",
         "client/world/world_model*.gd*",
         "client/world/building_kit.gd",
         "client/world/kit_buildings2.gd",
@@ -733,12 +745,14 @@
       ],
       "done_when": [
         "each of the slice's other building kinds loads from a sculpted model at the look the slice shows, at both detail levels, in the realm's colours; each is named from its gray shape at play size; the models stay inside the budgets the overseer set after the hero piece; rules 1 to 7.",
+        "Fourth adjustment (cycle 225, OV-R2): WM1 puts the first building's pictures in the task's audit folder and says so in its status file; the lead tells the overseer the same cycle; WM1 goes on without waiting for the answer. Starts only once the overseer's route decision is written in plan.md section 6; no longer waits for the owner's verdict",
         "Kept from the seeded card: Each of the slice's building kinds loaded as a finished model; each level a clear step up",
         "Starts only after the overseer's route decision (plan section 6), written within one day of the hero piece's hand-off",
         "Rules 1 to 7 of docs/art/3d-quality/phase1-tasks.md: read reference/README.md (the bar and the scoring sheet), plan.md sections 4 to 8 and the card first; at least three look-and-revise rounds scored with the scoring sheet on the task's lines, each round's pictures kept in the task's audit folder; before (from the main it started on) and after pictures of every audit picture it touches, same settings; the score on the task's lines in the handoff, with what is still missing; nothing of another game copied; mask figures and the budget: line no worse than main; bash tools/run_checks.sh passes",
         "Verifier (plan section 8): reads reference/README.md and plan sections 4 and 8, runs the blind before-and-after comparison, scores the task's lines with the scoring sheet without reading the builder's score; merges only on a gain of 'clear' or 'large' on its main picture, with no picture worse",
         "Merges only after 3D1-M1-audit-set has merged and day 0 is stored",
-        "Done-when from the overseer's card in docs/art/3d-quality/phase1-tasks.md (cycle 224, order 9); where this list and the card differ, the card wins"
+        "Done-when from the overseer's card in docs/art/3d-quality/phase1-tasks.md (cycle 224, order 9); where this list and the card differ, the card wins",
+        "The lead writes the verifier's result in docs/art/3d-quality/audit/verdicts.md in the cycle of the review, and tells the overseer of hand-offs in docs/progress/requests.md"
       ],
       "gate_items": [],
       "attempts": 0,
@@ -752,7 +766,7 @@
       "ready_sha": null,
       "merged_sha": null,
       "exceptions": [],
-      "updated_at": "2026-12-01T02:45:00Z",
+      "updated_at": "2026-12-01T03:35:00Z",
       "updated_by": "lead"
     },
     {
@@ -780,12 +794,14 @@
       ],
       "done_when": [
         "the slice's props, trees and rocks are sculpted models; props sit in groups near buildings and none is scattered evenly; the island's edge is dressed with trees, rocks and scenery, with no bare border; the lanes the crew use stay open (a test); draw calls hold; rules 1 to 7.",
+        "Fourth adjustment (cycle 225, OV-R2): KT1 holds the props/ folders under tools/art/world/ and client/art/world/ only; WM1 holds the rest (shared sculpting and export code, the loader); KT1 uses them as they are and asks WM1, through its hand-off, for any change",
         "Kept from the seeded card: Props in clusters, never on the crew's lanes (a test); instanced, draw calls hold",
         "Starts only after the overseer's route decision (plan section 6), written within one day of the hero piece's hand-off",
         "Rules 1 to 7 of docs/art/3d-quality/phase1-tasks.md: read reference/README.md (the bar and the scoring sheet), plan.md sections 4 to 8 and the card first; at least three look-and-revise rounds scored with the scoring sheet on the task's lines, each round's pictures kept in the task's audit folder; before (from the main it started on) and after pictures of every audit picture it touches, same settings; the score on the task's lines in the handoff, with what is still missing; nothing of another game copied; mask figures and the budget: line no worse than main; bash tools/run_checks.sh passes",
         "Verifier (plan section 8): reads reference/README.md and plan sections 4 and 8, runs the blind before-and-after comparison, scores the task's lines with the scoring sheet without reading the builder's score; merges only on a gain of 'clear' or 'large' on its main picture, with no picture worse",
         "Merges only after 3D1-M1-audit-set has merged and day 0 is stored",
-        "Done-when from the overseer's card in docs/art/3d-quality/phase1-tasks.md (cycle 224, order 9); where this list and the card differ, the card wins"
+        "Done-when from the overseer's card in docs/art/3d-quality/phase1-tasks.md (cycle 224, order 9); where this list and the card differ, the card wins",
+        "The lead writes the verifier's result in docs/art/3d-quality/audit/verdicts.md in the cycle of the review, and tells the overseer of hand-offs in docs/progress/requests.md"
       ],
       "gate_items": [],
       "attempts": 0,
@@ -799,7 +815,7 @@
       "ready_sha": null,
       "merged_sha": null,
       "exceptions": [],
-      "updated_at": "2026-12-01T02:45:00Z",
+      "updated_at": "2026-12-01T03:35:00Z",
       "updated_by": "lead"
     },
     {
@@ -827,16 +843,17 @@
         "3D1-LL1-light"
       ],
       "done_when": [
-        "each figure in the heist has its own shadow; under 5% of a figure's pixels sit near the ground's gray (Q3); crew are told from guards at a glance; the slice's cast has a sneak clip told apart from walk and run; one picture shows the figures with their thin outline and without it, on the softly shaded world, and the builder recommends one; `art/design/` is not edited; rules 1 to 7.",
+        "each figure in the heist has its own shadow; under 5% of a figure's pixels sit near the ground's gray (Q3); crew are told from guards at a glance; the slice's cast has a sneak clip told apart from walk and run; one picture shows the figures with their thin outline and without it, on the softly shaded world, and the builder recommends one; figures that share a tile or stand together by the vault are drawn apart, so that each head is at least 80% visible (Q4), with no change to where the game's rules place them; a simpler figure is drawn at distance where the budget needs it, with nothing lost at the play camera; `art/design/` is not edited; rules 1 to 7.",
         "Kept from the seeded card: Plan section 5, L5 and the sneak clip of L6, on the slice's cast; art/design/ not edited",
         "Rules 1 to 7 of docs/art/3d-quality/phase1-tasks.md: read reference/README.md (the bar and the scoring sheet), plan.md sections 4 to 8 and the card first; at least three look-and-revise rounds scored with the scoring sheet on the task's lines, each round's pictures kept in the task's audit folder; before (from the main it started on) and after pictures of every audit picture it touches, same settings; the score on the task's lines in the handoff, with what is still missing; nothing of another game copied; mask figures and the budget: line no worse than main; bash tools/run_checks.sh passes",
         "Verifier (plan section 8): reads reference/README.md and plan sections 4 and 8, runs the blind before-and-after comparison, scores the task's lines with the scoring sheet without reading the builder's score; merges only on a gain of 'clear' or 'large' on its main picture, with no picture worse",
         "Merges only after 3D1-M1-audit-set has merged and day 0 is stored",
-        "Done-when from the overseer's card in docs/art/3d-quality/phase1-tasks.md (cycle 224, order 9); where this list and the card differ, the card wins"
+        "Done-when from the overseer's card in docs/art/3d-quality/phase1-tasks.md (cycle 224, order 9); where this list and the card differ, the card wins",
+        "The lead writes the verifier's result in docs/art/3d-quality/audit/verdicts.md in the cycle of the review, and tells the overseer of hand-offs in docs/progress/requests.md"
       ],
       "gate_items": [],
       "attempts": 0,
-      "estimate_h": 14,
+      "estimate_h": 16,
       "tier": 3,
       "critical": false,
       "state": "open",
@@ -846,7 +863,7 @@
       "ready_sha": null,
       "merged_sha": null,
       "exceptions": [],
-      "updated_at": "2026-12-01T02:45:00Z",
+      "updated_at": "2026-12-01T03:35:00Z",
       "updated_by": "lead"
     },
     {
@@ -859,6 +876,8 @@
       "assigned_to": "LL1",
       "files": [
         "client/world/look_*.gd",
+        "!client/world/look_paint.gd",
+        "!client/world/look_flora.gd",
         "client/world/fx_*.gd",
         "client/world/law_fx*.gd*",
         "client/tests/look_life*_tests.gd*",
@@ -868,12 +887,14 @@
         "3D1-LL1-light"
       ],
       "done_when": [
-        "at least five kinds of ambient motion show in the slice (wind, water, smoke, flags, drifting cloud shadows); each event the player causes or suffers has an effect that reads at play size (loot taken, the vault opening, the alarm, a guard's state changing, a law firing, an order answered); effects are large, bright and short, with a hot core and a glow on the ground; short clips are shipped beside the pictures; rules 1 to 7.",
+        "at least five kinds of ambient motion show in the slice (wind, water, smoke, flags, drifting cloud shadows); the buildings look in use, with smoke from chimneys, flames in braziers and forges, and lit windows at dusk and night; each event the player causes or suffers has an effect that reads at play size (loot taken, the vault opening, the alarm, a guard's state changing, a law firing, an order answered); effects are large, bright and short, with a hot core and a glow on the ground; short clips are shipped beside the pictures; rules 1 to 7.",
+        "Fourth adjustment (cycle 225, OV-R2): holds fx_*.gd and law_fx*.gd; look_paint.gd and look_flora.gd are the ground's",
         "Kept from the seeded card: Plan section 5, L7, on the slice; effects are particles, vertex motion or tints",
         "Rules 1 to 7 of docs/art/3d-quality/phase1-tasks.md: read reference/README.md (the bar and the scoring sheet), plan.md sections 4 to 8 and the card first; at least three look-and-revise rounds scored with the scoring sheet on the task's lines, each round's pictures kept in the task's audit folder; before (from the main it started on) and after pictures of every audit picture it touches, same settings; the score on the task's lines in the handoff, with what is still missing; nothing of another game copied; mask figures and the budget: line no worse than main; bash tools/run_checks.sh passes",
         "Verifier (plan section 8): reads reference/README.md and plan sections 4 and 8, runs the blind before-and-after comparison, scores the task's lines with the scoring sheet without reading the builder's score; merges only on a gain of 'clear' or 'large' on its main picture, with no picture worse",
         "Merges only after 3D1-M1-audit-set has merged and day 0 is stored",
-        "Done-when from the overseer's card in docs/art/3d-quality/phase1-tasks.md (cycle 224, order 9); where this list and the card differ, the card wins"
+        "Done-when from the overseer's card in docs/art/3d-quality/phase1-tasks.md (cycle 224, order 9); where this list and the card differ, the card wins",
+        "The lead writes the verifier's result in docs/art/3d-quality/audit/verdicts.md in the cycle of the review, and tells the overseer of hand-offs in docs/progress/requests.md"
       ],
       "gate_items": [],
       "attempts": 0,
@@ -887,7 +908,7 @@
       "ready_sha": null,
       "merged_sha": null,
       "exceptions": [],
-      "updated_at": "2026-12-01T02:45:00Z",
+      "updated_at": "2026-12-01T03:35:00Z",
       "updated_by": "lead"
     },
     {
@@ -905,16 +926,16 @@
         "client/tests/screen_clear*_tests.gd*",
         "docs/art/3d-quality/audit/screen/**"
       ],
-      "deps": [
-        "3D1-LL1-light"
-      ],
+      "deps": [],
       "done_when": [
-        "the clear world band on the heist is at least 55% (Q1); a threat out of view has an edge marker (Q11); one marker per actor and one per objective (Q6); text at 200% and high contrast still pass; no frozen contract changes; rules 1 to 7.",
+        "the clear world band on the heist is at least 55% (Q1); a threat out of view has an edge marker (Q11); one marker per actor and one per objective (Q6); every marker is at least 80% visible, by the vault too (Q4, the markers' part); at home the island is framed to fill the space between the panels; text at 200% and high contrast still pass; no frozen contract changes; rules 1 to 7.",
+        "Fourth adjustment (cycle 225, OV-R2): no deps, starts at once on the fourth seat. In client/world/world_view.gd, leave alone the lines that build the vault's node (WM1's hunks under WM1-R1, 3D1-WM1-hero-piece); whichever of the two merges second brings main in first. SC1 names the home camera's file in its status file; the lead adds it when no running task holds it",
         "Kept from the seeded card: Plan section 5, L8; layout only, no frozen contract changed",
         "Rules 1 to 7 of docs/art/3d-quality/phase1-tasks.md: read reference/README.md (the bar and the scoring sheet), plan.md sections 4 to 8 and the card first; at least three look-and-revise rounds scored with the scoring sheet on the task's lines, each round's pictures kept in the task's audit folder; before (from the main it started on) and after pictures of every audit picture it touches, same settings; the score on the task's lines in the handoff, with what is still missing; nothing of another game copied; mask figures and the budget: line no worse than main; bash tools/run_checks.sh passes",
         "Verifier (plan section 8): reads reference/README.md and plan sections 4 and 8, runs the blind before-and-after comparison, scores the task's lines with the scoring sheet without reading the builder's score; merges only on a gain of 'clear' or 'large' on its main picture, with no picture worse",
         "Merges only after 3D1-M1-audit-set has merged and day 0 is stored",
-        "Done-when from the overseer's card in docs/art/3d-quality/phase1-tasks.md (cycle 224, order 9); where this list and the card differ, the card wins"
+        "Done-when from the overseer's card in docs/art/3d-quality/phase1-tasks.md (cycle 224, order 9); where this list and the card differ, the card wins",
+        "The lead writes the verifier's result in docs/art/3d-quality/audit/verdicts.md in the cycle of the review, and tells the overseer of hand-offs in docs/progress/requests.md"
       ],
       "gate_items": [],
       "attempts": 0,
@@ -928,7 +949,7 @@
       "ready_sha": null,
       "merged_sha": null,
       "exceptions": [],
-      "updated_at": "2026-12-01T02:45:00Z",
+      "updated_at": "2026-12-01T03:35:00Z",
       "updated_by": "lead"
     },
     {
@@ -955,13 +976,14 @@
         "3D1-SC1-screen"
       ],
       "done_when": [
-        "the heist holds the budgets of §21.3; a board shows each audit picture on day 0 beside the slice, with the builder's score on all ten lines; one phone build is named for the owner's trial; `bash tools/run_checks.sh` passes.",
+        "the heist and the home view are measured against the budgets of §21.3, and they hold; replay and result are each checked in one picture, and show the slice's layers; a board shows each audit picture on day 0 beside the slice, with the builder's score on all ten lines; one phone build is named for the owner's trial under \"Owner steps\" in `docs/progress/requests.md`, with the steps to put it on the phone; `bash tools/run_checks.sh` passes.",
+        "Fourth adjustment (cycle 225, OV-R2): this task changes no figure, model or effect; if a budget does not hold it says which layer runs over and by how much, and the lead sends that layer back to its own track",
         "Merges only after 3D1-M1-audit-set has merged and day 0 is stored",
         "Done-when from the overseer's card in docs/art/3d-quality/phase1-tasks.md (cycle 224, order 9); where this list and the card differ, the card wins"
       ],
       "gate_items": [],
       "attempts": 0,
-      "estimate_h": 6,
+      "estimate_h": 4,
       "tier": 2,
       "critical": false,
       "state": "open",
@@ -971,7 +993,7 @@
       "ready_sha": null,
       "merged_sha": null,
       "exceptions": [],
-      "updated_at": "2026-12-01T02:45:00Z",
+      "updated_at": "2026-12-01T03:35:00Z",
       "updated_by": "lead"
     }
   ],
@@ -1509,6 +1531,27 @@
       "text": "From the lead, cycle 224: Order 9 (CLAUDE.md): before going on, read docs/art/3d-quality/reference/README.md (the bar and the scoring sheet), plan.md sections 4, 5, 6, 7 and 8 and docs/art/3d-quality/phase1-tasks.md (its rules 1 to 7 and your card, which win over the seeded done_when; backlog updated in cycle 224). D4 is decided: today's renderer stays; at most 3 hours on the sun's shadow map, then draw the shadows. LL1-R1 (client/tests/run.gd, one line) and LL1-R2 (client/world/creature_model.gd line 346, one line) are granted in the task's exceptions, and client/world/look_shadow*.gd* is added to its files. Every building, prop, tree and figure needs a soft patch under it and a thrown shadow in every realm and hour; the heist stays under 150 draw calls. Ack this in your status file.",
       "sent_at": "2026-12-01T02:45:00Z",
       "ack_by": "2026-12-01T04:45:00Z"
+    },
+    {
+      "id": "M69",
+      "to": "M1",
+      "text": "From the lead, cycle 225: 3D1-M1-audit-set went back (resync) after review at a04fe8a0. Blocking: audit/README.md does not name the slice's realm or list its building kinds (the card's done-when; phase1-tasks.md 'The slice' says task 1 names them, and later cards use 'the slice's kinds'). Non-blocking, fix while there: compare_one builds Q11 but never compares it; README's Q3 tolerance cites mask.md's Tolerances, which has no Q3 row; M1.md dropped the merged rows of 3D0-M1-budget-split and baseline and gives the task 6 h (the card says 4); status/M1.json on the branch is stale. Merge main into claude/3d-measure first. A fresh session on Opus 5.5 at effort high takes it (order 7, a resync). Ack this in your status file.",
+      "sent_at": "2026-12-01T03:45:00Z",
+      "ack_by": "2026-12-01T05:45:00Z"
+    },
+    {
+      "id": "M70",
+      "to": "WM1",
+      "text": "From the lead, cycle 225 (overseer's OV-R2, the plan's fourth adjustment): read docs/art/3d-quality/hero-piece.md and your card again; it replaces the seeded done-when. The props/ folders under tools/art/world/ and client/art/world/ now belong to KT1 (3D1-KT1-props); you keep the rest of those folders (the shared sculpt and export code, the loader). 3D1-SC1-screen starts now and also holds client/world/world_view.gd: it leaves alone the lines that build the vault's node (your WM1-R1 hunks); whichever of you merges second brings main in first. 3D1-WM1-buildings starts only after the overseer's route decision; put the first building's pictures in its audit folder and say so in your status file. Ack this in your status file.",
+      "sent_at": "2026-12-01T03:45:00Z",
+      "ack_by": "2026-12-01T05:45:00Z"
+    },
+    {
+      "id": "M71",
+      "to": "LL1",
+      "text": "From the lead, cycle 225 (overseer's OV-R2, the plan's fourth adjustment): look_paint.gd and look_flora.gd are now the ground's (3D1-GR1-ground), out of the look_*.gd of 3D1-LL1-light and 3D1-LL1-life; if the colour fix needs one before GR1 starts, ask the lead in your status file and it is lent for that task. 3D1-LL1-life also holds fx_*.gd and law_fx*.gd (smoke from chimneys, flames in braziers and forges, lit windows). The lead reviews shadows and light before any other ready task. The audit set has not merged yet (sent back for a README fix): keep using the shots in client/tests/shots/ for before and after and say which. Ack this in your status file.",
+      "sent_at": "2026-12-01T03:45:00Z",
+      "ack_by": "2026-12-01T05:45:00Z"
     }
   ],
   "phase_3_closed": {
