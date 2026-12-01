@@ -54,7 +54,9 @@
 
 At the shot the layout is unchanged by these fixes: the HUD still ends at y 530, so the band stays 0.5564; frame draw calls 120 / 119 / 122 / 121, equal to main. Focused tests: 0 failures; gdlint clean; `owners.py diff`: OK.
 
-**Checks (resync).** Full checks: the status file's `precheck`, at 6fd9ce6. As before, `check_screens` is expected to fail only on SC1-R4's line (fx_anchors 38 against 34), which the lead writes at the merge.
+**Checks (resync).** Full checks: the status file's `precheck`, at 6fd9ce6. It failed on `check_screens` only: `RISE client/world/fx_anchors.gd: 38 draw (recorded 34)`, SC1-R4's line, which the lead writes at the merge. The runner stops at its first failure, so I also ran the full checks on a local-only commit: the same code plus that one raise (f33b00db, not pushed). It gave "All checks passed" (12:57 UTC).
+
+**Ready at 6fd9ce6.**
 
 ### First pass
 
