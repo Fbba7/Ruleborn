@@ -29,17 +29,17 @@
 
 **Line 9 (Density), the builder's score:** before 0, rounds 1 to 3 1, after 1. The open play area now reads as open. It stays at 1 because the island carries few made things and they are not grouped; this task can clear the space, not fill it. That is for tasks 5 and 6.
 
-**Granted files: every changed line range** (against main `dbc2f967`, which is merged, at the ready commit):
+**Granted files: every changed line range** (against main `6026c424`, which is merged, at the ready commit):
 
 | File | Grant | Lines |
 |---|---|---|
 | `client/scripts/heist_screen.gd` | SC1-R2 | 388 (gait hidden while choosing), 644 and 681 (rims), 709 (the call to `hud.slim_panels`), 738 (gait and pause among the panels markers keep off), 853 (Cast's least width); one blank line inside `_build` removed (was 603), to keep the file at 1000 lines |
-| `client/scripts/heist_hud.gd` | SC1-R2 | 169-207 (`slim_panels`, the layout moved out of the screen), 227-228, 576, 578-580 (loot caption on one line) |
+| `client/scripts/heist_hud.gd` | SC1-R2 | 169-207 (`slim_panels`, the layout moved out of the screen), 227-228, 242-243 (the caption's shrink stops at 13 points), 577, 579-581 (loot caption on one line) |
 | `client/scripts/heist_hand.gd` | SC1-R2 | 38-40 (`tray`), 132 (the call to `fit_tray`), 133-165 (`cast_least`, `fit_tray`) |
 | `client/world/fx_anchors.gd` | SC1-R2 | 75-76, 172-173, 205-307, 484-495, 499-500, 510-516 |
-| `client/tests/run.gd` | SC1-R3 | 618: `await HeistFxTests.new(self, check).run(); await ScreenClearTests.new(self, check).run()` |
+| `client/tests/run.gd` | SC1-R3 | 618: `await ScreenClearTests.new(self, check).run()`, in place of HeistFxTests' line |
 
-**run.gd's one line.** run.gd is at 1000 lines on main, gdlint's limit, so a new line would fail the checks. SC1-R3's one line therefore holds both calls, joined by a semicolon, in place of the HeistFxTests line. gdlint accepts it. If the lead prefers its own form (for example a new line once run.gd is split), the change is that one line.
+**run.gd's one line (M72).** run.gd stays at 1000 lines. As the lead's M72 asks (WM1-R3's pattern), ScreenClearTests takes HeistFxTests' line, and `ScreenClearTests.run()` runs HeistFxTests first. No line is added.
 
 `client/world/fx_skin.gd` and `client/world/universe_view.gd` (SC1-R1) were not changed.
 
@@ -54,10 +54,10 @@
 **Budget line: one figure is worse than main.** The heist's figures are the same as main at every moment: 85,446, 85,646 and 85,838 triangles (sneak, vault, alarm) and 70 draw calls. The frame's draw calls are 5 more (sneak 125 against 120), all in "other views", the panels. Moving the hint into the HUD's left column causes them. I measured it by turning each part of `_slim` off in turn. A z-index on the hint or a lighter stylebox did not win them back. It stays under the plan's budget of 150. If the lead wants the frame's draw calls no higher than main, the default is to keep the change: without it the hint's own row comes back over the world.
 
 **Checks.**
-- Focused: ScreenClearTests and HeistFxTests (FX=1) give 22 ok and 0 failures.
+- Focused: ScreenClearTests, with the HeistFxTests it runs, gives 23 ok and 0 failures.
 - gdlint on every changed file: no problems.
 - Re-rendered after the review's fixes: band 0.553 at sneak, vault and alarm, 0.554 in high contrast, 0.177 at 200%; Q11 clear; triangles and draw calls the same as before the fixes.
-- Full checks: the status file's `precheck`, at the ready commit.
+- Full checks: the status file's `precheck`, at the ready commit. The first run, on 202c93ef, failed one test: "no text on any screen is smaller than 13 points (§21.8)", with the loot caption at 33 px. That was in Portuguese, on run.gd's 9:16 window. The one-line shrink now also acts at 100% text, and its 80% floor fell under 13 points there. The fix stops the shrink at 13 points. The new test `ScreenClearTests._small` mounts the screen as run.gd's check does; it failed without the fix and passes with it. Re-rendered after the fix: band 0.553 at sneak and alarm, with triangles and draw calls the same.
 - `owners.py diff 3D1-SC1-screen`: every changed path is inside its files.
 
 **Code review** (order 8, `requesting-code-review`). A reviewer subagent read the diff against the card. Its findings and what I did:
