@@ -97,7 +97,7 @@ const el = (tag, text, cls) => { const n = document.createElement(tag); if (text
 
 let current = DAYS[0] ? DAYS[0].date : null;
 let saved = {};          // date -> verdict doc
-let db = null, canWrite = false, dirty = false;
+let db = null, canWrite = false, dirty = false, comments = null;
 
 function renderEntry(){
   const d = DAYS.find(x => x.date === current), box = $("#entry");
@@ -162,7 +162,8 @@ select(current);
   const timer = setTimeout(() => { if (!db) $("#status").textContent = "Can't reach the saved verdicts yet."; }, 10000);
   try {
     if (!window.claude?.use){ clearTimeout(timer); $("#status").textContent = "Open this page in Claude to save a verdict."; return; }
-    const [dbNs, user] = await Promise.all([claude.use("db"), claude.use("user")]);
+    const [dbNs, user, cm] = await Promise.all([claude.use("db"), claude.use("user"), claude.use("comments")]);
+    comments = cm;
     if (!dbNs){ clearTimeout(timer); $("#status").textContent = "Sign in to Claude to save a verdict."; return; }
     canWrite = user ? !!(await user.isOwner()) : false;
     let first = true;
@@ -180,9 +181,23 @@ $("#form").addEventListener("submit", async e => {
   const picked = document.querySelector('input[name=v]:checked');
   if (!db || !picked || !current) return;
   $("#save").disabled = true; $("#status").textContent = "Saving…";
+  const feedback = $("#fb").value.trim().slice(0, 4000);
+  // Tell the overseer right away: a comment sent to Claude wakes its session.
+  let told = Promise.resolve(false);
+  if (comments){
+    told = (async () => {
+      if ((await comments.canSendToClaude()) !== "available") return false;
+      const anchor = await comments.anchorFor($("#form"));
+      const fb = feedback.replace(/\r/g, "").replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, "").slice(0, 3000);
+      const text = "Owner's verdict for " + current + ": " + LABEL[picked.value] + (fb ? "\nFeedback: " + fb : "");
+      await comments.sendToClaude({ anchor, text });
+      return true;
+    })().catch(() => false);
+  }
   try {
-    await db.doc("verdicts/" + current).set({ verdict: picked.value, feedback: $("#fb").value.trim().slice(0, 4000), savedAt: new Date().toISOString() });
-    dirty = false; $("#status").textContent = "Saved. The overseer will read it.";
+    await db.doc("verdicts/" + current).set({ verdict: picked.value, feedback, savedAt: new Date().toISOString() });
+    dirty = false;
+    $("#status").textContent = (await told) ? "Saved and sent to the overseer." : "Saved. The overseer will read it at the next check-in.";
   } catch (err){
     $("#status").textContent = err?.code === "permission_denied" ? "Only the owner can save a verdict here." : "Couldn't save (" + (err?.code || "error") + "). Try again.";
   }
