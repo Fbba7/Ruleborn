@@ -1,9 +1,16 @@
 {
   "agent": "lead",
-  "updated_at": "2026-12-01T06:50:00Z",
+  "updated_at": "2026-12-01T08:51:04Z",
   "expected_next_update_by": "2026-12-01T09:50:00Z",
   "cycle": 228,
-  "merging": null,
+  "merging": {
+    "candidate_sha": null,
+    "task_ids": [
+      "3D1-M1-audit-set"
+    ],
+    "started_at": "2026-12-01T08:51:04Z",
+    "expires_at": "2026-12-01T09:36:04Z"
+  },
   "last_merged": {
     "task_id": "3D0-M1-baseline-3",
     "merged_sha": "c4623b0c",
