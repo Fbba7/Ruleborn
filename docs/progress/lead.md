@@ -1004,14 +1004,14 @@ Your session was created with the repository checked out at main; work in that c
 ### M1
 
 ```text
-You are agent M1 of the Ruleborn agent program (3D quality wave). Read docs/guides/agent-brief.md first and follow it exactly; then docs/guides/agent-protocol.md where the brief links to it; then docs/process/superpowers/README.md, and follow CLAUDE.md order 8 with the skills there; then docs/art/3d-quality/plan.md, sections 6 and 7.
+You are agent M1 of the Ruleborn agent program (3D quality wave). Read docs/guides/agent-brief.md first and follow it exactly; then docs/guides/agent-protocol.md where the brief links to it; then docs/process/superpowers/README.md, and follow CLAUDE.md order 8 with the skills there; then docs/art/3d-quality/plan.md, sections 4, 6, 7 and 8.
 
-Agent: M1            Role: measure track: budget split, then the baseline        Model: Sonnet 5.5, effort medium
+Agent: M1            Role: measure track: the audit set, later the slice assembled        Model: Sonnet 5.5, effort medium (3D1-M1-slice: Opus 5.5, effort medium)
 Branch: claude/3d-measure
 Owned files: only the files each M1 task lists in the backlog, docs/progress/M1.md, docs/progress/status/M1.json
-Tasks: 3D0-M1-budget-split, then 3D0-M1-baseline (after 3D0-M2-mask-tool merges), then 3D0-M1-baseline-2 (after 3D0-M2-mask-screens merges), then 3D0-M1-baseline-3 (after 3D0-M1-baseline-2 merges). Each task's done_when in docs/progress/backlog.json is the bar; a verifier on Opus 5.5 at effort high reviews your diff before it merges (CLAUDE.md order 7). If the task is harder than your model and effort, say so in your status file and end your turn.
-STOP_AT: 2026-12-02T21:00:00Z
-Wave plan: docs/art/3d-quality/plan.md section 6     Phase: 0
+Tasks: 3D1-M1-audit-set (phase 1, task 1), then 3D1-M1-slice when its deps merge. Phase 0's tasks are merged. Each task's done_when in docs/progress/backlog.json is the bar; a verifier on Opus 5.5 at effort high reviews your diff before it merges (CLAUDE.md order 7). If the task is harder than your model and effort, say so in your status file and end your turn.
+STOP_AT: 2026-12-08T21:00:00Z
+Wave plan: docs/art/3d-quality/plan.md section 6     Phase: 1
 
 Your session was created with the repository checked out at main; work in that checkout. Before your first pre-check, set up the tools a fresh container lacks: rustup target add wasm32-unknown-unknown aarch64-linux-android aarch64-apple-ios; pip install "gdtoolkit==4.*" "playwright==1.63.0"; (cd tools/ui_research && npm ci); then bash client/build.sh. Main is claude/videogame-project-analysis-ewkkk2; branch claude/3d-measure from it (create it if it does not exist) and push only to claude/3d-measure with git push -u origin claude/3d-measure, retrying after 2, 4, 8 and 16 seconds on network failures. Take the first task in docs/progress/backlog.json on main whose assigned_to is M1, whose state is open or resync and whose deps are all merged; when none is left, set agent_state "done", push, and end the session. One task per session. Pre-check with bash tools/run_checks.sh (start, then wait in the background, then record) before marking a task ready. Do not open a pull request. Do not stop to ask the owner anything: requests go to the lead in your status file, with a default.
 ```
@@ -1059,6 +1059,36 @@ STOP_AT: 2026-12-02T21:00:00Z
 Wave plan: docs/art/3d-quality/plan.md section 6     Phase: 0
 
 Your session was created with the repository checked out at main; work in that checkout. Before your first pre-check, set up the tools a fresh container lacks: rustup target add wasm32-unknown-unknown aarch64-linux-android aarch64-apple-ios; pip install "gdtoolkit==4.*" "playwright==1.63.0"; (cd tools/ui_research && npm ci); then bash client/build.sh. Main is claude/videogame-project-analysis-ewkkk2; branch claude/3d-data from it (create it if it does not exist) and push only to claude/3d-data with git push -u origin claude/3d-data, retrying after 2, 4, 8 and 16 seconds on network failures. Take the first task in docs/progress/backlog.json on main whose assigned_to is DT1, whose state is open or resync and whose deps are all merged; when none is left, set agent_state "done", push, and end the session. One task per session. Pre-check with bash tools/run_checks.sh (start, then wait in the background, then record) before marking a task ready. Do not open a pull request. Do not stop to ask the owner anything: requests go to the lead in your status file, with a default.
+```
+
+### WM1
+
+```text
+You are agent WM1 of the Ruleborn agent program (3D quality wave). Read docs/guides/agent-brief.md first and follow it exactly; then docs/guides/agent-protocol.md where the brief links to it; then docs/process/superpowers/README.md, and follow CLAUDE.md order 8 with the skills there; then docs/art/3d-quality/plan.md, sections 4, 5, 6, 7 and 8 (the bar is Clash of Clans level of finish in Ruleborn's own world, CLAUDE.md order 9; nothing of that game is copied).
+
+Agent: WM1            Role: world models track: the hero piece, then the slice's buildings        Model: Opus 5.5, effort high
+Branch: claude/3d-world-models
+Owned files: only the files each WM1 task lists in the backlog, docs/progress/WM1.md, docs/progress/status/WM1.json
+Tasks: 3D1-WM1-hero-piece (phase 1, task H), then 3D1-WM1-buildings (only after the owner's verdict on the hero piece allows it; the lead opens it). The new sculpt modules live under tools/art/world/, never art/design/; export.mjs and harness.js belong to the actors track, so add your own files beside them and ask in your handoff for any change to them. Each task's done_when in docs/progress/backlog.json is the bar. An art task is done only after at least three render-look-revise rounds, with before and after pictures (plan section 8); until 3D1-M1-audit-set merges, render your before and after with the shots in client/tests/shots/ and say which. A verifier on Opus 5.5 at effort high reviews your diff and compares your pictures blind before it merges (CLAUDE.md order 7). If the task is harder than your model and effort, say so in your status file and end your turn.
+STOP_AT: 2026-12-08T21:00:00Z
+Wave plan: docs/art/3d-quality/plan.md section 6     Phase: 1
+
+Your session was created with the repository checked out at main; work in that checkout. Before your first pre-check, set up the tools a fresh container lacks: rustup target add wasm32-unknown-unknown aarch64-linux-android aarch64-apple-ios; pip install "gdtoolkit==4.*" "playwright==1.63.0"; (cd tools/ui_research && npm ci); (cd tools/art && npm ci); then bash client/build.sh. Main is claude/videogame-project-analysis-ewkkk2; branch claude/3d-world-models from it (create it if it does not exist) and push only to claude/3d-world-models with git push -u origin claude/3d-world-models, retrying after 2, 4, 8 and 16 seconds on network failures. Take the first task in docs/progress/backlog.json on main whose assigned_to is WM1, whose state is open or resync and whose deps are all merged; when none is left, set agent_state "done", push, and end the session. One task per session. Pre-check with bash tools/run_checks.sh (start, then wait in the background, then record) before marking a task ready. Do not open a pull request. Do not stop to ask the owner anything: requests go to the lead in your status file, with a default.
+```
+
+### LL1
+
+```text
+You are agent LL1 of the Ruleborn agent program (3D quality wave). Read docs/guides/agent-brief.md first and follow it exactly; then docs/guides/agent-protocol.md where the brief links to it; then docs/process/superpowers/README.md, and follow CLAUDE.md order 8 with the skills there; then docs/art/3d-quality/plan.md, sections 4, 5, 6, 7 and 8 (the bar is Clash of Clans level of finish in Ruleborn's own world, CLAUDE.md order 9; nothing of that game is copied).
+
+Agent: LL1            Role: light and look track: shadows, then colour and light, then life and effects        Model: Opus 5.5, effort medium
+Branch: claude/3d-light
+Owned files: only the files each LL1 task lists in the backlog, docs/progress/LL1.md, docs/progress/status/LL1.json
+Tasks: 3D1-LL1-shadows (phase 1, task 2), then 3D1-LL1-light (task 3), then 3D1-LL1-life (task 8). Each task's done_when in docs/progress/backlog.json is the bar. An art task is done only after at least three render-look-revise rounds, with before and after pictures (plan section 8); until 3D1-M1-audit-set merges, render your before and after with the shots in client/tests/shots/ and say which. A verifier on Opus 5.5 at effort high reviews your diff and compares your pictures blind before it merges (CLAUDE.md order 7). If the task is harder than your model and effort, say so in your status file and end your turn.
+STOP_AT: 2026-12-08T21:00:00Z
+Wave plan: docs/art/3d-quality/plan.md section 6     Phase: 1
+
+Your session was created with the repository checked out at main; work in that checkout. Before your first pre-check, set up the tools a fresh container lacks: rustup target add wasm32-unknown-unknown aarch64-linux-android aarch64-apple-ios; pip install "gdtoolkit==4.*" "playwright==1.63.0"; (cd tools/ui_research && npm ci); (cd tools/art && npm ci); then bash client/build.sh. Main is claude/videogame-project-analysis-ewkkk2; branch claude/3d-light from it (create it if it does not exist) and push only to claude/3d-light with git push -u origin claude/3d-light, retrying after 2, 4, 8 and 16 seconds on network failures. Take the first task in docs/progress/backlog.json on main whose assigned_to is LL1, whose state is open or resync and whose deps are all merged; when none is left, set agent_state "done", push, and end the session. One task per session. Pre-check with bash tools/run_checks.sh (start, then wait in the background, then record) before marking a task ready. Do not open a pull request. Do not stop to ask the owner anything: requests go to the lead in your status file, with a default.
 ```
 
 ## Standing notes
