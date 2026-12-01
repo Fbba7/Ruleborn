@@ -9,12 +9,16 @@
   "task_state": "in_progress",
   "claimed_at": "2026-12-01T02:25:00Z",
   "lease_until": "2026-12-01T12:00:00Z",
-  "updated_at": "2026-12-01T07:03:11Z",
-  "expected_next_update_by": "2026-12-01T07:48:11Z",
-  "long_run": null,
+  "updated_at": "2026-12-01T07:04:25Z",
+  "expected_next_update_by": "2026-12-01T07:49:25Z",
+  "long_run": {
+    "what": "bash tools/run_checks.sh on ff3c9b14 (main merged in, owners diff clean)",
+    "started_at": "2026-12-01T07:04:25Z",
+    "log": "/tmp/check-ff3c9b148ccc7dfb3320349eb8b0d3d47f7fcbff.log"
+  },
   "progress_marker": {
     "last_green_sha": null,
-    "next_step": "four rounds done and scored (13 of 14 by my own reading); handoff written with both questions answered; pre-check next (run_checks.sh start, wait, record), then merge the default branch and the owners diff"
+    "next_step": "pre-check running on ff3c9b14 (main dbc2f967 merged in; owners diff: every changed path inside the task's files); then record, ready_sha and task_state ready"
   },
   "precheck": null,
   "gate_request": null,
