@@ -47,19 +47,21 @@ included.
 
 All under the limits of 150 draw calls and 60,000 mesh triangles. Measured at the default play zoom; the patches add one draw call.
 
-## Mask figures (sneak), main against r3
+## Mask figures (sneak), main against r3 and r5
 
-| | main | r3 |
-|---|---|---|
-| Q1 | band 39.1%, strict 32.4%, panels 37.2% | the same |
-| Q3 (worst figure near the ground's gray) | 0.320 (least 0.128) | 0.282 (least 0.155) |
-| Q4 | least seen 0.082 (fail) | 0.080 (fail; the heist's markers, not light) |
-| Q5 | 4.1%, 1 of 1 buildings on one path | the same |
-| Q6 | 13 markers on one object, covering 0.697 | the same |
-| Q11 | all clear, largest figure 6.2% | the same |
-| Q12 | figure shadows 4/5; house foot 0.971 of the ground's mean; cliffs 108.5 vs 114.1 | figure shadows 4/5; house foot 0.911; cliffs 98.1 vs 112.6 |
+| | main | r3 | r5 |
+|---|---|---|---|
+| Q1 | band 39.1%, strict 32.4%, panels 37.2% | the same | the same |
+| Q3 (worst figure near the ground's gray) | 0.320 (least 0.128) | 0.282 (least 0.155) | 0.279 (least 0.126) |
+| Q4 | least seen 0.082 (fail) | 0.080 (fail; the heist's markers, not light) | 0.083 (fail; the same) |
+| Q5 | 4.1%, 1 of 1 buildings on one path | the same | 3.7%, 1 of 1 |
+| Q6 | 13 markers on one object, covering 0.697 | the same | the same |
+| Q11 | all clear, largest figure 6.2% | the same | the same |
+| Q12 | figure shadows 4/5; house foot 0.971 of the ground's mean; cliffs 108.5 vs 114.1 | figure shadows 4/5; house foot 0.911; cliffs 98.1 vs 112.6 | figure shadows 4/5; buildings shadowed 0/1; cliffs 99.4 vs 112.0 |
 
 Q12's figure count reads the contact discs of the id pass, so it does not
 move. The house's cast shadow falls to its right (the sun from the
 camera's left), not below its foot, so the foot ratio falls only to 0.911,
-above the 0.85 the measure counts as shadowed.
+above the 0.85 the measure counts as shadowed. At r5 the measure reads 0 of
+1 buildings shadowed: the thrown shadow still falls beside the house,
+not where the measure looks.

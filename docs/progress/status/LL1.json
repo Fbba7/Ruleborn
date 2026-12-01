@@ -9,8 +9,8 @@
   "task_state": "working",
   "claimed_at": "2026-12-01T02:25:00Z",
   "lease_until": "2026-12-01T06:20:24Z",
-  "updated_at": "2026-12-01T03:20:24Z",
-  "expected_next_update_by": "2026-12-01T04:05:24Z",
+  "updated_at": "2026-12-01T05:52:18Z",
+  "expected_next_update_by": "2026-12-01T06:37:18Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": null,
@@ -87,5 +87,6 @@
     }
   ],
   "answers": [],
-  "notes": "The card in docs/art/3d-quality/phase1-tasks.md (3D1-LL1-shadows, task 2) wins over the seeded done_when, as CLAUDE.md order 9 says."
+  "notes": "The card in docs/art/3d-quality/phase1-tasks.md (3D1-LL1-shadows, task 2) wins over the seeded done_when, as CLAUDE.md order 9 says.",
+  "next_step": "Full checks on 9a49a086 running; blind before-and-after review running; then hand-off in LL1.md, final checks, owners diff, mark ready."
 }
