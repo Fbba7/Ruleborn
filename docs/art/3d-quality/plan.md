@@ -60,7 +60,7 @@ Final version, 25 November 2026. Version 2 left eight things estimated or untest
 |---|---|---|---|
 | D1 | Approve this plan and its size | Before phase 0 | Nothing starts |
 | D2 | The new definition of done: "a new player can read the screen and play it", measured by the fourteen qualities, in place of "beats the design's still" | Before phase 0 | Adopted |
-| D3 | Draw crew and guards larger than their true size on the heist screen (the picture only; the rules do not change) | End of phase 0, on the style frames | Decided on the frames |
+| D3 | Draw crew and guards larger than their true size on the heist screen (the picture only; the rules do not change) | End of phase 0, on the style frames | **Decided 1 Dec 2026: no.** The owner picked "Today": true-size figures, 15-tile camera (`style-frames.md`; `CLAUDE.md` order 9) |
 | D4 | The renderer: stay on Compatibility with drawn shadows, or move to Mobile for real ones | End of phase 0, on the trial | Stay on Compatibility unless the trial shows Mobile holds the frame rate on a phone |
 | D5 | Hand the screen more of what the simulation already computes: suspicion, the near and middle sight ranges, noise | Phase 0 | Add them as read-only fields. Tried: the stored replay format does not change (section 9) |
 | D6 | The detection spec (`docs/design/spec/detection.md`) is still marked "proposed". Confirm it as what the screen must show | Phase 0 | Treated as the target |

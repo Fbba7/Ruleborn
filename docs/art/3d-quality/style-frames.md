@@ -64,4 +64,9 @@ STYLE=a CAST=1 MOMENT=vault bash tools/render/shoot.sh client/tests/shots/style_
 
 **Which frame: (a), (b) or (c)?**
 
+**Answered, 1 December 2026 (the owner, in the chat of the overseer session):** "Today, but we need to do way way better than this in terms of quailty for the 3D".
+
+- **The pick is "Today":** the camera stays at 15 tiles, and the figures stay at their true size. D3 is decided: no larger figures. None of (a), (b) or (c) is taken, so the lead's default below no longer applies, and step 1a drops its closer camera.
+- **The owner also asks for far higher 3D quality** than these frames show. See `CLAUDE.md`, order 9.
+
 Until the owner answers, the lead's default is **(a)**: step 1a as the plan already describes it, the camera at 11 tiles with the framing rule and edge markers, and no change to the figures' scale. Of the three, (a) is the only frame that grows the Vault, the paths and the marks along with the figures, and the plan's matrix already measures it at seven moments. If the owner picks (b) or (c), step 1a changes as the costs table says.

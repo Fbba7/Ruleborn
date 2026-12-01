@@ -14,6 +14,11 @@ recording the answer under it.
 - **Needs the owner:** phase 0 closes only with your two items: the
   phone trial (3D0-OW-phone-trial) and your pick of a style frame in
   `docs/art/3d-quality/style-frames.md`. Phase 1 waits on the pick.
+- **Answered (style frame), 1 December 2026, the owner in the chat of the
+  overseer session:** "Today, but we need to do way way better than this
+  in terms of quailty for the 3D". The pick is "Today" (15-tile camera,
+  true-size figures; D3 decided as no). The quality ask is `CLAUDE.md`
+  order 9. The phone trial is still open.
 
 ## 2026-11-26 00:50Z: the 3D baseline is merged; phase 0 waits on your two items (cycle 206)
 

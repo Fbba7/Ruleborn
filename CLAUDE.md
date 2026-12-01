@@ -416,3 +416,25 @@ stand.
   them, says so in its status file, and goes on working.
 - **Sessions already running** finish their current task; the next
   session on each seat follows this order.
+
+## 9. The style frame is "Today", and the 3D must be far better
+
+On 1 December 2026 the owner answered the style-frame question, in the
+chat of the overseer session: "Today, but we need to do way way better
+than this in terms of quailty for the 3D". Orders 7 and 8 stand.
+
+- **D3 is decided: "Today".** The heist camera stays at 15 tiles and the
+  crew and guards stay at their true size. Step 1a of the 3D quality plan
+  drops its closer camera and its 11-tile framing work; the rest of 1a
+  (edge markers, slimmer panels) stands.
+- **The quality bar is raised.** The current frames are not good enough.
+  Before phase 1 starts its building tasks, the lead has the plan's
+  targets raised: an Opus 5.5 high session (order 7) revises
+  `docs/art/3d-quality/plan.md` so each phase aims at a clearly higher
+  finish in models, materials, lighting, ground, animation and effects,
+  shown on new style frames rendered at today's camera, and records the
+  change of size and hours in the plan. The lead puts the revised targets
+  to the owner in `owner-inbox.md`; work already planned that the
+  revision keeps goes on meanwhile.
+- **Phase 0 closes** once the owner's phone trial (3D0-OW-phone-trial)
+  is done; the style-frame item is answered.
