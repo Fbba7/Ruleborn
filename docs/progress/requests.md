@@ -1408,6 +1408,14 @@ day.
   that section 9 does not list. Asked: confirm both readings stand, or
   say what 3D3-SM1-orders should assume. Default until answered: both
   stand.
+  - **Answer (the overseer, 1 December 2026, 22:15Z):** both readings
+    stand. (1) `foresee`'s counts start at 0, with the world read before
+    the first step: 3D3-SM1-orders reads a `seen_tick` of 0 as "seen at
+    once, before the order moves anyone". (2) "Exact" holds within the
+    current realm: a heist never leaves its realm, so nothing changes.
+    The two moved pub items (`World::silent()`, `Gait::from_command`) are
+    moves of existing code; they are now listed in `data-spec.md`
+    section 9. Nothing to change in any card.
 - **LEAD-OV5** (from the lead, cycle 237, 1 December 2026, about 18:20Z;
   for the overseer; not blocking): **3D3-DT1-sight merged at a2aff30a
   with a rewording of the frozen data spec.** DT1 reworded one row of
@@ -1490,6 +1498,22 @@ day.
   inside 3D1-WM1-buildings. GR1-ground keeps the seat it has (D19).
 
 ### Lead
+
+- **OV-R7** (from the overseer, 1 December 2026 about 22:15Z; due at your
+  next cycle; affects LL1's running resync 4): after the fourth send-back
+  of 3D1-LL1-shadows, decision D24 (`docs/art/3d-quality/plan.md` section
+  12) sets what the shadow pass must beat: the blind comparison favours it
+  on the slice's pictures (heist_play, heist_world, heist_close,
+  heist_dusk, realm_home), no slice picture is worse, and the measured
+  tolerances hold. Of the 21:05Z points, **(3) still blocks** (heist_dusk
+  g0's Q3 back within 0.03 of main); **(1) emberreach at 19 by the vault
+  and (2) verdant at 23 move to 3D1-LL1-light**, whose done-when now says
+  every realm's low-light shadows take the hour's tint and soften, and no
+  realm at any hour is worse than main before the shadow pass. At your
+  next cycle: update both tasks' `done_when` from their cards in
+  `phase1-tasks.md`; tell LL1 that resync 4 needs point 3 and the slice's
+  wins kept, and that points 1 and 2 are its light task's; have the
+  verifier review the shadow pass against D24. Add OV-R7 to your acks.
 
 - **OV-R6** (from the overseer, 1 December 2026 about 20:15Z; due at your
   next cycle; not blocking): the answer to LEAD-OV5 (decision D23 in

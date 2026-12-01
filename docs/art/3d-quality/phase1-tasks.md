@@ -91,7 +91,7 @@ The realm is the one `screen_heist` shows ([`baseline.md`](baseline.md)). Task 1
 | Deps | none |
 | Scoring lines | 3 |
 
-**Done when:** every building, prop, tree and figure in the heist and home pictures has a soft dark patch under it and a soft thrown shadow, on today's renderer, in every realm and hour; the hand-off says why the sun's shadow map did not show; the heist stays under 150 draw calls; rules 1 to 7.
+**Done when:** every building, prop, tree and figure in the heist and home pictures has a soft dark patch under it and a soft thrown shadow, on today's renderer, in every realm and hour; the hand-off says why the sun's shadow map did not show; the heist stays under 150 draw calls; rules 1 to 7. **What it must beat** (`plan.md` section 12, D24): the blind comparison favours it on the slice's pictures (heist_play, heist_world, heist_close, heist_dusk, realm_home), no slice picture is worse, and the measured tolerances hold; a slight loss in another realm's dawn, dusk or night is recorded and goes to 3D1-LL1-light.
 
 **How.** Spend at most 3 hours on the sun's shadow map. If it does not show by then, or costs more than the budget allows, draw the shadows: a soft dark flat piece under each object, shaped from its footprint and pushed along the sun's direction. The sculpted models bring their own (task H). `project.godot` stays as it is unless the shadow map shows and needs a setting.
 
@@ -106,7 +106,7 @@ The realm is the one `screen_heist` shows ([`baseline.md`](baseline.md)). Task 1
 | Deps | 3D1-LL1-shadows |
 | Scoring lines | 2, 3, 6 |
 
-**Done when:** the design's colours show as designed (the colour error fixed, with a test); buildings, props and ground are shaded softly, with a lit top, a middle side and a dark side from one key light, and no ink outline; figures keep their outline for now (3D1-AC1-actors decides); each of dawn, noon, dusk and night looks different on sight; windows and lamps are lit at dusk and night, with glow drawn by light cards and no full-screen pass; the assembled kit gets darker creases, undersides and wall feet (at most 3 hours); rules 1 to 7.
+**Done when:** the design's colours show as designed (the colour error fixed, with a test); buildings, props and ground are shaded softly, with a lit top, a middle side and a dark side from one key light, and no ink outline; figures keep their outline for now (3D1-AC1-actors decides); each of dawn, noon, dusk and night looks different on sight; at dawn, dusk and night the thrown shadows and patches of every realm take the hour's tint and soften at a low sun, never a near-black hard pool, and a self-shadow never blackens a whole side (D24: emberreach at 19 by the vault and verdant at 23 are named); no realm's picture at any hour is worse than main before the shadow pass, in a blind pick; windows and lamps are lit at dusk and night, with glow drawn by light cards and no full-screen pass; the assembled kit gets darker creases, undersides and wall feet (at most 3 hours); rules 1 to 7.
 
 **Files.** `look_paint.gd` and `look_flora.gd` are the ground's, and this card's `look_*.gd` does not include them. If the colour fix needs one of them before 3D1-GR1-ground has started, LL1 asks the lead, who lends it for this task.
 

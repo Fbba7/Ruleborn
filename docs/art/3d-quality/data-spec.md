@@ -587,7 +587,8 @@ From the end of phase 0:
   - `cover_tiles`;
   - `sound_reach`;
   - `route_for`;
-  - `Guard::heard()`.
+  - `Guard::heard()`;
+  - `World::silent()` and `Gait::from_command`, moved from existing code by 3D3-DT1-orders (listed on 1 December 2026, the overseer's answer to LEAD-OV6).
 
   The simulation's golden replay tests and the extension's byte-for-byte
   test must pass unchanged on each.
