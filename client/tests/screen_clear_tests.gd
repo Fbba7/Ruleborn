@@ -121,5 +121,41 @@ func _band() -> void:
 			+ "1080 by 2340 phone at 100% text, and no less than before at 125% (3D1-SC1-screen, Q1)", ok, "; ".join(seen))
 
 
+## Edge markers (Q11): none while every guard and the Vault stand clear in
+## the frame; a guard carried off the frame gets one; with the camera turned
+## away, every standing guard and the Vault get one each. Each sits inside
+## the frame and off the plates, and points at its target.
 func _edges() -> void:
-	pass
+	var scale := Settings.text_scale
+	var screen := await _mount(100)
+	var anchors: FxAnchors = screen.view.anchors
+	var calm: bool = anchors.edge_items().size() == 0
+	var guard: Node3D = screen.view._guards[0]
+	var was := guard.position
+	guard.position += Vector3(30, 0, 0)
+	var one: Array[Dictionary] = anchors.edge_items()
+	guard.position = was
+	var cam: Camera3D = screen.view.camera
+	cam.global_position += Vector3(80, 0, 80)
+	var all: Array[Dictionary] = anchors.edge_items()
+	var frame := Rect2(0, 0, 1080, 2340)
+	var placed := true
+	for it: Dictionary in one + all:
+		var box := Rect2(Vector2(it["at"]) - Vector2.ONE * float(it["r"]), Vector2.ONE * float(it["r"]) * 2.0)
+		placed = placed and frame.encloses(box)
+		for r: Rect2 in plates(screen):
+			placed = placed and not r.intersects(box)
+	var whos: Array = all.map(func(it: Dictionary) -> String: return str(it["who"]))
+	var standing := 0
+	for g: Dictionary in screen.view.replay.guards():
+		standing += 0 if g["down"] else 1
+	screen.get_parent().queue_free()
+	await tree.process_frame
+	Settings.text_scale = scale
+	Settings.apply()
+	check.call("a guard or the Vault out of view has one edge marker, inside the frame and off the plates, and "
+			+ "none shows while they stand in view (3D1-SC1-screen, Q11)",
+			calm and one.size() == 1 and str(one[0]["who"]) == "g0" and whos.count("vault") == 1
+			and all.size() == standing + 1 and placed,
+			"calm %s, one %s, all %s, placed %s" % [calm, one.map(func(it: Dictionary) -> String: return str(it["who"])),
+			whos, placed])
