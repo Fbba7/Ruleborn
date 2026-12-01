@@ -179,12 +179,37 @@ func slim_panels(column: VBoxContainer, foot: HBoxContainer, hint: PanelContaine
 		hand: HeistHand, tray: Control) -> void:
 	if Settings.text_scale > 100:
 		return
-	var left := find_child("Laws", true, false).get_parent() as VBoxContainer
-	hint.reparent(left)
+	# The hint stands under the laws and the clock, on one line as a tip
+	# says (heist_screen's _fit_hint), in a room kept for it under the alarm
+	# and widened left over the laws' foot. Its outlined words draw two
+	# batches a line, so wrapped in the laws' width it cost four draw calls
+	# more. It is drawn after the HUD's plates and words, as it was in the
+	# foot: drawn between them it broke their batches.
+	var left := find_child("Laws", true, false).get_parent() as Control
+	var room := Control.new()
+	room.name = "HintRoom"
+	room.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	clock_panel.get_parent().add_child(room)
+	var holder := Control.new()
+	holder.name = "HintHolder"
+	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	loot_panel.get_parent().add_child(holder)
+	hint.reparent(holder)
 	hint.custom_minimum_size.x = 0.0
-	hint.size_flags_horizontal = Control.SIZE_FILL
+	var follow := func() -> void:
+		room.visible = hint.visible
+		var from := left.global_position.x
+		hint.global_position = Vector2(from, room.global_position.y)
+		hint.size = Vector2(room.get_global_rect().end.x - from, 0.0)
+		# Before the columns have their widths the words would stand a letter
+		# a line, as tall as the phone.
+		if room.size.x > 0.0:
+			room.custom_minimum_size.y = hint.get_combined_minimum_size().y
+	for moved: Signal in [room.item_rect_changed, left.item_rect_changed, item_rect_changed,
+			hint.minimum_size_changed, hint.visibility_changed]:
+		moved.connect(func() -> void: follow.call_deferred())
 	# Its leather thinner top and bottom (as _tight has it for large text),
-	# so its wrapped words end above the clear band.
+	# so the HUD ends higher over the clear band.
 	var box := hint.get_theme_stylebox("panel").duplicate() as StyleBox
 	box.content_margin_top = UI.px(3)
 	box.content_margin_bottom = UI.px(3)

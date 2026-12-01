@@ -9,12 +9,12 @@
   "task_state": "claimed",
   "claimed_at": "2026-12-01T11:05:00Z",
   "lease_until": "2026-12-01T14:05:00Z",
-  "updated_at": "2026-12-01T11:25:00Z",
-  "expected_next_update_by": "2026-12-01T12:10:00Z",
+  "updated_at": "2026-12-01T11:37:00Z",
+  "expected_next_update_by": "2026-12-01T12:40:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "c5a5f4bf617db24d1322a7001da2f572f9d1ed05",
-    "next_step": "realm_home framed (three rounds done, q11 clear); next: heist sneak frame draw calls, then checks"
+    "next_step": "heist sneak back to 120 frame draw calls (hint on one line under the laws and the clock); next: heist re-render, tests, docs, checks"
   },
   "precheck": {
     "sha": "c5a5f4bf617db24d1322a7001da2f572f9d1ed05",
@@ -74,5 +74,5 @@
       "answer": "granted in cycle 226 (layout and marker lines only; list changed line ranges)"
     }
   ],
-  "next_step": "heist sneak frame draw calls (125 to 120); full checks; review; handoff"
+  "next_step": "heist re-render and tests; docs and handoff; full checks; review"
 }
