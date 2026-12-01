@@ -8,12 +8,12 @@
   "task_state": "in_progress",
   "claimed_at": "2026-12-01T18:25:00Z",
   "lease_until": "2026-12-01T21:25:00Z",
-  "updated_at": "2026-12-01T18:55:00Z",
-  "expected_next_update_by": "2026-12-01T19:40:00Z",
+  "updated_at": "2026-12-01T18:41:00Z",
+  "expected_next_update_by": "2026-12-01T19:26:00Z",
   "long_run": null,
   "progress_marker": {
-    "last_green_sha": "d52ec289",
-    "next_step": "sim moves done (sound_reach, silent, route_for; 369 tests, goldens unchanged); next the extension's noise(), route(), foresee()"
+    "last_green_sha": "120d0ac3",
+    "next_step": "extension's noise(), route(), foresee() done with 6 tests (13 ext tests pass, golden 697 bytes unchanged); next the 300-tick timing of foresee for section 8, then review and the pre-check"
   },
   "precheck": null,
   "gate_request": null,
