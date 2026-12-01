@@ -28,6 +28,7 @@ func run() -> void:
 	await _heist()
 	await _home()
 	_open_and_levels()
+	_no_lods()
 	_realm_tint()
 
 
@@ -203,6 +204,27 @@ func _open_and_levels() -> void:
 	check.call("the open Vault swings its lid back and shows its hoard at both levels, FULL within %d triangles and MID "
 			% FULL_TRIS + "within %d, in one soft look with no outline (3D1-WM1-hero-piece)" % MID_TRIS, ok,
 			", ".join(detail))
+
+
+## The models are already cut to their budgets, so the importer must not cut
+## them further: its own levels of detail took the MID lid away when the
+## vault stood small on the screen at home (round 3).
+func _no_lods() -> void:
+	var ok := true
+	var detail := []
+	for level: int in [BuildingKit.FULL, BuildingKit.MID]:
+		for open: bool in [false, true]:
+			var v := WorldModel.vault(open, "heart", level)
+			var mesh := v.mesh
+			var lods := 0
+			for s: int in mesh.get_surface_count():
+				var surf: Dictionary = RenderingServer.mesh_get_surface(mesh.get_rid(), s)
+				lods += (surf.get("lods", []) as Array).size()
+			ok = ok and lods == 0
+			detail.append("level %d %s: %d lods" % [level, "open" if open else "shut", lods])
+			v.free()
+	check.call("the sculpted Vault keeps its whole mesh at every distance: no importer levels of detail "
+			+ "(3D1-WM1-hero-piece)", ok, ", ".join(detail))
 
 
 ## One bake, tinted in the game: the realm's wall, roof and glow colours go
