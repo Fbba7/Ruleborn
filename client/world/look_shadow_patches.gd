@@ -59,11 +59,12 @@ const THROWN_LOW_ALPHA := 0.8
 ## A sculpted model's patches have its cast shadow's shape, not a smudge's
 ## (send-back of 1 December 2026, 21:05Z: the Vault at Emberreach's dusk):
 ## the one under it as wide as its footprint, the thrown one a rounded strip
-## MODEL_ACROSS of its width across, and both dense out to MODEL_CORE of
-## their radius before they soften.
+## MODEL_ACROSS of its width across (its dome's, not its plinth's), and both
+## dense out to MODEL_CORE of their radius before they soften in one band (a
+## core of a half, squared, still read as a blob beside a cast streak).
 const MODEL_UNDER := 1.05
-const MODEL_ACROSS := 0.8
-const MODEL_CORE := 0.5
+const MODEL_ACROSS := 0.68
+const MODEL_CORE := 0.74
 
 static var _shader: Shader
 
@@ -495,12 +496,16 @@ varying vec2 ground;
 // x: the patch's length over its width (a rounded strip; 1 is a disc);
 // y: how far out it stays dense before it softens (a model's cast shape).
 varying vec2 shape;
+// 1 for the plain soft disc, whose fade is squared so it has no rim; a
+// model's shaped patch keeps one soft band at its edge.
+varying float plain;
 
 void vertex() {
 	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	ground = INSTANCE_CUSTOM.xy;
 	vec2 zw = INSTANCE_CUSTOM.zw;
 	shape = vec2(max(zw.x, 1.0), zw.y > 0.0 ? zw.y : 0.15);
+	plain = zw.y > 0.0 ? 0.0 : 1.0;
 }
 
 void fragment() {
@@ -508,7 +513,9 @@ void fragment() {
 	vec2 q = (UV - vec2(0.5)) * 2.0 * vec2(shape.x, 1.0);
 	float r = length(vec2(max(abs(q.x) - (shape.x - 1.0), 0.0), q.y));
 	float a = (1.0 - smoothstep(shape.y, 1.0, r));
-	a *= a;
+	if (plain > 0.5) {
+		a *= a;
+	}
 	float p = texture(paint, world_pos.xz / world_scale).r;
 	vec3 albedo = COLOR.rgb * mix(1.0, p * 1.25, ground.x);
 	if (brush > 0.0) {

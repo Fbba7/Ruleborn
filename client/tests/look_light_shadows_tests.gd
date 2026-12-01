@@ -362,8 +362,10 @@ func _fill(view: WorldView) -> void:
 ## The Vault's patches have the shape of its cast shadow (send-back of 1
 ## December 2026, 21:05Z: at Emberreach's dusk they read as soft dark-red
 ## smudges): the one under it no wider than its footprint, the thrown one a
-## rounded strip no wider than the vault, both with a defined core that
-## softens only at the edge.
+## rounded strip no wider than its dome (under three quarters of its plinth),
+## both dense out to most of their radius and softening only in one band at
+## the edge (round 3 of resync 4: a core of a half, squared, still read as a
+## blob beside main's cast streak).
 func _vault_shape(view: WorldView) -> void:
 	var node := view.statics.get_node_or_null("Patches") as LookShadowPatches
 	var v := view._vault
@@ -382,14 +384,16 @@ func _vault_shape(view: WorldView) -> void:
 		var c := node.cut[i]
 		if d.length() < 0.05:
 			under = "%.2f wide (vault %.2f), core %.2f" % [maxf(c.x, c.y), wide, c.w]
-			if maxf(c.x, c.y) > wide * 1.1 or c.w < 0.35:
+			if maxf(c.x, c.y) > wide * 1.1 or c.w < 0.7:
 				under = "too soft or wide: " + under
 		elif c.z >= 1.2:
 			thrown = "strip %.2f long by %.2f across (vault %.2f), core %.2f" % [c.x, c.y, wide, c.w]
-			if c.y > wide * 0.95 or c.w < 0.35 or c.x / c.y < 1.2 or not is_equal_approx(c.z, c.x / c.y):
+			if c.y > wide * 0.72 or c.w < 0.7 or c.x / c.y < 1.2 or not is_equal_approx(c.z, c.x / c.y):
 				thrown = "too soft or wide: " + thrown
 	var code: String = (node.material_override as ShaderMaterial).shader.code if node.material_override is ShaderMaterial else ""
-	var shaped: bool = code.contains("INSTANCE_CUSTOM.zw") and code.contains("max(abs(q.x) - (shape.x - 1.0), 0.0)")
+	# A shaped patch's edge is one soft band, not squared into a smudge.
+	var shaped: bool = code.contains("INSTANCE_CUSTOM.zw") and code.contains("max(abs(q.x) - (shape.x - 1.0), 0.0)") \
+		and code.contains("if (plain")
 	check.call("the vault's patches have its shadow's shape: a footprint under it and a rounded strip thrown away,"
 		+ " each with a defined core",
 		under != "" and not under.begins_with("too") and thrown != "" and not thrown.begins_with("too") and shaped,
