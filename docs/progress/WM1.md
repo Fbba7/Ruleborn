@@ -3,8 +3,8 @@
 - Status: Green. 3D1-WM1-hero-piece: four render-look-revise rounds done, scored 13 of 14 (18.6 of 20) by my own reading; pre-check next.
 - Progress: 0 of 1 tasks merged; the hero piece is built, scored and pictured.
 - Done: the vault is sculpted in code, painted with its light baked in, exported at two levels, and loaded in the heist and at home through WorldView; its ground piece is drawn without a shadow map; both questions are answered below.
-- Next: the pre-check (`run_checks.sh start`, `wait`, `record`), the merge of the default branch and the owners diff.
-- Blocked by: none. Merges after 3D1-M1-audit-set and day 0 (the brief's order).
+- Next: the full checks on eb6256a4, then ready once request WM1-R4 (an exception for `client/tests/world_tests.gd`) is granted.
+- Blocked by: request WM1-R4 (the owners diff). Merges after 3D1-M1-audit-set and day 0 (the brief's order).
 - Owner decision needed: none.
 
 | Deliverable | Weight (h) | Status | Evidence |
@@ -140,6 +140,16 @@ with a tint mask wins.
   `WorldModelTests.run()` runs the kit's tests first (as `fix_tests.gd`
   groups several). Request WM1-R3 to the lead: default, the lead keeps it
   so; or it splits `run.gd` when another task needs a line.
+- **`client/tests/world_tests.gd` names the world's kit of materials**,
+  and its test ("every model in the world carries the toon kit's
+  material") failed on the vault's own shaders (the full checks on
+  1e636664). The branch adds `world_model.gdshader` and
+  `world_model_ground.gdshader` to that list, two lines; the test's other
+  demands (a known material on every model, the 1.5-pixel ink on the
+  outlined ones, at least 8 outlined, §21.2's sky) are unchanged. The file
+  is outside the task's files: request WM1-R4 to the lead, default the
+  lead grants it as an exception. Until then the owners diff names that
+  one path, so the task is not marked ready.
 
 **Asks.**
 

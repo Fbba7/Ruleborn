@@ -9,16 +9,16 @@
   "task_state": "in_progress",
   "claimed_at": "2026-12-01T02:25:00Z",
   "lease_until": "2026-12-01T12:00:00Z",
-  "updated_at": "2026-12-01T07:11:00Z",
-  "expected_next_update_by": "2026-12-01T07:56:00Z",
+  "updated_at": "2026-12-01T07:27:00Z",
+  "expected_next_update_by": "2026-12-01T08:12:00Z",
   "long_run": {
-    "what": "bash tools/run_checks.sh on 1e636664 (main dbc2f967 in, owners diff clean; ff3c9b14 failed only run.gd 1001 lines)",
-    "started_at": "2026-12-01T07:10:20Z",
-    "log": "/tmp/check-1e636664d0a6bdf500a08e00662c3856e5f8e07a.log"
+    "what": "bash tools/run_checks.sh on eb6256a4 (1e636664 failed world_tests' kit-material test on the vault's shaders; fixed)",
+    "started_at": "2026-12-01T07:25:30Z",
+    "log": "/tmp/check-eb6256a40763249ebdaff44b9ebc787300a7330d.log"
   },
   "progress_marker": {
     "last_green_sha": null,
-    "next_step": "pre-check running on 1e636664; then record, ready_sha and task_state ready"
+    "next_step": "full checks on eb6256a4; ready once WM1-R4 is granted (owners diff names only client/tests/world_tests.gd)"
   },
   "precheck": null,
   "gate_request": null,
@@ -54,6 +54,12 @@
       "to": "lead",
       "ask": "client/tests/run.gd is at gdlint's 1000-line limit on main, so the branch swaps KitTests' line for WorldModelTests' line and WorldModelTests.run() runs KitTests first",
       "default": "the lead keeps it so; or splits run.gd when another task needs a line"
+    },
+    {
+      "id": "WM1-R4",
+      "to": "lead",
+      "ask": "owners exception for 3D1-WM1-hero-piece on client/tests/world_tests.gd: its kit-material list (_materials) gains world_model.gdshader and world_model_ground.gdshader, two lines, so 'every model in the world carries the toon kit's material' accepts the vault's soft D16 shader and its ground piece; nothing else in the test changes",
+      "default": "the lead adds the exception to the task in backlog.json; I mark ready (the full checks green) at the next status update after it is granted"
     }
   ],
   "answers": [],
