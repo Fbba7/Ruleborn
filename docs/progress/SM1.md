@@ -4,7 +4,7 @@
 - Progress: 0 of 2 tasks merged; 0 items passed by the gate.
 - Done: the zones, cover marks, meter, six icons and heard pointer are built, with 9 client tests (all pass headless).
 - Next: merge main, the full checks, then hand off.
-- Blocked by: 3D3-DT1-cover for the hiding rings (bit 4, D23); everything else is ready.
+- Blocked by: SM1-R3 (check_screens counts the marker's 7 FxPen draws as chrome; budgets.json needs the lead's or K1's ruling) for ready_sha; 3D3-DT1-cover for the hiding rings (bit 4, D23).
 - Owner decision needed: none.
 
 | Deliverable | State |
@@ -33,3 +33,14 @@ Line 9 (Density) by round: round 1 scored 1 (the marker was too small); round 2 
 ## Tried and failed
 
 Nothing yet.
+
+### 2026-12-01 22:58Z — full checks: one failure, waiting on a ruling
+
+Full checks on f502ffe7 failed only at check_screens: "RISE
+client/world/stealth_anchors.gd: 7 draw (recorded 0)". The seven FxPen calls
+draw each guard's meter, state icon and heard pointer from `guards()`, which
+reads as data drawing (kit-spec section 4.5), but `tools/ui_bake/budgets.json`
+is not SM1's file and is not edited here. Request SM1-R3 asks the lead and K1
+to rule (data_files, a recorded raise, or a kit component). Until then
+`ready_sha` stays null and SM1 is `waiting`. Once the ruling is on main: merge
+the base, re-run the full checks, record, set `ready_sha`.
