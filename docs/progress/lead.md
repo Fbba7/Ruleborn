@@ -217,8 +217,10 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxprtXNijj79xU6Jzod` (cycle 244,
-1 December 2026 from about 22:10Z, started by the Opus 5.5 launcher).
+Latest lead cycle session: `session_01SNkKxn2yBLXzqTb5PaoUkq` (cycle 245,
+1 December 2026 from about 22:39Z, started by the Opus 5.5 launcher).
+Cycle 244's was `session_01SNkKxprtXNijj79xU6Jzod` (1 December, from
+about 22:10Z).
 Cycle 243's was `session_01SNkKxogZePhrWiYdwih7Hr` (1 December, from
 about 21:39Z).
 Cycle 242's was `session_01SNkKxpBzDHFMRZGA5Cpe4P` (1 December, from
@@ -1212,6 +1214,23 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
+- **Cycle 245**, 1 December 2026, from about 22:39Z (session
+  `session_01SNkKxn2yBLXzqTb5PaoUkq`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 244: LL1
+  acked M76 and pushed resync 4's round 9 on 3D1-LL1-shadows (heist_dusk
+  g0 Q3 0.3055 against main 0.2958, within D24's 0.03), merged main and
+  logged its tried-and-failed rounds (cf9a0d3f); its session runs the full
+  checks, `ready_sha` null. SM1 did not stop on M77: it read D23 into
+  3D3-SM1-stealth (deb4c558, hiding places from `cover()` bit 4 only;
+  f502ffe7 status and handoff; SM1-R2 asks for review after
+  3D3-DT1-cover merges, which is its dep anyway); its session works,
+  `ready_sha` null, M77 not acked in its status file. GR1's session stays
+  idle, waiting for LL1's two tasks. **Verify / merge:** nothing ready.
+  **Sessions:** none started; three builders (LL1, GR1, SM1), the cap
+  while the seven-day bar reads `allowed_warning` (LL1's and SM1's
+  sessions show it). DT1 takes SM1's seat for 3D3-DT1-cover when SM1's
+  turn ends.
+
 - **Cycle 244**, 1 December 2026, from about 22:10Z (session
   `session_01SNkKxprtXNijj79xU6Jzod`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). The overseer's OV-R6 and OV-R7
@@ -1242,19 +1261,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   started; three builders (LL1, GR1, SM1), the cap while the seven-day bar
   reads `allowed_warning` (this session shows it).
 
-- **Cycle 242**, 1 December 2026, from about 21:14Z (session
-  `session_01SNkKxpBzDHFMRZGA5Cpe4P`, started by the Opus 5.5 launcher,
-  Opus 5.5 at effort medium by order 7). The changes since cycle 241: LL1
-  claimed 3D1-LL1-shadows' resync 4 and acked the 21:05Z send-back
-  (01efb8b6, `ready_sha` null; its session works); SM1 updated its status
-  for 3D3-SM1-stealth (1eba8859: clip rendering next; `ready_sha` null;
-  SM1-R1 lists its three hook lines, world_view.gd 182 and 691 and run.gd
-  618, for the lead to apply as exceptions at the merge); the lock's
-  candidate branch lead/candidate-7b8a47c9 moved. GR1's session is idle,
-  waiting for LL1's two tasks, as planned; M75 is not yet acked in its
-  status file. **Verify / merge:** nothing ready. **Sessions:** none
-  started; three builders (LL1, GR1, SM1), the cap while the seven-day bar
-  reads `allowed_warning` (LL1's and SM1's sessions show it).
 - **Restart, 25 November 2026** (the overseer). The owner restarted the
   program on the 3D quality plan ("Based on the plan made by Fable, let's
   start the work. Opus 5.5 Medium for complex tasks. Sonnet 5.5 Medium for
