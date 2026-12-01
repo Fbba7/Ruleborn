@@ -426,13 +426,13 @@ const lerp3 = (a, b, t) => [mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2], b[
 // Heart's palette (client/world/kit_style.gd), pushed brighter and given a
 // light, a mid and a shadow tone each, as a painter would mix them.
 const PAL = {
-  [PAD]: [hex('#F6C3A6'), hex('#E8A08A'), hex('#B86F6E')],
-  [PLINTH]: [hex('#E9D2CB'), hex('#C9AEA6'), hex('#8E7186')],
-  [STONE]: [hex('#FFF1E6'), hex('#F2DCCF'), hex('#B99AA6')],
+  [PAD]: [hex('#E8CDB4'), hex('#C9A68E'), hex('#7E5E62')],
+  [PLINTH]: [hex('#C9AFA8'), hex('#9E8088'), hex('#5E4766')],
+  [STONE]: [hex('#FFE8D2'), hex('#EBC6AE'), hex('#A07C8E')],
   [BRASS]: [hex('#FFE59A'), hex('#E0A63E'), hex('#8E4F22')],
   [GOLD]: [hex('#FFF6BE'), hex('#FFC531'), hex('#B4621A')],
   [IRON]: [hex('#9E95C0'), hex('#5A5070'), hex('#2C2440')],
-  [ROOF]: [hex('#E06AC0'), hex('#A8368C'), hex('#5E1650')],
+  [ROOF]: [hex('#C9509E'), hex('#8E2A72'), hex('#420C3C')],
   [GEM]: [hex('#FFE0F6'), hex('#FF5ECB'), hex('#9A1880')],
   [FIRE]: [hex('#FFF7C0'), hex('#FFB23A'), hex('#FF5A1E')],
   [DARK]: [hex('#5A4A6E'), hex('#3A2E4C'), hex('#1E1628')],
@@ -464,7 +464,7 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx) {
     case PAD: {
       const v = voronoi2(x / 0.24 + 11.3, z / 0.24 + 4.7, 0.9);
       const tone = v.id;
-      base = lerp3(pal[1], tone > 0.5 ? pal[0] : hex('#DE9A8C'), Math.abs(tone - 0.5) * 1.2);
+      base = lerp3(pal[1], tone > 0.5 ? pal[0] : hex('#A88A7C'), Math.abs(tone - 0.5) * 1.2);
       // Lighter worn centre, darker towards the joints.
       const e = v.edge * 0.24;
       base = lerp3(base, pal[2], (1 - smoothstep(0.0, 0.03, e)) * 0.55);
@@ -473,7 +473,7 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx) {
       if (noise3(x * 90, 0, z * 90) > 0.55) base = lerp3(base, pal[2], 0.25);
       // Fade the far rim into the ground.
       const r = len2(x, z);
-      base = lerp3(base, pal[2], smoothstep(0.78, 0.92, r) * 0.25);
+      base = lerp3(base, lerp3(pal[2], hex('#4E6A3A'), 0.45), smoothstep(0.72, 0.95, r) * 0.7);
       break;
     }
     case PLINTH:
@@ -483,7 +483,9 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx) {
       base = lerp3(base, pal[0], top * 0.6);
       // Each block its own tone, lighter towards its upper edge.
       const blk = hash3(Math.floor(Math.atan2(x, z) * 1.9 + 7), Math.floor(y * 15.8), 3);
-      base = lerp3(base, blk > 0.5 ? pal[0] : hex('#E6C8BE'), Math.abs(blk - 0.5) * 0.7);
+      base = lerp3(base, blk > 0.5 ? pal[0] : pal[2], Math.abs(blk - 0.5) * (m === PLINTH ? 0.5 : 0.35));
+      // The drum's foot sits in its own shadow: a dark band where it meets the plinth.
+      if (m === STONE) base = lerp3(base, pal[2], (1 - smoothstep(0.24, 0.36, y)) * 0.5);
       break;
     }
     case BRASS:
@@ -556,7 +558,8 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx) {
   let col = base;
   if (m !== FIRE && m !== COALS) {
     // Form light, brush blotches, a cool shadow and warm-lit worn edges.
-    const lit = 0.72 + 0.4 * t;
+    // Roof and stone carry a wider range, so their form reads at the play camera.
+    const lit = m === ROOF || m === STONE || m === PLINTH ? 0.56 + 0.56 * t : 0.72 + 0.4 * t;
     col = [col[0] * lit, col[1] * lit, col[2] * lit];
     col = lerp3(col, m === ROOF ? PAL[ROOF][0] : [col[0] * 1.15, col[1] * 1.12, col[2] * 1.05], clamp(blot, 0, 1) * 0.35);
     col = lerp3(col, [col[0] * 0.9, col[1] * 0.86, col[2] * 0.92], clamp(-blot, 0, 1) * 0.6);

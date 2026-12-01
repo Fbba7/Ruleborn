@@ -18,11 +18,17 @@ const VAULT_OPEN_ANGLE := -1.95
 ## The roof colour the paint was painted in: the heart realm's (KitStyle).
 const PAINTED_ROOF := Color("#9C3380")
 
+## The look a model takes when its caller names none: "toon" in the game.
+## The D16 shot (tests/shots/hero_look.gd) sets "soft" to show the other.
+static var default_look := "toon"
 static var _maps: Dictionary = {}
 
 
-## The vault, shut or open, its roof in `realm_type`'s colour, in `look`.
-static func vault(open: bool, realm_type := "heart", look := "toon") -> Node3D:
+## The vault, shut or open, its roof in `realm_type`'s colour, in `look`
+## (default_look when empty).
+static func vault(open: bool, realm_type := "heart", look := "") -> Node3D:
+	if look == "":
+		look = default_look
 	var v := (load(VAULT) as PackedScene).instantiate() as Node3D
 	var m := ShaderMaterial.new()
 	m.shader = SHADER
