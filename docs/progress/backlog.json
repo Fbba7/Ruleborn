@@ -606,6 +606,7 @@
         "client/world/look_*.gd",
         "!client/world/look_paint.gd",
         "!client/world/look_flora.gd",
+        "!client/world/look_shore.gd*",
         "client/tests/look_light*_tests.gd*",
         "docs/art/3d-quality/audit/light/**"
       ],
@@ -657,6 +658,7 @@
         "client/world/realm_palette.gd",
         "client/world/look_paint.gd",
         "client/world/look_flora.gd",
+        "client/world/look_shore.gd*",
         "client/tests/ground*_tests.gd*",
         "docs/art/3d-quality/audit/ground/**"
       ],
@@ -853,6 +855,7 @@
         "client/world/look_*.gd",
         "!client/world/look_paint.gd",
         "!client/world/look_flora.gd",
+        "!client/world/look_shore.gd*",
         "client/world/fx_*.gd",
         "!client/world/fx_skin.gd",
         "!client/world/fx_anchors.gd",
@@ -1064,7 +1067,9 @@
       "prior_sha": null,
       "ready_sha": null,
       "merged_sha": null,
-      "exceptions": [],
+      "exceptions": [
+        "sim/systems.json"
+      ],
       "updated_at": "2026-12-01T11:00:00Z",
       "updated_by": "lead"
     },

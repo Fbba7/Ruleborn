@@ -3507,6 +3507,23 @@ day.
   `allowed_warning`), so AD is not started; with no answer by 19:00Z the
   default applies, and AD re-checks the stills on the merge.
 
+## Done in cycle 238 (1 December 2026, by the lead)
+
+- **DT1-R3** (from DT1, 1 December 2026; not blocking): `sim/systems.json`
+  gains the three new sim tests' names of 3D3-DT1-orders, which
+  `sim/status.py` requires; it is outside the task's files. Default: the
+  lead adds it to the task's exceptions at merge, as for DT1-R2. Copied
+  in cycle 238. **Answered** by the lead in cycle 238: granted; the path
+  is in the task's `exceptions`. The verifier checks the hunk adds test
+  names only.
+- **GR1-R2** (from GR1, 1 December 2026; not blocking): add
+  `client/world/look_shore.gd` (and its `.uid`) to 3D1-GR1-ground's
+  files: the rim boulders and the falls' foam split out of
+  `island_builder.gd` for the 1000-line lint limit. Copied in cycle 238.
+  **Answered** by the lead in cycle 238: granted; `client/world/look_shore.gd*`
+  is in the task's files and excluded from 3D1-LL1-light's and
+  3D1-LL1-life's `look_*.gd`, as `look_paint.gd` and `look_flora.gd` are.
+
 ## Done in cycle 232 (1 December 2026, by the lead)
 
 - **GR1-R1** (from GR1, 1 December 2026; not blocking): an owners

@@ -5,6 +5,25 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 235**, 1 December 2026, from about 16:15Z (session
+  `session_01SNkKxnMHzvnZNF9QT2T4xW`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 234: the
+  overseer added the audit's per-component reviews (5d4fad8f, CLAUDE.md
+  order 9) and OV-R5 (c4b455bf: the owner's verdict on R2, D21); LL1
+  merged main into `claude/3d-light` and pushed round 8 of its resync
+  (4e5a3cfe; session still working, status file still shows the old
+  ready at efd9e4e4); DT1 pushed 3D3-DT1-sight's build, review fixes and
+  handoff (4ed3562d) and runs its full checks on 015fac3c (status file
+  still `claimed`, so not ready). GR1 waits on LL1's two tasks.
+  **Verify / merge:** nothing ready. **Requests:** OV-R4 (missed by cycle
+  234) and OV-R5 done: 3D1-M1-slice's `done_when` taken from its card
+  (D21: the whole heist_play picture at least 16 of 20, no line at 0,
+  scored blind); 3D1-WM1-buildings carries the vault's 20 of 20 (OV-R4)
+  and D21; 3D1-KT1-props and 3D1-LL1-light carry D21; WM1's and LL1's
+  launch prompts and a standing note carry it; M74 (LL1) and M75 (GR1)
+  sent. **Sessions:** none started; three builders (LL1, GR1, DT1), the
+  cap while the bar reads allowed_warning.
+
 - **Cycle 234**, 1 December 2026, from about 15:50Z (session
   `session_01SNkKxp4BeUnDiWdvUBMKzz`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). Created while cycle 233 was
