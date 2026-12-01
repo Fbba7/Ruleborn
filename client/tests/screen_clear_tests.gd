@@ -25,7 +25,10 @@ func _init(t: SceneTree, c: Callable) -> void:
 	check = c
 
 
+## Runs HeistFxTests first: run.gd is at gdlint's 1000 lines, so this suite
+## took HeistFxTests' line there (the lead's M72) and runs it in its place.
 func run() -> void:
+	await HeistFxTests.new(tree, check).run()
 	await _band()
 	await _edges()
 	await _ring()
