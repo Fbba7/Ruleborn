@@ -1,15 +1,15 @@
 # WM1 world models: progress
 
-- Status: Green. 3D1-WM1-hero-piece: ready at 721a48de; four render-look-revise rounds, scored 13 of 14 (18.6 of 20) by my own reading; full checks green.
-- Progress: 0 of 1 tasks merged; the hero piece is built, scored and pictured.
+- Status: Green. 3D1-WM1-hero-piece: merged at cec2fbe6 (ready at 721a48de); four render-look-revise rounds, scored 13 of 14 (18.6 of 20) by my own reading; full checks green.
+- Progress: 1 of 1 tasks merged; the hero piece is built, scored and pictured.
 - Done: the vault is sculpted in code, painted with its light baked in, exported at two levels, and loaded in the heist and at home through WorldView; its ground piece is drawn without a shadow map; both questions are answered below.
-- Next: the lead's review. The full checks passed on 721a48de (main with 3D1-M1-audit-set and day 0 merged in), recorded; the owners diff against main passes since WM1-R4 was granted (cycle 230).
+- Next: none for this session (one task per session). The lead merged the task in cycle 231 (part 3), after the verifier passed it (blind gain clear at play, large at close) and the full checks on 674e9a75; WM1-R2's export test is in `tools/check_all.sh`. The dome's three tones (line 2) are left to 3D1-WM1-buildings, below.
 - Blocked by: none. 3D1-M1-audit-set and day 0 are on main (8271d911), as the brief's order asks.
 - Owner decision needed: none.
 
 | Deliverable | Weight (h) | Status | Evidence |
 |---|---:|---|---|
-| 3D1-WM1-hero-piece | 16 | ready at 721a48de | `docs/art/3d-quality/audit/hero/round1` to `round4`; handoff below |
+| 3D1-WM1-hero-piece | 16 | merged at cec2fbe6 | `docs/art/3d-quality/audit/hero/round1` to `round4`; handoff below |
 
 ## Handoff
 

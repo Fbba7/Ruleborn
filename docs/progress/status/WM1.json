@@ -4,17 +4,17 @@
   "branch": "claude/3d-world-models",
   "model": "Opus 5.5",
   "effort": "high",
-  "agent_state": "working",
+  "agent_state": "done",
   "task_id": "3D1-WM1-hero-piece",
-  "task_state": "ready",
+  "task_state": "merged",
   "claimed_at": "2026-12-01T02:25:00Z",
-  "lease_until": "2026-12-01T12:00:00Z",
-  "updated_at": "2026-12-01T12:00:00Z",
-  "expected_next_update_by": "2026-12-01T12:45:00Z",
+  "lease_until": null,
+  "updated_at": "2026-12-01T12:05:00Z",
+  "expected_next_update_by": null,
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "721a48de80117d7954f40b6f940140037e6afad5",
-    "next_step": "ready at 721a48de; verifier passed; the lead's merge of it is in progress (merging: 3D1-WM1-hero-piece, cycle 231); waiting for the merge"
+    "next_step": "merged at cec2fbe6 (lead cycle 231, part 3; full checks on 674e9a75); one task per session, so this session ends"
   },
   "precheck": {
     "sha": "721a48de80117d7954f40b6f940140037e6afad5",
@@ -78,5 +78,6 @@
       "answer": "granted: client/tests/world_tests.gd added to the task's exceptions"
     }
   ],
-  "notes": "The game places the vault through WorldView's vault piece (world_view.gd, the heist and StageView's home both), not through BuildingKit; the swap stays there (WM1-R1) with the kit's detail level choosing FULL or MID. BuildingKit's own 'vault' kind (universe islands, the builder's town) stays assembled."
+  "notes": "The game places the vault through WorldView's vault piece (world_view.gd, the heist and StageView's home both), not through BuildingKit; the swap stays there (WM1-R1) with the kit's detail level choosing FULL or MID. BuildingKit's own 'vault' kind (universe islands, the builder's town) stays assembled.",
+  "merged_sha": "cec2fbe6"
 }
