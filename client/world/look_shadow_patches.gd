@@ -49,23 +49,34 @@ const ISLAND_PIECES := ["Cliffs", "Roots", "Vines", "Scatter", "Falls", "Pools",
 const GROUND_PIECES := ["Meadow"]
 ## A sculpted model's thrown patch: how long it reaches per metre of height
 ## under the sun's slope, kept between these lengths (metres), and how dense.
-## A low sun's thrown patch lies on its long shadow-map shadow, so it thins
-## toward THROWN_LOW_ALPHA as the sun nears the horizon: a dusk shadow reads
-## as a soft pool, not a dark hole (Emberreach's dusk sun is the lowest, and
-## at 0.8 the Vault's strip over its eased shadow read as a blob there).
+## A low sun's thrown patch lies on its long shadow-map shadow, so it may
+## thin toward THROWN_LOW_ALPHA as the sun nears the horizon. Thinned evenly
+## (to a quarter, round 6 of resync 4) it still read as a smudge beside the
+## Vault at Emberreach's dusk: what reads as a thrown shadow is its fade
+## along its length (THROWN_FADE), not a thinner pool.
 const THROWN_MIN := 0.9
 const THROWN_MAX := 2.2
 const THROWN_ALPHA := 1.0
-const THROWN_LOW_ALPHA := 0.25
+const THROWN_LOW_ALPHA := 1.0
 ## A sculpted model's patches have its cast shadow's shape, not a smudge's
 ## (send-back of 1 December 2026, 21:05Z: the Vault at Emberreach's dusk):
-## the one under it as wide as its footprint, the thrown one a rounded strip
-## MODEL_ACROSS of its width across (its dome's, not its plinth's), and both
-## dense out to MODEL_CORE of their radius before they soften in one band (a
-## core of a half, squared, still read as a blob beside a cast streak).
+## the one under it as wide as its footprint and dense out to MODEL_CORE of
+## its radius before it softens in one band (a core of a half, squared, still
+## read as a blob beside a cast streak).
 const MODEL_UNDER := 1.05
-const MODEL_ACROSS := 0.68
 const MODEL_CORE := 0.74
+## The thrown one is a rounded strip THROWN_ACROSS of the model's width
+## across (its dome's, not its plinth's), with a defined edge: dense out to
+## THROWN_CORE of its half-width, then soft in a narrow band (at the disc's
+## 0.74 it read as a smudge, round 7 of resync 4).
+const THROWN_ACROSS := 0.6
+const THROWN_CORE := 0.92
+## A thrown strip is densest at its caster and thins toward its far end, as
+## a shadow fades away from what throws it: from THROWN_FADE_FROM of its
+## length out to its far cap it loses THROWN_FADE of its density. An even
+## strip read as a blob, not a shadow (round 7 of resync 4).
+const THROWN_FADE := 0.85
+const THROWN_FADE_FROM := 0.3
 ## Under a low sun the long cast shadow grounds what stands: the disc under
 ## it draws down to SPOT_LOW of its size as the sun nears the horizon, or it
 ## read as a dark halo round Emberreach's dusk pillars (sun at 0.42 high),
@@ -299,7 +310,7 @@ func _model(mi: MeshInstance3D, at: Array[Transform3D], alpha: Array[float], hel
 		return
 	var away := -flat.normalized()
 	var reach := clampf(box.size.y * flat.length() / maxf(sun.y, 0.15), THROWN_MIN, THROWN_MAX)
-	var across := wide * MODEL_ACROSS
+	var across := wide * THROWN_ACROSS
 	# From the model's middle out past its far side by the reach.
 	var long := reach + across * 1.1
 	# The strip's x along `away`, its z across it; its near cap's middle at
@@ -310,7 +321,7 @@ func _model(mi: MeshInstance3D, at: Array[Transform3D], alpha: Array[float], hel
 	var high := smoothstep(0.2, 0.7, sun.normalized().y)
 	alpha.append(lerpf(THROWN_LOW_ALPHA, THROWN_ALPHA, high))
 	held.append(0.0)
-	shape.append(Vector2(long / across, MODEL_CORE))
+	shape.append(Vector2(long / across, THROWN_CORE))
 	# The model's own painted contact (WorldModel's "Ground") leans away from
 	# the realm's table sun; turn it to the sun the world is lit by, as this
 	# thrown patch is. Redrawn whenever the sun changes, so it stays turned.
@@ -484,6 +495,9 @@ static func shader() -> Shader:
 	_shader = Shader.new()
 	_shader.code = """shader_type spatial;
 render_mode blend_mix, specular_disabled, cull_disabled, depth_draw_never, shadows_disabled;
+// LookShadowPatches.THROWN_FADE and THROWN_FADE_FROM.
+const float THROWN_FADE = {fade};
+const float THROWN_FADE_FROM = {fade_from};
 // A soft disc of the ground under it, lit in full shade by the one toon
 // light: densest at the middle, gone at the rim, so over open ground it lays
 // the shade a cast shadow would, and over a cast shadow it keeps that
@@ -527,6 +541,11 @@ void fragment() {
 	if (plain > 0.5) {
 		a *= a;
 	}
+	// A thrown strip (longer than wide) fades along its length away from its
+	// caster: its UV.x runs from its near cap (0) to its far one (1).
+	if (shape.x > 1.01) {
+		a *= 1.0 - THROWN_FADE * smoothstep(THROWN_FADE_FROM, 1.0, UV.x);
+	}
 	float p = texture(paint, world_pos.xz / world_scale).r;
 	vec3 albedo = COLOR.rgb * mix(1.0, p * 1.25, ground.x);
 	if (brush > 0.0) {
@@ -536,5 +555,5 @@ void fragment() {
 	ALBEDO = saturated(albedo);
 	ALPHA = COLOR.a * a;
 }
-"""
+""".format({"fade": "%.3f" % THROWN_FADE, "fade_from": "%.3f" % THROWN_FADE_FROM})
 	return _shader

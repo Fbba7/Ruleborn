@@ -48,7 +48,7 @@ func run() -> void:
 	_drift()
 	_patches(view)
 	_vault_shape(view)
-	_low_strip(view)
+	_strip_fade(view)
 	_ground_reading()
 	view.queue_free()
 	await tree.process_frame
@@ -378,7 +378,9 @@ func _fill(view: WorldView) -> void:
 ## rounded strip no wider than its dome (under three quarters of its plinth),
 ## both dense out to most of their radius and softening only in one band at
 ## the edge (round 3 of resync 4: a core of a half, squared, still read as a
-## blob beside main's cast streak).
+## blob beside main's cast streak). The thrown strip's edge band is narrow,
+## and the strip no wider than six tenths of the plinth: at the disc's core
+## and width it still read as a smudge beside the dome (round 7).
 func _vault_shape(view: WorldView) -> void:
 	var node := view.statics.get_node_or_null("Patches") as LookShadowPatches
 	var v := view._vault
@@ -401,7 +403,7 @@ func _vault_shape(view: WorldView) -> void:
 				under = "too soft or wide: " + under
 		elif c.z >= 1.2:
 			thrown = "strip %.2f long by %.2f across (vault %.2f), core %.2f" % [c.x, c.y, wide, c.w]
-			if c.y > wide * 0.72 or c.w < 0.7 or c.x / c.y < 1.2 or not is_equal_approx(c.z, c.x / c.y):
+			if c.y > wide * 0.62 or c.w < 0.88 or c.x / c.y < 1.2 or not is_equal_approx(c.z, c.x / c.y):
 				thrown = "too soft or wide: " + thrown
 	var mat := node.material_override as ShaderMaterial
 	var code: String = mat.shader.code if mat != null else ""
@@ -415,15 +417,17 @@ func _vault_shape(view: WorldView) -> void:
 			% [under if under else "none", thrown if thrown else "none", shaped])
 
 
-## Under Emberreach's dusk sun (0.42 high) the strip thrown from the Vault
-## lies on its own long, eased shadow-map shadow: dense, the two read as a
-## blob between the dome and the pillars, and main won the vault crop's
-## blind pick (resync 4 round 5). It thins to about half there, and stays
-## near whole under the heist's dusk sun (0.61).
-func _low_strip(view: WorldView) -> void:
+## A thrown strip reads as a shadow, not a blob, by fading away from its
+## caster: under Emberreach's dusk sun (0.42 high) the Vault's strip thinned
+## evenly to a half (round 5) and then to a quarter (round 6), and main still
+## won the vault crop's blind pick both times, the strip a smudge beside the
+## dome. It is dense at its caster under every sun, and the shader thins it
+## along its length to under a third at its far cap, from no later than
+## halfway out.
+func _strip_fade(view: WorldView) -> void:
 	var node := view.statics.get_node_or_null("Patches") as LookShadowPatches
 	if node == null or view._vault == null:
-		check.call("the strip thrown under a low sun is thin", false, "no patches or no vault")
+		check.call("a thrown strip fades away from its caster", false, "no patches or no vault")
 		return
 	var was := node.sun
 	var dense: Array[float] = []
@@ -437,9 +441,17 @@ func _low_strip(view: WorldView) -> void:
 		dense.append(most)
 	node.sun = was
 	node.follow()
-	check.call("the strip thrown under a low sun is thin (about half), and near whole under the heist's dusk sun",
-		dense[0] >= 0.35 and dense[0] <= 0.6 and dense[1] >= 0.85,
-		"densest strip %.2f at 0.42 high, %.2f at 0.61" % [dense[0], dense[1]])
+	var code := LookShadowPatches.shader().code
+	var fade := RegEx.create_from_string("const float THROWN_FADE = ([0-9.]+);").search(code)
+	var from := RegEx.create_from_string("const float THROWN_FADE_FROM = ([0-9.]+);").search(code)
+	var used := code.contains("a *= 1.0 - THROWN_FADE * smoothstep(THROWN_FADE_FROM, 1.0, UV.x);")
+	var amount := fade.get_string(1).to_float() if fade != null else 0.0
+	var start := from.get_string(1).to_float() if from != null else 1.0
+	check.call("a thrown strip is dense at its caster under a low sun and the heist's dusk sun, and fades along"
+		+ " its length to under a third at its far cap",
+		dense[0] >= 0.85 and dense[1] >= 0.85 and used and amount >= 0.7 and start > 0.0 and start <= 0.5,
+		"densest strip %.2f at 0.42 high, %.2f at 0.61; fade %.2f from %.2f of its length, in the shader %s"
+			% [dense[0], dense[1], amount, start, used])
 
 
 ## Only dusk's sun is read as warm. The renderer hands a light's colour to the
