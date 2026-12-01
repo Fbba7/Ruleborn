@@ -134,6 +134,12 @@ with a tint mask wins.
   are within budget.
 - Request WM1-R2 (answered in cycle 228): the lead adds that line to
   `tools/check_all.sh` at the merge.
+- **`run.gd` stands at gdlint's 1000-line limit** on main. So the branch
+  changes one line of it, not adds one: `KitTests.new(check).run()`
+  becomes `await WorldModelTests.new(self, check).run()`, and
+  `WorldModelTests.run()` runs the kit's tests first (as `fix_tests.gd`
+  groups several). Request WM1-R3 to the lead: default, the lead keeps it
+  so; or it splits `run.gd` when another task needs a line.
 
 **Asks.**
 

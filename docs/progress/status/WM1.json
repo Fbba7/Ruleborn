@@ -9,16 +9,16 @@
   "task_state": "in_progress",
   "claimed_at": "2026-12-01T02:25:00Z",
   "lease_until": "2026-12-01T12:00:00Z",
-  "updated_at": "2026-12-01T07:04:25Z",
-  "expected_next_update_by": "2026-12-01T07:49:25Z",
+  "updated_at": "2026-12-01T07:11:00Z",
+  "expected_next_update_by": "2026-12-01T07:56:00Z",
   "long_run": {
-    "what": "bash tools/run_checks.sh on ff3c9b14 (main merged in, owners diff clean)",
-    "started_at": "2026-12-01T07:04:25Z",
-    "log": "/tmp/check-ff3c9b148ccc7dfb3320349eb8b0d3d47f7fcbff.log"
+    "what": "bash tools/run_checks.sh on 1e636664 (main dbc2f967 in, owners diff clean; ff3c9b14 failed only run.gd 1001 lines)",
+    "started_at": "2026-12-01T07:10:20Z",
+    "log": "/tmp/check-1e636664d0a6bdf500a08e00662c3856e5f8e07a.log"
   },
   "progress_marker": {
     "last_green_sha": null,
-    "next_step": "pre-check running on ff3c9b14 (main dbc2f967 merged in; owners diff: every changed path inside the task's files); then record, ready_sha and task_state ready"
+    "next_step": "pre-check running on 1e636664; then record, ready_sha and task_state ready"
   },
   "precheck": null,
   "gate_request": null,
@@ -48,6 +48,12 @@
       "to": "lead",
       "ask": "add `node --test tools/art/world/test/export_world.test.mjs` to tools/check_all.sh beside the ui_bake test (about 15 s; needs tools/art/node_modules, i.e. `npm ci` in tools/art, and python3 with PIL)",
       "default": "the lead adds the line at merge; until then I run the test in my own pre-check and record its output in the handoff"
+    },
+    {
+      "id": "WM1-R3",
+      "to": "lead",
+      "ask": "client/tests/run.gd is at gdlint's 1000-line limit on main, so the branch swaps KitTests' line for WorldModelTests' line and WorldModelTests.run() runs KitTests first",
+      "default": "the lead keeps it so; or splits run.gd when another task needs a line"
     }
   ],
   "answers": [],
