@@ -43,7 +43,7 @@ func run() -> void:
 ## for a figure's shadow; the split modes keep the near shadows sharp.
 func _mode(view: WorldView) -> void:
 	var mode := view.sun.directional_shadow_mode
-	check.call("the sun casts shadows in split mode, sharp enough near the camera over the long reach (not one orthogonal map)",
+	check.call("the sun casts split shadows, sharp near the camera over the long reach (not one orthogonal map)",
 		view.sun.shadow_enabled and mode != DirectionalLight3D.SHADOW_ORTHOGONAL, "mode %d" % mode)
 
 

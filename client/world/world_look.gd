@@ -13,6 +13,17 @@ extends RefCounted
 ## and no fireflies or pools of light beyond the realm's signature.
 enum Detail { FULL, LIGHT }
 
+## The soft dark patch where each thing meets the ground (§ the bar's
+## "grounding": a soft dark patch under every object). One MultiMesh of soft
+## violet discs mixed over the ground, so one draw call however many:
+## under the island's standing scatter, and under every tile where the
+## view's buildings, trees and props stand on the ground.
+const PATCH_NAME := "Patches"
+const PATCH_TINT := Color(0.09, 0.07, 0.18, 0.55)
+const GROUND_PIECES := ["Meadow"]
+const ISLAND_PIECES := ["Cliffs", "Roots", "Vines", "Scatter", "Falls", "Pools", "PoolStones", "Islets", "Clouds",
+	"Mists"]
+
 static var _sky: Shader = load("res://world/sky.gdshader")
 static var _toon: Shader = load("res://world/toon.gdshader")
 static var _ground: Shader = load("res://world/look_ground.gdshader")
@@ -25,6 +36,7 @@ static var _bird: Shader = load("res://world/look_bird.gdshader")
 static var _streak: Shader = load("res://world/look_streak.gdshader")
 static var _vignette: Shader = load("res://world/look_vignette.gdshader")
 static var _spark: Shader = load("res://world/look_spark.gdshader")
+static var _patch: Shader = _patch_shader()
 
 var environment: Environment
 var sun: DirectionalLight3D
@@ -476,18 +488,6 @@ static func _quad() -> ArrayMesh:
 	return m.mesh()
 
 
-## The soft dark patch where each thing meets the ground (§ the bar's
-## "grounding": a soft dark patch under every object). One MultiMesh of soft
-## violet discs mixed over the ground, so one draw call however many:
-## under the island's standing scatter, and under every tile where the
-## view's buildings, trees and props stand on the ground.
-const PATCH_NAME := "Patches"
-const PATCH_TINT := Color(0.09, 0.07, 0.18, 0.55)
-const _GROUND_PIECES := ["Meadow"]
-const _ISLAND_PIECES := ["Cliffs", "Roots", "Vines", "Scatter", "Falls", "Pools", "PoolStones", "Islets", "Clouds",
-	"Mists"]
-
-
 func _keep_standing(part: Array) -> void:
 	var tag: Variant = part[5] if part.size() > 5 else null
 	if tag != null and not (tag is String and tag == "twinkle"):
@@ -560,7 +560,7 @@ static func tile_patches(statics: Node3D) -> Array[Vector4]:
 	var high := {}
 	for node: Node in statics.get_children():
 		var mi := node as MeshInstance3D
-		if mi == null or mi.mesh == null or not mi.visible or str(mi.name) in _ISLAND_PIECES:
+		if mi == null or mi.mesh == null or not mi.visible or str(mi.name) in ISLAND_PIECES:
 			continue
 		var kind := _kind_of(mi)
 		if kind == "":
@@ -587,7 +587,7 @@ static func tile_patches(statics: Node3D) -> Array[Vector4]:
 ## "ground" for what the patches lie on, "stand" for what they lie under,
 ## "" for neither (water, see-through pieces, the island's own pieces).
 static func _kind_of(mi: MeshInstance3D) -> String:
-	if str(mi.name) in _GROUND_PIECES:
+	if str(mi.name) in GROUND_PIECES:
 		return "ground"
 	var m := mi.material_override as ShaderMaterial
 	if m == null or m.shader == null:
@@ -598,9 +598,6 @@ static func _kind_of(mi: MeshInstance3D) -> String:
 	if path.contains("toon") and not path.contains("clear"):
 		return "stand"
 	return ""
-
-
-static var _patch: Shader = _patch_shader()
 
 
 static func _patch_shader() -> Shader:
