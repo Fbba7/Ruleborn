@@ -33,6 +33,10 @@ const POINT := 0.7
 ## How long a change of state swells the chip, and by how much.
 const STATE_POP := 0.3
 const SWELL := 0.22
+## The marker's size, in shares of a metre on screen, and its least size in
+## pixels at play zoom.
+const MARK := 0.7
+const MARK_MIN := 38.0
 
 ## Each guard's last state and when it changed: index -> {state, t}.
 var _seen_state := {}
@@ -119,7 +123,10 @@ func _draw_guards(replay: RulebornReplay, m: float, calm: bool) -> void:
 		var at := _on_screen(node.position + Vector3(0, float(node.get_meta("head", 1.2)) + 0.25, 0))
 		if at == OFF:
 			continue
-		var s := clampf(m * 0.52, 28.0, 72.0)
+		# Big enough that the meter's three steps read at play size; lifted by
+		# the swell of the chip past FxAnchors' size so it still clears the head.
+		var s := clampf(m * MARK, MARK_MIN, 80.0)
+		at.y -= (s - clampf(m * 0.52, 28.0, 72.0)) * RING_OUT
 		if g["down"]:
 			_seen_state.erase(i)
 			_stars(at, s, calm)
