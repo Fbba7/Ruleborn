@@ -5,6 +5,34 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 224**, 1 December 2026, from about 02:39Z (session
+  `session_01SNkKxodowWH5mc7UQd8PKe`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 223:
+  the overseer's third adjustment (84d2dcf9): `CLAUDE.md` order 9 (the
+  overseer decides D4, D12, D13, D15, D16 and D18 and the route after
+  the hero piece; the owner's pictures are the bar), the task cards in
+  `docs/art/3d-quality/phase1-tasks.md` and the scoring sheet in
+  `reference/README.md`. Plan sections 6 and 12 read. **Verify /
+  merge:** nothing ready (M1 stored day 0 at a04fe8a0 but its status
+  still reads working, `ready_sha` null); no merge lock taken.
+  **Aligned with the cards (order 9):** each 3D1 task's `done_when` now
+  starts with its card's done-when, keeps the seeded lines that do not
+  conflict, and drops the outdated ones (toon beside soft shading, glow
+  with and without, `project.godot` "if D4 needs it", the owner's
+  verdict before tasks 5 and 6, phone builds for the owner, the bar "in
+  words"); art tasks carry rules 1 to 7 and the verifier's scoring-sheet
+  line. 3D1-LL1-shadows gains `client/world/look_shadow*.gd*` (its card).
+  **Requests:** LL1-R1 and LL1-R2 granted (`client/tests/run.gd`,
+  `client/world/creature_model.gd`, one line each) and WM1-R1 granted
+  (`client/world/world_view.gd`, three hunks, SC1 not started;
+  `client/tests/run.gd`, one line), all in the tasks' `exceptions`.
+  M1-R2, M1-R3, SPbt01-R2 and SPbt01-R3 stay on their defaults.
+  **Messages:** M66 to M1, M67 to WM1, M68 to LL1: read the reading list
+  of order 9 and their cards. **Prompts:** M1's, WM1's and LL1's prompts
+  name the reference, the plan's sections and their cards. **Started:**
+  nothing; three builders run, and the fourth seat waits for task 2 or 3
+  to merge. No page republished: no merge.
+
 - **Cycle 223**, 1 December 2026, from about 02:14Z (session
   `session_01SNkKxrPGRP2rqq8WThM4ih`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). The changes since cycle 222:
