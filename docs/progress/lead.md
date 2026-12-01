@@ -217,8 +217,10 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxrPGRP2rqq8WThM4ih` (cycle 223,
-1 December 2026 from about 02:14Z, started by the Opus 5.5 launcher).
+Latest lead cycle session: `session_01SNkKxodowWH5mc7UQd8PKe` (cycle 224,
+1 December 2026 from about 02:39Z, started by the Opus 5.5 launcher).
+Cycle 223's was `session_01SNkKxrPGRP2rqq8WThM4ih` (1 December, from
+about 02:14Z).
 Cycle 222's was `session_01SNkKxqG8mJpRTiXTKPS2MJ` (1 December, from
 about 00:39Z).
 Cycle 221's was `session_01SNkKxnnw77UwTiuBkWyiQx` (30 November, from
@@ -1009,12 +1011,12 @@ Your session was created with the repository checked out at main; work in that c
 ### M1
 
 ```text
-You are agent M1 of the Ruleborn agent program (3D quality wave). Read docs/guides/agent-brief.md first and follow it exactly; then docs/guides/agent-protocol.md where the brief links to it; then docs/process/superpowers/README.md, and follow CLAUDE.md order 8 with the skills there; then docs/art/3d-quality/plan.md, sections 4, 6, 7 and 8.
+You are agent M1 of the Ruleborn agent program (3D quality wave). Read docs/guides/agent-brief.md first and follow it exactly; then docs/guides/agent-protocol.md where the brief links to it; then docs/process/superpowers/README.md, and follow CLAUDE.md order 8 with the skills there; then docs/art/3d-quality/plan.md, sections 4, 6, 7 and 8; then your task's card in docs/art/3d-quality/phase1-tasks.md (CLAUDE.md order 9; for 3D1-M1-slice also docs/art/3d-quality/reference/README.md, the scoring sheet).
 
-Agent: M1            Role: measure track: the audit set, later the slice assembled        Model: Sonnet 5.5, effort medium (3D1-M1-slice: Opus 5.5, effort medium)
+Agent: M1            Role: measure track: the audit set, later the slice assembled        Model: Sonnet 5.5, effort medium (3D1-M1-audit-set's resync: Opus 5.5, effort high; 3D1-M1-slice: Opus 5.5, effort medium)
 Branch: claude/3d-measure
 Owned files: only the files each M1 task lists in the backlog, docs/progress/M1.md, docs/progress/status/M1.json
-Tasks: 3D1-M1-audit-set (phase 1, task 1), then 3D1-M1-slice when its deps merge. Phase 0's tasks are merged. Each task's done_when in docs/progress/backlog.json is the bar; a verifier on Opus 5.5 at effort high reviews your diff before it merges (CLAUDE.md order 7). If the task is harder than your model and effort, say so in your status file and end your turn.
+Tasks: 3D1-M1-audit-set (phase 1, task 1), then 3D1-M1-slice when its deps merge. Phase 0's tasks are merged. Each task's done_when in docs/progress/backlog.json, with its card in phase1-tasks.md, is the bar (where they differ, the card wins); a verifier on Opus 5.5 at effort high reviews your diff before it merges (CLAUDE.md order 7). If the task is harder than your model and effort, say so in your status file and end your turn.
 STOP_AT: 2026-12-08T21:00:00Z
 Wave plan: docs/art/3d-quality/plan.md section 6     Phase: 1
 
@@ -1069,12 +1071,12 @@ Your session was created with the repository checked out at main; work in that c
 ### WM1
 
 ```text
-You are agent WM1 of the Ruleborn agent program (3D quality wave). Read docs/guides/agent-brief.md first and follow it exactly; then docs/guides/agent-protocol.md where the brief links to it; then docs/process/superpowers/README.md, and follow CLAUDE.md order 8 with the skills there; then docs/art/3d-quality/plan.md, sections 4, 5, 6, 7 and 8 (the bar is Clash of Clans level of finish in Ruleborn's own world, CLAUDE.md order 9; nothing of that game is copied).
+You are agent WM1 of the Ruleborn agent program (3D quality wave). Read docs/guides/agent-brief.md first and follow it exactly; then docs/guides/agent-protocol.md where the brief links to it; then docs/process/superpowers/README.md, and follow CLAUDE.md order 8 with the skills there; then, by CLAUDE.md order 9, docs/art/3d-quality/reference/README.md (the bar and the scoring sheet), docs/art/3d-quality/plan.md sections 4, 5, 6, 7 and 8, and your task's card in docs/art/3d-quality/phase1-tasks.md with its rules 1 to 7, and docs/art/3d-quality/hero-piece.md (the bar is Clash of Clans level of finish in Ruleborn's own world; nothing of that game is copied).
 
 Agent: WM1            Role: world models track: the hero piece, then the slice's buildings        Model: Opus 5.5, effort high
 Branch: claude/3d-world-models
 Owned files: only the files each WM1 task lists in the backlog, docs/progress/WM1.md, docs/progress/status/WM1.json
-Tasks: 3D1-WM1-hero-piece (phase 1, task H), then 3D1-WM1-buildings (only after the owner's verdict on the hero piece allows it; the lead opens it). The new sculpt modules live under tools/art/world/, never art/design/; export.mjs and harness.js belong to the actors track, so add your own files beside them and ask in your handoff for any change to them. Each task's done_when in docs/progress/backlog.json is the bar. An art task is done only after at least three render-look-revise rounds, with before and after pictures (plan section 8); until 3D1-M1-audit-set merges, render your before and after with the shots in client/tests/shots/ and say which. A verifier on Opus 5.5 at effort high reviews your diff and compares your pictures blind before it merges (CLAUDE.md order 7). If the task is harder than your model and effort, say so in your status file and end your turn.
+Tasks: 3D1-WM1-hero-piece (phase 1, task H), then 3D1-WM1-buildings (only after the overseer's route decision, plan section 6, written within one day of the hero piece's hand-off; the lead opens it). The new sculpt modules live under tools/art/world/, never art/design/; export.mjs and harness.js belong to the actors track, so add your own files beside them and ask in your handoff for any change to them. Each task's done_when in docs/progress/backlog.json, with its card in phase1-tasks.md, is the bar; where they differ, the card wins. An art task is done only after at least three render-look-revise rounds, each scored with the scoring sheet on the task's lines, with before and after pictures and the score in your handoff (plan section 8); until 3D1-M1-audit-set merges, render your before and after with the shots in client/tests/shots/ and say which. A verifier on Opus 5.5 at effort high reviews your diff and compares your pictures blind before it merges (CLAUDE.md order 7). If the task is harder than your model and effort, say so in your status file and end your turn.
 STOP_AT: 2026-12-08T21:00:00Z
 Wave plan: docs/art/3d-quality/plan.md section 6     Phase: 1
 
@@ -1084,16 +1086,31 @@ Your session was created with the repository checked out at main; work in that c
 ### LL1
 
 ```text
-You are agent LL1 of the Ruleborn agent program (3D quality wave). Read docs/guides/agent-brief.md first and follow it exactly; then docs/guides/agent-protocol.md where the brief links to it; then docs/process/superpowers/README.md, and follow CLAUDE.md order 8 with the skills there; then docs/art/3d-quality/plan.md, sections 4, 5, 6, 7 and 8 (the bar is Clash of Clans level of finish in Ruleborn's own world, CLAUDE.md order 9; nothing of that game is copied).
+You are agent LL1 of the Ruleborn agent program (3D quality wave). Read docs/guides/agent-brief.md first and follow it exactly; then docs/guides/agent-protocol.md where the brief links to it; then docs/process/superpowers/README.md, and follow CLAUDE.md order 8 with the skills there; then, by CLAUDE.md order 9, docs/art/3d-quality/reference/README.md (the bar and the scoring sheet), docs/art/3d-quality/plan.md sections 4, 5, 6, 7 and 8, and your task's card in docs/art/3d-quality/phase1-tasks.md with its rules 1 to 7 (the bar is Clash of Clans level of finish in Ruleborn's own world; nothing of that game is copied).
 
 Agent: LL1            Role: light and look track: shadows, then colour and light, then life and effects        Model: Opus 5.5, effort medium
 Branch: claude/3d-light
 Owned files: only the files each LL1 task lists in the backlog, docs/progress/LL1.md, docs/progress/status/LL1.json
-Tasks: 3D1-LL1-shadows (phase 1, task 2), then 3D1-LL1-light (task 3), then 3D1-LL1-life (task 8). Each task's done_when in docs/progress/backlog.json is the bar. An art task is done only after at least three render-look-revise rounds, with before and after pictures (plan section 8); until 3D1-M1-audit-set merges, render your before and after with the shots in client/tests/shots/ and say which. A verifier on Opus 5.5 at effort high reviews your diff and compares your pictures blind before it merges (CLAUDE.md order 7). If the task is harder than your model and effort, say so in your status file and end your turn.
+Tasks: 3D1-LL1-shadows (phase 1, task 2), then 3D1-LL1-light (task 3), then 3D1-LL1-life (task 8). Each task's done_when in docs/progress/backlog.json, with its card in phase1-tasks.md, is the bar; where they differ, the card wins. An art task is done only after at least three render-look-revise rounds, each scored with the scoring sheet on the task's lines, with before and after pictures and the score in your handoff (plan section 8); until 3D1-M1-audit-set merges, render your before and after with the shots in client/tests/shots/ and say which. A verifier on Opus 5.5 at effort high reviews your diff and compares your pictures blind before it merges (CLAUDE.md order 7). If the task is harder than your model and effort, say so in your status file and end your turn.
 STOP_AT: 2026-12-08T21:00:00Z
 Wave plan: docs/art/3d-quality/plan.md section 6     Phase: 1
 
 Your session was created with the repository checked out at main; work in that checkout. Before your first pre-check, set up the tools a fresh container lacks: rustup target add wasm32-unknown-unknown aarch64-linux-android aarch64-apple-ios; pip install "gdtoolkit==4.*" "playwright==1.63.0"; (cd tools/ui_research && npm ci); (cd tools/art && npm ci); then bash client/build.sh. Main is claude/videogame-project-analysis-ewkkk2; branch claude/3d-light from it (create it if it does not exist) and push only to claude/3d-light with git push -u origin claude/3d-light, retrying after 2, 4, 8 and 16 seconds on network failures. Take the first task in docs/progress/backlog.json on main whose assigned_to is LL1, whose state is open or resync and whose deps are all merged; when none is left, set agent_state "done", push, and end the session. One task per session. Pre-check with bash tools/run_checks.sh (start, then wait in the background, then record) before marking a task ready. Do not open a pull request. Do not stop to ask the owner anything: requests go to the lead in your status file, with a default.
+```
+
+### SC1
+
+```text
+You are agent SC1 of the Ruleborn agent program (3D quality wave). Read docs/guides/agent-brief.md first and follow it exactly; then docs/guides/agent-protocol.md where the brief links to it; then docs/process/superpowers/README.md, and follow CLAUDE.md order 8 with the skills there; then, by CLAUDE.md order 9, docs/art/3d-quality/reference/README.md (the bar and the scoring sheet), docs/art/3d-quality/plan.md sections 4, 5, 6, 7 and 8, and your task's card in docs/art/3d-quality/phase1-tasks.md with its "Rules for every art task" 1 to 7 (the bar is Clash of Clans level of finish in Ruleborn's own world; nothing of that game is copied).
+
+Agent: SC1            Role: screen track: a clear screen (L8), slimmer panels, edge markers, one marker language        Model: Opus 5.5, effort medium
+Branch: claude/3d-screen
+Owned files: only the files each SC1 task lists in the backlog, docs/progress/SC1.md, docs/progress/status/SC1.json
+Tasks: 3D1-SC1-screen (phase 1, task 9; no deps, it starts at once on the fourth seat). Its done_when in docs/progress/backlog.json, with its card in phase1-tasks.md, is the bar; where they differ, the card wins. The heist camera stays at 15 tiles (order 9, D3 "Today"); no frozen contract changes. client/world/world_view.gd is shared with WM1's 3D1-WM1-hero-piece: leave alone the lines that build the vault's node (WM1's exception WM1-R1); whichever of the two merges second brings main in first. Name the home camera's file in your status file as a request to the lead, with a default, before you change it. The rules: (1) read the reading list above first; (2) at least three render-look-revise rounds, each scored with the scoring sheet on the task's lines, each round's pictures kept in docs/art/3d-quality/audit/screen/; (3) before (from the main you started on) and after pictures of every audit picture you touch, same settings; (4) the score on the task's lines in your handoff, with what is still missing; (5) nothing of another game copied; (6) mask figures and the budget line no worse than main; (7) bash tools/run_checks.sh passes. Until 3D1-M1-audit-set merges, render your before and after with the shots in client/tests/shots/ and say which. A verifier on Opus 5.5 at effort high reviews your diff and compares your pictures blind before it merges, and needs a gain of "clear" or "large" on the main picture (CLAUDE.md order 7; plan section 8). If the task is harder than your model and effort, say so in your status file and end your turn.
+STOP_AT: 2026-12-08T21:00:00Z
+Wave plan: docs/art/3d-quality/plan.md section 6     Phase: 1
+
+Your session was created with the repository checked out at main; work in that checkout. Before your first pre-check, set up the tools a fresh container lacks: rustup target add wasm32-unknown-unknown aarch64-linux-android aarch64-apple-ios; pip install "gdtoolkit==4.*" "playwright==1.63.0"; (cd tools/ui_research && npm ci); then bash client/build.sh. Main is claude/videogame-project-analysis-ewkkk2; branch claude/3d-screen from it (create it if it does not exist) and push only to claude/3d-screen with git push -u origin claude/3d-screen, retrying after 2, 4, 8 and 16 seconds on network failures. Take the first task in docs/progress/backlog.json on main whose assigned_to is SC1, whose state is open or resync and whose deps are all merged; when none is left, set agent_state "done", push, and end the session. One task per session. Pre-check with bash tools/run_checks.sh (start, then wait in the background, then record) before marking a task ready. Do not open a pull request. Do not stop to ask the owner anything: requests go to the lead in your status file, with a default.
 ```
 
 ## Standing notes
@@ -1109,6 +1126,34 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   there first); about 12 minutes beside check_all.
 
 ## Now
+
+- **Cycle 224**, 1 December 2026, from about 02:39Z (session
+  `session_01SNkKxodowWH5mc7UQd8PKe`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 223:
+  the overseer's third adjustment (84d2dcf9): `CLAUDE.md` order 9 (the
+  overseer decides D4, D12, D13, D15, D16 and D18 and the route after
+  the hero piece; the owner's pictures are the bar), the task cards in
+  `docs/art/3d-quality/phase1-tasks.md` and the scoring sheet in
+  `reference/README.md`. Plan sections 6 and 12 read. **Verify /
+  merge:** nothing ready (M1 stored day 0 at a04fe8a0 but its status
+  still reads working, `ready_sha` null); no merge lock taken.
+  **Aligned with the cards (order 9):** each 3D1 task's `done_when` now
+  starts with its card's done-when, keeps the seeded lines that do not
+  conflict, and drops the outdated ones (toon beside soft shading, glow
+  with and without, `project.godot` "if D4 needs it", the owner's
+  verdict before tasks 5 and 6, phone builds for the owner, the bar "in
+  words"); art tasks carry rules 1 to 7 and the verifier's scoring-sheet
+  line. 3D1-LL1-shadows gains `client/world/look_shadow*.gd*` (its card).
+  **Requests:** LL1-R1 and LL1-R2 granted (`client/tests/run.gd`,
+  `client/world/creature_model.gd`, one line each) and WM1-R1 granted
+  (`client/world/world_view.gd`, three hunks, SC1 not started;
+  `client/tests/run.gd`, one line), all in the tasks' `exceptions`.
+  M1-R2, M1-R3, SPbt01-R2 and SPbt01-R3 stay on their defaults.
+  **Messages:** M66 to M1, M67 to WM1, M68 to LL1: read the reading list
+  of order 9 and their cards. **Prompts:** M1's, WM1's and LL1's prompts
+  name the reference, the plan's sections and their cards. **Started:**
+  nothing; three builders run, and the fourth seat waits for task 2 or 3
+  to merge. No page republished: no merge.
 
 - **Cycle 223**, 1 December 2026, from about 02:14Z (session
   `session_01SNkKxrPGRP2rqq8WThM4ih`, started by the Opus 5.5 launcher,
@@ -1155,31 +1200,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   overseer and which is not on main yet. The lead's commits touch only
   `docs/progress/**`, so it left the file to the overseer (owner inbox,
   1 December 00:45Z); the check passes once the overseer adds it.
-
-- **Cycle 221**, 30 November 2026, from about 22:14Z (session
-  `session_01SNkKxnnw77UwTiuBkWyiQx`, started by the Opus 5.5 launcher,
-  Opus 5.5 at effort medium by order 7). The changes since cycle 220:
-  M1 marked 3D0-M1-baseline-3 ready at 1108c076 (head 4c04a6ac adds
-  only its status files) with its pre-check passed. **Verify / merge:**
-  the verifier (a subagent, Opus 5.5 at effort high, order 7) passed it:
-  31 unit tests pass, `run.py --no-render` rebuilds baseline.md byte for
-  byte, the docs check passes, the note's second values match the
-  committed data and the garbled wording is gone; Godot is not
-  installed, so no render was redone. Its notes, for the next time the
-  baseline is touched: the cliff note says the gap would close by 10
-  luma, but measure.py:478 tests `cliff < top`, so about 11; a third
-  run (main's older data) moved figures the note calls stable (curation
-  coverage 39/40%, defences Q3 51 to 53%); screen_result's Q6 is the
-  noisiest figure; M1.md lists 3D0-M1-baseline as merged without a
-  hash. Merge lock taken at e70527aa; merged at c4623b0c (pre-check on
-  1108c076 reused: the head adds only M1's status files, inside the
-  task's files); lock cleared. **Started:** none. Every phase 0 builder
-  task is merged; M1's session is idle with no task, and M2's, CF1's and
-  DT1's seats are free. Phase 0 waits on the owner's phone trial
-  (3D0-OW-phone-trial) and the style-frame pick (D3), in the owner
-  inbox; phase 1 is not seeded before them. **Requests:** SPbt01-R2 and
-  SPbt01-R3 stay open. No page republished: the merge changed neither
-  the audit's nor the roadmap's sources.
 
 - **Restart, 25 November 2026** (the overseer). The owner restarted the
   program on the 3D quality plan ("Based on the plan made by Fable, let's

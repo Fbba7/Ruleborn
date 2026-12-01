@@ -9,11 +9,31 @@ On 1 December 2026 the owner looked at the style frames and raised the bar, in t
 
 - "The plan is not about matching the design quality is about doing way better. Closer to clash of clans level in the 3D part" (on reading the first revision).
 
-This document is the plan as revised that day by the overseer, three times, under `CLAUDE.md` order 9. The lead follows it. The owner audits its results once a day in [`owner-audit.md`](owner-audit.md), and the plan changes with what the owner says.
+This document is the plan as revised that day by the overseer, four times, under `CLAUDE.md` order 9. The lead follows it. The owner audits its results once a day in [`owner-audit.md`](owner-audit.md), and the plan changes with what the owner says.
 
 Hours, targets and dates are estimates and proposals, and are marked as such. The measurements were made on this branch (`0304219a` and `7223743a` for the stills of 25 November; phase 0's baseline in [`baseline.md`](baseline.md)).
 
 ## What changed in this revision
+
+### Fourth adjustment, 1 December 2026: the gaps closed, and how the plan reaches the agents
+
+The owner asked, in the chat of the overseer session: "Are there any gaps in the plan, if there are fix them and then make sure the plan reaches the agents when needed". The overseer read the plan against its task cards and against the cards the lead seeded, and found eleven gaps. Each is fixed in the text below and in [`phase1-tasks.md`](phase1-tasks.md).
+
+| # | The gap | The fix |
+|---|---|---|
+| 1 | The plan named one check command and the cards another | One command: `bash tools/run_checks.sh`, which runs every check on a clean copy of the commit (section 8) |
+| 2 | Phase 1's exit asked for work that no phase 1 task does: a building's four levels, blended turns, pile-ups | The exit is scoped to what the slice shows. Pile-ups (Q4) get owners: tasks 7 and 9 (section 6) |
+| 3 | Framing the island at home, and the replay and result screens, had no task | Home framing joins task 9. Replay and result show the heist's own world; task 10 checks each in a picture (section 5) |
+| 4 | Task 10 had to simplify the far figures, in files it does not hold | That work moves to task 7, with 2 of task 10's hours: 16 and 4. Phase 1 stays at 150 |
+| 5 | "Buildings that work" was in the plan and not in the life card | Task 8 adds smoke, flames and lit windows. Moving parts come with the sculpted models |
+| 6 | Every task waited on one seat (light and look), and a fourth seat stood empty | Task 9 starts at once. The lead reviews and merges tasks 2 and 3 before anything else (section 6) |
+| 7 | Three pairs of tracks listed the same files | One holder for each file (section 7) |
+| 8 | The phone trial: how many builds, and who names them | One trial, two runs: main once task 2 has merged, and the slice. Each is named under "Owner steps" in `docs/progress/requests.md` (phase 0) |
+| 9 | The verifier's result had no place, and nothing told the overseer of a hand-off | [`audit/verdicts.md`](audit/verdicts.md), and an entry under "Overseer" in `docs/progress/requests.md` (sections 7 and 8) |
+| 10 | Later phases had no task cards and no date for them | Each phase's cards have a trigger. The lead opens no later-phase task without its card (section 7) |
+| 11 | The lead and the running builders had not been told | Request OV-R2 in `docs/progress/requests.md`, and `CLAUDE.md` order 9 |
+
+Where the fourth adjustment differs from the text below it, the fourth adjustment wins.
 
 ### Third adjustment, 1 December 2026: the overseer decides, and the owner's pictures
 
@@ -383,8 +403,8 @@ This is the largest change of the second revision (D14).
 
 | Screen | Today | What changes | Phase |
 |---|---|---|---|
-| Heist, replay and result (the slice's realm) | Flat, sparse, no shadows, faint figures, large panels | Every layer L1 to L8 | 1 |
-| The same realm at home | A few buildings on a disc, empty sky | L1 to L4 and L7, and the island framed to fill the space | 1 |
+| Heist, replay and result (the slice's realm) | Flat, sparse, no shadows, faint figures, large panels | Every layer L1 to L8. Replay and result show the heist's own world, so they take the layers with no task of their own; task 10 checks each in a picture | 1 |
+| The same realm at home | A few buildings on a disc, empty sky | L1 to L4 and L7, and the island framed to fill the space (task 9) | 1 |
 | The other five realms: heist and home | The same faults in each palette | The slice's finish, realm by realm; every building kind and level sculpted | 2 |
 | Heist, all realms | One cone, a state name, a hint line | Stealth and orders (L9) | 3 |
 | Builder, curation, defences, planner, scout, observatory, landing, laws | Large panels, a small island | The finished realms, framed to fill the space | 4 |
@@ -399,7 +419,7 @@ A phase's building tasks start when the phase before has met its exit, with two 
 
 Done: the mask tool ([`mask.md`](mask.md)), the baseline ([`baseline.md`](baseline.md)), the find-it test ([`find-it.md`](find-it.md)), the data spec ([`data-spec.md`](data-spec.md)), the style frames ([`style-frames.md`](style-frames.md)), and the owner's pick ("Today").
 
-Open: **the owner's phone trial** (3D0-OW-phone-trial). It measures how much the phone can carry. The renderer is decided (D4: today's), so the lead names **one** build for it when phase 1's shadow task has merged, and one more at the end of the slice. The owner reports frame rate and heat. If the phone does not hold the frame rate, the overseer lowers the budgets of L3 from those numbers.
+Open: **the owner's phone trial** (3D0-OW-phone-trial). It measures how much the phone can carry. The renderer is decided (D4: today's), so the trial has two runs. The lead names main's commit for the first run when phase 1's shadow task has merged; task 10 names the slice for the second. Each is named under "Owner steps" in `docs/progress/requests.md`, with the steps to put the build on the phone. The owner reports frame rate and heat. The first run closes phase 0; the second is F13. If the phone does not hold the frame rate, the overseer lowers the budgets of L3 from those numbers.
 
 **Exit:** the phone trial is done.
 
@@ -407,7 +427,7 @@ Open: **the owner's phone trial** (3D0-OW-phone-trial). It measures how much the
 
 One realm, the one the heist shots use, brought to the full bar in two views: its heist at today's camera, and the same realm at home. The replay and result screens share the heist's view and follow it.
 
-**First tasks, in order.** The lead seeded them in its cycle 223, under its own task names. [`phase1-tasks.md`](phase1-tasks.md) writes this table out as task cards under those names, with their scoring lines and their done-when. Where a seeded card differs, the card in `phase1-tasks.md` wins. Task H starts at once and runs beside tasks 1 to 3, in its own files. Tasks 2 and 3 come before the rest because they lift every later picture. From task 4 on, up to four run at once, each in its own files.
+**First tasks, in order.** The lead seeded them in its cycle 223, under its own task names. [`phase1-tasks.md`](phase1-tasks.md) writes this table out as task cards under those names, with their scoring lines and their done-when. Where a seeded card differs, the card in `phase1-tasks.md` wins. Task H starts at once and runs beside tasks 1 to 3, in its own files. Task 9 also starts at once, on the fourth seat: it shares one file with task H (`world_view.gd`, where task H changes only the lines that build the vault's node, and task 9 leaves those lines alone), and its gain (more world, less panel) does not wait for the light. Tasks 2 and 3 come before the rest because they lift every later picture. Every other task waits on them, so the lead reviews and merges them before anything else in a cycle. From task 4 on, up to four run at once, each in its own files.
 
 | # | Task | What the owner will see | Hours (estimate) | Tier (order 7; the lead decides) |
 |---|---|---|---|---|
@@ -418,10 +438,10 @@ One realm, the one the heist shots use, brought to the full bar in two views: it
 | 4 | **Ground with form** (L2) | Paths, a plaza, banks, a shore, painted ground, every object sitting in the ground, quiet play tiles | 18 | Opus 5.5 medium |
 | 5 | **Buildings to the bar** (L3): the slice's other building kinds, sculpted by the route the hero piece proved | Buildings that look made, each material told at a glance | 26 | Opus 5.5 high (it spans `tools/` and `client/`) |
 | 6 | **Props and composition** (L4): the slice's props, trees and rocks sculpted; the realm composed; its edge dressed | A village, not a lawn | 16 | Opus 5.5 medium |
-| 7 | **Characters in the scene** (L5), and the sneak clip for the slice's cast (L6) | Figures that stand out, stand on the ground and sneak | 14 | Opus 5.5 high (it spans `tools/` and `client/`) |
-| 8 | **Life and effects** (L7) | Wind, water, smoke, cloud shadows, buildings that work; an effect for each event | 16 | Opus 5.5 medium |
-| 9 | **A clear screen** (L8): slimmer panels, edge markers, the marker rules; text at 200% and high contrast re-checked | More world, less panel | 10 | Opus 5.5 medium |
-| 10 | **The slice, assembled.** The budget made to hold (a simpler figure at distance, outlines only where they read), the board of before and after with each layer's score on the scoring sheet, the phone build | The whole slice, before and after, on a phone | 6 | Opus 5.5 medium |
+| 7 | **Characters in the scene** (L5), and the sneak clip for the slice's cast (L6); a simpler figure at distance, so the budget holds; heads kept clear of each other (Q4) | Figures that stand out, stand on the ground and sneak | 16 | Opus 5.5 high (it spans `tools/` and `client/`) |
+| 8 | **Life and effects** (L7) | Wind, water, smoke, cloud shadows; smoke, flames and lit windows on the buildings; an effect for each event | 16 | Opus 5.5 medium |
+| 9 | **A clear screen** (L8): slimmer panels, edge markers, the marker rules, markers kept clear of each other (Q4); the island framed to fill the space at home; text at 200% and high contrast re-checked | More world, less panel | 10 | Opus 5.5 medium |
+| 10 | **The slice, assembled.** The budget measured (a layer that runs over goes back to its own track), replay and result checked in a picture, the board of before and after with each layer's score on the scoring sheet, the phone build | The whole slice, before and after, on a phone | 4 | Opus 5.5 medium |
 | | **Total** | | **150** | |
 
 **The hero piece decides the route.** When task H is done, the overseer scores its pictures with the scoring sheet (lines 1 to 7), writes the route decision here and in section 12, and shows the pictures to the owner in the chat the same day, without waiting for the daily report. The owner's word overrules the overseer's score.
@@ -432,7 +452,7 @@ One realm, the one the heist shots use, brought to the full bar in two views: it
 
 Task H also measures how many hours one sculpted building takes. Phase 2's hours are corrected from that figure, and the correction is recorded in section 10.
 
-**Exit:** F1 to F7 and F9 to F11 pass on the slice; Q1, Q3 to Q6, Q11 and Q14 pass; every layer is rated "near" or "at" the bar on the scoring sheet (section 8); the overseer has scored the slice, decided that it is the bar (D15), recorded that in `owner-audit.md` and shown the owner. F13 passes when the owner has run the phone build; until then the spread starts on the budgets as they stand. If the owner says the slice is not the bar, the work stays in the slice and the overseer revises the plan from what the owner said.
+**Exit:** F1 to F7 and F9 to F11 pass on the slice, as far as the slice reaches: F5 at the one look the slice shows (the step up between levels is phase 2's), and F9 as sneak, walk and run told apart for the slice's cast (blended turns, the step back before a leap and feet that do not slide are phase 5's); Q1, Q3 to Q6, Q11 and Q14 pass; every layer is rated "near" or "at" the bar on the scoring sheet (section 8); the overseer has scored the slice, decided that it is the bar (D15), recorded that in `owner-audit.md` and shown the owner. F13 passes when the owner has run the phone build; until then the spread starts on the budgets as they stand. If the owner says the slice is not the bar, the work stays in the slice and the overseer revises the plan from what the owner said.
 
 ### Phase 2. The six realms (about 250 hours)
 
@@ -452,7 +472,7 @@ The 120 hours for buildings is the least certain figure in the plan. Task H meas
 
 ### Phase 3. Stealth and orders (about 40 hours, beside phases 1 and 2)
 
-The data fields of [`data-spec.md`](data-spec.md), the three sight zones, the suspicion meter, the six guard states, the order preview. It starts once the slice's task 9 has merged, since both touch the heist's markers.
+The data fields of [`data-spec.md`](data-spec.md), the three sight zones, the suspicion meter, the six guard states, the order preview. It starts once the slice's task 9 has merged, since both touch the heist's markers. Its tasks take a seat only when no phase 1 art task is waiting for one. The overseer writes its cards when task 9 is handed off.
 
 **Exit:** Q7 and Q8 pass; the find-it test reaches 90% (Q9).
 
@@ -481,16 +501,16 @@ At most four builders at once (order 3). Each track owns its files and stays in 
 | Track | Owns | Model and effort (order 7) |
 |---|---|---|
 | Measure | `tools/render/`, `client/tests/shots/`, the mask tool, the find-it test, the audit set | Sonnet 5.5 medium |
-| Light and look | `world_look.gd`, `toon*.gdshader*`, `look_*.gd`, the shared shaders | Opus 5.5 medium (judgement on looks) |
+| Light and look | `world_look.gd`, `toon*.gdshader*`, `look_*.gd` (not `look_paint.gd` and `look_flora.gd`), `fx_*.gd` and `law_fx*.gd` (life and effects), the shared shaders | Opus 5.5 medium (judgement on looks) |
 | Ground | `island_builder.gd`, `kit_ground.gd`, `realm_palette.gd`, `look_paint.gd`, `look_flora.gd` | Opus 5.5 medium |
-| World models | The new sculpt modules for buildings and props, their export under `tools/art/`, the finished models, the loader for them in the client | Opus 5.5 high (it spans `tools/` and `client/`) |
-| Kit | `building_kit.gd`, `kit_*.gd`, `piece_kit.gd`, `realm_kit.gd`, `geo.gd`: placing the models, composition, the assembled versions while they last | Opus 5.5 medium |
+| World models | The sculpt modules for buildings, the shared sculpting and export code under `tools/art/world/`, the finished models under `client/art/world/`, the loader for them in the client | Opus 5.5 high (it spans `tools/` and `client/`) |
+| Kit | `building_kit.gd`, `kit_*.gd`, `piece_kit.gd`, `realm_kit.gd`, `geo.gd`: placing the models, composition, the assembled versions while they last; the sculpt modules and models of props, in the `props/` folders under `tools/art/world/` and `client/art/world/` | Opus 5.5 medium |
 | Actors | `creature*.gd`, `actor_builder.gd`, `stage_hero*.gd`, `tools/art/` | Opus 5.5 medium; high where a task spans `tools/` and `client/` |
-| Screen and markers | `world_view.gd`, `overlay_*.gd`, `fx_*.gd`, `law_fx*.gd`, the heist's layout | Opus 5.5 medium |
+| Screen and markers | `world_view.gd`, `overlay_*.gd`, the heist's layout, the home camera's framing | Opus 5.5 medium |
 | Universe | `universe_*.gd` | Opus 5.5 medium |
 | Data | `client/ext/src/lib.rs`, and `sim/` only if the spec needs it | Opus 5.5 high |
 
-Shared files have one holder at a time, and the lead orders the tasks so: `toon_light.gdshaderinc` (the light track holds it), `world_view.gd` (the screen track holds it), `look_paint.gd` (the ground track holds it), `tools/art/export.mjs` and `tools/art/harness.js` (the actors track holds them; the world-models track adds its own files beside them and asks for any change). A task that needs a change in another track's file asks for it in its hand-off.
+Shared files have one holder at a time, and the lead orders the tasks so: `toon_light.gdshaderinc` (the light track holds it), `world_view.gd` (the screen track holds it), `look_paint.gd` and `look_flora.gd` (the ground track holds them; the light track's `look_*.gd` does not include them), `fx_*.gd` and `law_fx*.gd` (the light track holds them, for life and effects), `creature*.gdshader*` (the light track holds them until task 3 has merged, then the actors track), `tools/art/export.mjs` and `tools/art/harness.js` (the actors track holds them; the world-models track adds its own files beside them and asks for any change), the `props/` folders under `tools/art/world/` and `client/art/world/` (the kit track holds them; the world-models track holds the rest of those two folders, and the kit track asks for any change in the shared sculpting and export code). A task that needs a change in another track's file asks for it in its hand-off. A builder whose card lacks a file it needs says so in its status file and goes on with the rest; the lead adds the file when no running task holds it.
 
 About 50 tasks in all (estimate): eleven in the slice, and tasks of 6 to 26 hours after it.
 
@@ -498,8 +518,17 @@ About 50 tasks in all (estimate): eleven in the slice, and tasks of 6 to 26 hour
 
 - **Every art builder** reads, before it starts: [`reference/README.md`](reference/README.md) (the bar and the scoring sheet), sections 4, 5, 6, 7 and 8 of this plan, and its task card. In phase 1 the cards are in [`phase1-tasks.md`](phase1-tasks.md); task H also has [`hero-piece.md`](hero-piece.md).
 - **The verifier** reads the reference and sections 4 and 8, runs the blind comparison, and scores the task's lines on the scoring sheet without reading the builder's score.
-- **The lead** seeded phase 1 in its cycle 223, before the cards were on main. At its next cycle it brings each seeded task's `done_when` in line with its card in `phase1-tasks.md`, puts the reading list above and the "Rules for every art task" in each art builder's launch prompt, and tells the builders already running to read them. It does not change a card's done-when without asking the overseer in `docs/progress/requests.md`. While phase 1 runs it reads sections 6 and 12 at the start of each cycle, because the overseer writes its decisions there.
-- **The overseer** writes each decision in section 12 on the day it is made, and writes the cards for each later phase before that phase opens.
+- **The lead** seeded phase 1 in its cycle 223, before the cards were on main. At its next cycle it brings each seeded task's `done_when` in line with its card in `phase1-tasks.md`, puts the reading list above and the "Rules for every art task" in each art builder's launch prompt, and tells the builders already running to read them. It does not change a card's done-when without asking the overseer in `docs/progress/requests.md`. While phase 1 runs it reads sections 6 and 12 at the start of each cycle, because the overseer writes its decisions there. Request OV-R2 in `docs/progress/requests.md` lists what the fourth adjustment asks of it.
+- **The builders already running** (WM1, LL1 and M1, started in cycle 223) loaded `CLAUDE.md` before the cards existed. The overseer's session cannot message another session, so the lead tells them, at its next cycle, to read the reference, their card and, for WM1, `hero-piece.md`.
+- **The verifier's result** is written down by the lead in [`audit/verdicts.md`](audit/verdicts.md), in the cycle of the review, whether the task merged or went back (section 8, step 6).
+- **The lead tells the overseer** by an entry under "Overseer" in the "Open" part of `docs/progress/requests.md`, in the same cycle, when:
+  - the hero piece has been reviewed, whether it passed or went back;
+  - the first building of task 5 has its pictures in its audit folder;
+  - task 10 is handed off, so the slice is ready to be scored;
+  - it has no task it may start;
+  - a card and its seeded files do not fit, and the fix would change the card's done-when.
+- **The overseer** reads that section and `audit/verdicts.md` at each two-hourly check-in, and answers within one day. It writes each decision in section 12 on the day it is made.
+- **The cards of later phases** are written by the overseer, on main, at these points: phase 3's when task 9 is handed off; phase 2's while task 10 runs, so that they are on main when the slice's exit is decided; phases 4, 5 and 6, each before the phase before it closes. The lead opens no task of a later phase without its card on main.
 
 ## 8. How it is checked
 
@@ -527,7 +556,7 @@ Short clips (two to four seconds) join the set when motion work starts: a sneak,
 3. **The blind comparison.** The lead's verifier (Opus 5.5 at effort high, order 7) is given each pair unlabelled and in random order. For each it says which is better, names what differs, and rates the gain: none, slight, clear or large.
 4. **The rule.** The task merges only if the verifier picks the "after" in every pair the task meant to change, rates the gain "clear" or "large" on the task's main picture, and finds no picture worse. A "slight" goes back to the builder with what is missing.
 5. **The numbers.** The mask tool's figures (Q1, Q3 to Q6, Q11, Q12) and the `budget:` line must not get worse.
-6. **The rating against the bar.** The verifier also rates the task's main picture with the scoring sheet of [`reference/README.md`](reference/README.md), on the lines the task's layer owns, without reading the builder's score: far below, below, near, or at the bar. It says what is still missing. The rating is recorded with the task and shown in the daily audit. It does not block a merge on its own: a task that takes a layer from "far below" to "below" with a clear gain still merges. It blocks the slice's exit, where every layer must be "near" or "at".
+6. **The rating against the bar.** The verifier also rates the task's main picture with the scoring sheet of [`reference/README.md`](reference/README.md), on the lines the task's layer owns, without reading the builder's score: far below, below, near, or at the bar. It says what is still missing. The lead records the rating in [`audit/verdicts.md`](audit/verdicts.md) in the cycle of the review, with the blind comparison's gain and the score on each line, whether the task merged or went back. The daily audit shows it. It does not block a merge on its own: a task that takes a layer from "far below" to "below" with a clear gain still merges. It blocks the slice's exit, where every layer must be "near" or "at".
 
 Tasks that change no picture (tools, data, performance) skip steps 1 to 4 and 6. They may take at most 20% of a phase's hours.
 
@@ -546,7 +575,7 @@ Set out in [`owner-audit.md`](owner-audit.md). Once a day the overseer shows the
 
 ### The checks that stay
 
-- `bash tools/check_all.sh` must print "All checks passed" before any merge. GDScript warnings are errors.
+- `bash tools/run_checks.sh` must pass before any merge. It runs every check (`tools/check_all.sh`) on a clean copy of the commit, and passes only when the log says "All checks passed". GDScript warnings are errors.
 - The find-it test, scored against the mask, for Q9, Q10 and Q13.
 - The owner plays on a phone at the end of phases 1, 4 and 6.
 - Two blind audits in phase 6.
@@ -618,7 +647,7 @@ The new fields are additions to one dictionary in `client/ext/src/lib.rs`. They 
 | D1 | Approve the plan and its size | Approved 25 November; revised twice on 1 December under order 9, and adjusted a third time the same day (the overseer decides; the owner's pictures). The second revision raises the size from about 470 to about 680 hours | The owner changes anything through the daily audit, and can cap the hours |
 | D2 | The definition of done | **Changed by the owner's words of 1 December:** the 3D is at Clash of Clans level of finish (section 4, F1 to F13) and plays easily (Q1 to Q14), judged by the owner once a day | Adopted |
 | D3 | Draw crew and guards larger, or bring the camera closer | **Decided 1 Dec 2026: no.** The owner picked "Today": true-size figures, 15-tile camera (`style-frames.md`; `CLAUDE.md` order 9) | |
-| D4 | The renderer: today's (Compatibility) or Mobile | **Decided by the overseer, 1 December: today's.** The sun's shadow map gets at most 3 hours in task 2; if it does not show, shadows are drawn as soft dark flat pieces, and sculpted models carry their own. The phone trial gets one build | Shadows must show either way (F1) |
+| D4 | The renderer: today's (Compatibility) or Mobile | **Decided by the overseer, 1 December: today's.** The sun's shadow map gets at most 3 hours in task 2; if it does not show, shadows are drawn as soft dark flat pieces, and sculpted models carry their own. The phone trial has two runs: main once task 2 has merged, and the slice | Shadows must show either way (F1) |
 | D5 | Hand the screen more of what the simulation computes | Adopted; frozen in `data-spec.md` | |
 | D6 | The detection spec (`docs/design/spec/detection.md`) as what the screen must show | Treated as the target | |
 | D7 | The builder cap | Four (order 3) | |

@@ -111,7 +111,7 @@ Ten lines. Each scores 0, 1 or 2 on the picture being judged, at the size the pl
 **Who scores.**
 
 - The builder scores its own picture at each round, and writes the score and what is missing in its hand-off.
-- The verifier scores without reading the builder's score.
+- The verifier scores without reading the builder's score. The lead writes that score in [`../audit/verdicts.md`](../audit/verdicts.md).
 - The overseer scores the hero piece and the slice, and shows the owner. The owner's word overrules every score.
 
 **What the sheet cannot do.** It tells a flat box from a made object. It does not prove that a picture is as good as the owner's pictures. A picture can score 18 and still look dull. The owner's eye, once a day, is the last check.

@@ -124,6 +124,7 @@ The character screen, ours beside the design's:
 - On the revised plan: "The plan is not about matching the design quality is about doing way better. Closer to clash of clans level in the 3D part".
 - On the open decisions: "Then you need to be the one deciding."
 - With five pictures of Clash of Clans: "Here are the images to help".
+- On the plan's gaps: "Are there any gaps in the plan, if there are fix them and then make sure the plan reaches the agents when needed".
 
 **What changes in the plan** (done the same day; plan, "What changed in this revision"):
 
@@ -151,5 +152,14 @@ The character screen, ours beside the design's:
 - Only the owner decides: the phone trial, any spending of money, lowering the bar, and the daily verdict.
 - The owner's five pictures are described in [`reference/README.md`](reference/README.md), with a scoring sheet of ten lines. The pictures are not committed, because the repository is public. Day 0 scores 3 of 20 on the sheet: far below.
 - The hero piece has a brief ([`hero-piece.md`](hero-piece.md)), and the slice's eleven tasks are written as cards ([`phase1-tasks.md`](phase1-tasks.md)). The lead had seeded the tasks a few minutes earlier, from the second revision; it brings them in line with the cards at its next cycle.
+
+**What changes in the plan after the owner's question on gaps** (done the same day; plan, "Fourth adjustment"):
+
+- Eleven gaps are closed. The plan's "Fourth adjustment" lists each with its fix.
+- The slice's exit asks only for what the slice shows. The framing of the island at home, pile-ups by the vault, and the simpler far figures each have a task.
+- The clear-screen task starts at once, on the fourth seat. Shadows and light are reviewed and merged before anything else, since six tasks wait on them.
+- Each file has one holder. One check command is named everywhere.
+- The lead writes every verifier's result in [`audit/verdicts.md`](audit/verdicts.md), and tells the overseer of the hero piece's hand-off in `docs/progress/requests.md`. The overseer reads both every two hours.
+- Request OV-R2 tells the lead what to change at its next cycle, and to tell the three running builders. The overseer's session cannot message them itself.
 
 **Next:** the audit set's day-0 pictures; the hero piece (task H); shadows that show, and colour, form and light (the slice's tasks 2 and 3). The hero piece shows whether the bar can be reached. Tasks 2 and 3 are the first pictures of the whole scene that should look clearly different.

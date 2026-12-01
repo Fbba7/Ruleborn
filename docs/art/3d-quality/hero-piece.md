@@ -84,4 +84,4 @@ Pictures go in `docs/art/3d-quality/audit/hero/`, one folder per round.
 - The hand-off answers the two questions with numbers and pictures.
 - The export is deterministic and has a test. `bash tools/run_checks.sh` passes.
 
-The verifier then runs the blind comparison and scores lines 1 to 7. **The overseer judges the result and decides the route** (plan, section 6, "The hero piece decides the route"), and shows the pictures to the owner the same day.
+The verifier then runs the blind comparison and scores lines 1 to 7. The lead writes the result in [`audit/verdicts.md`](audit/verdicts.md) and tells the overseer in the same cycle, by an entry under "Overseer" in `docs/progress/requests.md`, whether the piece passed or went back. **The overseer judges the result and decides the route** (plan, section 6, "The hero piece decides the route"), and shows the pictures to the owner the same day.

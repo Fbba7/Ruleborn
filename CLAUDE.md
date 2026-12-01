@@ -511,6 +511,34 @@ than this in terms of quailty for the 3D". Orders 7 and 8 stand.
     wins. The lead does not change a card's done-when without asking the
     overseer in `docs/progress/requests.md`. While phase 1 runs it reads
     the plan's sections 6 and 12 at the start of each cycle.
+  - **The plan's fourth adjustment closed its gaps.** On 1 December 2026
+    the owner asked, in the chat of the overseer session: "Are there any
+    gaps in the plan, if there are fix them and then make sure the plan
+    reaches the agents when needed". Request OV-R2 in
+    `docs/progress/requests.md` lists what the lead does at its next
+    cycle. The standing rules:
+    - **The verifier's result is written down.** In the cycle of each
+      review the lead adds an entry to
+      [`docs/art/3d-quality/audit/verdicts.md`](docs/art/3d-quality/audit/verdicts.md),
+      whether the task merged or went back.
+    - **The lead tells the overseer** by an entry under "Overseer" in
+      the "Open" part of `docs/progress/requests.md`, in the same cycle,
+      when: the hero piece has been reviewed; the first building of
+      3D1-WM1-buildings has its pictures; 3D1-M1-slice is handed off; the
+      lead has no task it may start; or a card and its seeded files do
+      not fit and the fix would change the card's done-when.
+    - **The overseer reads both** at each two-hourly check-in, answers
+      within one day, and may commit its answers and decisions (the
+      plan, its companion files, `requests.md`) at a check-in.
+    - **3D1-SC1-screen starts at once**, on the fourth seat. The lead
+      reviews and merges 3D1-LL1-shadows and 3D1-LL1-light before any
+      other task that is ready.
+    - **The lead opens no task of a later phase without its card on
+      main.** The plan's section 7 says when the overseer writes each
+      phase's cards.
+    - **The overseer's session cannot message another session.** The
+      lead passes the reading list and any change of card on to the
+      builders already running.
   - **The overseer's model.** The owner switched the overseer session to
     Fable 5.2 for the plan's revision. When the owner switches it again,
     the overseer goes on adjusting the plan and judging on the model the
