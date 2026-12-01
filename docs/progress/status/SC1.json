@@ -8,55 +8,48 @@
   "task_id": "3D1-SC1-screen",
   "task_state": "in_progress",
   "claimed_at": "2026-12-01T05:52:32Z",
-  "lease_until": "2026-12-01T08:54:56Z",
-  "updated_at": "2026-12-01T05:54:56Z",
-  "expected_next_update_by": "2026-12-01T06:39:56Z",
+  "lease_until": "2026-12-01T09:00:17Z",
+  "updated_at": "2026-12-01T06:00:17Z",
+  "expected_next_update_by": "2026-12-01T06:45:17Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": null,
-    "next_step": "before renders done for sneak; write failing tests client/tests/screen_clear_tests.gd, then slim the panels"
+    "next_step": "merged main (cycle 226); writing failing tests client/tests/screen_clear_tests.gd, then slim the panels"
   },
   "precheck": null,
   "gate_request": null,
   "ready_sha": null,
   "stop_at": "2026-12-08T21:00:00Z",
   "acks": [
-    "cycle-225-start"
+    "cycle-225-start",
+    "cycle-226-SC1-R1",
+    "cycle-226-SC1-R2"
   ],
   "requests": [
     {
-      "id": "SC1-R1",
+      "id": "SC1-R3",
       "from": "SC1",
       "to": "lead",
-      "ask": "The home framing (card: 'at home the island is framed to fill the space between the panels') needs the home camera's file, client/world/universe_view.gd (its _aim, _fit and set_inset). Add it to 3D1-SC1-screen's files if no running task holds it.",
+      "ask": "The new suite client/tests/screen_clear_tests.gd (class ScreenClearTests, in SC1's files) needs one line in the lead's client/tests/run.gd to run: `await ScreenClearTests.new(self, check).run()` after the HeistFxTests line.",
       "files": [
-        "client/world/universe_view.gd"
+        "client/tests/run.gd"
       ],
       "blocking": false,
-      "created_at": "2026-12-01T05:52:32Z",
-      "due": "2026-12-02T05:52:32Z",
-      "default": "SC1 changes only the framing lines of universe_view.gd (_aim/_fit/the inset), and names the change in its handoff",
-      "escalate_to": "lead"
-    },
-    {
-      "id": "SC1-R2",
-      "from": "SC1",
-      "to": "lead",
-      "ask": "The card's 'heist's layout in client/ui/' is really in client/scripts/ and client/world/: the panels are built by client/scripts/heist_screen.gd (_build), client/scripts/heist_hud.gd (top HUD, frame_vault), client/scripts/heist_hand.gd (the tray's hand) and client/world/fx_skin.gd (frame, camera_row); the markers by client/world/fx_anchors.gd. Add them to 3D1-SC1-screen's files if no running task holds them.",
-      "files": [
-        "client/scripts/heist_screen.gd",
-        "client/scripts/heist_hud.gd",
-        "client/scripts/heist_hand.gd",
-        "client/world/fx_skin.gd",
-        "client/world/fx_anchors.gd"
-      ],
-      "blocking": false,
-      "created_at": "2026-12-01T05:54:56Z",
-      "due": "2026-12-02T05:54:56Z",
-      "default": "SC1 changes only layout and marker lines in those files (sizes, margins, placement, marker grouping), no kit component, and lists every changed line range in its handoff",
+      "created_at": "2026-12-01T06:00:17Z",
+      "due": "2026-12-02T06:00:17Z",
+      "default": "SC1 adds that one line to run.gd, and names it in its handoff",
       "escalate_to": "lead"
     }
   ],
-  "answers": [],
-  "next_step": "before renders done for sneak; write failing tests client/tests/screen_clear_tests.gd, then slim the panels"
+  "answers": [
+    {
+      "id": "SC1-R1",
+      "answer": "granted in cycle 226"
+    },
+    {
+      "id": "SC1-R2",
+      "answer": "granted in cycle 226 (layout and marker lines only; list changed line ranges)"
+    }
+  ],
+  "next_step": "merged main (cycle 226); writing failing tests client/tests/screen_clear_tests.gd, then slim the panels"
 }
