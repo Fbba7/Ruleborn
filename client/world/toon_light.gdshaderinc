@@ -61,11 +61,13 @@ void light() {
 	// Dusk's sun is warm (RealmPalette.light_at blends the hour's amber in),
 	// and its shadows must lie as tinted shade, never as black blocks, even
 	// where the realm keeps the sun high (the heart at 19 stands at about
-	// 0.6, so `low` alone barely eases it). A day sun's blue is near its red,
-	// the moon's above it; dusk's falls well below. It is read as a low sun.
+	// 0.6, so `low` alone barely eases it). LIGHT_COLOR is linear: dusk's
+	// amber suns have blue at most 0.46 of red, every realm's day and night
+	// sun at least 0.60 (Emberreach's warm noon), so the edge lies between.
+	// It is read as a low sun.
 	if (LIGHT_IS_DIRECTIONAL) {
 		float warm = 1.0 - LIGHT_COLOR.b / max(LIGHT_COLOR.r, 0.001);
-		low = max(low, 0.7 * smoothstep(0.2, 0.34, warm));
+		low = max(low, 0.7 * smoothstep(0.43, 0.52, warm));
 	}
 	// The shadow map's own dark, or full shade for a piece that stands in
 	// for a cast shadow (LookShadowPatches: lit exactly as the shade it

@@ -19,10 +19,12 @@ extends MultiMeshInstance3D
 ##
 ## Each patch is the ground under it lit in full shade by the one toon light
 ## (toon_light.gdshaderinc, TOON_FULL_SHADE): its colour is that tile's
-## ground colour, painted and brushed as the meadow is. So it is exactly the
-## shade a cast shadow would leave there, in the realm's and the hour's own
-## hue (Emberreach's maroon, a meadow's green-violet), never one navy for
-## every realm, and where a real cast shadow already lies it adds nothing.
+## ground colour, painted and brushed as the meadow is. So it is the shade a
+## cast shadow would leave there, in the realm's and the hour's own hue
+## (Emberreach's maroon, a meadow's green-violet), never one navy for every
+## realm. Where a real cast shadow lies it keeps that shade's tone, but it is
+## a flat disc of the tile's mean colour, so at its middle it smooths the
+## ground's own detail (cobbles, flecks) under what stands.
 ## The tiles' and the footprints' patches also take a little of the fill at
 ## their middle (OCCLUSION), as the ground under a building does.
 
@@ -32,8 +34,10 @@ const DENSITY := 0.95
 ## How much of the light a footprint takes back at its middle, over the
 ## cast shade (the ground's own occlusion under what stands).
 const OCCLUSION := 0.22
-## The ground colour where no ground was read (the meadow's mean green).
-const FALLBACK := Color(0.47, 0.62, 0.34)
+## How far, in tiles, a tile with no ground read looks for the nearest one
+## that was (the meadow is a radial mesh, so a tile between its rings can
+## hold no point of it).
+const REACH := 3
 ## How often what stands is looked over, in seconds.
 const EVERY := 0.25
 ## How high a tile's patch lies over its ground, in metres.
@@ -74,7 +78,8 @@ var _statics: Node3D
 var _seen := 0
 var _drawn := false
 var _wait := 0.0
-## Per piece as it stands: {"ground": {tile: height}, "low": {...}, "high": {...},
+## Per piece as it stands: {"ground": {tile: highest height}, "band": {tile:
+## the coloured top's height}, "low": {...}, "high": {...},
 ## "colour": {tile: [summed rgb, count]}, "paint": {tile: [summed weight, count]}}.
 var _tiles := {}
 
@@ -165,7 +170,7 @@ func _draw(pieces: Array[MeshInstance3D]) -> void:
 		multimesh.set_instance_transform(i, at[i])
 		laid[i] = at[i].origin
 		var key := Vector2i(floori(at[i].origin.x), floori(at[i].origin.z))
-		var g: Array = ground.get(key, [FALLBACK, 0.0])
+		var g: Array = colour_at(ground, key)
 		var c: Color = g[0]
 		c.a = clampf(alpha[i], 0.0, 1.0)
 		multimesh.set_instance_color(i, c)
@@ -181,7 +186,7 @@ func _ground_of(parts: Array[Dictionary]) -> Dictionary:
 	var sums := {}
 	for part in parts:
 		for key: Vector2i in part["colour"]:
-			var h: float = part["ground"][key]
+			var h: float = part["band"][key]
 			var c: Array = part["colour"][key]
 			var p: Array = part["paint"][key]
 			# Two grounds meeting on a tile (the meadow at the grid's edge) both
@@ -198,6 +203,38 @@ func _ground_of(parts: Array[Dictionary]) -> Dictionary:
 		var mean: Vector3 = sums[key][0] / float(sums[key][1])
 		out[key] = [Color(mean.x, mean.y, mean.z), sums[key][2] / float(sums[key][1])]
 	return out
+
+
+## A tile's ground as [Color, weight]: its own, or else the nearest tile's
+## read within REACH, or else the mean of all the ground read. Never one
+## fixed colour, which read as a green disc on Emberreach's maroon.
+static func colour_at(ground: Dictionary, key: Vector2i) -> Array:
+	if ground.has(key):
+		return ground[key]
+	for r in range(1, REACH + 1):
+		var best: Array = []
+		var nearest := INF
+		for dx in range(-r, r + 1):
+			for dz in range(-r, r + 1):
+				if maxi(absi(dx), absi(dz)) != r:
+					continue
+				var at := key + Vector2i(dx, dz)
+				var d := float(dx * dx + dz * dz)
+				if ground.has(at) and d < nearest:
+					nearest = d
+					best = ground[at]
+		if not best.is_empty():
+			return best
+	if ground.is_empty():
+		return [Color(0.5, 0.5, 0.5), 0.0]
+	var sum := Vector3.ZERO
+	var weight := 0.0
+	for g: Array in ground.values():
+		var c: Color = g[0]
+		sum += Vector3(c.r, c.g, c.b)
+		weight += float(g[1])
+	sum /= float(ground.size())
+	return [Color(sum.x, sum.y, sum.z), weight / float(ground.size())]
 
 
 ## The patch material takes the meadow's paint, brush and shade, so a patch
@@ -323,6 +360,7 @@ static func _read(mi: MeshInstance3D, statics: Node3D) -> Dictionary:
 		if mi.is_inside_tree() and statics.is_inside_tree() else mi.transform
 	var colour := {}
 	var paint := {}
+	var band := {}
 	var is_ground := kind_of(mi) == "ground"
 	var tint := Color.WHITE
 	var painted := 0.0
@@ -350,24 +388,26 @@ static func _read(mi: MeshInstance3D, statics: Node3D) -> Dictionary:
 				low[key] = minf(low.get(key, INF), v.y)
 				high[key] = maxf(high.get(key, -INF), v.y)
 				continue
+			# The ground's height on a tile is its highest point, coloured or not.
+			ground[key] = maxf(ground.get(key, -INF), v.y)
 			if colours.size() != verts.size():
-				ground[key] = maxf(ground.get(key, -INF), v.y)
 				continue
-			# The top ground's vertices on the tile, within 5 cm of its highest:
-			# a lower one (the meadow under the grid) is not what shows.
+			# The top ground's colour: its coloured vertices on the tile within
+			# 5 cm of the band's height (`band`), so a lower one (the meadow
+			# under the grid) is not what shows.
 			var c: Color = colours[j] * tint
 			var near := 1.0 - smoothstep(0.0, blend, uvs[j].x) if blend > 0.0 and j < uvs.size() else 0.0
 			var w := painted * (1.0 - near)
-			if not ground.has(key) or v.y > ground[key] + 0.05:
-				ground[key] = v.y
+			if not band.has(key) or v.y > band[key] + 0.05:
+				band[key] = v.y
 				colour[key] = [Vector3(c.r, c.g, c.b), 1]
 				paint[key] = [w, 1]
-			elif v.y > ground[key] - 0.05:
+			elif v.y > band[key] - 0.05:
 				colour[key][0] += Vector3(c.r, c.g, c.b)
 				colour[key][1] += 1
 				paint[key][0] += w
 				paint[key][1] += 1
-	return {"ground": ground, "low": low, "high": high, "colour": colour, "paint": paint}
+	return {"ground": ground, "band": band, "low": low, "high": high, "colour": colour, "paint": paint}
 
 
 ## "ground" for what the patches lie on, "stand" for what they lie under,
@@ -406,12 +446,13 @@ static func shader() -> Shader:
 		return _shader
 	_shader = Shader.new()
 	_shader.code = """shader_type spatial;
-render_mode blend_mix, diffuse_toon, specular_disabled, cull_disabled, depth_draw_never, shadows_disabled;
+render_mode blend_mix, specular_disabled, cull_disabled, depth_draw_never, shadows_disabled;
 // A soft disc of the ground under it, lit in full shade by the one toon
 // light: densest at the middle, gone at the rim, so over open ground it lays
-// the very shade a cast shadow would, and over a cast shadow it adds
-// nothing. (Multiplied blending draws nothing under the Compatibility
-// renderer, so the disc is mixed in by its alpha.)
+// the shade a cast shadow would, and over a cast shadow it keeps that
+// shade's tone (as a flat disc of the tile's mean colour). (Multiplied
+// blending draws nothing under the Compatibility renderer, so the disc is
+// mixed in by its alpha.)
 #define TOON_FULL_SHADE
 #include "res://world/toon_light.gdshaderinc"
 #include "res://world/look_brush.gdshaderinc"

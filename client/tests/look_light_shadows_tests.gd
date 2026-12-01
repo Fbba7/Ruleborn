@@ -45,6 +45,7 @@ func run() -> void:
 	_dusk()
 	_drift()
 	_patches(view)
+	_ground_reading()
 	view.queue_free()
 	await tree.process_frame
 	await _follow()
@@ -269,6 +270,34 @@ func _dusk() -> void:
 	var figure := bwarm >= 0 and lit > bwarm and body.find("mix(mix(0.62,", lit) > lit
 	check.call("under a low or warm sun a figure's own shadow on it is eased, not speckled to the ground's gray",
 		figure, "warmth read %s, eased in the figure's shade %s" % [bwarm >= 0, figure])
+	_warm_hours(code, "world")
+	_warm_hours(body, "figure")
+
+
+## Only dusk's sun is read as warm. The renderer hands a light's colour to the
+## shader in linear, where Emberreach's day sun (sRGB 1, 0.89, 0.80) has
+## blue at 0.60 of red: an edge set for sRGB took its noon and its night for
+## dusk and eased their shadows to a third (review of resync 3). Every realm's
+## sun is run through the shader's own sum, with its own edges.
+func _warm_hours(code: String, what: String) -> void:
+	var at := RegEx.create_from_string("0\\.7 \\* smoothstep\\(([0-9.]+), ([0-9.]+), warm\\)").search(code)
+	if at == null:
+		check.call("the %s shader reads a warm sun with its own edges" % what, false, "no warm smoothstep found")
+		return
+	var from := at.get_string(1).to_float()
+	var to := at.get_string(2).to_float()
+	var wrong: Array[String] = []
+	for realm: String in REALMS:
+		for hour: int in [12, 19, 23]:
+			var sun := (RealmPalette.light_at(hour, realm)[0] as Color).srgb_to_linear()
+			var weight := smoothstep(from, to, 1.0 - sun.b / maxf(sun.r, 0.001))
+			# The four realms whose dusk sun is amber kept their full dusk ease
+			# in the looks the verifier passed (heist_dusk, Emberreach at 19).
+			var dusk := hour == 19 and realm in ["heart", "skyfield", "emberreach", "verdant"]
+			if (dusk and weight < 0.99) or (not dusk and hour != 19 and weight > 0.01):
+				wrong.append("%s at %d: %.2f" % [realm, hour, weight])
+	check.call("the %s shader reads only dusk's amber sun as warm, never a realm's day or night sun" % what,
+		wrong.is_empty(), "edges %.2f to %.2f; wrong: %s" % [from, to, ", ".join(wrong) if wrong else "none"])
 
 
 ## Smoke, sparks and drops (Geo.Anim's rise and fall) hang in the air: a
@@ -330,6 +359,54 @@ func _patches(view: WorldView) -> void:
 				over = maxf(over, o.y - spot.y)
 	check.call("the patches lie under a figure's own contact shadow, not over it",
 		not spots.is_empty() and not laid.is_empty() and over < 0.02, "highest patch %.3f m over its ground" % over)
+
+
+## How a patch reads its ground (code review of resync 3): the ground's
+## height on a tile is its highest point, a ground mesh with a plain surface
+## beside its coloured one reads without breaking, and a tile with no ground
+## read takes its neighbours' colour, not one fixed green on every realm.
+func _ground_reading() -> void:
+	var holder := Node3D.new()
+	var mi := MeshInstance3D.new()
+	mi.name = "Meadow"
+	holder.add_child(mi)
+	var mesh := ArrayMesh.new()
+	# A plain surface (no colours) a little over the coloured one, then the
+	# coloured one rising 4 cm across the tile.
+	var plain := []
+	plain.resize(Mesh.ARRAY_MAX)
+	plain[Mesh.ARRAY_VERTEX] = PackedVector3Array([Vector3(3.2, 1.0, 0.2), Vector3(3.8, 1.0, 0.2),
+		Vector3(3.5, 1.0, 0.8)])
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, plain)
+	var tinted := []
+	tinted.resize(Mesh.ARRAY_MAX)
+	tinted[Mesh.ARRAY_VERTEX] = PackedVector3Array([Vector3(0.2, 0.0, 0.2), Vector3(0.8, 0.02, 0.2),
+		Vector3(0.5, 0.04, 0.8), Vector3(3.2, 0.98, 0.2), Vector3(3.8, 0.98, 0.2), Vector3(3.5, 0.98, 0.8)])
+	tinted[Mesh.ARRAY_COLOR] = PackedColorArray([Color.RED, Color.RED, Color.RED, Color.RED, Color.RED, Color.RED])
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, tinted)
+	mi.mesh = mesh
+	var part: Dictionary = LookShadowPatches._read(mi, holder)
+	var top: float = part["ground"].get(Vector2i(0, 0), -1.0)
+	check.call("a patch stands on its tile's highest ground, so it never sinks under a slope's top",
+		is_equal_approx(top, 0.04), "ground on the tile at %.3f m, highest 0.040" % top)
+	var mixed: float = part["ground"].get(Vector2i(3, 0), -1.0)
+	var read: Array = part["colour"].get(Vector2i(3, 0), [Vector3.ZERO, 0])
+	check.call("a ground with a plain surface beside its coloured one is read whole, its colour kept",
+		is_equal_approx(mixed, 1.0) and read[1] == 3,
+		"ground at %.3f m (highest 1.000), %d coloured points read" % [mixed, read[1]])
+	holder.free()
+	# Between the meadow's rings a tile can hold no ground point: its patch
+	# takes the colour of the nearest tile read, never a fixed green.
+	var maroon := Color(0.45, 0.16, 0.12)
+	var ground := {Vector2i(0, 0): [maroon, 0.4], Vector2i(1, 0): [maroon, 0.4]}
+	# Reached by name, so the check fails (not breaks) where the patches have none.
+	var script: GDScript = load("res://world/look_shadow_patches.gd")
+	var named := script.get_script_method_list().any(func(f: Dictionary) -> bool: return f["name"] == "colour_at")
+	var got: Array = script.call("colour_at", ground, Vector2i(2, 1)) if named else [Color(0.47, 0.62, 0.34), 0.0]
+	var c: Color = got[0]
+	var off := maxf(absf(c.r - maroon.r), maxf(absf(c.g - maroon.g), absf(c.b - maroon.b)))
+	check.call("a tile with no ground read takes its nearest ground's colour, never one green for every realm",
+		off < 0.02 and is_equal_approx(float(got[1]), 0.4), "worst channel off by %.3f" % off)
 
 
 ## Each tile's patch takes the colour of the ground it lies on (its vertex

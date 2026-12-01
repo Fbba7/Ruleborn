@@ -8,13 +8,13 @@
   "task_id": "3D1-LL1-shadows",
   "task_state": "working",
   "claimed_at": "2026-12-01T17:40:10Z",
-  "lease_until": "2026-12-01T20:40:10Z",
-  "updated_at": "2026-12-01T18:43:06Z",
-  "expected_next_update_by": "2026-12-01T19:28:06Z",
+  "lease_until": "2026-12-01T21:04:40Z",
+  "updated_at": "2026-12-01T19:04:40Z",
+  "expected_next_update_by": "2026-12-01T19:49:40Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "4e5a3cfe58be7179a7cf30142d4117188b3a2495",
-    "next_step": "Resync 3: round 4 (35b4016b) kept; blind picks done (after six of six; home crop clear, full frame slight); README and handoff written; next the client tests, code review, full checks and hand-off"
+    "next_step": "Resync 3: code review acted on (warm edge read in linear, patches' ground height, mixed surfaces and nearest-ground colour, each with a failing test first); next the re-render, client tests, full checks and hand-off"
   },
   "precheck": {
     "sha": "4e5a3cfe58be7179a7cf30142d4117188b3a2495",
@@ -132,5 +132,5 @@
   ],
   "answers": [],
   "notes": "Third resync of 3D1-LL1-shadows on Opus 5.5 at effort high (order 7, a resync), after the verifier's send-back of 1 December 2026, 17:36Z. The branch contains main 3661f17a (merge a7dc4b4b).",
-  "next_step": "Resync 3: round 4 (35b4016b) kept; blind picks done (after six of six; home crop clear, full frame slight); README and handoff written; next the client tests, code review, full checks and hand-off"
+  "next_step": "Resync 3: code review acted on (warm edge read in linear, patches' ground height, mixed surfaces and nearest-ground colour, each with a failing test first); next the re-render, client tests, full checks and hand-off"
 }
