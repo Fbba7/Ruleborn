@@ -73,6 +73,9 @@ a622ec09 against round 5 (rounds 6 to 8 change nothing they show).
   or test logs; full checks PASS on 4e5a3cfe (finished 2026-12-01T16:40:42Z, precheck in
   `status/LL1.json`); owners diff clean (every changed path is inside the
   task's files).
+- **M74 (D21) acked:** the slice is judged on the whole heist_play picture,
+  16 of 20 with no line at 0; 3D1-LL1-light aims its rounds at the whole
+  picture (lines three tones, materials, ground).
 - **Watch points for 3D1-LL1-light:** world_model's `by_hour` should take
   WorldLook's sun, so both read one sun; `SUN_ROUND` makes the sun's
   azimuth the same in every realm (each keeps only its height); the porch

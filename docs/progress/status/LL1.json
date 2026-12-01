@@ -9,7 +9,7 @@
   "task_state": "ready",
   "claimed_at": "2026-12-01T08:12:42Z",
   "lease_until": "2026-12-01T11:12:42Z",
-  "updated_at": "2026-12-01T16:41:15Z",
+  "updated_at": "2026-12-01T16:41:42Z",
   "expected_next_update_by": null,
   "long_run": null,
   "progress_marker": {
@@ -62,6 +62,11 @@
       "id": "send-back 2026-12-01 12:35Z",
       "state": "acked and done: Vault fixed (client 517/517), Emberreach at 19 eased, home walls over main, Q3 worst +0.022 against main 35d62220",
       "at": "2026-12-01T16:41:15Z"
+    },
+    {
+      "id": "M74",
+      "state": "acked: D21 read; the slice is judged on the whole heist_play picture (16 of 20, no line at 0); LL1's lines are three tones, materials and ground. Resync 2 of 3D1-LL1-shadows was ready before M74 arrived and stays as handed off; 3D1-LL1-light's rounds aim at the whole picture",
+      "at": "2026-12-01T16:41:42Z"
     }
   ],
   "requests": [
