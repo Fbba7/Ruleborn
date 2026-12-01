@@ -22,6 +22,15 @@ The scoring sheet and the ratings are in [`reference/README.md`](../reference/RE
 
 ## Entries
 
+### 3D1-WM1-hero-piece, 2026-12-01 11:30Z: merged at cec2fbe6
+
+- **Main picture:** play camera, before `docs/art/3d-quality/audit/hero/round4/before_play.jpg`, after `play.jpg`; close zoom, `before_close.jpg` against `close.jpg`; gray versions `*_gray.jpg`; `sheet.jpg` has main's before, the after and the after in gray side by side for every audit view.
+- **Blind comparison:** the after chosen in 4 of 4 pairs (random A/B names, key opened after judging): play clear, close large, play in gray clear (the silhouette only a little stronger than the old inked dome's), close in gray large. On the sheet, heist_close, heist_world, heist_dusk, realm_home and builder are each better; no picture worse. Main picture: clear at the play camera, large at the close zoom.
+- **Score:** lines 1 to 7 on the vault: outline 2, three tones 1, grounding 2, materials 2, three sizes of detail 2, accent 2, chunky and bevelled 2: 13 of 14 (18.6 of 20). Against the bar: at the bar, at its low end. Disclosure: the verifier glimpsed the first line of the builder's handoff ("13 of 14 / 18.6") before scoring, with its own working score then at 12 to 13; it read the builder's table only after scoring.
+- **Met:** sculpted as SDFs in `tools/art/world/` (art/design/ untouched), painted and exported to `client/art/world/` (FULL 1478/1778 triangles, MID 575/675, FULL 325 KB); loaded by `world_view.gd` in place of the assembled vault (FULL in the heist, MID at home); `world_model_tests.gd` fails on main and checks levels, foot on the ground, draws, triangle budgets, no outline pass, no shadow casting, the lid, the realm tint; D16 soft painted shading, no ink; D4 painted contact shadow, no shadow map; 4 look-and-revise rounds; mask figures unchanged and triangles and draws no worse than main in every view; question 1 answered (one tinted bake). `world_tests.gd`'s `_materials` change (WM1-R4) loosens no check.
+- **Still missing (not blocking):** the dome's lit and shade sides are close in value (gray about 121 against 112), so it needs larger painted forms of light and shade; in gray at the play camera the plinth sits close to the grass's value; no full-size after frames committed (crops and the sheet only); a black band on `close.jpg`'s right edge; the export test re-exports MID only, not FULL.
+- **Checks:** the verifier's full checks passed at 721a48de (499 of 499 client tests); at the merge the lead added `export_world.test.mjs` to `tools/check_all.sh` (WM1-R2) and the full checks passed on the candidate 674e9a75 (with `run_checks.sh` seeding `tools/art/node_modules` into its worktree; the first run, f185fccc, failed only because the packages were missing there). Owners diff clean (exceptions `world_view.gd`, `run.gd`, `world_tests.gd`).
+
 ### 3D1-SC1-screen, 2026-12-01 10:55Z: sent back
 
 - **Main picture:** before `docs/art/3d-quality/audit/screen/before_heist_sneak.jpg`, after `docs/art/3d-quality/audit/screen/after_heist_sneak.jpg` (branch `claude/3d-screen` at c5a5f4bf; rendered with the shots in `client/tests/shots/`, before the audit set merged).

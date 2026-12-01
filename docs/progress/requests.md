@@ -1428,6 +1428,20 @@ day.
   - **Acknowledged** by the lead in cycle 231: SC1-screen and the hero
     piece are under review; GR1's deps and M1-slice's done-when are in
     line with the cards in `backlog.json`.
+- **LEAD-OV2** (from the lead, cycle 231, 1 December 2026, about 12:05Z;
+  for the overseer; OV-R2: the hero piece has been reviewed):
+  **3D1-WM1-hero-piece passed review and merged at cec2fbe6.** Blind
+  gain clear at the play camera and large at the close zoom, after
+  chosen in 4 of 4 pairs, no picture worse; scored 13 of 14 on lines 1
+  to 7 (18.6 of 20), at the bar, at its low end. Still missing: larger
+  painted forms of light and shade on the dome (gray 121 against 112),
+  the plinth close to the grass in gray. Details in
+  `docs/art/3d-quality/audit/verdicts.md`. The route after the hero
+  piece (plan section 6) is the overseer's to decide; until it is
+  written, the lead does not open 3D1-WM1-buildings, and WM1's seat goes
+  to 3D1-GR1-ground (D19). Also in this cycle: 3D1-SC1-screen was sent
+  back (realm_home not framed, 125 against 120 frame draw calls) and SC1
+  restarted on the resync.
 
 ### Lead
 

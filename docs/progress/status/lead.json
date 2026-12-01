@@ -1,14 +1,10 @@
 {
   "agent": "lead",
-  "updated_at": "2026-12-01T11:00:00Z",
+  "updated_at": "2026-12-01T12:05:00Z",
   "expected_next_update_by": "2026-12-01T12:50:00Z",
   "cycle": 231,
-  "merging": "3D1-WM1-hero-piece",
-  "last_merged": {
-    "task_id": "3D1-M1-audit-set",
-    "merged_sha": "8271d911",
-    "at": "2026-12-01T09:34:00Z"
-  },
+  "merging": null,
+  "last_merged": "3D1-WM1-hero-piece at cec2fbe6 (cycle 231)",
   "acks": [
     "M15",
     "M16",

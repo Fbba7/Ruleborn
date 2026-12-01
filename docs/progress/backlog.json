@@ -524,18 +524,18 @@
       "estimate_h": 16,
       "tier": 3,
       "critical": true,
-      "state": "open",
+      "state": "merged",
       "claim": null,
       "prior_branch": null,
       "prior_sha": null,
-      "ready_sha": null,
-      "merged_sha": null,
+      "ready_sha": "721a48de80117d7954f40b6f940140037e6afad5",
+      "merged_sha": "cec2fbe6",
       "exceptions": [
         "client/world/world_view.gd",
         "client/tests/run.gd",
         "client/tests/world_tests.gd"
       ],
-      "updated_at": "2026-12-01T03:35:00Z",
+      "updated_at": "2026-12-01T12:05:00Z",
       "updated_by": "lead"
     },
     {
@@ -675,13 +675,13 @@
       "tier": 2,
       "critical": false,
       "state": "open",
-      "claim": null,
+      "claim": "GR1",
       "prior_branch": null,
       "prior_sha": null,
       "ready_sha": null,
       "merged_sha": null,
       "exceptions": [],
-      "updated_at": "2026-12-01T03:35:00Z",
+      "updated_at": "2026-12-01T12:05:00Z",
       "updated_by": "lead"
     },
     {
