@@ -3380,6 +3380,17 @@ day. None yet.
   `allowed_warning`), so AD is not started; with no answer by 19:00Z the
   default applies, and AD re-checks the stills on the merge.
 
+## Done in cycle 229 (1 December 2026, by the lead)
+
+- **WM1-R3** (from WM1, 1 December 2026; not blocking):
+  `client/tests/run.gd` is at gdlint's 1000-line limit on main, so the
+  branch swaps KitTests' line for WorldModelTests' line and
+  `WorldModelTests.run()` runs KitTests first. Default: the lead keeps it
+  so, or splits run.gd when another task needs a line. Copied in cycle
+  229. **Answered** by the lead in cycle 229: the default. The same
+  pattern is sent to SC1 (M72); a split of run.gd becomes a lead task if
+  a fourth suite needs a line.
+
 ## Done in cycle 228 (1 December 2026, by the lead)
 
 - **WM1-R2** (from WM1, 1 December 2026; not blocking): add
