@@ -1,22 +1,38 @@
 {
   "generator": "tools/art/world/export_world.mjs",
-  "size": 2048,
+  "realm": "heart (tinted in the game)",
   "buildings": {
     "vault": {
-      "tris": {
-        "Base": 2194,
-        "Lid": 1300,
-        "Hoard": 717
+      "levels": {
+        "full": {
+          "size": 512,
+          "tris": {
+            "shut": 1478,
+            "open": 1778
+          },
+          "files": [
+            "vault.glb",
+            "vault_paint.jpg",
+            "vault_mask.png"
+          ],
+          "bytes": 321378
+        },
+        "mid": {
+          "size": 256,
+          "tris": {
+            "shut": 579,
+            "open": 679
+          },
+          "files": [
+            "vault_mid.glb",
+            "vault_mid_paint.jpg",
+            "vault_mid_mask.png"
+          ],
+          "bytes": 123080
+        }
       },
-      "size": 2048,
-      "files": [
-        "vault.glb",
-        "vault_paint.jpg",
-        "vault_relief.jpg",
-        "vault_mask.png"
-      ],
       "source": "tools/art/world/vault.mjs",
-      "source_sha1": "2339483abfc2ac6a17a0bb197f66741fa6776893"
+      "source_sha1": "09fc5b7ae4bc0611cec93684a56e93ce47f8730d"
     }
   }
 }

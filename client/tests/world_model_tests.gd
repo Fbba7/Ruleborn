@@ -1,12 +1,19 @@
 class_name WorldModelTests
 extends RefCounted
-## 3D1-WM1-hero-piece (docs/art/3d-quality/plan.md, task H): the Vault is the
-## sculpted, painted model exported by tools/art/world/export_world.mjs to
-## client/art/world/, loaded in place of the assembled one, in the heist and
-## at home, with its foot on the ground at its tile.
+## 3D1-WM1-hero-piece (docs/art/3d-quality/hero-piece.md, task H): the Vault
+## is the sculpted, painted model exported by tools/art/world/export_world.mjs
+## to client/art/world/, loaded in place of the assembled one, in the heist
+## (its FULL level) and at home (MID), its foot on the ground at its tile.
+## One soft painted look (D16), no outline; a ground piece under it; within
+## the brief's budget of triangles and draw calls.
 
-const SOURCE := "res://art/world/vault.glb"
-const LOADER := "res://world/world_model.gd"
+const FULL_SOURCE := "res://art/world/vault.glb"
+const MID_SOURCE := "res://art/world/vault_mid.glb"
+## The brief's budgets: triangles per level, and draws no more than the
+## assembled vault's (its mesh and its outline pass).
+const FULL_TRIS := 1800
+const MID_TRIS := 700
+const DRAWS := 2
 
 var tree: SceneTree
 var check: Callable
@@ -20,17 +27,18 @@ func _init(t: SceneTree, c: Callable) -> void:
 func run() -> void:
 	await _heist()
 	await _home()
-	_open_and_looks()
+	_open_and_levels()
+	_realm_tint()
 
 
-## The loaded scene under a view's vault, or null.
+## The loaded model under a view's vault (or the vault itself), or null.
 static func loaded(vault: Node3D) -> Node3D:
 	if vault == null:
 		return null
-	if vault.scene_file_path == SOURCE:
+	if str(vault.get_meta("model", "")) != "":
 		return vault
 	for n: Node in vault.find_children("*", "Node3D", true, false):
-		if (n as Node3D).scene_file_path == SOURCE:
+		if str(n.get_meta("model", "")) != "":
 			return n
 	return null
 
@@ -53,19 +61,66 @@ static func box(node: Node3D) -> AABB:
 	return out
 
 
-## What the test reads off a view: loaded or not, and the foot against the
-## ground at the vault's tile.
+## The visible meshes under a node: each is one draw (no next pass allowed).
+static func visible_meshes(node: Node3D) -> Array[MeshInstance3D]:
+	var out: Array[MeshInstance3D] = []
+	for n: Node in node.find_children("*", "MeshInstance3D", true, false):
+		var mi := n as MeshInstance3D
+		if mi.mesh != null and mi.is_visible_in_tree():
+			out.append(mi)
+	return out
+
+
+static func tris(mesh: Mesh) -> int:
+	var t := 0
+	var am := mesh as ArrayMesh
+	if am == null:
+		return 0
+	for s: int in am.get_surface_count():
+		var n := am.surface_get_array_index_len(s)
+		t += (n if n > 0 else am.surface_get_array_len(s)) / 3
+	return t
+
+
+## The model's own triangles (its body; the ground piece is one quad).
+static func body_tris(model: Node3D) -> int:
+	var body := model.find_child("Body", true, false) as MeshInstance3D
+	return tris(body.mesh) if body != null and body.mesh != null else -1
+
+
+## Whether any visible mesh draws a second pass (an outline) or casts into
+## the shadow map (D4: the ground piece paints the thrown shadow).
+static func extra_passes(model: Node3D) -> bool:
+	for mi: MeshInstance3D in visible_meshes(model):
+		var m := mi.material_override
+		if m == null or m.next_pass != null:
+			return true
+		if mi.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:
+			return true
+	return false
+
+
+## What the test reads off a view: the loaded model, its level, its foot
+## against the ground at the vault's tile, its draws and triangles.
 func _read(view: WorldView) -> Dictionary:
 	var v: Dictionary = view.replay.vault() if view.replay != null else {}
 	var ground := view.world_at(v["at"]).y if v.has("at") else 0.0
 	var model := loaded(view._vault)
 	var b := box(view._vault) if view._vault != null else AABB()
-	return {"model": model != null, "foot": b.position.y - ground, "size": b.size,
-		"meshes": model.find_children("*", "MeshInstance3D", true, false).size() if model != null else 0}
+	var out := {"model": str(model.get_meta("model", "")) if model != null else "", "foot": b.position.y - ground,
+		"size": b.size, "draws": -1, "tris": -1, "ground": false, "extra": true}
+	if model != null:
+		out["draws"] = visible_meshes(model).size()
+		out["tris"] = body_tris(model)
+		out["ground"] = model.find_child("Ground", true, false) != null
+		out["extra"] = extra_passes(model)
+	return out
 
 
-func _ok(r: Dictionary) -> bool:
-	return r["model"] and int(r["meshes"]) > 0 and absf(float(r["foot"])) < 0.03 and (r["size"] as Vector3).y > 0.8
+func _ok(r: Dictionary, source: String, budget: int) -> bool:
+	return r["model"] == source and absf(float(r["foot"])) < 0.03 and (r["size"] as Vector3).y > 0.8 \
+		and int(r["draws"]) > 0 and int(r["draws"]) <= DRAWS and int(r["tris"]) > 0 and int(r["tris"]) <= budget \
+		and r["ground"] and not r["extra"]
 
 
 func _heist() -> void:
@@ -77,8 +132,9 @@ func _heist() -> void:
 	view.show_replay(replay)
 	await tree.process_frame
 	var r := _read(view)
-	check.call("the heist's Vault is the sculpted, painted model loaded from client/art/world/vault.glb, its foot on the "
-			+ "ground at its tile (3D1-WM1-hero-piece)", _ok(r), "%s" % [r])
+	check.call("the heist's Vault is the sculpted model at its FULL level (client/art/world/vault.glb), its foot on the "
+			+ "ground at its tile, on its ground piece, in at most %d draws and %d triangles, soft with no outline "
+			% [DRAWS, FULL_TRIS] + "(3D1-WM1-hero-piece)", _ok(r, FULL_SOURCE, FULL_TRIS), "%s" % [r])
 	view.queue_free()
 	await tree.process_frame
 
@@ -91,47 +147,57 @@ func _home() -> void:
 	StageFixtures.realm(App.services)
 	await tree.process_frame
 	var r := _read(screen.view)
-	check.call("the realm at home shows the same loaded Vault model, its foot on the ground at its tile "
-			+ "(3D1-WM1-hero-piece)", _ok(r), "%s" % [r])
+	check.call("the realm at home shows the Vault model at its MID level (client/art/world/vault_mid.glb), its foot on "
+			+ "the ground at its tile, in at most %d draws and %d triangles (3D1-WM1-hero-piece)" % [DRAWS, MID_TRIS],
+			_ok(r, MID_SOURCE, MID_TRIS), "%s" % [r])
 	screen.queue_free()
 	await tree.process_frame
 
 
-## The open Vault swings its lid back and shows its hoard; both looks (D16)
-## are offered, toon with its outline and soft without.
-func _open_and_looks() -> void:
-	# Loaded by path, so the suite still parses before the model's loader exists.
-	var wm: Script = load(LOADER) if ResourceLoader.exists(LOADER) else null
-	var shut: Node3D = wm.call(&"vault", false) if wm != null else null
-	var open: Node3D = wm.call(&"vault", true) if wm != null else null
-	var ok := shut != null and open != null
-	var detail := "missing"
-	if ok:
-		var lid_s := shut.find_child("Lid", true, false) as Node3D
-		var lid_o := open.find_child("Lid", true, false) as Node3D
-		var hoard_s := shut.find_child("Hoard", true, false) as Node3D
-		var hoard_o := open.find_child("Hoard", true, false) as Node3D
-		ok = lid_s != null and lid_o != null and hoard_s != null and hoard_o != null \
-			and absf(lid_o.rotation.x) > 1.0 and absf(lid_s.rotation.x) < 0.01 \
-			and hoard_o.visible and not hoard_s.visible
-		var toon: ShaderMaterial = wm.call(&"surface_material", shut)
-		var soft_v: Node3D = wm.call(&"vault", false, "heart", "soft")
-		var soft: ShaderMaterial = wm.call(&"surface_material", soft_v)
-		ok = ok and toon != null and toon.next_pass != null and soft != null and soft.next_pass == null
-		detail = "lid %s/%s hoard %s/%s, outline %s/%s" % [_rot(lid_s), _rot(lid_o), _shown(hoard_s), _shown(hoard_o),
-			toon != null and toon.next_pass != null, soft != null and soft.next_pass != null]
-		soft_v.free()
-	check.call("the open Vault swings its lid back and shows its hoard, and the model offers both looks of D16: toon "
-			+ "with its outline, soft without (3D1-WM1-hero-piece)", ok, detail)
-	if shut != null:
+## The open Vault swings its lid back and shows its hoard, at both levels,
+## each within its budget; the look is the soft one only (D16).
+func _open_and_levels() -> void:
+	var ok := true
+	var detail := []
+	for level: int in [BuildingKit.FULL, BuildingKit.MID]:
+		var budget := FULL_TRIS if level == BuildingKit.FULL else MID_TRIS
+		var shut := WorldModel.vault(false, "heart", level)
+		var open := WorldModel.vault(true, "heart", level)
+		# Measured in the tree: boxes and visibility are the world's.
+		tree.root.add_child(shut)
+		tree.root.add_child(open)
+		var ts := body_tris(shut)
+		var to := body_tris(open)
+		# The bodies' boxes (the ground piece is a flat quad around them).
+		var bs := box(shut.get_node("Body") as Node3D)
+		var bo := box(open.get_node("Body") as Node3D)
+		# The lid swings back past the drum: the open model reaches further behind.
+		var swung := bo.position.z < bs.position.z - 0.3
+		var good := ts > 0 and to > ts and ts <= budget and to <= budget and swung and bool(open.get_meta("open")) \
+			and not bool(shut.get_meta("open")) and not extra_passes(shut) and not extra_passes(open) \
+			and visible_meshes(shut).size() <= DRAWS and visible_meshes(open).size() <= DRAWS
+		WorldModel.set_open(shut, true)
+		good = good and body_tris(shut) == to
+		ok = ok and good
+		detail.append("level %d: tris %d/%d (<= %d), back %.2f/%.2f, draws %d/%d" % [level, ts, to, budget,
+			bs.position.z, bo.position.z, visible_meshes(shut).size(), visible_meshes(open).size()])
 		shut.free()
-	if open != null:
 		open.free()
+	check.call("the open Vault swings its lid back and shows its hoard at both levels, FULL within %d triangles and MID "
+			% FULL_TRIS + "within %d, in one soft look with no outline (3D1-WM1-hero-piece)" % MID_TRIS, ok,
+			", ".join(detail))
 
 
-static func _rot(n: Node3D) -> String:
-	return str(n.rotation) if n != null else "missing"
-
-
-static func _shown(n: Node3D) -> String:
-	return str(n.visible) if n != null else "missing"
+## One bake, tinted in the game: the realm's wall, roof and glow colours go
+## to the mask's channels.
+func _realm_tint() -> void:
+	var v := WorldModel.vault(false, "tidehold")
+	var m := WorldModel.surface_material(v)
+	var style := KitStyle.of("tidehold")
+	var ok := m != null and Color(m.get_shader_parameter("roof")).is_equal_approx(style["roof"]) \
+		and Color(m.get_shader_parameter("wall")).is_equal_approx(style["wall"]) \
+		and Color(m.get_shader_parameter("glow_colour")).is_equal_approx(style["accent"]) \
+		and m.get_shader_parameter("mask") != null
+	check.call("one bake serves every realm: the Vault's wall, roof and glow take the realm's colours through its "
+			+ "tint mask (3D1-WM1-hero-piece)", ok, "%s" % [m])
+	v.free()

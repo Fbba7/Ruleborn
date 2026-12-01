@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bny3pvomumgrh"
-path.s3tc="res://.godot/imported/vault_relief.jpg-3244ae364a1c2d655c7e1a374b98194a.s3tc.ctex"
+uid="uid://brii5xx0oq4ku"
+path.s3tc="res://.godot/imported/vault_mid_paint.jpg-e012f6cef8f9460b01f0316bf4f55df3.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://art/world/vault_relief.jpg"
-dest_files=["res://.godot/imported/vault_relief.jpg-3244ae364a1c2d655c7e1a374b98194a.s3tc.ctex"]
+source_file="res://art/world/vault_mid_paint.jpg"
+dest_files=["res://.godot/imported/vault_mid_paint.jpg-e012f6cef8f9460b01f0316bf4f55df3.s3tc.ctex"]
 
 [params]
 

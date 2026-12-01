@@ -316,7 +316,7 @@ func _build_statics() -> void:
 	# The Vault, the pylons and the wards change as the heist goes, so each
 	# is its own piece.
 	# The vault is sculpted and painted in advance (3D quality plan, task H).
-	_vault = WorldModel.vault(false, realm_type)
+	_vault = WorldModel.vault(false, realm_type, kit_detail)
 	WorldModel.by_hour(_vault, look.hour)
 	statics.add_child(_vault)
 	_pieces = _instance(null, RealmKit.material("toon", true))
