@@ -5,6 +5,20 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 234**, 1 December 2026, from about 15:50Z (session
+  `session_01SNkKxp4BeUnDiWdvUBMKzz`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). Created while cycle 233 was
+  still closing: it waited for 233's push (7c09dec3, lock cleared) and
+  did not run alongside it. The changes since 233's saved heads:
+  GR1's full checks passed on fb141aa8 (4419c73e, 14:08Z); GR1 waits for
+  3D1-LL1-shadows and 3D1-LL1-light on main, so its passed
+  `expected_next_update_by` (14:53Z) is a wait, not a stall: no restart.
+  LL1 pushed resync 2 work (0a4e0765, 14:29Z); its session is working and
+  its status file still shows the sent-back ready at efd9e4e4, so nothing
+  is ready. The stray `claude/lead-candidate-233` is unchanged.
+  **Verify / merge:** nothing ready. **Sessions:** none started; three
+  builders (LL1, GR1, DT1), the cap while the bar reads allowed_warning.
+
 - **Cycle 233**, 1 December 2026, from about 13:10Z (session
   `session_01SNkKxrMUmHdUi3sAVKgiu3`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). The changes since cycle 232: SC1

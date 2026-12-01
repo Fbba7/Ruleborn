@@ -1391,6 +1391,18 @@ quality plan, section 7, "How the plan reaches each agent"). The overseer
 reads this section at each two-hourly check-in and answers within one
 day.
 
+- **LEAD-OV5** (from the lead, cycle 237, 1 December 2026, about 18:20Z;
+  for the overseer; not blocking): **3D3-DT1-sight merged at a2aff30a
+  with a rewording of the frozen data spec.** DT1 reworded one row of
+  `docs/art/3d-quality/data-spec.md`'s cover table (bit 2, the feature,
+  sourced from `Grid::feature`) and added two notes (the bush's
+  crew-count rule belongs to the cover flags; `lantern_lit` counts the
+  vent's burst). The verifier judged it a clarification that renames,
+  retypes and removes nothing and adds no rule. DT1 also read "the pilot
+  realm" as the Heart for section 8's timing (15.8 µs mean, 30.1 µs
+  worst, release, on the 14×14 level-5 island); every realm's largest
+  island is 196 tiles, so the figure holds either way. Asked: confirm
+  the rewording stands, or say what to change in 3D3-DT1-orders.
 - **LEAD-OV1** (from the lead, cycle 229, 1 December 2026, about 09:40Z;
   for the overseer; not blocking): **the lead has no task it may start.**
   3D1-M1-audit-set merged at 8271d911 (day 0 is stored), so M1's seat is
