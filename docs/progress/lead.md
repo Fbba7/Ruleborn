@@ -1252,30 +1252,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   `look_*.gd`). **Sessions:** none started; three builders (LL1, GR1,
   DT1), the cap while the seven-day bar reads `allowed_warning` (GR1's
   session shows it).
-- **Cycle 237**, 1 December 2026, from about 17:15Z (session
-  `session_01SNkKxof37w2o4uXN9TobjR`, started by the Opus 5.5 launcher,
-  Opus 5.5 at effort medium by order 7). Two tasks were ready: LL1 at
-  ae7debc5 (3D1-LL1-shadows, resync 2) and DT1 at 015fac3c
-  (3D3-DT1-sight). The lead set the merge lock on the combined candidate
-  e7a2afed (its full checks passed at 18:02Z) and built one candidate
-  per task on main 1f989d45; two verifiers on Opus 5.5 at effort high
-  reviewed them. **3D1-LL1-shadows: sent back** (verdicts.md, 17:36Z):
-  points 1 and 4 met (the vault grounded through the patches, Q3 within
-  0.03), line 3 at 1.5/2, but emberreach at 19 still loses the blind
-  pick (the vault's disc navy beside maroon shade), heist_dusk's shadows
-  are near-black and hard, and home is not reliably chosen; the
-  verifier's pictures are in `audit/shadows/verifier-237/`. LL1
-  restarted on resync 3 (`session_01SNkKxotUFzi8RHqfMtEWq6`, Opus high).
-  **3D3-DT1-sight: merged at a2aff30a** (candidate 64cf59ac, full checks
-  PASS at 18:17Z, verifier MERGE: zones(), cover() and heard as the spec
-  says, one private helper, goldens unchanged, zones() 15.8 µs mean on
-  the largest island); DT1-R2 granted (`sim/systems.json`, the four new
-  test names). The spec's bit-2 rewording is noted to the overseer
-  (LEAD-OV5). **Sessions:** DT1 started on 3D3-DT1-orders
-  (`session_01SNkKxmwMpsZkUpcqco1gPn`, Opus high); three builders (LL1,
-  GR1, DT1), the cap while the bar reads allowed_warning. 3D3-SM1-stealth
-  is also startable but has no seat and no SM1 prompt in "The agents'
-  prompts" yet.
 - **Restart, 25 November 2026** (the overseer). The owner restarted the
   program on the 3D quality plan ("Based on the plan made by Fable, let's
   start the work. Opus 5.5 Medium for complex tasks. Sonnet 5.5 Medium for

@@ -64,7 +64,7 @@
   ],
   "next_step": "Phase 1 runs (read plan sections 6 and 12 each cycle). D22: the slice exit is not declared while the owner's latest whole-screen score is below 14. D21 (OV-R5): the slice is judged on the whole heist_play picture, at least 16 of 20 with no line at 0, scored blind; when it falls short name the lines and send their layers back. OV-R4: the verifier scores the vault 20 of 20 in WM1-buildings. Check the M75 ack in GR1's status file (LL1 acked M74). Review 3D1-LL1-shadows when LL1's status reads ready with a new ready_sha (resync 3: the three blocking points of the verdicts.md entry of 17:36Z: emberreach-19 disc tint, heist_dusk shadow tint and softness, home chosen on full picture and crop; its full checks were running on 6da32dc6 in cycle 240). Review 3D3-SM1-stealth when SM1's status reads ready with a ready_sha: blind before-and-after comparison (gain clear or large), line 9 of the scoring sheet, a verdicts.md entry, an overseer note in requests.md at its hand-off; its hook lines in client/world/world_view.gd and overlay_hud.gd are lead exceptions at the merge (SM1 lists them in its status file). 3D3-SM1-orders follows on SM1's seat (its dep 3D3-DT1-orders is merged). Builders: LL1 on 3D1-LL1-shadows' resync 3 (session_01SNkKxotUFzi8RHqfMtEWq6, Opus high); GR1 on 3D1-GR1-ground (session_01SNkKxnxYJcEde7r7hCoTYv, Opus medium; exception world_model_tests.gd one line, GR1-R1; merges only after LL1-shadows and LL1-light); SM1 on 3D3-SM1-stealth (session_01SNkKxoK4pZ5NcUrnCEqW91, Opus medium, branch claude/3d-stealth-markers). DT1 has no task left (session_01SNkKxmwMpsZkUpcqco1gPn idle). GR1-R2 granted: client/world/look_shore.gd* is 3D1-GR1-ground's. LEAD-OV5 (DT1's data-spec bit-2 rewording) and LEAD-OV6 (DT1-orders' added spec text and two new pub items) wait on the overseer; the default is that both stand. Review a ready task when it is ready (D19); LL1-shadows and LL1-light first if both are ready. A verifier builds the candidate on current main and re-runs the full checks there; in a fresh container run bash client/build.sh once (outside the sandbox: it writes /root/.cache/ruleborn) and npm ci in tools/art before run_checks.sh. When LL1's tasks merge, start 3D1-WM1-buildings (its launch prompt carries D20, OV-R3: the vault about 1.6 times its size, the largest building), then 3D1-KT1-props, then 3D1-AC1-actors, as seats come free; a phase 3 task never takes a seat a phase 1 art task waits for. Art tasks: verifier on Opus high reads reference/README.md and plan sections 4 and 8, scores without the builder's score; merge only on blind gain 'clear' or 'large', no picture worse; record each review in verdicts.md. Exceptions at merge: LL1-shadows (run.gd, creature_model.gd line), LL1-light (world_view.gd sun-side lines, LL1-R4), GR1-ground (world_model_tests.gd one line), SM1-stealth (its hook lines). After LL1-shadows merges, the phone-trial commit under Owner steps (OV-R2 item 10). Overseer notes in requests.md when: WM1-buildings' first building has pictures; M1-slice is handed off; SM1-stealth is handed off; no task can start; a card misfits.",
   "seen": {
-    "at": "2026-12-01T19:17:09Z",
+    "at": "2026-12-01T20:23:32Z",
     "heads": {
       "claude/3d-camera": "18ae7ba4d527593a82b80c10b3c82e0f0d7e1610",
       "claude/3d-character-screens": "6053b249bee313648da3509142eeb2ba738bb62f",
@@ -74,14 +74,14 @@
       "claude/3d-ground": "4419c73eaff562242b6d1e3c71906b44da4cb0bd",
       "claude/3d-kit": "ca2308becc903e76c6709028982e8ca7066e5a08",
       "claude/3d-law-fx": "358a1f08179d315ec69ff5dcb037e34e89ee7a2b",
-      "claude/3d-light": "6da32dc6530158819862b24e0323892486356988",
+      "claude/3d-light": "8abdc973eaac5ca52e429cdc1f94e53630f919ce",
       "claude/3d-look": "815e381279f5fdb9952b28866ed6dc4121f2b1d5",
       "claude/3d-mask": "d650805b76436d9a529dcdd68da2b1f8728042ce",
       "claude/3d-measure": "d7780abf4370be989ff2a3169b1b42cc8d886062",
       "claude/3d-screen": "bc1b5a2d7620e68d55e7f3cb54f193d90511eee1",
       "claude/3d-screens": "11679b2bf4d2670e7067791d3bbf32cfd64edc2d",
       "claude/3d-screens-world": "ea319807b0a7c177e1b1413c76ae945d63f3f399",
-      "claude/3d-sight": "6cf44cf95b7166781a6dff4893a45f87d9eea8c9",
+      "claude/3d-sight": "6a9a8d58bfe30a898947115cc6488e5e65e8ef33",
       "claude/3d-universe": "8d38c65e16196661441a4471fc406d82ce181edc",
       "claude/3d-world-models": "4951b9740417f185e2b302e84387d6684da2679e",
       "claude/auth": "162e29d2b42a74df530e73e5a4db4b5410897275",
@@ -152,7 +152,10 @@
     "ready": {},
     "startable": [
       "3D1-GR1-ground",
-      "BT-06"
+      "3D3-SM1-stealth",
+      "BT-05",
+      "BT-06",
+      "BT-09"
     ],
     "messages": [
       "M10",
