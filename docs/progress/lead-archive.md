@@ -5,6 +5,20 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 239**, 1 December 2026, from about 19:14Z (session
+  `session_01SNkKxosBrsTLov1YAW5vFq`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 238: LL1
+  acted on its code review for 3D1-LL1-shadows' resync 3 (08a0771d,
+  59c1ccf4, main merged at 6da32dc6; status: re-render, client tests,
+  full checks and hand-off next; `ready_sha` null); DT1 finished the
+  extension's noise(), route() and foresee() for 3D3-DT1-orders
+  (19ffb196, main merged; status: pre-check running on 19ffb196, then
+  owners.py diff and ready). GR1's session is idle, waiting for LL1's two
+  tasks, as planned; M75 is not yet acked in its status file.
+  **Verify / merge:** nothing ready. **Sessions:** none started; three
+  builders (LL1, GR1, DT1), the cap while the seven-day bar reads
+  `allowed_warning` (GR1's session shows it).
+
 - **Cycle 238**, 1 December 2026, from about 18:39Z (session
   `session_01SNkKxrLMo9GJodBzMJ33s8`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). The changes since cycle 237: LL1
