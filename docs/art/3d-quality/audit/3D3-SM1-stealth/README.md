@@ -25,6 +25,17 @@ The slice's gains hold:
   in heist_close, which was already off-frame before this task.
 - **Q6:** one marker per guard, enforced by check 379.
 
+## Hiding places and D23
+
+The pictures were rendered while the screen still marked hiding places from
+`cover()` bits 2 and 3, the feature alone, so the pale rings sit on every tall
+grass tile inside a shown zone. Decision D23 (plan section 12) moved that to
+bit 4, "hides now", which 3D3-DT1-cover adds to the simulation. The screen now
+reads bit 4 only (check 373). Until DT1-cover merges no tile sets it, so no
+hiding ring shows; the unlit dots, the zones, markers and heard rings are
+unchanged. Once bit 4 is set, the rings fall only where a still crew member
+would be hidden now.
+
 ## One picture per state
 
 `state_unaware.jpg`, `state_suspicious.jpg`, `state_investigating.jpg`,

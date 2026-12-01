@@ -8,12 +8,12 @@
   "task_state": "in_progress",
   "claimed_at": "2026-12-01T20:25:00Z",
   "lease_until": "2026-12-01T23:25:00Z",
-  "updated_at": "2026-12-01T21:45:00Z",
-  "expected_next_update_by": "2026-12-01T22:30:00Z",
+  "updated_at": "2026-12-01T22:25:00Z",
+  "expected_next_update_by": "2026-12-01T23:10:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": null,
-    "next_step": "All proof pictures, the clip and three line-9 rounds are in docs/art/3d-quality/audit/3D3-SM1-stealth/. Next: merge main, full checks, record, owners diff, ready_sha."
+    "next_step": "Review fixes and D23 (hiding places from cover() bit 4) committed; base merged (1d4ac081). Next: full checks on the pushed HEAD, record, owners diff, ready_sha."
   },
   "precheck": null,
   "gate_request": null,
@@ -24,8 +24,14 @@
     {
       "id": "SM1-R1",
       "to": "lead",
-      "what": "Hook lines outside SM1's files, applied on claude/3d-stealth-markers so the checks run: client/world/world_view.gd line 182 `anchors = StealthAnchors.new(self)` (was FxAnchors.new), line 691 `StealthZones.sight(self)` (was FxGround.sight); client/tests/run.gd line 618 `await StealthTests.new(self, check).run()` (StealthTests runs ScreenClearTests first, as run.gd is at gdlint's 1000 lines). overlay_hud.gd is not touched.",
+      "what": "Hook lines outside SM1's files, applied on claude/3d-stealth-markers so the checks run: client/world/world_view.gd line 182 `anchors = StealthAnchors.new(self)` (was FxAnchors.new), line 691 `StealthZones.sight(self)` (was FxGround.sight); client/tests/run.gd line 618 `await StealthTests.new(self, check).run()` (StealthTests runs ScreenClearTests first, as run.gd is at gdlint's 1000 lines). overlay_hud.gd is not touched. The .uid files of SM1's new files are committed with them: client/world/stealth_anchors.gd.uid, client/world/stealth_zones.gd.uid, client/tests/stealth_tests.gd.uid, client/tests/stealth_shots_tests.gd.uid.",
       "default": "The lead applies these three lines at the merge as exceptions."
+    },
+    {
+      "id": "SM1-R2",
+      "to": "lead",
+      "what": "D23 and OV-R6: the card's hiding places come from cover() bit 4, which 3D3-DT1-cover adds and which is not on main yet. The screen reads bit 4 only, so until DT1-cover merges no hiding ring shows (the unlit dots, the zones, markers and heard rings are unaffected). The proof pictures predate D23 and show the rings on tall grass, as the README says.",
+      "default": "Review and merge 3D3-SM1-stealth once 3D3-DT1-cover has merged, as its deps say. SM1 then re-renders one picture of a zone with a hiding ring from bit 4 if the verifier asks for it."
     }
   ],
   "answers": [],

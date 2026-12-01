@@ -4,13 +4,13 @@
 - Progress: 0 of 2 tasks merged; 0 items passed by the gate.
 - Done: the zones, cover marks, meter, six icons and heard pointer are built, with 9 client tests (all pass headless).
 - Next: merge main, the full checks, then hand off.
-- Blocked by: none.
+- Blocked by: 3D3-DT1-cover for the hiding rings (bit 4, D23); everything else is ready.
 - Owner decision needed: none.
 
 | Deliverable | State |
 |---|---|
 | Three zones from `zones()` | built, tested |
-| Hiding places from `cover()` | built, tested |
+| Hiding places from `cover()` bit 4 (D23) | built, tested; shows once 3D3-DT1-cover sets bit 4 |
 | Meter on the guard's marker | built, tested |
 | Six state icons | built, tested |
 | Heard | built, tested |
@@ -27,6 +27,8 @@ First session, 1 December 2026: task claimed.
 21:45 UTC: round 3. The mid and far zones keep more of the alarm's red and are a little stronger, and the line between zones is firmer. The proof set is in `docs/art/3d-quality/audit/3D3-SM1-stealth/` with a README that says how each picture was made: six states, flat and height (a RAISED island variant, since no guard on WorldTests' island sees its raised ground), the 10 s clip (a time-lapse of guard 0's 76 s from Unaware to Alerted and back), text 200% and high contrast, and before and after. The audit set is unchanged: heist_play band 55.64%, and Q11 the same as on main.
 
 Line 9 (Density) by round: round 1 scored 1 (the marker was too small); round 2 scored 1–2 (it reads at play size, but mid and far zones looked beige); round 3 scored 2 (three distinct red bands, though the gain is modest).
+
+22:25 UTC: code review (requesting-code-review) fixed. Heard sounds are kept per view and per replay, so a new replay clears them even at the same tick and one view no longer clears another's (`StealthZones._mine`). The swell memory resets on a new replay (`StealthAnchors.follow`). The marker-bounds check now proves the heard pointer widens the chip (check 379). New check 381. Base merged (1d4ac081), taking in D23: hiding places now come from `cover()` bit 4, "hides now", and the feature bits 2 and 3 alone mark nothing (check 373, seen failing first). Bit 4 arrives with 3D3-DT1-cover (request SM1-R2). Left as they are, all low: the corner-of-eye tones, icon polygons built each frame, and ScreenClearTests running inside StealthTests (run.gd is at gdlint's 1000 lines).
 
 ## Tried and failed
 
