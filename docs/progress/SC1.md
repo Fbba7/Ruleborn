@@ -43,6 +43,19 @@
 
 **SC1-R4** (fx_anchors' chrome count 34 → 38 in `budgets.json`) is granted; the lead writes it at the merge. So `check_screens` is expected to fail only on that line (see Checks).
 
+**Code review (resync)** (order 8, `requesting-code-review`). A reviewer subagent read the resync's diff against the send-back. Its findings and what I did (6fd9ce6):
+1. *Important:* with laws carrying chips the laws' column grew, and the hint, laid at the room's top, stood over the law chips. Fixed: the hint stands at the room's top or under the laws' foot, whichever is lower, and the room grows by the difference. Test `ScreenClearTests._hint_clear`: three laws with chips, the hint clear of the laws, the clock, the alarm and the loot.
+2. *Important:* the hint followed only the room, so a rebuilt loot panel (which moves the holder) left it behind. Fixed: it also follows the holder, the laws (size and visibility) and its own size. `_hint_clear` rebuilds the loot and checks again.
+3. *Minor:* `_realm` checked one turn. It now checks all four quarter turns.
+4. *Minor:* the outline cache was keyed on the statics' child count. It is now keyed on the pieces themselves (their count and instance ids).
+5. *Minor:* the hint's size was set before the first layout. It is now set by the deferred follow, after layout.
+6. *Minor, not done:* adding `PoolStones` to `OUTLINE`. They sit inside the pools' box, so the frame does not change.
+7. *Minor, not done:* the empty holder's gap in its column; it draws nothing and moves nothing on screen.
+
+At the shot the layout is unchanged by these fixes: the HUD still ends at y 530, so the band stays 0.5564; frame draw calls 120 / 119 / 122 / 121, equal to main. Focused tests: 0 failures; gdlint clean; `owners.py diff`: OK.
+
+**Checks (resync).** Full checks: the status file's `precheck`, at 6fd9ce6. As before, `check_screens` is expected to fail only on SC1-R4's line (fx_anchors 38 against 34), which the lead writes at the merge.
+
 ### First pass
 
 
@@ -57,10 +70,10 @@
 | File | Grant | Lines |
 |---|---|---|
 | `client/scripts/heist_screen.gd` | SC1-R2 | 388 (gait hidden while choosing), 644 and 681 (rims), 709 (the call to `hud.slim_panels`), 738 (gait and pause among the panels markers keep off), 853 (Cast's least width); one blank line inside `_build` removed (was 603), to keep the file at 1000 lines |
-| `client/scripts/heist_hud.gd` | SC1-R2 | 169-232 (`slim_panels`, the layout moved out of the screen; since the resync, the hint's room and holder), 252-253, 267-268 (the caption's shrink stops at 13 points), 602, 604-606 (loot caption on one line) |
+| `client/scripts/heist_hud.gd` | SC1-R2 | 169-243 (`slim_panels`, the layout moved out of the screen; since the resync, the hint's room and holder, kept under the laws), 263-264, 278-279 (the caption's shrink stops at 13 points), 613, 615-617 (loot caption on one line) |
 | `client/scripts/heist_hand.gd` | SC1-R2 | 38-40 (`tray`), 132-165 (the call to `fit_tray`, `cast_least`, `fit_tray`) |
 | `client/world/fx_anchors.gd` | SC1-R2 | 75-76, 172-173, 205-307, 484-495, 499-500, 512-513, 515-516 (one line removed after 510) |
-| `client/world/stage_view.gd` | resync (cycle 231) | 16-20 (`OUTLINE`), 29-33 (`frame_whole`), 48-52, 127-138, 141 (one line removed after 143), 148-221 (`_drawn_box`, `_read_outline`, `outline_pieces`) |
+| `client/world/stage_view.gd` | resync (cycle 231) | 16-20 (`OUTLINE`), 29-33 (`frame_whole`), 48-52, 127-138, 141 (one line removed after 143), 148-223 (`_drawn_box`, `_read_outline`, `outline_pieces`) |
 | `client/scripts/realm_screen.gd` | resync (cycle 231) | 55-58 (`frame_whole = true`, `fill = 1.03`) |
 | `client/tests/run.gd` | SC1-R3 | 618: `await ScreenClearTests.new(self, check).run()`, in place of HeistFxTests' line |
 
