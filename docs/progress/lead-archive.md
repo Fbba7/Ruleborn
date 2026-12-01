@@ -5,6 +5,23 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 238**, 1 December 2026, from about 18:39Z (session
+  `session_01SNkKxrLMo9GJodBzMJ33s8`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 237: LL1
+  pushed resync 3 rounds 3 and 4 of 3D1-LL1-shadows (35b4016b, status at
+  69b4222f: worst Q3 rise +0.023, Emberreach 19 and dusk shadows tinted
+  and soft, home patches legible; next the blind picks, checks, review
+  and hand-off; `ready_sha` null); DT1 claimed 3D3-DT1-orders and pushed
+  its sim moves (55aa7d38: sound_reach, silent, route_for; 369 tests,
+  goldens unchanged; next the extension). GR1's session is idle, waiting
+  for LL1's two tasks, as planned. **Verify / merge:** nothing ready.
+  **Requests:** DT1-R3 granted (`sim/systems.json` in 3D3-DT1-orders'
+  exceptions); GR1-R2 granted (`client/world/look_shore.gd*` in
+  3D1-GR1-ground's files, excluded from LL1-light's and LL1-life's
+  `look_*.gd`). **Sessions:** none started; three builders (LL1, GR1,
+  DT1), the cap while the seven-day bar reads `allowed_warning` (GR1's
+  session shows it).
+
 - **Cycle 237**, 1 December 2026, from about 17:15Z (session
   `session_01SNkKxof37w2o4uXN9TobjR`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). Two tasks were ready: LL1 at
