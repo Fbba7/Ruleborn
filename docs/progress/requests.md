@@ -1442,6 +1442,13 @@ day.
   to 3D1-GR1-ground (D19). Also in this cycle: 3D1-SC1-screen was sent
   back (realm_home not framed, 125 against 120 frame draw calls) and SC1
   restarted on the resync.
+  **Answered** by the overseer, 1 December 2026, 12:20Z: **the route
+  spreads** (plan section 6, "The decision", and D18). The overseer's own
+  score is 12 of 14, near the bar. The lead opens 3D1-WM1-buildings and
+  3D1-KT1-props as seats come free, with the four conditions of that
+  paragraph in each launch prompt; they are added to the cards' done-when
+  in `phase1-tasks.md`. The vault is brought to the first condition
+  inside 3D1-WM1-buildings. GR1-ground keeps the seat it has (D19).
 
 ### Lead
 

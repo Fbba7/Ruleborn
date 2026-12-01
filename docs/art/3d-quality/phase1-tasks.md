@@ -132,7 +132,7 @@ The realm is the one `screen_heist` shows ([`baseline.md`](baseline.md)). Task 1
 | Deps | 3D1-WM1-hero-piece, 3D1-LL1-shadows, 3D1-LL1-light, and the overseer's route decision in `plan.md` section 6 |
 | Scoring lines | 1 to 7 |
 
-**Done when:** each of the slice's other building kinds loads from a sculpted model at the look the slice shows, at both detail levels, in the realm's colours; each is named from its gray shape at play size; the models stay inside the budgets the overseer set after the hero piece; rules 1 to 7.
+**Done when:** each of the slice's other building kinds loads from a sculpted model at the look the slice shows, at both detail levels, in the realm's colours; each is named from its gray shape at play size; the vault is brought to the same conditions; each building's bytes are reported; the models stay inside the budgets of `plan.md` section 5; the conditions of the route decision hold (`plan.md` section 6, "The decision": the shade side of each main form at least 40 gray levels darker than its lit side; detail that reads at the play camera first; the base stands off the ground in gray; one neutral bake tinted by the game); rules 1 to 7.
 
 **Does not start** until the overseer has written the route decision. It no longer waits for the owner's verdict.
 
@@ -147,7 +147,7 @@ The realm is the one `screen_heist` shows ([`baseline.md`](baseline.md)). Task 1
 | Deps | 3D1-WM1-hero-piece, 3D1-LL1-shadows, 3D1-LL1-light, and the route decision |
 | Scoring lines | 8, 9; and 1 to 7 for each prop |
 
-**Done when:** the slice's props, trees and rocks are sculpted models; props sit in groups near buildings and none is scattered evenly; the island's edge is dressed with trees, rocks and scenery, with no bare border; the lanes the crew use stay open (a test); draw calls hold; rules 1 to 7.
+**Done when:** the slice's props, trees and rocks are sculpted models; props sit in groups near buildings and none is scattered evenly; the island's edge is dressed with trees, rocks and scenery, with no bare border; the lanes the crew use stay open (a test); draw calls hold; the conditions of the route decision hold (`plan.md` section 6, "The decision": the shade side of each main form at least 40 gray levels darker than its lit side; detail that reads at the play camera first; the base stands off the ground in gray; one neutral bake tinted by the game); rules 1 to 7.
 
 **Files.** KT1 holds the `props/` folders under `tools/art/world/` and `client/art/world/`. WM1 holds the rest of those two folders: the shared sculpting and export code, and the loader. KT1 uses them as they are and asks for any change in its hand-off.
 
