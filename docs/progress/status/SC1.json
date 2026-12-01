@@ -9,10 +9,10 @@
   "task_state": "in_progress",
   "claimed_at": "2026-12-01T05:52:32Z",
   "lease_until": "2026-12-01T09:00:17Z",
-  "updated_at": "2026-12-01T07:20:00Z",
-  "expected_next_update_by": "2026-12-01T08:05:00Z",
+  "updated_at": "2026-12-01T07:45:59Z",
+  "expected_next_update_by": "2026-12-01T08:30:59Z",
   "long_run": null,
-  "progress_marker": "review fixes in 202c93ef (gait hidden while choosing, chips off gait/pause, room clamp, flip only at 100%); lint clean; 22 focused ok; band still 0.553; full checks running on 202c93ef",
+  "progress_marker": "full checks on 202c93ef failed one test (loot caption 33 px in pt on 9:16); fixed with a 13-point floor in 79a04e86 (test _small, red without the fix); main 6026c424 merged; run.gd per M72 (ScreenClearTests takes HeistFxTests' line and runs it); 23 focused ok; band 0.553 unchanged; full checks running on 7faf16ec",
   "precheck": null,
   "gate_request": null,
   "ready_sha": null,
@@ -20,7 +20,8 @@
   "acks": [
     "cycle-225-start",
     "cycle-226-SC1-R1",
-    "cycle-226-SC1-R2"
+    "cycle-226-SC1-R2",
+    "cycle-229-M72"
   ],
   "requests": [
     {
@@ -48,5 +49,5 @@
       "answer": "granted in cycle 226 (layout and marker lines only; list changed line ranges)"
     }
   ],
-  "next_step": "wait for the full checks on 202c93ef, record the precheck, set ready"
+  "next_step": "wait for the full checks on 7faf16ec, record the precheck, set ready"
 }
