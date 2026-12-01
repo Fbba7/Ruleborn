@@ -239,7 +239,8 @@ static func _one_line(l: Label, slim := false) -> void:
 		var room := (l.size.x - l.get_theme_stylebox("normal").get_minimum_size().x) * 0.97
 		var px := full
 		if wide > room and room > 0.0:
-			px = maxi(int(full * 0.8), int(floorf(full * room / wide)))
+			# Never under §21.8's 13 points, which binds at normal text.
+			px = maxi(maxi(int(full * 0.8), int(floorf(full * room / wide))), ceili(13 * UI.PX_PER_POINT))
 		if px != l.get_theme_font_size("font_size"):
 			l.add_theme_font_size_override("font_size", px))
 

@@ -30,6 +30,7 @@ func run() -> void:
 	await _edges()
 	await _ring()
 	await _picker()
+	await _small()
 
 
 ## A heist screen on a phone's frame, landed and its crew sent to sneak, at
@@ -120,6 +121,11 @@ func _band() -> void:
 		ok = ok and share >= (BAND if text == 100 else BAND_125)
 		# Above 100% the hand keeps its orders one over the other, as on main.
 		ok = ok and (text == 100 or screen.hand.vertical)
+		# The slimmer panels shrink no words under §21.8's 13 points.
+		for l: Label in screen.find_children("*", "Label", true, false):
+			if l.get_theme_font_size("font_size") < 13 * UI.PX_PER_POINT:
+				ok = false
+				seen.append("%s at %d px" % [l.name, l.get_theme_font_size("font_size")])
 		seen.append("%d%%: rows %d..%d, %.3f, hand %s" % [text, s.x, s.x + s.y, share,
 				"vertical" if screen.hand.vertical else "side by side"])
 		screen.get_parent().queue_free()
@@ -223,3 +229,31 @@ func _picker() -> void:
 	Settings.apply()
 	check.call("while the crew chooses where to land, the gait's and pause's buttons are hidden (3D1-SC1-screen)",
 			choosing and not gait and not pause, "choosing %s, gait %s, pause %s" % [choosing, gait, pause])
+
+
+## The slimmer panels shrink no words under §21.8's 13 points, mounted as
+## run.gd's check mounts it: in the longer language, on the 9:16 window.
+func _small() -> void:
+	var scale := Settings.text_scale
+	var was := tree.root.size
+	Settings.text_scale = 100
+	Settings.apply()
+	Strings.set_locale(Strings.LOCALES[-1])
+	tree.root.size = Vector2i(540, 960)
+	var screen: Control = load(HEIST).instantiate()
+	tree.root.add_child(screen)
+	await tree.process_frame
+	screen.set_process(false)
+	await tree.process_frame
+	var small: Array[String] = []
+	for l: Label in screen.find_children("*", "Label", true, false):
+		if l.get_theme_font_size("font_size") < 13 * UI.PX_PER_POINT:
+			small.append("%s at %d px" % [l.name, l.get_theme_font_size("font_size")])
+	screen.queue_free()
+	await tree.process_frame
+	tree.root.size = was
+	Strings.set_locale("en")
+	Settings.text_scale = scale
+	Settings.apply()
+	check.call("the heist's slimmer panels shrink no text under 13 points, in the longer language on a narrow phone "
+			+ "(3D1-SC1-screen, §21.8)", small.is_empty(), ", ".join(small))
