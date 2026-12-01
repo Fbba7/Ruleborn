@@ -136,7 +136,18 @@ th{font-weight:600; color:var(--muted); font-size:.8rem}
 .chip input{position:absolute; opacity:0; inset:0; margin:0; cursor:pointer}
 .chip:has(input:checked){background:var(--accent-soft); border-color:var(--accent); color:var(--ink); font-weight:600}
 .chip:has(input:focus-visible){outline:2px solid var(--accent); outline-offset:2px}
-label.fl{display:block; font-size:.9rem; font-weight:600; margin-bottom:6px}
+label.fl,.fl{display:block; font-size:.9rem; font-weight:600; margin-bottom:6px}
+.scorebox{margin:0 0 14px}
+.score{display:grid; grid-template-columns:1fr auto; gap:2px 10px; align-items:center; margin-bottom:12px}
+.score label{font-size:.9rem}
+.score output{font-family:var(--head); font-weight:700; font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap}
+.score input[type=range]{grid-column:1 / -1; width:100%; margin:4px 0 0; accent-color:var(--accent)}
+.score.unset input[type=range]{opacity:.4}
+.score .ghost{grid-column:1 / -1; justify-self:start; font-size:.8rem; padding:2px 8px}
+.scorecmp{display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:8px}
+.scorecmp div{background:var(--surface2); border-radius:10px; padding:8px 12px}
+.scorecmp b{display:block; font-family:var(--head); font-size:1.3rem; font-variant-numeric:tabular-nums}
+.scorecmp span{font-size:.8rem; color:var(--muted)}
 textarea{width:100%; font:inherit; color:inherit; background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:10px; resize:vertical}
 .row{display:flex; align-items:center; gap:10px; margin-top:10px; flex-wrap:wrap}
 .row .grow{margin-right:auto; font-size:.8rem; color:var(--muted)}
@@ -218,6 +229,11 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
     <form id="form" hidden style="margin-top:14px">
       <fieldset class="opts" id="opts"><legend class="vh">Your verdict</legend></fieldset>
       <fieldset class="chips" id="chips"><legend>What is it about? (optional)</legend></fieldset>
+      <div class="scorebox" id="scorebox" hidden>
+        <p class="fl">Your score (optional)</p>
+        <p class="hint" style="margin-bottom:10px">0 to 20, as on the scoring sheet: 18 or more is at the bar, 14 is near it. The overseer's score is shown once you save yours.</p>
+        <div id="scorerows"></div>
+      </div>
       <label class="fl" for="fb">In your own words</label>
       <textarea id="fb" rows="4" maxlength="4000" placeholder="What is good, what is not, what you want next."></textarea>
       <div class="row">
@@ -320,15 +336,21 @@ const store = {
 function areasOf(x){ return (Array.isArray(x) ? x : []).filter(a => typeof a === "string" && AREA[a]).slice(0, 10); }
 function versions(s){
   if (!s || !VERDICT[s.verdict]) return [];
-  const one = v => ({ verdict: v.verdict, feedback: str(v.feedback), areas: areasOf(v.areas), at: str(v.at || v.savedAt, 40), kind: v.kind === "edit" ? "edit" : "first" });
+  const one = v => ({ verdict: v.verdict, feedback: str(v.feedback), areas: areasOf(v.areas), at: str(v.at || v.savedAt, 40), kind: v.kind === "edit" ? "edit" : "first", scene: score(v.scene), piece: score(v.piece) });
   if (Array.isArray(s.history) && s.history.length) return s.history.filter(v => v && VERDICT[v.verdict]).slice(0, 200).map(one);
   return [one(s)];
 }
 function lastVersion(s){ const v = versions(s); return v[v.length - 1] || null; }
+const score = x => Number.isInteger(x) && x >= 0 && x <= 20 ? x : null;
+// Reviews from R3 on ask the owner for a score; the overseer's own score is held back until the owner saves.
+const asksScore = r => !!r && r.askScore !== false;
+function reveal(r){ return !asksScore(r) || (!!db && (!canWrite || hasVerdict(r.id))); }
+let shownReveal = null;
 
 /* ---------- the review's report (static) ---------- */
 function renderDay(){
   const d = review(), root = $("#day");
+  shownReveal = d ? reveal(d) : true;
   root.replaceChildren();
   if (!d){ root.append(h("p", { class: "card", text: "No review yet. The first one comes with the first component's pictures." })); return; }
   root.append(
@@ -337,7 +359,7 @@ function renderDay(){
       h("h1", { text: d.component }),
       h("p", { class: "lede", text: d.oneLine }),
       h("p", { class: "onote", id: "onote", hidden: true })),
-    pictures(d), d.bar ? bar(d.bar) : null, report(d));
+    pictures(d), shownReveal ? (d.bar ? bar(d.bar) : null) : held(), report(d));
   applyCmp();
 }
 function pictures(d){
@@ -391,6 +413,11 @@ function bar(b){
     h("ul", { class: "legend" }, marks.map(m => h("li", {}, h("span", { class: "mk " + kinds[m.kind] }), h("span", {}, h("b", { text: String(m.at) }), " · " + m.label)))),
     b.note ? h("p", { class: "note", text: b.note }) : null);
 }
+function held(){
+  return h("section", { class: "card" }, h("h2", { text: "Distance to the bar" }),
+    h("p", { class: "hint", text: "The overseer's score is shown once you give yours. Look at the pictures, then score the whole screen below." }),
+    h("div", { style: "margin-top:10px" }, h("button", { type: "button", class: "ghost", text: "Give your score", onclick: () => $("#verdict").scrollIntoView({ behavior: "smooth", block: "start" }) })));
+}
 function pips(n){
   if (n == null) return h("span", { class: "na", text: "not this piece" });
   n = Math.max(0, Math.min(2, Number(n) || 0));
@@ -402,9 +429,10 @@ function report(d){
   const sec = h("section", { class: "card report" },
     h("h2", { text: "The honest report", style: "margin:0" }),
     list("Still weak", d.weak), list("Not done today", d.notDone), para("The overseer's decision", d.decision), para("Next", d.next));
-  if (d.facts && d.facts.length) sec.append(h("details", {}, h("summary", { text: "The numbers" }),
-    h("div", { class: "scroll" }, h("table", {}, h("tbody", {}, d.facts.map(f => h("tr", {}, h("th", { scope: "row", text: f[0] }), h("td", { text: f[1] }))))))));
-  if (d.sheet) sec.append(h("details", {}, h("summary", { text: "Line by line" }),
+  const facts = (d.facts || []).filter(f => shownReveal || !/score/i.test(f[0]));
+  if (facts.length) sec.append(h("details", {}, h("summary", { text: "The numbers" }),
+    h("div", { class: "scroll" }, h("table", {}, h("tbody", {}, facts.map(f => h("tr", {}, h("th", { scope: "row", text: f[0] }), h("td", { text: f[1] }))))))));
+  if (d.sheet && shownReveal) sec.append(h("details", {}, h("summary", { text: "Line by line" }),
     h("div", { class: "scroll" }, h("table", {},
       h("thead", {}, h("tr", {}, h("th", { text: "Line" }), d.sheet.cols.map(c => h("th", { text: c })))),
       h("tbody", {}, d.sheet.rows.map((r, i) => h("tr", {}, h("th", { scope: "row", text: (i + 1) + ". " + r[0] }), r.slice(1).map(v => h("td", {}, pips(v)))))))),
@@ -432,6 +460,33 @@ Object.keys(VERDICT).forEach(k => $("#opts").append(
   h("label", { class: "opt c-" + k }, h("input", { type: "radio", name: "v", value: k }), h("b", { text: VERDICT[k].label }), h("span", { text: VERDICT[k].does }))));
 Object.keys(AREA).forEach(k => $("#chips").append(h("label", { class: "chip" }, h("input", { type: "checkbox", name: "a", value: k }), AREA[k])));
 
+const scoreVals = { scene: null, piece: null };
+function scoreRow(key, labelText){
+  const out = h("output", { id: "out-" + key });
+  const range = h("input", { type: "range", min: "0", max: "20", step: "1", value: "10", id: "rng-" + key, "aria-label": labelText + ", 0 to 20" });
+  const row = h("div", { class: "score unset", id: "row-" + key }, h("label", { for: "rng-" + key, text: labelText }), out, range,
+    h("button", { type: "button", class: "ghost", text: "No score", onclick: () => { scoreVals[key] = null; paintScores(); updateButton(); saveDraft(); } }));
+  range.addEventListener("input", () => { scoreVals[key] = Number(range.value); paintScores(); });
+  return row;
+}
+function paintScores(){
+  ["scene", "piece"].forEach(k => {
+    const row = $("#row-" + k); if (!row) return;
+    const v = scoreVals[k];
+    row.classList.toggle("unset", v == null);
+    $("#out-" + k).textContent = v == null ? "not given" : v + " of 20";
+    if (v != null) $("#rng-" + k).value = v;
+  });
+}
+function buildScores(){
+  const d = review(), box = $("#scorebox");
+  box.hidden = !asksScore(d);
+  $("#scorerows").replaceChildren();
+  if (box.hidden) return;
+  $("#scorerows").append(scoreRow("scene", "The whole screen"));
+  if (d.pieceLabel) $("#scorerows").append(scoreRow("piece", str(d.pieceLabel, 80)));
+  paintScores();
+}
 const picked = () => { const r = document.querySelector("input[name=v]:checked"); return r && VERDICT[r.value] ? r.value : null; };
 const pickedAreas = () => [...document.querySelectorAll("input[name=a]:checked")].map(c => c.value).filter(a => AREA[a]);
 function fillForm(v){
@@ -439,14 +494,17 @@ function fillForm(v){
   const areas = areasOf(v && v.areas);
   document.querySelectorAll("input[name=a]").forEach(c => { c.checked = areas.includes(c.value); });
   $("#fb").value = v ? str(v.feedback) : "";
+  scoreVals.scene = v ? score(v.scene) : null; scoreVals.piece = v ? score(v.piece) : null;
+  paintScores();
   updateButton();
 }
 function draftKey(){ return "audit-draft-review-" + current; }
 function loadDraft(){ try { const d = JSON.parse(store.get(draftKey()) || "null"); return d && typeof d === "object" ? d : null; } catch (e){ return null; } }
-function saveDraft(){ if (current && mode !== "view") store.set(draftKey(), JSON.stringify({ verdict: picked(), areas: pickedAreas(), feedback: $("#fb").value })); }
+function saveDraft(){ if (current && mode !== "view") store.set(draftKey(), JSON.stringify({ verdict: picked(), areas: pickedAreas(), feedback: $("#fb").value, scene: scoreVals.scene, piece: scoreVals.piece })); }
 function sameAsSaved(){
   const last = lastVersion(saved[current]);
-  return !!last && picked() === last.verdict && $("#fb").value.trim() === last.feedback && pickedAreas().join() === last.areas.join();
+  return !!last && picked() === last.verdict && $("#fb").value.trim() === last.feedback && pickedAreas().join() === last.areas.join()
+    && scoreVals.scene === last.scene && scoreVals.piece === last.piece;
 }
 function updateButton(){
   $("#count").textContent = $("#fb").value.length + " of 4,000";
@@ -462,7 +520,16 @@ function summaryEl(s){
     v.areas.length ? h("div", { class: "tags" }, v.areas.map(a => h("span", { text: AREA[a] }))) : null,
     h("blockquote", {}, h("p", { text: v.feedback ? "“" + v.feedback + "”" : "(no words)" }),
       h("cite", { text: (n > 1 ? "Edit " + (n - 1) + ", " : "Saved ") + fmt(v.at) })),
+    scoresEl(review(), v),
     canWrite ? h("div", {}, h("button", { type: "button", class: "ghost", text: "Edit verdict", onclick: () => { mode = "edit"; fillForm(loadDraft() || v); $("#status").textContent = ""; renderLive(); $("#fb").focus(); } })) : null);
+}
+
+function scoresEl(r, v){
+  if (!asksScore(r)) return null;
+  const cell = (num, who) => h("div", {}, h("b", { text: num == null ? "–" : num + " of 20" }), h("span", { text: who }));
+  const cells = [cell(v.scene, "Your score, the whole screen"), cell(score(r.sceneScore), "The overseer's, the whole screen")];
+  if (r.pieceLabel) cells.push(cell(v.piece, "Your score, " + str(r.pieceLabel, 60).toLowerCase()), cell(score(r.pieceScore), "The overseer's, " + str(r.pieceLabel, 60).toLowerCase()));
+  return h("div", { class: "scorecmp" }, cells);
 }
 
 /* ---------- asks ---------- */
@@ -545,6 +612,7 @@ function renderLive(){
   $("#verdict").hidden = !d;
   renderNav();
   if (!d) return;
+  if (reveal(d) !== shownReveal) renderDay();
   if (canWrite){
     if (mode === "new" && has && !busy) mode = "view";
     if (mode !== "new" && !has) mode = "new";
@@ -583,6 +651,7 @@ function renderLive(){
   $("#hist").replaceChildren(...vs.map((v, i) => h("li", { class: "c-" + v.verdict },
     h("span", {}, h("b", { text: VERDICT[v.verdict].label }), " · " + (i ? "edit " + i : "first verdict") + (fmt(v.at) ? " · " + fmt(v.at) : "")),
     v.areas.length ? h("div", { class: "tags" }, v.areas.map(a => h("span", { text: AREA[a] }))) : null,
+    v.scene != null || v.piece != null ? h("span", { class: "hint", text: [v.scene != null && "Whole screen " + v.scene + " of 20", v.piece != null && str(d.pieceLabel, 60) + " " + v.piece + " of 20"].filter(Boolean).join(" · ") }) : null,
     h("span", { text: v.feedback ? "“" + v.feedback + "”" : "(no words)", style: "white-space:pre-wrap;overflow-wrap:anywhere" }))).reverse());
 
   const note = $("#onote"), st = over.status;
@@ -627,6 +696,7 @@ function setDay(id, fromUser){
   if (fromUser) pickedByUser = true;
   current = id;
   mode = hasVerdict(current) ? "view" : "new";
+  buildScores();
   fillForm(mode === "new" ? loadDraft() : null);
   const i = REVIEWS.findIndex(r => r.id === current);
   $("#daysel").value = current; $("#next").disabled = i <= 0; $("#prev").disabled = i >= REVIEWS.length - 1;
@@ -679,13 +749,16 @@ $("#form").addEventListener("submit", async ev => {
   if (!verdict || busy || !db || !canWrite || !current || sameAsSaved()) return;
   const r = review(), s = saved[current], prev = versions(s), n = prev.length, last = prev[n - 1];
   const feedback = $("#fb").value.trim(), areas = pickedAreas(), at = new Date().toISOString();
-  const history = prev.concat([{ verdict, feedback, areas, at, kind: n ? "edit" : "first" }]);
-  const doc = { schema: 3, review: r.id, day: r.day, component: r.component, verdict, feedback, areas, savedAt: at, firstSavedAt: (s && str(s.firstSavedAt, 40)) || (prev[0] && prev[0].at) || at, edits: n, history };
+  const sc = asksScore(r) ? { scene: scoreVals.scene, piece: r.pieceLabel ? scoreVals.piece : null } : { scene: null, piece: null };
+  const history = prev.concat([Object.assign({ verdict, feedback, areas, at, kind: n ? "edit" : "first" }, sc)]);
+  const doc = { schema: 3, review: r.id, day: r.day, component: r.component, verdict, feedback, areas, scene: sc.scene, piece: sc.piece, savedAt: at, firstSavedAt: (s && str(s.firstSavedAt, 40)) || (prev[0] && prev[0].at) || at, edits: n, history };
   busy = true; updateButton(); $("#status").textContent = "Sending…";
   const what = "review " + r.id + " (" + r.component + (r.task ? ", " + r.task : "") + ")";
   const head = n ? "Owner's verdict on " + what + ", edit " + n + ": " + VERDICT[verdict].label + " (was: " + VERDICT[last.verdict].label + ")"
                  : "Owner's verdict on " + what + ", first verdict: " + VERDICT[verdict].label;
-  const about = areas.length ? "\nAbout: " + areas.map(a => AREA[a]).join(", ") : "";
+  const about = (areas.length ? "\nAbout: " + areas.map(a => AREA[a]).join(", ") : "")
+    + (asksScore(r) ? "\nScore, the whole screen: " + (sc.scene == null ? "not given" : sc.scene + " of 20") : "")
+    + (asksScore(r) && r.pieceLabel ? "\nScore, " + r.pieceLabel + ": " + (sc.piece == null ? "not given" : sc.piece + " of 20") : "");
   const fb = feedback ? "\nFeedback: " + clean(feedback) : "\nFeedback: (none)";
   const was = n && last.feedback && last.feedback !== feedback ? "\nEarlier feedback: " + clean(last.feedback) : "";
   const sent = await tell($("#verdict"), head + about + fb + was);

@@ -141,7 +141,8 @@
    "3D1-SC1-screen: sent back (home realm not framed; 125 draw calls against a budget of 120)."
   ],
   "decision": "The same method now spreads to the slice's other buildings and props, with four conditions: shade side at least 40 gray levels darker, detail that reads at the play camera first, the base standing off the grass, and one shared bake within the size budgets. You can overrule this with your verdict.",
-  "next": "Tomorrow's pictures should show the shadow pass and the first of the other buildings, if they pass review."
+  "next": "Tomorrow's pictures should show the shadow pass and the first of the other buildings, if they pass review.",
+  "askScore": false
  },
  {
   "id": "R2",
@@ -302,6 +303,8 @@
     }
    ],
    "note": "Scored on all ten lines of the sheet, at the play camera. From now on every review shows this number."
-  }
+  },
+  "askScore": false,
+  "sceneScore": 4
  }
 ]

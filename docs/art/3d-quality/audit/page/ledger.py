@@ -10,6 +10,12 @@ develops is shown to the owner as its own review (reviews.json, R1, R2, ...),
 as soon as it is ready, and the owner gives that review its own verdict.
 A day can hold any number of reviews. Each verdict names its review.
 
+From R3 on, a review asks the owner for a score (0 to 20) on the whole screen,
+and on the piece itself when it has a "pieceLabel"; R1 and R2 carry
+"askScore": false. Such a review must carry the overseer's own "sceneScore"
+(and "pieceScore" with a piece), which the page holds back until the owner
+has saved. Each version of a verdict may carry "scene" and "piece".
+
 Usage (from anywhere):
   ledger.py check                       exit 1 if the ledger or reviews.json is not well formed
   ledger.py render                      write ../../owner-feedback.md (the digest)
@@ -63,6 +69,10 @@ def load_reviews() -> list[dict]:
     return json.loads(REVIEWS.read_text(encoding="utf-8"))
 
 
+def is_score(x) -> bool:
+    return isinstance(x, int) and not isinstance(x, bool) and 0 <= x <= 20
+
+
 def check_reviews(reviews: list[dict]) -> list[str]:
     """Each review is one component shown to the owner, with its own pictures."""
     bad: list[str] = []
@@ -90,6 +100,16 @@ def check_reviews(reviews: list[dict]) -> list[str]:
             bad.append(f"{rid}: askedAt must look like 2026-12-01T13:21:12Z")
         if not r.get("pairs"):
             bad.append(f"{rid}: a review needs at least one before-and-after pair")
+        if "askScore" in r and not isinstance(r["askScore"], bool):
+            bad.append(f"{rid}: askScore must be true or false")
+        for key in ("sceneScore", "pieceScore"):
+            if key in r and not is_score(r[key]):
+                bad.append(f"{rid}: {key} must be a whole number from 0 to 20")
+        if r.get("askScore", True):
+            if "sceneScore" not in r:
+                bad.append(f"{rid}: a review that asks the owner's score needs the overseer's sceneScore (the whole screen, all ten lines)")
+            if r.get("pieceLabel") and "pieceScore" not in r:
+                bad.append(f"{rid}: a review with a pieceLabel needs the overseer's pieceScore")
         for n, pair in enumerate(r.get("pairs", []), 1):
             for side in ("label", "before", "after"):
                 if not pair.get(side):
@@ -131,6 +151,12 @@ def check(led: dict, reviews: list[dict] | None = None) -> list[str]:
         for a in v.get("areas", []):
             if a not in AREAS:
                 bad.append(f"{vid}: unknown area {a!r}")
+        for key in ("scene", "piece"):
+            if v.get(key) is not None:
+                if not is_score(v[key]):
+                    bad.append(f"{vid}: {key} must be a whole number from 0 to 20")
+                elif r is not None and not r.get("askScore", True):
+                    bad.append(f"{vid}: review {r['id']} does not ask for a score")
         try:
             at = when(v["at"])
             when(v["recordedAt"])
@@ -301,26 +327,39 @@ def render(led: dict, reviews: list[dict] | None = None) -> str:
         "",
         "Each component shown to the owner, with the verdict it holds now (its last version).",
         "",
-        "| Review | Component | Task | Asked | Verdict now | Asks |",
-        "|---|---|---|---|---|---|",
+        "| Review | Component | Task | Asked | Verdict now | Whole screen: owner / overseer | Asks |",
+        "|---|---|---|---|---|---|---|",
     ]
     for r in reviews:
         mine = [v for v in led["verdicts"] if v["review"] == r["id"]]
         now = f"{VERDICTS[mine[-1]['verdict']]} ({mine[-1]['id']})" if mine else "Waiting for the owner"
         asks = ", ".join(a["id"] for a in led["asks"] if r["id"] in reviews_of(a, verdicts)) or "none"
-        out.append(f"| {r['id']} | {r['component']} | {r.get('task') or '-'} | {nice(r['askedAt'])} | {now} | {asks} |")
+        own = mine[-1].get("scene") if mine else None
+        if r.get("askScore", True):
+            scores = f"{own if own is not None else '-'} / {r.get('sceneScore', '-')}"
+        else:
+            scores = f"not asked / {r.get('sceneScore', '-')}"
+        out.append(f"| {r['id']} | {r['component']} | {r.get('task') or '-'} | {nice(r['askedAt'])} | {now} | {scores} | {asks} |")
+    gaps = [(r["id"], [v for v in led["verdicts"] if v["review"] == r["id"]][-1].get("scene"), r.get("sceneScore")) for r in reviews
+            if r.get("askScore", True) and any(v["review"] == r["id"] for v in led["verdicts"])]
+    gaps = [(rid, own, ov) for rid, own, ov in gaps if own is not None and ov is not None and ov - own >= 3]
+    if gaps:
+        out += ["", "**The owner scores lower than the overseer** (by 3 or more; plan section 12, D22): "
+                + "; ".join(f"{rid}, {own} against {ov}" for rid, own, ov in gaps)
+                + ". The overseer re-scores those lines more strictly and says which in the review's entry."]
     out += [
         "",
         "## Every verdict, word for word",
         "",
-        "| # | Review | Given | Kind | Verdict | The owner's words | Asks |",
-        "|---|---|---|---|---|---|---|",
+        "| # | Review | Given | Kind | Verdict | Score | The owner's words | Asks |",
+        "|---|---|---|---|---|---|---|---|",
     ]
     for v in led["verdicts"]:
         asks = ", ".join(a["id"] for a in led["asks"] if v["id"] in a["from"]) or "none"
         words = v["feedback"].replace("|", "/").replace("\n", " ") or "(no words)"
         kind = "First verdict" if v["kind"] == "first" else "Edit"
-        out.append(f"| {v['id']} | {v['review']} | {nice(v['at'], v.get('approx', False))} | {kind} | {VERDICTS[v['verdict']]} | \"{words}\" | {asks} |")
+        sc = " · ".join(x for x in (v.get("scene") is not None and f"screen {v['scene']}/20", v.get("piece") is not None and f"piece {v['piece']}/20") if x) or "-"
+        out.append(f"| {v['id']} | {v['review']} | {nice(v['at'], v.get('approx', False))} | {kind} | {VERDICTS[v['verdict']]} | {sc} | \"{words}\" | {asks} |")
     notes = [v for v in led["verdicts"] if v.get("note")]
     if notes:
         out.append("")

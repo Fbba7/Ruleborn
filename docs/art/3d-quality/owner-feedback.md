@@ -54,18 +54,18 @@ None yet.
 
 Each component shown to the owner, with the verdict it holds now (its last version).
 
-| Review | Component | Task | Asked | Verdict now | Asks |
-|---|---|---|---|---|---|
-| R1 | The vault (the hero piece) | 3D1-WM1-hero-piece | 1 December 2026, 12:20Z | Better, but not enough (V2) | A1, A2 |
-| R2 | The clear heist screen (slimmer panels) | 3D1-SC1-screen | 1 December 2026, 16:06Z | Better, but not enough (V3) | A3 |
+| Review | Component | Task | Asked | Verdict now | Whole screen: owner / overseer | Asks |
+|---|---|---|---|---|---|---|
+| R1 | The vault (the hero piece) | 3D1-WM1-hero-piece | 1 December 2026, 12:20Z | Better, but not enough (V2) | not asked / - | A1, A2 |
+| R2 | The clear heist screen (slimmer panels) | 3D1-SC1-screen | 1 December 2026, 16:06Z | Better, but not enough (V3) | not asked / 4 | A3 |
 
 ## Every verdict, word for word
 
-| # | Review | Given | Kind | Verdict | The owner's words | Asks |
-|---|---|---|---|---|---|---|
-| V1 | R1 | 1 December 2026, about 13:07Z | First verdict | Better, but not enough | "The objective needs to be bigger. Since the vault is the objective it seems too small" | A1 |
-| V2 | R1 | 1 December 2026, 13:21Z | First verdict | Better, but not enough | "The vault is too small, hierarchically meaning that it is the objective, it should be bigger. Also it can look better like a 20/20 in your evaluation" | A1, A2 |
-| V3 | R2 | 1 December 2026, 16:09Z | First verdict | Better, but not enough | "I think it was improved, now the screen is not with too much information, but we can do way way better. Still not even close to a 12/20 for me" | A3 |
+| # | Review | Given | Kind | Verdict | Score | The owner's words | Asks |
+|---|---|---|---|---|---|---|---|
+| V1 | R1 | 1 December 2026, about 13:07Z | First verdict | Better, but not enough | - | "The objective needs to be bigger. Since the vault is the objective it seems too small" | A1 |
+| V2 | R1 | 1 December 2026, 13:21Z | First verdict | Better, but not enough | - | "The vault is too small, hierarchically meaning that it is the objective, it should be bigger. Also it can look better like a 20/20 in your evaluation" | A1, A2 |
+| V3 | R2 | 1 December 2026, 16:09Z | First verdict | Better, but not enough | - | "I think it was improved, now the screen is not with too much information, but we can do way way better. Still not even close to a 12/20 for me" | A3 |
 
 - V1: The owner then asked for this saved choice to be cleared from the page, so that the day's first verdict could be given once on the improved page. The words stay here as the record.
 - V2: The first verdict on the page that keeps one verdict and its edits per review (then per day).

@@ -484,7 +484,10 @@ than this in terms of quailty for the 3D". Orders 7 and 8 stand.
     audit page (R1, R2, ...), and asks the owner in its chat. Each review
     keeps its own verdict, edits and feedback, recorded apart in
     `docs/art/3d-quality/audit/owner-verdicts.json`. The daily report
-    still sums up the day.
+    still sums up the day. The same day the owner agreed that each review
+    also asks for the owner's score from 0 to 20 ("Ok then do it. But only
+    for the future ones"): from R3 on, with the overseer's own score held
+    back until the owner has saved (the plan's section 12, D22).
 - **The overseer decides, and the owner's pictures are the bar.** On
   1 December 2026 the owner read the open decisions and ordered, in the
   chat of the overseer session: "Then you need to be the one deciding".
