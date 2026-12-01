@@ -2,8 +2,8 @@
   "_comment": "The live backlog (docs/guides/agent-protocol.md, 'The task format'); the lead writes it on main. Since 25 November 2026 the product tasks are the 3D quality wave (docs/art/3d-quality/plan.md, section 6 'Phases' and section 7 'Tracks'), started by the owner (CLAUDE.md order 1). Models and efforts follow CLAUDE.md order 7: each task names its model and effort; every task is reviewed by a verifier on Opus 5.5 at effort high before it merges. Tasks of the UI wave are kept below as history. Owner tasks (assigned_to 'owner') are never claimed by an agent.",
   "wave": "3D quality wave",
   "phase": 1,
-  "updated_at": "2026-12-01T22:20:00Z",
-  "updated_by": "lead (cycle 244)",
+  "updated_at": "2026-12-01T23:20:00Z",
+  "updated_by": "lead (cycle 246)",
   "stop_at": "2026-12-08T21:00:00Z",
   "lease_hours": 3,
   "status_every_minutes": 45,
@@ -1141,7 +1141,8 @@
         "Rules 1 to 6 of docs/art/3d-quality/phase3-tasks.md (read data-spec.md whole, plan.md sections 4.2 and 9, then the card; the data spec is frozen; the simulation's results do not change; the slice's gains Q1, Q4, Q6 are kept; before and after pictures of marker tasks in docs/art/3d-quality/audit/<task>/; the Superpowers skills and the verifier of orders 7 and 8)",
         "Opens not before 3D1-SC1-screen has merged, and only on a seat no phase 1 art task is waiting for (phase3-tasks.md, 'When these tasks may start')",
         "Done-when from the overseer's card in docs/art/3d-quality/phase3-tasks.md (seeded in cycle 231); where this list and the card differ, the card wins",
-        "OV-R6 (cycle 244, plan.md section 12 D23): deps gain 3D3-DT1-cover; the hiding places come from cover() bit 4 'hides now' (today's branch reads bits 2 and 3); it merges only after 3D3-DT1-cover"
+        "OV-R6 (cycle 244, plan.md section 12 D23): deps gain 3D3-DT1-cover; the hiding places come from cover() bit 4 'hides now' (today's branch reads bits 2 and 3); it merges only after 3D3-DT1-cover",
+        "SM1-R3 (cycle 246): stealth_anchors.gd's marker draws are data drawing; one screens.data_files line for client/world/stealth_anchors.gd in tools/ui_bake/budgets.json (exception), no raise"
       ],
       "gate_items": [],
       "attempts": 0,
@@ -1154,9 +1155,11 @@
       "prior_sha": null,
       "ready_sha": null,
       "merged_sha": null,
-      "exceptions": [],
-      "updated_at": "2026-12-01T22:20:00Z",
-      "updated_by": "lead (cycle 244)"
+      "exceptions": [
+        "tools/ui_bake/budgets.json"
+      ],
+      "updated_at": "2026-12-01T23:20:00Z",
+      "updated_by": "lead (cycle 246)"
     },
     {
       "id": "3D3-SM1-orders",
@@ -1844,6 +1847,14 @@
       "text": "From the lead, cycle 244 (OV-R6, plan.md section 12 D23): 3D3-SM1-stealth's deps gain 3D3-DT1-cover, and its hiding places come from cover() bit 4 'hides now' (the cover check noticed() makes, the bush's crew count included); the screen never counts the crew in a bush itself. Your branch reads bits 2 and 3 today. Finish and push everything else, record where it stands, then set task_state waiting (on 3D3-DT1-cover) and end your turn: your seat goes to DT1 for 3D3-DT1-cover (2 hours), and the lead restarts you to switch the hiding marks to bit 4 once it merges. Ack this in your status file.",
       "sent_at": "2026-12-01T22:20:00Z",
       "ack_by": "2026-12-02T01:20:00Z",
+      "acked_at": null
+    },
+    {
+      "id": "M78",
+      "to": "SM1",
+      "text": "From the lead, cycle 246, SM1-R3 answered: stealth_anchors.gd's marker draws (each guard's suspicion meter, state icon and heard pointer, read from guards() each tick) are data drawing (kit-spec section 4.5), like overlay_route.gd. Add one line to screens.data_files in tools/ui_bake/budgets.json for client/world/stealth_anchors.gd, with its reason, on your branch; no raise is recorded and the chrome totals stay. The path is in 3D3-SM1-stealth's exceptions; the verifier checks the hunk is that one line. DT1 now holds the seat on 3D3-DT1-cover (started cycle 246); the lead restarts you once it merges, to switch the hiding marks to bit 4, add this line, re-run the full checks and set ready_sha. Ack this and M77 in your status file then.",
+      "sent_at": "2026-12-01T23:20:00Z",
+      "ack_by": "2026-12-02T23:20:00Z",
       "acked_at": null
     }
   ],

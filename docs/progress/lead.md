@@ -217,10 +217,10 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxn2yBLXzqTb5PaoUkq` (cycle 245,
-1 December 2026 from about 22:39Z, started by the Opus 5.5 launcher).
-Cycle 244's was `session_01SNkKxprtXNijj79xU6Jzod` (1 December, from
-about 22:10Z).
+Latest lead cycle session: `session_01SNkKxqnwfpHHzPHsgXRMgf` (cycle 246,
+1 December 2026 from about 23:14Z, started by the Opus 5.5 launcher).
+Cycle 245's was `session_01SNkKxn2yBLXzqTb5PaoUkq` (1 December, from
+about 22:39Z).
 Cycle 243's was `session_01SNkKxogZePhrWiYdwih7Hr` (1 December, from
 about 21:39Z).
 Cycle 242's was `session_01SNkKxpBzDHFMRZGA5Cpe4P` (1 December, from
@@ -509,7 +509,8 @@ Agent sessions (on the repository at main, tagged `ruleborn:ui-wave` and
 
 | Agent | Session | Task | Branch | Created |
 |---|---|---|---|---|
-| SM1 | `session_01SNkKxoK4pZ5NcUrnCEqW91` (Opus 5.5, effort medium) | 3D3-SM1-stealth (start, cycle 240: DT1's seat freed by 3D3-DT1-orders' merge at d9a0f5a9; deps merged, no phase 1 art task waits for a seat; Opus 5.5 medium by its card, order 7) | `claude/3d-stealth-markers` | 2026-12-01 20:21Z |
+| DT1 | `session_01SNkKxo76FX4eQUdC7afdsB` (Opus 5.5, effort high) | 3D3-DT1-cover (start, cycle 246: SM1's turn ended waiting on this task (M77), its seat free; dep 3D3-DT1-orders merged; Opus 5.5 high by order 7, it changes `sim/` and spans `sim/` and `client/`; exception `sim/systems.json`) | `claude/3d-sight` | 2026-12-01 23:17Z |
+| SM1 | `session_01SNkKxoK4pZ5NcUrnCEqW91` (Opus 5.5, effort medium; idle, waiting on 3D3-DT1-cover and SM1-R3, answered cycle 246) | 3D3-SM1-stealth (start, cycle 240: DT1's seat freed by 3D3-DT1-orders' merge at d9a0f5a9; deps merged, no phase 1 art task waits for a seat; Opus 5.5 medium by its card, order 7) | `claude/3d-stealth-markers` | 2026-12-01 20:21Z |
 | DT1 | `session_01SNkKxmwMpsZkUpcqco1gPn` (Opus 5.5, effort high; idle, task merged at d9a0f5a9 in cycle 240) | 3D3-DT1-orders (start, cycle 237: 3D3-DT1-sight merged at a2aff30a; its dep merged, no phase 1 art task can start while LL1-shadows is on its resync; Opus 5.5 high by order 7, it changes `sim/` and spans `sim/` and `client/`) | `claude/3d-sight` | 2026-12-01 18:19Z |
 | DT1 | `session_01SNkKxpfpmdocjJs6vhZe7U` (Opus 5.5, effort high; idle, task merged at a2aff30a in cycle 237) | 3D3-DT1-sight (start, cycle 233: SC1's seat freed by 3D1-SC1-screen's merge at ecdaf351; LEAD-OV1's answer, DT1-sight takes the first seat no phase 1 art task waits for; Opus 5.5 high by order 7, it changes `sim/` and spans `sim/` and `client/`) | `claude/3d-sight` | 2026-12-01 15:51Z |
 | GR1 | `session_01SNkKxnxYJcEde7r7hCoTYv` (Opus 5.5, effort medium) | 3D1-GR1-ground (start, cycle 231: seat freed by the hero piece's merge at cec2fbe6; D19, no deps; Opus 5.5 medium by order 7, judgement on looks) | `claude/3d-ground` | 2026-12-01 12:04Z |
@@ -1110,7 +1111,7 @@ You are agent DT1 of the Ruleborn agent program (3D quality wave). Read docs/gui
 Agent: DT1            Role: data track: the data spec, guards() fields and sight data        Model: Opus 5.5, effort high
 Branch: claude/3d-sight
 Owned files: only the files each DT1 task lists in the backlog, docs/progress/DT1.md, docs/progress/status/DT1.json
-Tasks: 3D3-DT1-sight, then 3D3-DT1-orders. Each task's done_when in docs/progress/backlog.json is the bar; the data spec is frozen and the simulation's results do not change (golden replays and the extension's byte-for-byte test pass unchanged). A verifier on Opus 5.5 at effort high reviews your diff before it merges (CLAUDE.md order 7). Use the Superpowers skills of CLAUDE.md order 8 (docs/process/superpowers/README.md). If the task is harder than your model and effort, say so in your status file and end your turn.
+Tasks: 3D3-DT1-sight, then 3D3-DT1-orders, then 3D3-DT1-cover (D23). Each task's done_when in docs/progress/backlog.json is the bar; the data spec is frozen and the simulation's results do not change (golden replays and the extension's byte-for-byte test pass unchanged). A verifier on Opus 5.5 at effort high reviews your diff before it merges (CLAUDE.md order 7). Use the Superpowers skills of CLAUDE.md order 8 (docs/process/superpowers/README.md). If the task is harder than your model and effort, say so in your status file and end your turn.
 STOP_AT: 2026-12-02T21:00:00Z
 Wave plan: docs/art/3d-quality/plan.md section 6     Phase: 3
 
@@ -1214,6 +1215,23 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
+- **Cycle 246**, 1 December 2026, from about 23:14Z (session
+  `session_01SNkKxqnwfpHHzPHsgXRMgf`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 245: LL1
+  pushed resync 4's code-review fixes and pictures on 3D1-LL1-shadows
+  (b1e0a86b; its blind slice review won all five pictures, none worse;
+  pre-check next, `ready_sha` null). SM1's full checks on f502ffe7 failed
+  only at check_screens (`stealth_anchors.gd: 7 draw (recorded 0)`); it
+  asked SM1-R3, set `waiting` and ended its turn (bc0740e1). **SM1-R3
+  answered:** data drawing (each guard's meter, icon and heard pointer from
+  `guards()`), one `screens.data_files` line in
+  `tools/ui_bake/budgets.json` on SM1's branch, now in 3D3-SM1-stealth's
+  exceptions; M78 tells SM1. GR1's session stays idle, waiting for LL1's
+  two tasks. **Verify / merge:** nothing ready. **Sessions:** DT1 started
+  on 3D3-DT1-cover (`session_01SNkKxo76FX4eQUdC7afdsB`, Opus 5.5 high) on
+  SM1's seat; three builders (LL1, GR1, DT1), the cap while the seven-day
+  bar reads `allowed_warning`. DT1's prompt names 3D3-DT1-cover.
+
 - **Cycle 245**, 1 December 2026, from about 22:39Z (session
   `session_01SNkKxn2yBLXzqTb5PaoUkq`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). The changes since cycle 244: LL1
@@ -1247,19 +1265,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   3D3-DT1-cover. **Verify / merge:** nothing ready. **Sessions:** none
   started; three builders (LL1, GR1, SM1), the cap while the seven-day bar
   reads `allowed_warning`.
-
-- **Cycle 243**, 1 December 2026, from about 21:39Z (session
-  `session_01SNkKxogZePhrWiYdwih7Hr`, started by the Opus 5.5 launcher,
-  Opus 5.5 at effort medium by order 7). The changes since cycle 242: LL1
-  pushed resync 4's work in progress on 3D1-LL1-shadows (a0a8d95c,
-  5e961146: rounds 1 and 2 done, verdant 23 eased, heist_dusk g0 Q3 +0.020
-  of main; round 3 tightens the vault's patches; `ready_sha` null, status
-  21:40Z); SM1 pushed its proof pictures, clip and line-9 rounds for
-  3D3-SM1-stealth and merged main (c2a92b6a; full checks and `ready_sha`
-  next, status 21:45Z). GR1's session stays idle, waiting for LL1's two
-  tasks, as planned. **Verify / merge:** nothing ready. **Sessions:** none
-  started; three builders (LL1, GR1, SM1), the cap while the seven-day bar
-  reads `allowed_warning` (this session shows it).
 
 - **Restart, 25 November 2026** (the overseer). The owner restarted the
   program on the 3D quality plan ("Based on the plan made by Fable, let's

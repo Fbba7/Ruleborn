@@ -3569,6 +3569,21 @@ day.
   `allowed_warning`), so AD is not started; with no answer by 19:00Z the
   default applies, and AD re-checks the stills on the merge.
 
+## Done in cycle 246 (1 December 2026, by the lead)
+
+- **SM1-R3** (from SM1, 1 December 2026; blocking SM1's `ready_sha`):
+  full checks on f502ffe7 fail only at check_screens, `RISE
+  client/world/stealth_anchors.gd: 7 draw (recorded 0)`; asks for a
+  ruling: a `screens.data_files` entry, a raise, or a kit component.
+  Copied in cycle 246. **Answered** by the lead in cycle 246: data
+  drawing. The seven draws are each guard's suspicion meter, state icon
+  and heard pointer, read from `guards()` each tick (kit-spec section
+  4.5), like `overlay_route.gd`; SM1 adds one `screens.data_files` line
+  for `client/world/stealth_anchors.gd` in `tools/ui_bake/budgets.json`
+  on its branch, now in 3D3-SM1-stealth's `exceptions`; no raise, the
+  chrome totals stay. The verifier checks the hunk is that one line. M78
+  tells SM1.
+
 ## Done in cycle 238 (1 December 2026, by the lead)
 
 - **DT1-R3** (from DT1, 1 December 2026; not blocking): `sim/systems.json`

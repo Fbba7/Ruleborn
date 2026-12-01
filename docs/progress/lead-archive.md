@@ -5,6 +5,19 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 243**, 1 December 2026, from about 21:39Z (session
+  `session_01SNkKxogZePhrWiYdwih7Hr`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 242: LL1
+  pushed resync 4's work in progress on 3D1-LL1-shadows (a0a8d95c,
+  5e961146: rounds 1 and 2 done, verdant 23 eased, heist_dusk g0 Q3 +0.020
+  of main; round 3 tightens the vault's patches; `ready_sha` null, status
+  21:40Z); SM1 pushed its proof pictures, clip and line-9 rounds for
+  3D3-SM1-stealth and merged main (c2a92b6a; full checks and `ready_sha`
+  next, status 21:45Z). GR1's session stays idle, waiting for LL1's two
+  tasks, as planned. **Verify / merge:** nothing ready. **Sessions:** none
+  started; three builders (LL1, GR1, SM1), the cap while the seven-day bar
+  reads `allowed_warning` (this session shows it).
+
 - **Cycle 242**, 1 December 2026, from about 21:14Z (session
   `session_01SNkKxpBzDHFMRZGA5Cpe4P`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). The changes since cycle 241: LL1
