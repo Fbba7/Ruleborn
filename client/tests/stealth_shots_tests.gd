@@ -8,9 +8,16 @@ extends SceneTree
 ##            OUT/state-<Name>.png
 ##   clip     CLIP=1: one frame each EVERY ticks from FROM to TO, for the
 ##            Unaware to Alerted and back clip: OUT/clip-<n>.png
+##   see      SEE="x,y": the first tick a guard on its feet sees tile (x, y),
+##            that guard shown, for the zones across a height change (the
+##            latter with RAISED=1) or on flat ground: OUT/see-<x>-<y>.png
+##
+## RAISED=1 lifts the first guard's post onto raised ground with stairs, so its
+## zones run from the height down onto the flat: on WorldTests' island no
+## guard ever sees the raised ground at (9, 9).
 ##
 ## The crew lands, Pip walks to tile (6, 7) and on toward the first guard
-## (PLAN), the rest stay. HOUR, ZOOM, TEXT and CONTRAST as screen_heist.
+## (PLAN, or WALK), the rest stay. HOUR, ZOOM, TEXT and CONTRAST as screen_heist.
 
 ## Pip's walk: (tick, tile). Tile (6, 7) brings a guard from Suspicious to
 ## Alerted; the rest of the heist plays on until the guards stand down.
@@ -34,7 +41,8 @@ func _go() -> void:
 	Settings.high_contrast = OS.get_environment("CONTRAST") != ""
 	Settings.text_scale = int(OS.get_environment("TEXT")) if OS.get_environment("TEXT") != "" else 100
 	Settings.apply()
-	App.services.store.dispatch(&"heist_started", {"island": WorldTests.island(), "testing": true})
+	var island := _raised() if OS.get_environment("RAISED") != "" else WorldTests.island()
+	App.services.store.dispatch(&"heist_started", {"island": island, "testing": true})
 	var screen: HeistScreen = load("res://scenes/heist_screen.tscn").instantiate()
 	frame.add_child(screen)
 	await process_frame
@@ -51,11 +59,21 @@ func _go() -> void:
 	var from := int(OS.get_environment("FROM")) if OS.get_environment("FROM") != "" else 0
 	var to := int(OS.get_environment("TO")) if OS.get_environment("TO") != "" else LONG
 	var guard := int(OS.get_environment("GUARD")) if OS.get_environment("GUARD") != "" else -1
+	var see := OS.get_environment("SEE").split(",")
+	var spot := Vector2i(int(see[0]), int(see[1])) if see.size() == 2 else Vector2i(-1, -1)
 	var world := screen.controller.world
+	# WALK="tick:x,y;tick:x,y" sends Pip another way than PLAN.
+	var walk: Array = PLAN
+	if OS.get_environment("WALK") != "":
+		walk = []
+		for part in OS.get_environment("WALK").split(";"):
+			var bits := part.split(":")
+			var xy := bits[1].split(",")
+			walk.append([int(bits[0]), Vector2i(int(xy[0]), int(xy[1]))])
 	var seen := {}
 	var n := 0
 	for t in to:
-		for step: Array in PLAN:
+		for step: Array in walk:
 			if world.tick() == int(step[0]):
 				var tile: Vector2i = step[1]
 				world.give(0, HeistController.Kind.MOVE_TO, tile.x * 256 + 128, tile.y * 256 + 128)
@@ -70,6 +88,14 @@ func _go() -> void:
 				view.selected_guard = guard
 				keep = "clip-%03d" % n
 				n += 1
+		elif spot.x >= 0:
+			var at := spot.y * view._size.x + spot.x
+			for gi in guards.size():
+				var z := world.zones(gi)
+				if not guards[gi]["down"] and at < z.size() and z[at] & 3 != 0:
+					view.selected_guard = gi
+					keep = "see-%d-%d" % [spot.x, spot.y]
+					break
 		else:
 			for gi in guards.size():
 				var state := str(guards[gi]["state"])
@@ -88,8 +114,28 @@ func _go() -> void:
 		var g: Dictionary = guards[view.shown_guard()] if view.shown_guard() >= 0 else {}
 		print("%s tick %d guard %d %s %s" % [keep, world.tick(), view.shown_guard(), g.get("state", ""),
 			g.get("suspicion", "")])
-		if not clip and seen.size() == StealthAnchors.STATES.size():
+		if spot.x >= 0 or (not clip and seen.size() == StealthAnchors.STATES.size()):
 			break
 	print("wrote")
 	quit()
 
+
+
+## WorldTests' island with the first guard's post on raised ground.
+func _raised() -> PackedByteArray:
+	var i := RulebornIsland.new()
+	i.reset(3)
+	var put := {"tree": [[1, 1], [9, 2]], "hedge": [[4, 3], [5, 3]], "rock_pillar": [[8, 8]],
+		"tall_grass": [[2, 8], [3, 8]], "pond": [[10, 6]], "fog_bank": [[7, 1]],
+		"raised_ground": [[5, 4], [6, 4], [7, 4], [6, 3]], "fence": [[3, 1]], "lantern_post": [[5, 9]],
+		"lava_crack": [[6, 11]], "stairs": [[8, 4]]}
+	for id: String in put:
+		for xy: Array in put[id]:
+			i.set_ground(xy[0], xy[1], id)
+	i.post_guard(0, 6, 4)
+	i.post_guard(1, 3, 7)
+	i.place_ward("static_coil", 8, 5)
+	i.place_ward("lantern_glare", 2, 3)
+	i.weave("bloom", 9, 4)
+	i.place_building("hearth", 1, 6)
+	return i.bytes()

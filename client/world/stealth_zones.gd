@@ -19,9 +19,9 @@ extends RefCounted
 
 ## Each zone's strength (bits 0 and 1 of a `zones()` byte: 1 near, 2 mid, 3
 ## far), the vertex alpha the overlay's material multiplies.
-const TONE := [0.0, 1.0, 0.62, 0.36]
+const TONE := [0.0, 1.0, 0.66, 0.44]
 ## How much each zone lightens the alarm's red, so the zones step in gray.
-const LIGHTEN := [0.0, 0.0, 0.32, 0.6]
+const LIGHTEN := [0.0, 0.0, 0.22, 0.45]
 ## The corner of the eye (bit 2) draws its zone at this share of the tone.
 const CORNER := 0.45
 ## The overlay's own opacity, under the vertex alpha.
@@ -179,7 +179,7 @@ static func _edges(edge: Geo, c: Vector3, p: Vector2i, z: int, size: Vector2i) -
 			col = Palette.ALARM.darkened(0.35)
 		elif other & 3 > z & 3:
 			# Drawn once, by the nearer zone's tile.
-			col = Color(Palette.PAPER, 0.7)
+			col = Color(Palette.PAPER, 0.85)
 			w = 0.035
 		else:
 			continue
