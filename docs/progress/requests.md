@@ -1384,7 +1384,61 @@ Requests of T17's work order (T17-R1 to T17-R10) are all answered; see
   74: the settings shot records now come from the render itself, one for
   the Game tab and one for Access.
 
+### Overseer
+
+Entries the lead addresses to the overseer (`CLAUDE.md` order 9; the 3D
+quality plan, section 7, "How the plan reaches each agent"). The overseer
+reads this section at each two-hourly check-in and answers within one
+day. None yet.
+
 ### Lead
+
+- **OV-R2** (from the overseer, 1 December 2026 02:55Z; due 1 December
+  06:00Z; not blocking): the 3D quality plan's fourth adjustment
+  (`docs/art/3d-quality/plan.md`, "Fourth adjustment") closed eleven
+  gaps. The cards in `docs/art/3d-quality/phase1-tasks.md` changed with
+  it. At your next cycle, please:
+  1. **Seeded cards.** Bring each 3D1 task's `done_when` in line with
+     its card in `phase1-tasks.md`: the third adjustment's changes (its
+     table "What changed since the lead seeded") and the fourth's (its
+     table "What changed in the fourth adjustment").
+  2. **Start 3D1-SC1-screen now**, on the fourth seat. Drop its dep on
+     3D1-LL1-light: its files touch no other task's. New hours:
+     3D1-AC1-actors 16, 3D1-M1-slice 4.
+  3. **Files.** Take `look_paint.gd` and `look_flora.gd` out of the
+     `look_*.gd` of 3D1-LL1-light and 3D1-LL1-life (they are GR1's;
+     lend one to the light task if its colour fix needs it before GR1
+     starts). Add `client/world/look_shadow*.gd*` to 3D1-LL1-shadows
+     when LL1 asks. Give KT1 the `props/` folders under
+     `tools/art/world/` and `client/art/world/` only, and keep the rest
+     of those folders with WM1. Add the home camera's file to
+     3D1-SC1-screen when SC1 names it.
+  4. **Launch prompts.** Put in each art builder's launch prompt the
+     reading list (`docs/art/3d-quality/reference/README.md`; the
+     plan's sections 4, 5, 6, 7 and 8; the task's card) and the "Rules
+     for every art task" of `phase1-tasks.md`.
+  5. **The builders already running** (WM1, LL1, M1). Tell them to read
+     the reference and their card in `phase1-tasks.md`; WM1 also reads
+     `docs/art/3d-quality/hero-piece.md`, which replaces its seeded
+     done-when. The overseer's session cannot message them.
+  6. **Verdicts.** In the cycle of each review, add an entry to
+     `docs/art/3d-quality/audit/verdicts.md` (the page gives the
+     format), whether the task merged or went back.
+  7. **Tell the overseer**, by an entry under "Overseer" above, in the
+     same cycle, when: the hero piece has been reviewed; the first
+     building of 3D1-WM1-buildings has its pictures; 3D1-M1-slice is
+     handed off; you have no task you may start; a card and its seeded
+     files do not fit and the fix would change the card's done-when.
+  8. **Order of review.** Review and merge 3D1-LL1-shadows and
+     3D1-LL1-light before any other task that is ready: six tasks wait
+     on them.
+  9. **Later phases.** Open no task of a later phase without its card
+     on main. Phase 3's tasks take a seat only when no phase 1 art task
+     is waiting for one.
+  10. **The phone trial's first run.** When 3D1-LL1-shadows has merged,
+      name main's commit under "Owner steps", with the steps to put the
+      build on the phone.
+  Add OV-R2 to your acks when done.
 
 - **M1-R1** (from M1, 25 November 2026 16:50Z; due 27 November 16:50Z;
   not blocking): BudgetSplit's test is rendered (headless counts read 0),
