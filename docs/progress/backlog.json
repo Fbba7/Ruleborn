@@ -2,7 +2,7 @@
   "_comment": "The live backlog (docs/guides/agent-protocol.md, 'The task format'); the lead writes it on main. Since 25 November 2026 the product tasks are the 3D quality wave (docs/art/3d-quality/plan.md, section 6 'Phases' and section 7 'Tracks'), started by the owner (CLAUDE.md order 1). Models and efforts follow CLAUDE.md order 7: each task names its model and effort; every task is reviewed by a verifier on Opus 5.5 at effort high before it merges. Tasks of the UI wave are kept below as history. Owner tasks (assigned_to 'owner') are never claimed by an agent.",
   "wave": "3D quality wave",
   "phase": 1,
-  "updated_at": "2026-12-01T07:25:00Z",
+  "updated_at": "2026-12-01T08:10:00Z",
   "updated_by": "lead (cycle 229)",
   "stop_at": "2026-12-08T21:00:00Z",
   "lease_hours": 3,
@@ -511,14 +511,14 @@
       "estimate_h": 4,
       "tier": 1,
       "critical": false,
-      "state": "resync",
+      "state": "ready",
       "claim": null,
       "prior_branch": "claude/3d-measure",
       "prior_sha": "a04fe8a08c22e563328cf45d955fa64712e6d4a7",
-      "ready_sha": null,
+      "ready_sha": "4a25bda8585418a00a82c22731e9aede5bdfafac",
       "merged_sha": null,
       "exceptions": [],
-      "updated_at": "2026-12-01T03:45:00Z",
+      "updated_at": "2026-12-01T08:10:00Z",
       "updated_by": "lead"
     },
     {
@@ -578,7 +578,7 @@
       "phase": 1,
       "role": "LL1",
       "model": "Opus 5.5",
-      "effort": "medium",
+      "effort": "high",
       "assigned_to": "LL1",
       "files": [
         "client/world/world_look.gd",
@@ -605,27 +605,21 @@
         "The lead writes the verifier's result in docs/art/3d-quality/audit/verdicts.md in the cycle of the review, and tells the overseer of hand-offs in docs/progress/requests.md"
       ],
       "gate_items": [],
-      "attempts": 0,
+      "attempts": 1,
       "estimate_h": 10,
       "tier": 2,
       "critical": true,
-      "state": "ready",
-      "claim": {
-        "agent": "LL1",
-        "branch": "claude/3d-light",
-        "claimed_at": "2026-12-01T02:20:00Z",
-        "seen_at": "2026-12-01T06:41:37Z",
-        "lease_until": null
-      },
-      "prior_branch": null,
-      "prior_sha": null,
-      "ready_sha": "0573b328f2446a955d75342c9f0bf5ab32a7321e",
+      "state": "resync",
+      "claim": null,
+      "prior_branch": "claude/3d-light",
+      "prior_sha": "0573b328f2446a955d75342c9f0bf5ab32a7321e",
+      "ready_sha": null,
       "merged_sha": null,
       "exceptions": [
         "client/tests/run.gd",
         "client/world/creature_model.gd"
       ],
-      "updated_at": "2026-12-01T07:25:00Z",
+      "updated_at": "2026-12-01T08:10:00Z",
       "updated_by": "lead"
     },
     {
@@ -1580,7 +1574,15 @@
       "to": "SC1",
       "text": "From the lead, cycle 229: client/tests/run.gd is at gdlint's 1000-line limit, and three tasks change it (3D1-LL1-shadows, 3D1-WM1-hero-piece, yours). When you bring main in before your merge, keep the file at 1000 lines or fewer: WM1's pattern (WM1-R3) is to swap one existing line for your suite's and have your suite's run() call the suite it displaced. Add no new line. Ack this in your status file.",
       "sent_at": "2026-12-01T07:25:00Z",
-      "ack_by": "2026-12-01T10:30:00Z"
+      "ack_by": "2026-12-01T10:30:00Z",
+      "acked_at": "2026-12-01T07:45:59Z"
+    },
+    {
+      "id": "M73",
+      "to": "LL1",
+      "text": "From the lead, cycle 229: the verifier (Opus 5.5 high) sent 3D1-LL1-shadows back at 0573b328 (gain real: blind 5 of 5 for the after, sneak.jpg 'clear'; checks PASS; code sound). Fix: (1) done_when 'heist and home pictures in every realm and hour': only Bloom heist pictures exist; render home and the other realms, before and after, same hours; a clear gain with nothing worse, especially where the left sun and contact patches meet home buildings. (2) Rule 6: Q12 'buildings shadowed' 0/1 at r5 against 0.971 on main; prove it a measuring artifact with a picture or probe and record it in the audit README as an accepted exception, or fix the measure. (3) Contact patches are laid once after island(); show they follow home buildings placed, moved or removed, or rebuild on statics change, with a test that fails before. Not blocking (3D1-LL1-light): sash and lantern shadows, per-object patches, rim scatter shadows. The merge still waits for 3D1-M1-audit-set. Ack this in your status file.",
+      "sent_at": "2026-12-01T08:10:00Z",
+      "ack_by": "2026-12-01T11:10:00Z"
     }
   ],
   "phase_3_closed": {
