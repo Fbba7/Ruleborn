@@ -181,6 +181,10 @@ python3 tools/ui_bake/check_screens.py
 python3 tools/ui_bake/check_screens.py --self-test
 
 echo
+echo "== the sculpted world models: the export is deterministic and matches the committed bytes (WM1-R2; run_checks.sh seeds tools/art/node_modules from npm ci) =="
+node --test tools/art/world/test/export_world.test.mjs
+
+echo
 echo "== the UI wave gate's sheets and image checks, with their planted fails (AD-R3) =="
 python3 tools/ui_gate/sheet.py --self-test
 python3 tools/gate/render.py --self-test

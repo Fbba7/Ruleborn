@@ -532,7 +532,8 @@ than this in terms of quailty for the 3D". Orders 7 and 8 stand.
       plan, its companion files, `requests.md`) at a check-in.
     - **3D1-SC1-screen starts at once**, on the fourth seat. The lead
       reviews and merges 3D1-LL1-shadows and 3D1-LL1-light before any
-      other task that is ready.
+      other task that is ready. A ready task never waits for one that
+      is not ready (the plan's section 12, D19).
     - **The lead opens no task of a later phase without its card on
       main.** The plan's section 7 says when the overseer writes each
       phase's cards.

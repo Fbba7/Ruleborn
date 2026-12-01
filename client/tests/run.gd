@@ -619,7 +619,7 @@ func _run() -> void:
 	await HeistFxTests.new(self, check).run()
 	A11yMotionTests.new(check).run()
 	await StageTests.new(self, check, _mount).run()
-	KitTests.new(check).run()
+	await WorldModelTests.new(self, check).run()
 	await LabTests.new(self, check, _mount, server_url).run()
 	await DefencesTests.new(self, check, _mount, server_url).run()
 	await LawTests.new(self, check, _mount, server_url).run()

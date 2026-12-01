@@ -163,3 +163,13 @@ The character screen, ours beside the design's:
 - Request OV-R2 tells the lead what to change at its next cycle, and to tell the three running builders. The overseer's session cannot message them itself.
 
 **Next:** the audit set's day-0 pictures; the hero piece (task H); shadows that show, and colour, form and light (the slice's tasks 2 and 3). The hero piece shows whether the bar can be reached. Tasks 2 and 3 are the first pictures of the whole scene that should look clearly different.
+
+**The hero piece, 1 December 2026, 12:20Z** (shown to the owner in the chat the same hour):
+
+- The vault is now a sculpted, painted model. It merged at cec2fbe6. Pictures: `audit/hero/round4/before_play.jpg` against `play.jpg`, and `before_close.jpg` against `close.jpg`.
+- The verifier chose the after picture in 4 of 4 blind pairs: "clear" at the play camera, "large" at the close zoom. It scored 13 of 14 on lines 1 to 7.
+- The overseer scored 12 of 14 (about 17 of 20): near the bar. Weak: the dome's lit and shade sides are almost the same value, and its tiles blur at play size.
+- Decision (D18): the route spreads to the slice's other buildings and props, with four conditions (plan, section 6). No money route is needed.
+- What it is not: the scene as a whole still looks as before. One small building changed.
+- **The owner's verdict:** not given yet.
+

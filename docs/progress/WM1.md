@@ -1,0 +1,181 @@
+# WM1 world models: progress
+
+- Status: Green. 3D1-WM1-hero-piece: four render-look-revise rounds done, scored 13 of 14 (18.6 of 20) by my own reading; full checks green on 6dc0502f.
+- Progress: 0 of 1 tasks merged; the hero piece is built, scored and pictured.
+- Done: the vault is sculpted in code, painted with its light baked in, exported at two levels, and loaded in the heist and at home through WorldView; its ground piece is drawn without a shadow map; both questions are answered below.
+- Next: ready once request WM1-R4 (an exception for `client/tests/world_tests.gd`) is granted. The full checks passed on 6dc0502f (client 499 of 499, server 677 of 677 and 362 of 362), recorded; main of cycle 229 (docs only) is merged since.
+- Blocked by: request WM1-R4 (the owners diff). Merges after 3D1-M1-audit-set and day 0 (the brief's order).
+- Owner decision needed: none.
+
+| Deliverable | Weight (h) | Status | Evidence |
+|---|---:|---|---|
+| 3D1-WM1-hero-piece | 16 | in progress (checks green; waits on WM1-R4) | `docs/art/3d-quality/audit/hero/round1` to `round4`; handoff below |
+
+## Handoff
+
+### 3D1-WM1-hero-piece (task H)
+
+**What is built.**
+
+- **The vault is sculpted in code** (`tools/art/world/vault.mjs`) as
+  signed distance fields, meshed and decimated to budget
+  (`sdf.mjs`, `mesh.mjs`). It has three sizes of detail:
+  - the large forms: dome, drum and plinth;
+  - the middle: gold ribs, drum blocks, the door ring and the lanterns;
+  - the small: roof scales, joints, rivets and chips.
+- **It is painted** (`bake.mjs`) with its own palette per material: roof
+  scales, block stone, plinth stone, the pad's flagstones, brass, gold,
+  the door's dark iron, the gem, the lantern flames, and the coins of the
+  hoard. The edges
+  are worn, the joints darker and the gold has a highlight. The light is
+  baked into the paint (form light from the game's sun, ambient
+  occlusion and a cool sky lift).
+- **The game adds the sun softly.** `client/world/world_model.gdshader`
+  uses a wrapped light, with no outline (D16).
+- **Its ground piece** (`client/world/world_model_ground.gdshader`) is one quad
+  multiplied onto the ground. It carries a contact patch, a worn patch
+  and a soft thrown shadow that falls away from the sun of the hour. No
+  shadow map is used (D4).
+- **There are two levels:** FULL for the heist and MID for home.
+  `export_world.mjs` writes both into `client/art/world/` with a
+  manifest.
+- **The loader is `client/world/world_model.gd`** (`WorldModel.vault`,
+  `by_hour`, `set_open`).
+
+**How the game places it.** The game places the vault through
+WorldView's vault piece, in the heist and in StageView's home alike, and
+not through BuildingKit. So the swap is there, in `world_view.gd`'s
+lines 318 to 321 (the node) and 755 to 760 (its place and the open lid):
+the hunks of exception WM1-R1, granted in cycle 224. The kit's detail
+level chooses FULL or MID. BuildingKit's own `vault` kind (universe
+islands, the builder's town) and every other kind stay assembled. The
+brief allows a better way than the kit; this is the one way that reaches
+both the heist and home.
+
+**Rounds.** There were four render-look-revise rounds, in
+`docs/art/3d-quality/audit/hero/round1` to `round4`. Each holds:
+
+- the play camera and the close zoom, panels hidden;
+- both views in gray;
+- the befores from main's stored day-0 shots, in the same views;
+- a sheet of every audit view;
+- the round's notes and score.
+
+Round 1 holds only crops and notes. Round 4 also holds `realms.jpg`. A fifth try (a wider dome light) made no
+visible change and was reverted; round 4's notes say so.
+
+**My own score** (scoring sheet lines 1 to 7, the vault only; play
+camera first, then the close zoom):
+
+| | Before | Round 1 | Round 2 | Round 3 | Round 4 |
+|---|---:|---:|---:|---:|---:|
+| Total of 14 | 6 | not scored | 9 | 12 | 13 |
+| Of 20 | 9 | not scored | 13 | 17 | 18.6 |
+
+Round 1 was the first build, judged by eye in `round1/vault_crops.png`;
+scoring by the sheet began in round 2.
+
+- **Still missing:** line 2 (three tones) on the dome. The drum steps 78
+  gray levels from shade to lit, but the dome's scales carry their own
+  light and dark, so its shade side is only about 9 levels below its lit
+  side. The fix is larger forms of light and shade on the dome than the
+  scales: fewer, bigger scale rows, or a darker painted band on its
+  shade side. That belongs to 3D1-WM1-buildings, if the route keeps the
+  vault's dome.
+
+**Question 1: one tinted bake or a bake per realm.** One neutral bake
+with a tint mask wins.
+
+- `round4/realms.jpg` shows, left to right:
+  1. the heart's bake;
+  2. the same bake tinted in the game with tidehold's colours;
+  3. a bake painted for tidehold in full colour.
+- 2 and 3 have the same ribs, stone and light. The tinted roof is a
+  little darker and greener; the realm's roof colour in the palette can
+  tune that.
+- A bake per realm would cost, per building:
+  - full paint: 164767 bytes;
+  - mid paint: 54472 bytes;
+  - together: 219239 bytes, about 0.21 MB per realm.
+- The mesh and the mask would be shared. Over 7 realms that is about
+  1.5 MB, about 1.3 MB more than one bake.
+
+**Question 2: the cost.**
+
+| Measure | Budget | Vault |
+|---|---|---|
+| Triangles, FULL | ≤ about 1,800 | 1478 shut, 1778 open (the lid and hoard) |
+| Triangles, MID | ≤ about 700 | 575 shut, 675 open |
+| Textures | one 512 paint and one mask | FULL: one 512 paint (496 × 512 atlas, JPEG) and one 512 mask (PNG); MID: one 256 of each |
+| File size per look | ≤ about 0.35 MB | FULL 325367 bytes (glb 121884, paint 154162, mask 49321); MID 122632 bytes |
+| Draw calls | none beyond the assembled vault's | at most 2 at either level (model and ground piece); the views' totals fall (below) |
+| Hours | estimate 16 | about 5 (02:25Z to about 07:30Z, with the pre-check) |
+
+- **Budget lines are no worse than main:**
+  - heist_world: 84602 triangles and 70 draws, against 85446 and 70;
+  - heist_close: 76416 and 71, against 77260 and 73;
+  - realm_home: 29207 and 74, against 29790 and 76.
+- **Mask figures are unchanged:** band 0.8372, panels 0.0609.
+- **The visible-jump test:** the befores in each round are main's
+  stored day-0 shots, beside the afters, with the same settings.
+
+**Tests.**
+
+- **WorldModelTests** (`client/tests/world_model_tests.gd`, in
+  `run.gd`):
+  - the heist and home show the vault model at FULL and MID, its foot on
+    its tile, within the draw and triangle budgets;
+  - the lid opens at both levels;
+  - no importer LODs;
+  - one bake takes every realm's colours through its mask.
+- **The export is deterministic:** `node --test
+  tools/art/world/test/export_world.test.mjs`, 2 of 2 pass (about
+  15 s). Two exports give the same bytes, and the manifest's triangles
+  are within budget.
+- Request WM1-R2 (answered in cycle 228): the lead adds that line to
+  `tools/check_all.sh` at the merge.
+- **`run.gd` stands at gdlint's 1000-line limit** on main. So the branch
+  changes one line of it, not adds one: `KitTests.new(check).run()`
+  becomes `await WorldModelTests.new(self, check).run()`, and
+  `WorldModelTests.run()` runs the kit's tests first (as `fix_tests.gd`
+  groups several). Request WM1-R3, answered in cycle 229: the default, the swap stays.
+- **`client/tests/world_tests.gd` names the world's kit of materials**,
+  and its test ("every model in the world carries the toon kit's
+  material") failed on the vault's own shaders (the full checks on
+  1e636664). The branch adds `world_model.gdshader` and
+  `world_model_ground.gdshader` to that list. Its count of at least 8
+  inked figures and hero features included the assembled vault's ink
+  (7 without it in the full run, on eb6256a4), so the sculpted vault's
+  body counts as a hero feature only in its soft shader with no next
+  pass: an inked sculpted model is a stray. The rest (a known material on
+  every model, the 1.5-pixel ink, the 8, §21.2's sky) is unchanged. The file
+  is outside the task's files: request WM1-R4 to the lead, default the
+  lead grants it as an exception. Until then the owners diff names that
+  one path, so the task is not marked ready.
+
+**Asks.**
+
+- None on `export.mjs` or `harness.js`. The world track's modules are
+  new files beside them, under `tools/art/world/`.
+- The merge order is the brief's: after 3D1-M1-audit-set has merged and
+  day 0 is stored. Whichever of WM1 and SC1 merges second brings main in
+  first.
+
+## Tried and failed
+- **The importer's own levels of detail.** At first Godot generated LODs
+  from the already budgeted mesh. At home's distance the lowest of them
+  dropped the MID lid, so the dome showed as a dark hollow. The vault's glbs
+  are now imported with `generate_lods=false` and no shadow meshes. A test
+  fails before that change and passes after it (WorldModelTests, "keeps its
+  whole mesh at every distance"; abfda618).
+- **A baked key light from the upper left (−x).** Rounds 1 to 3 baked the
+  light from the left, while every realm's sun in the game comes from +x
+  (RealmPalette LIGHTS). The two lights flattened each other, so the dome's
+  shade side stayed only about 8 to 10 gray levels below its lit side
+  (round 3: top 134, left 93, right 85). In round 4 the bake's key light is
+  the game's sun direction, (12, 20, 8) normalised.
+- **The roof tint bleeding into the gold ribs.** In the tinted tidehold
+  vault the ribs turned greenish. The mask over gold is clean (G 0.002,
+  B 0.767), so the green came from texture filtering at the ribs' edges
+  blending in the roof's tint. The shader now weights the roof tint by
+  `m.g * (1.0 - m.b)`.

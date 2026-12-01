@@ -1,0 +1,38 @@
+{
+  "generator": "tools/art/world/export_world.mjs",
+  "realm": "heart (tinted in the game)",
+  "buildings": {
+    "vault": {
+      "levels": {
+        "full": {
+          "size": 512,
+          "tris": {
+            "shut": 1478,
+            "open": 1778
+          },
+          "files": [
+            "vault.glb",
+            "vault_paint.jpg",
+            "vault_mask.png"
+          ],
+          "bytes": 325367
+        },
+        "mid": {
+          "size": 256,
+          "tris": {
+            "shut": 575,
+            "open": 675
+          },
+          "files": [
+            "vault_mid.glb",
+            "vault_mid_paint.jpg",
+            "vault_mid_mask.png"
+          ],
+          "bytes": 122632
+        }
+      },
+      "source": "tools/art/world/vault.mjs",
+      "source_sha1": "99eece970dddc471097ab77620acbb3cb50a7ff1"
+    }
+  }
+}

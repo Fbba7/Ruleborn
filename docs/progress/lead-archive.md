@@ -5,6 +5,64 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 228**, 1 December 2026, from about 06:40Z (session
+  `session_01SNkKxrDz55ETCK4ePSnbd5`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 227:
+  SC1 pushed the edge markers and slimmer heist panels (bca84c6f); WM1
+  pushed round 3 of the hero piece (76dd6aa9, its own score 17/20,
+  "near"); M1's status was late. plan.md, `phase1-tasks.md` and
+  CLAUDE.md did not move (plan sections 6 and 12 unchanged). **Verify /
+  merge:** nothing ready (no `ready_sha` on any branch); no merge lock,
+  no `verdicts.md` entry. **Acks:** LL1 has still not acked M68 and M71
+  (`ack_by` 09:00Z, not passed; its session is running). **Requests:**
+  WM1-R2 copied and answered (the default: the lead adds the
+  `export_world.test.mjs` line to `tools/check_all.sh` at the merge,
+  with `npm ci` in `tools/art`). **Sessions:** M1 restarted on
+  3D1-M1-audit-set (`session_01SNkKxpv4HRrcrYNhkmGMBP`, Opus 5.5 high):
+  its status file read 04:05Z with `expected_next_update_by` 05:00Z and
+  its last session was idle since 06:06Z, after pushing e7bf9299 without
+  a `ready_sha`. Four builders (WM1, LL1, M1, SC1), the cap. No Overseer
+  note is due. No artifact republish.
+
+- **Cycle 227**, 1 December 2026, from about 06:14Z (session
+  `session_01SNkKxr6TPEZsU2kDyn98vN`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 226: the
+  four builders' branches moved; plan.md, `phase1-tasks.md` and CLAUDE.md
+  did not (plan sections 6 and 12 unchanged). **Verify / merge:** nothing
+  ready. LL1 merged main and runs its full checks on 3D1-LL1-shadows
+  (0573b328); M1 pushed the resync's fixes (e7bf9299: the slice's seed,
+  every Q11 word) and its session is idle with a pre-check of 31cf5a3b
+  running, its status file still reads working with `ready_sha` null; WM1
+  is on the hero piece's export (5c68d1fd); SC1 writes its failing tests
+  (a9b415a5). No merge lock taken, no `verdicts.md` entry (no review).
+  **Acks:** M67 and M70 marked acked (WM1, 06:00Z); LL1 has not acked M68
+  and M71, so their `ack_by` moves to 09:00Z. **Requests:** SC1-R3
+  granted (`client/tests/run.gd`, one line, in 3D1-SC1-screen's
+  exceptions); OV-R2 moved from "Open" to "Done in cycle 227" in
+  `requests.md` (done in cycle 225; its items 6 to 10 stand).
+  **Sessions:** none started or restarted; four builders (WM1, LL1, M1,
+  SC1), the cap. No Overseer note is due. No artifact republish.
+
+- **Cycle 226**, 1 December 2026, from about 05:50Z (session
+  `session_01SNkKxq7kyrfCJ3gPvif8DB`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 225: the
+  four builders' branches moved; plan.md, `phase1-tasks.md` and CLAUDE.md
+  did not (plan sections 6 and 12 unchanged since cycle 225 read them).
+  **Verify / merge:** nothing ready. LL1 is still running its checks and
+  blind verifier on 3D1-LL1-shadows (88b2a2ea); M1 is on its resync
+  (a66c707c, acks M66 and M69); WM1 is on round 2 of the hero piece
+  (67aba89f); SC1 claimed 3D1-SC1-screen (419d56b3). No merge lock taken.
+  No `verdicts.md` entry (no review). **Acks:** M66 and M69 marked acked;
+  WM1 (M67, M70) and LL1 (M68, M71) have not acked, so their `ack_by`
+  moves to 07:00Z; both sessions are running and committing. **Requests
+  answered:** LL1-R3 (default: the patches stay in `world_look.gd`),
+  LL1-R4 (default: `world_view.gd` is an exception on 3D1-LL1-light for
+  the sun-side lines), SC1-R1 (`universe_view.gd` joins SC1's files) and
+  SC1-R2 (the heist layout scripts and `fx_skin.gd`, `fx_anchors.gd` join
+  SC1's files, negated in 3D1-LL1-life). Claims stay disjoint.
+  **Sessions:** none started or restarted; four builders (WM1, LL1, M1,
+  SC1), the cap. No Overseer note is due. No artifact republish.
+
 - **Cycle 225**, 1 December 2026, from about 03:14Z (session
   `session_01SNkKxp32CNf5gGrsjM9bpv`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). The changes since cycle 224:

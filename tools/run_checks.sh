@@ -126,7 +126,9 @@ resolve() { git -C "$root" rev-parse --verify --quiet "$1^{commit}" || { echo "n
 # The build outputs check_all.sh would otherwise rebuild from nothing.
 seed() {
   local p
-  for p in client/ext/target sim/target client/.godot client/bin client/goldens; do
+  # tools/art/node_modules: the world models' export test (WM1-R2) needs the
+  # packages `npm ci` installs there; the sandbox has no network to fetch them.
+  for p in client/ext/target sim/target client/.godot client/bin client/goldens tools/art/node_modules; do
     if [ -d "$root/$p" ] && [ ! -e "$1/$p" ]; then
       mkdir -p "$(dirname "$1/$p")"
       cp -a --reflink=auto "$root/$p" "$1/$p"
