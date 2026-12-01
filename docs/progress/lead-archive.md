@@ -5,6 +5,21 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 236**, 1 December 2026, from about 16:39Z (session
+  `session_01SNkKxn3m3Rz8pJGp6C25DE`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 235: the
+  overseer added D22 (8aef3483: the owner's score from 0 to 20 on each
+  review from R3 on; the slice's exit is not declared while the owner's
+  latest whole-screen score is below 14), which binds the overseer's
+  audit and, later, 3D1-M1-slice's exit; no request to the lead. No
+  builder branch moved. LL1's session reports its full checks passed and
+  is writing its status file and handoff (status file still shows the
+  sent-back ready at efd9e4e4); DT1's full checks on 015fac3c run (status
+  `working`); GR1 waits for LL1's two tasks, so its passed
+  `expected_next_update_by` (14:53Z) is a wait, not a stall.
+  **Verify / merge:** nothing ready. **Sessions:** none started; three
+  builders (LL1, GR1, DT1), the cap while the bar reads allowed_warning.
+
 - **Cycle 235**, 1 December 2026, from about 16:15Z (session
   `session_01SNkKxnMHzvnZNF9QT2T4xW`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). The changes since cycle 234: the

@@ -217,8 +217,10 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxrLMo9GJodBzMJ33s8` (cycle 238,
-1 December 2026 from about 18:39Z, started by the Opus 5.5 launcher).
+Latest lead cycle session: `session_01SNkKxosBrsTLov1YAW5vFq` (cycle 239,
+1 December 2026 from about 19:14Z, started by the Opus 5.5 launcher).
+Cycle 238's was `session_01SNkKxrLMo9GJodBzMJ33s8` (1 December, from
+about 18:39Z).
 Cycle 237's was `session_01SNkKxof37w2o4uXN9TobjR` (1 December, from
 about 17:15Z).
 Cycle 236's was `session_01SNkKxn3m3Rz8pJGp6C25DE` (1 December, from
@@ -1185,6 +1187,19 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
+- **Cycle 239**, 1 December 2026, from about 19:14Z (session
+  `session_01SNkKxosBrsTLov1YAW5vFq`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 238: LL1
+  acted on its code review for 3D1-LL1-shadows' resync 3 (08a0771d,
+  59c1ccf4, main merged at 6da32dc6; status: re-render, client tests,
+  full checks and hand-off next; `ready_sha` null); DT1 finished the
+  extension's noise(), route() and foresee() for 3D3-DT1-orders
+  (19ffb196, main merged; status: pre-check running on 19ffb196, then
+  owners.py diff and ready). GR1's session is idle, waiting for LL1's two
+  tasks, as planned; M75 is not yet acked in its status file.
+  **Verify / merge:** nothing ready. **Sessions:** none started; three
+  builders (LL1, GR1, DT1), the cap while the seven-day bar reads
+  `allowed_warning` (GR1's session shows it).
 - **Cycle 238**, 1 December 2026, from about 18:39Z (session
   `session_01SNkKxrLMo9GJodBzMJ33s8`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). The changes since cycle 237: LL1
@@ -1225,20 +1240,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   GR1, DT1), the cap while the bar reads allowed_warning. 3D3-SM1-stealth
   is also startable but has no seat and no SM1 prompt in "The agents'
   prompts" yet.
-- **Cycle 236**, 1 December 2026, from about 16:39Z (session
-  `session_01SNkKxn3m3Rz8pJGp6C25DE`, started by the Opus 5.5 launcher,
-  Opus 5.5 at effort medium by order 7). The changes since cycle 235: the
-  overseer added D22 (8aef3483: the owner's score from 0 to 20 on each
-  review from R3 on; the slice's exit is not declared while the owner's
-  latest whole-screen score is below 14), which binds the overseer's
-  audit and, later, 3D1-M1-slice's exit; no request to the lead. No
-  builder branch moved. LL1's session reports its full checks passed and
-  is writing its status file and handoff (status file still shows the
-  sent-back ready at efd9e4e4); DT1's full checks on 015fac3c run (status
-  `working`); GR1 waits for LL1's two tasks, so its passed
-  `expected_next_update_by` (14:53Z) is a wait, not a stall.
-  **Verify / merge:** nothing ready. **Sessions:** none started; three
-  builders (LL1, GR1, DT1), the cap while the bar reads allowed_warning.
 - **Restart, 25 November 2026** (the overseer). The owner restarted the
   program on the 3D quality plan ("Based on the plan made by Fable, let's
   start the work. Opus 5.5 Medium for complex tasks. Sonnet 5.5 Medium for
