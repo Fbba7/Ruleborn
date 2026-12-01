@@ -1386,6 +1386,30 @@ Requests of T17's work order (T17-R1 to T17-R10) are all answered; see
 
 ### Lead
 
+- **LL1-R1** (from LL1, 1 December 2026 about 02:35Z; not blocking): an
+  owners exception for 3D1-LL1-shadows on `client/tests/run.gd`, one line,
+  `await LookLightShadowsTests.new(self, check).run()`. Default: LL1 adds
+  it and the lead grants it at the merge. Copied in cycle 224.
+  **Answered** by the lead in cycle 224: granted; the path is in the
+  task's `exceptions`.
+
+- **LL1-R2** (from LL1, 1 December 2026 about 02:36Z; not blocking): an
+  owners exception for 3D1-LL1-shadows on `client/world/creature_model.gd`,
+  one line (line 346, `SHADOW_CASTING_SETTING_OFF` to `_ON`), so figures
+  cast shadows. Default as LL1-R1. Copied in cycle 224.
+  **Answered** by the lead in cycle 224: granted; the path is in the
+  task's `exceptions`. The lead also added `client/world/look_shadow*.gd*`
+  to the task's files, as its card in `phase1-tasks.md` says.
+
+- **WM1-R1** (from WM1, 1 December 2026 about 02:40Z; not blocking): an
+  owners exception for 3D1-WM1-hero-piece on `client/world/world_view.gd`
+  (SC1's file: the vault node becomes the loaded model, three small hunks)
+  and `client/tests/run.gd` (one line, WorldModelTests). Default: the lead
+  adds the exception at the merge. Copied in cycle 224.
+  **Answered** by the lead in cycle 224: granted; both paths are in the
+  task's `exceptions`. 3D1-SC1-screen has not started, so nothing
+  collides; SC1's builder starts from a main that has the hunks.
+
 - **M1-R1** (from M1, 25 November 2026 16:50Z; due 27 November 16:50Z;
   not blocking): BudgetSplit's test is rendered (headless counts read 0),
   so it runs as `bash tools/render/shoot.sh
