@@ -32,7 +32,7 @@ const GROUND_PIECES := ["Meadow"]
 ## under the sun's slope, kept between these lengths (metres), and how dense.
 const THROWN_MIN := 0.9
 const THROWN_MAX := 2.2
-const THROWN_ALPHA := 0.85
+const THROWN_ALPHA := 1.25
 
 static var _shader: Shader
 

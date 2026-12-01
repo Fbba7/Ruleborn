@@ -13,6 +13,10 @@ extends RefCounted
 ## and no fireflies or pools of light beyond the realm's signature.
 enum Detail { FULL, LIGHT }
 
+## Seen from above, how far round to the left of the default camera's back
+## the sun stands (set_hour).
+const SUN_ROUND := 70.0
+
 static var _sky: Shader = load("res://world/sky.gdshader")
 static var _toon: Shader = load("res://world/toon.gdshader")
 static var _ground: Shader = load("res://world/look_ground.gdshader")
@@ -148,10 +152,16 @@ func set_hour(new_hour: int) -> void:
 	hemi_material.set_shader_parameter("above", hemi[0])
 	hemi_material.set_shader_parameter("below", hemi[1])
 	var at := RealmPalette.sun_from(hour, realm)
-	# The light comes from the camera's left (the default heist and island
-	# views look along yaw 45°), never from behind its shoulder, where the
-	# shadows hide behind their own casters (3D1-LL1-shadows).
-	at.x = -absf(at.x)
+	# The light comes from the camera's left and a little toward it: never
+	# from behind its shoulder, where the shadows hide behind their own
+	# casters, nor from beyond the scene, where they fall over the fronts of
+	# things toward the camera (3D1-LL1-shadows). The realm and the hour keep
+	# the sun's height; seen from above it stands SUN_ROUND degrees round to
+	# the left from the default heist and island camera's back (yaw 45°), so
+	# the shadows fall to the right and a little away.
+	var flat := Vector2(at.x, at.z).length()
+	var round_to := deg_to_rad(45.0 - SUN_ROUND)
+	at = Vector3(sin(round_to) * flat, at.y, cos(round_to) * flat)
 	sun.basis = Basis.looking_at(-at, Vector3.UP if absf(at.y) < 0.99 else Vector3.FORWARD)
 	if is_instance_valid(_patches):
 		_patches.sun = at

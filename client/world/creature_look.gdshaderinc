@@ -53,6 +53,12 @@ uniform float night_gain = 1.7;
 // vertical surface, in the lower steps. The steps keep §21.3's values; on a
 // character they start earlier, so faces and fronts read in the light.
 uniform float ramp_bias : hint_range(0.0, 0.5) = 0.22;
+// The world's sun comes from the camera's left (WorldLook.set_hour), so a
+// character's camera-facing side would turn half into shade. Under a
+// directional light the ramp is taken partway toward the view's facing,
+// never below the sun's own: the front stays lit, the side away from the sun
+// keeps its shade (3D1-LL1-shadows).
+uniform float front_fill : hint_range(0.0, 1.0) = 0.6;
 // The design's vcGlow: the body's warm paint glows (embers, lanterns).
 uniform float glow_vc = 0.0;
 // The paint glows where its red runs this far over its blue: an ember's
@@ -397,6 +403,9 @@ void light() {
 		sun *= clamp(pow(day_sun / sun_l, night_eye), 1.0, night_gain);
 	}
 	float ndl = dot(NORMAL, LIGHT) + ramp_bias;
+	if (LIGHT_IS_DIRECTIONAL) {
+		ndl = max(ndl, mix(ndl, dot(NORMAL, VIEW) + ramp_bias, front_fill));
+	}
 	// Close up (the hero view) the relief shades deeper: the fleece's lumps, the feathers' scallops.
 	float rd = mix(relief_detail, 1.6, hero);
 	float grain = clamp(1.0 + rd * (dot(normalize(relief_n), LIGHT) - dot(NORMAL, LIGHT)), mix(0.55, 0.3, hero), 1.3);

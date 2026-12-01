@@ -10,6 +10,9 @@ extends RefCounted
 
 ## How far round from the camera's back the sun must stand, seen from above.
 const SIDE_DEGREES := 60.0
+## And no farther: past it the sun stands beyond the scene, and each shadow
+## falls over its caster's camera-facing front.
+const FRONT_DEGREES := 80.0
 const REALMS := ["heart", "skyfield", "crystalline", "tidehold", "emberreach", "verdant", "lanternvale"]
 
 var tree: SceneTree
@@ -99,6 +102,8 @@ func _side(view: WorldView) -> void:
 	var back := Vector2(sin(deg_to_rad(45.0)), cos(deg_to_rad(45.0)))
 	var worst := 180.0
 	var where := ""
+	var farthest := 0.0
+	var far_where := ""
 	for realm: String in REALMS:
 		look.realm = realm
 		for hour in 24:
@@ -112,11 +117,17 @@ func _side(view: WorldView) -> void:
 			if angle < worst:
 				worst = angle
 				where = "%s at %d" % [realm, hour]
+			if angle > farthest:
+				farthest = angle
+				far_where = "%s at %d" % [realm, hour]
 	look.realm = keep[0]
 	look.set_hour(keep[1])
 	check.call("the sun stands to the heist camera's side, not behind it, in every realm at every hour, so shadows "
 			+ "fall beside their casters", worst >= SIDE_DEGREES,
 		"nearest %.0f degrees from the camera's back (%s)" % [worst, where])
+	check.call("the sun stands toward the heist camera, not beyond the scene, in every realm at every hour, so "
+			+ "shadows fall away from the fronts the camera sees", farthest <= FRONT_DEGREES,
+		"farthest %.0f degrees from the camera's back (%s)" % [farthest, far_where])
 
 
 ## Figures (the character models and the stand-ins), the Vault and the kit's
