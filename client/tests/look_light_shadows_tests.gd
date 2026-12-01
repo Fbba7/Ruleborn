@@ -246,6 +246,15 @@ func _dusk() -> void:
 		and code.find("float shade = smoothstep(", warm) > warm
 	check.call("a warm dusk sun's shadows are eased and softened as a low sun's, so they read as tinted shade",
 		eased, "warmth read %s, eased before the shade %s" % [warm >= 0, eased])
+	# A figure casts its own shadow now, and under a dusk sun its spikes and
+	# lantern speckled its head with it, down to the ground's gray (Q3): a
+	# figure's shadow is eased there as the world's is.
+	var body := FileAccess.get_file_as_string("res://world/creature_look.gdshaderinc")
+	var bwarm := body.find("LIGHT_COLOR.b / max(LIGHT_COLOR.r")
+	var lit := body.find("float lit = creature_ramp(")
+	var figure := bwarm >= 0 and lit > bwarm and body.find("mix(mix(0.62,", lit) > lit
+	check.call("under a low or warm sun a figure's own shadow on it is eased, so it does not speckle the figure toward the ground's gray",
+		figure, "warmth read %s, eased in the figure's shade %s" % [bwarm >= 0, figure])
 
 
 ## Smoke, sparks and drops (Geo.Anim's rise and fall) hang in the air: a

@@ -9,12 +9,12 @@
   "task_state": "working",
   "claimed_at": "2026-12-01T17:40:10Z",
   "lease_until": "2026-12-01T20:40:10Z",
-  "updated_at": "2026-12-01T17:53:45Z",
-  "expected_next_update_by": "2026-12-01T18:38:45Z",
+  "updated_at": "2026-12-01T18:02:56Z",
+  "expected_next_update_by": "2026-12-01T18:47:56Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "4e5a3cfe58be7179a7cf30142d4117188b3a2495",
-    "next_step": "Resync 3: patches lit as the cast shade and coloured from their ground, warm dusk eased (tests pass); round 1 before and after renders running"
+    "next_step": "Resync 3: round 1 fixed Emberreach 19 (maroon) and heist_dusk (tinted, soft); the dusk guard's Q3 rose 0.039 from its own speckled self-shadow, so a figure's shadow on it is eased under a low or warm sun (test fails before, passes after); round 2 renders next"
   },
   "precheck": {
     "sha": "4e5a3cfe58be7179a7cf30142d4117188b3a2495",
@@ -132,5 +132,5 @@
   ],
   "answers": [],
   "notes": "Third resync of 3D1-LL1-shadows on Opus 5.5 at effort high (order 7, a resync), after the verifier's send-back of 1 December 2026, 17:36Z. The branch contains main 3661f17a (merge a7dc4b4b).",
-  "next_step": "Resync 3: patches lit as the cast shade and coloured from their ground, warm dusk eased (tests pass); round 1 before and after renders running"
+  "next_step": "Resync 3: round 1 fixed Emberreach 19 (maroon) and heist_dusk (tinted, soft); the dusk guard's Q3 rose 0.039 from its own speckled self-shadow, so a figure's shadow on it is eased under a low or warm sun (test fails before, passes after); round 2 renders next"
 }

@@ -411,7 +411,19 @@ void light() {
 	// Close up (the hero view) the relief shades deeper: the fleece's lumps, the feathers' scallops.
 	float rd = mix(relief_detail, 1.6, hero);
 	float grain = clamp(1.0 + rd * (dot(normalize(relief_n), LIGHT) - dot(NORMAL, LIGHT)), mix(0.55, 0.3, hero), 1.3);
-	float lit = creature_ramp(ndl) * grain * mix(0.62, 1.0, smoothstep(0.3, 0.7, ATTENUATION));
+	// A figure now casts its own shadow (3D1-LL1-shadows), and under a low or
+	// warm sun its spikes, ears and lantern speckle its head and shoulders with
+	// it, down to the ground's gray (a dusk guard's Q3 0.288 on main to 0.328).
+	// There the shadow it takes is eased and softened, as the world's is
+	// (toon_light.gdshaderinc's `low`); a house's shade still darkens it.
+	float low = 0.0;
+	if (LIGHT_IS_DIRECTIONAL) {
+		low = 1.0 - smoothstep(0.2, 0.7, (INV_VIEW_MATRIX * vec4(LIGHT, 0.0)).y);
+		float warm = 1.0 - LIGHT_COLOR.b / max(LIGHT_COLOR.r, 0.001);
+		low = max(low, 0.7 * smoothstep(0.2, 0.34, warm));
+	}
+	float att = smoothstep(mix(0.3, 0.0, low), mix(0.7, 1.0, low), ATTENUATION);
+	float lit = creature_ramp(ndl) * grain * mix(mix(0.62, 0.85, low), 1.0, att);
 	// Small on screen the darkest step opens, so the shape is one clear value.
 	lit = mix(lit, far_floor + lit * (1.0 - far_floor), far_mix * 0.85);
 	lit = mix(lit, 0.62 + lit * 0.38, flatten);
@@ -425,7 +437,7 @@ void light() {
 	// Only light paint pales (a tone curve's shoulder); pupils and ink stay dark.
 	float value = smoothstep(0.12, 0.55, dot(ALBEDO, vec3(0.2126, 0.7152, 0.0722)));
 	SPECULAR_LIGHT += sun / PI * (sheen.rgb - ALBEDO * sheen.rgb) * top * lift * value
-		* smoothstep(0.3, 0.7, ATTENUATION);
+		* mix(att, 1.0, 0.5 * low);
 	if (gloss_band > 0.0) {
 		// Brass and clearcoat: one hard highlight band, not a physical lobe.
 		vec3 h = normalize(LIGHT + VIEW);
