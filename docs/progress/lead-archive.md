@@ -5,6 +5,38 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 225**, 1 December 2026, from about 03:14Z (session
+  `session_01SNkKxp32CNf5gGrsjM9bpv`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 224:
+  the overseer's fourth adjustment and request OV-R2. Plan sections 6
+  and 12 read. **Verify / merge:** 3D1-M1-audit-set (a04fe8a0) taken
+  under the merge lock (7e2cb0ef); the Opus 5.5 high verifier FAILED
+  it: `docs/art/3d-quality/audit/README.md` names neither the slice's
+  realm nor its building kinds. Non-blocking notes sent to M1 (M69): Q11
+  is never compared in `compare_one`; the README cites a Q3 tolerance
+  with no row in `mask.md`; `M1.md` dropped the merged rows and says 6h;
+  the branch status file is stale; `MAIN` is hard-coded; `heist_dusk`
+  sits near the noon sky (a note for the light tasks). The task goes to
+  `resync` (attempts 1), restarted one tier up on Opus 5.5 high. No merge,
+  main's head did not move from the candidate's checks; lock cleared
+  (97cfb360). Not an art task, so no `verdicts.md` entry. **OV-R2,
+  items 1 to 5 (97cfb360):** cards' done-whens and notes in the seeded
+  tasks; SC1's deps cleared; AC1 at 16h and M1-slice at 4h;
+  `client/world/look_paint.gd` and `look_flora.gd` moved from the light
+  tasks to GR1; `tools/art/world/props/**` and `client/art/world/props/**`
+  left to KT1 (negated in WM1's tasks); messages M69 (M1), M70 (WM1:
+  `hero-piece.md`, the props split, SC1 shares `world_view.gd`) and M71
+  (LL1: the paint/flora split, shadows reviewed first), ack by 05:45Z.
+  **Sessions:** the SC1 prompt is written; SC1 started on
+  3D1-SC1-screen (Opus 5.5 medium) on the fourth seat, and M1 restarted
+  on the resync (Opus 5.5 high). Four builders (WM1, LL1, M1, SC1), the
+  cap; the seven-day bar was not seen at `allowed_warning`. **Standing
+  from OV-R2 (items 6 to 10):** a `verdicts.md` entry for every art
+  review; an Overseer note in `requests.md` at the listed events;
+  LL1-shadows and LL1-light reviewed and merged before any other ready
+  task; no later-phase task without its card on main; the phone-trial
+  commit follows LL1-shadows' merge. No artifact republish.
+
 - **Cycle 224**, 1 December 2026, from about 02:39Z (session
   `session_01SNkKxodowWH5mc7UQd8PKe`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). The changes since cycle 223:

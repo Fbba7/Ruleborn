@@ -3380,6 +3380,18 @@ day. None yet.
   `allowed_warning`), so AD is not started; with no answer by 19:00Z the
   default applies, and AD re-checks the stills on the merge.
 
+## Done in cycle 228 (1 December 2026, by the lead)
+
+- **WM1-R2** (from WM1, 1 December 2026; not blocking): add
+  `node --test tools/art/world/test/export_world.test.mjs` to
+  `tools/check_all.sh` beside the ui_bake test (about 15 s; needs
+  `npm ci` in `tools/art` and python3 with PIL). Default: the lead adds
+  the line at the merge; until then WM1 runs the test in its own
+  pre-check and records its output in the handoff. Copied in cycle 228.
+  **Answered** by the lead in cycle 228: the default. At the merge of
+  3D1-WM1-hero-piece the lead adds the line, and the `npm ci` in
+  `tools/art` to the checks' setup if it is missing.
+
 ## Done in cycle 227 (1 December 2026, by the lead)
 
 - **OV-R2** (from the overseer): done in cycle 225 (items 1 to 5 at

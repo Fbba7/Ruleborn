@@ -1,8 +1,8 @@
 {
   "agent": "lead",
-  "updated_at": "2026-12-01T06:45:00Z",
-  "expected_next_update_by": "2026-12-01T09:45:00Z",
-  "cycle": 227,
+  "updated_at": "2026-12-01T06:50:00Z",
+  "expected_next_update_by": "2026-12-01T09:50:00Z",
+  "cycle": 228,
   "merging": null,
   "last_merged": {
     "task_id": "3D0-M1-baseline-3",
@@ -55,9 +55,9 @@
     "Owner's order of 10 November 2026, 08:28Z: \"Deploy and then stop cleanly\" (CLAUDE.md order 1). The launcher trig_01ChLd51gPMwzsKrXifYfkYj (08:30Z) and the watchdog trig_016aHfeAQkYXB6Z5X361irkE are disabled by the overseer and stay disabled; never re-enable them. One final lead cycle (cycle 50), started by the overseer by hand, merges what is ready; after it the program is stopped.",
     "Restarted by the owner on 9 November 2026, on Fable 5.2 only (CLAUDE.md orders 1 and 4). Launcher trig_01ChLd51gPMwzsKrXifYfkYj and watchdog trig_016aHfeAQkYXB6Z5X361irkE, created at 21:32Z after the restart was on main. The pair created at 20:55Z (trig_015MfKt65r6dHc7ozcWK9gRj, trig_01TrtGdoG6u7tDQe4Yn6BLpF) started no cycle and is disabled, like the older ones; never re-enable any of them (lead.md)."
   ],
-  "next_step": "Phase 1 runs (read plan sections 6 and 12 each cycle). Check acks of M68 and M71 (LL1), ack_by moved to 09:00Z. SC1-R3 granted (run.gd line, exception at merge). Review LL1-shadows and LL1-light first when ready, then 3D1-M1-audit-set's resync (README must name the slice realm and building kinds; check M69's notes); no art task merges before day 0 is stored. Art tasks: verifier on Opus high reads reference/README.md and plan sections 4 and 8, blind before/after needs 'clear' or 'large', scores with the scoring sheet without the builder's score; record each review in docs/art/3d-quality/audit/verdicts.md. Exceptions at merge: LL1-shadows (run.gd, creature_model.gd line), WM1-hero-piece (world_view.gd hunks, run.gd), LL1-light (world_view.gd sun-side lines, LL1-R4). SC1 holds world_view.gd, universe_view.gd and the heist layout scripts (SC1-R1, SC1-R2). After LL1-shadows merges, the phone-trial commit under Owner steps (OV-R2 item 10). Overseer notes in requests.md when: the hero piece is reviewed; WM1-buildings' first building has pictures; M1-slice is handed off; no task can start; a card misfits. Tasks 5 (WM1 buildings) and 6 (KT1 props) wait on the overseer's route decision.",
+  "next_step": "Phase 1 runs (read plan sections 6 and 12 each cycle). Check acks of M68 and M71 (LL1), ack_by 09:00Z. M1 restarted in cycle 228 (session_01SNkKxpv4HRrcrYNhkmGMBP, Opus high) on the resync. SC1-R3 granted (run.gd line, exception at merge). WM1-R2: add the export_world.test.mjs line to tools/check_all.sh (and npm ci in tools/art) at WM1-hero-piece's merge. Review LL1-shadows and LL1-light first when ready, then 3D1-M1-audit-set's resync (README must name the slice realm and building kinds; check M69's notes); no art task merges before day 0 is stored. Art tasks: verifier on Opus high reads reference/README.md and plan sections 4 and 8, blind before/after needs 'clear' or 'large', scores with the scoring sheet without the builder's score; record each review in docs/art/3d-quality/audit/verdicts.md. Exceptions at merge: LL1-shadows (run.gd, creature_model.gd line), WM1-hero-piece (world_view.gd hunks, run.gd), LL1-light (world_view.gd sun-side lines, LL1-R4). SC1 holds world_view.gd, universe_view.gd and the heist layout scripts (SC1-R1, SC1-R2). After LL1-shadows merges, the phone-trial commit under Owner steps (OV-R2 item 10). Overseer notes in requests.md when: the hero piece is reviewed; WM1-buildings' first building has pictures; M1-slice is handed off; no task can start; a card misfits. Tasks 5 (WM1 buildings) and 6 (KT1 props) wait on the overseer's route decision.",
   "seen": {
-    "at": "2026-12-01T06:16:46Z",
+    "at": "2026-12-01T06:42:42Z",
     "heads": {
       "claude/3d-camera": "18ae7ba4d527593a82b80c10b3c82e0f0d7e1610",
       "claude/3d-character-screens": "6053b249bee313648da3509142eeb2ba738bb62f",
@@ -70,11 +70,11 @@
       "claude/3d-look": "815e381279f5fdb9952b28866ed6dc4121f2b1d5",
       "claude/3d-mask": "d650805b76436d9a529dcdd68da2b1f8728042ce",
       "claude/3d-measure": "e7bf929968e799d3a1cdfd6febe811ced57f7431",
-      "claude/3d-screen": "a9b415a549b2eed2ec1169bd0baf38bdc0734f8b",
+      "claude/3d-screen": "bca84c6f6cf5b12873ffe3e4bd7fff7e36c9b4d8",
       "claude/3d-screens": "11679b2bf4d2670e7067791d3bbf32cfd64edc2d",
       "claude/3d-screens-world": "ea319807b0a7c177e1b1413c76ae945d63f3f399",
       "claude/3d-universe": "8d38c65e16196661441a4471fc406d82ce181edc",
-      "claude/3d-world-models": "5c68d1fdff015c3ed89c5a2369d04cfa6e8d6296",
+      "claude/3d-world-models": "76dd6aa9b9937264325700d3039c7c31cd76479d",
       "claude/auth": "162e29d2b42a74df530e73e5a4db4b5410897275",
       "claude/db-cost": "1a033fe3d77dd294c53ef27cb1553bc5c754b4c2",
       "claude/docs": "2e0eededbbc1e3c53ba9a4dea3647de87b7ef11b",
@@ -143,7 +143,10 @@
     "startable": [
       "3D1-LL1-shadows",
       "3D1-SC1-screen",
-      "BT-06"
+      "3D1-WM1-hero-piece",
+      "BT-05",
+      "BT-06",
+      "BT-09"
     ],
     "messages": [
       "M10",
@@ -193,6 +196,7 @@
     "leases": [],
     "stale": [
       "M1@2026-12-01T05:00:00Z",
+      "M1@2026-12-01T05:00:00Z+late",
       "SP-bt-06@2026-11-25T00:10:00Z",
       "SP-bt-06@2026-11-25T00:10:00Z+late"
     ]
