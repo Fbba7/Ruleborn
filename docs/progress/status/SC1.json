@@ -12,12 +12,12 @@
   "updated_at": "2026-12-01T08:40:00Z",
   "expected_next_update_by": "2026-12-01T09:25:00Z",
   "long_run": null,
-  "progress_marker": "full checks on 7faf16ec failed only check_screens: fx_anchors.gd 38 draw against 34, the Q11 edge markers' four lines; raise requested (SC1-R4, default: lead writes it at the merge); main ee17c087 merged (docs only); full checks re-running on the merge",
+  "progress_marker": "full checks on c5a5f4bf failed only check_screens' fx_anchors.gd line (38 against 34, SC1-R4); the runner stops there, so the rest is running on a local-only commit with the raise applied (97c8b7de, not pushed)",
   "precheck": {
-    "sha": "7faf16ec0670b4106af3af8d799f8e9a64a1bf95",
+    "sha": "c5a5f4bf617db24d1322a7001da2f572f9d1ed05",
     "state": "FAIL",
     "exit": 1,
-    "finished_at": "2026-12-01T08:14:20Z",
+    "finished_at": "2026-12-01T08:46:01Z",
     "summary": "== the UI kit's screens add no chrome of their own, and its planted fails (K1-R3) ==: check_screens: FAIL, 1 rises: draw this chrome through the kit (kit-spec.md section 6.5) or ask K1 for a component"
   },
   "gate_request": null,
@@ -70,5 +70,5 @@
       "answer": "granted in cycle 226 (layout and marker lines only; list changed line ranges)"
     }
   ],
-  "next_step": "wait for the full checks on the merge commit; if check_screens' fx_anchors line is the only failure, set ready under SC1-R4's default"
+  "next_step": "when the local-only run passes, set ready on c5a5f4bf's code under SC1-R4's default"
 }
