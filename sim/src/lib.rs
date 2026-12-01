@@ -402,7 +402,8 @@ pub enum Gait {
 }
 
 impl Gait {
-    fn from_command(x: i16) -> Option<Gait> {
+    /// The gait a `Kind::Gait` command's x names; any other number is none.
+    pub fn from_command(x: i16) -> Option<Gait> {
         match x {
             0 => Some(Gait::Walk),
             1 => Some(Gait::Crouch),
@@ -1328,6 +1329,15 @@ impl World {
                 self.cast(command);
                 continue;
             }
+            // The route a move order takes is the route its preview shows
+            // (`route_for`), worked out before the crew member is changed.
+            let moved = match command.kind {
+                Kind::MoveTo => {
+                    let (x, y) = command.target();
+                    Some(self.route_for(command.actor as usize, self.grid.tile_at(x, y)))
+                }
+                _ => None,
+            };
             let Some(raider) = self.raiders.get_mut(command.actor as usize) else {
                 continue;                 // a command for a crew member who is
                                           // not here is dropped, not fatal: the
@@ -1339,36 +1349,17 @@ impl World {
             }
             match command.kind {
                 Kind::MoveTo => {
-                    let (x, y) = command.target();
-                    // Inside a tunnel there is no turning back: the new route
-                    // starts at the far mouth, and the tunnel is walked first.
                     let inside = underground(&self.grid, raider);
                     let from = match inside {
                         Some((_, far)) => Some(far),
                         None => self.grid.tile_at(raider.at.x, raider.at.y),
                     };
-                    let to = self.grid.tile_at(x, y);
-                    // A destination off the grid or inside a wall is not
-                    // re-aimed at the nearest open tile. §12.18: "the crew
-                    // never makes a decision the player did not make."
-                    raider.route = match (from, to) {
-                        (Some(a), Some(b)) if raider.wall_pass => {
-                            match path::find_over_wall(&self.grid, a, b) {
-                                Some((route, used)) => {
-                                    raider.wall_pass &= !used;
-                                    route
-                                }
-                                None => Vec::new(),
-                            }
-                        }
-                        (Some(a), Some(b)) => path::find_through(&self.grid, a, b)
-                            .unwrap_or_default(),
-                        _ => Vec::new(),
-                    };
+                    let (route, used) = moved.unwrap_or_default();
+                    raider.route = route;
+                    raider.wall_pass &= !used;
                     raider.along = 0;
                     raider.came_from = from.unwrap_or(raider.came_from);
-                    if let Some((near, far)) = inside {
-                        raider.route.insert(0, far);
+                    if let Some((near, _)) = inside {
                         raider.came_from = near;
                     }
                     raider.skid = false;
@@ -3094,6 +3085,70 @@ impl World {
     /// standing still is silent. Raiders are taken in id order and each guard
     /// keeps the nearest sound it heard, ties to the earlier raider, so two
     /// sounds at the same distance resolve the same way everywhere.
+    /// Wild hunt: "anyone running makes no noise at all". Whether a step
+    /// in `gait` is silent, whatever it is walking on.
+    pub fn silent(&self, gait: Gait) -> bool {
+        gait == Gait::Run && self.combos.chord(Chord::WildHunt)
+    }
+
+    /// How many steps `sound`, made on `tile`, carries: the surface, the
+    /// laws' circles, the alarm and the chords. The noise phase hears every
+    /// sound through this, and a preview of an order reads the same reach
+    /// (data spec, section 6). It reads the world and changes nothing.
+    pub fn sound_reach(&self, tile: grid::TileIndex, sound: noise::Sound) -> u16 {
+        use noise::Sound as S;
+        let footstep = matches!(sound, S::Crawling | S::CrouchedWalk | S::Walking | S::Running);
+        // From alarm level 2 "every noise ... carries 1 m further, except
+        // a crouched step on moss".
+        let surface = self.grid.surface(tile);
+        let (sx, sy) = self.grid.centre(tile);
+        let carry = zoned(&self.sheet, &self.circles, Point { x: sx, y: sy }).factor(Param::NoiseRadius);
+        let mut reach = sound.steps_further(surface, carry,
+                                            alarm_noise_extra(self.alarm, sound, surface));
+        // Deep sleep's flowers muffle footsteps; Iron bell's every step
+        // echoes, "guards hear 2 tiles further".
+        if footstep && self.combos.chord(Chord::DeepSleep) {
+            reach = reach.saturating_sub(heist::MUFFLED_STEPS);
+        }
+        if self.combos.chord(Chord::IronBell) {
+            reach += heist::IRON_BELL_TILES as u16;
+        }
+        reach
+    }
+
+    /// The route a move order to `to` would give crew member `ri` now, and
+    /// whether it floats over a wall (Drifting echoes' one pass). A move
+    /// order sets this route and spends the pass; a preview only reads it
+    /// (data spec, section 7). Nobody there, nobody active, or no tile at
+    /// either end: no route.
+    pub fn route_for(&self, ri: usize, to: Option<grid::TileIndex>) -> (Vec<grid::TileIndex>, bool) {
+        let Some(raider) = self.raiders.get(ri) else { return (Vec::new(), false) };
+        if !raider.active() {
+            return (Vec::new(), false);
+        }
+        // Inside a tunnel there is no turning back: the new route starts at
+        // the far mouth, and the tunnel is walked first.
+        let inside = underground(&self.grid, raider);
+        let from = match inside {
+            Some((_, far)) => Some(far),
+            None => self.grid.tile_at(raider.at.x, raider.at.y),
+        };
+        // A destination off the grid or inside a wall is not re-aimed at the
+        // nearest open tile. §12.18: "the crew never makes a decision the
+        // player did not make."
+        let (mut route, used) = match (from, to) {
+            (Some(a), Some(b)) if raider.wall_pass => {
+                path::find_over_wall(&self.grid, a, b).unwrap_or_default()
+            }
+            (Some(a), Some(b)) => (path::find_through(&self.grid, a, b).unwrap_or_default(), false),
+            _ => (Vec::new(), false),
+        };
+        if let Some((_, far)) = inside {
+            route.insert(0, far);
+        }
+        (route, used)
+    }
+
     fn phase_noise(&mut self) {
         for guard in self.guards.iter_mut() {
             guard.heard = None;
@@ -3141,8 +3196,7 @@ impl World {
                 raider.gait
             };
             let footstep = !breaking && landing.is_none();
-            // Wild hunt: "anyone running makes no noise at all".
-            if footstep && gait == Gait::Run && self.combos.chord(Chord::WildHunt) {
+            if footstep && self.silent(gait) {
                 continue;
             }
             let sound = if breaking {
@@ -3150,21 +3204,7 @@ impl World {
             } else {
                 landing.unwrap_or(gait.sound())
             };
-            // From alarm level 2 "every noise ... carries 1 m further, except
-            // a crouched step on moss".
-            let surface = self.grid.surface(source);
-            let (sx, sy) = self.grid.centre(source);
-            let carry = zoned(&self.sheet, &self.circles, Point { x: sx, y: sy }).factor(Param::NoiseRadius);
-            let mut reach = sound.steps_further(surface, carry,
-                                                alarm_noise_extra(self.alarm, sound, surface));
-            // Deep sleep's flowers muffle footsteps; Iron bell's every step
-            // echoes, "guards hear 2 tiles further".
-            if footstep && self.combos.chord(Chord::DeepSleep) {
-                reach = reach.saturating_sub(heist::MUFFLED_STEPS);
-            }
-            if self.combos.chord(Chord::IronBell) {
-                reach += heist::IRON_BELL_TILES as u16;
-            }
+            let reach = self.sound_reach(source, sound);
             let field = noise::field(&self.grid, source, reach);
             for (gi, guard) in self.guards.iter().enumerate() {
                 if !guard.awake(self.tick) {

@@ -5,21 +5,28 @@
   "model": "Opus 5.5, effort high",
   "agent_state": "active",
   "task_id": "3D3-DT1-orders",
-  "task_state": "claimed",
+  "task_state": "in_progress",
   "claimed_at": "2026-12-01T18:25:00Z",
   "lease_until": "2026-12-01T21:25:00Z",
-  "updated_at": "2026-12-01T18:25:00Z",
-  "expected_next_update_by": "2026-12-01T19:10:00Z",
+  "updated_at": "2026-12-01T18:55:00Z",
+  "expected_next_update_by": "2026-12-01T19:40:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "d52ec289",
-    "next_step": "move sound_reach and route_for out unchanged; tests first"
+    "next_step": "sim moves done (sound_reach, silent, route_for; 369 tests, goldens unchanged); next the extension's noise(), route(), foresee()"
   },
   "precheck": null,
   "gate_request": null,
   "ready_sha": null,
   "stop_at": "2026-12-02T21:00:00Z",
   "acks": [],
-  "requests": [],
+  "requests": [
+    {
+      "id": "DT1-R3",
+      "to": "lead",
+      "blocking": false,
+      "text": "sim/systems.json gains the three new sim tests' names (two under Crew control, one under Noise), which sim/status.py requires; it is outside 3D3-DT1-orders' files. Default: the lead adds sim/systems.json to the task's exceptions at merge, as for DT1-R2."
+    }
+  ],
   "answers": []
 }

@@ -237,7 +237,9 @@
       "what": "The crew never makes a decision the player did not make: no re-routing, no different door, friends pass through one another.",
       "tests": [
         "a_crew_member_never_re_routes_itself",
-        "crew_pass_through_one_another"
+        "crew_pass_through_one_another",
+        "route_for_is_the_route_every_move_order_takes",
+        "route_for_previews_the_move_without_spending_the_wall_pass"
       ]
     },
     {
@@ -273,7 +275,8 @@
         "a_sound_goes_round_a_wall_not_through_it",
         "a_guard_turns_toward_the_way_around_not_toward_the_raider",
         "a_walking_raider_is_heard_and_a_standing_one_is_not",
-        "a_guards_heard_tile_is_where_the_sound_came_from_this_tick"
+        "a_guards_heard_tile_is_where_the_sound_came_from_this_tick",
+        "sound_reach_and_silent_foretell_what_the_guards_then_hear"
       ]
     },
     {
