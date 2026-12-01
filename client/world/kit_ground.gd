@@ -256,7 +256,7 @@ func paint(u: float, v: float, lvl: int, on_wet: bool) -> Array:
 	# The play area's middle catches the light; the grass darkens toward the
 	# grid's edge, and meets the island's at the palette's own grass.
 	var edge := minf(minf(u, v), minf(size.x - u, size.y - v))
-	c = c.lightened(0.22 * smoothstep(1.0, 3.0, edge))
+	c = c.darkened(0.14 * (1.0 - smoothstep(0.4, 1.4, edge)))
 	# Lush ground (moss, tall grass, thickets) is deeper and cooler.
 	var lush := maxf(blob("lush", u, v, 0.8), field("lush", u, v) * 0.5)
 	c = c.lerp(grass.darkened(0.2).lerp(Color("#3E8A5A"), 0.15), clampf(lush * 1.2, 0.0, 1.0) * 0.8)
