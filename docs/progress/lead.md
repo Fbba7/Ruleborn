@@ -217,8 +217,10 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxmgtgSrkM5dgZYqibK` (cycle 229,
-1 December 2026 from about 07:10Z, started by the Opus 5.5 launcher).
+Latest lead cycle session: `session_01SNkKxo6yZ1m9h2YaqQjepv` (cycle 230,
+1 December 2026 from about 09:39Z, started by the Opus 5.5 launcher).
+Cycle 229's was `session_01SNkKxmgtgSrkM5dgZYqibK` (1 December, from
+about 07:10Z).
 Cycle 228's was `session_01SNkKxrDz55ETCK4ePSnbd5` (1 December, from
 about 06:40Z).
 Cycle 227's was `session_01SNkKxr6TPEZsU2kDyn98vN` (1 December, from
@@ -1138,6 +1140,24 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
+- **Cycle 230**, 1 December 2026, from about 09:39Z (session
+  `session_01SNkKxo6yZ1m9h2YaqQjepv`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 229: WM1
+  merged main (audit set and day 0) into the hero piece and runs its full
+  checks on 721a48de; LL1 pushed the resync's fixes (80b822f2: home and
+  realm pictures, Q12 note, patches after the island is laid) and runs
+  its pre-check, its status file late (09:12Z) but its session working.
+  plan.md, `phase1-tasks.md` and CLAUDE.md did not move (plan sections 6
+  and 12 unchanged). **Verify / merge:** nothing reviewed. 3D1-SC1-screen
+  stays ready at c5a5f4bf and waits: order 9 has LL1-shadows and LL1-light
+  merged first, and the overseer has not yet answered LEAD-OV1 (its
+  default holds). No merge lock, no `verdicts.md` entry. **Requests:**
+  WM1-R4 copied and granted (`client/tests/world_tests.gd`, `_materials`
+  only, in the hero piece's exceptions; the verifier checks it loosens
+  no check). **Sessions:** none started or restarted; LL1 is not
+  restarted because its session is working. Three builders (WM1, LL1,
+  SC1); M1's seat stays empty (no startable task, LEAD-OV1 open). No
+  artifact republish (main's code did not move).
 - **Cycle 229**, 1 December 2026, from about 07:10Z (session
   `session_01SNkKxmgtgSrkM5dgZYqibK`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). The changes since cycle 228: LL1
@@ -1187,24 +1207,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   its last session was idle since 06:06Z, after pushing e7bf9299 without
   a `ready_sha`. Four builders (WM1, LL1, M1, SC1), the cap. No Overseer
   note is due. No artifact republish.
-- **Cycle 227**, 1 December 2026, from about 06:14Z (session
-  `session_01SNkKxr6TPEZsU2kDyn98vN`, started by the Opus 5.5 launcher,
-  Opus 5.5 at effort medium by order 7). The changes since cycle 226: the
-  four builders' branches moved; plan.md, `phase1-tasks.md` and CLAUDE.md
-  did not (plan sections 6 and 12 unchanged). **Verify / merge:** nothing
-  ready. LL1 merged main and runs its full checks on 3D1-LL1-shadows
-  (0573b328); M1 pushed the resync's fixes (e7bf9299: the slice's seed,
-  every Q11 word) and its session is idle with a pre-check of 31cf5a3b
-  running, its status file still reads working with `ready_sha` null; WM1
-  is on the hero piece's export (5c68d1fd); SC1 writes its failing tests
-  (a9b415a5). No merge lock taken, no `verdicts.md` entry (no review).
-  **Acks:** M67 and M70 marked acked (WM1, 06:00Z); LL1 has not acked M68
-  and M71, so their `ack_by` moves to 09:00Z. **Requests:** SC1-R3
-  granted (`client/tests/run.gd`, one line, in 3D1-SC1-screen's
-  exceptions); OV-R2 moved from "Open" to "Done in cycle 227" in
-  `requests.md` (done in cycle 225; its items 6 to 10 stand).
-  **Sessions:** none started or restarted; four builders (WM1, LL1, M1,
-  SC1), the cap. No Overseer note is due. No artifact republish.
 - **Restart, 25 November 2026** (the overseer). The owner restarted the
   program on the 3D quality plan ("Based on the plan made by Fable, let's
   start the work. Opus 5.5 Medium for complex tasks. Sonnet 5.5 Medium for

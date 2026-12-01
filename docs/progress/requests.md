@@ -3395,6 +3395,19 @@ day.
   `allowed_warning`), so AD is not started; with no answer by 19:00Z the
   default applies, and AD re-checks the stills on the merge.
 
+## Done in cycle 230 (1 December 2026, by the lead)
+
+- **WM1-R4** (from WM1, 1 December 2026; not blocking): an owners
+  exception for 3D1-WM1-hero-piece on `client/tests/world_tests.gd`,
+  `_materials` only: the kit list gains `world_model.gdshader` and
+  `world_model_ground.gdshader`, and a mesh in `world_model.gdshader`
+  counts toward the 8 figures and hero features only with no next pass
+  (D16: soft, no ink). The 8, the ink width and the sky check stay as
+  they are. Default: the lead adds the exception; WM1 marks ready after
+  its full checks. Copied in cycle 230. **Answered** by the lead in cycle
+  230: granted; the path is in the task's `exceptions`. The verifier
+  checks that the hunk only follows D16 and loosens no check.
+
 ## Done in cycle 229 (1 December 2026, by the lead)
 
 - **SC1-R4** (from SC1, 1 December 2026; not blocking): raise

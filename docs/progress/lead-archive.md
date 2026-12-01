@@ -5,6 +5,25 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 227**, 1 December 2026, from about 06:14Z (session
+  `session_01SNkKxr6TPEZsU2kDyn98vN`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 226: the
+  four builders' branches moved; plan.md, `phase1-tasks.md` and CLAUDE.md
+  did not (plan sections 6 and 12 unchanged). **Verify / merge:** nothing
+  ready. LL1 merged main and runs its full checks on 3D1-LL1-shadows
+  (0573b328); M1 pushed the resync's fixes (e7bf9299: the slice's seed,
+  every Q11 word) and its session is idle with a pre-check of 31cf5a3b
+  running, its status file still reads working with `ready_sha` null; WM1
+  is on the hero piece's export (5c68d1fd); SC1 writes its failing tests
+  (a9b415a5). No merge lock taken, no `verdicts.md` entry (no review).
+  **Acks:** M67 and M70 marked acked (WM1, 06:00Z); LL1 has not acked M68
+  and M71, so their `ack_by` moves to 09:00Z. **Requests:** SC1-R3
+  granted (`client/tests/run.gd`, one line, in 3D1-SC1-screen's
+  exceptions); OV-R2 moved from "Open" to "Done in cycle 227" in
+  `requests.md` (done in cycle 225; its items 6 to 10 stand).
+  **Sessions:** none started or restarted; four builders (WM1, LL1, M1,
+  SC1), the cap. No Overseer note is due. No artifact republish.
+
 - **Cycle 226**, 1 December 2026, from about 05:50Z (session
   `session_01SNkKxq7kyrfCJ3gPvif8DB`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). The changes since cycle 225: the

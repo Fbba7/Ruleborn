@@ -528,7 +528,8 @@
       "merged_sha": null,
       "exceptions": [
         "client/world/world_view.gd",
-        "client/tests/run.gd"
+        "client/tests/run.gd",
+        "client/tests/world_tests.gd"
       ],
       "updated_at": "2026-12-01T03:35:00Z",
       "updated_by": "lead"
