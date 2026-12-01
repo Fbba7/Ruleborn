@@ -1,6 +1,6 @@
 # LL1 light and look track: progress
 
-- Status: Green. 3D1-LL1-shadows resync ready at 160497db (full checks PASS, owners diff clean).
+- Status: Green. 3D1-LL1-shadows resync ready at efd9e4e4 (full checks PASS, owners diff clean).
 - Progress: 0 of 3 tasks merged (3D1-LL1-shadows, then 3D1-LL1-light and 3D1-LL1-life).
 - Done: the verifier's send-back (M73), all three points: home and realm pictures before and after at 12, 19 and 23; Q12's building count explained and accepted as a note; the patches follow what stands, with a test that failed first.
 - Next: the verifier's second review of 3D1-LL1-shadows (it merges only after 3D1-M1-audit-set).
@@ -9,7 +9,7 @@
 
 | Deliverable | Weight (h) | Status | Evidence |
 |---|---:|---|---|
-| 3D1-LL1-shadows: shadows and grounding (F1) | | ready (160497db, resync) | docs/art/3d-quality/audit/shadows/README.md |
+| 3D1-LL1-shadows: shadows and grounding (F1) | | ready (efd9e4e4, resync) | docs/art/3d-quality/audit/shadows/README.md |
 | 3D1-LL1-light: three tones, key light | | not started | |
 | 3D1-LL1-life: glow and life | | not started | |
 
@@ -50,6 +50,11 @@
 - **The home's draw calls** (a realm screen, no limit in the plan): world 76
   → 97, frame 147 → 168, shadows 3,459 → 7,310 triangles. For the phone trial
   and 3D1-LL1-light.
+- **Code review** (requesting-code-review, before the hand-off): ready. Its
+  Important point (the pulsing ring) is fixed at efd9e4e4. Two minor points
+  left for 3D1-LL1-light: the signature does not hold the statics' own place
+  (nothing moves the statics today), and the home's stand-in workers and
+  plan isles, two levels under a layer, get no patch.
 - **Score after the resync** (lines 2, 3, 6): the home 1, 2, 1 (about 13 of
   20, "below"); main 1, 0, 1 (about 7).
 
