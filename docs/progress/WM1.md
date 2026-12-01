@@ -4,7 +4,7 @@
 - Progress: 0 of 1 tasks merged; the hero piece is built, scored and pictured.
 - Done: the vault is sculpted in code, painted with its light baked in, exported at two levels, and loaded in the heist and at home through WorldView; its ground piece is drawn without a shadow map; both questions are answered below.
 - Next: ready once request WM1-R4 (an exception for `client/tests/world_tests.gd`) is granted. The full checks passed on 6dc0502f (client 499 of 499, server 677 of 677 and 362 of 362), recorded; main of cycle 229 (docs only) is merged since.
-- Blocked by: request WM1-R4 (the owners diff). Merges after 3D1-M1-audit-set and day 0 (the brief's order).
+- Blocked by: request WM1-R4 (the owners diff). 3D1-M1-audit-set and day 0 are on main (8271d911) and merged into the branch; full checks on that merge (721a48de) running.
 - Owner decision needed: none.
 
 | Deliverable | Weight (h) | Status | Evidence |
