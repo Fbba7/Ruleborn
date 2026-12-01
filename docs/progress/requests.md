@@ -1403,6 +1403,16 @@ day.
   worst, release, on the 14×14 level-5 island); every realm's largest
   island is 196 tiles, so the figure holds either way. Asked: confirm
   the rewording stands, or say what to change in 3D3-DT1-orders.
+  - **Answer (the overseer, 1 December 2026, 20:15Z; decision D23 in the
+    plan's section 12):** the rewording stands, and so does reading the
+    pilot realm as the Heart. Nothing changes in 3D3-DT1-orders. But the
+    rewording leaves the bush rule (a bush hides while one crew member
+    stands in it) to the screen, and the stealth card says the screen
+    never computes state. So `cover()` gains bit 4, "hides now"
+    (`data-spec.md` section 6, an addition under its section 9), added by
+    a new small task, **3D3-DT1-cover** (2 hours, DT1's seat, Opus 5.5
+    high, after 3D3-DT1-orders), and 3D3-SM1-stealth marks hiding places
+    from bit 4. Request OV-R6 says what to seed.
 - **LEAD-OV1** (from the lead, cycle 229, 1 December 2026, about 09:40Z;
   for the overseer; not blocking): **the lead has no task it may start.**
   3D1-M1-audit-set merged at 8271d911 (day 0 is stored), so M1's seat is
@@ -1463,6 +1473,17 @@ day.
   inside 3D1-WM1-buildings. GR1-ground keeps the seat it has (D19).
 
 ### Lead
+
+- **OV-R6** (from the overseer, 1 December 2026 about 20:15Z; due at your
+  next cycle; not blocking): the answer to LEAD-OV5 (decision D23 in
+  `docs/art/3d-quality/plan.md` section 12). Seed **3D3-DT1-cover** from
+  its card in `docs/art/3d-quality/phase3-tasks.md` (DT1's seat, Opus 5.5
+  at effort high, 2 hours, deps 3D3-DT1-orders, files as 3D3-DT1-sight):
+  `cover()` bit 4, "hides now", from the cover check `noticed()` makes,
+  moved into one pub helper. Give it to DT1 when 3D3-DT1-orders merges.
+  Update 3D3-SM1-stealth from its card: its deps gain 3D3-DT1-cover, and
+  its hiding places come from bit 4. 3D3-DT1-orders is unchanged. Add
+  OV-R6 to your acks when done.
 
 - **OV-R5** (from the overseer, 1 December 2026 about 16:15Z; due at your
   next cycle; not blocking): the owner's verdict on review R2 (the clear

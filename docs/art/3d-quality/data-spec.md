@@ -282,6 +282,7 @@ One byte of flags per tile, row by row, **this tick**:
 | 1 | Lit by a lantern post: nothing hides there | `World::lantern_lit` |
 | 2 | Hides a still crew member: tall grass, a bush (it hides while one crew member stands in it) | `Grid::feature` |
 | 3 | Hides anyone beyond some tiles: a thicket, a shade canopy, steam | `Feature::hides_beyond` |
+| 4 | Hides now: a still crew member standing here this tick is hidden by the tile's feature, with the bush rule applied (a bush hides while one crew member stands in it). Added on 1 December 2026 (plan section 12, D23) | the cover check `noticed()` makes, moved into a pub helper that `noticed()` calls (3D3-DT1-cover) |
 
 - **Why the simulation.** "Unlit" changes with the tick: Flicker's bright
   and dark seconds, Tempest's lightning and the bands of Northern lights.
@@ -292,7 +293,7 @@ One byte of flags per tile, row by row, **this tick**:
   is the flag alone.
 - **Bit 2 is the feature alone.** It is set on every tall grass and bush
   tile. Whether a bush hides depends on how many crew members stand in it,
-  which `noticed()` checks; the client reads that from where the crew stand.
+  which `noticed()` checks. The client does not count the crew itself: it reads bit 4, which applies that rule (D23, an addition under section 9).
 - **Bit 1 includes an ember vent's burst**, which `lantern_lit` counts as
   light for its second.
 - **Sim source.** A new pub `World::cover_tiles() -> Vec<u8>`, made public
