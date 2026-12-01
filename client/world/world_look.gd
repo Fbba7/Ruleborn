@@ -18,11 +18,6 @@ enum Detail { FULL, LIGHT }
 ## violet discs mixed over the ground, so one draw call however many:
 ## under the island's standing scatter, and under every tile where the
 ## view's buildings, trees and props stand on the ground.
-const PATCH_NAME := "Patches"
-const PATCH_TINT := Color(0.09, 0.07, 0.18, 0.55)
-const GROUND_PIECES := ["Meadow"]
-const ISLAND_PIECES := ["Cliffs", "Roots", "Vines", "Scatter", "Falls", "Pools", "PoolStones", "Islets", "Clouds",
-	"Mists"]
 
 static var _sky: Shader = load("res://world/sky.gdshader")
 static var _toon: Shader = load("res://world/toon.gdshader")
@@ -36,7 +31,6 @@ static var _bird: Shader = load("res://world/look_bird.gdshader")
 static var _streak: Shader = load("res://world/look_streak.gdshader")
 static var _vignette: Shader = load("res://world/look_vignette.gdshader")
 static var _spark: Shader = load("res://world/look_spark.gdshader")
-static var _patch: Shader = _patch_shader()
 
 var environment: Environment
 var sun: DirectionalLight3D
@@ -273,9 +267,13 @@ func island(statics: Node3D, grid: Vector2i, seed_from: int, colours: Dictionary
 		mist_alpha.append(0.45)
 	_add(statics, "Mists", _mists_of(mist_at, mist_alpha))
 	set_hour(hour)
-	# The view adds its buildings, trees and props after the island: the
-	# patches under them are laid once it has.
-	_patches_of.call_deferred(statics)
+	# The view adds its buildings, trees and props after the island, and
+	# changes them as it goes: the patches watch what stands and follow it.
+	var old := statics.get_node_or_null(LookShadowPatches.NAME)
+	if old != null:
+		old.name = "Gone"
+		old.queue_free()
+	statics.add_child(LookShadowPatches.new(statics, _standing))
 
 
 ## One kind of the builder's scatter, drawn as its tag asks (IslandBuilder.
@@ -508,111 +506,7 @@ func _keep_standing(part: Array) -> void:
 		_standing.append(Vector3(wide * 0.5, tall, 0))
 
 
-## Lays the patches over `statics` once the view has filled it.
-func _patches_of(statics: Node3D) -> void:
-	if not is_instance_valid(statics):
-		return
-	var old := statics.get_node_or_null(PATCH_NAME)
-	if old != null:
-		old.free()
-	var at: Array[Transform3D] = []
-	var alpha: Array[float] = []
-	for i in range(0, _standing.size(), 2):
-		var foot := _standing[i]
-		var r := _standing[i + 1].x * 1.5 + 0.2
-		at.append(Transform3D(Basis().scaled(Vector3(r * 2.0, 1, r * 2.0)), foot + Vector3(0, 0.04, 0)))
-		alpha.append(clampf(_standing[i + 1].y / 1.5, 0.45, 1.0))
-	for spot: Vector4 in tile_patches(statics):
-		var tall := spot.w
-		var w := 1.25 + 0.35 * clampf(tall / 3.0, 0.0, 1.0)
-		at.append(Transform3D(Basis().scaled(Vector3(w, 1, w)), Vector3(spot.x, spot.y + 0.035, spot.z)))
-		alpha.append(clampf(tall / 2.0, 0.5, 1.0))
-	if at.is_empty():
-		return
-	var mm := MultiMesh.new()
-	mm.transform_format = MultiMesh.TRANSFORM_3D
-	mm.use_colors = true
-	var quad := PlaneMesh.new()
-	quad.size = Vector2.ONE
-	mm.mesh = quad
-	mm.instance_count = at.size()
-	for i in at.size():
-		mm.set_instance_transform(i, at[i])
-		var c := PATCH_TINT
-		c.a *= alpha[i]
-		mm.set_instance_color(i, c)
-	var mi := MultiMeshInstance3D.new()
-	mi.multimesh = mm
-	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var m := ShaderMaterial.new()
-	m.shader = _patch
-	mi.material_override = m
-	_add(statics, PATCH_NAME, mi)
-
-
 ## Where the view's standing pieces meet the ground, a tile at a time:
-## (x, ground height, z, how tall what stands there is). A tile counts when
-## something reaches half a metre over its ground and starts at it, so a
-## canopy over a tile it does not stand on gets none.
+## (x, ground height, z, how tall what stands there is).
 static func tile_patches(statics: Node3D) -> Array[Vector4]:
-	var ground := {}
-	var low := {}
-	var high := {}
-	for node: Node in statics.get_children():
-		var mi := node as MeshInstance3D
-		if mi == null or mi.mesh == null or not mi.visible or str(mi.name) in ISLAND_PIECES:
-			continue
-		var kind := _kind_of(mi)
-		if kind == "":
-			continue
-		for s in mi.mesh.get_surface_count():
-			var verts: PackedVector3Array = mi.mesh.surface_get_arrays(s)[Mesh.ARRAY_VERTEX]
-			for v0: Vector3 in verts:
-				var v := mi.transform * v0
-				var key := Vector2i(floori(v.x), floori(v.z))
-				if kind == "ground":
-					ground[key] = maxf(ground.get(key, -INF), v.y)
-				else:
-					low[key] = minf(low.get(key, INF), v.y)
-					high[key] = maxf(high.get(key, -INF), v.y)
-	var out: Array[Vector4] = []
-	for key: Vector2i in high:
-		var g: float = ground.get(key, low[key])
-		var tall: float = high[key] - g
-		if tall > 0.5 and low[key] < g + 0.6:
-			out.append(Vector4(key.x + 0.5, g, key.y + 0.5, tall))
-	return out
-
-
-## "ground" for what the patches lie on, "stand" for what they lie under,
-## "" for neither (water, see-through pieces, the island's own pieces).
-static func _kind_of(mi: MeshInstance3D) -> String:
-	if str(mi.name) in GROUND_PIECES:
-		return "ground"
-	var m := mi.material_override as ShaderMaterial
-	if m == null or m.shader == null:
-		return ""
-	var path := m.shader.resource_path
-	if path.contains("ground"):
-		return "ground"
-	if path.contains("toon") and not path.contains("clear"):
-		return "stand"
-	return ""
-
-
-static func _patch_shader() -> Shader:
-	var sh := Shader.new()
-	sh.code = """shader_type spatial;
-render_mode blend_mix, unshaded, cull_disabled, depth_draw_never, shadows_disabled, fog_disabled;
-// A soft disc of the shadow's colour laid over the ground: densest at the
-// middle, gone at the rim. (Multiplied blending draws nothing under the
-// Compatibility renderer, so the disc is mixed in by its alpha.)
-void fragment() {
-	float r = length(UV - vec2(0.5)) * 2.0;
-	float a = (1.0 - smoothstep(0.15, 1.0, r));
-	a *= a;
-	ALBEDO = COLOR.rgb;
-	ALPHA = COLOR.a * a;
-}
-"""
-	return sh
+	return LookShadowPatches.spots_of(statics, LookShadowPatches.pieces_of(statics))

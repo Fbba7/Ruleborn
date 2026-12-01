@@ -38,6 +38,7 @@ func run() -> void:
 	_patches(view)
 	view.queue_free()
 	await tree.process_frame
+	await _follow()
 
 
 ## Over the long reach the heist needs, one orthogonal map grows too coarse
@@ -207,3 +208,94 @@ func _patches(view: WorldView) -> void:
 	check.call("a soft dark patch lies where every building, tree and prop meets the ground (the bar's grounding)",
 		spots.size() >= 5 and count >= spots.size() and dark,
 		"%d standing tiles, %d patches, dark %s" % [spots.size(), count, dark])
+
+
+## The patches follow what stands after the island is laid: the home's
+## buildings (StageTown, drawn under the view's layers and redrawn without
+## the island being rebuilt) placed, moved and taken away, and a piece added
+## to the statics later.
+func _follow() -> void:
+	var view := StageView.new()
+	view.size = Vector2(540, 960)
+	tree.root.add_child(view)
+	var bytes := StageRealm.blank(3)
+	view.show_replay(StageRealm.replay_of(StageRealm.without_buildings(_island(bytes))))
+	var town := StageTown.new(view)
+	var colours := RealmPalette.of(view.realm_type)
+	await _settle()
+	var bare := _patch_count(view)
+	var one: Array[Dictionary] = [{"kind": "hearth", "at": Vector2i(3, 3), "side": 2, "level": 2}]
+	town.build(one, colours, [], {})
+	await _settle()
+	var first := _footprint(town)
+	var placed := _patched(view, first)
+	var moved_to: Array[Dictionary] = [{"kind": "hearth", "at": Vector2i(7, 6), "side": 2, "level": 2}]
+	town.build(moved_to, colours, [], {})
+	await _settle()
+	var second := _footprint(town)
+	var moved := _patched(view, second)
+	var left := _patched(view, first)
+	town.build([] as Array[Dictionary], colours, [], {})
+	await _settle()
+	var gone := _patched(view, second)
+	var after := _patch_count(view)
+	# A standing piece added to the statics once the island is up.
+	var post := MeshInstance3D.new()
+	var box := BoxMesh.new()
+	box.size = Vector3(0.6, 2.0, 0.6)
+	post.mesh = box
+	post.material_override = RealmKit.material("toon", true)
+	post.position = view.tile_point(Vector2i(1, 7), 1.0)
+	view.statics.add_child(post)
+	await _settle()
+	var at_post := _patched(view, Rect2(post.position.x - 0.6, post.position.z - 0.6, 1.2, 1.2))
+	check.call("the contact patches follow the home's buildings placed, moved and taken away, and a piece added to the "
+			+ "statics later", placed > 0 and moved > 0 and left == 0 and gone == 0 and after == bare and at_post > 0,
+		"bare %d; placed %d; moved %d, left behind %d; removed %d (count %d); added piece %d"
+			% [bare, placed, moved, left, gone, after, at_post])
+	view.queue_free()
+	await tree.process_frame
+
+
+func _island(bytes: PackedByteArray) -> RulebornIsland:
+	var island := RulebornIsland.new()
+	island.read(bytes)
+	return island
+
+
+## Long enough for the patches to notice a change and redraw.
+func _settle() -> void:
+	await tree.create_timer(0.6).timeout
+	await tree.process_frame
+
+
+func _patches_node(view: WorldView) -> MultiMeshInstance3D:
+	return view.statics.get_node_or_null("Patches") as MultiMeshInstance3D
+
+
+func _patch_count(view: WorldView) -> int:
+	var node := _patches_node(view)
+	if node == null or node.multimesh == null or not node.visible:
+		return 0
+	return node.multimesh.visible_instance_count if node.multimesh.visible_instance_count >= 0 \
+		else node.multimesh.instance_count
+
+
+## How many patches lie inside `rect` (x and z, in the statics' space).
+func _patched(view: WorldView, rect: Rect2) -> int:
+	var node := _patches_node(view)
+	var laid: PackedVector3Array = node.get("laid") if node != null and "laid" in node else PackedVector3Array()
+	var n := 0
+	for i in mini(_patch_count(view), laid.size()):
+		var o := laid[i]
+		if rect.has_point(Vector2(o.x, o.z)):
+			n += 1
+	return n
+
+
+## The town's houses as drawn, seen from above, a little inside their edges.
+func _footprint(town: StageTown) -> Rect2:
+	if town.houses.mesh == null:
+		return Rect2()
+	var box := town.houses.global_transform * town.houses.mesh.get_aabb()
+	return Rect2(box.position.x, box.position.z, box.size.x, box.size.z).grow(-0.1)

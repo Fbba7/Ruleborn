@@ -1,0 +1,230 @@
+class_name LookShadowPatches
+extends MultiMeshInstance3D
+## The soft dark patches where what stands meets the ground (3D1-LL1-shadows,
+## the bar's grounding): one MultiMesh of soft discs under the statics, a
+## disc under each of the island's own trees and rocks and one over every
+## tile where a building, tree or prop stands.
+##
+## What stands changes after the island is laid: the view adds its kit
+## pieces after it, the heist's pylons fall, and the home redraws its town
+## (StageTown, under the view's "Layers") without rebuilding the island. So
+## the patches watch what stands, a few times a second, and redraw when any
+## of it is placed, moved, swapped or taken away. Each piece's tiles are kept
+## by what it is and where it stands, so a redraw reads only what changed.
+
+const NAME := "Patches"
+const TINT := Color(0.09, 0.07, 0.18, 0.55)
+## How often what stands is looked over, in seconds.
+const EVERY := 0.25
+## The island's own pieces: drawn with it, never under a patch of their own.
+const ISLAND_PIECES := ["Cliffs", "Roots", "Vines", "Scatter", "Falls", "Pools", "PoolStones", "Islets", "Clouds",
+	"Mists", NAME]
+## What the patches lie on, by name.
+const GROUND_PIECES := ["Meadow"]
+
+static var _shader: Shader
+
+## The island's own standing scatter: per piece, its foot and then (radius,
+## height, 0).
+var scatter: Array[Vector3] = []
+## Where each patch lies, in the statics' space, as last drawn (the headless
+## renderer does not hand a MultiMesh's transforms back).
+var laid := PackedVector3Array()
+var _statics: Node3D
+var _seen := 0
+var _drawn := false
+var _wait := 0.0
+## Per piece as it stands: {"ground": {tile: height}, "low": {...}, "high": {...}}.
+var _tiles := {}
+
+
+func _init(statics: Node3D, standing: Array[Vector3]) -> void:
+	name = NAME
+	_statics = statics
+	scatter = standing.duplicate()
+	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var m := ShaderMaterial.new()
+	m.shader = shader()
+	material_override = m
+	multimesh = MultiMesh.new()
+	multimesh.transform_format = MultiMesh.TRANSFORM_3D
+	multimesh.use_colors = true
+	var quad := PlaneMesh.new()
+	quad.size = Vector2.ONE
+	multimesh.mesh = quad
+
+
+func _process(delta: float) -> void:
+	_wait -= delta
+	if _wait > 0.0:
+		return
+	_wait = EVERY
+	follow()
+
+
+## Redraws the patches if what stands has changed since the last look.
+func follow() -> void:
+	if not is_instance_valid(_statics):
+		return
+	var pieces := pieces_of(_statics)
+	var seen := _signature(pieces)
+	if _drawn and seen == _seen:
+		return
+	_seen = seen
+	_drawn = true
+	_draw(pieces)
+
+
+func _draw(pieces: Array[MeshInstance3D]) -> void:
+	var at: Array[Transform3D] = []
+	var alpha: Array[float] = []
+	for i in range(0, scatter.size(), 2):
+		var r := scatter[i + 1].x * 1.5 + 0.2
+		at.append(Transform3D(Basis().scaled(Vector3(r * 2.0, 1, r * 2.0)), scatter[i] + Vector3(0, 0.04, 0)))
+		alpha.append(clampf(scatter[i + 1].y / 1.5, 0.45, 1.0))
+	var kept := {}
+	var parts: Array[Dictionary] = []
+	for mi in pieces:
+		var key := _key(mi)
+		if not _tiles.has(key):
+			_tiles[key] = _read(mi, _statics)
+		kept[key] = _tiles[key]
+		parts.append(_tiles[key])
+	# Only what still stands is kept for the next redraw.
+	_tiles = kept
+	for spot: Vector4 in _spots(parts):
+		var w := 1.25 + 0.35 * clampf(spot.w / 3.0, 0.0, 1.0)
+		at.append(Transform3D(Basis().scaled(Vector3(w, 1, w)), Vector3(spot.x, spot.y + 0.035, spot.z)))
+		alpha.append(clampf(spot.w / 2.0, 0.5, 1.0))
+	multimesh.instance_count = at.size()
+	laid.resize(at.size())
+	for i in at.size():
+		multimesh.set_instance_transform(i, at[i])
+		laid[i] = at[i].origin
+		var c := TINT
+		c.a *= alpha[i]
+		multimesh.set_instance_color(i, c)
+	visible = not at.is_empty()
+
+
+## What the patches lie on or under: the statics' own meshes, and the meshes
+## of the view's layers (each layer's, and each of its parts', not deeper:
+## the figures standing in a layer move, and carry their own blob).
+static func pieces_of(statics: Node3D) -> Array[MeshInstance3D]:
+	var out: Array[MeshInstance3D] = []
+	_keep(statics, out)
+	var layers := statics.get_parent().get_node_or_null("Layers") if statics.get_parent() != null else null
+	if layers != null:
+		_keep(layers, out)
+		for layer: Node in layers.get_children():
+			_keep(layer, out)
+	return out
+
+
+static func _keep(parent: Node, out: Array[MeshInstance3D]) -> void:
+	for node: Node in parent.get_children():
+		var mi := node as MeshInstance3D
+		if mi == null or mi.mesh == null or not mi.is_visible_in_tree() or str(mi.name) in ISLAND_PIECES:
+			continue
+		if kind_of(mi) != "":
+			out.append(mi)
+
+
+## Where `pieces` meet the ground, a tile at a time: (x, ground height, z,
+## how tall what stands there is), in the statics' space.
+static func spots_of(statics: Node3D, pieces: Array[MeshInstance3D]) -> Array[Vector4]:
+	var parts: Array[Dictionary] = []
+	for mi in pieces:
+		parts.append(_read(mi, statics))
+	return _spots(parts)
+
+
+## A tile counts when something reaches half a metre over its ground and
+## starts at it, so a canopy over a tile it does not stand on gets none.
+static func _spots(parts: Array[Dictionary]) -> Array[Vector4]:
+	var ground := {}
+	var low := {}
+	var high := {}
+	for part in parts:
+		for key: Vector2i in part["ground"]:
+			ground[key] = maxf(ground.get(key, -INF), part["ground"][key])
+		for key: Vector2i in part["low"]:
+			low[key] = minf(low.get(key, INF), part["low"][key])
+			high[key] = maxf(high.get(key, -INF), part["high"][key])
+	var out: Array[Vector4] = []
+	for key: Vector2i in high:
+		var g: float = ground.get(key, low[key])
+		var tall: float = high[key] - g
+		if tall > 0.5 and low[key] < g + 0.6:
+			out.append(Vector4(key.x + 0.5, g, key.y + 0.5, tall))
+	return out
+
+
+## One piece's tiles: the ground's height on each, or how low and high what
+## stands reaches there.
+static func _read(mi: MeshInstance3D, statics: Node3D) -> Dictionary:
+	var ground := {}
+	var low := {}
+	var high := {}
+	var into := statics.global_transform.affine_inverse() * mi.global_transform \
+		if mi.is_inside_tree() and statics.is_inside_tree() else mi.transform
+	var is_ground := kind_of(mi) == "ground"
+	for s in mi.mesh.get_surface_count():
+		var verts: PackedVector3Array = mi.mesh.surface_get_arrays(s)[Mesh.ARRAY_VERTEX]
+		for v0: Vector3 in verts:
+			var v := into * v0
+			var key := Vector2i(floori(v.x), floori(v.z))
+			if is_ground:
+				ground[key] = maxf(ground.get(key, -INF), v.y)
+			else:
+				low[key] = minf(low.get(key, INF), v.y)
+				high[key] = maxf(high.get(key, -INF), v.y)
+	return {"ground": ground, "low": low, "high": high}
+
+
+## "ground" for what the patches lie on, "stand" for what they lie under,
+## "" for neither (water, see-through pieces, the island's own pieces).
+static func kind_of(mi: MeshInstance3D) -> String:
+	if str(mi.name) in GROUND_PIECES:
+		return "ground"
+	var m := mi.material_override as ShaderMaterial
+	if m == null or m.shader == null:
+		return ""
+	var path := m.shader.resource_path
+	if path.contains("ground"):
+		return "ground"
+	if path.contains("toon") and not path.contains("clear"):
+		return "stand"
+	return ""
+
+
+## A piece as it stands now: which node, which mesh, where, and how it reads.
+static func _key(mi: MeshInstance3D) -> String:
+	return "%d|%d|%s|%s" % [mi.get_instance_id(), mi.mesh.get_rid().get_id(), mi.global_transform, kind_of(mi)]
+
+
+static func _signature(pieces: Array[MeshInstance3D]) -> int:
+	var keys := PackedStringArray()
+	for mi in pieces:
+		keys.append(_key(mi))
+	return hash(keys)
+
+
+static func shader() -> Shader:
+	if _shader != null:
+		return _shader
+	_shader = Shader.new()
+	_shader.code = """shader_type spatial;
+render_mode blend_mix, unshaded, cull_disabled, depth_draw_never, shadows_disabled, fog_disabled;
+// A soft disc of the shadow's colour laid over the ground: densest at the
+// middle, gone at the rim. (Multiplied blending draws nothing under the
+// Compatibility renderer, so the disc is mixed in by its alpha.)
+void fragment() {
+	float r = length(UV - vec2(0.5)) * 2.0;
+	float a = (1.0 - smoothstep(0.15, 1.0, r));
+	a *= a;
+	ALBEDO = COLOR.rgb;
+	ALPHA = COLOR.a * a;
+}
+"""
+	return _shader
