@@ -428,13 +428,31 @@ than this in terms of quailty for the 3D". Orders 7 and 8 stand.
   drops its closer camera and its 11-tile framing work; the rest of 1a
   (edge markers, slimmer panels) stands.
 - **The quality bar is raised.** The current frames are not good enough.
-  Before phase 1 starts its building tasks, the lead has the plan's
-  targets raised: an Opus 5.5 high session (order 7) revises
-  `docs/art/3d-quality/plan.md` so each phase aims at a clearly higher
-  finish in models, materials, lighting, ground, animation and effects,
-  shown on new style frames rendered at today's camera, and records the
-  change of size and hours in the plan. The lead puts the revised targets
-  to the owner in `owner-inbox.md`; work already planned that the
-  revision keeps goes on meanwhile.
+  The plan's targets are raised so each phase aims at a clearly higher
+  finish in models, materials, lighting, ground, characters, animation
+  and effects, at today's camera.
+- **The overseer revises the plan, not the lead.** On 1 December 2026 the
+  owner switched the overseer session to Fable 5.2 and ordered, in its
+  chat: "I turned on Fable 5.2 to improve the plan so we make 100% sure
+  this is way better in terms of 3D art, world characters and everything.
+  We cannot have this amount of hours just barely improving each thing."
+  - The overseer session, on Fable 5.2, revises
+    `docs/art/3d-quality/plan.md` and records the change of size and
+    hours in it. The lead starts no session for the revision.
+  - This is the owner's own choice of model for the overseer's revision.
+    Order 7 still sets the models of every other session, and order 2
+    stands (Fable 5.2 is not Fable 5.1).
+  - **Until the revised plan is on main, the lead starts no phase 1
+    building task.** Phase 0's remaining work goes on.
+- **The owner audits the quality once a day.** Same order: "Maybe we
+  should develop a document where in this chat you reports to me and I
+  audit the quality improvements once a day. Based on my feedback the
+  plan adjusts".
+  - Once a day the overseer reports in its chat what the 3D gained that
+    day, with before and after pictures, and records the report in
+    [`docs/art/3d-quality/owner-audit.md`](docs/art/3d-quality/owner-audit.md).
+  - The owner's verdict and feedback are recorded under that day's
+    entry, in their own words. The overseer then adjusts the plan, and
+    the lead follows the adjusted plan.
 - **Phase 0 closes** once the owner's phone trial (3D0-OW-phone-trial)
   is done; the style-frame item is answered.
