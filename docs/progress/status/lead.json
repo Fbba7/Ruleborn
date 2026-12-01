@@ -3,15 +3,8 @@
   "updated_at": "2026-12-01T19:41:19Z",
   "expected_next_update_by": "2026-12-01T22:20:00Z",
   "cycle": 239,
-  "merging": {
-    "candidate_sha": "d0cb85125b8020990f7f8441fa070f2648f3ec8f",
-    "task_ids": [
-      "3D3-DT1-orders"
-    ],
-    "started_at": "2026-12-01T19:41:19Z",
-    "expires_at": "2026-12-01T21:11:19Z"
-  },
-  "last_merged": "3D3-DT1-sight at a2aff30a (cycle 237)",
+  "merging": null,
+  "last_merged": "3D3-DT1-orders at d9a0f5a9 (cycle 240)",
   "acks": [
     "M15",
     "M16",

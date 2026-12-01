@@ -2,8 +2,8 @@
   "_comment": "The live backlog (docs/guides/agent-protocol.md, 'The task format'); the lead writes it on main. Since 25 November 2026 the product tasks are the 3D quality wave (docs/art/3d-quality/plan.md, section 6 'Phases' and section 7 'Tracks'), started by the owner (CLAUDE.md order 1). Models and efforts follow CLAUDE.md order 7: each task names its model and effort; every task is reviewed by a verifier on Opus 5.5 at effort high before it merges. Tasks of the UI wave are kept below as history. Owner tasks (assigned_to 'owner') are never claimed by an agent.",
   "wave": "3D quality wave",
   "phase": 1,
-  "updated_at": "2026-12-01T16:20:00Z",
-  "updated_by": "lead (cycle 235)",
+  "updated_at": "2026-12-01T20:25:00Z",
+  "updated_by": "lead (cycle 240)",
   "stop_at": "2026-12-08T21:00:00Z",
   "lease_hours": 3,
   "status_every_minutes": 45,
@@ -1061,17 +1061,17 @@
       "estimate_h": 8,
       "tier": 2,
       "critical": false,
-      "state": "open",
+      "state": "merged",
       "claim": null,
       "prior_branch": null,
       "prior_sha": null,
       "ready_sha": null,
-      "merged_sha": null,
+      "merged_sha": "d9a0f5a9",
       "exceptions": [
         "sim/systems.json"
       ],
-      "updated_at": "2026-12-01T11:00:00Z",
-      "updated_by": "lead"
+      "updated_at": "2026-12-01T20:25:00Z",
+      "updated_by": "lead (cycle 240)"
     },
     {
       "id": "3D3-SM1-stealth",
