@@ -43,6 +43,7 @@ func run() -> void:
 	_casters(view)
 	_depth()
 	_dusk()
+	_halo()
 	_night()
 	_fill(view)
 	_drift()
@@ -277,6 +278,22 @@ func _dusk() -> void:
 		figure, "warmth read %s, eased in the figure's shade %s" % [bwarm >= 0, figure])
 	_warm_hours(code, "world")
 	_warm_hours(body, "figure")
+
+
+## A lantern's halo is light: it lifts what lies under it by its own share
+## and keeps the rest of it, not a blend toward its colour. Blended, it lay
+## over its bearer's own dusk shadow and came out as dark as the ground the
+## frame shows without him (heist_dusk's guard g0, Q3, send-back of
+## 1 December 2026, 21:05Z). The soft blob under a figure stays a plain blend.
+func _halo() -> void:
+	var code := FileAccess.get_file_as_string("res://world/creature_blob.gdshader")
+	var premul := code.contains("blend_premul_alpha")
+	var frag := code.find("void fragment()")
+	var halo := code.find("if (face_camera)", frag)
+	var adds := frag >= 0 and halo > frag and code.find("halo_adds", halo) > halo
+	var blob := frag >= 0 and code.find("ALBEDO = shade.rgb * a;", frag) > frag
+	check.call("a lantern's halo adds its light over what lies under it, and the blob under a figure stays a plain blend",
+		premul and adds and blob, "premultiplied %s, halo adds %s, blob blended %s" % [premul, adds, blob])
 
 
 ## Night's shadows lie as soft shade under the moon, never as black pools:
