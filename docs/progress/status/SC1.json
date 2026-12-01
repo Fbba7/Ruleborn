@@ -8,12 +8,18 @@
   "task_id": "3D1-SC1-screen",
   "task_state": "in_progress",
   "claimed_at": "2026-12-01T05:52:32Z",
-  "lease_until": "2026-12-01T09:00:17Z",
-  "updated_at": "2026-12-01T07:45:59Z",
-  "expected_next_update_by": "2026-12-01T08:30:59Z",
+  "lease_until": "2026-12-01T10:40:00Z",
+  "updated_at": "2026-12-01T08:40:00Z",
+  "expected_next_update_by": "2026-12-01T09:25:00Z",
   "long_run": null,
-  "progress_marker": "full checks on 202c93ef failed one test (loot caption 33 px in pt on 9:16); fixed with a 13-point floor in 79a04e86 (test _small, red without the fix); main 6026c424 merged; run.gd per M72 (ScreenClearTests takes HeistFxTests' line and runs it); 23 focused ok; band 0.553 unchanged; full checks running on 7faf16ec",
-  "precheck": null,
+  "progress_marker": "full checks on 7faf16ec failed only check_screens: fx_anchors.gd 38 draw against 34, the Q11 edge markers' four lines; raise requested (SC1-R4, default: lead writes it at the merge); main ee17c087 merged (docs only); full checks re-running on the merge",
+  "precheck": {
+    "sha": "7faf16ec0670b4106af3af8d799f8e9a64a1bf95",
+    "state": "FAIL",
+    "exit": 1,
+    "finished_at": "2026-12-01T08:14:20Z",
+    "summary": "== the UI kit's screens add no chrome of their own, and its planted fails (K1-R3) ==: check_screens: FAIL, 1 rises: draw this chrome through the kit (kit-spec.md section 6.5) or ask K1 for a component"
+  },
   "gate_request": null,
   "ready_sha": null,
   "stop_at": "2026-12-08T21:00:00Z",
@@ -37,6 +43,21 @@
       "due": "2026-12-02T06:00:17Z",
       "default": "SC1 adds that one line to run.gd, and names it in its handoff",
       "escalate_to": "lead"
+    },
+    {
+      "id": "SC1-R4",
+      "from": "SC1",
+      "to": "lead",
+      "ask": "Raise client/world/fx_anchors.gd's chrome count in tools/ui_bake/budgets.json screens.counts from draw 34 to draw 38 (fill 3 and texture 0 unchanged), logged in 'raises'. check_screens.py reports it as the only RISE.",
+      "reason": "The card's Q11 edge markers (fx_anchors.gd _draw_edge_marks, lines 298-301): an ink-outlined pointing wedge and an ink-ringed chip, four FxPen lines. They are world markers drawn in the overlay as the other anchors are; no kit component draws a marker pinned to the frame's edge. Folding them into existing helpers would change their size and the off-plate boxes the tests check, or only game the counter.",
+      "files": [
+        "tools/ui_bake/budgets.json"
+      ],
+      "blocking": false,
+      "created_at": "2026-12-01T08:40:00Z",
+      "due": "2026-12-02T08:40:00Z",
+      "default": "The lead writes the raise at the merge, as for S1-R39 (M53); SC1 marks ready with check_screens failing only on that line, named in the handoff.",
+      "escalate_to": "lead"
     }
   ],
   "answers": [
@@ -49,5 +70,5 @@
       "answer": "granted in cycle 226 (layout and marker lines only; list changed line ranges)"
     }
   ],
-  "next_step": "wait for the full checks on 7faf16ec, record the precheck, set ready"
+  "next_step": "wait for the full checks on the merge commit; if check_screens' fx_anchors line is the only failure, set ready under SC1-R4's default"
 }

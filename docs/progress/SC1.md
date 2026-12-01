@@ -29,7 +29,7 @@
 
 **Line 9 (Density), the builder's score:** before 0, rounds 1 to 3 1, after 1. The open play area now reads as open. It stays at 1 because the island carries few made things and they are not grouped; this task can clear the space, not fill it. That is for tasks 5 and 6.
 
-**Granted files: every changed line range** (against main `6026c424`, which is merged, at the ready commit):
+**Granted files: every changed line range** (against main `6026c424`; main `ee17c087`, docs only, is merged too, at the ready commit):
 
 | File | Grant | Lines |
 |---|---|---|
@@ -58,6 +58,7 @@
 - gdlint on every changed file: no problems.
 - Re-rendered after the review's fixes: band 0.553 at sneak, vault and alarm, 0.554 in high contrast, 0.177 at 200%; Q11 clear; triangles and draw calls the same as before the fixes.
 - Full checks: the status file's `precheck`, at the ready commit. The first run, on 202c93ef, failed one test: "no text on any screen is smaller than 13 points (§21.8)", with the loot caption at 33 px. That was in Portuguese, on run.gd's 9:16 window. The one-line shrink now also acts at 100% text, and its 80% floor fell under 13 points there. The fix stops the shrink at 13 points. The new test `ScreenClearTests._small` mounts the screen as run.gd's check does; it failed without the fix and passes with it. Re-rendered after the fix: band 0.553 at sneak and alarm, with triangles and draw calls the same.
+- The second run, on 7faf16ec, failed one check only: `check_screens` reports `RISE client/world/fx_anchors.gd: 38 draw (recorded 34)`. The four lines are the Q11 edge markers in `_draw_edge_marks` (298-301): an ink-outlined wedge that points at the target and an ink-ringed chip. No kit component draws a marker pinned to the frame's edge. Folding them into `_pip` would change the chip's size and the off-plate boxes the tests check. **Request SC1-R4** asks the lead to raise the file's draw count from 34 to 38 in `tools/ui_bake/budgets.json`, logged in "raises" (that file is not mine). The default, as for S1-R39 (M53): the lead writes it at the merge. So this task is ready with `check_screens` failing only on that line.
 - `owners.py diff 3D1-SC1-screen`: every changed path is inside its files.
 
 **Code review** (order 8, `requesting-code-review`). A reviewer subagent read the diff against the card. Its findings and what I did:
