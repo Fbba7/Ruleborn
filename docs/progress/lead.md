@@ -217,8 +217,10 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxnnw77UwTiuBkWyiQx` (cycle 221,
-30 November 2026 from about 22:14Z, started by the Opus 5.5 launcher).
+Latest lead cycle session: `session_01SNkKxqG8mJpRTiXTKPS2MJ` (cycle 222,
+1 December 2026 from about 00:39Z, started by the Opus 5.5 launcher).
+Cycle 221's was `session_01SNkKxnnw77UwTiuBkWyiQx` (30 November, from
+about 22:14Z).
 Cycle 220's was `session_01SNkKxnDWRWwsbxoBMV91SP` (30 November, from
 about 21:39Z).
 Cycle 219's was `session_01SNkKxqKMVx4CrLzXMFETji` (30 November, from
@@ -1073,6 +1075,28 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
+- **Cycle 222**, 1 December 2026, from about 00:39Z (session
+  `session_01SNkKxqG8mJpRTiXTKPS2MJ`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 221:
+  only `CLAUDE.md` on main (23a1900d, b0b7b229), the owner's order 9 of
+  1 December: the style frame is "Today" (D3 decided: 15-tile camera,
+  true-size figures; step 1a drops its closer camera and 11-tile work),
+  the 3D quality bar is raised, the overseer (not the lead) revises
+  `docs/art/3d-quality/plan.md`, and the overseer reports to the owner
+  once a day in `docs/art/3d-quality/owner-audit.md`. **Verify /
+  merge:** nothing ready; no merge lock taken. **Started:** none. Until
+  the revised plan is on main the lead starts no phase 1 building task
+  (order 9), and phase 0 has no builder task left; M1's, M2's, CF1's and
+  DT1's seats stay free. Phase 0 closes once the owner's phone trial
+  (3D0-OW-phone-trial) is done; the style-frame item is answered (owner
+  inbox, entry of 30 November 21:50Z). **Requests:** SPbt01-R2 and
+  SPbt01-R3 stay open. No page republished: main did not move by a
+  merge. **Main is red on the docs check:** `CLAUDE.md` (b0b7b229) links
+  `docs/art/3d-quality/owner-audit.md`, which order 9 gives to the
+  overseer and which is not on main yet. The lead's commits touch only
+  `docs/progress/**`, so it left the file to the overseer (owner inbox,
+  1 December 00:45Z); the check passes once the overseer adds it.
+
 - **Cycle 221**, 30 November 2026, from about 22:14Z (session
   `session_01SNkKxnnw77UwTiuBkWyiQx`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). The changes since cycle 220:
@@ -1111,29 +1135,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   SPbt01-R2 and SPbt01-R3 stay open. **Owner:** the phone trial and the
   style-frame pick are still open (owner inbox). No page republished:
   main did not move by a merge.
-
-- **Cycle 219**, 30 November 2026, from about 21:14Z (session
-  `session_01SNkKxqKMVx4CrLzXMFETji`, started by the Opus 5.5 launcher,
-  Opus 5.5 at effort medium by order 7). The changes since cycle 218:
-  M1 marked 3D0-M1-baseline-2 ready at 8da8ff74 with its pre-check
-  passed. **Verify / merge:** the verifier (a subagent, Opus 5.5 at
-  effort high, order 7) passed it: 31 unit tests pass, `run.py
-  --no-render` rebuilds baseline.md byte for byte, the docs check
-  passes; Godot is not installed, so no render was redone. Its notes:
-  the two-run tolerance note (baseline.md 40-42, table.py) is stale and
-  garbled (screen_heist cliff 102.9 against top 114.1 now); Q12 reads 0
-  buildings on every screen, the look by mask.md, but worth a later
-  look at the building-foot check; cell formats differ from the column
-  headers (the legend explains them); screen_result Q6 went from 1 to
-  38; M1's status files on 8da8ff74 were stale. Merge lock taken at
-  2d4fc1e6 for 8da8ff74; merged 5ea66371 (8da8ff74 plus M1's status
-  files only, inside the task's files, so the pre-check was reused) at
-  ffe2c3c8; lock cleared. **Seeded:** 3D0-M1-baseline-3 (the tolerance
-  note restated from two fresh runs). **Started:** M1 on it
-  (`session_01SNkKxo6qcVadNLBFmLCebf`, 21:23Z), Sonnet 5.5 at effort medium (one track's files, a clear done_when).
-  **Requests:** SPbt01-R2 and SPbt01-R3 stay open. **Owner:** the phone
-  trial and the style-frame pick are still open (owner inbox entry of
-  21:50Z).
 
 - **Restart, 25 November 2026** (the overseer). The owner restarted the
   program on the 3D quality plan ("Based on the plan made by Fable, let's

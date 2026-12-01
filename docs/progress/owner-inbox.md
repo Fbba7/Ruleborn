@@ -4,6 +4,17 @@ Alerts and questions for the owner, newest first. The lead also sends each one
 as a direct message (work-order decision D-03). An entry is closed by
 recording the answer under it.
 
+## 2026-12-01 00:45Z: main's docs check fails until owner-audit.md exists (cycle 222)
+
+- **What:** `CLAUDE.md` order 9 (b0b7b229) links
+  `docs/art/3d-quality/owner-audit.md`, which is not on main, so
+  `python3 tools/check_docs_consistency.py` fails on main's head with
+  "broken link". Every candidate's full checks fail until it exists.
+- **To fix (overseer):** add `docs/art/3d-quality/owner-audit.md` (order
+  9 gives the overseer that file), even as an empty first entry. The
+  lead's commits touch only `docs/progress/**` and did not create it.
+- **Action for the owner:** none.
+
 ## 2026-11-30 21:50Z: the baseline is complete; phase 0 waits on your two items (cycle 219)
 
 - **What:** M1's baseline rerun (3D0-M1-baseline-2), with every screen

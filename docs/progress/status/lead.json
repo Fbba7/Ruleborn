@@ -1,8 +1,8 @@
 {
   "agent": "lead",
-  "updated_at": "2026-11-30T22:30:00Z",
-  "expected_next_update_by": "2026-12-01T01:30:00Z",
-  "cycle": 221,
+  "updated_at": "2026-12-01T00:50:00Z",
+  "expected_next_update_by": "2026-12-01T03:50:00Z",
+  "cycle": 222,
   "merging": null,
   "last_merged": {
     "task_id": "3D0-M1-baseline-3",
@@ -53,9 +53,9 @@
     "Owner's order of 10 November 2026, 08:28Z: \"Deploy and then stop cleanly\" (CLAUDE.md order 1). The launcher trig_01ChLd51gPMwzsKrXifYfkYj (08:30Z) and the watchdog trig_016aHfeAQkYXB6Z5X361irkE are disabled by the overseer and stay disabled; never re-enable them. One final lead cycle (cycle 50), started by the overseer by hand, merges what is ready; after it the program is stopped.",
     "Restarted by the owner on 9 November 2026, on Fable 5.2 only (CLAUDE.md orders 1 and 4). Launcher trig_01ChLd51gPMwzsKrXifYfkYj and watchdog trig_016aHfeAQkYXB6Z5X361irkE, created at 21:32Z after the restart was on main. The pair created at 20:55Z (trig_015MfKt65r6dHc7ozcWK9gRj, trig_01TrtGdoG6u7tDQe4Yn6BLpF) started no cycle and is disabled, like the older ones; never re-enable any of them (lead.md)."
   ],
-  "next_step": "Phase 0's builder tasks are all merged; phase 0 waits on the owner's phone trial (3D0-OW-phone-trial) and style-frame pick (D3). No builder works; M1, M2, CF1 and DT1 seats are free with no task open. Verifier notes to keep for the next baseline touch: baseline.md's cliff note says the gap would close by 10 luma (measure.py:478 uses cliff < top, so about 11); tolerances may be tighter than a third run shows (curation coverage 39/40%, defences Q3 51 to 53%); screen_result Q6 is the noisiest figure; M1.md lists 3D0-M1-baseline as merged without a hash. Q12 reads 0 buildings on every screen; consider an M2 look at the building-foot check when phase 1 opens.",
+  "next_step": "Order 9 (1 December 2026): the style frame is \"Today\" (D3 decided); the overseer revises docs/art/3d-quality/plan.md to a raised quality bar, and until that revision is on main the lead starts no phase 1 building task. Phase 0's builder tasks are all merged; phase 0 closes once the owner's phone trial (3D0-OW-phone-trial) is done. When the revised plan lands, seed phase 1 from it (models by order 7, Superpowers by order 8). Verifier notes to keep for the next baseline touch: the cliff note's 10 luma should read about 11 (measure.py:478 uses cliff < top); tolerances may be tighter than a third run shows (curation coverage 39/40%, defences Q3 51 to 53%); screen_result Q6 is the noisiest figure; M1.md lists 3D0-M1-baseline as merged without a hash. Q12 reads 0 buildings on every screen; consider an M2 look at the building-foot check when phase 1 opens.",
   "seen": {
-    "at": "2026-11-30T22:17:39Z",
+    "at": "2026-12-01T00:41:13Z",
     "heads": {
       "claude/3d-camera": "18ae7ba4d527593a82b80c10b3c82e0f0d7e1610",
       "claude/3d-character-screens": "6053b249bee313648da3509142eeb2ba738bb62f",

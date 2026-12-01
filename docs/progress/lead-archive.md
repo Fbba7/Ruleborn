@@ -5,6 +5,29 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 219**, 30 November 2026, from about 21:14Z (session
+  `session_01SNkKxqKMVx4CrLzXMFETji`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 218:
+  M1 marked 3D0-M1-baseline-2 ready at 8da8ff74 with its pre-check
+  passed. **Verify / merge:** the verifier (a subagent, Opus 5.5 at
+  effort high, order 7) passed it: 31 unit tests pass, `run.py
+  --no-render` rebuilds baseline.md byte for byte, the docs check
+  passes; Godot is not installed, so no render was redone. Its notes:
+  the two-run tolerance note (baseline.md 40-42, table.py) is stale and
+  garbled (screen_heist cliff 102.9 against top 114.1 now); Q12 reads 0
+  buildings on every screen, the look by mask.md, but worth a later
+  look at the building-foot check; cell formats differ from the column
+  headers (the legend explains them); screen_result Q6 went from 1 to
+  38; M1's status files on 8da8ff74 were stale. Merge lock taken at
+  2d4fc1e6 for 8da8ff74; merged 5ea66371 (8da8ff74 plus M1's status
+  files only, inside the task's files, so the pre-check was reused) at
+  ffe2c3c8; lock cleared. **Seeded:** 3D0-M1-baseline-3 (the tolerance
+  note restated from two fresh runs). **Started:** M1 on it
+  (`session_01SNkKxo6qcVadNLBFmLCebf`, 21:23Z), Sonnet 5.5 at effort medium (one track's files, a clear done_when).
+  **Requests:** SPbt01-R2 and SPbt01-R3 stay open. **Owner:** the phone
+  trial and the style-frame pick are still open (owner inbox entry of
+  21:50Z).
+
 - **Cycle 218**, 30 November 2026, from about 20:14Z (session
   `session_01SNkKxpipbq24jPtYLNdxhS`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). The changes since cycle 217:
