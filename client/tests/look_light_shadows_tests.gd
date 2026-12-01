@@ -253,7 +253,8 @@ func _dusk() -> void:
 	# Lifted well past a third of the way back: at 0.45 the dusk guard's
 	# own shade and the box's patch behind him still sank toward the
 	# ground's gray (Q3 +0.043 against main, resync 3).
-	var lift_at := RegEx.create_from_string("lit = mix\\(lit, toon_ramp\\(ndl\\), ([0-9.]+) \\* (?:low|ease)\\)").search(code)
+	var lift_at := RegEx.create_from_string(
+		"lit = mix\\(lit, toon_ramp\\(ndl\\), ([0-9.]+) \\* (?:low|ease)\\)").search(code)
 	var lift := lift_at.get_string(1).to_float() if lift_at != null else 0.0
 	check.call("under a low or warm sun the shadowed step is lifted most of the way back (dusk's soft pools)",
 		lift >= 0.6 and lift <= 0.8, "lift %.2f" % lift)
@@ -304,7 +305,8 @@ func _night() -> void:
 	check.call("every realm's moon is read as a dim light, and no realm's day or dusk sun",
 		wrong.is_empty(), "edges %.2f to %.2f; wrong: %s" % [from, to, ", ".join(wrong) if wrong else "none"])
 	var eased := code.find("float ease = max(low, dim)")
-	var soft := eased >= 0 and code.find("float shade = smoothstep(mix(0.2, 0.0, ease), mix(0.8, 1.0, ease)", eased) > eased
+	var soft := eased >= 0 \
+		and code.find("float shade = smoothstep(mix(0.2, 0.0, ease), mix(0.8, 1.0, ease)", eased) > eased
 	var lifted := eased >= 0 and code.find("lit = mix(lit, toon_ramp(ndl), 0.65 * ease)", eased) > eased
 	var cut_at := RegEx.create_from_string("cast \\*= mix\\(1\\.0, ([0-9.]+), dim\\)").search(code)
 	var cut := cut_at.get_string(1).to_float() if cut_at != null else 1.0
@@ -334,7 +336,8 @@ func _fill(view: WorldView) -> void:
 	var code := FileAccess.get_file_as_string("res://world/toon_light.gdshaderinc")
 	var uses := code.find("global uniform vec3 look_fill;") >= 0
 	var at := RegEx.create_from_string(
-			"least = max\\(least, ([0-9.]+) \\* \\(look_fill \\+ LIGHT_COLOR / PI \\* toon_ramp\\(ndl\\)\\) - look_fill\\)").search(code)
+			"least = max\\(least, ([0-9.]+) \\* \\(look_fill \\+ LIGHT_COLOR / PI \\* toon_ramp\\(ndl\\)\\)"
+			+ " - look_fill\\)").search(code)
 	var share := at.get_string(1).to_float() if at != null else 0.0
 	check.call("a sun's shadow keeps a set share of the sun and sky a face gets (never near black where the sky is dim)",
 		declared and uses and share >= 0.18 and share <= 0.3,
@@ -390,14 +393,16 @@ func _vault_shape(view: WorldView) -> void:
 			thrown = "strip %.2f long by %.2f across (vault %.2f), core %.2f" % [c.x, c.y, wide, c.w]
 			if c.y > wide * 0.72 or c.w < 0.7 or c.x / c.y < 1.2 or not is_equal_approx(c.z, c.x / c.y):
 				thrown = "too soft or wide: " + thrown
-	var code: String = (node.material_override as ShaderMaterial).shader.code if node.material_override is ShaderMaterial else ""
+	var mat := node.material_override as ShaderMaterial
+	var code: String = mat.shader.code if mat != null else ""
 	# A shaped patch's edge is one soft band, not squared into a smudge.
 	var shaped: bool = code.contains("INSTANCE_CUSTOM.zw") and code.contains("max(abs(q.x) - (shape.x - 1.0), 0.0)") \
 		and code.contains("if (plain")
 	check.call("the vault's patches have its shadow's shape: a footprint under it and a rounded strip thrown away,"
 		+ " each with a defined core",
 		under != "" and not under.begins_with("too") and thrown != "" and not thrown.begins_with("too") and shaped,
-		"under: %s; thrown: %s; strip drawn in the shader %s" % [under if under else "none", thrown if thrown else "none", shaped])
+		"under: %s; thrown: %s; strip drawn in the shader %s"
+			% [under if under else "none", thrown if thrown else "none", shaped])
 
 
 ## Only dusk's sun is read as warm. The renderer hands a light's colour to the
@@ -485,6 +490,36 @@ func _patches(view: WorldView) -> void:
 				over = maxf(over, o.y - spot.y)
 	check.call("the patches lie under a figure's own contact shadow, not over it",
 		not spots.is_empty() and not laid.is_empty() and over < 0.02, "highest patch %.3f m over its ground" % over)
+	_low_spots(node, spots.size())
+
+
+## Under a low sun the long cast shadow grounds what stands, and a full-size
+## disc under it read as a dark halo round Emberreach's dusk pillars, joined
+## to the Vault's thrown strip (round 3 of resync 4): the discs under what
+## stands draw smaller as the sun nears the horizon. The heist's dusk sun
+## (0.61 high) keeps them whole: a few hundredths less round the dusk guard's
+## feet left him nearer the ground's gray.
+func _low_spots(node: Node, n: int) -> void:
+	var p := node as LookShadowPatches
+	if p == null or n == 0:
+		check.call("under a low sun the discs under what stands draw smaller", false, "no patches")
+		return
+	var was := p.sun
+	var widths: Array[float] = []
+	for s: Vector3 in [Vector3(-0.3, 0.9, 0.3), Vector3(-0.9, 0.25, 0.35), Vector3(-0.75, 0.61, 0.26)]:
+		p.sun = s
+		p.follow()
+		var sum := 0.0
+		for i in range(p.cut.size() - n, p.cut.size()):
+			sum += p.cut[i].x
+		widths.append(sum / n)
+	p.sun = was
+	p.follow()
+	check.call("under a low sun the discs under what stands draw smaller",
+		widths[1] <= widths[0] * 0.8 and widths[1] >= widths[0] * 0.6,
+		"mean width %.2f at a high sun, %.2f at a low one" % [widths[0], widths[1]])
+	check.call("the heist's dusk sun keeps the discs under what stands whole",
+		widths[2] >= widths[0] * 0.995, "mean width %.2f at a high sun, %.2f at dusk's" % [widths[0], widths[2]])
 
 
 ## How a patch reads its ground (code review of resync 3): the ground's

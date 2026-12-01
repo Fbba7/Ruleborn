@@ -65,6 +65,15 @@ const THROWN_LOW_ALPHA := 0.8
 const MODEL_UNDER := 1.05
 const MODEL_ACROSS := 0.68
 const MODEL_CORE := 0.74
+## Under a low sun the long cast shadow grounds what stands: the disc under
+## it draws down to SPOT_LOW of its size as the sun nears the horizon, or it
+## read as a dark halo round Emberreach's dusk pillars (sun at 0.42 high),
+## joined to the Vault's thrown strip (round 3 of resync 4). A sun from
+## SPOT_HIGH up keeps the full disc: the heist's dusk sun stands at 0.61, and
+## even a few hundredths less round the dusk guard's feet left him nearer the
+## ground's gray.
+const SPOT_LOW := 0.65
+const SPOT_HIGH := 0.6
 
 static var _shader: Shader
 
@@ -172,8 +181,9 @@ func _draw(pieces: Array[MeshInstance3D]) -> void:
 	for mi in pieces:
 		if kind_of(mi) == "model":
 			_model(mi, at, alpha, held, shape)
+	var size := lerpf(SPOT_LOW, 1.0, smoothstep(0.2, SPOT_HIGH, sun.normalized().y))
 	for spot: Vector4 in _spots(parts):
-		var w := 1.3 + 0.45 * clampf(spot.w / 3.0, 0.0, 1.0)
+		var w := (1.3 + 0.45 * clampf(spot.w / 3.0, 0.0, 1.0)) * size
 		# Under a figure's own blob, 2 cm up (WorldView._blob), so the
 		# figure's contact shadow lies over the patch, not under it.
 		at.append(Transform3D(Basis().scaled(Vector3(w, 1, w)), Vector3(spot.x, spot.y + LIFT, spot.z)))

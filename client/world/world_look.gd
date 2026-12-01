@@ -42,6 +42,11 @@ var vignette: ColorRect
 var sky_material: ShaderMaterial
 ## The ambient's hemisphere (look_hemi.gdshader).
 var hemi_material: ShaderMaterial
+## The sky's fill on an upward face, linear and times its energy: handed to
+## the toon light (the global look_fill), which cannot read the ambient, so a
+## sun's cast shadow never takes a face below a set share of the sun and sky
+## it gets (3D1-LL1-shadows).
+var fill := Vector3.ONE
 var _mists: Array[ShaderMaterial] = []
 var _clouds: ShaderMaterial
 ## What shows only after dark: its share by the hour.
@@ -54,11 +59,6 @@ var _haze := Vector2(0.6, 0.0)
 var _standing: Array[Vector3] = []
 ## The statics' grounding patches (LookShadowPatches), told where the sun is.
 var _patches: LookShadowPatches
-## The sky's fill on an upward face, linear and times its energy: handed to
-## the toon light (the global look_fill), which cannot read the ambient, so a
-## sun's cast shadow never takes a face below a set share of the sun and sky
-## it gets (3D1-LL1-shadows).
-var fill := Vector3.ONE
 
 
 ## One warm sun with its shadow, a sky by the hour, ambient light from the
