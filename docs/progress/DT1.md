@@ -1,25 +1,73 @@
 # DT1 data track: progress
 
-- Status: Ready: 3D3-DT1-orders (branch `claude/3d-sight`, ready_sha
-  `19ffb196`, pre-check PASS at 19:24Z on main `bdcb89e2` merged in;
-  main's later commits touch no code). Waiting for the lead's verifier.
-- Progress: 2 of 2 phase 3 data tasks handed off (3D3-DT1-sight merged
-  in cycle 237; 3D3-DT1-orders ready).
-- Done: the sim's `sound_reach`, `silent` and `route_for`, called by
-  `phase_noise` and `MoveTo`; the extension's `noise()`, `route()` and
-  `foresee()`; the 300-tick timing in the spec's section 8; the review's
-  fixes.
-- Next: the lead's review and merge.
+- Status: Working: 3D3-DT1-cover (branch `claude/3d-sight`). Code and
+  tests done at `0303085f`, main merged at `3560f41a`; pre-check running
+  on `3560f41a`, review in progress.
+- Progress: 3 phase 3 data tasks (3D3-DT1-sight merged in cycle 237,
+  3D3-DT1-orders merged in cycle 240, 3D3-DT1-cover in review).
+- Done: `World::hides_still`, the tall grass and bush check moved out of
+  `noticed()`; `cover_tiles` bit 4 from it; the sim test over every tick;
+  the extension's heist test sees bit 4; the spec (additive).
+- Next: the pre-check's result, the review's fixes, then ready.
 - Blocked by: none.
 - Owner decision needed: none.
 
 | Deliverable | Weight (h) | Status | Evidence |
 |---|---:|---|---|
-| Sim: `sound_reach`, `silent`, `route_for`; `phase_noise` and `MoveTo` call them; tests | 3.0 | done | `55aa7d38`; 369 sim tests pass, goldens unchanged |
-| Extension: `noise()`, `route()`, `foresee()`; tests (1,000 calls, foresight equals the real run, no wall pass) | 3.5 | done | `120d0ac3`; 13 ext tests pass, golden 697 bytes unchanged |
-| `foresee()` timed at 300 ticks on the largest island; spec sections 7 and 8 | 1.5 | done | `3f8f3dd8`; under 1 ms mean, 2.47 ms worst (under 4 ms) |
+| Sim: `hides_still` moved out of `noticed()`; `cover_tiles` bit 4 | 1.5 | done | `0303085f`; goldens unchanged |
+| Sim test: bit 4 equals `noticed()` hiding a still crew member, every tick (grass, lit grass, lone, shared, empty and lit bush); bits 0 to 3 unchanged | 1.5 | done | `0303085f`; 370 sim tests pass |
+| Extension: `cover()` doc and heist test (bits 0 to 4, bit 4 seen) | 0.5 | done | `0303085f`; 14 ext tests pass, golden 697 bytes unchanged |
+| Spec section 6 bit 4 source and note; section 9 moves list | 0.5 | done | `0303085f`; additive |
 
 ## Handoff
+
+- 3D3-DT1-cover claimed 2026-12-01T23:25Z on `claude/3d-sight` (main
+  `85a38216`, 3D3-DT1-orders included); main `cd6b6698` merged at
+  `3560f41a` (docs only, clean).
+- **The move** (`sim/src/lib.rs`). `World::hides_still(tile, guard_here)`
+  is pub: false when the tile is lantern-lit; tall grass hides unless the
+  guard stands on the tile; a bush hides while at most one active crew
+  member stands in it; any other tile, false. `noticed()` calls it, for a
+  still crew member, with `guard_here = from == to`, then checks the hide
+  beyond as before. A move, not a new rule:
+  - `noticed()` is pure and every hide returns `None`, so their order
+    does not change an answer.
+  - The old bush rule counted active crew whose `seen_at` was the tile
+    and asked for exactly one. A still crew member is active, stands on
+    its own tile and its `seen_at` is its tile (Mirage moves only the
+    walking), so the count includes itself: "at most one" is "exactly
+    one" there, and the count by `at` is the count by `seen_at`.
+  - A bush has no hide beyond, so moving the bush out of the old match
+    leaves the hide beyond's arm as it was.
+- **Bit 4** = `hides_still(tile, false)` in `cover_tiles`: the tile's
+  answer for a guard on another tile. An empty bush reads set (the first
+  crew member to step in is hidden), two in it read clear. A hide beyond
+  stays bit 3 alone, since it depends on the guard's distance. The
+  stillness law, a tunnel and Mirage are not in the bit (they are about
+  the crew member, not the tile). The spec says this under section 6's
+  table (additive) and lists the move in section 9.
+- **The sim test** (`hides_now_is_where_noticed_hides_a_still_crew_member`)
+  runs a three-member heist on the example island with bushes at (0, 8),
+  (2, 8) and (5, 8), tall grass at (1, 7) and (3, 8) and a lantern at
+  (6, 6); the crew go one, then two, into the (2, 8) bush, split, and
+  regroup. On every tick, for each awake guard and each grass or bush
+  tile in its sight (not its own tile), it stands a still crew member
+  there (the one there, or the first active one moved in) and checks
+  `noticed()` hides it exactly when bit 4 is set. It requires each of the
+  six cases (grass, lit grass, a lone bush, a shared bush, an empty bush,
+  a lit bush) at least once. Bare ground never has bit 4. It failed
+  before the bit was set (tick 0, guard 1, tile 88, tall grass).
+- **Bits 0 to 3 unchanged:** the cover test now checks `c & 15` against
+  the private functions and that bits 5 to 7 are clear.
+- **The extension** (`client/ext/src/lib.rs`): the `cover()` doc names
+  bit 4; the heist test checks bits 5 to 7 clear and counts ticks with
+  bit 4 set. The byte-for-byte test is unchanged (697 bytes).
+- **`sim/systems.json`** gains the new test's name under "Line of sight"
+  (the launch prompt's exception).
+- **At merge:** `python3 sim/status.py` on main records the new test, as
+  in cycles 237 and 240.
+
+## 3D3-DT1-orders history (merged in cycle 240 at `d9a0f5a9`, ready_sha `19ffb196`)
 
 - 3D3-DT1-orders claimed 2026-12-01T18:25Z on `claude/3d-sight`, from main
   `d52ec289` (3D3-DT1-sight's work included).
