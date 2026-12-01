@@ -55,17 +55,23 @@ func _tones() -> void:
 
 
 ## A hiding place or an unlit tile is marked only on a tile the shown guard
-## sees, so the ground stays quiet (Q5); a lantern-lit tile hides nothing.
+## sees, so the ground stays quiet (Q5); a lantern-lit tile hides nothing. A
+## hiding place is cover() bit 4, "hides now" (D23): the feature bits 2 and 3
+## alone mark nothing, since a bush hides only while one crew member stands
+## in it, and the screen never counts the crew.
 func _cover_marks() -> void:
-	var right := StealthZones.cover_mark(1, 1) == "dark" and StealthZones.cover_mark(2, 4) == "hide" \
-		and StealthZones.cover_mark(3 | 4, 8) == "hide" and StealthZones.cover_mark(1, 0) == ""
+	var right := StealthZones.cover_mark(1, 1) == "dark" and StealthZones.cover_mark(2, 16) == "hide" \
+		and StealthZones.cover_mark(3 | 4, 16 | 4) == "hide" and StealthZones.cover_mark(1, 0) == ""
+	var feature_alone := StealthZones.cover_mark(2, 4) == "" and StealthZones.cover_mark(3, 8) == "" \
+		and StealthZones.cover_mark(1, 4 | 1) == "dark"
 	var quiet := true
-	for c in 16:
+	for c in 32:
 		quiet = quiet and StealthZones.cover_mark(0, c) == "" and StealthZones.cover_mark(4, c) == ""
-	var lit := StealthZones.cover_mark(1, 2) == "" and StealthZones.cover_mark(1, 2 | 4) == "" \
+	var lit := StealthZones.cover_mark(1, 2) == "" and StealthZones.cover_mark(1, 2 | 16) == "" \
 		and StealthZones.cover_mark(2, 2 | 1) == ""
-	check.call("unlit tiles and hiding tiles from cover() are marked inside the shown guard's zones and nowhere "
-			+ "else, and a lantern-lit tile is marked as hiding nothing (Q7, Q5)", right and quiet and lit)
+	check.call("unlit tiles and the tiles that hide a crew member now (cover() bit 4) are marked inside the shown "
+			+ "guard's zones and nowhere else, the feature alone marks nothing, and a lantern-lit tile is marked as "
+			+ "hiding nothing (Q7, Q5, D23)", right and feature_alone and quiet and lit)
 
 
 ## One meter of three steps, each filling toward the next state's threshold:

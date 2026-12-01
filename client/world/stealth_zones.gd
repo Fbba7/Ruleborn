@@ -8,8 +8,8 @@ extends RefCounted
 ##             and fainter for mid and far, the corner of the eye fainter
 ##             still. Told apart in gray too, not by hue.
 ##   cover     on a tile of a shown zone only (Q5): an ink dot where the
-##             tile is unlit, a pale ring where the crew could hide, from
-##             `cover()`. A lantern-lit tile hides nothing and has no mark.
+##             tile is unlit, a pale ring where a crew member would be
+##             hidden now (bit 4, D23), from `cover()`. A lantern-lit tile hides nothing and has no mark.
 ##   heard     rings on the tile a guard heard a sound from, from guards()'
 ##             `heard`, held for HEARD_SECONDS after the tick it was heard.
 ##   cones     every other guard on its feet keeps FxGround's thin cone.
@@ -63,13 +63,14 @@ static func colour(z: int) -> Color:
 
 
 ## The mark a tile carries: "" outside a shown zone (bits 0 and 1 clear), on
-## a lantern-lit tile (cover bit 1), or where nothing hides; "hide" on tall
-## grass or a bush, or a tile that hides beyond some tiles (bits 2 and 3);
-## else "dark" on an unlit tile (bit 0).
+## a lantern-lit tile (cover bit 1), or where nothing hides; "hide" where a
+## crew member standing still would be hidden now (bit 4, "hides now", D23:
+## the bush rule applied by the simulation, never counted here); else "dark"
+## on an unlit tile (bit 0). The feature bits 2 and 3 alone mark nothing.
 static func cover_mark(z: int, c: int) -> String:
 	if z & 3 == 0 or c & 2:
 		return ""
-	if c & 12:
+	if c & 16:
 		return "hide"
 	if c & 1:
 		return "dark"
