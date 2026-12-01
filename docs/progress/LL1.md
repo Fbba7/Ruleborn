@@ -325,3 +325,20 @@ a622ec09 against round 5 (rounds 6 to 8 change nothing they show).
 - Resync 3: a width gate so thin posts (lamps) get no tile patch: trunks
   (0.18 m) and lamp bases (0.08 to 0.14 m) are too close for a safe cut; the
   lamp's pool is left to 3D1-LL1-life's glow, which lifts the shade round it.
+- Resync 4, round 3: the vault's patch core alone (`MODEL_CORE`) at a full
+  shade left a dark ring round the dome, read as a halo; one soft band at
+  0.74 replaced it.
+- Resync 4, round 4: easing the round discs under a low sun to 0.72
+  (`SPOT_LOW`) put the dusk guard's Q3 at 0.325 against main 0.296; the
+  discs draw down without it.
+- Resync 4, round 5: cutting the moon's take-back to 0.3 and lifting its
+  shadowed step 0.65 of the way back: Verdant at 23's tree shadows read too
+  faint and lost the blind pick; 0.5 and 0.45 kept.
+- Resync 4, round 5: the thrown strip behind the vault at alpha 0.8 read as
+  a blob; round 6's even alpha 0.25 read as a smudge; round 7's band with a
+  fade (core 0.92, width 0.6 of the dome) kept a shape.
+- Resync 4, round 7: changing the strip's core and width alone made no
+  visible change at play size.
+- Resync 4, round 8: easing the figure's own shadow to 0.95 at dusk did not
+  move the guard's Q3 (0.3295); reverted. The halo over him drawn
+  premultiplied, so part of its light is added (round 9), did (0.3055).
