@@ -39,7 +39,9 @@ void fragment() {
 	vec3 c = texture(paint, UV).rgb;
 	vec4 m = texture(mask, UV);
 	c = retint(c, wall.rgb, wall_ref.rgb, m.r);
-	c = retint(c, roof.rgb, roof_ref.rgb, m.g);
+	// Where roof and trim share a texel (a rib's edge, blended by the filter),
+	// the trim holds the roof's tint back, so the gold keeps its colour.
+	c = retint(c, roof.rgb, roof_ref.rgb, m.g * (1.0 - m.b));
 	c = retint(c, trim.rgb, trim_ref.rgb, m.b);
 	float gem = smoothstep(0.05, 0.1, m.a) * (1.0 - smoothstep(0.45, 0.55, m.a)) * (1.0 - m.b);
 	c = clamp(retint(c, glow_colour.rgb, glow_ref.rgb, gem), 0.0, 1.0);
@@ -53,8 +55,8 @@ void light() {
 	// A wrapped, smooth light: the paint already carries the form's shading,
 	// so the sun lifts the lit side warm and leaves the shade a clear violet
 	// step lower, colour kept.
-	float w = smoothstep(-0.35, 0.85, ndl);
-	float lit = mix(0.5, 1.1, w * mix(0.6, 1.0, shade));
+	float w = smoothstep(-0.25, 0.8, ndl);
+	float lit = mix(0.42, 1.12, w * mix(0.6, 1.0, shade));
 	vec3 tint = mix(shadow_tint.rgb, lit_tint.rgb, clamp(lit, 0.0, 1.0));
 	DIFFUSE_LIGHT += LIGHT_COLOR / PI * lit * tint;
 	float rim = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0) * step(0.0, ndl) * shade;

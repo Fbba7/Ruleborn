@@ -100,11 +100,10 @@ function plinthSdf(x, y, z) {
   return d;
 }
 
-// The drum's dressed stone: three staggered courses of twelve blocks.
-function drumStone(x, y, z) {
-  // The drum's foot sinks into the plinth (hidden), so the seam is solid.
-  let d = cylY(x, y, z, DRUM_R, DRUM_Y0 - 0.07, DRUM_Y1, 0.02);
-  if (d > 0.04) return d;
+// Which of the drum's blocks a point is in (`id`, 0 to 1) and how far it is
+// from that block's nearest joint (`e`, metres): the carving and the paint
+// share one layout, so each painted tone and dark joint sits on its block.
+function drumBlock(x, y, z) {
   const h = (DRUM_Y1 - DRUM_Y0) / 3;
   const c = clamp(Math.floor((y - DRUM_Y0) / h), 0, 2);
   const fy = y - DRUM_Y0 - c * h;
@@ -112,9 +111,16 @@ function drumStone(x, y, z) {
   const a = Math.atan2(x, z) / TAU * 12 + (c % 2) * 0.5 + 0.25;
   const fa = a - Math.floor(a);
   const ea = Math.min(fa, 1 - fa) * TAU / 12 * DRUM_R;
-  const e = Math.min(ey, ea);
+  return { e: Math.min(ey, ea), id: hash2(Math.floor(a) + 40, c) };
+}
+
+// The drum's dressed stone: three staggered courses of twelve blocks.
+function drumStone(x, y, z) {
+  // The drum's foot sinks into the plinth (hidden), so the seam is solid.
+  let d = cylY(x, y, z, DRUM_R, DRUM_Y0 - 0.07, DRUM_Y1, 0.02);
+  if (d > 0.04) return d;
+  const { e, id } = drumBlock(x, y, z);
   d += DET * 0.014 * (1 - smoothstep(0.0, 0.024, e));
-  const id = hash2(Math.floor(a) + 40, c);
   d += DET * (id - 0.5) * 0.005;
   // Chips and wear in the stone's face.
   d += DET * 0.0025 * noise3(x * 30, y * 30, z * 30);
@@ -435,7 +441,7 @@ const lerp3 = (a, b, t) => [mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2], b[
 const PAL = {
   [PAD]: [hex('#EADBC0'), hex('#BCA88C'), hex('#6A5654')],
   [PLINTH]: [hex('#B4A0AE'), hex('#806A84'), hex('#3E3050')],
-  [STONE]: [hex('#FFF4DE'), hex('#F8D8B2'), hex('#B98C7C')],
+  [STONE]: [hex('#FFF0D2'), hex('#F0CC9C'), hex('#A87462')],
   [BRASS]: [hex('#FFE59A'), hex('#E0A63E'), hex('#8E4F22')],
   [GOLD]: [hex('#FFF6BE'), hex('#FFC531'), hex('#B4621A')],
   [IRON]: [hex('#9E95C0'), hex('#5A5070'), hex('#2C2440')],
@@ -460,7 +466,10 @@ if (typeof process !== 'undefined' && process.env.WORLD_REALM === 'tidehold') Ob
 export const EMIT = { [FIRE]: 1.0, [COALS]: 0.8, [GEM]: 0.4, [COINS]: 0.12 };
 
 const SHADE = hex('#5C4A9C'); // the violet of the toon ramp's shadow
-const LX = -0.42, LY = 0.78, LZ = 0.46; // the baked key light (normalised below)
+// The baked key light comes from where the game's sun stands (RealmPalette
+// LIGHTS: heart's 12, 20, 8; every realm's sun is on the same side), so the
+// paint's lit side, the sun's lit side and the thrown shadow agree.
+const LX = 12, LY = 20, LZ = 8; // normalised below
 const LL = len3(LX, LY, LZ);
 const VX = 0, VY = 0.72, VZ = 0.69; // the play camera's view, from above and in front
 
@@ -503,11 +512,21 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx) {
       base = pal[1];
       const top = smoothstep(0.3, 0.9, ny);
       base = lerp3(base, pal[0], top * 0.6);
-      // Each block its own tone, lighter towards its upper edge.
-      const blk = hash3(Math.floor(Math.atan2(x, z) * 1.9 + 7), Math.floor(y * 15.8), 3);
-      base = lerp3(base, blk > 0.5 ? pal[0] : pal[2], Math.abs(blk - 0.5) * (m === PLINTH ? 0.5 : 0.35));
-      // The drum's foot sits in its own shadow: a dark band where it meets the plinth.
-      if (m === STONE) base = lerp3(base, pal[2], (1 - smoothstep(0.24, 0.36, y)) * 0.5);
+      // Each block its own tone; on the drum the tones and the dark joints
+      // follow the carved blocks, and each block's face is lighter in its
+      // middle, sun-bleached, than at its worn edges.
+      if (m === STONE) {
+        const b = drumBlock(x, y, z);
+        base = lerp3(base, b.id > 0.5 ? pal[0] : pal[2], Math.abs(b.id - 0.5) * 0.45);
+        base = lerp3(base, pal[0], smoothstep(0.02, 0.06, b.e) * 0.18);
+        const joint = 1 - smoothstep(0.004, 0.016, b.e);
+        base = lerp3(base, [pal[2][0] * 0.62, pal[2][1] * 0.55, pal[2][2] * 0.6], joint * 0.8);
+        // The drum's foot sits in its own shadow where it meets the plinth.
+        base = lerp3(base, pal[2], (1 - smoothstep(0.24, 0.36, y)) * 0.5);
+      } else {
+        const blk = hash3(Math.floor(Math.atan2(x, z) * 1.9 + 7), Math.floor(y * 15.8), 3);
+        base = lerp3(base, blk > 0.5 ? pal[0] : pal[2], Math.abs(blk - 0.5) * 0.5);
+      }
       break;
     }
     case BRASS:
@@ -518,9 +537,12 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx) {
       const hx = LX / LL + VX, hy = LY / LL + VY, hz = LZ / LL + VZ;
       const hl = len3(hx, hy, hz);
       const ndh = clamp((nx * hx + ny * hy + nz * hz) / hl, 0, 1);
-      const spec = Math.pow(ndh, m === GOLD || m === COINS ? 18 : 12);
+      const gold = m === GOLD || m === COINS;
+      const spec = Math.pow(ndh, gold ? 10 : 12);
       base = lerp3(pal[2], pal[1], smoothstep(-0.45, 0.35, ndl));
-      base = lerp3(base, pal[0], clamp(spec * 1.4, 0, 1));
+      base = lerp3(base, pal[0], clamp(spec * (gold ? 2.2 : 1.4), 0, 1));
+      // Gold: a hot white glint at the very top of the highlight.
+      if (gold) base = lerp3(base, [1, 1, 0.92], clamp((Math.pow(ndh, 40) - 0.2) * 1.6, 0, 0.85));
       if (m === COINS) {
         const ring = Math.abs(Math.sin(len2(x * 80, z * 80)));
         base = lerp3(base, pal[2], ring > 0.92 ? 0.25 : 0);
@@ -581,7 +603,7 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx) {
   if (m !== FIRE && m !== COALS) {
     // Form light, brush blotches, a cool shadow and warm-lit worn edges.
     // Roof and stone carry a wider range, so their form reads at the play camera.
-    const lit = m === ROOF || m === STONE || m === PLINTH ? 0.56 + 0.56 * t : 0.72 + 0.4 * t;
+    const lit = m === ROOF || m === STONE || m === PLINTH ? 0.44 + 0.7 * t * t * (3 - 2 * t) : 0.72 + 0.4 * t;
     col = [col[0] * lit, col[1] * lit, col[2] * lit];
     col = lerp3(col, m === ROOF ? PAL[ROOF][0] : [col[0] * 1.15, col[1] * 1.12, col[2] * 1.05], clamp(blot, 0, 1) * 0.35);
     col = lerp3(col, [col[0] * 0.9, col[1] * 0.86, col[2] * 0.92], clamp(-blot, 0, 1) * 0.6);

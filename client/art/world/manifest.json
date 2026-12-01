@@ -15,7 +15,7 @@
             "vault_paint.jpg",
             "vault_mask.png"
           ],
-          "bytes": 323184
+          "bytes": 325367
         },
         "mid": {
           "size": 256,
@@ -28,11 +28,11 @@
             "vault_mid_paint.jpg",
             "vault_mid_mask.png"
           ],
-          "bytes": 120831
+          "bytes": 122632
         }
       },
       "source": "tools/art/world/vault.mjs",
-      "source_sha1": "ff1fff8f7348d4c173c26954e856eb5c1a43bb70"
+      "source_sha1": "99eece970dddc471097ab77620acbb3cb50a7ff1"
     }
   }
 }
