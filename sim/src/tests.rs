@@ -7499,3 +7499,107 @@ fn a_guards_heard_tile_is_where_the_sound_came_from_this_tick() {
     assert!(heard > 0, "a guard hears something in the heists");
     assert!(away > 0, "a guard hears a sound off its own tile");
 }
+
+// Previews of an order (3D3-DT1-orders, data spec sections 6 and 7) --------
+
+/// What `sound_reach` and `silent` foretell for `heard`'s set-up: the same
+/// world, read before the tick instead of stepped through it.
+fn foretold(laws: &[&str], y: u16, gait: Gait) -> bool {
+    let mut world = vault_world(1);
+    weave(&mut world, laws);
+    let g = post(&mut world, 0, 2, 2);
+    put(&mut world, 0, 2, y);
+    if world.silent(gait) {
+        return false;
+    }
+    let source = world.grid.index(2, y).unwrap();
+    let reach = world.sound_reach(source, gait.sound());
+    let field = noise::field(&world.grid, source, reach);
+    let at = world.grid.tile_at(world.guards[g].at.x, world.guards[g].at.y).unwrap();
+    field[at as usize] != noise::UNHEARD
+}
+
+#[test]
+fn sound_reach_and_silent_foretell_what_the_guards_then_hear() {
+    let sets: [&[&str]; 5] = [
+        &[],
+        &["slow_rivers", "stillness", "kinship"],      // Deep sleep
+        &["slow_rivers", "echoes", "glass"],           // Iron bell
+        &["half_gravity", "brittle_stone", "stillness"], // Wild hunt
+        &["half_gravity", "brittle_stone", "glass"],   // Tempest
+    ];
+    let (mut yes, mut no) = (0, 0);
+    for laws in sets {
+        for gait in [Gait::Walk, Gait::Crouch, Gait::Run] {
+            for y in 3..12 {
+                let real = heard(laws, y, gait);
+                assert_eq!(foretold(laws, y, gait), real, "{laws:?}, {gait:?}, row {y}");
+                if real { yes += 1 } else { no += 1 }
+            }
+        }
+    }
+    assert!(yes > 10 && no > 10, "both answers are tried: {yes} heard, {no} not");
+    assert!(Gait::from_command(2) == Some(Gait::Run) && Gait::from_command(3).is_none());
+}
+
+#[test]
+fn route_for_previews_the_move_without_spending_the_wall_pass() {
+    // Drifting echoes' set-up: a rock wall across row 5, no way round, and
+    // a returned echo that may float over it once.
+    let mut world = vault_world(1);
+    weave(&mut world, &["half_gravity", "echoes"]);
+    for x in 0..14 {
+        world.grid.place(x, 5, Feature::RockPillar);
+    }
+    put(&mut world, 0, 3, 4);
+    world.raiders[0].health = 0;
+    world.step();
+    assert!(world.raiders[0].active() && world.raiders[0].wall_pass);
+    let to = world.grid.index(3, 6);
+    let before = world.clone();
+    let (route, used) = world.route_for(0, to);
+    assert!(used && !route.is_empty(), "over the wall");
+    for _ in 0..3 {
+        assert_eq!(world.route_for(0, to), (route.clone(), true), "the same preview, again");
+    }
+    assert!(world.raiders[0].wall_pass, "a preview never spends the pass");
+    assert_eq!(world.checksum(), before.checksum());
+    order(&mut world, 0, 3, 6);
+    world.step();
+    assert_eq!(world.raiders[0].route, route, "the order takes the previewed route");
+    assert!(!world.raiders[0].wall_pass, "and the order spends the pass");
+    // Spent, the preview is the plain route: none, through the wall.
+    assert_eq!(world.route_for(0, to), (Vec::new(), false));
+    // Nobody, someone down, off the grid: no route.
+    assert_eq!(world.route_for(5, to), (Vec::new(), false));
+    assert_eq!(world.route_for(0, None), (Vec::new(), false));
+    // Down, the crew member who had a route over the wall has none.
+    let mut down = before.clone();
+    down.raiders[0].standing = Standing::Out;
+    assert_eq!(down.route_for(0, to), (Vec::new(), false), "someone down");
+}
+
+#[test]
+fn route_for_is_the_route_every_move_order_takes() {
+    // Every heist's move orders, previewed the tick before and compared
+    // with the route the order sets.
+    // Tick 0's landing comes before every other input, so a move given then
+    // starts from the landing spot, not from where the crew stood.
+    let mut moves = 0;
+    for w in sight_worlds().into_iter().filter(|w| w.tick > 0) {
+        let pending: Vec<Command> = w.commands().iter()
+            .filter(|c| c.tick == w.tick && c.kind == Kind::MoveTo)
+            .copied().collect();
+        for c in pending {
+            let mut stepped = w.clone();
+            stepped.phase_inputs();
+            let (x, y) = c.target();
+            let (route, _) = w.route_for(c.actor as usize, w.grid.tile_at(x, y));
+            if w.raiders.get(c.actor as usize).is_some_and(|r| r.active()) {
+                assert_eq!(stepped.raiders[c.actor as usize].route, route, "tick {}", w.tick);
+                moves += 1;
+            }
+        }
+    }
+    assert!(moves > 0, "the heists give move orders");
+}
