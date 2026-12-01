@@ -669,8 +669,10 @@
       "prior_sha": null,
       "ready_sha": null,
       "merged_sha": null,
-      "exceptions": [],
-      "updated_at": "2026-12-01T03:35:00Z",
+      "exceptions": [
+        "client/world/world_view.gd"
+      ],
+      "updated_at": "2026-12-01T06:00:00Z",
       "updated_by": "lead"
     },
     {
@@ -879,6 +881,8 @@
         "!client/world/look_paint.gd",
         "!client/world/look_flora.gd",
         "client/world/fx_*.gd",
+        "!client/world/fx_skin.gd",
+        "!client/world/fx_anchors.gd",
         "client/world/law_fx*.gd*",
         "client/tests/look_life*_tests.gd*",
         "docs/art/3d-quality/audit/life/**"
@@ -908,7 +912,7 @@
       "ready_sha": null,
       "merged_sha": null,
       "exceptions": [],
-      "updated_at": "2026-12-01T03:35:00Z",
+      "updated_at": "2026-12-01T06:00:00Z",
       "updated_by": "lead"
     },
     {
@@ -924,7 +928,13 @@
         "client/world/overlay_*.gd",
         "client/ui/heist*.gd",
         "client/tests/screen_clear*_tests.gd*",
-        "docs/art/3d-quality/audit/screen/**"
+        "docs/art/3d-quality/audit/screen/**",
+        "client/world/universe_view.gd",
+        "client/scripts/heist_screen.gd",
+        "client/scripts/heist_hud.gd",
+        "client/scripts/heist_hand.gd",
+        "client/world/fx_skin.gd",
+        "client/world/fx_anchors.gd"
       ],
       "deps": [],
       "done_when": [
@@ -949,7 +959,7 @@
       "ready_sha": null,
       "merged_sha": null,
       "exceptions": [],
-      "updated_at": "2026-12-01T03:35:00Z",
+      "updated_at": "2026-12-01T06:00:00Z",
       "updated_by": "lead"
     },
     {
@@ -1516,42 +1526,44 @@
       "to": "M1",
       "text": "From the lead, cycle 224: Read docs/art/3d-quality/phase1-tasks.md: its card for 3D1-M1-audit-set is the done-when and wins over the seeded one (backlog updated in cycle 224). It adds a short page beside day 0 naming the slice's realm, hour, seed and building kinds, and saying how to render one picture alone. Not an art task: rules 2 to 4 do not apply. Ack this in your status file.",
       "sent_at": "2026-12-01T02:45:00Z",
-      "ack_by": "2026-12-01T04:45:00Z"
+      "ack_by": "2026-12-01T04:45:00Z",
+      "acked_at": "2026-12-01T05:51:51Z"
     },
     {
       "id": "M67",
       "to": "WM1",
       "text": "From the lead, cycle 224: Order 9 (CLAUDE.md): before going on, read docs/art/3d-quality/reference/README.md (the bar and the scoring sheet), plan.md sections 4, 5, 6, 7 and 8, docs/art/3d-quality/phase1-tasks.md (its rules 1 to 7 and your card, which win over the seeded done_when; backlog updated in cycle 224) and hero-piece.md. D16 is decided (soft painted shading, no ink outline): nothing is shown both ways. WM1-R1 is granted in the task's exceptions (client/world/world_view.gd, three small hunks; client/tests/run.gd, one line). Score each round with the scoring sheet and write the score in your handoff. Ack this in your status file.",
       "sent_at": "2026-12-01T02:45:00Z",
-      "ack_by": "2026-12-01T04:45:00Z"
+      "ack_by": "2026-12-01T07:00:00Z"
     },
     {
       "id": "M68",
       "to": "LL1",
       "text": "From the lead, cycle 224: Order 9 (CLAUDE.md): before going on, read docs/art/3d-quality/reference/README.md (the bar and the scoring sheet), plan.md sections 4, 5, 6, 7 and 8 and docs/art/3d-quality/phase1-tasks.md (its rules 1 to 7 and your card, which win over the seeded done_when; backlog updated in cycle 224). D4 is decided: today's renderer stays; at most 3 hours on the sun's shadow map, then draw the shadows. LL1-R1 (client/tests/run.gd, one line) and LL1-R2 (client/world/creature_model.gd line 346, one line) are granted in the task's exceptions, and client/world/look_shadow*.gd* is added to its files. Every building, prop, tree and figure needs a soft patch under it and a thrown shadow in every realm and hour; the heist stays under 150 draw calls. Ack this in your status file.",
       "sent_at": "2026-12-01T02:45:00Z",
-      "ack_by": "2026-12-01T04:45:00Z"
+      "ack_by": "2026-12-01T07:00:00Z"
     },
     {
       "id": "M69",
       "to": "M1",
       "text": "From the lead, cycle 225: 3D1-M1-audit-set went back (resync) after review at a04fe8a0. Blocking: audit/README.md does not name the slice's realm or list its building kinds (the card's done-when; phase1-tasks.md 'The slice' says task 1 names them, and later cards use 'the slice's kinds'). Non-blocking, fix while there: compare_one builds Q11 but never compares it; README's Q3 tolerance cites mask.md's Tolerances, which has no Q3 row; M1.md dropped the merged rows of 3D0-M1-budget-split and baseline and gives the task 6 h (the card says 4); status/M1.json on the branch is stale. Merge main into claude/3d-measure first. A fresh session on Opus 5.5 at effort high takes it (order 7, a resync). Ack this in your status file.",
       "sent_at": "2026-12-01T03:45:00Z",
-      "ack_by": "2026-12-01T05:45:00Z"
+      "ack_by": "2026-12-01T05:45:00Z",
+      "acked_at": "2026-12-01T05:51:51Z"
     },
     {
       "id": "M70",
       "to": "WM1",
       "text": "From the lead, cycle 225 (overseer's OV-R2, the plan's fourth adjustment): read docs/art/3d-quality/hero-piece.md and your card again; it replaces the seeded done-when. The props/ folders under tools/art/world/ and client/art/world/ now belong to KT1 (3D1-KT1-props); you keep the rest of those folders (the shared sculpt and export code, the loader). 3D1-SC1-screen starts now and also holds client/world/world_view.gd: it leaves alone the lines that build the vault's node (your WM1-R1 hunks); whichever of you merges second brings main in first. 3D1-WM1-buildings starts only after the overseer's route decision; put the first building's pictures in its audit folder and say so in your status file. Ack this in your status file.",
       "sent_at": "2026-12-01T03:45:00Z",
-      "ack_by": "2026-12-01T05:45:00Z"
+      "ack_by": "2026-12-01T07:00:00Z"
     },
     {
       "id": "M71",
       "to": "LL1",
       "text": "From the lead, cycle 225 (overseer's OV-R2, the plan's fourth adjustment): look_paint.gd and look_flora.gd are now the ground's (3D1-GR1-ground), out of the look_*.gd of 3D1-LL1-light and 3D1-LL1-life; if the colour fix needs one before GR1 starts, ask the lead in your status file and it is lent for that task. 3D1-LL1-life also holds fx_*.gd and law_fx*.gd (smoke from chimneys, flames in braziers and forges, lit windows). The lead reviews shadows and light before any other ready task. The audit set has not merged yet (sent back for a README fix): keep using the shots in client/tests/shots/ for before and after and say which. Ack this in your status file.",
       "sent_at": "2026-12-01T03:45:00Z",
-      "ack_by": "2026-12-01T05:45:00Z"
+      "ack_by": "2026-12-01T07:00:00Z"
     }
   ],
   "phase_3_closed": {
