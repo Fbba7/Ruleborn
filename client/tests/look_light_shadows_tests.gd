@@ -127,18 +127,24 @@ func _casters(view: WorldView) -> void:
 		model_casts = model_casts and not s.ends_with(" 0")
 	model.free()
 	# Every figure in the heist: a character model or the stand-in, whichever
-	# the view was given (`figure_maker`).
+	# the view was given (`figure_maker`). Its body casts; the gear hung on it
+	# (a guard's sash and lantern and the lantern's glow, CreatureGear's
+	# "parts") is left out.
 	var stand_in := true
 	var bodies := 0
+	var dark: Array[String] = []
 	for root: Node in view.actors.get_children():
 		var figure := root.get_node_or_null("Rig/Figure")
 		if figure == null:
 			continue
 		bodies += 1
+		var gear := _gear(figure)
 		for mi: Node in figure.find_children("*", "MeshInstance3D", true, false):
-			if (mi as MeshInstance3D).mesh != null and mi.name != &"blob":
-				stand_in = stand_in and (mi as GeometryInstance3D).cast_shadow \
-					!= GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			if (mi as MeshInstance3D).mesh == null or mi.name == &"blob" or gear.has(mi):
+				continue
+			if (mi as GeometryInstance3D).cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:
+				stand_in = false
+				dark.append(str(figure.get_path_to(mi)))
 	var vault := view._vault.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var standing := 0
 	for mi: MeshInstance3D in view.statics.find_children("*", "MeshInstance3D", false, false):
@@ -147,8 +153,20 @@ func _casters(view: WorldView) -> void:
 			standing += 1
 	check.call("every figure, the Vault and the kit's buildings and trees cast the sun's shadow (F1)",
 		model_casts and bodies > 0 and stand_in and vault and standing >= 2,
-		"model %s, figures %d %s, vault %s, standing casters %d" % [skins, bodies, stand_in, vault, standing])
+		"model %s, figures %d %s %s, vault %s, standing casters %d" % [skins, bodies, stand_in, dark, vault, standing])
 
+
+
+## The gear hung on a figure: every node a holder's "parts" lists, and all
+## under it.
+func _gear(figure: Node) -> Array[Node]:
+	var out: Array[Node] = []
+	for holder: Node in figure.find_children("*", "Node3D", true, false):
+		for part: Variant in holder.get_meta("parts", []):
+			if part is Node:
+				out.append(part)
+				out.append_array((part as Node).find_children("*", "", true, false))
+	return out
 
 ## The sun is a small share of the light beside the sky's fill, so a cast
 ## shadow that only took the sun away read as nothing at the play camera:

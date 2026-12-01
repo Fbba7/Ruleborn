@@ -69,6 +69,13 @@
 - `shadow_depth` reaches every view that uses the toon light: the stage's
   figure now throws a shadow on its plinth; the universe views do not change.
 - Glass and water darken in a cast shadow like any lit face.
+- A guard's sash and lantern (`creature_gear.gd`, not owned) still cast no
+  shadow; the figure's body does. The shadow test leaves the hung gear out
+  (the lantern's glow quad must never cast). Making the sash and lantern
+  cast is a one-line follow-up for that file's owner.
+- The checks at 9a49a086 failed one line (the figure check read the
+  stand-ins only, while the full run draws character models); the check now
+  walks each figure under `Rig/Figure`, models and stand-ins alike.
 - `_depth` and `_drift` read shader text (headless renders draw no shadow
   map); the other checks read the scene.
 - The broken roof chimney and flagpole pieces seen in some frames come from
