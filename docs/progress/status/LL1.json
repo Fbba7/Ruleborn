@@ -9,8 +9,8 @@
   "task_state": "working",
   "claimed_at": "2026-12-01T02:25:00Z",
   "lease_until": "2026-12-01T05:33:33Z",
-  "updated_at": "2026-12-01T02:33:33Z",
-  "expected_next_update_by": "2026-12-01T03:18:33Z",
+  "updated_at": "2026-12-01T02:34:39Z",
+  "expected_next_update_by": "2026-12-01T03:19:39Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": null,
@@ -21,6 +21,21 @@
   "ready_sha": null,
   "stop_at": "2026-12-08T21:00:00Z",
   "acks": [],
-  "requests": [],
+  "requests": [
+    {
+      "id": "LL1-R1",
+      "from": "LL1",
+      "to": "lead",
+      "ask": "The shadow test (client/tests/look_light_shadows_tests.gd) is a new suite, and run.gd calls suites by hand (docs/guides/client.md). Grant client/tests/run.gd as an exception on 3D1-LL1-shadows for one line: `await LookLightShadowsTests.new(self, check).run()` after LookTests. The later LL1 tasks' look_light*_tests suites would want the same.",
+      "files": [
+        "client/tests/run.gd"
+      ],
+      "blocking": false,
+      "created_at": "2026-12-01T02:34:39Z",
+      "due": "2026-12-01T08:34:39Z",
+      "default": "LL1 adds that one line to run.gd on its branch and lists it in the handoff; the lead grants the exception at the merge or adds the line itself",
+      "escalate_to": "lead"
+    }
+  ],
   "answers": []
 }
