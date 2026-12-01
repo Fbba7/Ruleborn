@@ -35,18 +35,17 @@ static func source(kind: String, detail: int) -> String:
 
 ## The vault, shut or open, in `realm_type`'s colours, at `detail`
 ## (BuildingKit.FULL or MID).
-static func vault(open: bool, realm_type := "heart", detail := BuildingKit.FULL) -> Node3D:
+static func vault(open: bool, realm_type := "heart", detail := BuildingKit.FULL) -> MeshInstance3D:
 	var src := source("vault", detail)
-	var v := Node3D.new()
+	# The node is the body itself, so its box is the building's (the audit's
+	# mask tool reads it), with the ground piece under it as its child.
+	var v := MeshInstance3D.new()
 	v.name = "Vault"
 	v.set_meta("model", src)
 	v.set_meta("detail", detail)
 	v.set_meta("realm", realm_type)
-	var body := MeshInstance3D.new()
-	body.name = "Body"
-	body.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	body.material_override = _body_material(src, realm_type)
-	v.add_child(body)
+	v.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	v.material_override = _body_material(src, realm_type)
 	var ground := MeshInstance3D.new()
 	ground.name = "Ground"
 	var quad := PlaneMesh.new()
@@ -66,23 +65,20 @@ static func vault(open: bool, realm_type := "heart", detail := BuildingKit.FULL)
 
 ## Opens or shuts the vault: the body becomes the open model (the lid swung
 ## back on its hinge, the hoard showing) or the shut one.
-static func set_open(v: Node3D, open: bool) -> void:
-	var body := v.get_node_or_null("Body") as MeshInstance3D
-	if body != null:
-		body.mesh = _mesh(str(v.get_meta("model")), "Open" if open else "Shut")
+static func set_open(v: MeshInstance3D, open: bool) -> void:
+	v.mesh = _mesh(str(v.get_meta("model")), "Open" if open else "Shut")
 	v.set_meta("open", open)
 
 
 ## The model's body material.
-static func surface_material(v: Node3D) -> ShaderMaterial:
-	var body := v.get_node_or_null("Body") as MeshInstance3D
-	return body.material_override as ShaderMaterial if body != null else null
+static func surface_material(v: MeshInstance3D) -> ShaderMaterial:
+	return v.material_override as ShaderMaterial
 
 
 ## The hour's light, as RealmKit.by_hour does for the kit: what glows shines
 ## brighter at dusk and at night, and the thrown shadow falls away from the
 ## realm's sun.
-static func by_hour(v: Node3D, hour: int) -> void:
+static func by_hour(v: MeshInstance3D, hour: int) -> void:
 	var m := surface_material(v)
 	if m != null:
 		m.set_shader_parameter("night", {"day": 0.0, "dusk": 0.5, "night": 1.0}[RealmPalette.hour_key(hour)])

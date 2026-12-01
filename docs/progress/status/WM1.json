@@ -9,12 +9,12 @@
   "task_state": "in_progress",
   "claimed_at": "2026-12-01T02:25:00Z",
   "lease_until": "2026-12-01T12:00:00Z",
-  "updated_at": "2026-12-01T06:25:00Z",
-  "expected_next_update_by": "2026-12-01T07:10:00Z",
+  "updated_at": "2026-12-01T06:30:00Z",
+  "expected_next_update_by": "2026-12-01T07:15:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": null,
-    "next_step": "loader done (c2f2786a): soft body + painted ground piece, 2 draws, FULL in the heist, MID at home, realm tint in game; world_model tests pass; determinism test tools/art/world/test/export_world.test.mjs passes. Next: question 1 full-colour bake, picture rounds 2-3 with scores, then the handoff and pre-check"
+    "next_step": "round 2 pictures and score in audit/hero/round2 (13/20, below; before 9/20). Fixed: the vault node is now its body mesh (a VisualInstance3D) so the audit's mask tool reads its bounds and class again; test added. Next: question 1 picture, round 3 (light, stone, plinth, pad, thrown shadow, MID dome), then the handoff and pre-check"
   },
   "precheck": null,
   "gate_request": null,

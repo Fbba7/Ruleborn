@@ -124,7 +124,7 @@ var effects: Node3D
 var law_fx: LawFx
 
 var _static_key := ""
-var _vault: Node3D
+var _vault: MeshInstance3D
 ## The pylons and the wards, merged into one mesh (§21.3's draw calls),
 ## rebuilt when one breaks or goes down; `_piece_key` is what it shows.
 var _pieces: MeshInstance3D

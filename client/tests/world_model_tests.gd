@@ -64,7 +64,11 @@ static func box(node: Node3D) -> AABB:
 ## The visible meshes under a node: each is one draw (no next pass allowed).
 static func visible_meshes(node: Node3D) -> Array[MeshInstance3D]:
 	var out: Array[MeshInstance3D] = []
-	for n: Node in node.find_children("*", "MeshInstance3D", true, false):
+	var all: Array[Node] = [node]
+	all.append_array(node.find_children("*", "MeshInstance3D", true, false))
+	for n: Node in all:
+		if not n is MeshInstance3D:
+			continue
 		var mi := n as MeshInstance3D
 		if mi.mesh != null and mi.is_visible_in_tree():
 			out.append(mi)
@@ -82,10 +86,17 @@ static func tris(mesh: Mesh) -> int:
 	return t
 
 
-## The model's own triangles (its body; the ground piece is one quad).
+## The model's own triangles (its body, the model's node itself; the ground
+## piece is one quad).
 static func body_tris(model: Node3D) -> int:
-	var body := model.find_child("Body", true, false) as MeshInstance3D
+	var body := model as MeshInstance3D
 	return tris(body.mesh) if body != null and body.mesh != null else -1
+
+
+## The body's own world box (without the ground piece's flat quad).
+static func body_box(model: Node3D) -> AABB:
+	var body := model as MeshInstance3D
+	return body.global_transform * body.get_aabb() if body != null and body.mesh != null else AABB()
 
 
 ## Whether any visible mesh draws a second pass (an outline) or casts into
@@ -132,6 +143,12 @@ func _heist() -> void:
 	view.show_replay(replay)
 	await tree.process_frame
 	var r := _read(view)
+	# The audit's mask tool reads the vault's screen box off the view's vault
+	# node (tools/render/mask_pass.gd, _bounds_of): it is the body itself.
+	var vi := view._vault as VisualInstance3D
+	check.call("the heist's Vault node is the model's body, a VisualInstance3D whose own box is the building's, so the "
+			+ "audit's mask tool can read its bounds (3D1-WM1-hero-piece)",
+			vi != null and vi.get_aabb().size.y > 0.8 and vi.get_aabb().size.x < 3.0, "%s" % [view._vault])
 	check.call("the heist's Vault is the sculpted model at its FULL level (client/art/world/vault.glb), its foot on the "
 			+ "ground at its tile, on its ground piece, in at most %d draws and %d triangles, soft with no outline "
 			% [DRAWS, FULL_TRIS] + "(3D1-WM1-hero-piece)", _ok(r, FULL_SOURCE, FULL_TRIS), "%s" % [r])
@@ -169,8 +186,8 @@ func _open_and_levels() -> void:
 		var ts := body_tris(shut)
 		var to := body_tris(open)
 		# The bodies' boxes (the ground piece is a flat quad around them).
-		var bs := box(shut.get_node("Body") as Node3D)
-		var bo := box(open.get_node("Body") as Node3D)
+		var bs := body_box(shut)
+		var bo := body_box(open)
 		# The lid swings back past the drum: the open model reaches further behind.
 		var swung := bo.position.z < bs.position.z - 0.3
 		var good := ts > 0 and to > ts and ts <= budget and to <= budget and swung and bool(open.get_meta("open")) \
