@@ -9,12 +9,12 @@
   "task_state": "working",
   "claimed_at": "2026-12-01T12:08:00Z",
   "lease_until": "2026-12-01T16:14:56Z",
-  "updated_at": "2026-12-01T13:14:56Z",
-  "expected_next_update_by": "2026-12-01T13:59:56Z",
+  "updated_at": "2026-12-01T13:21:15Z",
+  "expected_next_update_by": "2026-12-01T14:06:15Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": null,
-    "next_step": "Every done-when item is in place on the branch (11 ground tests green, round 6 rendered). Full checks running on e2e17e7e. Then wait for 3D1-LL1-shadows and 3D1-LL1-light on main (LL1 on resync 2), merge main, retune heist_close c2's Q3 (0.185 vs main 0.153), re-render, ready."
+    "next_step": "Full checks on e2e17e7e failed on the linter (island_builder.gd over 1000 lines); fixed by splitting look_shore.gd out (GR1-R2, default: mine). Rerunning full checks. Then wait for 3D1-LL1-shadows and 3D1-LL1-light on main, merge main, retune heist_close c2's Q3, re-render, ready."
   },
   "precheck": null,
   "gate_request": null,
@@ -28,6 +28,12 @@
       "at": "2026-12-01T12:15:48Z",
       "ask": "client/tests/ground_tests.gd needs one line to run: `GroundTests.new(check).run()` in WorldModelTests.run() (client/tests/world_model_tests.gd, after KitTests.new(check).run()), since run.gd is at its 1000-line limit. world_model_tests.gd is in no task in flight.",
       "default": "I add that one line in world_model_tests.gd on my branch and list it as an exception for the lead to grant at review."
+    },
+    {
+      "id": "GR1-R2",
+      "to": "lead",
+      "ask": "Add client/world/look_shore.gd (+ .uid) to GR1's owned files: rim boulders and falls' foam split out of island_builder.gd for the 1000-line lint limit.",
+      "default": "Treated as mine; the lead grants or refuses at review."
     }
   ],
   "answers": []

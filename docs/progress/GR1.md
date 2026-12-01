@@ -17,8 +17,8 @@
 | Soft dark ring where objects meet the grass | done | `paint()` contact ring |
 | Faint tile grid | already on main | `kit_ground.gdshader` seam |
 | Flowers in drifts at the edges | done, tested | test 9; `LookFlora.drifts()` (same bush count) |
-| Boulders breaking the rim | done, tested | test 10; `IslandBuilder.rim_rocks()` |
-| Foam where the falls leave their pools | done, tested | test 11; `IslandBuilder._churn()` |
+| Boulders breaking the rim | done, tested | test 10; `LookShore.rim_rocks()` (`client/world/look_shore.gd`) |
+| Foam where the falls leave their pools | done, tested | test 11; `LookShore.churn()` |
 | Paths and plaza | on main already | trails `kit_ground.gd` `trail_at`; flagstone courtyard round the Keeper's Spire (`realm_kit.gd:173`, painted at `kit_ground.gd:299`), the Heart's Spire on its clock dial |
 
 ## Rounds
@@ -52,5 +52,7 @@ Budget, all no worse than main (round 6): heist 84427 triangles at 70 draw calls
 - `_banks` in test 8 first assumed the island's rim sits at the grid's edge; the island floats, so the test was rewritten to read the terrace steps past the grid.
 
 ## Requests
+
+- GR1-R2 (lead): new file `client/world/look_shore.gd` (with its `.uid`), the rim boulders and the falls' foam split out of `island_builder.gd`, which had passed the linter's 1000-line limit. It is ground work in the pattern of `look_flora.gd`; default: it is mine, and the lead adds it to GR1's owned files at review.
 
 - GR1-R1 (lead): one line `GroundTests.new(check).run()` in `client/tests/world_model_tests.gd`, since `run.gd` is at its 1000-line limit. No answer in 45 minutes, so its default is applied on this branch; the lead grants or refuses it at review.
