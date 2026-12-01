@@ -55,7 +55,7 @@ void light() {
 	// How high the light stands (1 overhead, 0 on the horizon): a low sun
 	// stretches the shadow map's texels along its long shadows.
 	float height = LIGHT_IS_DIRECTIONAL ? (INV_VIEW_MATRIX * vec4(LIGHT, 0.0)).y : 1.0;
-	float low = 1.0 - smoothstep(0.15, 0.6, height);
+	float low = 1.0 - smoothstep(0.2, 0.7, height);
 	// A soft-edged shadow: half a step of blur, so pieces sit on the ground;
 	// wider under a low sun, so its stretched edge reads soft, not ragged.
 	float shade = smoothstep(mix(0.2, 0.0, low), mix(0.8, 1.0, low), ATTENUATION);
@@ -66,15 +66,19 @@ void light() {
 		shade = max(shade, 1.0 - smoothstep(-0.12, 0.02, sun_ndl));
 	}
 	float lit = toon_ramp(mix(min(ndl, -0.12), ndl, shade));
+	// Under a low sun the shadowed step is lifted partway back toward the lit
+	// one: dusk's long shadows lie across open ground, and a full step down
+	// there read as dark holes (Emberreach at 19).
+	lit = mix(lit, toon_ramp(ndl), 0.45 * low);
 	// Shade falls toward violet, not toward black.
 	vec3 tint = mix(shadow_tint.rgb, vec3(1.0), lit);
 	DIFFUSE_LIGHT += LIGHT_COLOR / PI * lit * tint;
 	if (LIGHT_IS_DIRECTIONAL) {
 		float cast = (1.0 - shade) * smoothstep(-0.05, 0.25, sun_ndl);
-		// A low sun's long shadows cover much of the frame: ease them to under
-		// half as the sun nears the horizon, so dusk stays readable and its
+		// A low sun's long shadows cover much of the frame: ease them to a
+		// quarter as the sun nears the horizon, so dusk stays readable and its
 		// shadows lie as soft pools, not dark holes.
-		cast *= mix(1.0, 0.38, low);
+		cast *= mix(1.0, 0.25, low);
 		// A dim light (the moon) sits on a dim fill: taking back as much of it
 		// crushes the shadow to black, so ease it a little there (a dusk sun
 		// is dim too, and its long shadows must still show).

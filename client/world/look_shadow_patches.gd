@@ -30,9 +30,13 @@ const ISLAND_PIECES := ["Cliffs", "Roots", "Vines", "Scatter", "Falls", "Pools",
 const GROUND_PIECES := ["Meadow"]
 ## A sculpted model's thrown patch: how long it reaches per metre of height
 ## under the sun's slope, kept between these lengths (metres), and how dense.
+## A low sun's thrown patch lies on its long shadow-map shadow, so it thins
+## toward THROWN_LOW_ALPHA as the sun nears the horizon: a dusk shadow reads
+## as a soft pool, not a dark hole (Emberreach's dusk sun is the lowest).
 const THROWN_MIN := 0.9
 const THROWN_MAX := 2.2
 const THROWN_ALPHA := 1.25
+const THROWN_LOW_ALPHA := 0.7
 
 static var _shader: Shader
 
@@ -157,7 +161,8 @@ func _model(mi: MeshInstance3D, at: Array[Transform3D], alpha: Array[float]) -> 
 	var x := Vector3(away.x, 0, away.y)
 	var b := Basis(x * long, Vector3.UP, Vector3(-away.y, 0, away.x) * across)
 	at.append(Transform3D(b, foot + x * (long * 0.5 - wide * 0.35)))
-	alpha.append(THROWN_ALPHA)
+	var high := smoothstep(0.2, 0.7, sun.normalized().y)
+	alpha.append(lerpf(THROWN_LOW_ALPHA, THROWN_ALPHA, high))
 
 
 ## A piece's box in the statics' space.
