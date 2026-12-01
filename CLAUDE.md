@@ -449,6 +449,22 @@ than this in terms of quailty for the 3D". Orders 7 and 8 stand.
     6, "First tasks, in order", and follows the plan's section 8: an art
     task merges only when its blind before-and-after comparison rates
     the gain "clear" or "large".
+- **The bar is Clash of Clans level.** On 1 December 2026 the owner read
+  the revised plan and ordered, in the chat of the overseer session: "The
+  plan is not about matching the design quality is about doing way
+  better. Closer to clash of clans level in the 3D part".
+  - The bar is that game's level of finish, in Ruleborn's own world.
+    The Screens v3 design's stills are not the bar. Nothing of Clash of
+    Clans is copied.
+  - The overseer revised the plan a second time (its "Second revision").
+    Buildings and props are sculpted, painted and lit in advance, as the
+    characters are, and no longer assembled from plain shapes. The plan
+    grows from about 470 to about 680 hours (its section 10).
+  - **The lead seeds phase 1 from the second revision's section 6:** the
+    hero piece (task H) starts at once, beside tasks 1 to 3. Tasks 5 and
+    6 follow the hero piece's route only as that section says.
+  - The verifier also rates each art task's main picture against the
+    bar (the plan's section 8, step 6).
 - **The owner audits the quality once a day.** Same order: "Maybe we
   should develop a document where in this chat you reports to me and I
   audit the quality improvements once a day. Based on my feedback the

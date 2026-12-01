@@ -121,6 +121,7 @@ The character screen, ours beside the design's:
 
 - On the style frames: "Today, but we need to do way way better than this in terms of quailty for the 3D".
 - On the plan: "I turned on Fable 5.2 to improve the plan so we make 100% sure this is way better in terms of 3D art, world characters and everything. We cannot have this amount of hours just barely improving each thing."
+- On the revised plan: "The plan is not about matching the design quality is about doing way better. Closer to clash of clans level in the 3D part".
 
 **What changes in the plan** (done the same day; plan, "What changed in this revision"):
 
@@ -131,4 +132,13 @@ The character screen, ours beside the design's:
 - About 50 large tasks replace about 210 small ones; at least 80% of each phase's hours must change a picture.
 - The shadows, the renderer, glow, the budgets and sculpted buildings become questions the owner decides on a picture or a phone (D4, D12 to D14).
 
-**Next:** the audit set's day-0 pictures; then shadows that show, and colour, form and light (the slice's tasks 2 and 3). Those two are the first pictures that should look clearly different.
+**What changes in the plan after the owner's third answer** (done the same day; plan, "Second revision"):
+
+- The bar is Clash of Clans level of finish, in Ruleborn's own world. The design's stills are no longer the bar. Nothing of Clash of Clans is copied.
+- Buildings and props are sculpted, painted and lit in advance, as the characters are. They are no longer assembled from plain shapes in flat colour (D14).
+- A hero piece comes first: the vault and the ground round it, taken as far as this route can go, in about 16 hours. The overseer shows it to the owner as soon as it is done. If it falls short of the bar, the owner picks another route (D18).
+- Each art task's picture is rated against the bar: far below, below, near, or at. The rating is shown in each day's report.
+- The owner may send their own pictures of the bar (D17), and picks toon shading or soft painted shading on one picture (D16).
+- The hours rise from about 470 to about 680, about 620 of them still to do; about 770 to 970 if they overrun as the interface programme did.
+
+**Next:** the audit set's day-0 pictures; the hero piece (task H); shadows that show, and colour, form and light (the slice's tasks 2 and 3). The hero piece shows whether the bar can be reached. Tasks 2 and 3 are the first pictures of the whole scene that should look clearly different.
