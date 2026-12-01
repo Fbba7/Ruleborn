@@ -1,6 +1,6 @@
 # LL1 light and look track: progress
 
-- Status: Green. 3D1-LL1-shadows resync 3 ready at READY_SHA (full checks and owners diff below).
+- Status: Green. 3D1-LL1-shadows resync 3 ready at 6da32dc6 (full checks and owners diff below).
 - Progress: 0 of 3 tasks merged (3D1-LL1-shadows, then 3D1-LL1-light and 3D1-LL1-life).
 - Done: the verifier's third send-back (1 December 2026, 17:36Z), all three points. Emberreach at 19 is tinted by the realm's own shade. heist_dusk's shadows are warm and soft (near-black share 0.015 to 0.001). The home's patches are legible without dimming the walls. Q3 worst +0.023 against main 3661f17a at round 4, +0.030 at round 5 (the code review's fixes; particles only). Blind: after picked six of six, home crop clear, home full frame slight. The earlier send-backs are below.
 - Next: the verifier's review of 3D1-LL1-shadows resync 3; it merges before 3D1-LL1-light.
@@ -9,14 +9,14 @@
 
 | Deliverable | Weight (h) | Status | Evidence |
 |---|---:|---|---|
-| 3D1-LL1-shadows: shadows and grounding (F1) | | ready (READY_SHA, resync 3) | docs/art/3d-quality/audit/shadows/README.md |
+| 3D1-LL1-shadows: shadows and grounding (F1) | | ready (6da32dc6, resync 3) | docs/art/3d-quality/audit/shadows/README.md |
 | 3D1-LL1-light: three tones, key light | | not started | |
 | 3D1-LL1-life: glow and life | | not started | |
 
 ## Handoff
 
 ### The third resync (send-back of 1 December 2026, 17:36Z), point by point
-Ready at **READY_SHA** (full checks below). The branch contains main
+Ready at **6da32dc6** (full checks below). The branch contains main c5d885f2 (merged at 6da32dc6) and, before it, main
 3661f17a (merge a7dc4b4b). Pictures and tables:
 `docs/art/3d-quality/audit/shadows/README.md`, section "Resync 3 (send-back
 of 1 December 2026, 17:36Z)", and `audit/shadows/resync3/`. Every picture
@@ -121,8 +121,8 @@ for 3D1-LL1-light). Details in the README's resync 3 section.
 
 **Full checks (resync 3):** client tests 528 of 528; gdlint from
 `client/` clean; no "SHADER ERROR" in round 5's logs;
-`bash tools/run_checks.sh` on READY_SHA: PRECHECK_RESULT; owners diff
-against origin/claude/videogame-project-analysis-ewkkk2: OWNERS_RESULT.
+`bash tools/run_checks.sh` on 6da32dc6: PASS (exit 0, 19:50:58Z, "All checks passed."; the branch contains main c5d885f2); owners diff
+against origin/claude/videogame-project-analysis-ewkkk2: every changed path is inside its files.
 
 ### The second resync (send-back of 1 December 2026, 12:35Z), point by point
 Ready at **4e5a3cfe** (full checks below). The branch contains main

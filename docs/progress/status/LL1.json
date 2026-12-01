@@ -4,27 +4,27 @@
   "branch": "claude/3d-light",
   "model": "Opus 5.5",
   "effort": "high",
-  "agent_state": "active",
+  "agent_state": "waiting",
   "task_id": "3D1-LL1-shadows",
-  "task_state": "working",
+  "task_state": "ready",
   "claimed_at": "2026-12-01T17:40:10Z",
-  "lease_until": "2026-12-01T21:16:40Z",
-  "updated_at": "2026-12-01T19:16:40Z",
-  "expected_next_update_by": "2026-12-01T20:01:40Z",
+  "lease_until": "2026-12-01T21:51:33Z",
+  "updated_at": "2026-12-01T19:51:33Z",
+  "expected_next_update_by": null,
   "long_run": null,
   "progress_marker": {
-    "last_green_sha": "4e5a3cfe58be7179a7cf30142d4117188b3a2495",
-    "next_step": "Resync 3: round 5 rendered (review fixes neutral), client 528/528, write-up pushed, main c5d885f2 merged; full checks running on 6da32dc6, then hand-off"
+    "last_green_sha": "6da32dc6530158819862b24e0323892486356988",
+    "next_step": "Resync 3 of 3D1-LL1-shadows ready at 6da32dc6 (full checks PASS, owners diff clean); waiting for the verifier"
   },
   "precheck": {
-    "sha": "4e5a3cfe58be7179a7cf30142d4117188b3a2495",
+    "sha": "6da32dc6530158819862b24e0323892486356988",
     "state": "PASS",
     "exit": 0,
-    "finished_at": "2026-12-01T16:40:42Z",
+    "finished_at": "2026-12-01T19:50:58Z",
     "summary": "All checks passed."
   },
   "gate_request": null,
-  "ready_sha": null,
+  "ready_sha": "6da32dc6530158819862b24e0323892486356988",
   "stop_at": "2026-12-08T21:00:00Z",
   "acks": [
     {
@@ -131,6 +131,6 @@
     }
   ],
   "answers": [],
-  "notes": "Third resync of 3D1-LL1-shadows on Opus 5.5 at effort high (order 7, a resync), after the verifier's send-back of 1 December 2026, 17:36Z. The branch contains main 3661f17a (merge a7dc4b4b).",
-  "next_step": "Resync 3: round 5 rendered (review fixes neutral), client 528/528, write-up pushed, main c5d885f2 merged; full checks running on 6da32dc6, then hand-off"
+  "notes": "Third resync of 3D1-LL1-shadows on Opus 5.5 at effort high (order 7, a resync), after the verifier's send-back of 1 December 2026, 17:36Z. Ready at 6da32dc6, which contains main c5d885f2.",
+  "next_step": "Resync 3 of 3D1-LL1-shadows ready at 6da32dc6 (full checks PASS, owners diff clean); waiting for the verifier"
 }
