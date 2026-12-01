@@ -53,11 +53,12 @@ uniform float night_gain = 1.7;
 // vertical surface, in the lower steps. The steps keep §21.3's values; on a
 // character they start earlier, so faces and fronts read in the light.
 uniform float ramp_bias : hint_range(0.0, 0.5) = 0.22;
-// The world's sun comes from the camera's left (WorldLook.set_hour), so a
-// character's camera-facing side would turn half into shade. Under a
-// directional light the ramp is taken partway toward the view's facing,
-// never below the sun's own: the front stays lit, the side away from the sun
-// keeps its shade (3D1-LL1-shadows).
+// The world's sun stands round to the camera's left (WorldLook.set_hour), so
+// a character's camera-facing side would turn half into shade. Under a
+// directional light on the camera's side the ramp is taken partway toward the
+// view's facing, never below the sun's own: the front stays lit, the side
+// away from the sun keeps its shade. A light from behind the subject (the
+// studios' rim) gets none, so it only edges the outline (3D1-LL1-shadows).
 uniform float front_fill : hint_range(0.0, 1.0) = 0.6;
 // The design's vcGlow: the body's warm paint glows (embers, lanterns).
 uniform float glow_vc = 0.0;
@@ -404,7 +405,8 @@ void light() {
 	}
 	float ndl = dot(NORMAL, LIGHT) + ramp_bias;
 	if (LIGHT_IS_DIRECTIONAL) {
-		ndl = max(ndl, mix(ndl, dot(NORMAL, VIEW) + ramp_bias, front_fill));
+		float facing = smoothstep(-0.1, 0.3, dot(LIGHT, VIEW));
+		ndl = max(ndl, mix(ndl, dot(NORMAL, VIEW) + ramp_bias, front_fill * facing));
 	}
 	// Close up (the hero view) the relief shades deeper: the fleece's lumps, the feathers' scallops.
 	float rd = mix(relief_detail, 1.6, hero);
@@ -416,6 +418,9 @@ void light() {
 	vec3 shade = mix(shade_tint.rgb, vec3(1.0), lit);
 	DIFFUSE_LIGHT += sun / PI * lit * shade * exposure;
 	float rs = mix(ramp_soft, 0.16, hero);
+	// The sheen follows the lit tone, fill included: read from the sun alone it
+	// left a figure's camera-facing side dull, and a dusk guard sank toward the
+	// ground's gray (Q3 0.282 on main to 0.316; 3D1-LL1-shadows).
 	float top = smoothstep(0.33 - rs, 0.33 + rs, ndl) * 0.45 + smoothstep(0.66 - rs, 0.66 + rs, ndl) * 0.55;
 	// Only light paint pales (a tone curve's shoulder); pupils and ink stay dark.
 	float value = smoothstep(0.12, 0.55, dot(ALBEDO, vec3(0.2126, 0.7152, 0.0722)));

@@ -163,6 +163,12 @@ func _model(mi: MeshInstance3D, at: Array[Transform3D], alpha: Array[float]) -> 
 	at.append(Transform3D(b, foot + x * (long * 0.5 - wide * 0.35)))
 	var high := smoothstep(0.2, 0.7, sun.normalized().y)
 	alpha.append(lerpf(THROWN_LOW_ALPHA, THROWN_ALPHA, high))
+	# The model's own painted contact (WorldModel's "Ground") leans away from
+	# the realm's table sun; turn it to the sun the world is lit by, as this
+	# thrown patch is. Redrawn whenever the sun changes, so it stays turned.
+	var ground := mi.get_node_or_null("Ground") as MeshInstance3D
+	if ground != null and ground.material_override is ShaderMaterial:
+		(ground.material_override as ShaderMaterial).set_shader_parameter("sun", sun.normalized())
 
 
 ## A piece's box in the statics' space.

@@ -191,6 +191,14 @@ func _vault_grounded(view: WorldView) -> String:
 	var at := view.statics.global_transform.affine_inverse() * v.global_position
 	# The light shines along its -Z: toward the sun is its +Z, seen from above.
 	var to_sun := Vector2(view.look.sun.global_basis.z.x, view.look.sun.global_basis.z.z).normalized()
+	# The painted contact leans away from the sun the world is lit by, not
+	# from the realm's table sun (WorldLook turns it round by SUN_ROUND).
+	var turned := false
+	if painted:
+		var s: Variant = (ground.material_override as ShaderMaterial).get_shader_parameter("sun")
+		turned = s is Vector3 and Vector2(s.x, s.z).length() > 0.01 \
+			and Vector2(s.x, s.z).normalized().dot(to_sun) > 0.95
+	painted = painted and turned
 	var under := false
 	var thrown := false
 	for o: Vector3 in laid:
@@ -199,8 +207,8 @@ func _vault_grounded(view: WorldView) -> String:
 			under = true
 		elif d.length() < 3.0 and d.normalized().dot(-to_sun) > 0.8:
 			thrown = true
-	return "%s, painted contact %s, patch under it %s, thrown %s" % [
-		"grounded" if painted and under and thrown else "not grounded", painted, under, thrown]
+	return "%s, painted contact %s (to the sun %s), patch under it %s, thrown %s" % [
+		"grounded" if painted and under and thrown else "not grounded", painted, turned, under, thrown]
 
 
 

@@ -225,9 +225,9 @@ the 540 × 960 render, a 5-pixel median, R = red channel of 255):
 
 The shadows now read as main's do, a soft red-brown, not black: the
 darkest share (R < 30) is main's, and their mean is main's in red. More of
-the island lies in shadow (R < 55) because the sun now stands to the
-camera's front left, so the shadows fall toward the camera across open
-ground, where main's fell behind the pieces. Four changes, each only under
+the island lies in shadow (R < 55) because the sun now stands round to the
+camera's left, so the shadows fall beside the pieces across open ground,
+where main's fell behind them. Four changes, each only under
 a low sun, so noon does not move and the other realms' dusk moves by a few
 percent (`toon_light.gdshaderinc`, `look_shadow_patches.gd`):
 
@@ -249,21 +249,27 @@ Mean luma (0 to 255) of the walls Q3's home crop looks at, `realm_home.png`:
 |---|---:|---:|---:|
 | main | 101.2 | 157.5 | 108.2 |
 | round 1 of this resync (57edbaad) | 99.2 | 144.4 | 99.8 |
-| after | 103.2 | 154.6 | 109.9 |
+| round 5 (0a4e0765) | 103.2 | 154.6 | 109.9 |
+| after (round 7) | 103.1 | 152.9 | 109.3 |
 
 (Boxes on the 1080 × 2340 still: house 2 at 630,900 to 720,970; the well at
 380,870 to 510,930; house 7 at 620,1150 to 770,1250.) The well's box takes in
 part of the well's own thrown shadow, which is where it now falls; its stone
-in the sun reads as main's.
+in the sun reads as main's. Between rounds 5 and 7 the well's box moves by
+falling petals only (a pixel diff of the two stills shows petals and the
+Vault's turned contact, nothing on the well).
 
 The patches read as shadows beside each building, and the walls are not
-dimmer than main's. Two changes made that hold: the sun stands to the front
-left of the camera (`WorldLook.SUN_ROUND`, 70° round from its old place;
+dimmer than main's. Two changes made that hold: seen from above, the sun
+stands 70° round to the left from the camera's back (`WorldLook.SUN_ROUND`;
 each realm keeps its own height), so the shadows fall to the right of each
-building and toward the camera, where they show; and a wall facing the
-camera but turned from the sun is lit partway toward the view
-(`front_fill`, 0.35 on walls, 0.6 on figures in `creature_look.gdshaderinc`),
-never below the sun's own light, so that wall is the middle tone, not dark.
+building and a little away from the camera, beside it where they show; and
+a wall facing the camera but turned from the sun is lit partway toward the
+view (`front_fill`, 0.35 on walls, 0.6 on figures in
+`creature_look.gdshaderinc`), never below the sun's own light, so that wall
+is the middle tone, not dark. The fill comes only from a light on the
+camera's side: a studio's rim light, behind the subject, gets none (code
+review, below).
 A watch point: the porch floor in the house's own shadow reads dark violet.
 
 ### Point 4: Q3
@@ -273,35 +279,38 @@ against after, the audit's own measure:
 
 | Shot | Figure | Main | Resync | Change |
 |---|---|---|---|---|
-| heist_play | c0 | 0.127 | 0.127 | -0.000 |
-| heist_play | c1 | 0.180 | 0.191 | +0.010 |
-| heist_play | c2 | 0.154 | 0.124 | -0.030 |
-| heist_play | g0 | 0.320 | 0.287 | -0.034 |
-| heist_play | g1 | 0.183 | 0.170 | -0.013 |
-| heist_world | c0 | 0.130 | 0.124 | -0.006 |
-| heist_world | c1 | 0.182 | 0.195 | +0.013 |
-| heist_world | c2 | 0.161 | 0.118 | -0.043 |
-| heist_world | g0 | 0.321 | 0.285 | -0.035 |
-| heist_world | g1 | 0.179 | 0.167 | -0.012 |
-| heist_close | c0 | 0.140 | 0.143 | +0.003 |
-| heist_close | c1 | 0.212 | 0.219 | +0.007 |
-| heist_close | c2 | 0.155 | 0.153 | -0.002 |
-| heist_close | g1 | 0.180 | 0.170 | -0.010 |
-| heist_dusk | c0 | 0.048 | 0.051 | +0.003 |
-| heist_dusk | c1 | 0.152 | 0.154 | +0.002 |
-| heist_dusk | c2 | 0.177 | 0.165 | -0.012 |
-| heist_dusk | g0 | 0.282 | 0.309 | +0.026 |
-| heist_dusk | g1 | 0.162 | 0.160 | -0.003 |
-| character | h0 | 0.045 | 0.029 | -0.016 |
-| builder | g0 | 0.307 | 0.210 | -0.098 |
-| builder | g1 | 0.271 | 0.230 | -0.041 |
+| heist_play | c0 | 0.127 | 0.124 | -0.004 |
+| heist_play | c1 | 0.180 | 0.193 | +0.013 |
+| heist_play | c2 | 0.154 | 0.150 | -0.004 |
+| heist_play | g0 | 0.320 | 0.286 | -0.034 |
+| heist_play | g1 | 0.183 | 0.162 | -0.021 |
+| heist_world | c0 | 0.130 | 0.123 | -0.007 |
+| heist_world | c1 | 0.182 | 0.193 | +0.011 |
+| heist_world | c2 | 0.161 | 0.148 | -0.012 |
+| heist_world | g0 | 0.321 | 0.286 | -0.035 |
+| heist_world | g1 | 0.179 | 0.163 | -0.017 |
+| heist_close | c0 | 0.140 | 0.141 | +0.001 |
+| heist_close | c1 | 0.212 | 0.228 | +0.016 |
+| heist_close | c2 | 0.155 | 0.135 | -0.021 |
+| heist_close | g1 | 0.180 | 0.184 | +0.004 |
+| heist_dusk | c0 | 0.048 | 0.052 | +0.004 |
+| heist_dusk | c1 | 0.152 | 0.153 | +0.001 |
+| heist_dusk | c2 | 0.177 | 0.170 | -0.006 |
+| heist_dusk | g0 | 0.282 | 0.301 | +0.018 |
+| heist_dusk | g1 | 0.162 | 0.158 | -0.005 |
+| character | h0 | 0.045 | 0.052 | +0.007 |
+| builder | g0 | 0.307 | 0.208 | -0.099 |
+| builder | g1 | 0.271 | 0.257 | -0.015 |
 
 No figure rises by more than the 0.03 tolerance; the worst rise is
-+0.026 (heist_dusk's guard g0); the crew's worst is +0.013 (heist_world's c1), and several figures drop well below main's (the builder's guards by 0.04 to 0.10).
++0.018 (heist_dusk's guard g0); the crew's worst is +0.016 (heist_close's
+c1), and several figures drop well below main's (the builder's guards by
+0.02 to 0.10). Run against run, the same code moves a figure by up to 0.004
+(heist_dusk and heist_close rendered twice in round 6).
 
 ### Rounds of the resync
 
-Each round rendered the full audit set and the realms; scored by this
+Each round rendered the full audit set and (rounds 1 to 5) the realms; scored by this
 builder on the sheet's lines 2 (three tones), 3 (grounding) and 6 (accent),
 0 to 2 each, on the home, heist dusk and Emberreach shots. "Walls" is the
 luma of house 2, the well and house 7 above; "Q3" is the worst rise
@@ -311,9 +320,51 @@ against main.
 |---|---|---|---:|---|---:|---:|---:|
 | 1 | 57edbaad: the Vault's patches, a warmer dusk take-back, the meadow's blades lit as their ground | 99 / 144 / 100 | +0.063 | Checks pass on main; walls dimmed by the shadows over them; the crew's Q3 over tolerance | 1 | 2 | 1 |
 | 2 | front fill on walls (0.7) and figures (0.6), never below the sun's own; thrown patch 1.25; a dim light eases its shadow less | 104 / 155 / 109 | +0.023 | Walls back to main's luma; crew within tolerance; Emberreach's dusk still dark | 1 | 2 | 1 |
-| 3 | the face turned from the sun keeps the fill (its shadow-map dark is its own shade); the sun round to the camera's front left (`SUN_ROUND`, 70°) | 106 / 158 / 110 | +0.026 | Shadows fall right of each building and toward the camera, where they show | 1 | 2 | 1 |
+| 3 | the face turned from the sun keeps the fill (its shadow-map dark is its own shade); the sun 70° round to the left from the camera's back (`SUN_ROUND`) | 106 / 158 / 110 | +0.026 | Shadows fall right of each building and a little away, beside it where they show | 1 | 2 | 1 |
 | 4 | a1a7f2fc: the wall fill eased to 0.35, so the side away from both sun and view keeps the dark step | 103 / 155 / 110 | +0.023 | Three tones on the buildings again, walls still at or above main; Emberreach at 19 still darker than main | 2 | 2 | 1 |
-| 5 | this commit: the four low-sun changes of point 2 | 103 / 155 / 110 | +0.026 | Emberreach's shadows soft red-brown, like main's; noon and the other realms unchanged | 2 | 2 | 1 |
+| 5 | 0a4e0765: the four low-sun changes of point 2 | 103 / 155 / 110 | +0.026 | Emberreach's shadows soft red-brown, like main's; noon and the other realms unchanged | 2 | 2 | 1 |
+| 6 | the code review's fixes (below), with the figures' sheen read from the sun alone | 104 / 153 / 109 | +0.036 | The dusk guard g0 at 0.315 and 0.318 in two re-renders: over tolerance, not noise | 2 | 2 | 1 |
+| 7 | this commit: the review's fixes, the sheen back on the lit tone (fill included) | 103 / 153 / 109 | +0.018 | Q3 within tolerance; the Vault's painted contact turned to the sun at home and in the heist | 2 | 2 | 1 |
 
 Line 6 does not move: the accent is the pieces' own colour, which this task
 does not touch.
+
+`realms.jpg` and `ember-19.jpg` are round 5's: rounds 6 and 7 change
+nothing the realm shots show (the world's sun stands on the camera's side,
+so the fill's new gate is 1 there, and no world material sets
+`front_fill` to 0).
+
+### Code review (before hand-off)
+
+A review of the resync's diff against the send-back found four points, all
+fixed in round 7:
+
+1. The Vault's painted contact (`WorldModel`'s "Ground") leaned toward the
+   realm's table sun, while its thrown patch followed the world's sun, so
+   the two pointed different ways. `look_shadow_patches.gd` now turns the
+   painted contact to the same sun whenever it redraws the patches;
+   `look_light_shadows_tests.gd`'s Vault test checks it (it failed before
+   the fix).
+2. The front fill also lit faces under a light from behind the subject (the
+   studios' rim lights), flattening their edge. The fill now fades out as
+   the light turns away from the camera (`facing`, from dot(LIGHT, VIEW));
+   the world's sun and the studios' keys keep it.
+3. The face turned from the sun kept its fill only on materials with a
+   front fill; it now does on every material, since the shadow map's dark
+   there is the face's own shade either way. No world material sets the
+   fill to 0, so the pictures do not move.
+4. The comments said the sun stood "to the front left of the camera"; it
+   stands behind the camera, 70° round to its left. Comments and this
+   README are corrected.
+
+A fifth change, reading the figures' sheen from the sun alone, cost Q3
+(round 6) and was dropped.
+
+### Checks
+
+- Client tests: 510 of 510 (`python3 client/status.py`), with the Vault
+  test failing before fix 1 and passing after.
+- `gdlint` from `client/` (as `tools/check_all.sh` runs it): no problems.
+- No "SHADER ERROR" in any audit log of round 7.
+- The full checks (`tools/run_checks.sh`) on the hand-off commit: in
+  `docs/progress/LL1.md` and `docs/progress/status/LL1.json`.

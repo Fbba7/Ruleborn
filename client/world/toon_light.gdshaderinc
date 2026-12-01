@@ -19,12 +19,13 @@ uniform float shadow_depth : hint_range(0.0, 3.0) = 1.0;
 // thin blades: a blade turned from the sun read as a dark mark, and a meadow
 // of them as black speckles under a side light (3D1-LL1-shadows).
 uniform float lit_from_above : hint_range(0.0, 1.0) = 0.0;
-// The sun stands to the front left of the camera (WorldLook.SUN_ROUND), so a
-// building's camera-facing wall on its right sits in the sun's shade. Under a
-// directional light a wall (not a roof or the ground) is lit partway toward
-// the view's facing, never below the sun's own, so that wall stays readable
-// as the middle tone and the side away from both keeps the darkest
-// (3D1-LL1-shadows).
+// The sun stands behind the camera and SUN_ROUND degrees round to its left
+// (WorldLook.set_hour), so a building's camera-facing wall on its right sits
+// in the sun's shade. Under a directional light on the camera's side a wall
+// (not a roof or the ground) is lit partway toward the view's facing, never
+// below the sun's own, so that wall stays readable as the middle tone and the
+// side away from both keeps the darkest. A light from behind the subject (a
+// studio's rim) gets none (3D1-LL1-shadows).
 uniform float front_fill : hint_range(0.0, 1.0) = 0.35;
 
 vec3 saturated(vec3 c) {
@@ -50,7 +51,8 @@ void light() {
 	float ndl = sun_ndl;
 	if (LIGHT_IS_DIRECTIONAL && front_fill > 0.0) {
 		float wall = 1.0 - clamp(abs((INV_VIEW_MATRIX * vec4(n, 0.0)).y), 0.0, 1.0);
-		ndl = max(ndl, mix(ndl, dot(n, VIEW), front_fill * wall));
+		float facing = smoothstep(-0.1, 0.3, dot(LIGHT, VIEW));
+		ndl = max(ndl, mix(ndl, dot(n, VIEW), front_fill * wall * facing));
 	}
 	// How high the light stands (1 overhead, 0 on the horizon): a low sun
 	// stretches the shadow map's texels along its long shadows.
@@ -62,7 +64,7 @@ void light() {
 	// A face turned from the sun is in its own shade, which its facing already
 	// gives; the shadow map's dark there is that same shade, not a shadow cast
 	// on it, so the fill still lights it (a house's camera-facing wall).
-	if (LIGHT_IS_DIRECTIONAL && front_fill > 0.0) {
+	if (LIGHT_IS_DIRECTIONAL) {
 		shade = max(shade, 1.0 - smoothstep(-0.12, 0.02, sun_ndl));
 	}
 	float lit = toon_ramp(mix(min(ndl, -0.12), ndl, shade));
