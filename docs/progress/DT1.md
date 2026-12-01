@@ -1,14 +1,15 @@
 # DT1 data track: progress
 
-- Status: In progress: 3D3-DT1-orders (claimed 2026-12-01T18:25Z, branch
-  `claude/3d-sight`). The code, the tests, the timing and the spec are
-  done; the review and the pre-check are next.
-- Progress: 1 of 2 phase 3 data tasks handed off (3D3-DT1-sight, waiting
-  for the lead's verifier); 3D3-DT1-orders in progress.
+- Status: Ready: 3D3-DT1-orders (branch `claude/3d-sight`, ready_sha
+  `19ffb196`, pre-check PASS at 19:24Z on main `bdcb89e2` merged in;
+  main's later commits touch no code). Waiting for the lead's verifier.
+- Progress: 2 of 2 phase 3 data tasks handed off (3D3-DT1-sight merged
+  in cycle 237; 3D3-DT1-orders ready).
 - Done: the sim's `sound_reach`, `silent` and `route_for`, called by
   `phase_noise` and `MoveTo`; the extension's `noise()`, `route()` and
-  `foresee()`; the 300-tick timing in the spec's section 8.
-- Next: review, the pre-check, the handoff.
+  `foresee()`; the 300-tick timing in the spec's section 8; the review's
+  fixes.
+- Next: the lead's review and merge.
 - Blocked by: none.
 - Owner decision needed: none.
 
@@ -77,7 +78,7 @@
   - Not taken: committing the benchmark (section 8's earlier timings are
     uncommitted too); the compile-time wall-pass tests stay as guards.
 
-## 3D3-DT1-sight history (handed off, ready_sha `015fac3c`)
+## 3D3-DT1-sight history (merged in cycle 237, ready_sha `015fac3c`)
 
 - **Last verified commit: `015fac3c`** (pre-check green, the ready_sha).
   Later commits change only `docs/progress/`. `owners.py diff` names one

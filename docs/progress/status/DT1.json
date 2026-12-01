@@ -3,21 +3,27 @@
   "role": "data track",
   "branch": "claude/3d-sight",
   "model": "Opus 5.5, effort high",
-  "agent_state": "active",
+  "agent_state": "waiting",
   "task_id": "3D3-DT1-orders",
-  "task_state": "in_progress",
+  "task_state": "ready",
   "claimed_at": "2026-12-01T18:25:00Z",
   "lease_until": "2026-12-01T21:25:00Z",
-  "updated_at": "2026-12-01T18:49:00Z",
-  "expected_next_update_by": "2026-12-01T19:34:00Z",
+  "updated_at": "2026-12-01T19:25:00Z",
+  "expected_next_update_by": "2026-12-01T20:10:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "120d0ac3",
     "next_step": "extension's noise(), route(), foresee() done with 6 tests (13 ext tests pass, golden 697 bytes unchanged); next the 300-tick timing of foresee for section 8, then review and the pre-check"
   },
-  "precheck": null,
+  "precheck": {
+    "sha": "19ffb196ce934ad066c57cdae31a7924a666b5a5",
+    "state": "PASS",
+    "exit": 0,
+    "finished_at": "2026-12-01T19:24:28Z",
+    "summary": "All checks passed."
+  },
   "gate_request": null,
-  "ready_sha": null,
+  "ready_sha": "19ffb196ce934ad066c57cdae31a7924a666b5a5",
   "stop_at": "2026-12-02T21:00:00Z",
   "acks": [],
   "requests": [
@@ -30,5 +36,5 @@
   ],
   "answers": [],
   "last_green_sha": "19ffb196",
-  "next_step": "Pre-check running on 19ffb196 (main merged, review fixes in); then record, owners.py diff, ready."
+  "next_step": "Waiting for the lead's verifier on 3D3-DT1-orders (ready_sha 19ffb196). At merge: sim/systems.json in the exceptions (DT1-R3, granted), then python3 sim/status.py to record the three new sim tests in sim/status.json."
 }
