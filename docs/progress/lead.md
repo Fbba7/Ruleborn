@@ -217,10 +217,10 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxq7kyrfCJ3gPvif8DB` (cycle 226,
-1 December 2026 from about 05:50Z, started by the Opus 5.5 launcher).
-Cycle 225's was `session_01SNkKxp32CNf5gGrsjM9bpv` (1 December, from
-about 03:14Z).
+Latest lead cycle session: `session_01SNkKxr6TPEZsU2kDyn98vN` (cycle 227,
+1 December 2026 from about 06:14Z, started by the Opus 5.5 launcher).
+Cycle 226's was `session_01SNkKxq7kyrfCJ3gPvif8DB` (1 December, from
+about 05:50Z).
 Cycle 224's was `session_01SNkKxodowWH5mc7UQd8PKe` (1 December, from
 about 02:39Z).
 Cycle 223's was `session_01SNkKxrPGRP2rqq8WThM4ih` (1 December, from
@@ -1133,6 +1133,24 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
+- **Cycle 227**, 1 December 2026, from about 06:14Z (session
+  `session_01SNkKxr6TPEZsU2kDyn98vN`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 226: the
+  four builders' branches moved; plan.md, `phase1-tasks.md` and CLAUDE.md
+  did not (plan sections 6 and 12 unchanged). **Verify / merge:** nothing
+  ready. LL1 merged main and runs its full checks on 3D1-LL1-shadows
+  (0573b328); M1 pushed the resync's fixes (e7bf9299: the slice's seed,
+  every Q11 word) and its session is idle with a pre-check of 31cf5a3b
+  running, its status file still reads working with `ready_sha` null; WM1
+  is on the hero piece's export (5c68d1fd); SC1 writes its failing tests
+  (a9b415a5). No merge lock taken, no `verdicts.md` entry (no review).
+  **Acks:** M67 and M70 marked acked (WM1, 06:00Z); LL1 has not acked M68
+  and M71, so their `ack_by` moves to 09:00Z. **Requests:** SC1-R3
+  granted (`client/tests/run.gd`, one line, in 3D1-SC1-screen's
+  exceptions); OV-R2 moved from "Open" to "Done in cycle 227" in
+  `requests.md` (done in cycle 225; its items 6 to 10 stand).
+  **Sessions:** none started or restarted; four builders (WM1, LL1, M1,
+  SC1), the cap. No Overseer note is due. No artifact republish.
 - **Cycle 226**, 1 December 2026, from about 05:50Z (session
   `session_01SNkKxq7kyrfCJ3gPvif8DB`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). The changes since cycle 225: the
@@ -1183,34 +1201,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   LL1-shadows and LL1-light reviewed and merged before any other ready
   task; no later-phase task without its card on main; the phone-trial
   commit follows LL1-shadows' merge. No artifact republish.
-- **Cycle 224**, 1 December 2026, from about 02:39Z (session
-  `session_01SNkKxodowWH5mc7UQd8PKe`, started by the Opus 5.5 launcher,
-  Opus 5.5 at effort medium by order 7). The changes since cycle 223:
-  the overseer's third adjustment (84d2dcf9): `CLAUDE.md` order 9 (the
-  overseer decides D4, D12, D13, D15, D16 and D18 and the route after
-  the hero piece; the owner's pictures are the bar), the task cards in
-  `docs/art/3d-quality/phase1-tasks.md` and the scoring sheet in
-  `reference/README.md`. Plan sections 6 and 12 read. **Verify /
-  merge:** nothing ready (M1 stored day 0 at a04fe8a0 but its status
-  still reads working, `ready_sha` null); no merge lock taken.
-  **Aligned with the cards (order 9):** each 3D1 task's `done_when` now
-  starts with its card's done-when, keeps the seeded lines that do not
-  conflict, and drops the outdated ones (toon beside soft shading, glow
-  with and without, `project.godot` "if D4 needs it", the owner's
-  verdict before tasks 5 and 6, phone builds for the owner, the bar "in
-  words"); art tasks carry rules 1 to 7 and the verifier's scoring-sheet
-  line. 3D1-LL1-shadows gains `client/world/look_shadow*.gd*` (its card).
-  **Requests:** LL1-R1 and LL1-R2 granted (`client/tests/run.gd`,
-  `client/world/creature_model.gd`, one line each) and WM1-R1 granted
-  (`client/world/world_view.gd`, three hunks, SC1 not started;
-  `client/tests/run.gd`, one line), all in the tasks' `exceptions`.
-  M1-R2, M1-R3, SPbt01-R2 and SPbt01-R3 stay on their defaults.
-  **Messages:** M66 to M1, M67 to WM1, M68 to LL1: read the reading list
-  of order 9 and their cards. **Prompts:** M1's, WM1's and LL1's prompts
-  name the reference, the plan's sections and their cards. **Started:**
-  nothing; three builders run, and the fourth seat waits for task 2 or 3
-  to merge. No page republished: no merge.
-
 - **Restart, 25 November 2026** (the overseer). The owner restarted the
   program on the 3D quality plan ("Based on the plan made by Fable, let's
   start the work. Opus 5.5 Medium for complex tasks. Sonnet 5.5 Medium for
