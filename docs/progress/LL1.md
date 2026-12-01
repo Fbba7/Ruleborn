@@ -1,19 +1,107 @@
 # LL1 light and look track: progress
 
-- Status: Green. 3D1-LL1-shadows resync 2 ready at 4e5a3cfe (full checks PASS, owners diff clean).
+- Status: Green. 3D1-LL1-shadows resync 3 ready at READY_SHA (full checks and owners diff below).
 - Progress: 0 of 3 tasks merged (3D1-LL1-shadows, then 3D1-LL1-light and 3D1-LL1-life).
-- Done: the verifier's second send-back (1 December 2026, 12:35Z), all four points: the Vault's shadow (client 517/517), Emberreach at 19, the home walls over main, Q3 within 0.03 of main (worst +0.022). The first send-back (M73) is below.
-- Next: the verifier's review of 3D1-LL1-shadows resync 2; it merges before 3D1-LL1-light.
+- Done: the verifier's third send-back (1 December 2026, 17:36Z), all three points. Emberreach at 19 is tinted by the realm's own shade. heist_dusk's shadows are warm and soft (near-black share 0.015 to 0.001). The home's patches are legible without dimming the walls. Q3 worst +0.023 against main 3661f17a. Blind: after picked six of six, home crop clear, home full frame slight. The earlier send-backs are below.
+- Next: the verifier's review of 3D1-LL1-shadows resync 3; it merges before 3D1-LL1-light.
 - Blocked by: none.
 - Owner decision needed: none.
 
 | Deliverable | Weight (h) | Status | Evidence |
 |---|---:|---|---|
-| 3D1-LL1-shadows: shadows and grounding (F1) | | ready (4e5a3cfe, resync 2) | docs/art/3d-quality/audit/shadows/README.md |
+| 3D1-LL1-shadows: shadows and grounding (F1) | | ready (READY_SHA, resync 3) | docs/art/3d-quality/audit/shadows/README.md |
 | 3D1-LL1-light: three tones, key light | | not started | |
 | 3D1-LL1-life: glow and life | | not started | |
 
 ## Handoff
+
+### The third resync (send-back of 1 December 2026, 17:36Z), point by point
+Ready at **READY_SHA** (full checks below). The branch contains main
+3661f17a (merge a7dc4b4b). Pictures and tables:
+`docs/art/3d-quality/audit/shadows/README.md`, section "Resync 3 (send-back
+of 1 December 2026, 17:36Z)", and `audit/shadows/resync3/`. Every picture
+there is main 3661f17a on the left against round 4 (35b4016b) on the right:
+`heist_play.jpg`, `heist_dusk.jpg`, `heist_close.jpg`, `realm_home.jpg`
+(half size), `home-crop.jpg` (full size) and `ember-19.jpg`.
+
+One change serves all three points. A patch is no longer a fixed navy
+disc. It is the ground under it (its tile's vertex colour times the
+ground's tint, with the meadow's paint and brush), lit in full shade by the
+one toon light (`TOON_FULL_SHADE` in `toon_light.gdshaderinc`). So it lays
+the shade a cast shadow would leave there, in the realm's and the hour's
+own hue, and adds nothing over a real cast shadow.
+
+1. **Emberreach at 19 (tint from the realm's shade).** The patches are
+   maroon there, and the shadows' darkening keeps main's red-brown hue
+   ((104, 42, 25) to (63, 18, 10) where they fall). The darkest shares
+   stay within a few thousandths of main's (R < 30: 0.001 against 0.000).
+   Blind pick: after, slight.
+2. **heist_dusk (lifted toward the dusk tint, softened).** A warm sun
+   counts as low, whatever its height. Under a low sun the shadowed step
+   is lifted 65% of the way back (it was 45%), and the cast take-back eases
+   to an eighth (it was a quarter). Figures take their own shadow softly
+   under such a sun (`creature_look.gdshaderinc`). On the play area the
+   near-black share (L < 20) falls from 0.015 at ae7debc5 to 0.001, and
+   the mean of the darkest pixels goes from (37, 20, 31) to (58, 26, 31),
+   main's warmth. Blind pick: after, slight.
+3. **The home (legible at play size, buildings not dimmed).** The patches
+   lay the meadow's own shade at 0.95 (it was navy at 0.55), with a little
+   occlusion at a footprint's middle. The walls stay at or above main
+   (well 180 against 177, house 7 55 against 52). The patches draw before
+   the lamp's pool, so it keeps its light over them (77 against main's 97:
+   the rest is the house's real cast shadow, for 3D1-LL1-life). Blind
+   picks: the crop **clear**, the full frame **slight**. At full frame the
+   patches are small beside the HUD. A darker patch would have broken
+   "without dimming", so no fifth round was tried. **The verifier's call:**
+   whether the full frame's slight pick is enough.
+
+**Q3:** worst rise +0.023 against main (heist_dusk's guard g0), within
+0.03. The two figures `audit.py` flags are improvements (heist_play c2
+−0.055, g0 −0.058); it flags any change over 0.03 either way.
+
+**Tests** (`client/tests/look_light_shadows_tests.gd`, each failing before
+its fix):
+- `_dusk`: a warm sun is read as low before the shade is softened. The
+  lift is between 0.6 and 0.8. The cast take-back near the horizon is at
+  most 0.15. A figure's own shadow is eased under a low or warm sun.
+- `_patches`: the patches are drawn before the clear ground pieces
+  (render priority below 0). **The "dark" check changed** from "the
+  instance colour's value is under 0.4" to "the patch shader is lit in
+  full shade by the toon light (`TOON_FULL_SHADE`, not unshaded)". A patch's
+  instance colour is now its ground's colour, so its darkness comes from
+  the light, as a cast shadow's does. A fixed dark colour is what the
+  verifier rejected (navy beside Emberreach's maroon). The check is not
+  loosened: it now fails on the old unshaded navy disc.
+- `_patch_colours`: each patch's colour is within 0.06 per channel of the
+  ground under it, on at least 5 patches.
+
+**Rounds and scores** (lines 2 / 3 / 6, 0 to 2 each, this builder's):
+
+| Round | Code | Q3 | 2 | 3 | 6 |
+|---|---|---:|---:|---:|---:|
+| 1 | 139c1f56: patches as the ground in full shade, warm dusk read as low | +0.039 | 1 | 2 | 1 |
+| 2 | 95dedff1: a figure's own shadow eased | +0.043 | 1 | 2 | 1 |
+| 3 | lift 0.65, patches before the lamp's pool, cast at a quarter | +0.038 | 1 | 2 | 1 |
+| 4 | 35b4016b: cast at an eighth | +0.023 | 2 | 2 | 1 |
+
+The blind reviewer (Opus 5.5 at effort high, pairs only, sides shuffled)
+scored the after side 1 / 1 / 1 and main 1 / 0 / 1 (Emberreach 0 / 1 / 1
+both). It noted that the shadows still read dark and smudgy for the bar,
+and that heist_close's house shadow is hard-edged with streaks. That is
+the shadow map's edge: 3D1-LL1-light's key light and its softer filtering
+are the place for it.
+
+**Budget** (round 4, shadow triangles and draw calls): heist_play 62,932
+and 89, heist_close 58,226 and 81, realm_home 7,222 and 93. These are
+unchanged since the first send-back. The verifier noted them as not
+blocking.
+
+**Not done here, as the send-back allowed:** the navy door wall in
+heist_close, the shadow triangles, realm_home's draw calls, and patches
+for the rim's rocks and blossoms.
+
+**Code review, checks:** see the README's resync 3 section and "Full
+checks" below.
 
 ### The second resync (send-back of 1 December 2026, 12:35Z), point by point
 Ready at **4e5a3cfe** (full checks below). The branch contains main
@@ -206,3 +294,13 @@ a622ec09 against round 5 (rounds 6 to 8 change nothing they show).
   but vanished.
 - A low `fade_start`: the far ground's shadows faded before the frame's edge.
 - `shadow_depth` 1.4 with a warm tint: too dark, warm and crisp (the verifier).
+- Resync 3: lifting the shadowed step 0.45 and then 0.6 of the way back at a
+  low sun: the dusk guard's own shade and the box's patch behind him still
+  sank toward the ground's gray (Q3 +0.043, then +0.038 against main).
+- Resync 3: easing only the figure's own shadow (`creature_look.gdshaderinc`)
+  did not move the dusk guard's Q3: the shade that counted was the world's,
+  under his lantern's clear halo (`creature_gear.gd`, not owned); the cast
+  take-back eased to an eighth at a low sun did.
+- Resync 3: a width gate so thin posts (lamps) get no tile patch: trunks
+  (0.18 m) and lamp bases (0.08 to 0.14 m) are too close for a safe cut; the
+  lamp's pool is left to 3D1-LL1-life's glow, which lifts the shade round it.

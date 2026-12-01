@@ -387,3 +387,156 @@ A fifth change, reading the figures' sheen from the sun alone, cost Q3
 - No "SHADER ERROR" in any audit log of rounds 7 and 8, nor in the client tests' log.
 - The full checks (`tools/run_checks.sh`) on the hand-off commit: in
   `docs/progress/LL1.md` and `docs/progress/status/LL1.json`.
+
+## Resync 3 (send-back of 1 December 2026, 17:36Z)
+
+The verifier sent the task back at ae7debc5 on three points (its pictures
+are in `verifier-237/`). Every picture in `resync3/` is main at 3661f17a
+on the left against round 4 of this resync (35b4016b) on the right, from
+`tools/render/audit.py` (rendered at 1080 × 2340, stored at half size) or
+the realm shot `REALMS=emberreach HOURS=19 CELL=540x960`.
+
+| Picture | What it shows |
+|---|---|
+| `resync3/heist_play.jpg`, `heist_close.jpg`, `heist_dusk.jpg` | The audit's heist shots, main and after |
+| `resync3/realm_home.jpg` | The audit's home shot, main and after |
+| `resync3/home-crop.jpg` | The home's middle at full size (crop 150,600 to 950,1150): the patches at play size |
+| `resync3/ember-19.jpg` | Emberreach at 19, main and after |
+
+One change answers all three points: a patch is no longer a fixed navy
+disc (`TINT`, 0.09, 0.07, 0.18 at 0.55) but **the ground under it, lit in
+full shade by the one toon light** (`look_shadow_patches.gd`, its shader
+with `TOON_FULL_SHADE` in `toon_light.gdshaderinc`). Each patch takes its
+tile's top ground colour (vertex colour times the ground's tint) and the
+meadow's paint, brush, `shadow_tint` and `shadow_depth`, so it lays the
+very shade a cast shadow would leave there: Emberreach's maroon, a meadow's
+green-violet, dusk's warm shade, never one navy for every realm. Over a
+real cast shadow it adds nothing. A footprint's patch also takes back a
+little of the fill at its middle (`OCCLUSION`, 0.22), as the ground under
+a building does. The patches draw before the lamp's pool and the figures'
+blobs (`render_priority` -1), so those keep their light over a patch.
+
+### Point 1: Emberreach at 19
+
+Measured as in the first resync (crop 60,230 to 520,520 of the 540 × 960
+render, a 5-pixel median, R = red channel of 255):
+
+| | R < 55 | R < 40 | R < 30 | mean of the pixels under 55 |
+|---|---:|---:|---:|---|
+| main | 0.015 | 0.004 | 0.000 | (44, 11, 5) |
+| after | 0.016 | 0.007 | 0.001 | (41, 9, 3) |
+
+The darkest shares stay within a few thousandths of main's. Where the
+shadows fall, the pixels that darken (by more than 12 of luma) go from
+(104, 42, 25) to (63, 18, 10): the same red-brown hue, a step deeper. They
+are the realm's shade, not a navy or black one. In the blind review below,
+the after side was picked (slight), where at ae7debc5 main was preferred.
+
+### Point 2: heist_dusk's shadows
+
+Two changes ease dusk, both only under a low or warm sun, so noon does not
+move:
+
+- **The shadows soften and lift.** The shadowed step is lifted 65% of the
+  way back to the lit one under a low sun (it was 45%). The cast shadow's
+  take-back eases to an eighth at the horizon (it was a quarter). "Low" now
+  also counts a warm sun (`1 − b/r` from 0.2 to 0.34, as much as 0.7), so a
+  dusk that keeps the sun high still lies as tinted shade.
+- **The figures take their own shadow softly.** A figure now casts a
+  shadow (F1), and at dusk its spikes, ears and lantern speckled its own
+  head down to the ground's gray (`creature_look.gdshaderinc`). Under a low
+  or warm sun the shadow it takes is eased (0.62 to 0.85 at the floor) and
+  its edge widened, as the world's is. A house's shade still darkens it.
+
+Measured on the play area of `heist_dusk.png` (rows 300 to 900, columns 40
+to 500 of a 540 × 1170 copy, a 5-pixel median, L = luma):
+
+| | L < 40 | L < 30 | L < 20 | mean of the pixels under 45 | 5th percentile |
+|---|---:|---:|---:|---|---:|
+| main | 0.003 | 0.001 | 0.000 | (53, 25, 26) | 62 |
+| ae7debc5 (sent back) | 0.034 | 0.025 | 0.015 | (37, 20, 31) | 52 |
+| after | 0.010 | 0.002 | 0.001 | (58, 26, 31) | 57 |
+
+The near-black share falls tenfold, and the darkest pixels are warm again,
+as on main, not navy-black. The shadows still read darker than main's,
+because main had no shadows at dusk.
+
+### Point 3: the home
+
+The patches lay the meadow's own shade at 0.95 at their middle (it was a
+navy at 0.55), so they read at play size as darker green under each house,
+tree and the well, not as a gray veil. They darken only the ground: the
+walls keep main's luma (luma of 255 at the spots `rounds.py` samples on
+`realm_home.png`, each a 9 × 9 mean):
+
+| | lamp pool | well base | house 7 (wall) | open grass | statue |
+|---|---:|---:|---:|---:|---:|
+| main | 97 | 177 | 52 | 112 | 158 |
+| after | 77 | 180 | 55 | 112 | 157 |
+
+The lamp's warm pool is partly restored: at round 1 it stood at 60, under
+the house's thrown shadow. It now draws over the patch (`render_priority`).
+What is left is the house's real cast shadow over the pool. Making the
+lamp's own light show through a cast shadow is lighting, for
+3D1-LL1-life. A width gate that would have kept lamp posts from patching
+was tried and dropped as fragile (tree trunks are 0.18 m, lamp bases 0.08
+to 0.14 m).
+
+### Rounds of resync 3
+
+Scored by this builder on the sheet's lines 2 (three tones), 3 (grounding)
+and 6 (accent), 0 to 2 each, on the home, heist dusk and Emberreach shots.
+"Q3" is the worst rise against main 3661f17a.
+
+| Round | Code | Lamp / well / house 7 | Q3 | What it showed | 2 | 3 | 6 |
+|---|---|---|---:|---|---:|---:|---:|
+| 1 | 139c1f56: patches as the ground in full shade, `OCCLUSION`, denser footprints, a warm sun read as low | 60 / 180 / 55 | +0.039 (heist_dusk g0) | Emberreach's shade maroon, home patches legible; the dusk guard's head speckled by his own shadow; the lamp pool lost | 1 | 2 | 1 |
+| 2 | 95dedff1: the figures take their shadow softly under a low or warm sun | 60 / 180 / 55 | +0.043 | The guard's own speckle gone, yet his Q3 still over: the shade counted is the world's, under his lantern's halo | 1 | 2 | 1 |
+| 3 | lift 0.65, patches before the lamp's pool, the cast at a quarter | 77 / 180 / 55 | +0.038 | The lamp pool back to 77; dusk softer, the guard still over tolerance | 1 | 2 | 1 |
+| 4 | 35b4016b: the cast eased to an eighth at the horizon | 77 / 180 / 55 | +0.023 | Q3 within tolerance; dusk's shadows warm and soft; only improvements flagged | 2 | 2 | 1 |
+
+Line 6 does not move: the accent is the pieces' own colour, which this task
+does not touch. Lift values of 0.45 and 0.6 were also tried and were not
+enough (Q3 +0.043 and +0.038).
+
+**Q3 against main, round 4:** the worst rise is +0.023 (heist_dusk's guard
+g0), within the 0.03 tolerance. `audit.py` flags two figures because it
+flags any change over 0.03 either way, and both are improvements:
+heist_play's carrier c2 (−0.055) and guard g0 (−0.058).
+
+**Budget, round 4** (shadow triangles, draw calls; main in brackets):
+heist_play and heist_dusk 62,932 and 89 (0 and 70), heist_close 58,226 and
+81 (14,082 and 71), realm_home 7,222 and 93 (3,415 and 74), builder 21,140
+and 88. These are unchanged from the first send-back. The verifier noted
+them as not blocking.
+
+### The blind review (round 4)
+
+A reviewer on Opus 5.5 at effort high saw only the six pairs, with sides
+shuffled (`blind_key`: after on the left in pairs 1 to 3, on the right in
+4 to 6), and was told nothing of the task. It picked the after side in
+all six:
+
+| Pair | Shot | Pick | Gain |
+|---|---|---|---|
+| 1 | heist_play | after | slight |
+| 2 | heist_dusk | after | slight |
+| 3 | heist_close | after | slight |
+| 4 | Emberreach at 19 | after | slight |
+| 5 | realm_home, full frame | after | slight |
+| 6 | realm_home, the crop | after | clear |
+
+Its scores on lines 2, 3 and 6 were 1 / 1 / 1 for the after side (0 / 1 / 1
+on Emberreach) and 1 / 0 / 1 for main (0 / 1 / 1 on Emberreach). Its note:
+the shadow side wins on grounding, but the shadows still read dark and
+smudgy, and the house's shadow in heist_close is hard-edged with streaks.
+Softer, coloured shadows would be needed for the bar.
+
+**Not reached:** the verifier asked for a clear pick on both the full home
+picture and the crop. The crop is clear; the full frame is slight. At full
+frame the patches are small beside the HUD and the other islands. A diff
+map shows the change is local to the ground under each piece (the
+island's mean luma 105.4 against main's 103.0). A fifth round to push the
+full frame further would have darkened the patches against point 3's "without
+dimming", so it was not tried. The verifier decides whether the full frame's
+slight pick is enough.
