@@ -5,6 +5,26 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 241**, 1 December 2026, from about 20:40Z (session
+  `session_01SNkKxpiNKG9DvHyT8H3oHU`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). LL1 marked 3D1-LL1-shadows'
+  resync 3 ready at 6da32dc6 (precheck PASS, handoff 745d2529).
+  **Verify / merge:** merge lock on the candidate 7b8a47c9 (main 01fda250
+  + 6da32dc6), its ownership clean but for the granted exceptions; its
+  full checks were started. The verifier (Opus 5.5, effort high) said
+  **SEND BACK** (verdicts.md, 21:05Z): heist_play clear for the candidate,
+  the 17:36Z points 2 (dusk) and 3 (home) met, line 3 at 1.5/2, but two
+  pictures are worse than main: emberreach at 19's vault crop (smudgy
+  dark-red blobs) and verdant at 23 (near-black, hard night shadows); and
+  heist_dusk g0 Q3 is +0.0307 over main. The checks were stopped
+  unfinished (the send-back stands whatever their result); the lock is
+  cleared. The verifier's pictures are in `audit/shadows/verifier-241/`.
+  **Sessions:** LL1 restarted on resync 4
+  (`session_01SNkKxn55AxBt8AYT8op2c2`, Opus high), its prompt "### LL1"
+  with effort high and the send-back's points. Three builders (LL1, GR1,
+  SM1), the cap while the seven-day bar reads `allowed_warning`. GR1
+  waits for LL1's two tasks; SM1 works on 3D3-SM1-stealth.
+
 - **Cycle 240**, 1 December 2026, from about 19:35Z (session
   `session_01SNkKxomBTZ41JYHC8z38Tc`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). DT1 handed off 3D3-DT1-orders
