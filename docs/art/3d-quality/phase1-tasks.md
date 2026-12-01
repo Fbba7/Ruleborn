@@ -204,7 +204,7 @@ The realm is the one `screen_heist` shows ([`baseline.md`](baseline.md)). Task 1
 ## Order
 
 - **At once (running since cycle 223):** 3D1-M1-audit-set, 3D1-WM1-hero-piece, 3D1-LL1-shadows.
-- **At once, on the fourth seat:** 3D1-SC1-screen. Its files touch no other task's.
+- **At once, on the fourth seat:** 3D1-SC1-screen. It shares one file with the hero piece: `client/world/world_view.gd`, where WM1 changes only the lines that build the vault's node. SC1 leaves those lines alone, and whichever of the two merges second brings main in first.
 - **Then:** 3D1-LL1-light. It lifts every later picture.
 - **Shadows and light come first in every cycle.** Six tasks wait on them. The lead reviews and merges them before any other task that is ready.
 - **Then, up to four builders at once:** 3D1-GR1-ground, 3D1-AC1-actors, 3D1-LL1-life; 3D1-WM1-buildings and 3D1-KT1-props after the route decision.
