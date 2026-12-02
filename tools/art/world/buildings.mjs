@@ -47,6 +47,11 @@ export const BUILDINGS = {
     parts: { Body: { cell: 0.01, underside: 0.006, crease: 50 } },
     tris: { full: { Body: 1780 }, mid: { Body: 690 } },
   },
+  guardian_post: {
+    module: './guardian_post.mjs',
+    parts: { Body: { cell: 0.01, underside: 0.006, crease: 50 } },
+    tris: { full: { Body: 1780 }, mid: { Body: 690 } },
+  },
 };
 
 // The files one building writes at one level.

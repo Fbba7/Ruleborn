@@ -32,6 +32,36 @@
       "source": "tools/art/world/garden.mjs",
       "source_sha1": "3764f646c4a17c5cbf6cb3deaa32d640b6a75c12"
     },
+    "guardian_post": {
+      "levels": {
+        "full": {
+          "size": 512,
+          "tris": {
+            "body": 1778
+          },
+          "files": [
+            "guardian_post.glb",
+            "guardian_post_mask.png",
+            "guardian_post_paint.jpg"
+          ],
+          "bytes": 279053
+        },
+        "mid": {
+          "size": 256,
+          "tris": {
+            "body": 690
+          },
+          "files": [
+            "guardian_post_mid.glb",
+            "guardian_post_mid_mask.png",
+            "guardian_post_mid_paint.jpg"
+          ],
+          "bytes": 103292
+        }
+      },
+      "source": "tools/art/world/guardian_post.mjs",
+      "source_sha1": "aad5fa55d37da3ae16ff9f16893e45dde1ffd160"
+    },
     "hearth": {
       "levels": {
         "full": {

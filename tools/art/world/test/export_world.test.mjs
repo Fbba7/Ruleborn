@@ -27,7 +27,7 @@ assert.ok(existsSync(path.join(repo, 'tools/art/node_modules/meshoptimizer')),
 
 // The slice's building kinds that load from sculpted models (card 5,
 // docs/art/3d-quality/phase1-tasks.md).
-const SLICE = ['vault', 'hearth', 'star_well', 'garden', 'storehouse'];
+const SLICE = ['vault', 'hearth', 'star_well', 'garden', 'storehouse', 'guardian_post'];
 
 function exportMid(threads, only = '', out = '') {
   out = out || mkdtempSync(path.join(os.tmpdir(), 'world-export-'));
