@@ -3,9 +3,11 @@ extends RefCounted
 ## The order preview while aiming (3D3-SM1-orders, Q8): the path from
 ## `route()`, the first point a guard would see the crew member from
 ## `foresee()`, how far the chosen gait carries from `noise()`, all read from
-## the extension on a change of crew member or target tile (never per tick), and drawn in the same soft,
-## painted finish as the stealth zones (D27, OV-R10). The preview is honest:
-## the order given after it does what it showed.
+## the extension when the aim's crew member, its tile or the target tile
+## changes (never per tick), and drawn in the same soft, painted finish as the
+## stealth zones (D27, OV-R10). The reading is the one taken when the aim last
+## moved: guards that move since are drawn where they stand, and the verdict
+## stays the dry run's.
 
 ## The tile the probe found seen on the way (guard 0 sees crew 0 at (6, 2)),
 ## and one found safe, from WorldTests.island() 30 ticks after the landing.
@@ -55,8 +57,8 @@ func _screen() -> void:
 		and StealthPreview.foresee_calls - before == 1 and screen.gait_menu != null
 	# The heist runs on under the open menu for 60 ticks (two seconds) on one
 	# tile: the reading stays the one the aim took, with no new dry run (the
-	# card's Cost line), and only the drawing is redone each tick, so the marks
-	# stay under the crew member as it walks.
+	# card's Cost line), and only the drawing is redone each tick, from where
+	# the guards stand now.
 	var world := screen.controller.world
 	var aim_tick := int(p.last.get("at_tick", -1))
 	var calls := StealthPreview.foresee_calls
@@ -67,6 +69,44 @@ func _screen() -> void:
 		and int(p.last.get("at_tick", -1)) == aim_tick and p.drawn_tick == world.tick()
 	var still_got := "%d dry runs in 60 ticks, read at %d, drawn at %d of %d" % [
 		StealthPreview.foresee_calls - calls, int(p.last.get("at_tick", -1)), p.drawn_tick, world.tick()]
+	# The crew member walks on under its last order while the menu stays open:
+	# the order would now start from where it stands, so each tile it crosses
+	# with a path to the target takes one new reading (never one a tick), the
+	# reading starts at its tile,
+	# and the line runs from its feet to the next tile, not back to the old one.
+	world.give(0, HeistController.Kind.MOVE_TO, 2 * 256 + 128, 2 * 256 + 128)
+	calls = StealthPreview.foresee_calls
+	var crossed := 0
+	var due := 0
+	var was := Vector2i((world.crew()[0]["at"] as Vector2).floor())
+	var starts := true
+	for i in 60:
+		screen.controller.advance(1)
+		screen.view._process(1.0 / 30.0)
+		var now := Vector2i((world.crew()[0]["at"] as Vector2).floor())
+		if now != was:
+			crossed += 1
+			was = now
+			# On the target tile itself there is no path, so no dry run.
+			if not (p.last.get("path", []) as Array).is_empty():
+				due += 1
+		var first: Array = p.last.get("path", [])
+		starts = starts and p.last.get("from", Vector2i(-1, -1)) == now \
+			and (first.is_empty() or (Vector2i(first[0]) - now).abs().x <= 1 and (Vector2i(first[0]) - now).abs().y <= 1)
+	var walks: bool = due > 0 and crossed < 60 and StealthPreview.foresee_calls - calls == due and starts
+	var walks_got := "crossed %d tiles (%d with a path), %d dry runs, starts %s" % [
+		crossed, due, StealthPreview.foresee_calls - calls, starts]
+	# The same replay restarted in place (as a universe heist moves to its next
+	# realm): the open preview reads the new heist, not the old one's tiles.
+	world.start("7", 4500, 3, WorldTests.island())
+	screen.controller.land_here()
+	screen.view.show_replay(world)
+	calls = StealthPreview.foresee_calls
+	screen.controller.advance(1)
+	screen.view._process(1.0 / 30.0)
+	var restarted: bool = StealthPreview.foresee_calls - calls == 1 and int(p.last.get("at_tick", -1)) == world.tick()
+	var restarted_got := "%d dry runs, read at %d of %d" % [
+		StealthPreview.foresee_calls - calls, int(p.last.get("at_tick", -1)), world.tick()]
 	# A finger pressed on a gait's button, before it lets go, aims that gait.
 	var run_button: Button = null
 	for b: Button in screen.gait_menu.find_children("*", "Button", true, false):
@@ -92,6 +132,10 @@ func _screen() -> void:
 		"%s %s %s %s" % [aimed, dragged, cleared, p.last.get("tile")])
 	check.call("on the heist screen, the open preview reads foresee() no more over 60 ticks on one tile, and is "
 			+ "drawn again each tick (Q8, the card's Cost line)", still, still_got)
+	check.call("on the heist screen, a crew member walking under the open preview takes one new reading a tile it "
+			+ "crosses, never one a tick, and the line starts at its feet (Q8, the card's Cost line)", walks, walks_got)
+	check.call("on the heist screen, the open preview reads the heist again when its replay restarts in place, as "
+			+ "at a new realm (Q8)", restarted, restarted_got)
 	check.call("on the heist screen, a finger pressed on a gait's button aims that gait, and holding a crew member "
 			+ "aims nothing (Q8)", pressed and crew_menu, "%s %s" % [pressed, crew_menu])
 

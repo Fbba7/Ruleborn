@@ -56,8 +56,8 @@ func _tones() -> void:
 	# The far zone still shows on the cobble path and on lit grass: under the
 	# overlay's own opacity it keeps at least a third, not a faint wash (the
 	# verifier's after_heist_play and after_heist_dusk lost it at 0.27).
-	check.call("the far zone keeps at least a third of the overlay's strength, so it shows on lit ground and "
-			+ "cobbles (Q7)", far * StealthZones.OPACITY >= 0.35 and mid * StealthZones.OPACITY >= 0.45,
+	check.call("the far zone is drawn at 0.35 opacity or more and the mid zone at 0.45 or more, so they show on "
+			+ "lit ground and cobbles (Q7)", far * StealthZones.OPACITY >= 0.35 and mid * StealthZones.OPACITY >= 0.45,
 		"far %.2f mid %.2f" % [far * StealthZones.OPACITY, mid * StealthZones.OPACITY])
 
 

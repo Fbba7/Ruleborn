@@ -16,13 +16,15 @@ extends RefCounted
 ##            its steps reach, a soft field fading with the steps, and a
 ##            ring under each guard that would hear them.
 ##
-## All of it is read from RulebornReplay as the data spec gives it, on a
-## change of crew member or target tile only (spec section 7: `foresee()` is
-## a dry run of up to TICKS ticks); a change of gait reads `noise()` alone.
-## While the heist runs under an open preview, the reading stays the one
-## taken when the aim last moved (the card's Cost line: no dry run per tick);
-## only the marks are drawn again each tick, from the crew member and the
-## guards where they stand now, so the line starts at the crew member's feet.
+## All of it is read from RulebornReplay as the data spec gives it, only
+## when the aimed crew member, the tile it stands on, the target tile or the
+## realm changes (spec section 7: `foresee()` is a dry run of up to TICKS
+## ticks); a change of gait reads `noise()` alone. While the heist runs under
+## an open preview, a crew member walking on takes one new reading a tile it
+## crosses, and one standing takes none (the card's Cost line: no dry run per
+## tick); between readings only the marks are drawn again each tick, from the
+## guards where they stand now. Guards that move since the reading are drawn
+## where they stand, but the verdict stays the dry run's.
 ## Nothing here decides what a guard sees or hears. The dry run walks at the
 ## gait the crew member has now (the spec's foresee() takes no gait), so the
 ## path is called safe only when the chosen gait is that one; at another gait
@@ -117,15 +119,31 @@ func _open(screen: HeistScreen, at: Vector2) -> void:
 
 
 ## Follows the heist under an open preview (from StealthZones.sight, each
-## sync): on a new tick the marks are drawn again where the crew member and
-## the guards stand now. Nothing is read again: `foresee()` runs only when
-## the aim moves to another crew member or tile (the card's Cost line).
+## sync). The order would start from where the crew member stands, so when it
+## has walked onto another tile, or the replay restarted in place (a new
+## realm), the aim is read again: one `foresee()` a tile crossed, never one a
+## tick (the card's Cost line). Otherwise, on a new tick, the marks are only
+## drawn again where the guards stand now.
 static func follow(v: WorldView) -> void:
 	if not v.has_meta("stealth_preview"):
 		return
 	var p: StealthPreview = v.get_meta("stealth_preview")
-	if p.mesh.visible and not p._aim.is_empty() and p.drawn_tick != v.replay.tick():
+	if not p.mesh.visible or p._aim.is_empty() or v.replay == null:
+		return
+	if p._key_of(p._aim[0], p._aim[1]) != p._key or v.replay.tick() < int(p.last.get("at_tick", 0)):
+		p._key = []
+		p.aim(p._aim[0], p._aim[1], p._aim[2])
+	elif p.drawn_tick != v.replay.tick():
 		p._draw()
+
+
+## What a reading depends on: the replay and its realm, the crew member, the
+## tile it stands on and the target tile.
+func _key_of(member: int, tile: Vector2i) -> Array:
+	var replay := view.replay
+	var c := _member(member)
+	var from := Vector2i((c["at"] as Vector2).floor()) if c.has("at") else Vector2i(-1, -1)
+	return [replay.get_instance_id(), replay.realm_code(), replay.size(), member, from, tile]
 
 
 ## Aims crew member `member` at `tile` with gait `gait` (0 walk, 1 crouch,
@@ -135,7 +153,7 @@ func aim(member: int, tile: Vector2i, gait: int) -> void:
 	if replay == null or member < 0:
 		return
 	_aim = [member, tile, gait]
-	var key := [replay.get_instance_id(), member, tile]
+	var key := _key_of(member, tile)
 	if key != _key:
 		_key = key
 		_read(member, tile)
@@ -182,7 +200,10 @@ func _read(member: int, tile: Vector2i) -> void:
 	for t: Vector2i in path:
 		if walls.has(t):
 			crossing.append(t)
-	last = {"member": member, "tile": tile, "at_tick": replay.tick(), "path": path, "crossing": crossing,
+	var from := Vector2i((replay.crew()[member]["at"] as Vector2).floor()) if member < replay.crew().size() \
+		else Vector2i(-1, -1)
+	last = {"member": member, "tile": tile, "from": from, "at_tick": replay.tick(), "path": path,
+		"crossing": crossing,
 		"none": path.is_empty() and not here, "safe": false, "sure": false, "gait": -1}
 	if not on_grid or path.is_empty():
 		return
@@ -219,15 +240,12 @@ func _draw_path(g: Geo, path: Array) -> void:
 	var cols: Array[Color] = []
 	var seen_k := path.find(last.get("seen_at", Vector2i(-9, -9)))
 	var walls: Array = last["crossing"]
-	# The crew member walks on while the aim stays: the line starts at its
-	# feet and leaves out the tiles of the path it has already walked.
-	var from := 0
+	# The line starts at the crew member's feet: the reading is taken again
+	# on each tile it crosses (follow()), so the path starts beside it.
 	if member < crew.size():
-		var at: Vector2 = crew[member]["at"]
-		from = clampi(path.find(Vector2i(at.floor())) + 1, 0, maxi(path.size() - 1, 0))
-		pts.append(_ground(at))
-		cols.append(Palette.ALARM if seen_k >= 0 and seen_k <= from else (CALM if last["sure"] else UNSURE))
-	for k in range(from, path.size()):
+		pts.append(_ground(crew[member]["at"]))
+		cols.append(Palette.ALARM if seen_k == 0 else (CALM if last["sure"] else UNSURE))
+	for k in path.size():
 		var t: Vector2i = path[k]
 		pts.append(_ground(Vector2(t) + Vector2(0.5, 0.5)))
 		if walls.has(t):
