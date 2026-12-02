@@ -44,9 +44,9 @@ void fragment() {
 	// face turned from the eye darkens, a soft painted edge at the
 	// silhouette, light by day and deeper at night.
 	float rim = 1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0);
-	float day_edge = smoothstep(0.35, 0.8, rim);
+	float day_edge = smoothstep(0.25, 0.75, rim);
 	float night_edge = smoothstep(0.15, 0.65, rim);
 	float dark = smoothstep(0.6, 1.0, night);
-	ALBEDO *= 1.0 - mix(0.3 * day_edge, 0.55 * night_edge, dark);
+	ALBEDO *= 1.0 - mix(0.5 * day_edge, 0.65 * night_edge, dark);
 	EMISSION = COLOR.rgb * (1.0 - COLOR.a) * glow_from_alpha * breath * (1.0 + 1.6 * night);
 }

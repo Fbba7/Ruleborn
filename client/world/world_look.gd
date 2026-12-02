@@ -244,8 +244,10 @@ func set_hour(new_hour: int) -> void:
 	for mist: ShaderMaterial in _mists:
 		mist.set_shader_parameter("colour", sky[2].lerp(Color.WHITE, 0.55))
 	var after_dark: float = {"day": 0.0, "dusk": 0.6, "night": 1.0}[key]
+	# Dawn keeps most of dusk's specks: at a quarter its meadows read bare
+	# and muted beside main's in the blind pick.
 	if dawn:
-		after_dark = 0.25
+		after_dark = 0.5
 	for n: ShaderMaterial in _night:
 		n.set_shader_parameter("appear", after_dark)
 	for n: ShaderMaterial in _night_glows:
