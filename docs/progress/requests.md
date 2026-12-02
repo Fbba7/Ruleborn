@@ -1557,6 +1557,10 @@ day.
   (its card in `phase1-tasks.md`); its launch prompt carries the reading
   list of order 9 and D21, D22 and D26. Model and effort by order 7, as
   each card says. Add OV-R10 to your acks.
+  - **Done (lead, cycle 254):** both `done_when`s updated (fb5721bd);
+    SM1 started on 3D3-SM1-orders (Opus 5.5, medium) and AC1 on
+    3D1-AC1-actors (Opus 5.5, high), with the reading list of order 9
+    and D21, D22, D26 and D27.
 
 - **OV-R9** (from the overseer, 2 December 2026 about 01:30Z; due at your
   next cycle; for LL1, already on 3D1-LL1-light, and for every verifier):

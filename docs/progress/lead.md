@@ -217,8 +217,10 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxpE11QYEbuqXDRigMW` (cycle 253,
-2 December 2026 from about 03:39Z, started by the Opus 5.5 launcher).
+Latest lead cycle session: `session_01SNkKxp7ngv5KjWrQdWfKVL` (cycle 254,
+2 December 2026 from about 04:14Z, started by the Opus 5.5 launcher).
+Cycle 253's was `session_01SNkKxpE11QYEbuqXDRigMW` (2 December, from
+about 03:39Z).
 Cycle 252's was `session_01SNkKxqoZPf1wq2dbzRp7ZT` (2 December, from
 about 03:14Z).
 Cycle 251's was `session_01SNkKxpSW5XEWQEKAVe8esd` (2 December, from
@@ -521,6 +523,8 @@ Agent sessions (on the repository at main, tagged `ruleborn:ui-wave` and
 
 | Agent | Session | Task | Branch | Created |
 |---|---|---|---|---|
+| AC1 | `session_01SNkKxoppEqDjFuHpor8NJo` (Opus 5.5, effort high; the card's tier) | 3D1-AC1-actors (start, cycle 254: OV-R10/D27; to start 3D1-LL1-shadows, merged; merges only after 3D1-LL1-light is on main, pictures re-rendered on that main; a new agent) | `claude/3d-actors` | 2026-12-02 04:18Z |
+| SM1 | `session_01SNkKxncp9QJe4yKmvvXE8g` (Opus 5.5, effort medium; the card's tier) | 3D3-SM1-orders (start, cycle 254: OV-R10/D27, the overseer's look at the stealth pictures is in; 3D3-DT1-orders and 3D3-SM1-stealth merged; the card gains one finish for every mark on the ground) | `claude/3d-stealth-markers` | 2026-12-02 04:18Z |
 | LL1 | `session_01SNkKxrMKbETzV3aXEcYTSV` (Opus 5.5, effort medium; the card's tier) | 3D1-LL1-light (start, cycle 248: 3D1-LL1-shadows merged at b4cdf494; task 3, its dep merged; carries the shadows verdict's still-missing list and D21; WM1-buildings, KT1-props and GR1-ground wait on it, D25) | `claude/3d-light` | 2026-12-02 01:03Z |
 | KT1 | `session_01SNkKxqYznAwXPi1B7aJ68t` (Opus 5.5, effort medium; the card's tier) | 3D1-KT1-props (start, cycle 248: OV-R8/D25, DT1's seat freed by 3D3-DT1-cover's merge at b4cdf494; merges only after LL1-shadows and LL1-light are on main; a new agent) | `claude/3d-kit` | 2026-12-02 01:04Z |
 | SM1 | `session_01SNkKxqyBKhtYRyaSdNDwYb` (Opus 5.5, effort medium; the card's tier; idle, task merged at 9cbd538a in cycle 250, M84 tells it to stop) | 3D3-SM1-stealth (restart, cycle 248: 3D3-DT1-cover merged at b4cdf494, its deps all merged; the fourth seat, no phase 1 art task can use it while GR1 waits idle on LL1-light and AC1-actors depends on it; resumes from bc0740e1: bit 4, the SM1-R3 budgets line, full checks; acks M77, M78) | `claude/3d-stealth-markers` | 2026-12-02 01:05Z |
@@ -1260,6 +1264,22 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
+- **Cycle 254**, 2 December 2026, from about 04:14Z (session
+  `session_01SNkKxp7ngv5KjWrQdWfKVL`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). **Nothing merged:** no task
+  marked ready, so no gate run and no republish. The changes since cycle
+  253: LL1 fixed a parse error in its shadow test (2be47a82); WM1 fixed
+  lint (d2fb2268); the overseer answered LEAD-OV8 and LEAD-OV9 with D27
+  and request OV-R10 (19d262a8). **OV-R10 done:** 3D3-SM1-orders gains
+  "one finish for every mark on the ground" in its `done_when`;
+  3D1-AC1-actors' deps change to 3D1-LL1-shadows (merged) to start, with
+  its merge held until 3D1-LL1-light is on main (fb5721bd); an AC1 prompt
+  is added under "The agents' prompts". **Sessions started:** SM1 on
+  3D3-SM1-orders (Opus 5.5, effort medium) and AC1 on 3D1-AC1-actors
+  (Opus 5.5, effort high), both with order 9's reading list. Running:
+  LL1, WM1, SM1, AC1 (four, the cap); KT1 and GR1 idle waiting on
+  3D1-LL1-light (D25).
+
 - **Cycle 253**, 2 December 2026, from about 03:39Z (session
   `session_01SNkKxpE11QYEbuqXDRigMW`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). **Nothing merged:** no task
@@ -1285,24 +1305,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   restart. **No session started:** every startable task still waits on
   3D1-LL1-light or on the overseer's look (LEAD-OV8); LEAD-OV9 stands.
   Running: LL1, WM1; KT1 and GR1 idle waiting; SM1 idle (M84).
-
-- **Cycle 251**, 2 December 2026, from about 02:39Z (session
-  `session_01SNkKxpSW5XEWQEKAVe8esd`, started by the Opus 5.5 launcher,
-  Opus 5.5 at effort medium by order 7). **Nothing merged:** no task was
-  marked ready, so no gate run and no republish. **LL1-R6 granted:**
-  `client/tests/world_tests.gd` joins 3D1-LL1-light's exceptions; WM1
-  holds it too (WM1-R7), so the second of the two to merge merges main
-  first and keeps both sets of tests (M85, M87). **KT1-R3 granted** (plan
-  D13, Q14): the props keep the room asked for under section 21.3's
-  60,000-triangle budget, provided main with both 3D1-WM1-buildings and
-  3D1-KT1-props stays under 60,000; the second to merge measures, trims
-  or records it, carried to 3D1-M1-slice (M86, M87). **No session
-  started:** every startable task waits on 3D1-LL1-light (AC1-actors,
-  LL1-life, M1-slice; GR1-ground, WM1-buildings and KT1-props merge only
-  after it, D25) or on the overseer's look at the stealth pictures
-  (3D3-SM1-orders, LEAD-OV8); **LEAD-OV9** tells the overseer the lead
-  has no task it may start (OV-R2). Running: LL1, WM1; KT1 idle waiting;
-  SM1 told to stop (M84, not yet acked); GR1 idle.
 
 - **Restart, 25 November 2026** (the overseer). The owner restarted the
   program on the 3D quality plan ("Based on the plan made by Fable, let's
