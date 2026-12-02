@@ -9,8 +9,8 @@
   "task_state": "in_progress",
   "claimed_at": "2026-12-02T01:06:59Z",
   "lease_until": "2026-12-02T04:58:55Z",
-  "updated_at": "2026-12-02T02:08:38Z",
-  "expected_next_update_by": "2026-12-02T02:53:38Z",
+  "updated_at": "2026-12-02T02:11:16Z",
+  "expected_next_update_by": "2026-12-02T02:56:16Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "f959feba",
@@ -45,5 +45,5 @@
     }
   ],
   "answers": [],
-  "next_step": "Round 4: every Heart garden now holds a bush in flower (the gold accent), tested. Re-render the audit (round 4b), score it against the owner's calibration, then wait for 3D1-LL1-light on main to merge main in and hand off."
+  "next_step": "Round 4 scored 6/20 on the owner's scale (round4/scores.md). Waiting for 3D1-LL1-light on main to merge main in, re-render, run the checks and hand off; meanwhile try bolder, larger crowns within the triangle room."
 }
