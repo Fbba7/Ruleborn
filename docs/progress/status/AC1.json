@@ -7,14 +7,14 @@
   "agent_state": "active",
   "task_id": "3D1-AC1-actors",
   "task_state": "claimed",
-  "claimed_at": "2026-12-02T04:35:00Z",
-  "lease_until": "2026-12-02T07:35:00Z",
-  "updated_at": "2026-12-02T04:35:00Z",
-  "expected_next_update_by": "2026-12-02T05:20:00Z",
+  "claimed_at": "2026-12-02T04:20:00Z",
+  "lease_until": "2026-12-02T08:30:00Z",
+  "updated_at": "2026-12-02T04:30:00Z",
+  "expected_next_update_by": "2026-12-02T05:15:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": null,
-    "next_step": "set up the container; render the before audit set from main fb5721bd; read the creature and actor code"
+    "next_step": "before set rendered from fb5721bd (crew Q3 12-18%, guards 14-24%); round 1: crew value/accent lift via CreatureModel uniforms (no shader edits: creature*.gdshader* is shared with 3D1-LL1-light)"
   },
   "precheck": null,
   "gate_request": null,
