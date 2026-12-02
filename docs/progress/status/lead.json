@@ -215,5 +215,13 @@
       "SP-bt-06@2026-11-25T00:10:00Z",
       "SP-bt-06@2026-11-25T00:10:00Z+late"
     ]
+  },
+  "merging": {
+    "candidate_sha": "d8e88bedde89476b25e6ea454e9598d33561afc7",
+    "task_ids": [
+      "3D3-SM1-stealth"
+    ],
+    "started_at": "2026-12-02T01:20:00Z",
+    "expires_at": "2026-12-02T02:50:00Z"
   }
 }

@@ -2,8 +2,8 @@
   "_comment": "The live backlog (docs/guides/agent-protocol.md, 'The task format'); the lead writes it on main. Since 25 November 2026 the product tasks are the 3D quality wave (docs/art/3d-quality/plan.md, section 6 'Phases' and section 7 'Tracks'), started by the owner (CLAUDE.md order 1). Models and efforts follow CLAUDE.md order 7: each task names its model and effort; every task is reviewed by a verifier on Opus 5.5 at effort high before it merges. Tasks of the UI wave are kept below as history. Owner tasks (assigned_to 'owner') are never claimed by an agent.",
   "wave": "3D quality wave",
   "phase": 1,
-  "updated_at": "2026-12-01T23:20:00Z",
-  "updated_by": "lead (cycle 246)",
+  "updated_at": "2026-12-02T01:45:00Z",
+  "updated_by": "lead (cycle 250)",
   "stop_at": "2026-12-08T21:00:00Z",
   "lease_hours": 3,
   "status_every_minutes": 45,
@@ -616,6 +616,7 @@
       ],
       "done_when": [
         "the design's colours show as designed (the colour error fixed, with a test); buildings, props and ground are shaded softly, with a lit top, a middle side and a dark side from one key light, and no ink outline; figures keep their outline for now (3D1-AC1-actors decides); each of dawn, noon, dusk and night looks different on sight; at dawn, dusk and night the thrown shadows and patches of every realm take the hour's tint and soften at a low sun, never a near-black hard pool, and a self-shadow never blackens a whole side (D24: emberreach at 19 by the vault and verdant at 23 are named); no realm's picture at any hour is worse than main before the shadow pass, in a blind pick; windows and lamps are lit at dusk and night, with glow drawn by light cards and no full-screen pass; the assembled kit gets darker creases, undersides and wall feet (at most 3 hours); rules 1 to 7.",
+        "D26 (OV-R9, cycle 250, from the card): in gray, every thrown shadow and patch stays at least 60% as bright as the lit ground beside it, tinted to the hour, never near-black, and faces turned from the sun get bounced light, so no side goes black; grass clumps, flowers and petals cast no patch and no shadow, and bushes and hedges throw one soft shadow shaped like the bush, while the big buildings keep theirs",
         "Fourth adjustment (cycle 225, OV-R2): look_paint.gd and look_flora.gd are the ground's (3D1-GR1-ground); if the colour fix needs one before GR1 starts, LL1 asks the lead, who lends it for this task",
         "Kept from the seeded card: The design's colours show as designed (colour error fixed, with a test)",
         "Kept from the seeded card: Key, fill and rim per realm and hour; tone curve with richer darks; lit windows and lamps, warm pools at night (dusk audit picture)",
@@ -626,7 +627,8 @@
         "Done-when from the overseer's card in docs/art/3d-quality/phase1-tasks.md (cycle 224, order 9); where this list and the card differ, the card wins",
         "The lead writes the verifier's result in docs/art/3d-quality/audit/verdicts.md in the cycle of the review, and tells the overseer of hand-offs in docs/progress/requests.md",
         "OV-R5 / D21 (owner's verdict on R2, 1 December 2026): the slice is judged on the whole heist_play picture (at least 16 of 20 with no line at 0, scored blind); this task's lines (three tones, materials, ground) are among the ones the owner named, and a slice that falls short on them sends this layer back",
-        "OV-R7 (cycle 244, D24): carries the shadow pass's low-light points 1 and 2 of the 21:05Z send-back (emberreach at 19 by the vault, verdant at 23) and any other-realm low-light loss recorded at the shadow pass's merge; merges only when no realm at any hour is worse than main before the shadow pass, in a blind pick"
+        "OV-R7 (cycle 244, D24): carries the shadow pass's low-light points 1 and 2 of the 21:05Z send-back (emberreach at 19 by the vault, verdant at 23) and any other-realm low-light loss recorded at the shadow pass's merge; merges only when no realm at any hour is worse than main before the shadow pass, in a blind pick",
+        "D26 (2): the verifier first looks at the calibration pictures in docs/art/3d-quality/reference/README.md before it scores a whole picture; the slice's exit counts the lower of the verifier's and the overseer's whole-picture scores"
       ],
       "gate_items": [],
       "attempts": 0,
@@ -743,7 +745,13 @@
       "prior_sha": null,
       "ready_sha": null,
       "merged_sha": null,
-      "exceptions": [],
+      "exceptions": [
+        "client/world/world_view.gd",
+        "client/world/fx_ground.gd",
+        "client/world/stage_town.gd",
+        "client/tests/world_tests.gd",
+        "client/tests/run.gd"
+      ],
       "updated_at": "2026-12-02T00:40:00Z",
       "updated_by": "lead (cycle 248)"
     },
@@ -793,7 +801,9 @@
       "prior_sha": null,
       "ready_sha": null,
       "merged_sha": null,
-      "exceptions": [],
+      "exceptions": [
+        "client/tests/world_model_tests.gd"
+      ],
       "updated_at": "2026-12-02T00:40:00Z",
       "updated_by": "lead (cycle 248)"
     },
@@ -1871,6 +1881,30 @@
       "text": "From the lead, cycle 249: 3D1-LL1-light holds a one-argument exception on client/world/realm_kit.gd line 425 (the ink outline's `true` dropped from RealmKit.material(\"toon\", true), LL1-R5). LL1-light merges before 3D1-KT1-props (D25); when you merge main, keep that change. No action now. Ack this in your status file.",
       "sent_at": "2026-12-02T01:30:00Z",
       "ack_by": "2026-12-02T04:30:00Z",
+      "acked_at": null
+    },
+    {
+      "id": "M81",
+      "to": "LL1",
+      "text": "From the lead, cycle 250 (OV-R9, D26, the owner's verdict on R3: \"Better, but not enough\", shadows 14 of 20, \"some shadows are too dark ... random shadows ... close to the bushes ... in bushes are weird\"): 3D1-LL1-light's done_when gains, from its card in phase1-tasks.md: in gray, every thrown shadow and patch at least 60% as bright as the lit ground beside it, tinted to the hour, never near-black, with bounced light on faces turned from the sun; grass clumps, flowers and petals cast no patch and no shadow; bushes and hedges throw one soft shadow shaped like the bush; big buildings keep theirs. Measure the 60% in gray in your rounds and record it in the handoff. Read plan.md section 12, D26. Ack this in your status file.",
+      "sent_at": "2026-12-02T01:45:00Z",
+      "ack_by": "2026-12-02T04:45:00Z",
+      "acked_at": null
+    },
+    {
+      "id": "M82",
+      "to": "WM1",
+      "text": "From the lead, cycle 250: WM1-R5 (world_view.gd, about 4 lines in _build_statics), WM1-R6 (fx_ground.gd, a few lines in pieces()), WM1-R7 (world_tests.gd and run.gd, one line each, only if used) and WM1-R8 (stage_town.gd, a few lines in the building loop) are granted: all five paths are in 3D1-WM1-buildings' exceptions. stage_town.gd and world_view.gd also carry 3D1-LL1-light's and 3D3-SM1-stealth's small changes, which merge first: merge main before you hand off and keep theirs. fx_ground.gd: keep your change to the pieces() loop only (3D1-LL1-life will hold fx_*.gd later). Ack this in your status file.",
+      "sent_at": "2026-12-02T01:45:00Z",
+      "ack_by": "2026-12-02T04:45:00Z",
+      "acked_at": null
+    },
+    {
+      "id": "M83",
+      "to": "KT1",
+      "text": "From the lead, cycle 250: KT1-R1 granted: client/tests/world_model_tests.gd is in 3D1-KT1-props' exceptions for one line hooking KitPropsTests.new(check).run() (3D1-GR1-ground also holds a line there; merge main first and keep both). KT1-R2: your default stands, a small inked footing stays in the hero layer on TREE and BOULDER tiles so KitTests passes unchanged; KitTests is not loosened. Ack this in your status file.",
+      "sent_at": "2026-12-02T01:45:00Z",
+      "ack_by": "2026-12-02T04:45:00Z",
       "acked_at": null
     }
   ],
