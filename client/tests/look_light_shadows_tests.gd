@@ -800,8 +800,8 @@ func _follow() -> void:
 	view.show_replay(StageRealm.replay_of(StageRealm.without_buildings(_island(bytes))))
 	var town := StageTown.new(view)
 	var colours := RealmPalette.of(view.realm_type)
-	check.call("the town's houses draw soft, with no ink outline (3D1-LL1-light)",
-		town.houses.material_override != null and town.houses.material_override.next_pass == null,
+	check.call("the town's houses keep their ink outline until replaced (D28)",
+		town.houses.material_override != null and town.houses.material_override.next_pass != null,
 		"%s" % [str(town.houses.material_override.next_pass) if town.houses.material_override != null else "none"])
 	await _settle()
 	var bare := _patch_count(view)
