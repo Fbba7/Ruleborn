@@ -217,8 +217,10 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxpzZtdVHZBHPBo7eWf` (cycle 259,
-2 December 2026 from about 06:40Z, started by the Opus 5.5 launcher).
+Latest lead cycle session: `session_01SNkKxqyviyCmBPyKeYpaGA` (cycle 260,
+2 December 2026 from about 07:14Z, started by the Opus 5.5 launcher).
+Cycle 259's was `session_01SNkKxpzZtdVHZBHPBo7eWf` (2 December, from
+about 06:40Z).
 Cycle 258's was `session_01SNkKxni3fmAuppsmoaQTXc` (2 December, from
 about 06:14Z).
 Cycle 256's was `session_01SNkKxnwL7c4CYqiJXgv6gG` (2 December, from
@@ -532,7 +534,8 @@ Agent sessions (on the repository at main, tagged `ruleborn:ui-wave` and
 | Agent | Session | Task | Branch | Created |
 |---|---|---|---|---|
 | AC1 | `session_01SNkKxoppEqDjFuHpor8NJo` (Opus 5.5, effort high; the card's tier) | 3D1-AC1-actors (start, cycle 254: OV-R10/D27; to start 3D1-LL1-shadows, merged; merges only after 3D1-LL1-light is on main, pictures re-rendered on that main; a new agent) | `claude/3d-actors` | 2026-12-02 04:18Z |
-| SM1 | `session_01SNkKxncp9QJe4yKmvvXE8g` (Opus 5.5, effort medium; the card's tier) | 3D3-SM1-orders (start, cycle 254: OV-R10/D27, the overseer's look at the stealth pictures is in; 3D3-DT1-orders and 3D3-SM1-stealth merged; the card gains one finish for every mark on the ground) | `claude/3d-stealth-markers` | 2026-12-02 04:18Z |
+| SM1 | `session_01SNkKxqvfWhTRjikpMptN7n` (Opus 5.5, effort high; order 7, a send-back) | 3D3-SM1-orders (restart, cycle 260: the verifier sent it back at 1c64928f, candidate 817fea9d, on the card's Cost line: `StealthPreview.follow()` re-aims each heist tick, so `foresee()` runs 30 times a second on one tile; resumes from 1a9d6821; M100) | `claude/3d-stealth-markers` | 2026-12-02 07:25Z |
+| SM1 | `session_01SNkKxncp9QJe4yKmvvXE8g` (Opus 5.5, effort medium; the card's tier; idle, replaced in cycle 260) | 3D3-SM1-orders (start, cycle 254: OV-R10/D27, the overseer's look at the stealth pictures is in; 3D3-DT1-orders and 3D3-SM1-stealth merged; the card gains one finish for every mark on the ground) | `claude/3d-stealth-markers` | 2026-12-02 04:18Z |
 | LL1 | `session_01SNkKxoyHEGc47HZxpDbgGA` (Opus 5.5, effort medium; the card's tier) | 3D1-LL1-light (restart, cycle 258: the handoff at 52dfc6f0 had no ink; by D28/OV-R11 the kit keeps its ink, so LL1 applies its swap c770d21d and world_tests' material check, re-runs the checks and hands off again, M94; the old session idle and replaced) | `claude/3d-light` | 2026-12-02 06:19Z |
 | LL1 | `session_01SNkKxrMKbETzV3aXEcYTSV` (Opus 5.5, effort medium; the card's tier; idle, replaced in cycle 258) | 3D1-LL1-light (start, cycle 248: 3D1-LL1-shadows merged at b4cdf494; task 3, its dep merged; carries the shadows verdict's still-missing list and D21; WM1-buildings, KT1-props and GR1-ground wait on it, D25) | `claude/3d-light` | 2026-12-02 01:03Z |
 | KT1 | `session_01SNkKxqYznAwXPi1B7aJ68t` (Opus 5.5, effort medium; the card's tier) | 3D1-KT1-props (start, cycle 248: OV-R8/D25, DT1's seat freed by 3D3-DT1-cover's merge at b4cdf494; merges only after LL1-shadows and LL1-light are on main; a new agent) | `claude/3d-kit` | 2026-12-02 01:04Z |
@@ -1273,6 +1276,26 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
+- **Cycle 260**, 2 December 2026, from about 07:14Z (session
+  `session_01SNkKxqyviyCmBPyKeYpaGA`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). **Nothing merged:** SM1 marked
+  3D3-SM1-orders ready at 1c64928f; the candidate 817fea9d (main plus the
+  branch) went to its full checks and to a verifier on Opus 5.5 at
+  effort high, which **sent it back** on one must-fix, the card's Cost
+  line: `StealthPreview.follow()` re-aims on every heist tick, so
+  `foresee()` runs 30 times a second on the same tile while the gait
+  menu is open. Blind: heist_close, zones_flat and zones_hide clear;
+  heist_play, heist_world and heist_dusk slight; none worse; line 9
+  8/20 (verdicts.md). No republish; the merge lock is cleared.
+  **Restarted:** SM1 on 3D3-SM1-orders
+  (`session_01SNkKxqvfWhTRjikpMptN7n`, Opus 5.5 at effort high by order
+  7, a send-back; M100). **To the overseer:** WM1-R11 as LEAD-OV12 (D28's
+  1.5x screen area against Q4 and the 3.0 m width test; round 14 1.50x
+  the hearth, 2.00x the garden, 1.29x the storehouse); WM1's default
+  applies meanwhile (M99). LEAD-OV11 is still unanswered; AC1's default
+  applies. Four running (LL1, WM1, SM1, AC1), the cap; KT1 and GR1 idle
+  by design until 3D1-LL1-light merges (D25).
+
 - **Cycle 259**, 2 December 2026, from about 06:40Z (session
   `session_01SNkKxpzZtdVHZBHPBo7eWf`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). **Nothing merged:** no task
@@ -1309,21 +1332,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   (Q3's under 5% near the ground's gray against the outline's fade); the
   default applies meanwhile. Four running (LL1, WM1, SM1, AC1), the cap;
   KT1 and GR1 idle by design until 3D1-LL1-light merges (D25).
-
-- **Cycle 257**, 2 December 2026, from about 05:39Z (session
-  `session_01SNkKxpkwEE8rdcF766Gmswx`, started by the Opus 5.5 launcher,
-  Opus 5.5 at effort medium by order 7). **Nothing merged:** no task
-  marked ready, so no gate run and no republish. The changes since cycle
-  256: LL1 fixed its code review's findings (every island on a look
-  follows the hour, da56c32e) and lint (52dfc6f0), next its full checks
-  and ready; WM1 tried and rejected vault rounds 11 to 13 and updated its
-  handoff (fe625c01); AC1 started actor round 2 and asked AC1-R5 (the
-  scarves' three draw calls, b823a953). **Granted:** AC1-R5 way (a),
-  `creature_tests.gd` lines 113-116 so the guard's sash and lantern are
-  one mesh (M93). The overseer has not yet answered LEAD-OV10; the
-  defaults apply. **No session started:** four running (LL1, WM1, SM1,
-  AC1), the cap; KT1 and GR1 idle by design until 3D1-LL1-light merges
-  (D25).
 
 - **Restart, 25 November 2026** (the overseer). The owner restarted the
   program on the 3D quality plan ("Based on the plan made by Fable, let's

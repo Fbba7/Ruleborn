@@ -22,7 +22,7 @@ The scoring sheet and the ratings are in [`reference/README.md`](../reference/RE
 
 ## Entries
 
-### 3D3-SM1-orders, 2026-12-02 08:00Z: sent back
+### 3D3-SM1-orders, 2026-12-02 07:25Z: sent back
 
 - **Main picture:** before `docs/art/3d-quality/audit/3D3-SM1-orders/before_heist_play.jpg`, after `after_heist_play.jpg` (branch `claude/3d-stealth-markers` at 1c64928f, candidate 817fea9d); also heist_close, heist_world, heist_dusk, zones_flat, zones_hide, order_safe, order_seen and order_loud (each with its `_menu` version), drag_target.mp4 and text_200_high_contrast.jpg.
 - **Blind comparison:** six pairs, shuffled and rated before the key was opened. heist_close, zones_flat and zones_hide clear; heist_play, heist_world and heist_dusk slight (the change covers 0.4 to 3.2% of the wide shots' pixels). No picture worse. Q8's own gain shows in the order pictures, which have no before: a calm pale path, a red seen point tied to its guard, a loud red and amber reach.

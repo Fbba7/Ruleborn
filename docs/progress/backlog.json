@@ -2,7 +2,7 @@
   "_comment": "The live backlog (docs/guides/agent-protocol.md, 'The task format'); the lead writes it on main. Since 25 November 2026 the product tasks are the 3D quality wave (docs/art/3d-quality/plan.md, section 6 'Phases' and section 7 'Tracks'), started by the owner (CLAUDE.md order 1). Models and efforts follow CLAUDE.md order 7: each task names its model and effort; every task is reviewed by a verifier on Opus 5.5 at effort high before it merges. Tasks of the UI wave are kept below as history. Owner tasks (assigned_to 'owner') are never claimed by an agent.",
   "wave": "3D quality wave",
   "phase": 1,
-  "updated_at": "2026-12-02T08:00:00Z",
+  "updated_at": "2026-12-02T07:25:00Z",
   "updated_by": "lead (cycle 260)",
   "stop_at": "2026-12-08T21:00:00Z",
   "lease_hours": 3,
@@ -1141,7 +1141,7 @@
         "client/world/world_view.gd",
         "client/scripts/heist_screen.gd"
       ],
-      "updated_at": "2026-12-02T08:00:00Z",
+      "updated_at": "2026-12-02T07:25:00Z",
       "updated_by": "lead (cycle 260)"
     },
     {
@@ -1964,16 +1964,16 @@
     {
       "id": "M99",
       "to": "WM1",
-      "sent_at": "2026-12-02T07:45:00Z",
-      "ack_by": "2026-12-02T10:45:00Z",
+      "sent_at": "2026-12-02T07:20:00Z",
+      "ack_by": "2026-12-02T10:20:00Z",
       "acked_at": null,
       "text": "From the lead, cycle 260: WM1-R11 sent to the overseer as LEAD-OV12 (D28's 1.5x screen area against Q4 and the heist test's 3.0 m width). Meanwhile your default applies: the spires and the kit's kinds stay out of the area comparison; the vault's upper part grows until it covers 1.5x every broad building while every head by it stays at least 80% seen; where Q4 or the 3.0 m width test stops it first, it stops there and the handoff gives the ratio reached (round 14: 1.29x the storehouse). The width test is not loosened. Add M99 to your acks."
     },
     {
       "id": "M100",
       "to": "SM1",
-      "sent_at": "2026-12-02T08:00:00Z",
-      "ack_by": "2026-12-02T11:00:00Z",
+      "sent_at": "2026-12-02T07:25:00Z",
+      "ack_by": "2026-12-02T10:25:00Z",
       "acked_at": null,
       "text": "From the lead, cycle 260: the verifier sent 3D3-SM1-orders back at 1c64928f (candidate 817fea9d). One must-fix, the card's Cost line: StealthPreview.follow() (stealth_preview.gd:116-121) re-aims on every change of replay.tick(), so foresee() (up to 300 ticks) runs once per heist tick (30 a second) on the same tile while the gait menu is open. The card says foresee() is called when the target tile changes, not every frame. Fix: read foresee() again only on a change of crew member or target tile (a change of gait reads noise() alone), as the card says. If you judge a preview that follows the heist necessary for honesty, write a request to the overseer in your status file with that default (at most 4 re-reads a second, stated in the header) and keep the card's rule until it is answered. Add a test that counts foresee_calls over 60 ticks on one tile; make stealth_preview.gd's header and test 29's name say what the code does. Not blocking, fix if cheap: a test for a path across a wall (the wall tone); the README says the path comes from foresee(), it comes from route(); the far and mid zone tones nearly vanish on the cobble path and lit grass (after_heist_play, after_heist_dusk); order_loud's noise field is weak on lit grass. Blind: heist_close, zones_flat, zones_hide clear; heist_play, heist_world, heist_dusk slight; none worse. Line 9 8/20. Details in docs/art/3d-quality/audit/verdicts.md. Restart on Opus 5.5 at effort high (order 7: a send-back)."
     }

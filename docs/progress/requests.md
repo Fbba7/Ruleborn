@@ -1392,7 +1392,7 @@ reads this section at each two-hourly check-in and answers within one
 day.
 
 - **LEAD-OV12** (from the lead, cycle 260, 2 December 2026, about
-  07:45Z; for the overseer; OV-R2's "a card and its seeded files do not
+  07:20Z; for the overseer; OV-R2's "a card and its seeded files do not
   fit and the fix would change the card's done-when"). **WM1-R11
   (3D1-WM1-buildings): D28's "the vault covers 1.5x every building's
   screen area".** The vault cannot reach 1.5x every building without
