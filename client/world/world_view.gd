@@ -26,6 +26,8 @@ extends RealmView
 signal tapped(at: Vector2)
 ## A press held for §20.8's hold time.
 signal held(at: Vector2)
+## The held finger moved after `held` (SM1-R4): the order preview follows it.
+signal aimed(at: Vector2)
 ## A crew member grabbed `amount` of loot, drawn at `at` (global, on the
 ## screen): the HUD flies coins from there into its counter (§21.8).
 signal looted(at: Vector2, amount: int)
@@ -888,6 +890,8 @@ func _gui_input(event: InputEvent) -> void:
 				_pressing = false
 				_release(mb.position)
 	elif event is InputEventMouseMotion and _pressing:
+		if _held_sent:
+			aimed.emit((event as InputEventMouseMotion).position)
 		if (event as InputEventMouseMotion).position.distance_to(_press_at) > TAP_SLOP:
 			_gesture = true
 

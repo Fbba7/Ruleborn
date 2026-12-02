@@ -25,10 +25,43 @@ func _init(t: SceneTree, c: Callable) -> void:
 
 
 func run() -> void:
+	await _screen()
 	await _preview()
 	await _budget()
 	_soft_zones_and_shapes()
 	_eyes()
+
+
+## On the heist screen: holding the ground aims the chosen crew member there
+## and the preview shows at once; dragging the held finger moves the aim (one
+## dry run a tile, the menu rebuilt there); the menu gone, the preview goes
+## (request SM1-R4).
+func _screen() -> void:
+	var maker := WorldView.figure_maker
+	App.services.store.dispatch(&"heist_started", {})
+	var screen: HeistScreen = load("res://scenes/heist_screen.tscn").instantiate()
+	tree.root.add_child(screen)
+	await tree.process_frame
+	screen.set_process(false)
+	screen.controller.land_here()
+	screen.view.show_replay(screen.controller.world)
+	var p := StealthPreview.of(screen.view)
+	screen.view.held.emit(screen.view.screen_at(Vector2i(6, 6)))
+	var aimed: bool = p.mesh.visible and p.last.get("tile", Vector2i(-1, -1)) == Vector2i(6, 6)
+	var before := StealthPreview.foresee_calls
+	screen.view.aimed.emit(screen.view.screen_at(Vector2i(6, 6)))
+	screen.view.aimed.emit(screen.view.screen_at(Vector2i(7, 6)))
+	var dragged: bool = p.last.get("tile", Vector2i(-1, -1)) == Vector2i(7, 6) \
+		and StealthPreview.foresee_calls - before <= 1 and screen.gait_menu != null
+	screen.close_gait_menu()
+	await tree.process_frame
+	var cleared := not p.mesh.visible
+	screen.queue_free()
+	await tree.process_frame
+	WorldView.figure_maker = maker
+	check.call("on the heist screen, holding the ground shows the order preview, dragging the held finger moves it "
+			+ "a tile at a time, and closing the menu clears it (Q8, SM1-R4)", aimed and dragged and cleared,
+		"%s %s %s %s" % [aimed, dragged, cleared, p.last.get("tile")])
 
 
 ## A replay with crew 0 landed and 30 ticks on, as the probe ran it.

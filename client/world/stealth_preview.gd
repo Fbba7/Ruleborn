@@ -51,6 +51,7 @@ var mesh: MeshInstance3D
 var last := {}
 
 var _key := []
+var _menu_tile := Vector2i(-1, -1)
 
 
 ## The view's preview, made on first use and kept on the view.
@@ -67,6 +68,36 @@ static func of(v: WorldView) -> StealthPreview:
 	v.world.add_child(p.mesh)
 	v.set_meta("stealth_preview", p)
 	return p
+
+
+## Wires the preview into the heist screen (request SM1-R4): a held press
+## opens the screen's gait menu and aims the chosen crew member at the held
+## tile, at its gait; the held finger dragged onto another tile moves the menu
+## and the aim with it; the menu gone, the preview goes. A held crew member's
+## own menu (Stop, Drop) aims nothing.
+static func hook(screen: HeistScreen) -> void:
+	var p := of(screen.view)
+	screen.view.held.connect(func(at: Vector2) -> void: p._open(screen, at))
+	screen.view.aimed.connect(func(at: Vector2) -> void:
+		if screen.gait_menu != null and screen.view.tile_at(at) != p._menu_tile:
+			p._open(screen, at))
+
+
+func _open(screen: HeistScreen, at: Vector2) -> void:
+	screen.open_gait_menu(at)
+	var menu := screen.gait_menu
+	if menu == null:
+		clear()
+		return
+	_menu_tile = view.tile_at(at)
+	menu.tree_exiting.connect(func() -> void:
+		if screen.gait_menu == null or screen.gait_menu == menu:
+			clear())
+	if menu.find_children("*", "Button", true, false).size() != HeistController.GAITS.size():
+		clear()
+		return
+	var member := screen.controller.selected
+	aim(member, _menu_tile, HeistController.GAITS.find(str(_member(member).get("gait", ""))))
 
 
 ## Aims crew member `member` at `tile` with gait `gait` (0 walk, 1 crouch,
@@ -98,6 +129,7 @@ func aim(member: int, tile: Vector2i, gait: int) -> void:
 func clear() -> void:
 	mesh.visible = false
 	_key = []
+	_menu_tile = Vector2i(-1, -1)
 
 
 func _member(member: int) -> Dictionary:

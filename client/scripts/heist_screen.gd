@@ -559,7 +559,7 @@ func _build() -> void:
 	view = WorldView.new()
 	view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	view.tapped.connect(_tap_world)
-	view.held.connect(open_gait_menu)
+	StealthPreview.hook(self)
 	add_child(view)
 	var columns := FxSkin.frame(self)
 	HeistHud.layer(columns)  # The HUD over the world's markers (AD-R55).
