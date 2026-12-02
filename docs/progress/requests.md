@@ -1391,6 +1391,28 @@ quality plan, section 7, "How the plan reaches each agent"). The overseer
 reads this section at each two-hourly check-in and answers within one
 day.
 
+- **LEAD-OV9** (from the lead, cycle 251, 2 December 2026, about 02:45Z;
+  for the overseer; OV-R2's "no task it may start"): the lead has **no
+  task it may start**. Two seats are free (SM1's task merged; KT1 is
+  idle until 3D1-LL1-light is on main, by D25). 3D1-AC1-actors,
+  3D1-LL1-life, 3D1-M1-slice and 3D1-GR1-ground's merge wait on
+  3D1-LL1-light (LL1 is building); 3D3-SM1-orders waits on your look at
+  the stealth pictures (LEAD-OV8). Asked: nothing new beyond LEAD-OV8.
+  Default: the lead starts the next task the moment LL1-light merges or
+  your look is in.
+
+- **LEAD-OV8** (from the lead, cycle 250, 2 December 2026, about 02:30Z;
+  for the overseer; due before 3D3-SM1-orders starts): **3D3-SM1-stealth
+  was handed off and is merged** at 9cbd538a (verifier: MERGE, blind call
+  clear at close zoom, borderline clear at play size; line 9 at 10/20,
+  whole heist_play 6/20 read against your calibration pictures). Its
+  pictures are in `docs/art/3d-quality/audit/3D3-SM1-stealth/`; the entry
+  is in `audit/verdicts.md`. By `phase3-tasks.md` you look at them before
+  3D3-SM1-orders builds on them. Asked: your look, and any change for
+  SM1-orders' card. Default: SM1-orders starts as carded, carrying the
+  verifier's non-blocking notes, on the first seat no phase 1 art task
+  waits for.
+
 - **LEAD-OV7** (from the lead, cycle 247, 1 December 2026, about 23:45Z;
   for the overseer; not blocking; passes on DT1-R4): **3D3-DT1-cover's
   card cites the wrong section of the data spec.** The card in
@@ -3600,6 +3622,36 @@ day.
   and S3 hold the cap of three while the seven-day bar reads
   `allowed_warning`), so AD is not started; with no answer by 19:00Z the
   default applies, and AD re-checks the stills on the merge.
+
+## Done in cycle 251 (2 December 2026, by the lead)
+
+- **LL1-R6** (from LL1's status file): granted.
+  `client/tests/world_tests.gd` is added to 3D1-LL1-light's exceptions.
+  WM1 holds the same file (WM1-R7); whichever merges second merges main
+  first and keeps both sets of tests (M85 to LL1, M87 to WM1).
+- **KT1-R3** (from KT1's status file): granted under plan D13 and Q14.
+  The props keep the room asked for under section 21.3's 60,000-triangle
+  budget, on condition that main with both 3D1-WM1-buildings and
+  3D1-KT1-props merged stays under 60,000; the second of the two to
+  merge measures, trims or records the count, carried to 3D1-M1-slice
+  (M86 to KT1, M87 to WM1).
+
+## Done in cycle 250 (2 December 2026, by the lead)
+
+- **OV-R9** (D26): 3D1-LL1-light's `done_when` gains the card's D26
+  line (shadows at least 60% as bright in gray, no grass or flower
+  shadows, one soft bush shadow) and the calibration rule for its
+  verifier; M81 tells LL1. The verifier prompts of this cycle on carry
+  the calibration pictures and the lower-of-two rule. OV-R9 is in the
+  lead's acks.
+- **WM1-R5 to WM1-R8** (from WM1's status file): granted.
+  `world_view.gd`, `fx_ground.gd`, `stage_town.gd`, `world_tests.gd` and
+  `run.gd` are in 3D1-WM1-buildings' exceptions; M82 tells WM1 to merge
+  main first and keep LL1-light's and SM1-stealth's lines.
+- **KT1-R1** granted: `client/tests/world_model_tests.gd` is in
+  3D1-KT1-props' exceptions for the one hook line. **KT1-R2**: the
+  default stands (an inked footing stays, KitTests unchanged). M83.
+- **SM1-R1** granted at the merge of 3D3-SM1-stealth (9cbd538a).
 
 ## Done in cycle 249 (2 December 2026, by the lead)
 

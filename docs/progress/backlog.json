@@ -2,8 +2,8 @@
   "_comment": "The live backlog (docs/guides/agent-protocol.md, 'The task format'); the lead writes it on main. Since 25 November 2026 the product tasks are the 3D quality wave (docs/art/3d-quality/plan.md, section 6 'Phases' and section 7 'Tracks'), started by the owner (CLAUDE.md order 1). Models and efforts follow CLAUDE.md order 7: each task names its model and effort; every task is reviewed by a verifier on Opus 5.5 at effort high before it merges. Tasks of the UI wave are kept below as history. Owner tasks (assigned_to 'owner') are never claimed by an agent.",
   "wave": "3D quality wave",
   "phase": 1,
-  "updated_at": "2026-12-01T23:20:00Z",
-  "updated_by": "lead (cycle 246)",
+  "updated_at": "2026-12-02T02:30:00Z",
+  "updated_by": "lead (cycle 250)",
   "stop_at": "2026-12-08T21:00:00Z",
   "lease_hours": 3,
   "status_every_minutes": 45,
@@ -616,6 +616,7 @@
       ],
       "done_when": [
         "the design's colours show as designed (the colour error fixed, with a test); buildings, props and ground are shaded softly, with a lit top, a middle side and a dark side from one key light, and no ink outline; figures keep their outline for now (3D1-AC1-actors decides); each of dawn, noon, dusk and night looks different on sight; at dawn, dusk and night the thrown shadows and patches of every realm take the hour's tint and soften at a low sun, never a near-black hard pool, and a self-shadow never blackens a whole side (D24: emberreach at 19 by the vault and verdant at 23 are named); no realm's picture at any hour is worse than main before the shadow pass, in a blind pick; windows and lamps are lit at dusk and night, with glow drawn by light cards and no full-screen pass; the assembled kit gets darker creases, undersides and wall feet (at most 3 hours); rules 1 to 7.",
+        "D26 (OV-R9, cycle 250, from the card): in gray, every thrown shadow and patch stays at least 60% as bright as the lit ground beside it, tinted to the hour, never near-black, and faces turned from the sun get bounced light, so no side goes black; grass clumps, flowers and petals cast no patch and no shadow, and bushes and hedges throw one soft shadow shaped like the bush, while the big buildings keep theirs",
         "Fourth adjustment (cycle 225, OV-R2): look_paint.gd and look_flora.gd are the ground's (3D1-GR1-ground); if the colour fix needs one before GR1 starts, LL1 asks the lead, who lends it for this task",
         "Kept from the seeded card: The design's colours show as designed (colour error fixed, with a test)",
         "Kept from the seeded card: Key, fill and rim per realm and hour; tone curve with richer darks; lit windows and lamps, warm pools at night (dusk audit picture)",
@@ -626,7 +627,8 @@
         "Done-when from the overseer's card in docs/art/3d-quality/phase1-tasks.md (cycle 224, order 9); where this list and the card differ, the card wins",
         "The lead writes the verifier's result in docs/art/3d-quality/audit/verdicts.md in the cycle of the review, and tells the overseer of hand-offs in docs/progress/requests.md",
         "OV-R5 / D21 (owner's verdict on R2, 1 December 2026): the slice is judged on the whole heist_play picture (at least 16 of 20 with no line at 0, scored blind); this task's lines (three tones, materials, ground) are among the ones the owner named, and a slice that falls short on them sends this layer back",
-        "OV-R7 (cycle 244, D24): carries the shadow pass's low-light points 1 and 2 of the 21:05Z send-back (emberreach at 19 by the vault, verdant at 23) and any other-realm low-light loss recorded at the shadow pass's merge; merges only when no realm at any hour is worse than main before the shadow pass, in a blind pick"
+        "OV-R7 (cycle 244, D24): carries the shadow pass's low-light points 1 and 2 of the 21:05Z send-back (emberreach at 19 by the vault, verdant at 23) and any other-realm low-light loss recorded at the shadow pass's merge; merges only when no realm at any hour is worse than main before the shadow pass, in a blind pick",
+        "D26 (2): the verifier first looks at the calibration pictures in docs/art/3d-quality/reference/README.md before it scores a whole picture; the slice's exit counts the lower of the verifier's and the overseer's whole-picture scores"
       ],
       "gate_items": [],
       "attempts": 0,
@@ -642,10 +644,11 @@
       "exceptions": [
         "client/world/world_view.gd",
         "client/world/realm_kit.gd",
-        "client/world/stage_town.gd"
+        "client/world/stage_town.gd",
+        "client/tests/world_tests.gd"
       ],
-      "updated_at": "2026-12-01T22:20:00Z",
-      "updated_by": "lead (cycle 244)"
+      "updated_at": "2026-12-02T02:45:00Z",
+      "updated_by": "lead (cycle 251)"
     },
     {
       "id": "3D1-GR1-ground",
@@ -743,7 +746,13 @@
       "prior_sha": null,
       "ready_sha": null,
       "merged_sha": null,
-      "exceptions": [],
+      "exceptions": [
+        "client/world/world_view.gd",
+        "client/world/fx_ground.gd",
+        "client/world/stage_town.gd",
+        "client/tests/world_tests.gd",
+        "client/tests/run.gd"
+      ],
       "updated_at": "2026-12-02T00:40:00Z",
       "updated_by": "lead (cycle 248)"
     },
@@ -793,7 +802,9 @@
       "prior_sha": null,
       "ready_sha": null,
       "merged_sha": null,
-      "exceptions": [],
+      "exceptions": [
+        "client/tests/world_model_tests.gd"
+      ],
       "updated_at": "2026-12-02T00:40:00Z",
       "updated_by": "lead (cycle 248)"
     },
@@ -992,48 +1003,6 @@
       "updated_by": "lead"
     },
     {
-      "id": "3D3-DT1-sight",
-      "title": "Sight data: zones(), cover() and heard, from the frozen data spec",
-      "phase": 3,
-      "role": "DT1",
-      "model": "Opus 5.5",
-      "effort": "high",
-      "assigned_to": "DT1",
-      "files": [
-        "sim/src/lib.rs",
-        "sim/src/guard.rs",
-        "sim/src/tests.rs",
-        "client/ext/src/lib.rs",
-        "client/ext/src/tests.rs",
-        "docs/art/3d-quality/data-spec.md"
-      ],
-      "deps": [
-        "3D1-SC1-screen"
-      ],
-      "done_when": [
-        "zones(index), cover() and the heard key of guards() exist as data-spec.md sections 5 and 6 describe them; the zone tests are one private helper that noticed() and sight_zones both call; a sim test shows that the tiles with a zone and bit 2 clear equal seen_tiles; the golden replay tests pass unchanged; the extension's byte-for-byte test also reads zones() and cover() every tick and still passes; zones() is timed on the pilot realm's largest island in the client's build, and the figure is added to the spec's section 8; bash tools/run_checks.sh passes",
-        "Rules 1 to 6 of docs/art/3d-quality/phase3-tasks.md (read data-spec.md whole, plan.md sections 4.2 and 9, then the card; the data spec is frozen; the simulation's results do not change; the slice's gains Q1, Q4, Q6 are kept; before and after pictures of marker tasks in docs/art/3d-quality/audit/<task>/; the Superpowers skills and the verifier of orders 7 and 8)",
-        "Opens not before 3D1-SC1-screen has merged, and only on a seat no phase 1 art task is waiting for (phase3-tasks.md, 'When these tasks may start')",
-        "Done-when from the overseer's card in docs/art/3d-quality/phase3-tasks.md (seeded in cycle 231); where this list and the card differ, the card wins"
-      ],
-      "gate_items": [],
-      "attempts": 0,
-      "estimate_h": 7,
-      "tier": 2,
-      "critical": false,
-      "state": "merged",
-      "claim": null,
-      "prior_branch": null,
-      "prior_sha": null,
-      "ready_sha": "015fac3c",
-      "merged_sha": "a2aff30a",
-      "exceptions": [
-        "sim/systems.json"
-      ],
-      "updated_at": "2026-12-01T18:25:00Z",
-      "updated_by": "lead"
-    },
-    {
       "id": "3D3-DT1-orders",
       "title": "Order previews: noise(), route() and foresee(), from the frozen data spec",
       "phase": 3,
@@ -1076,48 +1045,6 @@
       "updated_by": "lead (cycle 240)"
     },
     {
-      "id": "3D3-DT1-cover",
-      "title": "Cover bit 4, 'hides now': the cover check noticed() makes, moved into one pub helper (D23)",
-      "phase": 3,
-      "role": "DT1",
-      "model": "Opus 5.5",
-      "effort": "high",
-      "assigned_to": "DT1",
-      "files": [
-        "sim/src/lib.rs",
-        "sim/src/guard.rs",
-        "sim/src/tests.rs",
-        "client/ext/src/lib.rs",
-        "client/ext/src/tests.rs",
-        "docs/art/3d-quality/data-spec.md"
-      ],
-      "deps": [
-        "3D3-DT1-orders"
-      ],
-      "done_when": [
-        "`cover()` sets bit 4, \"hides now\", as [`data-spec.md`](data-spec.md) section 6 describes it: the cover check `noticed()` makes, the bush's crew count included, is moved into one pub helper that `noticed()` and `cover_tiles` both call (a move, not a new rule); a sim test shows that, on every tick of a heist with crew in tall grass and in bushes (one and two crew members in a bush), the tiles with bit 4 set are exactly the tiles where `noticed()` treats a still crew member as hidden; bits 0 to 3 are unchanged (a test); the golden replay tests and the extension's byte-for-byte test pass unchanged; `bash tools/run_checks.sh` passes.",
-        "Rules 1 to 6 of docs/art/3d-quality/phase3-tasks.md (read data-spec.md whole, plan.md sections 4.2 and 9, then the card; the data spec is frozen; the simulation's results do not change; the slice's gains Q1, Q4, Q6 are kept; before and after pictures of marker tasks in docs/art/3d-quality/audit/<task>/; the Superpowers skills and the verifier of orders 7 and 8)",
-        "Opens not before 3D1-SC1-screen has merged, and only on a seat no phase 1 art task is waiting for (phase3-tasks.md, 'When these tasks may start')",
-        "Seeded in cycle 244 from the overseer's card in docs/art/3d-quality/phase3-tasks.md (OV-R6, D23); DT1's seat, Opus 5.5 at effort high (it changes sim/ and spans sim/ and client/); where this list and the card differ, the card wins"
-      ],
-      "gate_items": [],
-      "attempts": 0,
-      "estimate_h": 2,
-      "tier": 2,
-      "critical": false,
-      "state": "merged",
-      "claim": null,
-      "prior_branch": null,
-      "prior_sha": null,
-      "ready_sha": null,
-      "merged_sha": "b4cdf494",
-      "exceptions": [
-        "sim/systems.json"
-      ],
-      "updated_at": "2026-12-02T01:01:00Z",
-      "updated_by": "lead (cycle 248)"
-    },
-    {
       "id": "3D3-SM1-stealth",
       "title": "Stealth markers (Q7): three zones, hiding places, the suspicion meter, six state icons, heard",
       "phase": 3,
@@ -1149,17 +1076,21 @@
       "estimate_h": 11,
       "tier": 2,
       "critical": false,
-      "state": "open",
+      "state": "merged",
       "claim": null,
       "prior_branch": null,
       "prior_sha": null,
-      "ready_sha": null,
-      "merged_sha": null,
+      "ready_sha": "ccce013c",
+      "merged_sha": "9cbd538a",
       "exceptions": [
-        "tools/ui_bake/budgets.json"
+        "tools/ui_bake/budgets.json",
+        "client/tests/run.gd",
+        "client/world/world_view.gd",
+        "client/world/stealth_anchors.gd.uid",
+        "client/world/stealth_zones.gd.uid"
       ],
-      "updated_at": "2026-12-01T23:20:00Z",
-      "updated_by": "lead (cycle 246)"
+      "updated_at": "2026-12-02T02:30:00Z",
+      "updated_by": "lead (cycle 250)"
     },
     {
       "id": "3D3-SM1-orders",
@@ -1871,6 +1802,62 @@
       "text": "From the lead, cycle 249: 3D1-LL1-light holds a one-argument exception on client/world/realm_kit.gd line 425 (the ink outline's `true` dropped from RealmKit.material(\"toon\", true), LL1-R5). LL1-light merges before 3D1-KT1-props (D25); when you merge main, keep that change. No action now. Ack this in your status file.",
       "sent_at": "2026-12-02T01:30:00Z",
       "ack_by": "2026-12-02T04:30:00Z",
+      "acked_at": null
+    },
+    {
+      "id": "M81",
+      "to": "LL1",
+      "text": "From the lead, cycle 250 (OV-R9, D26, the owner's verdict on R3: \"Better, but not enough\", shadows 14 of 20, \"some shadows are too dark ... random shadows ... close to the bushes ... in bushes are weird\"): 3D1-LL1-light's done_when gains, from its card in phase1-tasks.md: in gray, every thrown shadow and patch at least 60% as bright as the lit ground beside it, tinted to the hour, never near-black, with bounced light on faces turned from the sun; grass clumps, flowers and petals cast no patch and no shadow; bushes and hedges throw one soft shadow shaped like the bush; big buildings keep theirs. Measure the 60% in gray in your rounds and record it in the handoff. Read plan.md section 12, D26. Ack this in your status file.",
+      "sent_at": "2026-12-02T01:45:00Z",
+      "ack_by": "2026-12-02T04:45:00Z",
+      "acked_at": null
+    },
+    {
+      "id": "M82",
+      "to": "WM1",
+      "text": "From the lead, cycle 250: WM1-R5 (world_view.gd, about 4 lines in _build_statics), WM1-R6 (fx_ground.gd, a few lines in pieces()), WM1-R7 (world_tests.gd and run.gd, one line each, only if used) and WM1-R8 (stage_town.gd, a few lines in the building loop) are granted: all five paths are in 3D1-WM1-buildings' exceptions. stage_town.gd and world_view.gd also carry 3D1-LL1-light's and 3D3-SM1-stealth's small changes, which merge first: merge main before you hand off and keep theirs. fx_ground.gd: keep your change to the pieces() loop only (3D1-LL1-life will hold fx_*.gd later). Ack this in your status file.",
+      "sent_at": "2026-12-02T01:45:00Z",
+      "ack_by": "2026-12-02T04:45:00Z",
+      "acked_at": null
+    },
+    {
+      "id": "M83",
+      "to": "KT1",
+      "text": "From the lead, cycle 250: KT1-R1 granted: client/tests/world_model_tests.gd is in 3D1-KT1-props' exceptions for one line hooking KitPropsTests.new(check).run() (3D1-GR1-ground also holds a line there; merge main first and keep both). KT1-R2: your default stands, a small inked footing stays in the hero layer on TREE and BOULDER tiles so KitTests passes unchanged; KitTests is not loosened. Ack this in your status file.",
+      "sent_at": "2026-12-02T01:45:00Z",
+      "ack_by": "2026-12-02T04:45:00Z",
+      "acked_at": null
+    },
+    {
+      "id": "M84",
+      "to": "SM1",
+      "text": "From the lead, cycle 250: 3D3-SM1-stealth is merged at 9cbd538a (full checks passed on d8e88bed; verifier: MERGE, no must-fix, blind call clear). Your exceptions run.gd, world_view.gd and the two client/world .uid files were granted at the merge. 3D3-SM1-orders does not start yet: the overseer looks at the stealth pictures first (phase3-tasks.md), and a phase 1 art task (3D1-GR1-ground) comes first for a seat. The verifier's non-blocking notes for your next touch: re-render the proof set after the cover() bit 4 switch; add a short real-time clip of one state change; give the hide mark a shape distinct from the heard ripples; strengthen the closed-eye vs open-eye pair in gray; three blank lines near stealth_shots_tests.gd:121. Set agent_state stopped, write 'Stopped here' in your handoff, and end your turn. Ack this in your status file.",
+      "sent_at": "2026-12-02T02:30:00Z",
+      "ack_by": "2026-12-02T05:30:00Z",
+      "acked_at": null
+    },
+    {
+      "id": "M85",
+      "to": "LL1",
+      "text": "From the lead, cycle 251: LL1-R6 granted. client/tests/world_tests.gd is added to 3D1-LL1-light's exceptions. WM1 also holds that file (WM1-R7): whichever of the two merges second merges main into its branch first and keeps both sets of tests. Ack this in your status file.",
+      "sent_at": "2026-12-02T02:45:00Z",
+      "ack_by": "2026-12-02T05:45:00Z",
+      "acked_at": null
+    },
+    {
+      "id": "M86",
+      "to": "KT1",
+      "text": "From the lead, cycle 251: KT1-R3 granted (plan D13, Q14). The props may use the room you asked for under section 21.3's 60,000-triangle budget, on one condition: main with both 3D1-WM1-buildings and 3D1-KT1-props merged must stay under 60,000. Whichever of the two merges second measures the combined count and trims or records it in its handoff; the count is carried to 3D1-M1-slice. You still merge only after 3D1-LL1-light is on main (D25). Ack this in your status file.",
+      "sent_at": "2026-12-02T02:45:00Z",
+      "ack_by": "2026-12-02T05:45:00Z",
+      "acked_at": null
+    },
+    {
+      "id": "M87",
+      "to": "WM1",
+      "text": "From the lead, cycle 251: for your next touch. (1) KT1-R3 is granted: the props and your buildings share section 21.3's 60,000-triangle budget; whichever of 3D1-WM1-buildings and 3D1-KT1-props merges second measures main's combined count and trims or records it. (2) client/tests/world_tests.gd is now also in 3D1-LL1-light's exceptions (LL1-R6); whichever of you and LL1 merges second merges main first and keeps both sets of tests. Ack this in your status file.",
+      "sent_at": "2026-12-02T02:45:00Z",
+      "ack_by": "2026-12-02T05:45:00Z",
       "acked_at": null
     }
   ],

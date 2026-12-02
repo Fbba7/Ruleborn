@@ -179,7 +179,7 @@ func _init() -> void:
 	world = Node3D.new()
 	viewport.add_child(world)
 	_build_stage()
-	anchors = FxAnchors.new(self)
+	anchors = StealthAnchors.new(self)
 	add_child(anchors)
 	events = FxEvents.new(self)
 	mouse_filter = Control.MOUSE_FILTER_STOP
@@ -688,7 +688,7 @@ func sync() -> void:
 	_place_actors(1.0 if _since <= 0.0 else clampf(_since * TPS, 0.0, 1.0))
 	_face_crew(crew)
 	_sync_pieces()
-	FxGround.sight(self)
+	StealthZones.sight(self)
 	_sync_marks()
 	events.read(replay)
 	if law_fx != null:
