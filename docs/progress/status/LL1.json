@@ -3,28 +3,22 @@
   "role": "light and look track",
   "branch": "claude/3d-light",
   "model": "Opus 5.5",
-  "effort": "high",
+  "effort": "medium",
   "agent_state": "active",
-  "task_id": "3D1-LL1-shadows",
-  "task_state": "ready",
-  "claimed_at": "2026-12-01T21:04:46Z",
-  "lease_until": "2026-12-02T02:59:30Z",
-  "updated_at": "2026-12-01T23:59:30Z",
-  "expected_next_update_by": "2026-12-02T00:44:30Z",
+  "task_id": "3D1-LL1-light",
+  "task_state": "claimed",
+  "claimed_at": "2026-12-02T01:07:00Z",
+  "lease_until": "2026-12-02T04:07:00Z",
+  "updated_at": "2026-12-02T01:07:00Z",
+  "expected_next_update_by": "2026-12-02T01:52:00Z",
   "long_run": null,
   "progress_marker": {
-    "last_green_sha": "e28188e364c5fe6de1668391e89ceffb083f43d9",
-    "next_step": "Ready at e28188e3 (full checks PASS: client 539/539, server 677/677, sim 369/369). Resync 4 under D24: heist_dusk g0 Q3 0.2972 against main 0.2944 (+0.003); the slice's blind review picked the candidate on all five pictures (four large, realm_home clear), none worse; points 1 and 2 recorded for 3D1-LL1-light. README section 'Resync 4' and LL1.md handoff. Waiting for the verifier"
+    "last_green_sha": null,
+    "next_step": "Read the light rig and shaders, find the colour error, render the before set from main"
   },
-  "precheck": {
-    "sha": "e28188e364c5fe6de1668391e89ceffb083f43d9",
-    "state": "PASS",
-    "exit": 0,
-    "finished_at": "2026-12-01T23:58:54Z",
-    "summary": "All checks passed."
-  },
+  "precheck": null,
   "gate_request": null,
-  "ready_sha": "e28188e364c5fe6de1668391e89ceffb083f43d9",
+  "ready_sha": null,
   "stop_at": "2026-12-08T21:00:00Z",
   "acks": [
     {
@@ -141,6 +135,6 @@
     }
   ],
   "answers": [],
-  "notes": "Fourth resync of 3D1-LL1-shadows on Opus 5.5 at effort high (resync), after the verifier's send-back of 1 December 2026, 21:05Z.",
-  "next_step": "Resync 4 under D24: blind slice review won all five pictures against main (none worse); code review's two important points fixed test first (look_fill handed only by a drawn world's look; ground blob premultiplied in display space). Next: re-render the slice, README and handoff, pre-check, ready"
+  "notes": "3D1-LL1-light on Opus 5.5 at effort medium, after 3D1-LL1-shadows merged at b4cdf494 (lead cycle 248).",
+  "next_step": "Read the light rig and shaders, find the colour error, render the before set from main"
 }
