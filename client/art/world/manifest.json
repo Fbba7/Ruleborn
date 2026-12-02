@@ -32,6 +32,36 @@
       "source": "tools/art/world/hearth.mjs",
       "source_sha1": "d596f5200b19453a16984cb072a2f1823cecc774"
     },
+    "star_well": {
+      "levels": {
+        "full": {
+          "size": 512,
+          "tris": {
+            "body": 1772
+          },
+          "files": [
+            "star_well.glb",
+            "star_well_mask.png",
+            "star_well_paint.jpg"
+          ],
+          "bytes": 228239
+        },
+        "mid": {
+          "size": 256,
+          "tris": {
+            "body": 685
+          },
+          "files": [
+            "star_well_mid.glb",
+            "star_well_mid_mask.png",
+            "star_well_mid_paint.jpg"
+          ],
+          "bytes": 87729
+        }
+      },
+      "source": "tools/art/world/star_well.mjs",
+      "source_sha1": "95eb2d272b55379d7305001bf90b976a4d6a1634"
+    },
     "vault": {
       "levels": {
         "full": {

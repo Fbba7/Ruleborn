@@ -36,6 +36,7 @@ func run() -> void:
 	_sculpted_kinds()
 	_hand_over()
 	_form_shade()
+	_shadow_turns_not()
 
 
 ## The loaded model under a view's vault (or the vault itself), or null.
@@ -308,13 +309,28 @@ func _hand_over() -> void:
 ## kit (the look's global `look_fill`).
 func _form_shade() -> void:
 	var shader: Shader = WorldModel.SHADER
-	var found := -1.0
-	for u: Dictionary in shader.get_shader_uniform_list():
-		if str(u["name"]) == "form_shade":
-			found = float(RenderingServer.shader_get_parameter_default(shader.get_rid(), "form_shade"))
 	var code := shader.code
+	# Read from the source: the headless renderer gives no uniform defaults.
+	var found := -1.0
+	var re := RegEx.create_from_string("uniform float form_shade[^=;]*=\\s*([0-9.]+)")
+	var hit := re.search(code)
+	if hit != null:
+		found = hit.get_string(1).to_float()
 	var ok := found >= 0.5 and code.contains("global uniform vec3 look_fill") \
 		and code.contains("DIFFUSE_LIGHT -=")
 	check.call("the sculpted buildings take part of the sky fill back on sides turned from the sun "
 			+ "(form_shade %.2f), so a main form's shade side reads darker than its lit side "
 			% found + "(3D1-WM1-buildings, the route's first condition)", ok, "form_shade %.2f" % found)
+
+
+## A turned building's thrown shadow still falls away from the sun: the
+## ground piece turns with its building (it is the building's child), but the
+## sun it is given is the world's, so the shadow is drawn in the world's
+## turning (the model matrix's rotation, its scale divided out), not the
+## piece's own.
+func _shadow_turns_not() -> void:
+	var code: String = WorldModel.GROUND.code
+	var ok := code.contains("mat3(MODEL_MATRIX) * VERTEX") and not code.contains("p = VERTEX.xz")
+	check.call("a sculpted building's thrown shadow falls away from the world's sun however the "
+			+ "building is turned (3D1-WM1-buildings, the ground piece's shadow in world turning)", ok,
+			"the ground piece reads its own turning")

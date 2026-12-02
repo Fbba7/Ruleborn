@@ -20,7 +20,10 @@ uniform float shadow_strength = 0.8;
 varying vec2 p;
 
 void vertex() {
-	p = VERTEX.xz;
+	// In the world's turning, its scale divided out: the piece turns with its
+	// building, but `sun` is the world's, so a turned building's shadow must
+	// still fall away from it.
+	p = (mat3(MODEL_MATRIX) * VERTEX).xz / max(length(MODEL_MATRIX[0].xyz), 1e-4);
 }
 
 float capsule(vec2 q, vec2 a, vec2 b, float r) {
