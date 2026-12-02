@@ -1,6 +1,6 @@
 # AC1 actors track: progress
 
-- Status: Green. 3D1-AC1-actors: rounds 1 to 4 and the outline picture (D16) are on `claude/3d-actors`. The sneak is played in the scene (AC1-R6 and AC1-R8, M97 and M98).
+- Status: Yellow, blocked on 3D1-LL1-light (the card's merge order); the session waits. 3D1-AC1-actors: rounds 1 to 4 and the outline picture (D16) are on `claude/3d-actors`. The sneak is played in the scene (AC1-R6 and AC1-R8, M97 and M98).
 - Progress: 0 of 1 task merged.
 - Done:
   - each crew member wears a scarf that spreads into a collar, in its role's colour with an ink rim;

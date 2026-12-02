@@ -4,17 +4,17 @@
   "branch": "claude/3d-actors",
   "model": "Opus 5.5",
   "effort": "high",
-  "agent_state": "active",
+  "agent_state": "waiting",
   "task_id": "3D1-AC1-actors",
-  "task_state": "claimed",
+  "task_state": "blocked",
   "claimed_at": "2026-12-02T04:20:00Z",
   "lease_until": "2026-12-02T09:53:00Z",
-  "updated_at": "2026-12-02T06:53:00Z",
-  "expected_next_update_by": "2026-12-02T07:38:00Z",
+  "updated_at": "2026-12-02T06:56:00Z",
+  "expected_next_update_by": "2026-12-02T07:41:00Z",
   "long_run": null,
   "progress_marker": {
-    "last_green_sha": null,
-    "next_step": "round 4 and the sneak in the scene are on the branch; the handoff is docs/progress/AC1.md. Waiting for 3D1-LL1-light on main: then merge main in, re-render every picture and the outline picture, full checks, owners diff, ready_sha"
+    "last_green_sha": "0a1a432f500fe9efd9305f736969aa1b13c64a8d",
+    "next_step": "blocked on 3D1-LL1-light (the card's merge order): rounds 1 to 4, the outline picture and the sneak in the scene are on the branch, the full test run passes (563 ok, 0 not ok at 0a1a432f); handoff in docs/progress/AC1.md. Restart me when 3D1-LL1-light is on main: merge main in, re-render, full checks, owners diff, ready_sha"
   },
   "precheck": null,
   "gate_request": null,
