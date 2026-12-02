@@ -24,7 +24,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import os from 'node:os';
 import {
-  surfaceNets, project, fieldNormals, orientAll, meshNormals, decimate, compact, unwrap, rasterise, dilate,
+  surfaceNets, project, fieldNormals, orientAll, meshNormals, creaseNormals, decimate, compact, unwrap, rasterise, dilate,
 } from './mesh.mjs';
 import { bake } from './bake.mjs';
 import { writeGlb, writePng } from './glb.mjs';
@@ -144,7 +144,9 @@ async function exportLevel(name, spec, mod, modUrl, parts, lv) {
     const d = parts[part];
     const idx = await decimate(d.pos, d.nrm, d.idx, spec.tris[lv][part], 1.0);
     const c = compact(d.pos, idx);
-    meshes.push({ pos: c.pos, nrm: meshNormals(c.pos, c.idx), idx: c.idx });
+    // A part with `crease` keeps its sharp edges (eaves, a roof's knee).
+    const crease = spec.parts[part].crease;
+    meshes.push(crease ? creaseNormals(c.pos, c.idx, crease) : { pos: c.pos, nrm: meshNormals(c.pos, c.idx), idx: c.idx });
     log(name, lv, part, d.idx.length / 3, '->', c.idx.length / 3, 'triangles');
   }
   const big = L.size * 2;

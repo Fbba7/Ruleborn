@@ -15,6 +15,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BUILDINGS, files } from '../buildings.mjs';
+import { meshNormals, creaseNormals } from '../mesh.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.resolve(here, '../../../..');
@@ -26,7 +27,7 @@ assert.ok(existsSync(path.join(repo, 'tools/art/node_modules/meshoptimizer')),
 
 // The slice's building kinds that load from sculpted models (card 5,
 // docs/art/3d-quality/phase1-tasks.md).
-const SLICE = ['vault', 'hearth'];
+const SLICE = ['vault', 'hearth', 'star_well', 'garden', 'storehouse'];
 
 function exportMid(threads, only = '', out = '') {
   out = out || mkdtempSync(path.join(os.tmpdir(), 'world-export-'));
@@ -38,6 +39,29 @@ function exportMid(threads, only = '', out = '') {
 
 const sha1 = (file) => createHash('sha1').update(readFileSync(file)).digest('hex');
 const most = (tris) => Math.max(...Object.values(tris));
+
+// A roof's eave: a slope folded down at a right angle. Smooth normals bend
+// the slope's corner normals toward the fold and shade it dark; crease
+// normals keep each face's own normal and split the fold's vertices.
+test('crease normals keep a sharp fold sharp', () => {
+  const pos = new Float32Array([0, 1, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 0, 1]);
+  const idx = new Uint32Array([0, 2, 1, 1, 2, 3, 2, 4, 3, 3, 4, 5]);
+  const smooth = meshNormals(pos, idx);
+  assert.ok(smooth[2 * 3 + 1] < 0.9, 'the fold bends the smooth normals');
+  const c = creaseNormals(pos, idx, 50);
+  assert.equal(c.idx.length, idx.length);
+  assert.equal(c.pos.length / 3, 8, 'the fold\'s two vertices are split');
+  for (let t = 0; t < 4; t++) {
+    const want = t < 2 ? [0, 1, 0] : [0, 0, 1];
+    for (let k = 0; k < 3; k++) {
+      const v = c.idx[3 * t + k];
+      const d = c.nrm[3 * v] * want[0] + c.nrm[3 * v + 1] * want[1] + c.nrm[3 * v + 2] * want[2];
+      assert.ok(d > 0.999, `face ${t} corner ${k} keeps its face's normal (${d.toFixed(3)})`);
+    }
+  }
+  const soft = creaseNormals(pos, idx, 100);
+  assert.equal(soft.pos.length / 3, 6, 'above the fold\'s angle nothing is split');
+});
 
 test('every kind of the slice has its sculpted model', () => {
   for (const k of SLICE) assert.ok(BUILDINGS[k], `${k} has no entry in tools/art/world/buildings.mjs`);

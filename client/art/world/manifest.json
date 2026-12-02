@@ -92,6 +92,36 @@
       "source": "tools/art/world/star_well.mjs",
       "source_sha1": "95eb2d272b55379d7305001bf90b976a4d6a1634"
     },
+    "storehouse": {
+      "levels": {
+        "full": {
+          "size": 512,
+          "tris": {
+            "body": 1773
+          },
+          "files": [
+            "storehouse.glb",
+            "storehouse_mask.png",
+            "storehouse_paint.jpg"
+          ],
+          "bytes": 248425
+        },
+        "mid": {
+          "size": 256,
+          "tris": {
+            "body": 690
+          },
+          "files": [
+            "storehouse_mid.glb",
+            "storehouse_mid_mask.png",
+            "storehouse_mid_paint.jpg"
+          ],
+          "bytes": 69248
+        }
+      },
+      "source": "tools/art/world/storehouse.mjs",
+      "source_sha1": "300bcfde7762773a179b49ceba33ea409c7de62b"
+    },
     "vault": {
       "levels": {
         "full": {
