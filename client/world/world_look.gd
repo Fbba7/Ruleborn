@@ -30,7 +30,7 @@ const HEMI_STRENGTH := 0.4
 const SUN_OWN := {"heart": 0.0}
 ## Heart's and Skyfield's noon washed their pale meadows toward white in the
 ## blind pick against main, so they stand a tenth under the design's.
-const LIFT := {"heart": 1.70, "skyfield": 1.72, "crystalline": 1.85, "tidehold": 1.61,
+const LIFT := {"heart": 1.40, "skyfield": 1.72, "crystalline": 1.85, "tidehold": 1.61,
 	"emberreach": 2.11, "verdant": 1.43, "lanternvale": 2.39}
 ## How much of the lift the meadow and the kit's ground give back: their
 ## light_gain is lift^-GROUND_EASE. Lifted as the kit's tops are, the open

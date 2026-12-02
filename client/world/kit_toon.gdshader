@@ -14,6 +14,13 @@ uniform vec4 tint : source_color = vec4(1.0);
 uniform float glow_from_alpha = 1.0;
 // 0 by day, 1 at night (RealmKit.by_hour): glows shine brighter after dark.
 uniform float night = 0.0;
+// The share of the sky's ambient a kit piece keeps by day (M101): the
+// lift brightens the sky as it does the sun, and on a wall turned from the
+// sun that ambient alone stood as bright as main's whole dark side, more
+// than any take-back in the light could undo. The share falls on every
+// face alike (a lit face keeps all its sun, AO_LIGHT_AFFECT is 0), and the
+// night keeps all of it, so a far side never goes black.
+uniform float side_sky : hint_range(0.0, 1.0) = 0.6;
 
 varying float breath;
 varying float contact;
@@ -51,5 +58,7 @@ void fragment() {
 	float night_edge = smoothstep(0.15, 0.65, rim);
 	float dark = smoothstep(0.6, 1.0, night);
 	ALBEDO *= 1.0 - mix(0.3 * day_edge, 0.55 * night_edge, dark);
+	AO = mix(side_sky, 1.0, dark);
+	AO_LIGHT_AFFECT = 0.0;
 	EMISSION = COLOR.rgb * (1.0 - COLOR.a) * glow_from_alpha * breath * (1.0 + 1.6 * night);
 }

@@ -18,6 +18,7 @@ func _init(t: SceneTree, c: Callable) -> void:
 
 func run(view: WorldView) -> void:
 	_soft()
+	_far_side()
 	_cards(view)
 	_bare_cards()
 	_undersides()
@@ -29,7 +30,9 @@ func run(view: WorldView) -> void:
 
 ## The kit's buildings, props and ground are shaded softly, in three tones
 ## from one key light: a lit top, a middle side and a dark side, blended at
-## their edges (3D1-LL1-light). The figures keep the diorama's four hard
+## their edges (3D1-LL1-light). The dark side deepens as it turns from the
+## sun, toward main's deepest step: held at the shadow's tone it lost the
+## house's dark side (M101). The figures keep the diorama's four hard
 ## steps until 3D1-AC1-actors decides. A cast shadow still reads as the
 ## dark tone: the soft ramp gives the same value where the shadow takes a
 ## face (N·L at -0.12), so D26's shade measures hold.
@@ -43,25 +46,29 @@ func _soft() -> void:
 		pairs.append([found.get_string(1).to_float(), found.get_string(2).to_float()])
 	pairs.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
 	var edges: Array[float] = []
-	if pairs.size() == 2:
-		edges = [pairs[0][0], pairs[0][1], pairs[1][0], pairs[1][1]]
+	if pairs.size() == 3:
+		edges = [pairs[0][0], pairs[0][1], pairs[1][0], pairs[1][1], pairs[2][0], pairs[2][1]]
+	var deep := RegEx.create_from_string("mix\\(([0-9.]+) / 255\\.0, 140\\.0 / 255\\.0,").search(body)
+	var deepest := deep.get_string(1).to_float() if deep != null else -1.0
 	var ramp := func(ndl: float) -> float:
-		if edges.size() < 4:
+		if edges.size() < 6:
 			return -1.0
 		var x := ndl * 0.5 + 0.5
-		var mid := lerpf(215.0, 255.0, smoothstep(edges[2], edges[3], x))
-		return lerpf(140.0, mid, smoothstep(edges[0], edges[1], x))
+		var low := lerpf(deepest, 140.0, smoothstep(edges[0], edges[1], x))
+		var mid := lerpf(215.0, 255.0, smoothstep(edges[4], edges[5], x))
+		return lerpf(low, mid, smoothstep(edges[2], edges[3], x))
 	var dark: float = ramp.call(-1.0)
 	var shadowed: float = ramp.call(-0.12)
 	var side: float = ramp.call(0.2)
 	var top: float = ramp.call(0.8)
 	var soft := code.contains("#ifdef TOON_STEPPED") or code.contains("#ifndef TOON_STEPPED")
 	# The ramp above rebuilds the shader's tones: hold the shader to the same ones.
-	soft = soft and code.contains("mix(215.0 / 255.0, 1.0,") and code.contains("mix(140.0 / 255.0, upper,")
-	check.call("kit and ground shade in three soft tones (dark side, middle side, lit top) "
-			+ "and a cast shadow keeps the dark tone",
-		soft and absf(dark - 140.0) < 1.0 and absf(shadowed - 140.0) < 2.0 and absf(side - 215.0) < 2.0 \
-			and absf(top - 255.0) < 1.0 and edges.size() == 4 and edges[1] > edges[0] and edges[3] > edges[2],
+	soft = soft and code.contains("mix(215.0 / 255.0, 1.0,") and code.contains("mix(dark, upper,")
+	check.call("kit and ground shade in three soft tones (dark side, middle side, lit top), "
+			+ "the dark side deepening as it turns from the sun, and a cast shadow keeps the dark tone",
+		soft and dark >= 62.0 and dark <= 100.0 and absf(shadowed - 140.0) < 2.0 and absf(side - 215.0) < 2.0 \
+			and absf(top - 255.0) < 1.0 and edges.size() == 6 and edges[1] > edges[0] and edges[1] < 0.44 \
+			and edges[3] > edges[2] and edges[5] > edges[4],
 		"soft branch %s, dark %.0f, shadowed %.0f, side %.0f, top %.0f" % [soft, dark, shadowed, side, top])
 	var figure := TOON.code
 	var stepped := figure.find("#define TOON_STEPPED")
@@ -72,6 +79,28 @@ func _soft() -> void:
 	check.call("the figures keep the four hard steps; the kit, its ground and the look ground take the soft ramp",
 		stepped >= 0 and stepped < figure.find("toon_light.gdshaderinc") and kit_soft,
 		"figures stepped %s, kit soft %s" % [stepped >= 0, kit_soft])
+
+
+## A kit piece's shaded side (turned from the sun, or in a cast shadow, as a
+## house's camera-facing wall under its own eaves) gives back part of the
+## sky's fill (M101): under the lift's brighter sky that fill greyed the
+## house's dark side. It is taken back with the cast shadow's take, its blue
+## least, so the side leans indigo and wall_floor still holds it; a lit top
+## and a cast shadow on the ground are as before.
+func _far_side() -> void:
+	var code := FileAccess.get_file_as_string("res://world/toon_light.gdshaderinc")
+	var decl := RegEx.create_from_string(
+			"#ifdef KIT_PIECE\\s*\\n[^#]*uniform float far_take[^=]*= ([0-9.]+);").search(code)
+	var take := decl.get_string(1).to_float() if decl != null else -1.0
+	var use := RegEx.create_from_string(
+			"#ifdef KIT_PIECE[^#]*taken \\+= far_take \\* look_fill[^;]*;").search(code)
+	var line := use.get_string(0) if use != null else ""
+	var floor_after := use != null and code.find("least = max(least, keep *", use.get_end()) > 0
+	check.call("a kit piece's shaded side gives back a cool share of the sky's fill, above wall_floor",
+		take >= 0.2 and take <= 0.8 and line.contains("away") and line.contains("shadow_tint") \
+			and code.contains("float away = max(1.0 - smoothstep(") and code.contains("1.0 - shade);") \
+			and floor_after,
+		"far_take %.2f, take-back line %s, floor after it %s" % [take, line != "", floor_after])
 
 
 ## Where nothing glows (a bare island), the cards make no MultiMesh at all,

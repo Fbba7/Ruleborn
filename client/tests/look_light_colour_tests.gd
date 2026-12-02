@@ -14,8 +14,11 @@ extends SceneTree
 ##   bash tools/render/shoot.sh client/tests/look_light_colour_tests.gd /tmp/colour.png 320 120
 ##
 ## Prints `PASS colour` or `FAIL colour` with each patch's reading, and
-## writes the frame to $SHOT. Needs a real renderer: under --headless it
-## prints SKIP.
+## writes the frame to $SHOT. Needs a real renderer: under --headless
+## Godot draws nothing, so it prints SKIP there and the headless suite
+## (client/tests/run.gd, tools/run_checks.sh) does not cover it. It runs
+## only through shoot.sh, by hand, at each look round (the gap M101 named;
+## LL1.md records each run's output).
 
 ## Design colours from the realms' palettes: a meadow, a roof, a stone, a
 ## violet, a pale wall (sRGB, as the palettes write them).
@@ -93,7 +96,7 @@ func _initialize() -> void:
 
 func _go() -> void:
 	if DisplayServer.get_name() == "headless":
-		print("SKIP colour: needs a real renderer (tools/render/shoot.sh)")
+		print("SKIP colour: NOT CHECKED under --headless, which draws nothing; run it through tools/render/shoot.sh")
 		quit()
 		return
 	RenderingServer.global_shader_parameter_set("look_fill", Vector3.ZERO)

@@ -30,7 +30,7 @@ uniform float lit_from_above : hint_range(0.0, 1.0) = 0.0;
 // whole share lifted the pieces' walls turned from the sun to 0.72 of their
 // lit tops (main's 0.60 to 0.68), so a house lost its dark side (M101).
 #ifdef KIT_PIECE
-uniform float front_fill : hint_range(0.0, 1.0) = 0.18;
+uniform float front_fill : hint_range(0.0, 1.0) = 0.1;
 #else
 uniform float front_fill : hint_range(0.0, 1.0) = 0.35;
 #endif
@@ -53,8 +53,20 @@ uniform float wall_floor : hint_range(0.0, 1.0) = 0.25;
 // Light bounced up from the sunlit ground onto faces turned from the sun,
 // as a share of the sun, warmed by the ground (D26): a side away from the
 // sun reads as lit shade, not as a flat dark plane.
+#ifdef KIT_PIECE
+uniform float bounce : hint_range(0.0, 1.0) = 0.06;
+#else
 uniform float bounce : hint_range(0.0, 1.0) = 0.16;
+#endif
 uniform vec4 bounce_colour : source_color = vec4(1.0, 0.9, 0.74, 1.0);
+#ifdef KIT_PIECE
+// The share of the sky's fill (look_fill) a kit piece's side turned from the
+// sun gives back (M101). The lift brightens the sky with the sun, and on a
+// house's camera-facing wall that fill alone read paler than main's whole
+// dark side: with the key's ramp at nothing the wall still stood at L43
+// against main's L32 (heist_play), so no ramp could bring the dark side back.
+uniform float far_take : hint_range(0.0, 1.0) = 0.5;
+#endif
 // The sky's fill on an upward face, linear and times its energy (WorldLook
 // sets it with the realm and the hour). The ambient is added outside light(),
 // so the light cannot read it otherwise.
@@ -79,15 +91,18 @@ vec3 saturated(vec3 c) {
 
 // The kit's buildings, props and ground are shaded softly, in three tones
 // from the one key light: a lit top, a middle side and a dark side, blended
-// at their edges (3D1-LL1-light). The cast shadow takes a face to N·L -0.12
-// (x 0.44), where the dark tone holds, so a shadow reads as before. The
+// at their edges (3D1-LL1-light). The dark side deepens from 140 toward
+// main's deepest step as the face turns from the sun, so a house keeps its
+// dark side (M101). The cast shadow takes a face to N·L -0.12 (x 0.44), past
+// that deepening, where the dark tone holds, so a shadow reads as before. The
 // figures keep the diorama's four hard steps (toon.gdshader defines
 // TOON_STEPPED) until 3D1-AC1-actors decides.
 float toon_ramp(float ndl) {
 	float x = ndl * 0.5 + 0.5;
 #ifndef TOON_STEPPED
+	float dark = mix(80.0 / 255.0, 140.0 / 255.0, smoothstep(0.15, 0.40, x));
 	float upper = mix(215.0 / 255.0, 1.0, smoothstep(0.70, 0.80, x));
-	return mix(140.0 / 255.0, upper, smoothstep(0.44, 0.56, x));
+	return mix(dark, upper, smoothstep(0.44, 0.56, x));
 #else
 	if (x < 0.25) return 62.0 / 255.0;
 	if (x < 0.5) return 140.0 / 255.0;
@@ -195,6 +210,17 @@ void light() {
 		// the ground's warmth.
 		vec3 take = mix(LIGHT_COLOR, vec3(dot(LIGHT_COLOR, vec3(0.299, 0.587, 0.114))), 0.8 * low);
 		taken = take / PI * cast * shadow_depth * (vec3(1.0) - shadow_tint.rgb * mix(0.9, 0.6, low));
+#ifdef KIT_PIECE
+		// A kit piece's shaded side gives back part of the sky's fill, its
+		// blue least, so it reads as deep indigo shade, not as a greyed copy
+		// of its lit face (M101). Shaded means turned from the sun, or in a
+		// cast shadow: a house's camera-facing wall stands nearly edge-on to
+		// the sun under its own eaves, so its facing alone barely counted.
+		// The floor below still holds it at wall_floor, and under a dim moon
+		// it is kept, so night's far sides never go black.
+		float away = max(1.0 - smoothstep(-0.12, 0.08, sun_ndl), 1.0 - shade);
+		taken += far_take * look_fill * away * (1.0 - dim) * (vec3(1.0) - 0.6 * shadow_tint.rgb);
+#endif
 	}
 	// A light's own sum may go below nothing (its shadow takes back part of
 	// the fill), but never by more than a set share of that light: a face both
