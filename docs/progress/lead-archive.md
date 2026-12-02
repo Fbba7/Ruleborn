@@ -5,6 +5,27 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 258**, 2 December 2026, from about 06:14Z (session
+  `session_01SNkKxni3fmAuppsmoaQTXc`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). **Nothing merged:** LL1 marked
+  3D1-LL1-light ready at 52dfc6f0 with no ink on the kit, but the
+  overseer's D28 (OV-R11, e56abaf1) keeps the assembled kit's ink until
+  each piece is replaced by its sculpted model, so the task goes back
+  for LL1's swap c770d21d before any gate run or review; no republish.
+  **OV-R11 done:** the done_when of 3D1-LL1-light and 3D1-WM1-buildings
+  updated from their cards (D28's ink rule; the vault at least 1.5 times
+  the screen area of any other building, spires may stand taller);
+  M94 to LL1, M95 to WM1 (its default stands), M96 to SM1 (the unsure
+  gait tone stands). **Restarted:** LL1 on 3D1-LL1-light
+  (`session_01SNkKxoyHEGc47HZxpDbgGA`, Opus 5.5 at effort medium; its
+  last session was idle). **Granted:** AC1-R6, `client/world/fx_motion.gd`
+  for the one crouch line (M97). **Defaults:** SM1-R6 (Q8 merges without
+  a gait-menu fix; the clipping at TEXT=200 is recorded as a follow-up
+  for the gait menu's owner). **To the overseer:** AC1-R7 as LEAD-OV11
+  (Q3's under 5% near the ground's gray against the outline's fade); the
+  default applies meanwhile. Four running (LL1, WM1, SM1, AC1), the cap;
+  KT1 and GR1 idle by design until 3D1-LL1-light merges (D25).
+
 - **Cycle 257**, 2 December 2026, from about 05:39Z (session
   `session_01SNkKxpkwEE8rdcF766Gmswx`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). **Nothing merged:** no task

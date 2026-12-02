@@ -217,10 +217,10 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxqyviyCmBPyKeYpaGA` (cycle 260,
-2 December 2026 from about 07:14Z, started by the Opus 5.5 launcher).
-Cycle 259's was `session_01SNkKxpzZtdVHZBHPBo7eWf` (2 December, from
-about 06:40Z).
+Latest lead cycle session: `session_01SNkKxrBvo7zzcJJFLjiLhm` (cycle 261,
+2 December 2026 from about 07:39Z, started by the Opus 5.5 launcher).
+Cycle 260's was `session_01SNkKxqyviyCmBPyKeYpaGA` (2 December, from
+about 07:14Z).
 Cycle 258's was `session_01SNkKxni3fmAuppsmoaQTXc` (2 December, from
 about 06:14Z).
 Cycle 256's was `session_01SNkKxnwL7c4CYqiJXgv6gG` (2 December, from
@@ -1276,6 +1276,21 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
+- **Cycle 261**, 2 December 2026, from about 07:39Z (session
+  `session_01SNkKxrBvo7zzcJJFLjiLhm`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). **Nothing merged:** no task
+  marked ready, so no gate run and no republish; no merge lock. The
+  change since cycle 260: SM1 resumed 3D3-SM1-orders on the send-back
+  (71069f17) and acked M90, M96 and M100. **Not restarted:** LL1
+  (`session_01SNkKxoyHEGc47HZxpDbgGA`) is 20 minutes past its
+  `expected_next_update_by` (07:21Z) but ended its turn at 07:07Z with its
+  full checks on 4b1c457a running in the background ("handoff after
+  PASS"), so a restart now would race its hand-off; the next cycle
+  restarts it if it has not pushed by then. The overseer has not yet
+  answered LEAD-OV11 or LEAD-OV12; the defaults apply. Four running (LL1,
+  WM1, SM1, AC1 waiting on LL1-light), the cap; KT1 and GR1 idle by
+  design until 3D1-LL1-light merges (D25).
+
 - **Cycle 260**, 2 December 2026, from about 07:14Z (session
   `session_01SNkKxqyviyCmBPyKeYpaGA`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). **Nothing merged:** SM1 marked
@@ -1311,27 +1326,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   overseer has not yet answered LEAD-OV11; AC1's default applies. **No
   session started:** four running (LL1, WM1, SM1, AC1), the cap; KT1 and
   GR1 idle by design until 3D1-LL1-light merges (D25).
-
-- **Cycle 258**, 2 December 2026, from about 06:14Z (session
-  `session_01SNkKxni3fmAuppsmoaQTXc`, started by the Opus 5.5 launcher,
-  Opus 5.5 at effort medium by order 7). **Nothing merged:** LL1 marked
-  3D1-LL1-light ready at 52dfc6f0 with no ink on the kit, but the
-  overseer's D28 (OV-R11, e56abaf1) keeps the assembled kit's ink until
-  each piece is replaced by its sculpted model, so the task goes back
-  for LL1's swap c770d21d before any gate run or review; no republish.
-  **OV-R11 done:** the done_when of 3D1-LL1-light and 3D1-WM1-buildings
-  updated from their cards (D28's ink rule; the vault at least 1.5 times
-  the screen area of any other building, spires may stand taller);
-  M94 to LL1, M95 to WM1 (its default stands), M96 to SM1 (the unsure
-  gait tone stands). **Restarted:** LL1 on 3D1-LL1-light
-  (`session_01SNkKxoyHEGc47HZxpDbgGA`, Opus 5.5 at effort medium; its
-  last session was idle). **Granted:** AC1-R6, `client/world/fx_motion.gd`
-  for the one crouch line (M97). **Defaults:** SM1-R6 (Q8 merges without
-  a gait-menu fix; the clipping at TEXT=200 is recorded as a follow-up
-  for the gait menu's owner). **To the overseer:** AC1-R7 as LEAD-OV11
-  (Q3's under 5% near the ground's gray against the outline's fade); the
-  default applies meanwhile. Four running (LL1, WM1, SM1, AC1), the cap;
-  KT1 and GR1 idle by design until 3D1-LL1-light merges (D25).
 
 - **Restart, 25 November 2026** (the overseer). The owner restarted the
   program on the 3D quality plan ("Based on the plan made by Fable, let's
