@@ -128,7 +128,7 @@ static func guard_kit(c: CreatureModel) -> Node3D:
 	var rad := float(c.info.get("chest_radius", c.height() * 0.22 / s)) * 1.18
 	var st := _tool()
 	# The sash: a flat band round an ellipse tilted across the body.
-	var n := 28
+	var n := 16
 	var tilt := Basis(Vector3.BACK, 0.62)
 	for i in n:
 		var a0 := TAU * float(i) / float(n)
@@ -146,7 +146,7 @@ static func guard_kit(c: CreatureModel) -> Node3D:
 			var n1 := (tilt * Vector3(cos(a1), 0, sin(a1))).normalized()
 			_quad(st, [p00, p10, p11, p01], [n0, n1, n1, n0], band[2] as Color, float(band[3]), 0.0)
 	# A knot on the front.
-	_ball(st, tilt * Vector3(rad * 0.25, -rad * 0.05, rad * 1.04), rad * 0.16, SASH.darkened(0.15), 0.0, 0.0)
+	_ball(st, tilt * Vector3(rad * 0.25, -rad * 0.05, rad * 1.04), rad * 0.16, SASH.darkened(0.15), 0.0, 0.0, 3, 4)
 	var sash := _instance(st, "sash")
 	sash.position.y = -rad * 0.3
 	chest.add_child(sash)
@@ -189,7 +189,7 @@ static func crew_kit(c: CreatureModel, colour: Color) -> Node3D:
 	var st := _tool()
 	var w := maxf(rad * 0.42, 0.07 * c.height() / s)
 	var deep := colour.darkened(0.3)
-	var n := 24
+	var n := 10
 	for i in n:
 		var a0 := TAU * float(i) / float(n)
 		var a1 := TAU * float(i + 1) / float(n)
@@ -218,7 +218,7 @@ static func crew_kit(c: CreatureModel, colour: Color) -> Node3D:
 		var back := -out
 		_quad(st, [top + x, top - x, tip - x, tip + x], [back, back, back, back], deep, 0.0, 0.0)
 	# A knot where the ends leave the band.
-	_ball(st, Vector3(0.0, -w * 0.1, rad * 1.02), w * 0.38, deep, 0.1, 0.0)
+	_ball(st, Vector3(0.0, -w * 0.1, rad * 1.02), w * 0.38, deep, 0.1, 0.0, 3, 4)
 	var scarf := _instance(st, "scarf")
 	scarf.position.y = rad * 0.55
 	var m := scarf.material_override as ShaderMaterial
@@ -283,7 +283,7 @@ static func _crook_lantern(c: CreatureModel) -> SurfaceTool:
 	_rod(st, top, hook, r, wood)
 	var lr := 0.085 * h
 	var at := _lamp_at(c) + Vector3(0, lr * 1.9, 0)
-	_ball(st, at + Vector3(0, -lr * 1.9, 0), lr, LANTERN_GLOW, 0.0, 1.0)
+	_ball(st, at + Vector3(0, -lr * 1.9, 0), lr, LANTERN_GLOW, 0.0, 1.0, 5, 8)
 	_cylinder(st, at + Vector3(0, -lr * 0.95, 0), lr * 0.7, lr * 0.32, BRASS, 0.45)
 	_cylinder(st, at + Vector3(0, -lr * 2.85, 0), lr * 0.75, lr * 0.25, BRASS, 0.45)
 	_rod(st, hook, at + Vector3(0, -lr * 0.8, 0), r * 0.5, BRASS)
@@ -349,9 +349,9 @@ static func _quad(st: SurfaceTool, p: Array, n: Array, col: Color, gloss: float,
 		_vertex(st, p[k] as Vector3, n[k] as Vector3, col, gloss, glow)
 
 
-static func _ball(st: SurfaceTool, at: Vector3, r: float, col: Color, gloss: float, glow: float) -> void:
-	var rings := 6
-	var segs := 10
+# A ball of rings × segs quads (fewer for the small knots: a pixel or two at the heist's 40 px).
+static func _ball(st: SurfaceTool, at: Vector3, r: float, col: Color, gloss: float, glow: float, rings := 6,
+		segs := 10) -> void:
 	for i in rings:
 		for j in segs:
 			var pts: Array = []
@@ -365,8 +365,9 @@ static func _ball(st: SurfaceTool, at: Vector3, r: float, col: Color, gloss: flo
 			_quad(st, [pts[0], pts[3], pts[2], pts[1]], [nrm[0], nrm[3], nrm[2], nrm[1]], col, gloss, glow)
 
 
+# A capped cylinder; each cap is a fan of single triangles (no degenerate halves).
 static func _cylinder(st: SurfaceTool, at: Vector3, r: float, h: float, col: Color, gloss: float) -> void:
-	var segs := 10
+	var segs := 8
 	for j in segs:
 		var a0 := TAU * float(j) / float(segs)
 		var a1 := TAU * float(j + 1) / float(segs)
@@ -374,10 +375,10 @@ static func _cylinder(st: SurfaceTool, at: Vector3, r: float, h: float, col: Col
 		var d1 := Vector3(cos(a1), 0, sin(a1))
 		var up := Vector3(0, h * 0.5, 0)
 		_quad(st, [at + d0 * r - up, at + d0 * r + up, at + d1 * r + up, at + d1 * r - up], [d0, d0, d1, d1], col, gloss, 0.0)
-		var nu: Array = [Vector3.UP, Vector3.UP, Vector3.UP, Vector3.UP]
-		var nd: Array = [Vector3.DOWN, Vector3.DOWN, Vector3.DOWN, Vector3.DOWN]
-		_quad(st, [at + up, at + up + d1 * r, at + up + d0 * r, at + up], nu, col, gloss, 0.0)
-		_quad(st, [at - up, at - up + d0 * r, at - up + d1 * r, at - up], nd, col, gloss, 0.0)
+		for v: Vector3 in [at + up, at + up + d1 * r, at + up + d0 * r]:
+			_vertex(st, v, Vector3.UP, col, gloss, 0.0)
+		for v: Vector3 in [at - up, at - up + d0 * r, at - up + d1 * r]:
+			_vertex(st, v, Vector3.DOWN, col, gloss, 0.0)
 
 
 static func _ring(st: SurfaceTool, at: Vector3, r: float, t: float, col: Color, glow := 0.0) -> void:

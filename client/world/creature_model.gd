@@ -82,12 +82,12 @@ const READABLE := Vector2(0.95, 1.4)
 ## paints it: no lift toward white, a low floor small on screen, so a gold
 ## kind reads gold and a dark kind dark against the ground (scoring lines 1
 ## and 6). Then per kind, over that. LOOK stays the portrait's look.
-const SCENE := {"tone": 0.0, "far_value": 0.04, "far_floor": 0.22, "exposure": 0.9}
+const SCENE := {"tone": 0.04, "far_value": 0.26, "far_floor": 0.5, "exposure": 1.0}
 const SCENE_KIND := {
 	"featherkin": {"paint_tint": Vector3(1.04, 0.98, 0.84)},
-	"tidewalker": {"paint_tint": Vector3(0.8, 0.7, 0.62)},
-	"emberling": {"far_floor": 0.15, "far_value": 0.0},
-	"glassgolem": {"far_value": 0.06},
+	"emberling": {"far_value": 0.0, "far_floor": 0.0, "exposure": 0.6},
+	"tidewalker": {"exposure": 1.2, "far_value": 0.32},
+	"glassgolem": {"far_value": 0.3},
 }
 ## The crew's day rim in the scene: their role colour, a little stronger.
 const SCENE_RIM := 0.55

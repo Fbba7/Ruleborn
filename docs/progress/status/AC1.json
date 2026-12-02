@@ -9,8 +9,8 @@
   "task_state": "claimed",
   "claimed_at": "2026-12-02T04:20:00Z",
   "lease_until": "2026-12-02T08:30:00Z",
-  "updated_at": "2026-12-02T05:33:00Z",
-  "expected_next_update_by": "2026-12-02T06:18:00Z",
+  "updated_at": "2026-12-02T05:58:00Z",
+  "expected_next_update_by": "2026-12-02T06:43:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": null,
@@ -111,5 +111,5 @@
       "answer": "default stands (cycle 255)"
     }
   ],
-  "next_step": "Round 2: verify the round-2 test fails on round 1's look and passes now; render all four shots; commit round 1 and 2 pictures and scores; then round 3, the sneak clip, the outline comparison and the handoff."
+  "next_step": "Round 3: Q3 under 5% per figure (the ink-to-paint seam, the emberling on the carpet, the glass golem's pale edges and lantern glow) and a larger scarf; then the sneak clip (L6) and the outline picture (D16)."
 }

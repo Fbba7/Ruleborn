@@ -86,12 +86,37 @@ func _scene_look() -> void:
 		+ "featherkin), and elsewhere its portrait look is kept", crew.in_scene and not loose.in_scene and kept
 		and float(m.get_shader_parameter("tone")) < 0.05 and tint.x > tint.z,
 		"tone %s, tint %s, kept %s" % [m.get_shader_parameter("tone"), tint, kept])
-	var floor_default := float(RenderingServer.shader_get_parameter_default(m.shader.get_rid(), &"far_floor"))
+	var floor_default := _default(&"far_floor")
 	var ember_floor := float(dark.material().get_shader_parameter("far_floor"))
 	check.call("actors: small on screen a dark kind stays dark (a lower far floor), so its three tones hold",
 		ember_floor < floor_default - 0.15, "far_floor %.2f against %.2f" % [ember_floor, floor_default])
+	# Round 2: a light kind keeps the far lifts (at least the shader's own), so it
+	# stands off the ground at 40 px (the mask's Q3); a guard is lifted more than
+	# the crew, and a dark kind is drawn darker than a light one.
+	var guard := _actor(host, &"glassgolem", Vector3(5.5, 0, 1.5), true)
+	await tree.process_frame
+	var far_default := _default(&"far_value")
+	var crew_far := float(m.get_shader_parameter("far_value"))
+	var lifted := crew_far >= far_default and float(m.get_shader_parameter("far_floor")) >= floor_default \
+		and float(guard.material().get_shader_parameter("far_value")) > crew_far
+	var ember_exp := float(dark.material().get_shader_parameter("exposure"))
+	check.call("actors: in the scene a light kind keeps the far lifts and a guard is lifted more than the crew, "
+		+ "while a dark kind is exposed lower (the mask's Q3 at 40 px)",
+		lifted and ember_exp < float(m.get_shader_parameter("exposure")),
+		"crew far %.2f (default %.2f), guard far %s, exposure %.2f against %s" % [crew_far, far_default,
+			guard.material().get_shader_parameter("far_value"), ember_exp, m.get_shader_parameter("exposure")])
 	host.queue_free()
 	await tree.process_frame
+
+
+# A uniform's default as the shared include writes it (the rendering server
+# gives none for an include's uniform headless; a missing one fails loudly).
+func _default(uniform: StringName) -> float:
+	var src := FileAccess.get_file_as_string("res://world/creature_look.gdshaderinc")
+	var re := RegEx.create_from_string("uniform float %s\\b[^=;]*=\\s*([0-9.]+)" % uniform)
+	var hit := re.search(src)
+	check.call("actors: the shader's default for %s is read" % uniform, hit != null)
+	return float(hit.get_string(1)) if hit != null else NAN
 
 
 func _spread_helper() -> void:
