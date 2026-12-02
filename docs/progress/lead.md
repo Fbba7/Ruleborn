@@ -217,8 +217,10 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxpkwEE8rdcF766Gmswx` (cycle 257,
-2 December 2026 from about 05:39Z, started by the Opus 5.5 launcher).
+Latest lead cycle session: `session_01SNkKxni3fmAuppsmoaQTXc` (cycle 258,
+2 December 2026 from about 06:14Z, started by the Opus 5.5 launcher).
+Cycle 257's was `session_01SNkKxpkwEE8rdcF766Gmswx` (2 December, from
+about 05:39Z).
 Cycle 256's was `session_01SNkKxnwL7c4CYqiJXgv6gG` (2 December, from
 about 05:14Z).
 Cycle 255's was `session_01SNkKxqpdsSt7QT4XMaHzbm` (2 December, from
@@ -531,7 +533,8 @@ Agent sessions (on the repository at main, tagged `ruleborn:ui-wave` and
 |---|---|---|---|---|
 | AC1 | `session_01SNkKxoppEqDjFuHpor8NJo` (Opus 5.5, effort high; the card's tier) | 3D1-AC1-actors (start, cycle 254: OV-R10/D27; to start 3D1-LL1-shadows, merged; merges only after 3D1-LL1-light is on main, pictures re-rendered on that main; a new agent) | `claude/3d-actors` | 2026-12-02 04:18Z |
 | SM1 | `session_01SNkKxncp9QJe4yKmvvXE8g` (Opus 5.5, effort medium; the card's tier) | 3D3-SM1-orders (start, cycle 254: OV-R10/D27, the overseer's look at the stealth pictures is in; 3D3-DT1-orders and 3D3-SM1-stealth merged; the card gains one finish for every mark on the ground) | `claude/3d-stealth-markers` | 2026-12-02 04:18Z |
-| LL1 | `session_01SNkKxrMKbETzV3aXEcYTSV` (Opus 5.5, effort medium; the card's tier) | 3D1-LL1-light (start, cycle 248: 3D1-LL1-shadows merged at b4cdf494; task 3, its dep merged; carries the shadows verdict's still-missing list and D21; WM1-buildings, KT1-props and GR1-ground wait on it, D25) | `claude/3d-light` | 2026-12-02 01:03Z |
+| LL1 | `session_01SNkKxoyHEGc47HZxpDbgGA` (Opus 5.5, effort medium; the card's tier) | 3D1-LL1-light (restart, cycle 258: the handoff at 52dfc6f0 had no ink; by D28/OV-R11 the kit keeps its ink, so LL1 applies its swap c770d21d and world_tests' material check, re-runs the checks and hands off again, M94; the old session idle and replaced) | `claude/3d-light` | 2026-12-02 06:19Z |
+| LL1 | `session_01SNkKxrMKbETzV3aXEcYTSV` (Opus 5.5, effort medium; the card's tier; idle, replaced in cycle 258) | 3D1-LL1-light (start, cycle 248: 3D1-LL1-shadows merged at b4cdf494; task 3, its dep merged; carries the shadows verdict's still-missing list and D21; WM1-buildings, KT1-props and GR1-ground wait on it, D25) | `claude/3d-light` | 2026-12-02 01:03Z |
 | KT1 | `session_01SNkKxqYznAwXPi1B7aJ68t` (Opus 5.5, effort medium; the card's tier) | 3D1-KT1-props (start, cycle 248: OV-R8/D25, DT1's seat freed by 3D3-DT1-cover's merge at b4cdf494; merges only after LL1-shadows and LL1-light are on main; a new agent) | `claude/3d-kit` | 2026-12-02 01:04Z |
 | SM1 | `session_01SNkKxqyBKhtYRyaSdNDwYb` (Opus 5.5, effort medium; the card's tier; idle, task merged at 9cbd538a in cycle 250, M84 tells it to stop) | 3D3-SM1-stealth (restart, cycle 248: 3D3-DT1-cover merged at b4cdf494, its deps all merged; the fourth seat, no phase 1 art task can use it while GR1 waits idle on LL1-light and AC1-actors depends on it; resumes from bc0740e1: bit 4, the SM1-R3 budgets line, full checks; acks M77, M78) | `claude/3d-stealth-markers` | 2026-12-02 01:05Z |
 | DT1 | `session_01SNkKxo76FX4eQUdC7afdsB` (Opus 5.5, effort high; idle, task merged at b4cdf494 in cycle 248) | 3D3-DT1-cover (start, cycle 246: SM1's turn ended waiting on this task (M77), its seat free; dep 3D3-DT1-orders merged; Opus 5.5 high by order 7, it changes `sim/` and spans `sim/` and `client/`; exception `sim/systems.json`) | `claude/3d-sight` | 2026-12-01 23:17Z |
@@ -1270,6 +1273,27 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
+- **Cycle 258**, 2 December 2026, from about 06:14Z (session
+  `session_01SNkKxni3fmAuppsmoaQTXc`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). **Nothing merged:** LL1 marked
+  3D1-LL1-light ready at 52dfc6f0 with no ink on the kit, but the
+  overseer's D28 (OV-R11, e56abaf1) keeps the assembled kit's ink until
+  each piece is replaced by its sculpted model, so the task goes back
+  for LL1's swap c770d21d before any gate run or review; no republish.
+  **OV-R11 done:** the done_when of 3D1-LL1-light and 3D1-WM1-buildings
+  updated from their cards (D28's ink rule; the vault at least 1.5 times
+  the screen area of any other building, spires may stand taller);
+  M94 to LL1, M95 to WM1 (its default stands), M96 to SM1 (the unsure
+  gait tone stands). **Restarted:** LL1 on 3D1-LL1-light
+  (`session_01SNkKxoyHEGc47HZxpDbgGA`, Opus 5.5 at effort medium; its
+  last session was idle). **Granted:** AC1-R6, `client/world/fx_motion.gd`
+  for the one crouch line (M97). **Defaults:** SM1-R6 (Q8 merges without
+  a gait-menu fix; the clipping at TEXT=200 is recorded as a follow-up
+  for the gait menu's owner). **To the overseer:** AC1-R7 as LEAD-OV11
+  (Q3's under 5% near the ground's gray against the outline's fade); the
+  default applies meanwhile. Four running (LL1, WM1, SM1, AC1), the cap;
+  KT1 and GR1 idle by design until 3D1-LL1-light merges (D25).
+
 - **Cycle 257**, 2 December 2026, from about 05:39Z (session
   `session_01SNkKxpkwEE8rdcF766Gmswx`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). **Nothing merged:** no task
@@ -1303,22 +1327,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   builder's default applies meanwhile (M92 tells LL1 to hand off without
   waiting). **No session started:** four running (LL1, WM1, SM1, AC1),
   the cap; KT1 and GR1 idle by design until 3D1-LL1-light merges (D25).
-
-- **Cycle 255**, 2 December 2026, from about 04:39Z (session
-  `session_01SNkKxqpdsSt7QT4XMaHzbm`, started by the Opus 5.5 launcher,
-  Opus 5.5 at effort medium by order 7). **Nothing merged:** no task
-  marked ready, so no gate run and no republish. The changes since cycle
-  254: LL1 pushed light rounds 7 and 8 (c770d21d; round 6's blind pick
-  went to main, so it tries a stronger soft edge on kit props); WM1 grows
-  the vault to the realm's largest building (D20, d2577059); SM1 claimed
-  3D3-SM1-orders (048d8718, M84 and OV-R10 acked); AC1 claimed
-  3D1-AC1-actors and asked AC1-R1 to AC1-R4 (37cf49ef). **AC1-R1
-  granted** (`client/tests/run.gd` in the task's exceptions); AC1-R2,
-  R3 and R4 keep their defaults (no edit to `creature_look.gdshaderinc`,
-  the shared-tile spread inside `CreatureModel`, `world_view.gd` and
-  `cast.gd` untouched); M88 tells AC1. KT1 reads late (02:56Z) but is
-  idle by design, waiting for 3D1-LL1-light on main (D25); no restart.
-  **No session started:** four running (LL1, WM1, SM1, AC1), the cap.
 
 - **Restart, 25 November 2026** (the overseer). The owner restarted the
   program on the 3D quality plan ("Based on the plan made by Fable, let's
