@@ -21,22 +21,24 @@ tidehold, emberreach, verdant, lanternvale, at 7, 12, 19 and 23 o'clock.
 
 ## The D28 round (ink kept), against main `e56abaf1`
 
-Pictures in `d28/`: `realms-H-pre-main-branch.jpg` (main before the shadow pass `d90d1a2` | main now | branch, at each hour) and `NAME-main-branch.jpg` for the slice (half size).
+Rendered at `4b1c457a`, with every piece of the kit inked: the buildings, the town houses, and the heist's pylons and wards (`world_view.gd:324`). An earlier render of this round, at `4e1861f1`, still drew the pylons and wards without ink; its numbers are replaced here. Pictures in `d28/`: `realms-H-pre-main-branch.jpg` (main before the shadow pass `d90d1a2` | main now | branch, at each hour) and `NAME-main-branch.jpg` for the slice (half size).
 
-- **Budget, branch against main, no worse on any picture:**
-  - heist_play: 83,173 triangles and 87 calls (main 84,694 and 89); frame 152,818 and 137 (main 155,856 and 139).
-  - heist_close: 74,987 and 79 (main 76,508 and 81). heist_dusk: 83,291 and 88 (main 84,742 and 89). realm_home: 26,608 and 90 (main 27,567 and 93).
+- **Budget, branch against main:** the same as main within a few triangles, except at dusk. Every picture is inside §21.3's budgets (D13), the heist far under 150 draw calls.
+  - heist_play and heist_world: 84,690 triangles and 89 calls (main 84,694 and 89); heist_play's frame 155,852 and 139 (main 155,856 and 139).
+  - heist_close: 76,504 and 81 (main 76,508 and 81). realm_home: 27,563 and 93 (main 27,567 and 93).
+  - heist_dusk: 84,808 and 90 (main 84,742 and 89): 66 triangles and one draw call more than main, which is likely the dusk light cards (not measured apart).
+  - The earlier saving against main came from the trial's uninked pieces, and D28 undid it.
 - **Q1 and Q2:** the same as main on every picture (`audit.py compare` reports only the budget line and Q3).
-- **Q3, worst per picture, main → branch:** heist_play 0.244 → 0.167; heist_close 0.180 → 0.180; heist_dusk 0.303 → 0.260; heist_world 0.243 → 0.167. No figure rises.
-- **D24 blind picks, ink kept** (the same 28 realm-hour pairs, a fresh shuffle and sides, a judge told nothing of the task):
+- **Q3, worst per picture, main → branch:** heist_play 0.244 → 0.164; heist_world 0.243 → 0.166; heist_close 0.180 → 0.179; heist_dusk 0.303 → 0.254. No figure rises.
+- **D24 blind picks, ink kept** (the same 28 realm-hour pairs, a fresh shuffle and fresh sides, one judge per set, told nothing of the task):
 
 | Against | Base | Branch | Tie | Base's wins |
 |---|---:|---:|---:|---|
-| main before the shadow pass (`d90d1a2`, the card's baseline) | 7 | 21 | 0 | emberreach 7 and 19; tidehold 7 and 19; skyfield 19 and 23; verdant 23 |
-| main now (`e56abaf1`) | 11 | 17 | 0 | all six realms but lanternvale at 7; skyfield and tidehold at 12; emberreach 19; skyfield and verdant 23 |
+| main before the shadow pass (`d90d1a2`, the card's baseline) | 0 | 28 | 0 | none |
+| main now (`e56abaf1`) | 11 | 17 | 0 | emberreach, skyfield and tidehold at 7; heart, tidehold and verdant at 12; heart, skyfield, tidehold and verdant at 19; verdant at 23 |
 
-  - The judge's reasons for the base's wins were mostly "brighter" or "crisper contrast", in close calls. The branch's wins were mostly its glowing lamps and cards at dusk and night.
-  - Read literally, D24 asks for no realm-hour to lose. Seven of 28 still lose a single judge's pick against the baseline. That is the verifier's call (plan section 8); the ink, the rule D28 settled, is no longer the cause.
+  - Against the baseline, the judge's reasons were mostly the branch's shadows giving depth and its lamps and cards giving focal points. The key was checked: the branch sat on the left in 12 pairs, the judge picked left 12 times, and every pair's side matches its source.
+  - Against main now, the base's wins were mostly "brighter" or "more saturated", in close calls. D24 compares against the baseline, where no realm-hour loses in this round. One judge per set: a single round, not a panel.
 
 ## Budgets and measures (round 4 against main, the audit set)
 

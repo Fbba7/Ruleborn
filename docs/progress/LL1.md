@@ -21,7 +21,7 @@
 
 ### 3D1-LL1-light, with the ink kept (2 December 2026, M94)
 
-Ready at `ready_sha` in `docs/progress/status/LL1.json`, where the full checks are recorded. The branch contains main `37db7608` (cycle 258; the pictures were rendered at `e56abaf1`, the same code). Pictures, tables and the blind rounds are in `docs/art/3d-quality/audit/light/README.md`, section "The D28 round (ink kept)", with the pictures in `audit/light/d28/`.
+Ready at `ready_sha` in `docs/progress/status/LL1.json`, where the full checks are recorded. The branch contains main `37db7608` (cycle 258; the pictures were rendered at `4b1c457a`). Pictures, tables and the blind rounds are in `docs/art/3d-quality/audit/light/README.md`, section "The D28 round (ink kept)", with the pictures in `audit/light/d28/`.
 
 **What changed since the first handoff:**
 - Commit 589f693 applies the swap c770d21d:
@@ -38,13 +38,13 @@ Ready at `ready_sha` in `docs/progress/status/LL1.json`, where the full checks a
 - **D26:** done.
 - **Light cards:** done.
 - **Undersides:** done.
-- **Budget:** done, lower than main on every audit picture.
+- **Budget:** done. Within §21.3 on every audit picture and the same as main within a few triangles; heist_dusk is 66 triangles and one draw call above main (likely the dusk light cards). The earlier saving came from the trial's uninked pieces.
 - **Q1 to Q3:** no worse than main.
 - **D24:** blind picks with the ink kept, 28 realm-hour pairs each, by a judge told nothing of the task:
-  - against main before the shadow pass (`d90d1a2`): **branch 21, base 7**;
+  - against main before the shadow pass (`d90d1a2`): **branch 28, base 0**;
   - against main now: branch 17, base 11.
-  - The base's seven wins, mostly "brighter" in close calls: emberreach at 7 and 19; tidehold at 7 and 19; skyfield at 19 and 23; verdant at 23.
-  - Read literally, D24 allows none, so this is the verifier's call. The ink is no longer the cause.
+  - Against main now, the base's 11 wins were mostly "brighter" in close calls. D24 compares against the baseline.
+  - Rendered at `4b1c457a`, with the pylons and wards inked; this replaces the round at `4e1861f1` (21 to 7), which still drew them without ink. One judge per set.
 - **heist_play at least 16 of 20:** for the verifier's scoring sheet. LL1 does not score its own work.
 
 **Files outside the card's list:**
