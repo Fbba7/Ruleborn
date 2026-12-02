@@ -9,12 +9,12 @@
   "task_state": "in_progress",
   "claimed_at": "2026-12-02T01:06:59Z",
   "lease_until": "2026-12-02T04:27:30Z",
-  "updated_at": "2026-12-02T01:39:57Z",
-  "expected_next_update_by": "2026-12-02T02:24:57Z",
+  "updated_at": "2026-12-02T01:46:06Z",
+  "expected_next_update_by": "2026-12-02T02:31:06Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "f959feba",
-    "next_step": "Props placed and drawn: feature models at their tiles, groups by the buildings, edge clumps in all 16 sectors (heist lived-in: 13 feature, 26 group, 48 edge, 7,933 triangles, one props mesh; tufts folded into the prop layer so the realm stays at 7 meshes). KitPropsTests and KitTests pass locally. Next: render round 1 (heist_play), score, revise."
+    "next_step": "Round 1 rendered. Props slimmed (trees 100-111, boulder 56, stones 40, bushes 47 triangles) and edge clumps cut to two per sector: heist_play mesh 58,895 (main 56,842; limit 60,000), 90 draws (main 89). Lived-in: 13 feature, 26 group, 32 edge, 4,443 triangles. Tests pass. Next: score round 1, revise (rounds 2 and 3)."
   },
   "precheck": null,
   "gate_request": null,
@@ -35,6 +35,13 @@
       "at": "2026-12-02T01:27:30Z",
       "ask": "KitTests requires kit.hero.triangles > 0 for TREE and BOULDER tiles; sculpted props now draw in their own mesh. May KitTests also count the props mesh?",
       "default": "A small inked footing stays in the hero layer on those tiles, so KitTests passes unchanged."
+    },
+    {
+      "id": "KT1-R3",
+      "to": "lead",
+      "at": "2026-12-02T01:46:06Z",
+      "ask": "The props add about 2,050 mesh triangles to heist_play (58,895 against main's 56,842), under section 21.3's 60,000; the edge cannot be dressed for less (32 props). Plan rule 5 says the budget line must not get worse; D13 says the room comes from simpler far figures (task 7). May the props keep this room under 60,000?",
+      "default": "I keep the props at this cost, under 60,000, and record the rise in the handoff for task 7 / 3D1-M1-slice to absorb; if you say no, I cut the edge to one prop per sector."
     }
   ],
   "answers": []
