@@ -240,7 +240,7 @@ func set_hour(new_hour: int) -> void:
 		n.set_shader_parameter("strength", 0.3 * after_dark)
 	if is_instance_valid(_cards):
 		_cards.strength = {"day": 0.0, "dusk": LookLightCards.DUSK, "night": LookLightCards.NIGHT}[key] \
-			if not dawn else 0.0
+			if not dawn else LookLightCards.DAWN
 		_cards.follow()
 	if _clouds != null:
 		var lit: Color = light[0]
@@ -378,8 +378,11 @@ func island(statics: Node3D, grid: Vector2i, seed_from: int, colours: Dictionary
 	if old_cards != null:
 		old_cards.name = "Gone"
 		old_cards.queue_free()
+	LookLightCards.forget()
 	_cards = LookLightCards.new(statics)
 	statics.add_child(_cards)
+	# Read the meshes' glows now, while the island loads, not at the switch to dusk.
+	_cards.follow()
 	# The hour's light and colours, the patches' sun among them.
 	set_hour(hour)
 

@@ -1008,7 +1008,32 @@ func _cards(view: WorldView) -> void:
 				for g: Vector3 in glows:
 					best = minf(best, c.distance_to(g))
 				near = near and best < 0.9
+	# At dawn the kit's windows still glow a little, so their cards do too.
+	var dawn := -1.0
+	if node != null:
+		view.set_sky_hour(7)
+		dawn = float(node.get("strength"))
 	view.set_sky_hour(was)
+	# A toon piece whose material does not glow (toon.gdshader's glow_from_alpha
+	# left at 0) gets no card, however low its vertex alpha.
+	var dull_cells := -1
+	if node != null:
+		var dull := MeshInstance3D.new()
+		var st := SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		for v: Vector3 in [Vector3(0, 1, 0), Vector3(0.2, 1, 0), Vector3(0, 1.2, 0)]:
+			st.set_color(Color(1, 0.8, 0.4, 0.2))
+			st.add_vertex(v)
+		dull.mesh = st.commit()
+		var dm := ShaderMaterial.new()
+		dm.shader = preload("res://world/toon.gdshader")
+		dull.material_override = dm
+		var lone: Array[MeshInstance3D] = [dull]
+		dull_cells = (node.get_script() as GDScript).call("_cells", lone, view.statics).size()
+		dull.free()
+	check.call("light cards: a little at dawn, none on a toon piece that does not glow",
+		dawn > 0.0 and dawn < float(strengths.get(19, 0.0)) and dull_cells == 0,
+		"dawn strength %.2f (dusk %s), cards on a dull piece %d" % [dawn, strengths.get(19, 0.0), dull_cells])
 	var m := node.material_override as ShaderMaterial if node != null else null
 	var code := m.shader.code if m != null and m.shader != null else ""
 	var card := code.contains("blend_add") and code.contains("unshaded") and not code.contains("screen_texture") \
