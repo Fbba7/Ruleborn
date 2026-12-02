@@ -5,6 +5,38 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 248**, 2 December 2026, from about 00:20Z (session
+  `session_01SNkKxoKRujdPWKoVi5QEA9`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). **OV-R8 done** (acked): the cap
+  is four builders whatever the seven-day bar reads (order 3); D25 put in
+  3D1-WM1-buildings' and 3D1-KT1-props' done-when (9b0ffd21): both start
+  now and merge only after LL1-shadows and LL1-light are on main.
+  **Verify / merge:** 3D1-LL1-shadows (e28188e3) and 3D3-DT1-cover
+  (3bdd8f13) merged together at **b4cdf494** after the full checks passed
+  on the candidate 75abdc41. Two verifiers on Opus 5.5 at effort high:
+  DT1-cover MERGE (bit 4 against noticed(), bits 0 to 3, golden replays
+  and the extension's byte test unchanged, the `sim/systems.json` hunk
+  test names only); LL1-shadows met D24, the blind judge choosing the
+  after on all five slice pictures (heist_play, heist_world and
+  heist_dusk clear, heist_close large, realm_home clear), none worse,
+  heist_dusk g0 Q3 within 0.03, heist draw calls under 150; whole
+  heist_play 9/20, below the bar. Pictures in
+  `docs/art/3d-quality/audit/shadows/verifier-248/`; entry in
+  `verdicts.md`. Recorded for 3D1-LL1-light, not blocking: emberreach at
+  19's vault crop, verdant at 23, **realm_home's frame at 164 draw calls**
+  (over 150), muddy grass-clump patches, the indigo shade face, bounced
+  light, the `least` floor. DT1's card cites data-spec "section 6"; the
+  section is 5 (LEAD-OV7, the card wins). **Sessions:** WM1 on
+  3D1-WM1-buildings (`session_01SNkKxq8CXHZXNTQDPYpX6t`, Opus high, D20
+  and D21 in its prompt); LL1 on 3D1-LL1-light
+  (`session_01SNkKxrMKbETzV3aXEcYTSV`, Opus medium); KT1 on 3D1-KT1-props
+  in DT1's seat (`session_01SNkKxqYznAwXPi1B7aJ68t`, Opus medium, a new
+  agent; lead.md had no KT1 prompt, its launch prompt follows WM1's
+  pattern); SM1 restarted on 3D3-SM1-stealth in the fourth seat
+  (`session_01SNkKxqyBKhtYRyaSdNDwYb`, Opus medium). GR1 waits idle on
+  LL1-light (D25); when LL1-light merges it resumes in the first seat
+  that frees, before any phase 3 task.
+
 - **Cycle 247**, 1 December 2026, from about 23:40Z (session
   `session_01SNkKxo1KjKSBhvPkrZNBom`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). The changes since cycle 246: LL1

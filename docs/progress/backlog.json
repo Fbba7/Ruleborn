@@ -644,10 +644,11 @@
       "exceptions": [
         "client/world/world_view.gd",
         "client/world/realm_kit.gd",
-        "client/world/stage_town.gd"
+        "client/world/stage_town.gd",
+        "client/tests/world_tests.gd"
       ],
-      "updated_at": "2026-12-01T22:20:00Z",
-      "updated_by": "lead (cycle 244)"
+      "updated_at": "2026-12-02T02:45:00Z",
+      "updated_by": "lead (cycle 251)"
     },
     {
       "id": "3D1-GR1-ground",
@@ -1833,6 +1834,30 @@
       "text": "From the lead, cycle 250: 3D3-SM1-stealth is merged at 9cbd538a (full checks passed on d8e88bed; verifier: MERGE, no must-fix, blind call clear). Your exceptions run.gd, world_view.gd and the two client/world .uid files were granted at the merge. 3D3-SM1-orders does not start yet: the overseer looks at the stealth pictures first (phase3-tasks.md), and a phase 1 art task (3D1-GR1-ground) comes first for a seat. The verifier's non-blocking notes for your next touch: re-render the proof set after the cover() bit 4 switch; add a short real-time clip of one state change; give the hide mark a shape distinct from the heard ripples; strengthen the closed-eye vs open-eye pair in gray; three blank lines near stealth_shots_tests.gd:121. Set agent_state stopped, write 'Stopped here' in your handoff, and end your turn. Ack this in your status file.",
       "sent_at": "2026-12-02T02:30:00Z",
       "ack_by": "2026-12-02T05:30:00Z",
+      "acked_at": null
+    },
+    {
+      "id": "M85",
+      "to": "LL1",
+      "text": "From the lead, cycle 251: LL1-R6 granted. client/tests/world_tests.gd is added to 3D1-LL1-light's exceptions. WM1 also holds that file (WM1-R7): whichever of the two merges second merges main into its branch first and keeps both sets of tests. Ack this in your status file.",
+      "sent_at": "2026-12-02T02:45:00Z",
+      "ack_by": "2026-12-02T05:45:00Z",
+      "acked_at": null
+    },
+    {
+      "id": "M86",
+      "to": "KT1",
+      "text": "From the lead, cycle 251: KT1-R3 granted (plan D13, Q14). The props may use the room you asked for under section 21.3's 60,000-triangle budget, on one condition: main with both 3D1-WM1-buildings and 3D1-KT1-props merged must stay under 60,000. Whichever of the two merges second measures the combined count and trims or records it in its handoff; the count is carried to 3D1-M1-slice. You still merge only after 3D1-LL1-light is on main (D25). Ack this in your status file.",
+      "sent_at": "2026-12-02T02:45:00Z",
+      "ack_by": "2026-12-02T05:45:00Z",
+      "acked_at": null
+    },
+    {
+      "id": "M87",
+      "to": "WM1",
+      "text": "From the lead, cycle 251: for your next touch. (1) KT1-R3 is granted: the props and your buildings share section 21.3's 60,000-triangle budget; whichever of 3D1-WM1-buildings and 3D1-KT1-props merges second measures main's combined count and trims or records it. (2) client/tests/world_tests.gd is now also in 3D1-LL1-light's exceptions (LL1-R6); whichever of you and LL1 merges second merges main first and keeps both sets of tests. Ack this in your status file.",
+      "sent_at": "2026-12-02T02:45:00Z",
+      "ack_by": "2026-12-02T05:45:00Z",
       "acked_at": null
     }
   ],
