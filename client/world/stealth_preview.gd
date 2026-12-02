@@ -1,0 +1,261 @@
+class_name StealthPreview
+extends RefCounted
+## The order preview while aiming (3D3-SM1-orders, Q8, Direction F): before
+## a held order is confirmed, the ground shows where the chosen crew member
+## would walk, the first point a guard would see it, and how far its steps
+## would be heard.
+##
+##   path     `route()`, a soft line from the crew member to the target: the
+##            calm tone while unseen, the alarm's red from the seen point on;
+##            a stretch over a raised wall in a tone of its own; no way
+##            there, a soft cross on the target and no line.
+##   seen     `foresee()`'s seen point: a red mark on the path, tied by a
+##            fading line to the guard that would see it. A path with no
+##            seen point is drawn whole in the calm tone: safe at a glance.
+##   noise    `noise()` for the crew member's gait at the target: the tiles
+##            its steps reach, a soft field fading with the steps, and a
+##            ring under each guard that would hear them.
+##
+## All of it is read from RulebornReplay as the data spec gives it, on a
+## change of crew member or target tile only (spec section 7: `foresee()` is
+## a dry run of up to TICKS ticks); a change of gait reads `noise()` alone.
+## Nothing here decides what a guard sees or hears. The dry run walks at the
+## gait the crew member has now (the spec's foresee() takes no gait), so the
+## path is called safe only when the chosen gait is that one; at another gait
+## it is drawn in a plain pale tone, never the calm one (request SM1-R5).
+
+## How far ahead the dry run looks (the data spec's cap: 10 seconds).
+const TICKS := 300
+## The path's width, and how high the marks sit over the zones.
+const WIDTH := 0.2
+const LIFT := 0.09
+## The mesh's own opacity, under each mark's alpha.
+const OPACITY := 0.9
+## The tones: calm for unseen, the alarm's red once seen, the wall's own.
+const CALM := Color("#E9F5E1")
+const WALL := Color("#B9A6F0")
+const NOISE := Color("#F4D58A")
+## The path's tone when the chosen gait is not the one the dry run walks at:
+## neither safe nor seen for sure, a plain pale line.
+const UNSURE := Color("#D8D2C4", 0.75)
+
+## How many times `foresee()` has been called, for the tests.
+static var foresee_calls := 0
+
+var view: WorldView
+var mesh: MeshInstance3D
+## The last reading: member, tile, gait, path (Array[Vector2i]), crossing
+## (the path's tiles on a wall), none (no way there), sure (the chosen gait
+## is the one the dry run walks at), safe (sure and never seen), seen_tick,
+## seen_at and seen_by (when seen), heard_by and the noise tiles.
+var last := {}
+
+var _key := []
+
+
+## The view's preview, made on first use and kept on the view.
+static func of(v: WorldView) -> StealthPreview:
+	if v.has_meta("stealth_preview"):
+		return v.get_meta("stealth_preview")
+	var p := StealthPreview.new()
+	p.view = v
+	p.mesh = MeshInstance3D.new()
+	p.mesh.name = "OrderPreview"
+	p.mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	p.mesh.material_override = WorldView.clear_material(OPACITY)
+	p.mesh.visible = false
+	v.world.add_child(p.mesh)
+	v.set_meta("stealth_preview", p)
+	return p
+
+
+## Aims crew member `member` at `tile` with gait `gait` (0 walk, 1 crouch,
+## 2 run): reads what the order would do when the aim moved, and draws it.
+func aim(member: int, tile: Vector2i, gait: int) -> void:
+	var replay := view.replay
+	if replay == null or member < 0:
+		return
+	var key := [replay.get_instance_id(), member, tile]
+	if key != _key:
+		_key = key
+		_read(member, tile)
+		last["gait"] = -1
+	if int(last["gait"]) != gait:
+		last["gait"] = gait
+		# The dry run walks at the gait the member has now: only at that gait
+		# is its reading sure, and only a sure reading is called safe.
+		last["sure"] = HeistController.GAITS.find(str(_member(member).get("gait", ""))) == gait
+		last["safe"] = last["sure"] and not last["none"] and int(last.get("seen_tick", -1)) < 0
+		var n: Dictionary = replay.noise(tile.x, tile.y, gait)
+		last["noise"] = n.get("tiles", PackedInt32Array())
+		last["steps"] = n.get("steps", PackedByteArray())
+		last["heard_by"] = n.get("heard_by", PackedInt32Array())
+	_draw()
+	mesh.visible = true
+
+
+## Lets go of the aim: the preview leaves the ground.
+func clear() -> void:
+	mesh.visible = false
+	_key = []
+
+
+func _member(member: int) -> Dictionary:
+	var crew := view.replay.crew()
+	return crew[member] if member < crew.size() else {}
+
+
+func _read(member: int, tile: Vector2i) -> void:
+	var replay := view.replay
+	var path: Array = replay.route(member, tile.x, tile.y)
+	var size := replay.size()
+	var on_grid := tile.x >= 0 and tile.y >= 0 and tile.x < size.x and tile.y < size.y
+	var here := false
+	if member < replay.crew().size():
+		here = Vector2i((replay.crew()[member]["at"] as Vector2).floor()) == tile
+	var walls := {}
+	for w: Vector2i in replay.walls():
+		walls[w] = true
+	var crossing: Array[Vector2i] = []
+	for t: Vector2i in path:
+		if walls.has(t):
+			crossing.append(t)
+	last = {"member": member, "tile": tile, "path": path, "crossing": crossing,
+		"none": path.is_empty() and not here, "safe": false, "sure": false, "gait": -1}
+	if not on_grid or path.is_empty():
+		return
+	var f: Dictionary = replay.foresee(member, tile.x, tile.y, TICKS)
+	foresee_calls += 1
+	last["seen_tick"] = int(f.get("seen_tick", -1))
+	last["arrives"] = int(f.get("arrives", -1))
+	if last["seen_tick"] >= 0:
+		last["seen_at"] = f["seen_at"]
+		last["seen_by"] = int(f["seen_by"])
+
+
+func _ground(at: Vector2) -> Vector3:
+	return view.world_at(at) + Vector3(0, LIFT, 0)
+
+
+func _draw() -> void:
+	var g := StealthPaint.Sheet.new()
+	_draw_noise(g)
+	var path: Array = last["path"]
+	if last["none"]:
+		StealthPaint.cross(g, _ground(Vector2(last["tile"]) + Vector2(0.5, 0.5)), 0.6, 0.14, Palette.ALARM)
+	elif not path.is_empty():
+		_draw_path(g, path)
+	mesh.mesh = g.mesh() if g.triangles > 0 else null
+
+
+## The path: a smooth soft line, calm up to the seen point, red after it.
+func _draw_path(g: Geo, path: Array) -> void:
+	var crew := view.replay.crew()
+	var member := int(last["member"])
+	var pts: Array[Vector3] = []
+	var cols: Array[Color] = []
+	var seen_k := path.find(last.get("seen_at", Vector2i(-9, -9)))
+	var walls: Array = last["crossing"]
+	if member < crew.size():
+		pts.append(_ground(crew[member]["at"]))
+		cols.append(Palette.ALARM if seen_k == 0 else (CALM if last["sure"] else UNSURE))
+	for k in path.size():
+		var t: Vector2i = path[k]
+		pts.append(_ground(Vector2(t) + Vector2(0.5, 0.5)))
+		if walls.has(t):
+			cols.append(WALL)
+		elif seen_k >= 0 and k >= seen_k:
+			cols.append(Palette.ALARM)
+		else:
+			cols.append(CALM if last["sure"] else UNSURE)
+	# Smooth the colours with the points, so the tones blend where they meet.
+	var smooth_pts := StealthPaint.smooth(pts)
+	var smooth_cols := _smooth_colours(cols)
+	StealthPaint.ribbon(g, smooth_pts, WIDTH, smooth_cols)
+	var end := pts[-1]
+	StealthPaint.soft_ring(g, end, 0.16, 0.34, smooth_cols[-1], 20)
+	if seen_k >= 0:
+		var at := _ground(Vector2(last["seen_at"]) + Vector2(0.5, 0.5)) + Vector3(0, 0.01, 0)
+		StealthPaint.blob(g, at, 0.3, Palette.ALARM, 0.5, 18)
+		StealthPaint.blob(g, at, 0.11, Color(Palette.PAPER, 0.95), 0.6, 12)
+		var by := int(last["seen_by"])
+		var guards := view.replay.guards()
+		if by >= 0 and by < guards.size():
+			var gat := _ground(guards[by]["at"]) + Vector3(0, 0.01, 0)
+			var tether: Array[Vector3] = [at, at.lerp(gat, 0.5), gat]
+			var tc: Array[Color] = [Color(Palette.ALARM, 0.9), Color(Palette.ALARM, 0.6), Color(Palette.ALARM, 0.25)]
+			StealthPaint.ribbon(g, tether, 0.08, tc)
+			StealthPaint.soft_ring(g, gat, 0.3, 0.5, Color(Palette.ALARM, 0.9), 20)
+
+
+## Chaikin's cut applied to the colours as StealthPaint.smooth does the points.
+static func _smooth_colours(cols: Array[Color], rounds := 2) -> Array[Color]:
+	var out := cols
+	for r in rounds:
+		if out.size() < 3:
+			return out
+		var next: Array[Color] = [out[0]]
+		for k in out.size() - 1:
+			next.append(out[k].lerp(out[k + 1], 0.25))
+			next.append(out[k].lerp(out[k + 1], 0.75))
+		next.append(out[-1])
+		out = next
+	return out
+
+
+## The noise: a soft field over the tiles the steps reach, strongest at the
+## target and fading with the steps; each corner of the field takes the
+## share of its four tiles that are reached, so its rim is a fade, never a
+## tile outline. A ring under each guard that would hear.
+func _draw_noise(g: Geo) -> void:
+	var tiles: PackedInt32Array = last.get("noise", PackedInt32Array())
+	if tiles.is_empty():
+		return
+	var steps: PackedByteArray = last.get("steps", PackedByteArray())
+	var size := view.replay.size()
+	var reach := 1
+	for s in steps:
+		reach = maxi(reach, s)
+	var strength := {}
+	for k in tiles.size():
+		var s := float(steps[k]) if k < steps.size() else 0.0
+		strength[tiles[k]] = 0.55 - 0.3 * s / float(reach)
+	var near := {}
+	for t: int in strength:
+		for dy in range(-1, 2):
+			for dx in range(-1, 2):
+				var x := t % size.x + dx
+				var y := t / size.x + dy
+				if x >= 0 and y >= 0 and x < size.x and y < size.y:
+					near[y * size.x + x] = true
+	for t: int in near:
+		var p := Vector2i(t % size.x, t / size.x)
+		var c := view.world_at(Vector2(p) + Vector2(0.5, 0.5)) + Vector3(0, LIFT - 0.02, 0)
+		var a := []
+		for corner: Vector2i in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(1, 1), Vector2i(0, 1)]:
+			a.append(_corner(strength, p + corner, size))
+		if a.max() <= 0.0:
+			continue
+		var v := [c + Vector3(-0.5, 0, -0.5), c + Vector3(0.5, 0, -0.5), c + Vector3(0.5, 0, 0.5),
+			c + Vector3(-0.5, 0, 0.5)]
+		var col: Array[Color] = []
+		for k in 4:
+			col.append(Color(NOISE, a[k]))
+		StealthPaint.tri(g, v[0], v[1], v[2], col[0], col[1], col[2])
+		StealthPaint.tri(g, v[0], v[2], v[3], col[0], col[2], col[3])
+	var guards := view.replay.guards()
+	for gi: int in last.get("heard_by", PackedInt32Array()):
+		if gi < guards.size():
+			var at := _ground(guards[gi]["at"]) + Vector3(0, 0.01, 0)
+			StealthPaint.soft_ring(g, at, 0.24, 0.46, Color(NOISE.darkened(0.2), 0.95), 20)
+			StealthPaint.soft_ring(g, at, 0.5, 0.64, Color(NOISE.darkened(0.2), 0.6), 20)
+
+
+## A field corner's strength: the mean of the four tiles that meet at it.
+static func _corner(strength: Dictionary, corner: Vector2i, size: Vector2i) -> float:
+	var s := 0.0
+	for d: Vector2i in [Vector2i(-1, -1), Vector2i(0, -1), Vector2i(-1, 0), Vector2i(0, 0)]:
+		var q := corner + d
+		if q.x >= 0 and q.y >= 0 and q.x < size.x and q.y < size.y:
+			s += float(strength.get(q.y * size.x + q.x, 0.0))
+	return s / 4.0

@@ -66,11 +66,13 @@ static func icon(state: String) -> Array[PackedVector2Array]:
 	var out: Array[PackedVector2Array] = []
 	match state:
 		"Unaware":
-			out.append(_band(Vector2(0, -0.45), 0.8, 25.0, 155.0, 0.17))
-			for a: float in [55.0, 90.0, 125.0]:
+			# A heavy shut lid low in the icon, its lashes hanging below it, the
+			# middle left empty: told from the open eye even blurred (M84).
+			out.append(_band(Vector2(0, -0.3), 0.82, 22.0, 158.0, 0.3))
+			for a: float in [52.0, 76.0, 104.0, 128.0]:
 				var d := Vector2.from_angle(deg_to_rad(a))
-				var p := Vector2(0, -0.45) + d * 0.8
-				out.append(_stroke(p, p + d * 0.36, 0.13))
+				var p := Vector2(0, -0.3) + d * 0.9
+				out.append(_stroke(p, p + d * 0.36, 0.2))
 		"Suspicious":
 			out.append(_band(Vector2(0, -0.33), 0.38, 180.0, 330.0, 0.22))
 			out.append(_band(Vector2(0, -0.33), 0.38, -30.0, 70.0, 0.22))
@@ -86,9 +88,10 @@ static func icon(state: String) -> Array[PackedVector2Array]:
 				Vector2(-0.1, 0.32)]))
 			out.append(_disc(Vector2(0, 0.64), 0.16))
 		"Searching":
-			out.append(_band(Vector2(0, 0.62), 0.98, 216.0, 324.0, 0.14))
-			out.append(_band(Vector2(0, -0.62), 0.98, 36.0, 144.0, 0.14))
-			out.append(_disc(Vector2.ZERO, 0.27))
+			# Wide open: a full almond outline and a large pupil filling its middle.
+			out.append(_band(Vector2(0, 0.62), 0.98, 216.0, 324.0, 0.18))
+			out.append(_band(Vector2(0, -0.62), 0.98, 36.0, 144.0, 0.18))
+			out.append(_disc(Vector2.ZERO, 0.4))
 		"Returning":
 			var c := Vector2(0.0, -0.15)
 			out.append(_band(c, 0.42, 180.0, 360.0, 0.2))

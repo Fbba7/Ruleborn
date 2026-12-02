@@ -8,7 +8,7 @@ extends RefCounted
 ##             and fainter for mid and far, the corner of the eye fainter
 ##             still. Told apart in gray too, not by hue.
 ##   cover     on a tile of a shown zone only (Q5): an ink dot where the
-##             tile is unlit, a pale ring where a crew member would be
+##             tile is unlit, a pale leaf where a crew member would be
 ##             hidden now (bit 4, D23), from `cover()`. A lantern-lit tile hides nothing and has no mark.
 ##   heard     rings on the tile a guard heard a sound from, from guards()'
 ##             `heard`, held for HEARD_SECONDS after the tick it was heard.
@@ -30,6 +30,12 @@ const OPACITY := 0.62
 const EDGE_OPACITY := 0.9
 ## How long a heard sound's rings stay, in seconds of the heist.
 const HEARD_SECONDS := 1.5
+## How far a zone's rim fades out past its last tile, and how far a nearer
+## zone's tone spills over into the next band, in tiles.
+const FEATHER := 0.42
+const SPILL := 0.22
+## The heard ripples' inner and outer radii, in shape units, at age 0.
+const RIPPLES := [Vector2(0.44, 0.56), Vector2(0.84, 0.94)]
 
 ## How many times `zones()` has been read, for the tests (spec section 8:
 ## once on a change of guard or tick, never every frame).
@@ -163,9 +169,9 @@ static func sight(view: WorldView) -> void:
 			# alpha is rescaled to the overlay's opacity under the edge's.
 			var col := colour(z)
 			col.a *= OPACITY / EDGE_OPACITY
-			edge.box(Geo.place(c + Vector3(0, 0.03, 0)), Vector3(0.98, 0.02, 0.98), col)
+			edge.box(Geo.place(c + Vector3(0, 0.03, 0)), Vector3(1.0, 0.02, 1.0), col)
 		else:
-			g.box(Geo.place(c + Vector3(0, 0.03, 0)), Vector3(0.98, 0.02, 0.98), colour(z))
+			g.box(Geo.place(c + Vector3(0, 0.03, 0)), Vector3(1.0, 0.02, 1.0), colour(z))
 		_edges(edge, c, p, z, size)
 		var mark := cover_mark(z, _cover[t] if t < _cover.size() else 0)
 		if mark != "":
@@ -187,44 +193,107 @@ static func sight(view: WorldView) -> void:
 		view.overlay.material_override = WorldView.clear_material(OPACITY)
 
 
-## The lines round a zone tile: a dark red line where the sight ends, a thin
-## pale line where one zone meets the next, so the steps read as bands.
+## A mark's shape, in a square of [-1, 1] (1 is half a tile), as polygons:
+## "hide" a filled leaf, pointed at both ends; "heard" a dot and two ripples;
+## "dark" a round dot. The leaf is told apart from the round marks by shape.
+static func shape(kind: String) -> Array[PackedVector2Array]:
+	var out: Array[PackedVector2Array] = []
+	match kind:
+		"hide":
+			out.append(_leaf(0.46, 0.86))
+		"heard":
+			out.append(_arc(0.0, 0.24, 0.0, 360.0))
+			for r: Vector2 in RIPPLES:
+				for k in 6:
+					out.append(_arc(r.x, r.y, k * 60.0, k * 60.0 + 60.0))
+		"dark":
+			out.append(_arc(0.0, 0.34, 0.0, 360.0))
+	return out
+
+
+static func _leaf(w: float, h: float) -> PackedVector2Array:
+	var out := PackedVector2Array()
+	for k in 12:
+		var t := float(k) / 12.0
+		out.append(Vector2(w * sin(PI * t), lerpf(-h, h, t)))
+	for k in 12:
+		var t := float(k) / 12.0
+		out.append(Vector2(-w * sin(PI * t), lerpf(h, -h, t)))
+	return out
+
+
+static func _arc(r_in: float, r_out: float, from: float, to: float) -> PackedVector2Array:
+	var out := PackedVector2Array()
+	var n := maxi(3, int((to - from) / 15.0))
+	for k in n + 1:
+		out.append(Vector2.from_angle(deg_to_rad(lerpf(from, to, float(k) / n))) * r_out)
+	if r_in <= 0.0:
+		return out
+	for k in range(n, -1, -1):
+		out.append(Vector2.from_angle(deg_to_rad(lerpf(from, to, float(k) / n))) * r_in)
+	return out
+
+
+## A zone tile's rims, painted soft on the edge mesh (D27): where the sight
+## ends, its tone fades out over FEATHER past the tile, with a rounded fan at
+## an outer corner; where a nearer zone meets the next, the nearer tone
+## spills a short fade over, so the bands step without a drawn line.
 static func _edges(edge: Geo, c: Vector3, p: Vector2i, z: int, size: Vector2i) -> void:
-	for side: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
-		var q := p + side
-		var other := 0
-		if q.x >= 0 and q.y >= 0 and q.x < size.x and q.y < size.y:
-			other = int(drawn.get(q.y * size.x + q.x, 0))
-		var col: Color
-		var w := 0.07
+	var col := colour(z)
+	col.a *= OPACITY / EDGE_OPACITY
+	var y := Vector3(0, 0.035, 0)
+	var open := {}
+	for side: Vector2i in [Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0), Vector2i(0, -1)]:
+		var other := _at(p + side, size)
+		var dir := Vector3(side.x, 0, side.y)
+		var across := Vector3(-side.y, 0, side.x)
+		var a0 := c + y + dir * 0.5 - across * 0.5
+		var a1 := c + y + dir * 0.5 + across * 0.5
 		if other & 3 == 0:
-			col = Palette.ALARM.darkened(0.35)
+			open[side] = true
+			StealthPaint.strip(edge, a0, a1, a0 + dir * FEATHER, a1 + dir * FEATHER, col, StealthPaint.fade(col))
 		elif other & 3 > z & 3:
-			# Drawn once, by the nearer zone's tile.
-			col = Color(Palette.PAPER, 0.85)
-			w = 0.035
-		else:
+			StealthPaint.strip(edge, a0, a1, a0 + dir * SPILL, a1 + dir * SPILL, Color(col, col.a * 0.6),
+				StealthPaint.fade(col))
+	# An outer corner, where two open sides meet: a quarter fan rounds it off.
+	for k in 4:
+		var s0: Vector2i = [Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0), Vector2i(0, -1)][k]
+		var s1: Vector2i = [Vector2i(0, 1), Vector2i(-1, 0), Vector2i(0, -1), Vector2i(1, 0)][k]
+		if not (open.has(s0) and open.has(s1)) or _at(p + s0 + s1, size) & 3 != 0:
 			continue
-		var mid := c + Vector3(side.x * 0.47, 0.045, side.y * 0.47)
-		var along := Vector3(absf(side.y), 0, absf(side.x))
-		edge.box(Geo.place(mid), along + Vector3(absf(side.x), 0, absf(side.y)) * w + Vector3(0, 0.02, 0), col)
+		var at := c + y + Vector3(s0.x + s1.x, 0, s0.y + s1.y) * 0.5
+		var d0 := Vector3(s0.x, 0, s0.y) * FEATHER
+		var d1 := Vector3(s1.x, 0, s1.y) * FEATHER
+		var prev := at + d0
+		for n in range(1, 5):
+			var t := PI * 0.5 * n / 4.0
+			var next := at + d0 * cos(t) + d1 * sin(t)
+			StealthPaint.tri(edge, at, prev, next, col, StealthPaint.fade(col), StealthPaint.fade(col))
+			prev = next
 
 
-## A cover mark on a zone tile: an ink dot on an unlit tile, a pale green
-## ring where the crew could hide. Shape tells them apart, not colour.
+static func _at(q: Vector2i, size: Vector2i) -> int:
+	if q.x < 0 or q.y < 0 or q.x >= size.x or q.y >= size.y:
+		return 0
+	return int(drawn.get(q.y * size.x + q.x, 0))
+
+
+## A cover mark on a zone tile, from shape(): an ink dot on an unlit tile, a
+## pale green leaf where the crew could hide. Shape tells them apart, not
+## colour, and each fades at its rim.
 static func _cover_at(edge: Geo, c: Vector3, mark: String) -> void:
-	var at := Geo.place(c + Vector3(0, 0.06, 0))
-	if mark == "dark":
-		edge.ring(at, 0.0, 0.17, Color(Palette.INK, 0.85), 12)
-	else:
-		edge.ring(at, 0.15, 0.25, Color("#C9F2C2", 0.95), 14)
+	var at := c + Vector3(0, 0.06, 0)
+	var col := Color(Palette.INK, 0.85) if mark == "dark" else Color("#C9F2C2", 0.95)
+	for poly: PackedVector2Array in shape(mark):
+		StealthPaint.shape(edge, at, Transform2D.IDENTITY.scaled(Vector2(0.5, 0.5)) * poly, col, 0.05)
 
 
-## A heard sound's rings, spreading from its tile while it is held.
+## A heard sound's ripples, spreading from its tile while it is held: the
+## dot and RIPPLES from shape("heard"), each a soft ring.
 static func _rings_at(edge: Geo, view: WorldView, tile: Vector2i, age: int) -> void:
 	var c := view.world_at(Vector2(tile) + Vector2(0.5, 0.5)) + Vector3(0, 0.07, 0)
 	var share := clampf(float(age) / (HEARD_SECONDS * WorldView.TPS), 0.0, 1.0)
-	edge.ring(Geo.place(c), 0.0, 0.12, Color(Palette.PAPER, 0.95), 10)
-	for k in 2:
-		var r := 0.22 + 0.2 * k + 0.12 * share
-		edge.ring(Geo.place(c), r, r + 0.05, Color(Palette.PAPER, 0.9 - 0.3 * k), 20)
+	StealthPaint.blob(edge, c, 0.13, Color(Palette.PAPER, 0.95), 0.7, 12)
+	for k in RIPPLES.size():
+		var r: Vector2 = RIPPLES[k] * 0.5 + Vector2.ONE * 0.06 * share
+		StealthPaint.soft_ring(edge, c, r.x - 0.02, r.y + 0.02, Color(Palette.PAPER, 0.95 - 0.3 * k), 20)
