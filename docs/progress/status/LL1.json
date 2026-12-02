@@ -9,12 +9,12 @@
   "task_state": "in_progress",
   "claimed_at": "2026-12-02T01:07:00Z",
   "lease_until": "2026-12-02T05:40:00Z",
-  "updated_at": "2026-12-02T02:40:00Z",
-  "expected_next_update_by": "2026-12-02T03:25:00Z",
+  "updated_at": "2026-12-02T03:20:00Z",
+  "expected_next_update_by": "2026-12-02T04:05:00Z",
   "long_run": null,
   "progress_marker": {
-    "last_green_sha": "1c77616a",
-    "next_step": "Drop the kit's ink outline (LL1-R5), three-tone kit shading, the D24 points, then render and score round 1. Pushed at 1c77616a: D26 shade floor (thrown shadows 0.63, patches 0.68 of lit gray; were 0.32 and 0.41), bounce light, no patches under grass, flowers, smoke or drops, small soft bush and hedge patches, full building patches; tests red before the change, green after (shadows suite 36/36)."
+    "last_green_sha": "64a6b72a",
+    "next_step": "Soft three-tone shading for kit and ground (toon_light, figures keep the four-step ramp), the D24 points, then render and score round 1. Done and pushed: D26 shade floor and bounce (1c77616a), no patches under grass and drops, soft bush patches, no ink outline on kit buildings, props and town houses (64a6b72a, figures keep theirs). Full client suite: only the expected server tests fail."
   },
   "precheck": null,
   "gate_request": null,
@@ -152,9 +152,23 @@
       "due": "2026-12-02T07:20:00Z",
       "default": "LL1 drops the argument on those two lines on its branch and lists them in the handoff; the lead grants the exceptions at the merge",
       "escalate_to": "lead"
+    },
+    {
+      "id": "LL1-R6",
+      "from": "LL1",
+      "to": "lead",
+      "ask": "Dropping the kit's ink outline (the card, LL1-R5) breaks client/tests/world_tests.gd's material check, which counted the kit's hero layer and heist pieces as inked (6 of its 8). Grant world_tests.gd as an exception for that check: the kit_toon meshes now count as checked models that must carry no ink, as the sculpted ones do (D16); the threshold of 8 and the figures' 1.5-pixel ink rule are unchanged, so the check is no weaker.",
+      "files": [
+        "client/tests/world_tests.gd"
+      ],
+      "blocking": false,
+      "created_at": "2026-12-02T03:20:00Z",
+      "due": "2026-12-02T09:20:00Z",
+      "default": "LL1 keeps that change on its branch and lists it in the handoff; the lead grants the exception at the merge",
+      "escalate_to": "lead"
     }
   ],
   "answers": [],
   "notes": "3D1-LL1-light on Opus 5.5 at effort medium, after 3D1-LL1-shadows merged at b4cdf494 (lead cycle 248). Colour finding: on this renderer (Compatibility, display-space maths) vertex colours are NOT read as linear: toon and kit_toon under a white sun at energy 1 show the design hex within 6. The real colour error is dim light: in each realm's noon light a fully lit top shows 0.32 (lanternvale) to 0.77 (verdant) of its design brightness, because the realm suns (0.13 to 0.50) and the sky fill (0.24) are low. The fix is in world_look.gd, with a real-render test (look_light_colour_tests.gd, run by tools/render/shoot.sh). FYI: the owner's R3 'random shadows close to the bushes' fix is inside look_shadow_patches.gd (owned): no patch under grass, flower, smoke or drop pieces (Geo.Anim 8-10), and a small soft patch (0.75 wide, 0.5 dense) for pieces under 1 m.",
-  "next_step": "Drop the kit's ink outline (LL1-R5), three-tone kit shading, the D24 points, then render and score round 1. Pushed at 1c77616a: D26 shade floor (thrown shadows 0.63, patches 0.68 of lit gray; were 0.32 and 0.41), bounce light, no patches under grass, flowers, smoke or drops, small soft bush and hedge patches, full building patches; tests red before the change, green after (shadows suite 36/36)."
+  "next_step": "Soft three-tone shading for kit and ground (toon_light, figures keep the four-step ramp), the D24 points, then render and score round 1. Done and pushed: D26 shade floor and bounce (1c77616a), no patches under grass and drops, soft bush patches, no ink outline on kit buildings, props and town houses (64a6b72a, figures keep theirs). Full client suite: only the expected server tests fail."
 }
