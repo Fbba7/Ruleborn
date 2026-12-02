@@ -65,7 +65,7 @@ uniform vec4 bounce_colour : source_color = vec4(1.0, 0.9, 0.74, 1.0);
 // house's camera-facing wall that fill alone read paler than main's whole
 // dark side: with the key's ramp at nothing the wall still stood at L43
 // against main's L32 (heist_play), so no ramp could bring the dark side back.
-uniform float far_take : hint_range(0.0, 1.0) = 0.5;
+uniform float far_take : hint_range(0.0, 1.0) = 0.0;
 #endif
 // The sky's fill on an upward face, linear and times its energy (WorldLook
 // sets it with the realm and the hour). The ambient is added outside light(),
