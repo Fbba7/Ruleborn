@@ -34,6 +34,7 @@ func run() -> void:
 	_icons()
 	_state_read()
 	await _on_the_heist()
+	await StealthOrdersTests.new(tree, check).run()
 
 
 ## Near reads strongest, then mid, then far; the corner of the eye is fainter
@@ -52,6 +53,12 @@ func _tones() -> void:
 		near > mid and mid > far and far > 0.0 and StealthZones.tone(0) == 0.0 and fainter
 			and lum[0] < lum[1] and lum[1] < lum[2] and lum[2] - lum[0] > 0.15,
 		"%s %s %s %s" % [near, mid, far, lum])
+	# The far zone still shows on the cobble path and on lit grass: under the
+	# overlay's own opacity it keeps at least a third, not a faint wash (the
+	# verifier's after_heist_play and after_heist_dusk lost it at 0.27).
+	check.call("the far zone is drawn at 0.35 opacity or more and the mid zone at 0.45 or more, so they show on "
+			+ "lit ground and cobbles (Q7)", far * StealthZones.OPACITY >= 0.35 and mid * StealthZones.OPACITY >= 0.45,
+		"far %.2f mid %.2f" % [far * StealthZones.OPACITY, mid * StealthZones.OPACITY])
 
 
 ## A hiding place or an unlit tile is marked only on a tile the shown guard
