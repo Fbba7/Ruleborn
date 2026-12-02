@@ -8,12 +8,12 @@
   "task_state": "working",
   "claimed_at": "2026-12-02T07:28:11Z",
   "lease_until": "2026-12-02T10:28:11Z",
-  "updated_at": "2026-12-02T08:20:50Z",
-  "expected_next_update_by": "2026-12-02T09:05:50Z",
+  "updated_at": "2026-12-02T08:31:00Z",
+  "expected_next_update_by": "2026-12-02T09:16:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "1c64928f",
-    "next_step": "M100 fixed (bcdeb912, 5f066982), base merged (3c634e17); full checks running on 3c634e17; code review running."
+    "next_step": "M100 fixed (bcdeb912, 5f066982), base merged (3c634e17), code review's faults fixed (5ab900d2); full checks running on 5ab900d2."
   },
   "precheck": null,
   "gate_request": null,
@@ -75,5 +75,5 @@
     "client/tests/stealth*_tests.gd (3D3-SM1-orders new: stealth_orders_tests.gd, stealth_orders_shots_tests.gd)",
     "docs/art/3d-quality/audit/3D3-SM1-orders/**"
   ],
-  "next_step": "Full checks on 3c634e17, then ready_sha."
+  "next_step": "Full checks on 5ab900d2, then record and ready_sha."
 }
