@@ -3,23 +3,26 @@
   "role": "stealth markers",
   "branch": "claude/3d-stealth-markers",
   "model": "Opus 5.5, effort medium",
-  "agent_state": "waiting",
+  "agent_state": "active",
   "task_id": "3D3-SM1-stealth",
-  "task_state": "in_progress",
-  "claimed_at": "2026-12-01T20:25:00Z",
-  "lease_until": "2026-12-01T23:25:00Z",
-  "updated_at": "2026-12-01T22:58Z",
-  "expected_next_update_by": "2026-12-01T23:45Z",
+  "task_state": "working",
+  "claimed_at": "2026-12-02T01:10:00Z",
+  "lease_until": "2026-12-02T04:10:00Z",
+  "updated_at": "2026-12-02T01:12Z",
+  "expected_next_update_by": "2026-12-02T01:55Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": null,
-    "next_step": "Full checks on f502ffe7 pass all but check_screens (stealth_anchors.gd's 7 marker draws, recorded 0). Waiting on SM1-R3's ruling in budgets.json; then merge base, re-run full checks, record, set ready_sha."
+    "next_step": "Base merged (bit 4 on main); budgets.json data_files line added (M78). Re-render a hiding-ring picture from bit 4, run the full checks, record, set ready_sha."
   },
   "precheck": null,
   "gate_request": null,
   "ready_sha": null,
   "stop_at": "2026-12-08T21:00:00Z",
-  "acks": [],
+  "acks": [
+    "M77",
+    "M78"
+  ],
   "requests": [
     {
       "id": "SM1-R1",
@@ -31,13 +34,15 @@
       "id": "SM1-R2",
       "to": "lead",
       "what": "D23 and OV-R6: the card's hiding places come from cover() bit 4, which 3D3-DT1-cover adds and which is not on main yet. The screen reads bit 4 only, so until DT1-cover merges no hiding ring shows (the unlit dots, the zones, markers and heard rings are unaffected). The proof pictures predate D23 and show the rings on tall grass, as the README says.",
-      "default": "Review and merge 3D3-SM1-stealth once 3D3-DT1-cover has merged, as its deps say. SM1 then re-renders one picture of a zone with a hiding ring from bit 4 if the verifier asks for it."
+      "default": "Review and merge 3D3-SM1-stealth once 3D3-DT1-cover has merged, as its deps say. SM1 then re-renders one picture of a zone with a hiding ring from bit 4 if the verifier asks for it.",
+      "answered": "3D3-DT1-cover merged at b4cdf494 (cycle 248)"
     },
     {
       "id": "SM1-R3",
       "to": "lead",
       "what": "Full checks on f502ffe7 fail only at check_screens (K1-R3): 'RISE client/world/stealth_anchors.gd: 7 draw (recorded 0)'. These FxPen calls draw each guard's suspicion meter, state icon and heard pointer from guards(), which SM1 reads as data drawing (kit-spec section 4.5), like overlay_route.gd in screens.data_files. tools/ui_bake/budgets.json is not SM1's file and SM1 has not edited it. Needs a ruling by the lead and K1: list the file in data_files, or record a raise (0 to 7) in raises, or move the marker into a kit component.",
-      "default": "SM1 waits with ready_sha null. Once the lead or K1 records the ruling in budgets.json on main, SM1 merges the base, re-runs the full checks and sets ready_sha."
+      "default": "SM1 waits with ready_sha null. Once the lead or K1 records the ruling in budgets.json on main, SM1 merges the base, re-runs the full checks and sets ready_sha.",
+      "answered": "M78 (cycle 246): data_files line, no raise; added on this branch"
     }
   ],
   "answers": [],
@@ -46,6 +51,7 @@
     "client/world/stealth_anchors.gd",
     "client/tests/stealth_tests.gd",
     "client/tests/stealth_shots_tests.gd",
-    "and their .uid files"
+    "and their .uid files",
+    "tools/ui_bake/budgets.json (exception: one screens.data_files line, M78)"
   ]
 }
