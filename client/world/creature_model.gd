@@ -551,10 +551,17 @@ static func _spread() -> void:
 	_spread_frame = frame
 	var live: Array[CreatureModel] = []
 	var at: Array = []
-	for c: CreatureModel in _staged:
-		if is_instance_valid(c) and c.is_inside_tree() and c.get_parent() is Node3D:
-			live.append(c)
-			at.append((c.get_parent() as Node3D).global_position)
+	var gone: Array = []
+	for c: Variant in _staged:
+		if not is_instance_valid(c):
+			gone.append(c)
+			continue
+		var m := c as CreatureModel
+		if m.is_inside_tree() and m.get_parent() is Node3D:
+			live.append(m)
+			at.append((m.get_parent() as Node3D).global_position)
+	for c: Variant in gone:
+		_staged.erase(c)
 	if live.is_empty():
 		return
 	var right := Vector3.RIGHT
@@ -563,8 +570,13 @@ static func _spread() -> void:
 		right = cam.global_basis.x
 	var out := ActorBuilder.spread(at, right)
 	for i in live.size():
-		var rig := live[i].get_parent() as Node3D
-		live[i].position = rig.global_basis.inverse() * (out[i] as Vector3)
+		var rig_basis := (live[i].get_parent() as Node3D).global_basis
+		# A rig squashed flat for a frame (a fall, a fade) keeps its last offset.
+		if absf(rig_basis.determinant()) < 0.0001:
+			continue
+		var off := rig_basis.inverse() * (out[i] as Vector3)
+		if off.is_finite():
+			live[i].position = off
 
 
 # The rim's colour: the kind's, the guard's red, warmed toward lamplight by night.
