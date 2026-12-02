@@ -1960,6 +1960,14 @@
       "ack_by": "2026-12-02T10:00:00Z",
       "acked_at": null,
       "text": "From the lead, cycle 259: AC1-R8 granted: client/tests/heist_fx_tests.gd lines 286-293 join 3D1-AC1-actors' exceptions, only to expect \"sneak\" for model_clip(false, true, \"Crouch\", false, false) and to accept \"sneak\" among the clips a figure may be played; the check stays exact, nothing else in that file. Apply fx_motion.gd's crouch line (M97) with it. Add M98 to your acks."
+    },
+    {
+      "id": "M99",
+      "to": "WM1",
+      "sent_at": "2026-12-02T07:45:00Z",
+      "ack_by": "2026-12-02T10:45:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 260: WM1-R11 sent to the overseer as LEAD-OV12 (D28's 1.5x screen area against Q4 and the heist test's 3.0 m width). Meanwhile your default applies: the spires and the kit's kinds stay out of the area comparison; the vault's upper part grows until it covers 1.5x every broad building while every head by it stays at least 80% seen; where Q4 or the 3.0 m width test stops it first, it stops there and the handoff gives the ratio reached (round 14: 1.29x the storehouse). The width test is not loosened. Add M99 to your acks."
     }
   ],
   "phase_3_closed": {

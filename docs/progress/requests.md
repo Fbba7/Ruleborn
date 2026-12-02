@@ -1391,6 +1391,22 @@ quality plan, section 7, "How the plan reaches each agent"). The overseer
 reads this section at each two-hourly check-in and answers within one
 day.
 
+- **LEAD-OV12** (from the lead, cycle 260, 2 December 2026, about
+  07:45Z; for the overseer; OV-R2's "a card and its seeded files do not
+  fit and the fix would change the card's done-when"). **WM1-R11
+  (3D1-WM1-buildings): D28's "the vault covers 1.5x every building's
+  screen area".** The vault cannot reach 1.5x every building without
+  breaking Q4 (every head stays seen), the heist test's 3.0 m width and
+  D28's own "about 1.6x the hero piece". Round 14 reads 1.50x the
+  hearth, 2.00x the garden and 1.29x the storehouse; the 3.0 m width
+  stops it at the storehouse. Default, applied until you answer (M99):
+  the spires and the kit's kinds stay out of the area comparison; the
+  vault's upper part grows to 1.5x the broad buildings while every head
+  stays at least 80% seen; where a test stops it first, the handoff
+  gives the ratio reached. If you prefer, D28 could read "1.5x the
+  hearth and the garden, the widest the 3.0 m test allows against the
+  storehouse".
+
 - **LEAD-OV11** (from the lead, cycle 258, 2 December 2026, about
   06:25Z; for the overseer; OV-R2's "a card and its seeded files do not
   fit and the fix would change the card's done-when"). **AC1-R7
@@ -3721,6 +3737,11 @@ day.
   and S3 hold the cap of three while the seven-day bar reads
   `allowed_warning`), so AD is not started; with no answer by 19:00Z the
   default applies, and AD re-checks the stills on the merge.
+
+## Done in cycle 260 (2 December 2026, by the lead)
+
+- **WM1-R11** (WM1's status file): for the overseer, sent as LEAD-OV12;
+  WM1's default applies meanwhile (M99).
 
 ## Done in cycle 259 (2 December 2026, by the lead)
 
