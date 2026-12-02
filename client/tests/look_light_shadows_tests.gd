@@ -584,7 +584,7 @@ func _warm_hours(code: String, what: String) -> void:
 	check.call("the %s shader reads only dusk's amber sun as warm, never a realm's day or night sun, as WorldLook "
 			% what + "sets them",
 		wrong.is_empty(), "edges %.2f to %.2f, gate %s; wrong: %s"
-			% [from, to, [g0, g1] if gate != null else "none", ", ".join(wrong) if wrong else "none"])
+			% [from, to, str([g0, g1]) if gate != null else "none", ", ".join(wrong) if wrong else "none"])
 
 
 ## Smoke, sparks and drops (Geo.Anim's rise and fall) hang in the air: a
