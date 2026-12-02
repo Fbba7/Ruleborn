@@ -8,8 +8,8 @@
   "task_state": "working",
   "claimed_at": "2026-12-02T04:25:00Z",
   "lease_until": "2026-12-02T08:55:00Z",
-  "updated_at": "2026-12-02T05:55:00Z",
-  "expected_next_update_by": "2026-12-02T06:55:00Z",
+  "updated_at": "2026-12-02T07:30:00Z",
+  "expected_next_update_by": "2026-12-02T08:30:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "f3c1bfdc",
@@ -58,13 +58,19 @@
       "to": "overseer",
       "what": "Gait honesty (data spec, foresee()): foresee() takes no gait, so its dry run walks each member at the gait it already has. The preview's noise reach is drawn for the gait being aimed, but the path and its seen point are sure only when the aimed gait is the member's own. When they differ, the path is drawn in a muted, unsure tone, never marked safe, and the seen point is still shown where the dry run puts it (check 420). A gait argument to foresee() would make every gait's path sure.",
       "default": "The screen keeps the unsure tone for another gait. No spec change is needed for Q8 to merge; a gait argument may be added later by the spec's owner."
+    },
+    {
+      "id": "SM1-R6",
+      "to": "lead",
+      "what": "At TEXT=200 the heist screen's gait menu (client/scripts/heist_screen.gd, open_gait_menu, not SM1's file) runs off the screen's left edge: 'Crouch' shows as 'rouch' (docs/art/3d-quality/audit/3D3-SM1-orders/text_200_high_contrast.jpg). The menu's layout is not part of Q8 and SM1 has not changed it.",
+      "default": "Q8 merges without it; the lead files a small fix task for the gait menu's owner (clamp the menu inside the safe area, or stack its buttons at large text)."
     }
   ],
   "answers": [],
   "files": [
     "client/world/stealth_*.gd (3D3-SM1-orders new: stealth_preview.gd, stealth_paint.gd)",
-    "client/tests/stealth*_tests.gd (3D3-SM1-orders new: stealth_orders_tests.gd)",
+    "client/tests/stealth*_tests.gd (3D3-SM1-orders new: stealth_orders_tests.gd, stealth_orders_shots_tests.gd)",
     "docs/art/3d-quality/audit/3D3-SM1-orders/**"
   ],
-  "next_step": "Proof renders (safe, seen, loud; zones before and after; drag clip; state-change clip; 200% text, high contrast; rules 4 and 5) and three look rounds on line 9."
+  "next_step": "Proofs committed. Next: full checks, owners diff, review, ready_sha, handoff."
 }
