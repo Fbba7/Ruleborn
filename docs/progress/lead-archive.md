@@ -5,6 +5,77 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 258**, 2 December 2026, from about 06:14Z (session
+  `session_01SNkKxni3fmAuppsmoaQTXc`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). **Nothing merged:** LL1 marked
+  3D1-LL1-light ready at 52dfc6f0 with no ink on the kit, but the
+  overseer's D28 (OV-R11, e56abaf1) keeps the assembled kit's ink until
+  each piece is replaced by its sculpted model, so the task goes back
+  for LL1's swap c770d21d before any gate run or review; no republish.
+  **OV-R11 done:** the done_when of 3D1-LL1-light and 3D1-WM1-buildings
+  updated from their cards (D28's ink rule; the vault at least 1.5 times
+  the screen area of any other building, spires may stand taller);
+  M94 to LL1, M95 to WM1 (its default stands), M96 to SM1 (the unsure
+  gait tone stands). **Restarted:** LL1 on 3D1-LL1-light
+  (`session_01SNkKxoyHEGc47HZxpDbgGA`, Opus 5.5 at effort medium; its
+  last session was idle). **Granted:** AC1-R6, `client/world/fx_motion.gd`
+  for the one crouch line (M97). **Defaults:** SM1-R6 (Q8 merges without
+  a gait-menu fix; the clipping at TEXT=200 is recorded as a follow-up
+  for the gait menu's owner). **To the overseer:** AC1-R7 as LEAD-OV11
+  (Q3's under 5% near the ground's gray against the outline's fade); the
+  default applies meanwhile. Four running (LL1, WM1, SM1, AC1), the cap;
+  KT1 and GR1 idle by design until 3D1-LL1-light merges (D25).
+
+- **Cycle 257**, 2 December 2026, from about 05:39Z (session
+  `session_01SNkKxpkwEE8rdcF766Gmswx`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). **Nothing merged:** no task
+  marked ready, so no gate run and no republish. The changes since cycle
+  256: LL1 fixed its code review's findings (every island on a look
+  follows the hour, da56c32e) and lint (52dfc6f0), next its full checks
+  and ready; WM1 tried and rejected vault rounds 11 to 13 and updated its
+  handoff (fe625c01); AC1 started actor round 2 and asked AC1-R5 (the
+  scarves' three draw calls, b823a953). **Granted:** AC1-R5 way (a),
+  `creature_tests.gd` lines 113-116 so the guard's sash and lantern are
+  one mesh (M93). The overseer has not yet answered LEAD-OV10; the
+  defaults apply. **No session started:** four running (LL1, WM1, SM1,
+  AC1), the cap; KT1 and GR1 idle by design until 3D1-LL1-light merges
+  (D25).
+
+- **Cycle 256**, 2 December 2026, from about 05:14Z (session
+  `session_01SNkKxnwL7c4CYqiJXgv6gG`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). **Nothing merged:** no task
+  marked ready, so no gate run and no republish. The changes since cycle
+  255: LL1 reverted its round 7 and 8 trials (12c9a775), filed LL1-R7
+  and is writing its handoff (c765fc17); WM1 pushed vault rounds 7 and 8
+  and a handoff draft (597b18e7) and asked WM1-R9 and WM1-R10; SM1
+  pushed the order preview (3bdffb9c, f3c1bfdc) and asked SM1-R4 and
+  SM1-R5; AC1 pushed actor round 1 (f9fe9c97, 20606096) and re-asked
+  AC1-R1 for `creature_tests.gd`, as `run.gd` is at gdlint's cap.
+  **Granted:** AC1-R1 as re-asked (`creature_tests.gd` replaces
+  `run.gd` in its exceptions, M89), SM1-R4 (`world_view.gd` and
+  `heist_screen.gd`, M90), WM1-R9 (`look_light_shadows_tests.gd`, M91).
+  **To the overseer:** LL1-R7 (D24 against the no-ink rule), WM1-R10
+  (D20's height) and SM1-R5 (gait honesty) as LEAD-OV10; each
+  builder's default applies meanwhile (M92 tells LL1 to hand off without
+  waiting). **No session started:** four running (LL1, WM1, SM1, AC1),
+  the cap; KT1 and GR1 idle by design until 3D1-LL1-light merges (D25).
+
+- **Cycle 255**, 2 December 2026, from about 04:39Z (session
+  `session_01SNkKxqpdsSt7QT4XMaHzbm`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). **Nothing merged:** no task
+  marked ready, so no gate run and no republish. The changes since cycle
+  254: LL1 pushed light rounds 7 and 8 (c770d21d; round 6's blind pick
+  went to main, so it tries a stronger soft edge on kit props); WM1 grows
+  the vault to the realm's largest building (D20, d2577059); SM1 claimed
+  3D3-SM1-orders (048d8718, M84 and OV-R10 acked); AC1 claimed
+  3D1-AC1-actors and asked AC1-R1 to AC1-R4 (37cf49ef). **AC1-R1
+  granted** (`client/tests/run.gd` in the task's exceptions); AC1-R2,
+  R3 and R4 keep their defaults (no edit to `creature_look.gdshaderinc`,
+  the shared-tile spread inside `CreatureModel`, `world_view.gd` and
+  `cast.gd` untouched); M88 tells AC1. KT1 reads late (02:56Z) but is
+  idle by design, waiting for 3D1-LL1-light on main (D25); no restart.
+  **No session started:** four running (LL1, WM1, SM1, AC1), the cap.
+
 - **Cycle 254**, 2 December 2026, from about 04:14Z (session
   `session_01SNkKxp7ngv5KjWrQdWfKVL`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). **Nothing merged:** no task

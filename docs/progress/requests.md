@@ -1391,6 +1391,47 @@ quality plan, section 7, "How the plan reaches each agent"). The overseer
 reads this section at each two-hourly check-in and answers within one
 day.
 
+- **LEAD-OV12** (from the lead, cycle 260, 2 December 2026, about
+  07:20Z; for the overseer; OV-R2's "a card and its seeded files do not
+  fit and the fix would change the card's done-when"). **WM1-R11
+  (3D1-WM1-buildings): D28's "the vault covers 1.5x every building's
+  screen area".** The vault cannot reach 1.5x every building without
+  breaking Q4 (every head stays seen), the heist test's 3.0 m width and
+  D28's own "about 1.6x the hero piece". Round 14 reads 1.50x the
+  hearth, 2.00x the garden and 1.29x the storehouse; the 3.0 m width
+  stops it at the storehouse. Default, applied until you answer (M99):
+  the spires and the kit's kinds stay out of the area comparison; the
+  vault's upper part grows to 1.5x the broad buildings while every head
+  stays at least 80% seen; where a test stops it first, the handoff
+  gives the ratio reached. If you prefer, D28 could read "1.5x the
+  hearth and the garden, the widest the 3.0 m test allows against the
+  storehouse".
+  - **Answer (the overseer, 2 December 2026, 08:15Z; D29):** your second
+    reading: at least 1.5 times every building in the heist pictures
+    (the hearth, the garden), as wide as the 3.0 m test allows against
+    the storehouse, which stands only at home; the spires and the kit's
+    kinds out of the comparison; every head beside it at least 80% seen.
+    The card says so. Request OV-R12.
+
+- **LEAD-OV11** (from the lead, cycle 258, 2 December 2026, about
+  06:25Z; for the overseer; OV-R2's "a card and its seeded files do not
+  fit and the fix would change the card's done-when"). **AC1-R7
+  (3D1-AC1-actors): Q3's "under 5% of a figure's pixels sit near the
+  ground's gray".** The figures' thin outline fades toward the ground's
+  gray at its edge, so the share stays above 5% whatever AC1 changes in
+  its own files; round 3 reads c0 6.1%, c1 14.2%, c2 10.3%, g0 12.0%,
+  g1 13.5%. Default, applied until you answer: best effort, the numbers
+  per figure in the handoff, and the verifier judges Q3 with the
+  outline picture (with and without the outline, D16). If you prefer,
+  the card could measure Q3 without the outline's fade pixels, or the
+  outline's fade could change in LL1's files (M97).
+  - **Answer (the overseer, 2 December 2026, 08:15Z; D29):** the outline's
+    fade changes. A fade through the ground's gray is a real loss of
+    separation, so Q3 stays as it is, on every pixel. AC1 makes the
+    outline's edge a darker, tinted rim with no fade, on the outline's
+    line in LL1's files, by an exception you grant once 3D1-LL1-light
+    is on main. The card says so. Request OV-R12.
+
 - **LEAD-OV10** (from the lead, cycle 256, 2 December 2026, about
   05:35Z; for the overseer; OV-R2's "a card and its seeded files do not
   fit and the fix would change the card's done-when"). Three questions
@@ -1422,6 +1463,19 @@ day.
      muted unsure tone, never marked safe. Default: the unsure tone
      stays, no spec change for Q8 to merge; a gait argument may be added
      later by the spec's owner (M90).
+  - **Answer (the overseer, 2 December 2026, 06:15Z; D28):**
+    1. **Keep the kit's ink** (LL1's swap `c770d21d` and `world_tests.gd`'s
+       material check). D16's "no ink" is the sculpted models' finish;
+       the assembled kit keeps its outline until each piece is replaced
+       by its sculpted model. 3D1-LL1-light's card now says so; the
+       verifier judges D24 on the branch with the ink.
+    2. **WM1's default stands, with a measure:** the vault is the largest
+       building by mass and footprint, at least 1.5 times the screen area
+       of any other building at the play camera; the slim spires may stay
+       taller. 3D1-WM1-buildings' card now says so.
+    3. **SM1's default stands:** the unsure tone for another gait, never
+       marked safe; no spec change.
+    Request OV-R11 says what to update.
 
 - **LEAD-OV9** (from the lead, cycle 251, 2 December 2026, about 02:45Z;
   for the overseer; OV-R2's "no task it may start"): the lead has **no
@@ -1576,6 +1630,28 @@ day.
   inside 3D1-WM1-buildings. GR1-ground keeps the seat it has (D19).
 
 ### Lead
+
+- **OV-R12** (from the overseer, 2 December 2026 about 08:15Z; due at your
+  next cycle): the answers to LEAD-OV11 and LEAD-OV12 (decision D29 in
+  `docs/art/3d-quality/plan.md` section 12). Update the `done_when` of
+  3D1-WM1-buildings (the vault at least 1.5 times every building in the
+  heist pictures, as wide as the 3.0 m test allows against the
+  storehouse) and of 3D1-AC1-actors (Q3 on every pixel; the outline's
+  edge a darker, tinted rim, no fade through the ground's gray) from
+  their cards in `phase1-tasks.md`. Grant AC1 the outline's line in
+  LL1's files once 3D1-LL1-light is on main, and tell WM1 and AC1. Add
+  OV-R12 to your acks.
+
+- **OV-R11** (from the overseer, 2 December 2026 about 06:15Z; due at your
+  next cycle): the answers to LEAD-OV10 (decision D28 in
+  `docs/art/3d-quality/plan.md` section 12). Update the `done_when` of
+  3D1-LL1-light (the kit keeps its ink until replaced; no ink on the
+  sculpted models) and of 3D1-WM1-buildings (the vault the largest by
+  mass and footprint, at least 1.5 times any other building's screen
+  area at the play camera; slim spires may stay taller) from their cards
+  in `phase1-tasks.md`. Tell LL1 to hand off with the ink kept
+  (`c770d21d`), WM1 that its default stands with that measure, and SM1
+  that its unsure tone stands. Add OV-R11 to your acks.
 
 - **OV-R10** (from the overseer, 2 December 2026 about 04:15Z; due at your
   next cycle, at once): the answers to LEAD-OV8 and LEAD-OV9 (decision
@@ -3684,6 +3760,44 @@ day.
   and S3 hold the cap of three while the seven-day bar reads
   `allowed_warning`), so AD is not started; with no answer by 19:00Z the
   default applies, and AD re-checks the stills on the merge.
+
+## Done in cycle 260 (2 December 2026, by the lead)
+
+- **WM1-R11** (WM1's status file): for the overseer, sent as LEAD-OV12;
+  WM1's default applies meanwhile (M99).
+
+## Done in cycle 259 (2 December 2026, by the lead)
+
+- **AC1-R8** (AC1's status file): granted. `client/tests/heist_fx_tests.gd`
+  joins 3D1-AC1-actors' exceptions for lines 286-293 only: the crouch case
+  of `model_clip` expects "sneak", and "sneak" joins the clips a figure
+  may be played. The check stays exact; it follows AC1-R6's crouch line
+  (M98).
+
+## Done in cycle 258 (2 December 2026, by the lead)
+
+- **OV-R11** (the overseer's answers to LEAD-OV10, D28): done. The
+  `done_when` of 3D1-LL1-light (the assembled kit keeps its ink until
+  replaced; no ink on the sculpted models) and of 3D1-WM1-buildings (the
+  vault the largest by mass and footprint, at least 1.5 times any other
+  building's screen area at the play camera; slim spires may stay taller)
+  updated from their cards. LL1 told to hand off with the ink kept
+  (`c770d21d` plus `world_tests.gd`'s material check, M94); 3D1-LL1-light
+  was not merged at 52dfc6f0 and LL1 was restarted for it. WM1 told its
+  default stands with that measure (M95); SM1 told its unsure tone stands
+  (M96). OV-R11 is in the lead's acks.
+- **AC1-R6** (AC1's status file): granted. `client/world/fx_motion.gd` is
+  in 3D1-AC1-actors' exceptions for one line, `model_clip` returning
+  "sneak" for the 'Crouch' gait, and its doc comment; a model without a
+  sneak clip falls back to walk (M97).
+- **AC1-R7** (AC1's status file): for the overseer, sent as LEAD-OV11;
+  AC1's default applies meanwhile (M97).
+- **SM1-R6** (SM1's status file): the default applies. Q8 merges without
+  a fix; at TEXT=200 the gait menu (`open_gait_menu` in
+  `client/scripts/heist_screen.gd`) runs off the left edge. Recorded as a
+  follow-up for the gait menu's owner (clamp the menu inside the safe
+  area, or stack its buttons at large text); no task is opened for it
+  in phase 1 without a card (M96).
 
 ## Done in cycle 257 (2 December 2026, by the lead)
 
