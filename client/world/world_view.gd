@@ -319,7 +319,7 @@ func _build_statics() -> void:
 	_vault = WorldModel.vault(false, realm_type, kit_detail)
 	WorldModel.by_hour(_vault, look.hour)
 	statics.add_child(_vault)
-	_pieces = _instance(null, RealmKit.material("toon", true))
+	_pieces = _instance(null, RealmKit.material("toon"))
 	statics.add_child(_pieces)
 	FxGround.pieces(self)
 	_walls = _instance(null, material(_clear), false)

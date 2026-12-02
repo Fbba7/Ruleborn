@@ -422,7 +422,7 @@ func instances() -> Array[MeshInstance3D]:
 	lava_mat.set_shader_parameter("foam", Color("#FFC24A"))
 	lava_mat.set_shader_parameter("glowing", 0.8)
 	for layer: Array in [[ground, ground_mat, true], [scatter, material("toon"), false],
-			[hero, material("toon", true), true], [prop, material("toon"), true], [clear, material("clear"), false],
+			[hero, material("toon"), true], [prop, material("toon"), true], [clear, material("clear"), false],
 			[water, water_mat, false], [lava, lava_mat, false]]:
 		var m := (layer[0] as Geo).mesh()
 		if m == null:

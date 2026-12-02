@@ -53,6 +53,7 @@ func run() -> void:
 	_strip_fade(view)
 	_ground_reading()
 	_tufts_and_bushes()
+	_ink(view)
 	view.queue_free()
 	await tree.process_frame
 	await _follow()
@@ -760,6 +761,9 @@ func _follow() -> void:
 	view.show_replay(StageRealm.replay_of(StageRealm.without_buildings(_island(bytes))))
 	var town := StageTown.new(view)
 	var colours := RealmPalette.of(view.realm_type)
+	check.call("the town's houses draw soft, with no ink outline (3D1-LL1-light)",
+		town.houses.material_override != null and town.houses.material_override.next_pass == null,
+		"%s" % [str(town.houses.material_override.next_pass) if town.houses.material_override != null else "none"])
 	await _settle()
 	var bare := _patch_count(view)
 	var one: Array[Dictionary] = [{"kind": "hearth", "at": Vector2i(3, 3), "side": 2, "level": 2}]
@@ -886,6 +890,26 @@ func _tufts_and_bushes() -> void:
 	var house: Vector2 = script.call("disc", float(tiles.get(Vector2i(4, 4), 0.0)), 1.0) if named else Vector2.ZERO
 	check.call("a building keeps its full patch", tiles.has(Vector2i(4, 4)) and house.x >= 1.6 and house.y >= 0.9,
 		"house patch %s" % house)
+
+
+## The kit's buildings, props and ground draw soft three-tone shading with
+## no ink outline; the figures keep theirs, so they stand out from the set
+## (3D1-LL1-light's card).
+func _ink(view: WorldView) -> void:
+	var kit := load("res://world/kit_toon.gdshader")
+	var figure := load("res://world/toon.gdshader")
+	var inked := []
+	var figures := 0
+	for mi: MeshInstance3D in view.find_children("*", "MeshInstance3D", true, false):
+		var m := mi.material_override as ShaderMaterial
+		if m == null:
+			continue
+		if m.shader == kit and m.next_pass != null:
+			inked.append(String(mi.get_path()).get_file())
+		elif m.shader == figure and m.next_pass != null:
+			figures += 1
+	check.call("the kit's buildings, props and ground carry no ink outline; the figures keep theirs (3D1-LL1-light)",
+		inked.is_empty() and figures > 0, "inked %s, figures inked %d" % [inked, figures])
 
 
 ## A standing box `tall` metres high on the tile at `at`, every vertex of the
