@@ -55,6 +55,7 @@ func run() -> void:
 	_tufts_and_bushes()
 	_ink(view)
 	_soft()
+	_cards(view)
 	view.queue_free()
 	await tree.process_frame
 	await _follow()
@@ -976,3 +977,45 @@ func _soft() -> void:
 	check.call("the figures keep the four hard steps; the kit, its ground and the look ground take the soft ramp",
 		stepped >= 0 and stepped < figure.find("toon_light.gdshaderinc") and kit_soft,
 		"figures stepped %s, kit soft %s" % [stepped >= 0, kit_soft])
+
+
+## Windows and lamps are lit at dusk and night, their glow drawn by light
+## cards (camera-facing soft discs added over the scene, one draw call),
+## with no full-screen pass; by day the cards are hidden and cost nothing
+## (3D1-LL1-light).
+func _cards(view: WorldView) -> void:
+	var was := view.hour
+	var strengths := {}
+	var shown := {}
+	var count := 0
+	var near := true
+	var node: MultiMeshInstance3D = null
+	for at_hour: int in [12, 19, 23]:
+		view.set_sky_hour(at_hour)
+		node = view.statics.get_node_or_null("LightCards") as MultiMeshInstance3D
+		if node == null or not node.has_method("follow"):
+			break
+		node.call("follow")
+		shown[at_hour] = node.visible and node.multimesh != null and node.multimesh.instance_count > 0
+		strengths[at_hour] = float(node.get("strength"))
+		if at_hour == 23:
+			count = node.multimesh.instance_count
+			# Each card stands on a glowing part: a window, a lamp, a crystal.
+			var glows: PackedVector3Array = node.call("glows_of", view.statics)
+			var laid: PackedVector3Array = node.get("laid")
+			for c: Vector3 in laid:
+				var best := INF
+				for g: Vector3 in glows:
+					best = minf(best, c.distance_to(g))
+				near = near and best < 0.9
+	view.set_sky_hour(was)
+	var m := node.material_override as ShaderMaterial if node != null else null
+	var code := m.shader.code if m != null and m.shader != null else ""
+	var card := code.contains("blend_add") and code.contains("unshaded") and not code.contains("screen_texture") \
+		and node.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	check.call("windows and lamps glow at dusk and night through light cards on their glowing parts, hidden by day",
+		node != null and card and count >= 3 and near and not shown.get(12, true) and shown.get(19, false) \
+			and shown.get(23, false) and float(strengths.get(23, 0.0)) > float(strengths.get(19, 0.0)) \
+			and float(strengths.get(19, 0.0)) > 0.0,
+		"cards %s, additive card %s, at 23 %d cards on glows %s, shown %s, strength %s" \
+			% [node != null, card, count, near, shown, strengths])

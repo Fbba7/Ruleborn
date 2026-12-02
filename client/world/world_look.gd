@@ -83,6 +83,7 @@ var _haze := Vector2(0.6, 0.0)
 var _standing: Array[Vector3] = []
 ## The statics' grounding patches (LookShadowPatches), told where the sun is.
 var _patches: LookShadowPatches
+var _cards: LookLightCards
 
 
 ## One warm sun with its shadow, a sky by the hour, ambient light from the
@@ -237,6 +238,10 @@ func set_hour(new_hour: int) -> void:
 		n.set_shader_parameter("appear", after_dark)
 	for n: ShaderMaterial in _night_glows:
 		n.set_shader_parameter("strength", 0.3 * after_dark)
+	if is_instance_valid(_cards):
+		_cards.strength = {"day": 0.0, "dusk": LookLightCards.DUSK, "night": LookLightCards.NIGHT}[key] \
+			if not dawn else 0.0
+		_cards.follow()
 	if _clouds != null:
 		var lit: Color = light[0]
 		_clouds.set_shader_parameter("top", Color.WHITE.lerp(lit, 0.25).lerp(sky[2], 0.12))
@@ -368,6 +373,13 @@ func island(statics: Node3D, grid: Vector2i, seed_from: int, colours: Dictionary
 		old.queue_free()
 	_patches = LookShadowPatches.new(statics, _standing)
 	statics.add_child(_patches)
+	# Windows and lamps glow at dusk and night through light cards.
+	var old_cards := statics.get_node_or_null(LookLightCards.NAME)
+	if old_cards != null:
+		old_cards.name = "Gone"
+		old_cards.queue_free()
+	_cards = LookLightCards.new(statics)
+	statics.add_child(_cards)
 	# The hour's light and colours, the patches' sun among them.
 	set_hour(hour)
 
