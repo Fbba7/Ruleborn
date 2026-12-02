@@ -32,6 +32,7 @@ func run() -> void:
 	_features(kit)
 	_lanes(kit)
 	_groups(kit)
+	_accent(kit)
 	_edge(kit)
 	_draws(kit)
 	_models()
@@ -143,6 +144,23 @@ func _groups(kit: RealmKit) -> void:
 			+ "five buildings, and none spread evenly over the open ground (3D1-KT1-props)",
 		groups.size() >= 12 and far.is_empty() and alone.is_empty() and beside.size() >= 5,
 		"%d props by %d buildings; far %s; alone %s" % [groups.size(), beside.size(), far, alone])
+
+
+## In the Heart every garden by a building holds a bush in flower, the
+## realm's warm accent, whatever the hash gives its other bushes.
+func _accent(kit: RealmKit) -> void:
+	var groups := _of(kit, "group")
+	var blooms := groups.filter(func(p: Dictionary) -> bool: return p["part"] == "bush_bloom")
+	var bare := []
+	for p: Dictionary in groups:
+		if p["part"] != "bush":
+			continue
+		var at := Vector2(p["pos"].x, p["pos"].z)
+		if not blooms.any(func(q: Dictionary) -> bool: return Vector2(q["pos"].x, q["pos"].z).distance_to(at) < 1.0):
+			bare.append(at)
+	check.call("in the Heart each garden with a bush has a bush in flower beside the buildings (3D1-KT1-props)",
+		kit.realm != "heart" or (blooms.size() >= 3 and bare.is_empty()),
+		"realm %s; %d in flower; gardens without one at %s" % [kit.realm, blooms.size(), bare])
 
 
 ## The island's edge is dressed with trees and rocks all the way round: no

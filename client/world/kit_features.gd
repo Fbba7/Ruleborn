@@ -1099,8 +1099,15 @@ func place_groups(footprints: Array, blocked: Dictionary) -> void:
 				continue
 			var members: Array = sets[(hs + k) % sets.size()]
 			var placed: Array[Dictionary] = []
+			var bloomed := false
 			for m in members.size():
 				var part := _variant(str(members[m]), Vector2i(hs, k * 5 + m))
+				# Each garden in the Heart has a bush in flower, the realm's warm
+				# accent by its buildings, whatever the hash gives.
+				if part == "bush" and kit.realm == "heart" and not bloomed:
+					part = "bush_bloom"
+				if part == "bush_bloom":
+					bloomed = true
 				var scale := (0.7 if part.begins_with("tree") else 0.85) + 0.25 * RealmKit.jitter(Vector2i(hs, k), 10 + m)
 				var r := reach_of(part, scale)
 				var q := p
