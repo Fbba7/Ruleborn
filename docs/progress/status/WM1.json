@@ -9,12 +9,12 @@
   "task_state": "in_progress",
   "claimed_at": "2026-12-02T00:25:00Z",
   "lease_until": "2026-12-02T06:40:00Z",
-  "updated_at": "2026-12-02T05:31:08Z",
-  "expected_next_update_by": "2026-12-02T06:15:08Z",
+  "updated_at": "2026-12-02T05:36:47Z",
+  "expected_next_update_by": "2026-12-02T06:20:47Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "d2fb226824fc52d7a42d08cc143289146ab482a8",
-    "next_step": "Vault round 10 (c1d2104f, audit/buildings/vault/round10): gold trim glint in world_model.gdshader (mask trim channel; every sculpted kind's gold gains it; lantern glare split 43 -> 47). Round 11 (drum widening steadily) worse, reverted, pictures in round11_rejected. Round 9 (cbe944b5): rim bolts and rib-foot bosses. Split 64. Blind scores: vault round 7 play and close 6/14 each (about 8.6/20), grounding 0 because LL1's shadows are not on the branch; heist_play round 4 10/20, no line at 0. Self-score round 10: 7/14. D20's 20/20 and D21's 16/20 not reached. Bytes: every FULL look <= 0.35 MB, 3.28 MB in all; triangles FULL 1473 to 1779, MID 575 to 690. Client tests 519 ok / 25 server-bound as main; full checks of 7fdf3a69 running (d2fb2268 PASS). First building's pictures (hearth) in audit/buildings/round1..round3. Handoff in WM1.md has where the work stands, scores, what is missing, bytes and route. Ready waits for 3D1-LL1-light on main (D25; not on main at 42fb3636), then merge main, R8 with R9, final pictures, re-score with grounding, route check and shared 60k triangles on it"
+    "next_step": "Vault round 10 (c1d2104f, audit/buildings/vault/round10): gold trim glint in world_model.gdshader (mask trim channel; every sculpted kind's gold gains it; lantern glare split 43 -> 47). Round 11 (drum widening steadily) worse, reverted, pictures in round11_rejected. Round 12 (heavy door surround) bakes dark and merges with the leaf, so it is reverted; pictures in round12_rejected. Round 9 (cbe944b5): rim bolts and rib-foot bosses. Split 64. Blind scores: vault round 7 play and close 6/14 each (about 8.6/20), grounding 0 because LL1's shadows are not on the branch; heist_play round 4 10/20, no line at 0. Self-score round 10: 7/14. D20's 20/20 and D21's 16/20 not reached. Bytes: every FULL look <= 0.35 MB, 3.28 MB in all; triangles FULL 1473 to 1779, MID 575 to 690. Client tests 519 ok / 25 server-bound as main; full checks of 7fdf3a69 running (d2fb2268 PASS). First building's pictures (hearth) in audit/buildings/round1..round3. Handoff in WM1.md has where the work stands, scores, what is missing, bytes and route. Ready waits for 3D1-LL1-light on main (D25; not on main at 42fb3636), then merge main, R8 with R9, final pictures, re-score with grounding, route check and shared 60k triangles on it"
   },
   "precheck": null,
   "gate_request": null,
