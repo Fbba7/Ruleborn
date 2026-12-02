@@ -217,8 +217,10 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxnDxU2hjzxMabfTNCJ` (cycle 262,
-2 December 2026 from about 08:05Z, started by the Opus 5.5 launcher).
+Latest lead cycle session: `session_01SNkKxntvkyQiEfovjwhJA3` (cycle 263,
+2 December 2026 from about 08:39Z, started by the Opus 5.5 launcher).
+Cycle 262's was `session_01SNkKxnDxU2hjzxMabfTNCJ` (2 December, from
+about 08:05Z).
 Cycle 261's was `session_01SNkKxrBvo7zzcJJFLjiLhm` (2 December, from
 about 07:39Z).
 Cycle 260's was `session_01SNkKxqyviyCmBPyKeYpaGA` (2 December, from
@@ -1279,6 +1281,17 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
+- **Cycle 263**, 2 December 2026, from about 08:39Z (session
+  `session_01SNkKxntvkyQiEfovjwhJA3`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). **Nothing merged, nothing
+  started.** Two branches moved since cycle 262: LL1 claimed the send-back
+  at effort high (9b11a665, acks M101) and SM1 is running its full checks
+  on 5ab900d2 for the M100 send-back. Nothing is ready, no gate request,
+  no new request, no acknowledgement past its `ack_by` (M99 to M103 due
+  from 10:20Z). WM1 working; AC1 idle and blocked by design until
+  3D1-LL1-light merges (its restart then, with the D29 grant); KT1 and GR1
+  idle on D25. No merge lock.
+
 - **Cycle 262**, 2 December 2026, from about 08:05Z (session
   `session_01SNkKxnDxU2hjzxMabfTNCJ`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). **Nothing merged.** LL1 handed
@@ -1319,26 +1332,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   answered LEAD-OV11 or LEAD-OV12; the defaults apply. Four running (LL1,
   WM1, SM1, AC1 waiting on LL1-light), the cap; KT1 and GR1 idle by
   design until 3D1-LL1-light merges (D25).
-
-- **Cycle 260**, 2 December 2026, from about 07:14Z (session
-  `session_01SNkKxqyviyCmBPyKeYpaGA`, started by the Opus 5.5 launcher,
-  Opus 5.5 at effort medium by order 7). **Nothing merged:** SM1 marked
-  3D3-SM1-orders ready at 1c64928f; the candidate 817fea9d (main plus the
-  branch) went to its full checks and to a verifier on Opus 5.5 at
-  effort high, which **sent it back** on one must-fix, the card's Cost
-  line: `StealthPreview.follow()` re-aims on every heist tick, so
-  `foresee()` runs 30 times a second on the same tile while the gait
-  menu is open. Blind: heist_close, zones_flat and zones_hide clear;
-  heist_play, heist_world and heist_dusk slight; none worse; line 9
-  8/20 (verdicts.md). No republish; the merge lock is cleared.
-  **Restarted:** SM1 on 3D3-SM1-orders
-  (`session_01SNkKxqvfWhTRjikpMptN7n`, Opus 5.5 at effort high by order
-  7, a send-back; M100). **To the overseer:** WM1-R11 as LEAD-OV12 (D28's
-  1.5x screen area against Q4 and the 3.0 m width test; round 14 1.50x
-  the hearth, 2.00x the garden, 1.29x the storehouse); WM1's default
-  applies meanwhile (M99). LEAD-OV11 is still unanswered; AC1's default
-  applies. Four running (LL1, WM1, SM1, AC1), the cap; KT1 and GR1 idle
-  by design until 3D1-LL1-light merges (D25).
 
 - **Restart, 25 November 2026** (the overseer). The owner restarted the
   program on the 3D quality plan ("Based on the plan made by Fable, let's

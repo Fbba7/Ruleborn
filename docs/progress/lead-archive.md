@@ -5,6 +5,26 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 260**, 2 December 2026, from about 07:14Z (session
+  `session_01SNkKxqyviyCmBPyKeYpaGA`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). **Nothing merged:** SM1 marked
+  3D3-SM1-orders ready at 1c64928f; the candidate 817fea9d (main plus the
+  branch) went to its full checks and to a verifier on Opus 5.5 at
+  effort high, which **sent it back** on one must-fix, the card's Cost
+  line: `StealthPreview.follow()` re-aims on every heist tick, so
+  `foresee()` runs 30 times a second on the same tile while the gait
+  menu is open. Blind: heist_close, zones_flat and zones_hide clear;
+  heist_play, heist_world and heist_dusk slight; none worse; line 9
+  8/20 (verdicts.md). No republish; the merge lock is cleared.
+  **Restarted:** SM1 on 3D3-SM1-orders
+  (`session_01SNkKxqvfWhTRjikpMptN7n`, Opus 5.5 at effort high by order
+  7, a send-back; M100). **To the overseer:** WM1-R11 as LEAD-OV12 (D28's
+  1.5x screen area against Q4 and the 3.0 m width test; round 14 1.50x
+  the hearth, 2.00x the garden, 1.29x the storehouse); WM1's default
+  applies meanwhile (M99). LEAD-OV11 is still unanswered; AC1's default
+  applies. Four running (LL1, WM1, SM1, AC1), the cap; KT1 and GR1 idle
+  by design until 3D1-LL1-light merges (D25).
+
 - **Cycle 259**, 2 December 2026, from about 06:40Z (session
   `session_01SNkKxpzZtdVHZBHPBo7eWf`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). **Nothing merged:** no task
