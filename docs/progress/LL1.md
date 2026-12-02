@@ -28,6 +28,9 @@ Ready at `ready_sha` in `docs/progress/status/LL1.json`, where the full checks a
   - `realm_kit.gd:425` and `stage_town.gd:41` are main's again, so the assembled buildings and the town houses keep their ink.
   - `world_tests.gd` is main's again: its material check counts kit ink, and the LL1-R6 carve-out is gone.
 - `_ink` in `look_light_cards_tests.gd` holds D28: the kit's buildings and the figures keep their ink.
+- Commit 4b1c457a undoes the trial's third site, which the swap did not cover:
+  - `world_view.gd:324` is main's again, so the heist's pylons and wards keep their ink, and world_tests' material check passes (it had counted 7 inked models, needing 8).
+  - The shadows suite's town check (`_follow` in `look_light_shadows_tests.gd`, a branch-only check) asserted the trial's no-ink houses. It now asserts D28: the houses keep their ink until replaced.
 
 **Card done-when, item by item:**
 - **Colour fix:** done. The realms' noon light is at the design's brightness and hue. `look_light_colour_tests.gd` is a real render, run by hand; it is not in CI.
