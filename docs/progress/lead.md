@@ -217,8 +217,10 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxoKRujdPWKoVi5QEA9` (cycle 248,
-2 December 2026 from about 00:20Z, started by the Opus 5.5 launcher).
+Latest lead cycle session: `session_01SNkKxr9LmLtKg1uURq3AYH` (cycle 249,
+2 December 2026 from about 01:15Z, started by the Opus 5.5 launcher).
+Cycle 248's was `session_01SNkKxoKRujdPWKoVi5QEA9` (2 December, from
+about 00:20Z).
 Cycle 247's was `session_01SNkKxo1KjKSBhvPkrZNBom` (1 December, from
 about 23:40Z).
 Cycle 246's was `session_01SNkKxqnwfpHHzPHsgXRMgf` (1 December, from
@@ -1235,6 +1237,19 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
+- **Cycle 249**, 2 December 2026, from about 01:15Z (session
+  `session_01SNkKxr9LmLtKg1uURq3AYH`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 248:
+  the four builders claimed and pushed. KT1 rendered its before set from
+  f959feba; WM1 pushed the sculpted hearth's round 2 pictures; LL1 found
+  the colour error is dim realm light, not a linear read, and asked
+  LL1-R5; SM1 runs the full checks on ccce013c (hiding ring re-rendered
+  from bit 4, M77 and M78 acked). **LL1-R5 granted** (realm_kit.gd and
+  stage_town.gd, one argument each, in 3D1-LL1-light's exceptions; M79 to
+  LL1, M80 to KT1). **Verify / merge:** nothing ready. **Sessions:** none
+  started; four builders (WM1, LL1, KT1, SM1), the cap. GR1 waits idle on
+  LL1-light (D25).
+
 - **Cycle 248**, 2 December 2026, from about 00:20Z (session
   `session_01SNkKxoKRujdPWKoVi5QEA9`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). **OV-R8 done** (acked): the cap
@@ -1280,23 +1295,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   waiting. **Verify / merge:** nothing ready. **Sessions:** none started;
   three builders (LL1, GR1, DT1), the cap while the seven-day bar reads
   `allowed_warning`.
-
-- **Cycle 246**, 1 December 2026, from about 23:14Z (session
-  `session_01SNkKxqnwfpHHzPHsgXRMgf`, started by the Opus 5.5 launcher,
-  Opus 5.5 at effort medium by order 7). The changes since cycle 245: LL1
-  pushed resync 4's code-review fixes and pictures on 3D1-LL1-shadows
-  (b1e0a86b; its blind slice review won all five pictures, none worse;
-  pre-check next, `ready_sha` null). SM1's full checks on f502ffe7 failed
-  only at check_screens (`stealth_anchors.gd: 7 draw (recorded 0)`); it
-  asked SM1-R3, set `waiting` and ended its turn (bc0740e1). **SM1-R3
-  answered:** data drawing (each guard's meter, icon and heard pointer from
-  `guards()`), one `screens.data_files` line in
-  `tools/ui_bake/budgets.json` on SM1's branch, now in 3D3-SM1-stealth's
-  exceptions; M78 tells SM1. GR1's session stays idle, waiting for LL1's
-  two tasks. **Verify / merge:** nothing ready. **Sessions:** DT1 started
-  on 3D3-DT1-cover (`session_01SNkKxo76FX4eQUdC7afdsB`, Opus 5.5 high) on
-  SM1's seat; three builders (LL1, GR1, DT1), the cap while the seven-day
-  bar reads `allowed_warning`. DT1's prompt names 3D3-DT1-cover.
 
 - **Restart, 25 November 2026** (the overseer). The owner restarted the
   program on the 3D quality plan ("Based on the plan made by Fable, let's
