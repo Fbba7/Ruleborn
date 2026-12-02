@@ -21,6 +21,9 @@ func run(view: WorldView) -> void:
 	_cards(view)
 	_bare_cards()
 	_undersides()
+	_ink(view)
+	_ground_ease(view)
+	_second_isle(view)
 
 
 ## The kit's buildings, props and ground are shaded softly, in three tones
@@ -169,3 +172,84 @@ func _undersides() -> void:
 	check.call("the kit's undersides sit in soft shade and its wall feet in a contact shade at least 0.4 m tall",
 		under and tall >= 0.4 and deep <= 0.74 and deep >= 0.6,
 		"under %s, foot %.2f m, foot shade %.2f" % [under, tall, deep])
+
+
+## The kit's buildings, props and ground draw soft three-tone shading with
+## no ink outline; the figures keep theirs, so they stand out from the set
+## (3D1-LL1-light's card).
+func _ink(view: WorldView) -> void:
+	var kit := KIT_TOON
+	var figure := TOON
+	var inked := []
+	var figures := 0
+	for mi: MeshInstance3D in view.find_children("*", "MeshInstance3D", true, false):
+		var m := mi.material_override as ShaderMaterial
+		if m == null:
+			continue
+		if m.shader == kit and m.next_pass != null:
+			inked.append(String(mi.get_path()).get_file())
+		elif m.shader == figure and m.next_pass != null:
+			figures += 1
+	check.call("the kit's buildings, props and ground carry no ink outline; the figures keep theirs (3D1-LL1-light)",
+		inked.is_empty() and figures > 0, "inked %s, figures inked %d" % [inked, figures])
+
+
+## The realm's light is lifted so the kit's tops read at their design
+## colours, but the open ground under that lift washed out to a pale, flat
+## sheet and lost the props on it (the round 5 blind pick, Skyfield at noon):
+## the meadow and the kit's ground take back most of the lift, and only they.
+func _ground_ease(view: WorldView) -> void:
+	var grounds := [load("res://world/kit_ground.gdshader"), load("res://world/look_ground.gdshader")]
+	var kit := KIT_TOON
+	var wrong := []
+	var by_hour := {}
+	var was := view.hour
+	for at: int in [12, 19]:
+		view.set_sky_hour(at)
+		var want := pow(WorldLook.lift_at(view.look.hour, view.look.realm), -WorldLook.GROUND_EASE)
+		var eased := 0
+		for mi: MeshInstance3D in view.statics.find_children("*", "MeshInstance3D", true, false):
+			var m := mi.material_override as ShaderMaterial
+			if m == null:
+				continue
+			var gain: Variant = m.get_shader_parameter("light_gain")
+			if m.shader in grounds:
+				eased += 1
+				if gain == null or absf(float(gain) - want) > 0.001:
+					wrong.append([at, mi.name, gain, want])
+			elif m.shader == kit and gain != null and absf(float(gain) - 1.0) > 0.001:
+				wrong.append([at, mi.name, gain, 1.0])
+		by_hour[at] = [eased, want]
+	view.set_sky_hour(was)
+	var day: Array = by_hour[12]
+	check.call("under the lifted light the meadow and the kit's ground take back the lift (its "
+			+ "GROUND_EASE power), at each hour, and the kit's pieces keep it (3D1-LL1-light, D24)",
+		wrong.is_empty() and int(day[0]) >= 2 and float(day[1]) < 0.9,
+		"%s %s" % [wrong.slice(0, 6), by_hour])
+
+
+## A second island on the same look (the planner's outer isles, StagePlan.
+## outer) follows the hour as the first does: its meadow takes the ground
+## ease and its light cards the hour's strength, not only the last island's.
+func _second_isle(view: WorldView) -> void:
+	var was := view.hour
+	var isle := Node3D.new()
+	view.statics.get_parent().add_child(isle)
+	view.look.island(isle, Vector2i(10, 10), 4242, RealmPalette.of(view.look.realm))
+	view.set_sky_hour(12)
+	view.set_sky_hour(19)
+	var want := pow(WorldLook.lift_at(view.look.hour, view.look.realm), -WorldLook.GROUND_EASE)
+	var meadow := isle.get_node_or_null("Meadow") as MeshInstance3D
+	var gain: Variant = null
+	if meadow != null and meadow.material_override is ShaderMaterial:
+		gain = (meadow.material_override as ShaderMaterial).get_shader_parameter("light_gain")
+	var first := view.statics.get_node_or_null(LookLightCards.NAME) as LookLightCards
+	var second := isle.get_node_or_null(LookLightCards.NAME) as LookLightCards
+	var ok := gain != null and absf(float(gain) - want) < 0.001 and first != null and second != null \
+		and first.strength > 0.0 and is_equal_approx(first.strength, second.strength)
+	check.call("a second island on the same look follows the hour: its meadow is eased and the first "
+			+ "island's light cards keep the hour's strength (StagePlan's outer isles)", ok,
+		"gain %s want %.3f cards %s %s" % [gain, want, str(first.strength) if first else "none",
+			str(second.strength) if second else "none"])
+	view.set_sky_hour(was)
+	isle.free()

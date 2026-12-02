@@ -56,6 +56,15 @@ const DESIGN_LIGHT := {
 ## patch (LookShadowPatches).
 const SHADE_SHARE := 0.6
 const SHADE_HOURS := [7, 12, 19, 23]
+## The card took the ink off the kit's props, and at night they sank into
+## the dark ground with nothing round them (the blind pick: Skyfield,
+## Crystalline and Tidehold at 23), and by day blended into the ground
+## round them (round 4 of the blind pick). The kit's toon darkens a prop's
+## silhouette, a soft painted edge: by day to at most DAY_EDGE of its
+## middle, and at night deeper by at least NIGHT_EDGE. A ball lit from the
+## camera, its rim's gray against its middle's, at night and by day.
+const NIGHT_EDGE := 0.15
+const DAY_EDGE := 0.85
 
 
 func _initialize() -> void:
@@ -307,17 +316,6 @@ func _shade_at(realm: String, hour: int) -> Vector2:
 	view.queue_free()
 	await process_frame
 	return Vector2(shade / maxf(lit, 0.001), patch / maxf(lit, 0.001))
-
-
-## The card took the ink off the kit's props, and at night they sank into
-## the dark ground with nothing round them (the blind pick: Skyfield,
-## Crystalline and Tidehold at 23), and by day blended into the ground
-## round them (round 4 of the blind pick). The kit's toon darkens a prop's
-## silhouette, a soft painted edge: by day to at most DAY_EDGE of its
-## middle, and at night deeper by at least NIGHT_EDGE. A ball lit from the
-## camera, its rim's gray against its middle's, at night and by day.
-const NIGHT_EDGE := 0.15
-const DAY_EDGE := 0.85
 
 
 func _night_edge() -> void:

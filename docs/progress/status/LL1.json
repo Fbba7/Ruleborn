@@ -16,7 +16,13 @@
     "last_green_sha": "2be47a82",
     "next_step": "Code review done; fixing its findings 1-2 (every island follows the hour, test _second_isle red first). Next: shadow suite green, full suite, commit, run_checks, ready."
   },
-  "precheck": null,
+  "precheck": {
+    "sha": "da56c32e40ecbbc95efd591bf6c2d5971c149c6b",
+    "state": "FAIL",
+    "exit": 1,
+    "finished_at": "2026-12-02T05:33:08Z",
+    "summary": "== the client: the same simulation inside Godot, and its screen ==: Failure: 5 problems found"
+  },
   "gate_request": null,
   "ready_sha": null,
   "stop_at": "2026-12-08T21:00:00Z",
