@@ -1,6 +1,6 @@
 # WM1 world models: progress
 
-- Status: Working on 3D1-WM1-buildings (task 5): every kind built, vault at round 9, ready waits for LL1-light on main (D25); see the handoff.
+- Status: Working on 3D1-WM1-buildings (task 5): every kind built, vault at round 10, ready waits for LL1-light on main (D25); see the handoff.
 - Earlier: 3D1-WM1-hero-piece: merged at cec2fbe6 (ready at 721a48de); four render-look-revise rounds, scored 13 of 14 (18.6 of 20) by my own reading; full checks green.
 - Progress: 1 of 1 tasks merged; the hero piece is built, scored and pictured.
 - Done: the vault is sculpted in code, painted with its light baked in, exported at two levels, and loaded in the heist and at home through WorldView; its ground piece is drawn without a shadow map; both questions are answered below.
@@ -11,16 +11,17 @@
 | Deliverable | Weight (h) | Status | Evidence |
 |---|---:|---|---|
 | 3D1-WM1-hero-piece | 16 | merged at cec2fbe6 | `docs/art/3d-quality/audit/hero/round1` to `round4`; handoff below |
-| 3D1-WM1-buildings | | in progress (vault round 9 at cbe944b5) | `docs/art/3d-quality/audit/buildings/`; handoff below |
+| 3D1-WM1-buildings | | in progress (vault round 10 at c1d2104f) | `docs/art/3d-quality/audit/buildings/`; handoff below |
 
 ## Handoff
 
 ### 3D1-WM1-buildings (task 5): work in progress
 
+- Where the work stands (05:31Z): every kind is built and committed; the vault is at round 10 (c1d2104f), pushed. The branch's work is done until LL1-light is on main: then the steps under "Before ready" below. A session picking this up starts there; a further vault round (heavier door, tile-edge chips, rim slivers, bevelled rib ends) is optional.
 - Built so far: the storehouse, garden, star well, guardian post, life pylon, static coil ward and lantern glare ward, each with three or more rounds under `docs/art/3d-quality/audit/buildings/`.
 - The first building (the hearth): its pictures are in `docs/art/3d-quality/audit/buildings/round1` to `round3` (heist level, with `round3/notes.md`); the other kinds have their own folders beside them.
 - The vault (D20): rounds 5, 6 and 7 are in `audit/buildings/vault/round5` to `round7`, each with play and close pictures, their gray versions, a before picture and notes. Round 7 (7fdf3a69) fixed the orange fringe on the gold ribs: it came from DXT1 VRAM compression at import, not from the bake. Every texture under `client/art/world/` now imports at high quality (BPTC on desktop, ASTC on phones) with "detect 3D" off. That costs about 0.35 MB of video memory per 512 map with mipmaps, against about 0.17 MB before; the files on disk are unchanged. The ribs are also painted from their own lines (`vault.mjs`), and `bake.mjs` passes the low mesh's point to `paint` as three extra arguments; the other models ignore them.
-- Round 8 (597b18e7) answered the round 7 blind score: a deep plum dome, quieter than the gem, so the star is the one accent; the gem's glow down to 0.48; bolder stone courses on the drum. Round 9 (cbe944b5) adds 32 gold bolt heads on the rim and a boss at each rib's foot (baked; triangles unchanged). Each round's notes are in `round8/notes.md` and `round9/notes.md`.
+- Round 8 (597b18e7) answered the round 7 blind score: a deep plum dome, quieter than the gem, so the star is the one accent; the gem's glow down to 0.48; bolder stone courses on the drum. Round 9 (cbe944b5) adds 32 gold bolt heads on the rim and a boss at each rib's foot (baked; triangles unchanged). Round 10 (c1d2104f) gives the gold its glint: `world_model.gdshader` adds a tight sun highlight tinted by the gold itself, carried by the mask's trim channel, so only the trim shines and walls, roofs and gems stay matte (`metal_glint` 1.3, `metal_tightness` 12). It is in the shared shader, so every sculpted kind's gold trim gains it. Round 11 (the drum widening steadily instead of its late flare) was worse and is reverted: the split fell to 56, the drum swallowed the braziers' flames, and the outline barely changed at play size (`round11_rejected/notes.md`). Each round's notes are in `round8/notes.md` to `round10/notes.md`.
 - Scores (the scoring sheet's lines; the blind scorer saw pictures only, not my score):
 
   | Picture | Blind | Self | Target |
@@ -31,11 +32,12 @@
   | vault round 7, play and close | 6 of 14 each, about 8.6 of 20; line 3 (grounding) at 0 | 9 of 14, about 12.9 of 20 | |
   | vault round 8 | not scored blind | 6 of 14, about 8.6 of 20 | |
   | vault round 9 | not scored blind | 6 of 14, about 8.6 of 20 | |
+  | vault round 10 | not scored blind | 7 of 14, about 10 of 20 | |
   | heist_play (round 4) | 10 of 20, no line at 0 | | 16 of 20 (D21) |
 
   Neither D20's 20 of 20 nor D21's 16 of 20 is reached. D21 is a score for the whole screen: the ground, the light (LL1's tasks, not yet on main) and the crew weigh in it as much as the buildings do. It is re-scored on main after LL1-light merges.
-- Still missing on the vault (the round 7 blind scorer's list, less what rounds 8 and 9 did): grounding, a contact patch and a cast shadow, which scores 0 on the branch because LL1's shadows are not on it (re-scored on main); gold that reads as metal, with a highlight; chips and wear on the tile edges; a chunkier base and a heavy door (the gray shape still reads as a gazebo); black slivers at the rim near the star and down the right edge; bevelled rib ends; facets from decimation at the dome's edge at the close zoom.
-- Route's four conditions: (1) the gray split between the lit and shade sides is 40 or more levels for every model: hearth 48, storehouse 50, garden 50, star well 49, guardian post 45, vault 64 (round 9; 71 in round 8, 74 in round 7), life pylon 84, static coil 53, lantern glare 43; (2) detail reads at play size first: tiles, ribs and gem on the vault, the roofs' courses on the others (see each folder's play pictures); (3) the base stands off the ground in gray: each model's plinth (see the gray pictures); (4) one neutral bake: every paint map is baked once under the same neutral light, and the hour's colour is applied at run time.
+- Still missing on the vault (the round 7 blind scorer's list, less what rounds 8 to 10 did): grounding, a contact patch and a cast shadow, which scores 0 on the branch because LL1's shadows are not on it (re-scored on main); chips and wear on the tile edges; a chunkier base and a heavy door (the gray shape still reads as a gazebo; the drum's foot already fills the plinth, which fills the tile, so the fix is in the door and the drum's detail, not a wider profile); black slivers at the rim near the star and down the right edge; bevelled rib ends; facets from decimation at the dome's edge at the close zoom.
+- Route's four conditions: (1) the gray split between the lit and shade sides is 40 or more levels for every model: hearth 48, storehouse 50, garden 50, star well 49, guardian post 45, vault 64 (rounds 9 and 10; 71 in round 8, 74 in round 7), life pylon 84, static coil 53, lantern glare 47 (43 before round 10's glint); (2) detail reads at play size first: tiles, ribs and gem on the vault, the roofs' courses on the others (see each folder's play pictures); (3) the base stands off the ground in gray: each model's plinth (see the gray pictures); (4) one neutral bake: every paint map is baked once under the same neutral light, and the hour's colour is applied at run time.
 - Triangles: FULL 1,769 to 1,779 for every kind (vault 1,473 shut / 1,773 open), MID 675 to 690 (vault 575 / 675), within about 1,800 and 700. The 60,000-triangle budget of section 21.3 is shared with KT1-props (M87): whichever merges second measures it.
 - Bytes on disk (paint jpg plus mask png), in MB:
 
@@ -53,12 +55,12 @@
   | in all | | | 3.28 |
 
   If "about 0.35 MB per look" means one level, every look fits (the largest is 0.317). If it means both levels together, five kinds are over by up to 0.08. Everything together is 3.28 MB against about 25 MB.
-- Checks: client tests 519 ok and 25 not ok, the same 25 server-bound failures as main; export test 5 of 5. Full checks of d2fb2268 PASS; full checks of 7fdf3a69 started at 05:12Z.
-- Requests: WM1-R5 to R8 granted (M82); R5 and R6 are applied, R7 is unused so far, and R8 is held for R9. WM1-R9 (LL1's test file) and WM1-R10 (the vault against the two spire kinds' height) are not answered yet; their defaults are in the status file.
-- Before ready (D25): LL1-light (`origin/claude/3d-light`) is not on main yet (main at 05d4d2f0). Once it is: merge main, keeping LL1's and SM1's lines and both sets of world tests; apply R8 if R9 is granted; run the owners diff; render the final pictures and check the route on that main; measure the shared triangle budget if KT1-props merged first; then run the full checks on the ready sha.
+- Checks: client tests 519 ok and 25 not ok, the same 25 server-bound failures as main; export test 5 of 5. Full checks of d2fb2268 PASS; full checks of 7fdf3a69 started at 05:12Z and were still running at 05:30Z. Round 10's client tests: 519 ok, the same 25 server-bound failures as main.
+- Requests: WM1-R5 to R8 granted (M82); R5 and R6 are applied, R7 is unused so far, and R8 is held for R9. WM1-R9 (LL1's test file) is granted (M91, cycle 256): it lands with R8 after main, with LL1-light in, is merged. WM1-R10 (the vault against the two spire kinds' height) went to the overseer as LEAD-OV10; its default applies meanwhile.
+- Before ready (D25): LL1-light (`origin/claude/3d-light`) is not on main yet (main at 42fb3636, lead cycle 256, checked at 05:31Z). Once it is: merge main, keeping LL1's and SM1's lines and both sets of world tests; apply R8 and R9 together, keeping LL1's changes; run the owners diff; render the final pictures and check the route on that main; measure the shared triangle budget if KT1-props merged first; then run the full checks on the ready sha.
 - Leftover: an early run with an unset scratch path wrote a stray `/t.log` at the root of the container's filesystem, outside the repository. Its deletion was blocked; it can be removed.
 - In the game: WM1-R5 (world_view.gd, heist statics) and WM1-R6 (fx_ground.gd `pieces()`: live wards and standing pylons of the sculpted kinds stand as their models; broken and dead ones stay the kit's) are on the branch, each with a test in `client/tests/world_model_tests.gd`.
-- WM1-R8 (home screen) is held off the branch, pending WM1-R9. Its test passes, but it turns LL1's `_follow` check in `client/tests/look_light_shadows_tests.gd` red, because that file's `_footprint` measures only `StageTown.houses`. The patches do follow the model: one is laid at each building's mid, moves with it and goes with it. The two changes, to apply together once WM1-R9 is granted:
+- WM1-R8 (home screen) is held off the branch until main with LL1-light is merged in; WM1-R9 is granted. Its test passes, but it turns LL1's `_follow` check in `client/tests/look_light_shadows_tests.gd` red, because that file's `_footprint` measures only `StageTown.houses`. The patches do follow the model: one is laid at each building's mid, moves with it and goes with it. The two changes, to apply together after that merge:
 
 ```gdscript
 # client/world/stage_town.gd, build(): after `var fine := Geo.new()`
