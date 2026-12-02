@@ -56,6 +56,7 @@ func run() -> void:
 	_ink(view)
 	_soft()
 	_cards(view)
+	_undersides()
 	view.queue_free()
 	await tree.process_frame
 	await _follow()
@@ -1044,3 +1045,18 @@ func _cards(view: WorldView) -> void:
 			and float(strengths.get(19, 0.0)) > 0.0,
 		"cards %s, additive card %s, at 23 %d cards on glows %s, shown %s, strength %s" \
 			% [node != null, card, count, near, shown, strengths])
+
+
+## Undersides and wall feet (3D1-LL1-light): the kit's faces turned down
+## (eaves, overhangs, a bridge's belly) sit in a soft shade, and a wall's foot
+## in a deeper, taller contact shade than the shadows task left it.
+func _undersides() -> void:
+	var code: String = (load("res://world/kit_toon.gdshader") as Shader).code
+	var under := code.contains("varying float under") and code.contains("contact) * under")
+	var foot := RegEx.create_from_string("smoothstep\\(0\\.0, ([0-9.]+), VERTEX\\.y - CUSTOM0\\.y\\)").search(code)
+	var shade := RegEx.create_from_string("mix\\(([0-9.]+), 1\\.0, contact\\)").search(code)
+	var tall := float(foot.get_string(1)) if foot != null else 0.0
+	var deep := float(shade.get_string(1)) if shade != null else 1.0
+	check.call("the kit's undersides sit in soft shade and its wall feet in a contact shade at least 0.4 m tall",
+		under and tall >= 0.4 and deep <= 0.74 and deep >= 0.6,
+		"under %s, foot %.2f m, foot shade %.2f" % [under, tall, deep])

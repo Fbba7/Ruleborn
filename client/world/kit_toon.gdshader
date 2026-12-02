@@ -14,12 +14,19 @@ uniform float night = 0.0;
 
 varying float breath;
 varying float contact;
+varying float under;
 
 void vertex() {
 	// A contact shade at a piece's foot: still pieces carry their foot's
 	// height in CUSTOM0.y, swaying ones their pivot, which is their foot.
 	int kind = int(CUSTOM0.w + 0.5);
-	contact = (kind == 0 || kind == 1 || kind == 8) ? smoothstep(0.0, 0.32, VERTEX.y - CUSTOM0.y) : 1.0;
+	// A wall's foot meets the ground in a soft dark band about half a metre
+	// tall (3D1-LL1-light: the walls read as standing in the ground).
+	contact = (kind == 0 || kind == 1 || kind == 8) ? smoothstep(0.0, 0.45, VERTEX.y - CUSTOM0.y) : 1.0;
+	// Faces turned down (eaves, overhangs, a bridge's belly) see little of
+	// the sky: a soft shade, so roofs stand off their walls.
+	float down = -normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz).y;
+	under = mix(1.0, 0.8, smoothstep(0.2, 0.8, down));
 	kit_move(VERTEX, NORMAL, CUSTOM0, TIME);
 	// Grass and reeds are lit as the ground they grow from: a thin blade
 	// turned from a side sun read as a dark mark, and a meadow of them as
@@ -31,6 +38,6 @@ void vertex() {
 }
 
 void fragment() {
-	ALBEDO = saturated(COLOR.rgb * tint.rgb) * mix(0.74, 1.0, contact);
+	ALBEDO = saturated(COLOR.rgb * tint.rgb) * mix(0.7, 1.0, contact) * under;
 	EMISSION = COLOR.rgb * (1.0 - COLOR.a) * glow_from_alpha * breath * (1.0 + 1.6 * night);
 }
