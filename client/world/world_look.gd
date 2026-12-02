@@ -24,7 +24,10 @@ const SUN_ROUND := 70.0
 ## top stood at three quarters of the design's brightness, so the world read
 ## dim and muddy. Measured by client/tests/look_light_colour_tests.gd.
 const HEMI_STRENGTH := 0.4
-const SUN_OWN := 1.0
+## How far each realm's noon sun goes toward its own colour (1 unless named).
+## The Heart's own pink sun greyed its green meadow against main (M101), so
+## the Heart keeps RealmPalette's sun.
+const SUN_OWN := {"heart": 0.0}
 ## Heart's and Skyfield's noon washed their pale meadows toward white in the
 ## blind pick against main, so they stand a tenth under the design's.
 const LIFT := {"heart": 1.70, "skyfield": 1.72, "crystalline": 1.85, "tidehold": 1.61,
@@ -32,8 +35,11 @@ const LIFT := {"heart": 1.70, "skyfield": 1.72, "crystalline": 1.85, "tidehold":
 ## How much of the lift the meadow and the kit's ground give back: their
 ## light_gain is lift^-GROUND_EASE. Lifted as the kit's tops are, the open
 ## ground washed out to a pale flat sheet and lost its props (the round 5
-## blind pick, Skyfield at noon); at 1.0 it still read paler than main.
-const GROUND_EASE := 1.4
+## blind pick, Skyfield at noon); at 1.0 it still read paler than main. Once
+## the ease took back the sky's real upward light (sky_up) and eased the rim
+## too (M101), 1.5 matches main's meadow in saturation and brightness in
+## heist_play and realm_home; 1.7 grayed it, 1.4 paled it.
+const GROUND_EASE := 1.5
 const LIFT_BY_HOUR := {"day": 1.0, "dusk": 0.7, "night": 0.2}
 ## Dawn keeps less of the lift than dusk: lifted as dusk is, its pale sun
 ## greyed Verdant, Crystalline and Tidehold at 7 in the blind pick.
@@ -96,6 +102,9 @@ var _standing: Array[Vector3] = []
 ## The statics' grounding patches (LookShadowPatches), told where the sun is.
 var _patches: LookShadowPatches
 var _cards: LookLightCards
+## The sky's light on an upward face (set_hour), linear: the share of it an
+## eased ground gives back (toon_light's sky_up).
+var sky_on_ground := Vector3.ZERO
 ## Every island this look has built (StagePlan's outer isles share the
 ## view's look), so each one's cards and ground follow the hour.
 var _isles: Array[Node3D] = []
@@ -210,7 +219,7 @@ func set_hour(new_hour: int) -> void:
 	# (RealmPalette washes it toward white, and Emberreach's amber noon
 	# showed its meadow olive, not gold).
 	var own := Color(RealmPalette.TYPES.get(realm, RealmPalette.TYPES["heart"])["light"])
-	sun.light_color = (light[0] as Color).lerp(own, SUN_OWN if key == "day" else 0.0)
+	sun.light_color = (light[0] as Color).lerp(own, float(SUN_OWN.get(realm, 1.0)) if key == "day" else 0.0)
 	if dawn:
 		sun.light_color = sun.light_color.lerp(DAWN_SUN, DAWN_SUN_SHARE)
 	sun.light_energy = light[1] * lift
@@ -224,6 +233,12 @@ func set_hour(new_hour: int) -> void:
 	# The sky's light is set by the hemisphere's own strength: once the sky
 	# is built, the environment's ambient energy no longer moves the render.
 	hemi_material.set_shader_parameter("strength", HEMI_STRENGTH * lift)
+	# What that sky gives an upward face: its colour five sixths of the way
+	# from below to above (the cosine-weighted mean height of the half sky
+	# it sees is two thirds), at the hemisphere's strength.
+	var sky_up := ((hemi[1] as Color).srgb_to_linear().lerp((hemi[0] as Color).srgb_to_linear(), 5.0 / 6.0)) \
+		* HEMI_STRENGTH * lift
+	sky_on_ground = Vector3(sky_up.r, sky_up.g, sky_up.b)
 	var above := (hemi[0] as Color).srgb_to_linear() * float(light[3]) * lift
 	fill = Vector3(above.r, above.g, above.b)
 	_hand_fill()
@@ -295,13 +310,17 @@ func ease_ground(root: Node) -> void:
 	if root == null:
 		return
 	var g := pow(lift_at(hour, realm), -GROUND_EASE)
-	for n in root.find_children("*", "MeshInstance3D", true, false):
-		var sm := (n as MeshInstance3D).material_override as ShaderMaterial
+	# GeometryInstance3D, not MeshInstance3D: the meadow's tufts, flowers and
+	# pebbles are MultiMeshes, and left out they kept the whole lift and
+	# speckled the realm view's meadow pale (M101).
+	for n in root.find_children("*", "GeometryInstance3D", true, false):
+		var sm := (n as GeometryInstance3D).material_override as ShaderMaterial
 		if sm == null or sm.shader == null:
 			continue
 		var path := sm.shader.resource_path
 		if path.ends_with("kit_ground.gdshader") or path.ends_with("look_ground.gdshader"):
 			sm.set_shader_parameter("light_gain", g)
+			sm.set_shader_parameter("sky_up", sky_on_ground)
 
 
 ## Hands the toon light this look's sky fill while its world is drawn.

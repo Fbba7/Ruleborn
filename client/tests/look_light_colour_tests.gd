@@ -20,6 +20,9 @@ extends SceneTree
 ## Design colours from the realms' palettes: a meadow, a roof, a stone, a
 ## violet, a pale wall (sRGB, as the palettes write them).
 const COLOURS := ["#6A8F4A", "#C0603A", "#8A7F74", "#5A4A8C", "#E8DCC4"]
+## The heist's ground (RealmKit's "ground"): D26's pale shade is read on it,
+## not on a kit piece, whose shade under a thrown shadow is deeper (M101).
+const GROUND := "res://world/kit_ground.gdshader"
 const SHADERS := ["res://world/toon.gdshader", "res://world/kit_toon.gdshader", "res://world/toon_clear.gdshader"]
 ## How far a channel may stray from the design, in 0-255: the materials lift
 ## saturation by a tenth, which moves a channel up to about 14 on these.
@@ -65,6 +68,23 @@ const SHADE_HOURS := [7, 12, 19, 23]
 ## camera, its rim's gray against its middle's, at night and by day.
 const NIGHT_EDGE := 0.15
 const DAY_EDGE := 0.85
+## The lift brought every lit top to the design's brightness, and it lifted
+## the kit's dark side with it: the house's camera-facing wall, turned from
+## the sun, read pale pink in heist_play, with no dark side left (the
+## verifier's send-back M101). In each realm's noon light (a real WorldLook,
+## its sun where the game puts it), a pale kit box seen from the heist
+## camera shows its wall turned from the sun at most DARK_SIDE of its lit
+## top's gray, as main's did before the lift (0.60 to 0.68 there).
+const DARK_SIDE := 0.70
+## What the verifier saw as the lost dark side was the roof's thrown shadow
+## on the house's porch and lower wall: main laid it at about a third of the
+## lit wall (gray 60 against 191), the branch at near the lit wall's own
+## gray (209 against 241), because D26's floor, set for the ground, kept a
+## standing face too at half its light. A wall facing the sun, under a
+## thrown shadow, reads at most THROWN_WALL of the same wall in sun, and at
+## least THROWN_LEAST, so the step does not fall back to main's indigo hole.
+const THROWN_WALL := 0.5
+const THROWN_LEAST := 0.25
 
 
 func _initialize() -> void:
@@ -144,6 +164,7 @@ func _go() -> void:
 	await _noon()
 	await _shade()
 	await _night_edge()
+	await _dark_side()
 	quit()
 
 
@@ -262,10 +283,12 @@ func _shade_at(realm: String, hour: int) -> Vector2:
 	cam.make_current()
 	var mat := ShaderMaterial.new()
 	mat.shader = load(SHADERS[1])
+	var meadow := ShaderMaterial.new()
+	meadow.shader = load(GROUND)
 	var ground := MeshInstance3D.new()
 	ground.name = "Meadow"
 	ground.mesh = _field(Color(COLOURS[0]), SPAN)
-	ground.material_override = mat
+	ground.material_override = meadow
 	world.add_child(ground)
 	# The slab, a block high up (thick enough for the shadow map's bias), throws
 	# its shadow away from the sun.
@@ -367,6 +390,168 @@ func _night_edge() -> void:
 	print("%s night edge: the kit's props darken their silhouette, by day to at most %.2f of the middle "
 		% ["PASS" if drop >= NIGHT_EDGE and share[0] <= DAY_EDGE else "FAIL", DAY_EDGE]
 		+ "and at night by at least %.2f more (day %.2f, drop %.2f)" % [NIGHT_EDGE, share[0], drop])
+
+
+## M101: see DARK_SIDE and THROWN_WALL.
+func _dark_side() -> void:
+	var worst := 0.0
+	var worst_thrown := 0.0
+	var least_thrown := INF
+	var lines: Array[String] = []
+	for realm: String in REALMS:
+		var darkest := INF
+		var thrown := 0.0
+		# Turned through a quarter, so some seen wall faces well away from the
+		# sun, and some well toward it.
+		for yaw: float in [0.0, 30.0, 60.0]:
+			var got: Vector2 = await _walls(realm, yaw)
+			darkest = minf(darkest, got.x)
+			thrown = maxf(thrown, got.y)
+		worst = maxf(worst, darkest)
+		worst_thrown = maxf(worst_thrown, thrown)
+		least_thrown = minf(least_thrown, thrown)
+		lines.append("%s at noon: the darkest wall %.2f of the lit top's gray; a sunward wall in a thrown shadow %.2f of its gray in sun"
+			% [realm, darkest, thrown])
+	for line in lines:
+		print("  ", line)
+	print("%s dark side: every realm's wall turned from the sun at most %.2f of its lit top (worst %.2f)"
+		% ["PASS" if worst <= DARK_SIDE else "FAIL", DARK_SIDE, worst])
+	print("%s thrown wall: every realm's sunward wall in a thrown shadow %.2f to %.2f of its gray in sun (%.2f to %.2f)"
+		% ["PASS" if worst_thrown <= THROWN_WALL and least_thrown >= THROWN_LEAST else "FAIL",
+			THROWN_LEAST, THROWN_WALL, least_thrown, worst_thrown])
+
+
+## A pale kit box turned `yaw` degrees, seen from the heist camera in
+## `realm`'s noon light, in gray: (its darkest seen wall against its lit top,
+## its seen walls that face the sun under a thrown shadow against the same
+## walls in sun, the brightest of them). A seen wall that faces the sun too
+## little to read leaves 0 there; no wall seen at all reads 9.9 (and fails).
+func _walls(realm: String, yaw: float) -> Vector2:
+	var sunny: Image = await _shot(realm, yaw, false)
+	var shaded: Image = await _shot(realm, yaw, true)
+	var cam := _heist_cam()
+	var at := _sun_at(realm)
+	# Out of a tree, a camera cannot unproject; orthographic, its picture is
+	# its basis scaled to the shot.
+	var basis := cam.transform.basis
+	var eye := cam.position
+	var span := float(CELL * 4)
+	var gray := func(image: Image, p: Vector3) -> float:
+		var d := p - eye
+		var px := Vector2(d.dot(basis.x), -d.dot(basis.y)) * (span / cam.size) + Vector2.ONE * span * 0.5
+		var sum := 0.0
+		for dx in range(-2, 3):
+			for dy in range(-2, 3):
+				sum += image.get_pixel(int(px.x) + dx, int(px.y) + dy).get_luminance()
+		return sum / 25.0
+	var top: float = gray.call(sunny, Vector3(0, 4.0, 0))
+	var back := cam.transform.basis.z
+	var dark := INF
+	var thrown := 0.0
+	for side: Vector3 in [Vector3.RIGHT, Vector3.LEFT, Vector3.BACK, Vector3.FORWARD]:
+		var n := side.rotated(Vector3.UP, deg_to_rad(yaw))
+		# A wall seen square enough to read (not edge on).
+		if n.dot(back) <= 0.25:
+			continue
+		var p := Vector3(0, 3.0, 0) + n
+		dark = minf(dark, gray.call(sunny, p))
+		# Facing the sun clearly: its own facing gives it no shade.
+		if n.dot(-at) > 0.15:
+			thrown = maxf(thrown, gray.call(shaded, p) / maxf(gray.call(sunny, p), 0.001))
+	cam.free()
+	if top <= 0.02 or dark == INF:
+		return Vector2(9.9, 9.9)
+	return Vector2(dark / top, thrown)
+
+
+## The heist camera (WorldView: 50° down, turned 45°), framing a box round
+## (0, 3, 0). Not in a tree: its basis and unproject are read from its own
+## transform.
+func _heist_cam() -> Camera3D:
+	var cam := Camera3D.new()
+	cam.projection = Camera3D.PROJECTION_ORTHOGONAL
+	cam.size = 4.0
+	cam.rotation_degrees = Vector3(-50, 45, 0)
+	cam.position = Vector3(0, 3, 0) + cam.transform.basis.z * 20.0
+	return cam
+
+
+## Which way `realm`'s noon sun shines (its light's travel).
+func _sun_at(realm: String) -> Vector3:
+	var holder := Node3D.new()
+	var look := WorldLook.new(holder)
+	look.realm = realm
+	look.set_hour(12)
+	var at := -look.sun.transform.basis.z
+	holder.free()
+	return at
+
+
+## The pale box in `realm`'s noon light, from the heist camera; `shaded`
+## holds a broad slab up toward the sun, unseen, whose shadow covers the box.
+func _shot(realm: String, yaw: float, shaded: bool) -> Image:
+	var view := SubViewport.new()
+	view.size = Vector2i(CELL * 4, CELL * 4)
+	view.own_world_3d = true
+	view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	root.add_child(view)
+	var world := Node3D.new()
+	view.add_child(world)
+	var look := WorldLook.new(world)
+	look.realm = realm
+	look.set_hour(12)
+	look.vignette.visible = false
+	look.environment.fog_enabled = false
+	var cam := _heist_cam()
+	world.add_child(cam)
+	cam.make_current()
+	var mat := ShaderMaterial.new()
+	mat.shader = load(SHADERS[1])
+	var mi := MeshInstance3D.new()
+	mi.mesh = _box(Color(COLOURS[4]), Vector3(0, 3, 0))
+	mi.material_override = mat
+	mi.rotation_degrees.y = yaw
+	mi.position = Vector3(0, 3, 0) - Vector3(0, 3, 0).rotated(Vector3.UP, deg_to_rad(yaw))
+	world.add_child(mi)
+	if shaded:
+		var slab := MeshInstance3D.new()
+		var box := BoxMesh.new()
+		box.size = Vector3(5, 0.5, 5)
+		slab.mesh = box
+		var at := -look.sun.global_transform.basis.z
+		slab.position = Vector3(0, 3, 0) - at * 4.0
+		slab.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+		slab.material_override = mat
+		world.add_child(slab)
+	if look.has_method("ease_ground"):
+		look.call("ease_ground", world)
+	for i in 8:
+		await process_frame
+	var image := view.get_texture().get_image()
+	view.queue_free()
+	await process_frame
+	return image
+
+
+## A box 2 m a side round `at`, in one vertex colour, its foot well below it.
+func _box(colour: Color, at: Vector3) -> ArrayMesh:
+	var box := BoxMesh.new()
+	box.size = Vector3(2, 2, 2)
+	var a := box.get_mesh_arrays()
+	var verts: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+	var c := PackedColorArray()
+	var custom := PackedFloat32Array()
+	for i in verts.size():
+		verts[i] += at
+		c.append(colour)
+		custom.append_array([0.0, -5.0, 0.0, 0.0])
+	a[Mesh.ARRAY_VERTEX] = verts
+	a[Mesh.ARRAY_COLOR] = c
+	a[Mesh.ARRAY_CUSTOM0] = custom
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a, [], {},
+		Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT)
+	return mesh
 
 
 ## A ball 1 m across, in one vertex colour, its foot well below it.

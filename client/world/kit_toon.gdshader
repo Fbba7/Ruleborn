@@ -4,6 +4,9 @@
 shader_type spatial;
 render_mode diffuse_toon, specular_disabled;
 
+// Its pieces keep a deeper shade under a thrown shadow than the ground does
+// (toon_light's wall_floor).
+#define KIT_PIECE
 #include "res://world/toon_light.gdshaderinc"
 #include "res://world/kit_anim.gdshaderinc"
 

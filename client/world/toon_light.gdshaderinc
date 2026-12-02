@@ -25,13 +25,31 @@ uniform float lit_from_above : hint_range(0.0, 1.0) = 0.0;
 // (not a roof or the ground) is lit partway toward the view's facing, never
 // below the sun's own, so that wall stays readable as the middle tone and the
 // side away from both keeps the darkest. A light from behind the subject (a
-// studio's rim) gets none (3D1-LL1-shadows).
+// studio's rim) gets none (3D1-LL1-shadows). A kit piece takes half as much:
+// under the lift's brighter sky its fill already lights that wall, and the
+// whole share lifted the pieces' walls turned from the sun to 0.72 of their
+// lit tops (main's 0.60 to 0.68), so a house lost its dark side (M101).
+#ifdef KIT_PIECE
+uniform float front_fill : hint_range(0.0, 1.0) = 0.18;
+#else
 uniform float front_fill : hint_range(0.0, 1.0) = 0.35;
+#endif
 // The least share of its unshadowed light a face keeps under a cast shadow
 // (3D1-LL1-light, D26): every thrown shadow and patch reads at least 60% of
 // the lit ground beside it in gray. At about a fifth they lay as near-black
 // navy holes ("some shadows are too dark", the owner's R3).
 uniform float shade_floor : hint_range(0.0, 1.0) = 0.5;
+// The least share on a standing face (a cliff, a wall, a trunk) and on every
+// face of a kit piece (a shader that defines KIT_PIECE): D26 asks for a pale
+// shadow on the ground, but at the ground's share a house kept its porch
+// deck and lower wall near their lit gray under its own shadow, and lost its
+// dark side (the verifier's send-back M101). Main's 0.22 laid that shade as
+// heavy indigo (about a third of the lit wall); this keeps it a clear step,
+// not a hole: a sunward wall in a thrown shadow reads 0.3 to 0.5 of the same
+// wall in sun in every realm at noon (at 0.3 the stronger fill left
+// Crystalline's at 0.52). A ground face blends from this to shade_floor as it
+// turns up toward the sky.
+uniform float wall_floor : hint_range(0.0, 1.0) = 0.25;
 // Light bounced up from the sunlit ground onto faces turned from the sun,
 // as a share of the sun, warmed by the ground (D26): a side away from the
 // sun reads as lit shade, not as a flat dark plane.
@@ -46,6 +64,13 @@ global uniform vec3 look_fill;
 // washed out to a pale flat sheet under the lift; it scales the key light and
 // takes the same share of the sky's fill back from upward faces.
 uniform float light_gain : hint_range(0.0, 2.0) = 1.0;
+// The sky's light on an upward face as the hemisphere really gives it, linear
+// (WorldLook.ease_ground sets it with light_gain). look_fill is the fill the
+// shadows were tuned on, under half the sky's true strength: easing only that
+// left the eased meadow most of the pink sky against a cut sun, and its green
+// greyed (the realm view's Heart meadow, M101). Under 0 it falls back to
+// look_fill.
+uniform vec3 sky_up = vec3(-1.0);
 
 vec3 saturated(vec3 c) {
 	float l = dot(c, vec3(0.299, 0.587, 0.114));
@@ -181,16 +206,25 @@ void light() {
 	// and where the fill is weak (the Heart at noon, Emberreach at dusk,
 	// Lantern Vale at every hour) it left nothing under the shadow.
 	if (LIGHT_IS_DIRECTIONAL) {
-		least = max(least, shade_floor * (look_fill + LIGHT_COLOR / PI * toon_ramp(ndl)) - look_fill);
+#ifdef KIT_PIECE
+		float upward = 0.0;
+#else
+		float upward = smoothstep(0.5, 0.9, dot(n, (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz));
+#endif
+		float keep = mix(wall_floor, shade_floor, upward);
+		least = max(least, keep * (look_fill + LIGHT_COLOR / PI * toon_ramp(ndl)) - look_fill);
 	}
 	DIFFUSE_LIGHT += max(given - taken, least);
 	// An eased ground (light_gain under 1) gives back that share of the key
 	// light and of the sky's fill on its upward faces.
 	if (LIGHT_IS_DIRECTIONAL && light_gain != 1.0) {
 		float up = clamp(dot(n, (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz), 0.0, 1.0);
-		DIFFUSE_LIGHT -= (1.0 - light_gain) * (max(given - taken, least) + look_fill * up);
+		vec3 sky = sky_up.r < 0.0 ? look_fill : sky_up;
+		DIFFUSE_LIGHT -= (1.0 - light_gain) * (max(given - taken, least) + sky * up);
 	}
-	// A soft rim on the lit side.
+	// A soft rim on the lit side. An eased ground takes the same share of it:
+	// on the realm view's far, slanting meadow the lifted rim was left whole
+	// and paled the island's outer band (M101).
 	float rim = pow(1.0 - clamp(dot(n, VIEW), 0.0, 1.0), 3.0) * step(0.0, ndl) * shade;
-	SPECULAR_LIGHT += LIGHT_COLOR / PI * rim_colour.rgb * rim * rim_strength;
+	SPECULAR_LIGHT += LIGHT_COLOR / PI * rim_colour.rgb * rim * rim_strength * light_gain;
 }

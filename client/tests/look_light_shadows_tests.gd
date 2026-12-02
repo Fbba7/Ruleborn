@@ -391,18 +391,29 @@ func _fill(view: WorldView) -> void:
 	var declared := ProjectSettings.has_setting("shader_globals/look_fill")
 	var code := FileAccess.get_file_as_string("res://world/toon_light.gdshaderinc")
 	var uses := code.find("global uniform vec3 look_fill;") >= 0
-	# The share is `shade_floor` (D26 raised it from 0.22: every thrown shadow
-	# at least 60% of the lit ground in gray, look_light_colour_tests.gd's
-	# rendered check); kept under 0.7 so a shadow still reads as one.
-	var wired_floor := code.find(
-			"least = max(least, shade_floor * (look_fill + LIGHT_COLOR / PI * toon_ramp(ndl)) - look_fill)") >= 0
+	# The ground's share is `shade_floor` (D26 raised it from 0.22: every
+	# thrown shadow at least 60% of the lit ground in gray,
+	# look_light_colour_tests.gd's rendered check); kept under 0.7 so a shadow
+	# still reads as one. A standing face and every face of a kit piece keep
+	# `wall_floor`, lower, so a house keeps its dark side under its own shadow
+	# (M101), but not near black. The ground blends from one to the other as
+	# it turns up; a kit piece (kit_toon defines KIT_PIECE) keeps the wall's.
+	var wired_floor := code.find("float keep = mix(wall_floor, shade_floor, upward);") >= 0 \
+		and code.find("least = max(least, keep * (look_fill + LIGHT_COLOR / PI * toon_ramp(ndl)) - look_fill)") >= 0
+	var kit_code := FileAccess.get_file_as_string("res://world/kit_toon.gdshader")
+	var kit_marked := kit_code.find("#define KIT_PIECE") >= 0 \
+		and kit_code.find("#define KIT_PIECE") < kit_code.find("#include \"res://world/toon_light.gdshaderinc\"")
 	var at := RegEx.create_from_string("uniform float shade_floor[^=]*= ([0-9.]+);").search(code)
+	var wall_at := RegEx.create_from_string("uniform float wall_floor[^=]*= ([0-9.]+);").search(code)
 	if not wired_floor:
 		at = null
+		wall_at = null
 	var share := at.get_string(1).to_float() if at != null else 0.0
+	var wall := wall_at.get_string(1).to_float() if wall_at != null else 0.0
 	check.call("a sun's shadow keeps a set share of the sun and sky a face gets (never near black where the sky is dim)",
-		declared and uses and share >= 0.45 and share <= 0.7,
-		"declared %s, read %s, share %s" % [declared, uses, ("%.2f" % share) if at != null else "none"])
+		declared and uses and share >= 0.45 and share <= 0.7 and wall >= 0.2 and wall < share and kit_marked,
+		"declared %s, read %s, share %s, wall %s, kit pieces marked %s" % [declared, uses,
+			("%.2f" % share) if at != null else "none", ("%.2f" % wall) if wall_at != null else "none", kit_marked])
 	var look := view.look
 	var keep := look.realm
 	var wrong: Array[String] = []

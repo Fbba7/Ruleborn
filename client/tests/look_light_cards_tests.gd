@@ -23,6 +23,7 @@ func run(view: WorldView) -> void:
 	_undersides()
 	_ink(view)
 	_ground_ease(view)
+	_sky_up(view)
 	_second_isle(view)
 
 
@@ -227,6 +228,51 @@ func _ground_ease(view: WorldView) -> void:
 			+ "GROUND_EASE power), at each hour, and the kit's pieces keep it (3D1-LL1-light, D24)",
 		wrong.is_empty() and int(day[0]) >= 2 and float(day[1]) < 0.9,
 		"%s %s" % [wrong.slice(0, 6), by_hour])
+
+
+## The eased ground takes back the sky's own upward light, not the fill the
+## toon light gets: that fill (the hemisphere's top times the ambient energy)
+## stood under half the sky the meadow sees, so the ease left most of the
+## lifted sky on it and grayed main's green meadow (M101). The look hands each
+## eased material what the hemisphere gives an upward face (its colour five
+## sixths of the way from below to above, at its strength), and the lifted rim
+## is eased by the same share. The meadow's tufts, flowers and pebbles are
+## MultiMeshes, and they are eased as the meadow is.
+func _sky_up(view: WorldView) -> void:
+	var grounds := [load("res://world/kit_ground.gdshader"), load("res://world/look_ground.gdshader")]
+	var wrong := []
+	var multi := 0
+	var was := view.hour
+	for at: int in [12, 19]:
+		view.set_sky_hour(at)
+		var look := view.look
+		var lift := WorldLook.lift_at(look.hour, look.realm)
+		var hemi := RealmPalette.hemisphere_at(look.hour, look.realm)
+		var up := (hemi[1] as Color).srgb_to_linear().lerp((hemi[0] as Color).srgb_to_linear(), 5.0 / 6.0) \
+			* WorldLook.HEMI_STRENGTH * lift
+		var want := Vector3(up.r, up.g, up.b)
+		var gain := pow(lift, -WorldLook.GROUND_EASE)
+		for g: GeometryInstance3D in view.statics.find_children("*", "GeometryInstance3D", true, false):
+			var m := g.material_override as ShaderMaterial
+			if m == null or m.shader not in grounds:
+				continue
+			if g is MultiMeshInstance3D:
+				multi += 1
+			var sky: Variant = m.get_shader_parameter("sky_up")
+			var has: Variant = m.get_shader_parameter("light_gain")
+			if not (sky is Vector3 and (sky as Vector3).distance_to(want) < 0.001) \
+					or has == null or absf(float(has) - gain) > 0.001:
+				wrong.append([at, g.name, sky, want, has, gain])
+	view.set_sky_hour(was)
+	var code := FileAccess.get_file_as_string("res://world/toon_light.gdshaderinc")
+	var eases_sky := code.find("vec3 sky = sky_up.r < 0.0 ? look_fill : sky_up;") >= 0 \
+		and code.find("(max(given - taken, least) + sky * up)") >= 0
+	var eases_rim := RegEx.create_from_string("SPECULAR_LIGHT \\+= [^;]*rim_strength \\* light_gain;") \
+		.search(code) != null
+	check.call("an eased ground takes back the sky's own upward light (its hemisphere, at its strength and "
+			+ "the lift) and the same share of the rim, its tufts and flowers too (M101)",
+		wrong.is_empty() and multi > 0 and eases_sky and eases_rim,
+		"%s multimeshes %d sky %s rim %s" % [wrong.slice(0, 4), multi, eases_sky, eases_rim])
 
 
 ## A second island on the same look (the planner's outer isles, StagePlan.
