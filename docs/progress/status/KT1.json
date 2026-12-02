@@ -9,12 +9,12 @@
   "task_state": "in_progress",
   "claimed_at": "2026-12-02T01:06:59Z",
   "lease_until": "2026-12-02T04:27:30Z",
-  "updated_at": "2026-12-02T01:27:30Z",
-  "expected_next_update_by": "2026-12-02T02:12:30Z",
+  "updated_at": "2026-12-02T01:39:57Z",
+  "expected_next_update_by": "2026-12-02T02:24:57Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "f959feba",
-    "next_step": "Failing placement test client/tests/kit_props_tests.gd committed (KitPropsTests: feature/group/edge props, lanes open, one inkless props mesh). Next: prop SDF module and exporter in tools/art/world/props/, then PropModels loader and RealmKit placement."
+    "next_step": "Props placed and drawn: feature models at their tiles, groups by the buildings, edge clumps in all 16 sectors (heist lived-in: 13 feature, 26 group, 48 edge, 7,933 triangles, one props mesh; tufts folded into the prop layer so the realm stays at 7 meshes). KitPropsTests and KitTests pass locally. Next: render round 1 (heist_play), score, revise."
   },
   "precheck": null,
   "gate_request": null,

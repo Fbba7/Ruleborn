@@ -68,6 +68,13 @@ var prop := Geo.new()
 var clear := Geo.new()
 var water := Geo.new()
 var lava := Geo.new()
+## The sculpted trees, rocks and bushes the kit places (3D1-KT1-props): each
+## {part, pos, yaw, scale, radius, kind}, kind "feature" (a grid tile's own),
+## "group" (beside a building) or "edge" (round the island's rim). They draw
+## as one mesh (PropModels.merged).
+var props: Array = []
+## The island the grid sits on, when its seed is known (null otherwise).
+var island: IslandBuilder
 ## The worn trails, kept for the ground shader (`instances`).
 var _lanes: Array = []
 ## The Heart's clock dial for the ground shader: centre xz, radius, on.
@@ -160,6 +167,8 @@ func build() -> void:
 	kg.scatter = scatter
 	if island_seed != 0:
 		kg.island = IslandBuilder.new(size, island_seed, palette)
+		island = kg.island
+	props.clear()
 	for fp: Array in footprints:
 		if fp[0] == "keeper_s_spire":
 			var side: int = fp[3]
@@ -201,6 +210,16 @@ func build() -> void:
 	if footprints.any(func(fp: Array) -> bool: return fp[0] == "keeper_s_spire"):
 		KitSignature.build(hero, prop, realm, Vector2(size).length() / 2.0 + 0.5, palette,
 			clampf((maxi(size.x, size.y) - 10) / 4.0, 0.0, 1.0))
+	# The props round the island's edge first (the border must never read
+	# bare), then the groups beside the buildings, within the budget.
+	if island != null:
+		kf.place_edge(island)
+	kf.place_groups(footprints, blocked)
+	# The props take a mesh of their own; the tufts join the props' layer
+	# (the same toon look), so the realm still draws in seven (21.3).
+	if not props.is_empty() and scatter.triangles > 0:
+		prop.absorb(scatter, Transform3D.IDENTITY)
+		scatter = Geo.new()
 
 
 ## Worn trails joining the buildings' doors and the Vault, as the design's
@@ -432,6 +451,14 @@ func instances() -> Array[MeshInstance3D]:
 		mi.material_override = layer[1]
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if layer[2] \
 			else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		out.append(mi)
+	var pm := PropModels.merged(props)
+	if pm != null:
+		var mi := MeshInstance3D.new()
+		mi.mesh = pm
+		mi.material_override = PropModels.material(palette)
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+		mi.set_meta("props", true)
 		out.append(mi)
 	return out
 
