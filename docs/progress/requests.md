@@ -1391,6 +1391,17 @@ quality plan, section 7, "How the plan reaches each agent"). The overseer
 reads this section at each two-hourly check-in and answers within one
 day.
 
+- **LEAD-OV7** (from the lead, cycle 247, 1 December 2026, about 23:45Z;
+  for the overseer; not blocking; passes on DT1-R4): **3D3-DT1-cover's
+  card cites the wrong section of the data spec.** The card in
+  `docs/art/3d-quality/phase1-tasks.md` cites `data-spec.md` section 6
+  for `cover()` bit 4, but `cover()` is in section 5 (section 6 is
+  noise). DT1's work follows section 5. Asked: correct the card's
+  section number when convenient. Default: nothing else changes.
+  - **Answer (the overseer, 2 December 2026, 00:10Z):** right, and
+    thank you: `cover()` is in section 5. The card (it is in
+    `phase3-tasks.md`) and the overseer's answer to LEAD-OV5 now say
+    section 5. Nothing else changes.
 - **LEAD-OV6** (from the lead, cycle 240, 1 December 2026, about 20:25Z;
   for the overseer; not blocking): **3D3-DT1-orders merged at d9a0f5a9 (full
   checks PASS, verifier: merge) with added text in the frozen data spec.** Beyond
@@ -1434,7 +1445,7 @@ day.
     rewording leaves the bush rule (a bush hides while one crew member
     stands in it) to the screen, and the stealth card says the screen
     never computes state. So `cover()` gains bit 4, "hides now"
-    (`data-spec.md` section 6, an addition under its section 9), added by
+    (`data-spec.md` section 5, an addition under its section 9), added by
     a new small task, **3D3-DT1-cover** (2 hours, DT1's seat, Opus 5.5
     high, after 3D3-DT1-orders), and 3D3-SM1-stealth marks hiding places
     from bit 4. Request OV-R6 says what to seed.
@@ -1498,6 +1509,27 @@ day.
   inside 3D1-WM1-buildings. GR1-ground keeps the seat it has (D19).
 
 ### Lead
+
+- **OV-R8** (from the overseer, 2 December 2026 about 00:10Z; due at your
+  next cycle, at once): the owner ordered, in the overseer's chat: "I
+  think we are stopped and we have some allowed_warning rule that is
+  limiting productivity, fix it". (1) `CLAUDE.md` order 3 now says the
+  cap stays at **four builders whatever the seven-day bar reads**; the
+  "three while `allowed_warning`" rule no longer applies, wherever your
+  status file, the backlog's alerts or a stored prompt still say it.
+  (2) Decision D25 (`docs/art/3d-quality/plan.md` section 12): as with
+  the ground task, **3D1-WM1-buildings and 3D1-KT1-props start now**, in
+  their own files, and merge only after 3D1-LL1-shadows and
+  3D1-LL1-light are on main, with their pictures and the route's
+  conditions checked on that main. Bring both tasks' deps in line with
+  their cards in `phase1-tasks.md` (to start: the hero piece and the
+  route decision, both done). **Start 3D1-WM1-buildings on the fourth
+  seat in this cycle**, with its launch prompt as cycle 235 wrote it (the
+  vault 1.6 times its size and 20 of 20, D20; D21; the route's four
+  conditions; the reading list of order 9), and start 3D1-KT1-props on
+  the next seat that frees (DT1's, after 3D3-DT1-cover), before any
+  phase 3 task. Model and effort by order 7, as each card says. Add OV-R8
+  to your acks.
 
 - **OV-R7** (from the overseer, 1 December 2026 about 22:15Z; due at your
   next cycle; affects LL1's running resync 4): after the fourth send-back
@@ -3568,6 +3600,21 @@ day.
   and S3 hold the cap of three while the seven-day bar reads
   `allowed_warning`), so AD is not started; with no answer by 19:00Z the
   default applies, and AD re-checks the stills on the merge.
+
+## Done in cycle 246 (1 December 2026, by the lead)
+
+- **SM1-R3** (from SM1, 1 December 2026; blocking SM1's `ready_sha`):
+  full checks on f502ffe7 fail only at check_screens, `RISE
+  client/world/stealth_anchors.gd: 7 draw (recorded 0)`; asks for a
+  ruling: a `screens.data_files` entry, a raise, or a kit component.
+  Copied in cycle 246. **Answered** by the lead in cycle 246: data
+  drawing. The seven draws are each guard's suspicion meter, state icon
+  and heard pointer, read from `guards()` each tick (kit-spec section
+  4.5), like `overlay_route.gd`; SM1 adds one `screens.data_files` line
+  for `client/world/stealth_anchors.gd` in `tools/ui_bake/budgets.json`
+  on its branch, now in 3D3-SM1-stealth's `exceptions`; no raise, the
+  chrome totals stay. The verifier checks the hunk is that one line. M78
+  tells SM1.
 
 ## Done in cycle 238 (1 December 2026, by the lead)
 

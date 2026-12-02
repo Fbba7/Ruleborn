@@ -1,0 +1,27 @@
+{
+ "pair1": {
+  "scene": "heist_play",
+  "A": "cand",
+  "B": "main"
+ },
+ "pair2": {
+  "scene": "heist_world",
+  "A": "cand",
+  "B": "main"
+ },
+ "pair3": {
+  "scene": "heist_close",
+  "A": "cand",
+  "B": "main"
+ },
+ "pair4": {
+  "scene": "heist_dusk",
+  "A": "cand",
+  "B": "main"
+ },
+ "pair5": {
+  "scene": "realm_home",
+  "A": "cand",
+  "B": "main"
+ }
+}

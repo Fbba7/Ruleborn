@@ -50,7 +50,7 @@ The data tasks change `sim/` and `client/ext/`, so they run at effort high (orde
 
 **Files.** As 3D3-DT1-sight.
 
-**Done when:** `cover()` sets bit 4, "hides now", as [`data-spec.md`](data-spec.md) section 6 describes it: the cover check `noticed()` makes, the bush's crew count included, is moved into one pub helper that `noticed()` and `cover_tiles` both call (a move, not a new rule); a sim test shows that, on every tick of a heist with crew in tall grass and in bushes (one and two crew members in a bush), the tiles with bit 4 set are exactly the tiles where `noticed()` treats a still crew member as hidden; bits 0 to 3 are unchanged (a test); the golden replay tests and the extension's byte-for-byte test pass unchanged; `bash tools/run_checks.sh` passes.
+**Done when:** `cover()` sets bit 4, "hides now", as [`data-spec.md`](data-spec.md) section 5 describes it: the cover check `noticed()` makes, the bush's crew count included, is moved into one pub helper that `noticed()` and `cover_tiles` both call (a move, not a new rule); a sim test shows that, on every tick of a heist with crew in tall grass and in bushes (one and two crew members in a bush), the tiles with bit 4 set are exactly the tiles where `noticed()` treats a still crew member as hidden; bits 0 to 3 are unchanged (a test); the golden replay tests and the extension's byte-for-byte test pass unchanged; `bash tools/run_checks.sh` passes.
 
 ### 3D3-SM1-stealth
 

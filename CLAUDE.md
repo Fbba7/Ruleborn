@@ -239,10 +239,16 @@ be the logic."
 - **The cap is four UI builders.** On 12 November 2026, at about 20:00
   UTC, the owner ordered, in the chat of the overseer session: "Yes, raise
   it to 4 builders." This raises D13 (c)'s cap from three to four, to give
-  phase 2 slack before its 14 November stop. While the seven-day bar reads
-  `allowed_warning`, the cap drops back to three on its own: the lead
-  starts no fourth builder then, and lets a running fourth one finish its
-  task. The lead and the gate's short runs stay outside the cap.
+  phase 2 slack before its 14 November stop. The lead and the gate's
+  short runs stay outside the cap.
+- **`allowed_warning` no longer lowers the cap.** On 2 December 2026, at
+  about 00:00 UTC, the owner ordered, in the chat of the overseer session:
+  "I think we are stopped and we have some allowed_warning rule that is
+  limiting productivity, fix it". The cap stays at four builders whatever
+  the seven-day bar reads. Until then the cap dropped to three while the
+  bar read `allowed_warning`; that rule no longer applies, wherever a
+  document, a status file or a stored prompt still says it. If a hard
+  limit is reached, the next bullet applies.
 - **Phase 1 starts now, not after the reset.** The lead seeds phase 1's
   tasks, starts K1 on P0-K1-kitspec-3 and the other agents as their tasks
   open, and sets a new `stop_at` for phase 1. A wave's `stop_at` passing

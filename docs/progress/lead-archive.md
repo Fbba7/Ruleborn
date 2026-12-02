@@ -5,6 +5,70 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 244**, 1 December 2026, from about 22:10Z (session
+  `session_01SNkKxprtXNijj79xU6Jzod`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The overseer's OV-R6 and OV-R7
+  are applied (acked). **OV-R7 (D24):** 3D1-LL1-shadows' and
+  3D1-LL1-light's `done_when` updated from their cards; the shadow pass is
+  judged on the slice's pictures with the measured tolerances, point 3 of
+  the 21:05Z send-back (heist_dusk g0 Q3 within 0.03 of main) still
+  blocks, and points 1 and 2 (emberreach at 19 by the vault, verdant at
+  23) are now the light task's; M76 tells LL1. **OV-R6 (D23):**
+  3D3-DT1-cover seeded from its card (DT1's seat, Opus 5.5 at effort high,
+  2 hours, deps 3D3-DT1-orders, merged); 3D3-SM1-stealth's deps gain it
+  and its hiding places come from `cover()` bit 4; M77 tells SM1 to push
+  the rest, set waiting and end its turn, and DT1 then takes that seat for
+  3D3-DT1-cover. **Verify / merge:** nothing ready. **Sessions:** none
+  started; three builders (LL1, GR1, SM1), the cap while the seven-day bar
+  reads `allowed_warning`.
+
+- **Cycle 243**, 1 December 2026, from about 21:39Z (session
+  `session_01SNkKxogZePhrWiYdwih7Hr`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 242: LL1
+  pushed resync 4's work in progress on 3D1-LL1-shadows (a0a8d95c,
+  5e961146: rounds 1 and 2 done, verdant 23 eased, heist_dusk g0 Q3 +0.020
+  of main; round 3 tightens the vault's patches; `ready_sha` null, status
+  21:40Z); SM1 pushed its proof pictures, clip and line-9 rounds for
+  3D3-SM1-stealth and merged main (c2a92b6a; full checks and `ready_sha`
+  next, status 21:45Z). GR1's session stays idle, waiting for LL1's two
+  tasks, as planned. **Verify / merge:** nothing ready. **Sessions:** none
+  started; three builders (LL1, GR1, SM1), the cap while the seven-day bar
+  reads `allowed_warning` (this session shows it).
+
+- **Cycle 242**, 1 December 2026, from about 21:14Z (session
+  `session_01SNkKxpBzDHFMRZGA5Cpe4P`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 241: LL1
+  claimed 3D1-LL1-shadows' resync 4 and acked the 21:05Z send-back
+  (01efb8b6, `ready_sha` null; its session works); SM1 updated its status
+  for 3D3-SM1-stealth (1eba8859: clip rendering next; `ready_sha` null;
+  SM1-R1 lists its three hook lines, world_view.gd 182 and 691 and run.gd
+  618, for the lead to apply as exceptions at the merge); the lock's
+  candidate branch lead/candidate-7b8a47c9 moved. GR1's session is idle,
+  waiting for LL1's two tasks, as planned; M75 is not yet acked in its
+  status file. **Verify / merge:** nothing ready. **Sessions:** none
+  started; three builders (LL1, GR1, SM1), the cap while the seven-day bar
+  reads `allowed_warning` (LL1's and SM1's sessions show it).
+
+- **Cycle 241**, 1 December 2026, from about 20:40Z (session
+  `session_01SNkKxpiNKG9DvHyT8H3oHU`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). LL1 marked 3D1-LL1-shadows'
+  resync 3 ready at 6da32dc6 (precheck PASS, handoff 745d2529).
+  **Verify / merge:** merge lock on the candidate 7b8a47c9 (main 01fda250
+  + 6da32dc6), its ownership clean but for the granted exceptions; its
+  full checks were started. The verifier (Opus 5.5, effort high) said
+  **SEND BACK** (verdicts.md, 21:05Z): heist_play clear for the candidate,
+  the 17:36Z points 2 (dusk) and 3 (home) met, line 3 at 1.5/2, but two
+  pictures are worse than main: emberreach at 19's vault crop (smudgy
+  dark-red blobs) and verdant at 23 (near-black, hard night shadows); and
+  heist_dusk g0 Q3 is +0.0307 over main. The checks were stopped
+  unfinished (the send-back stands whatever their result); the lock is
+  cleared. The verifier's pictures are in `audit/shadows/verifier-241/`.
+  **Sessions:** LL1 restarted on resync 4
+  (`session_01SNkKxn55AxBt8AYT8op2c2`, Opus high), its prompt "### LL1"
+  with effort high and the send-back's points. Three builders (LL1, GR1,
+  SM1), the cap while the seven-day bar reads `allowed_warning`. GR1
+  waits for LL1's two tasks; SM1 works on 3D3-SM1-stealth.
+
 - **Cycle 240**, 1 December 2026, from about 19:35Z (session
   `session_01SNkKxomBTZ41JYHC8z38Tc`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). DT1 handed off 3D3-DT1-orders
