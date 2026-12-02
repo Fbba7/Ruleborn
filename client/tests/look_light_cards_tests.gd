@@ -52,6 +52,8 @@ func _soft() -> void:
 	var side: float = ramp.call(0.2)
 	var top: float = ramp.call(0.8)
 	var soft := code.contains("#ifdef TOON_STEPPED") or code.contains("#ifndef TOON_STEPPED")
+	# The ramp above rebuilds the shader's tones: hold the shader to the same ones.
+	soft = soft and code.contains("mix(215.0 / 255.0, 1.0,") and code.contains("mix(140.0 / 255.0, upper,")
 	check.call("kit and ground shade in three soft tones (dark side, middle side, lit top) "
 			+ "and a cast shadow keeps the dark tone",
 		soft and absf(dark - 140.0) < 1.0 and absf(shadowed - 140.0) < 2.0 and absf(side - 215.0) < 2.0 \
@@ -61,7 +63,8 @@ func _soft() -> void:
 	var stepped := figure.find("#define TOON_STEPPED")
 	var kit_soft := true
 	for path: String in [KIT_TOON.resource_path, "res://world/kit_ground.gdshader", "res://world/look_ground.gdshader"]:
-		kit_soft = kit_soft and not FileAccess.get_file_as_string(path).contains("TOON_STEPPED")
+		var src := FileAccess.get_file_as_string(path)
+		kit_soft = kit_soft and not src.contains("TOON_STEPPED") and src.contains("toon_light.gdshaderinc")
 	check.call("the figures keep the four hard steps; the kit, its ground and the look ground take the soft ramp",
 		stepped >= 0 and stepped < figure.find("toon_light.gdshaderinc") and kit_soft,
 		"figures stepped %s, kit soft %s" % [stepped >= 0, kit_soft])
@@ -104,7 +107,7 @@ func _cards(view: WorldView) -> void:
 		shown[at_hour] = node.visible and node.multimesh != null and node.multimesh.instance_count > 0
 		strengths[at_hour] = float(node.get("strength"))
 		if at_hour == 23:
-			count = node.multimesh.instance_count
+			count = node.multimesh.instance_count if node.multimesh != null else 0
 			# Each card stands on a glowing part: a window, a lamp, a crystal.
 			var glows: PackedVector3Array = node.call("glows_of", view.statics)
 			var laid: PackedVector3Array = node.get("laid")

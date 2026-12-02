@@ -67,3 +67,16 @@ Every round below used the same 28 pairs (7 realms × 4 hours, crops of the real
 - The ground ease applies only to directional lights. Lamps and cards light the ground in full.
 - The "no black under the moon" test pins the line `DIFFUSE_LIGHT += max(given - taken, least)`. The ease is a separate subtraction after it, so the test is unchanged.
 - Rounds 1 to 3 in this folder are the earlier pictures of this task (light cards; undersides).
+
+## Code review before the handoff
+
+A review of `git diff 92601443..HEAD -- client/` found these. What was fixed has a test that failed first.
+
+- **Fixed: every island on a look follows the hour.** StagePlan's outer isles share the view's look, and each `island()` call used to replace the look's light cards, so only the last island's cards followed the hour, and the outer meadows kept the whole lift. The look now keeps every island it built: at each hour it sets each one's cards and eases each one's ground. The ease runs only while the look's world is drawn, so the universe's close-ups, which only borrow a look to build, are left alone. Test: `_second_isle` in the shadow suite.
+- **Fixed: the soft-tone test holds the shader to its tones,** and checks that the kit ground and the look ground include the toon light. The cards test no longer crashes when nothing glows at 23.
+- **Left as is, for the verifier:**
+  - The ground ease takes back `(1 - light_gain) × look_fill` from upward faces. `look_fill` is the declared fill (`light[3] × lift`), and the hemisphere sky lights at `0.4 × lift`, so the take-back is about 60% of the sky by day (75% at night). The rounds were judged with it as it is. Matching it exactly would change every picture, so it waits for a later light task.
+  - The take-back sits in `light()`, so it would run once per directional light. Only the realm views call `ease_ground`, and they have one sun. A scene with two suns (`stage_hero`) would need it moved before it is eased.
+  - The light cards poll every 0.25 s while it is night, to catch new buildings. A bare island at night polls with nothing to draw. The static mesh cache is cleared at each island.
+  - `kit_toon`'s underside uses `MODEL_MATRIX * NORMAL`, which is right under the kit's uniform scale. Its rim darkening reads the up-normal that grass and reeds are given, so tufts darken a little toward the far edge at night. Neither showed in the rounds' pictures.
+  - `world_tests`' material count now includes the kit's ink-free pieces (LL1-R6). A missing figure outline is still caught by the separate `_ink` test.

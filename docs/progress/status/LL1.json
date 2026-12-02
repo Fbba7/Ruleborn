@@ -9,12 +9,12 @@
   "task_state": "in_progress",
   "claimed_at": "2026-12-02T01:07:00Z",
   "lease_until": "2026-12-02T09:00:00Z",
-  "updated_at": "2026-12-02T04:44:23Z",
-  "expected_next_update_by": "2026-12-02T05:44:23Z",
+  "updated_at": "2026-12-02T05:24:02Z",
+  "expected_next_update_by": "2026-12-02T06:24:02Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "2be47a82",
-    "next_step": "LL1-R7 filed (D24 against the card's no-ink rule; round 8 with ink: branch 18, main 9). Trials reverted (12c9a775, client identical to 5ddd20de). Next: Q1-Q3 and budgets, colour test, full suite, audit README, handoff, review, run_checks."
+    "next_step": "Code review done; fixing its findings 1-2 (every island follows the hour, test _second_isle red first). Next: shadow suite green, full suite, commit, run_checks, ready."
   },
   "precheck": null,
   "gate_request": null,
@@ -195,5 +195,5 @@
   ],
   "answers": [],
   "notes": "3D1-LL1-light on Opus 5.5 at effort medium, after 3D1-LL1-shadows merged at b4cdf494 (lead cycle 248). Colour finding: on this renderer (Compatibility, display-space maths) vertex colours are NOT read as linear: toon and kit_toon under a white sun at energy 1 show the design hex within 6. The real colour error is dim light: in each realm's noon light a fully lit top shows 0.32 (lanternvale) to 0.77 (verdant) of its design brightness, because the realm suns (0.13 to 0.50) and the sky fill (0.24) are low. The fix is in world_look.gd, with a real-render test (look_light_colour_tests.gd, run by tools/render/shoot.sh). FYI: the owner's R3 'random shadows close to the bushes' fix is inside look_shadow_patches.gd (owned): no patch under grass, flower, smoke or drop pieces (Geo.Anim 8-10), and a small soft patch (0.75 wide, 0.5 dense) for pieces under 1 m.",
-  "next_step": "LL1-R7 filed (D24 against the card's no-ink rule; round 8 with ink: branch 18, main 9). Trials reverted (12c9a775, client identical to 5ddd20de). Next: Q1-Q3 and budgets, colour test, full suite, audit README, handoff, review, run_checks."
+  "next_step": "Code review done; fixing its findings 1-2 (every island follows the hour, test _second_isle red first). Next: shadow suite green, full suite, commit, run_checks, ready."
 }

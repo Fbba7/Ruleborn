@@ -96,6 +96,9 @@ var _standing: Array[Vector3] = []
 ## The statics' grounding patches (LookShadowPatches), told where the sun is.
 var _patches: LookShadowPatches
 var _cards: LookLightCards
+## Every island this look has built (StagePlan's outer isles share the
+## view's look), so each one's cards and ground follow the hour.
+var _isles: Array[Node3D] = []
 
 
 ## One warm sun with its shadow, a sky by the hour, ambient light from the
@@ -250,10 +253,23 @@ func set_hour(new_hour: int) -> void:
 		n.set_shader_parameter("appear", after_dark)
 	for n: ShaderMaterial in _night_glows:
 		n.set_shader_parameter("strength", 0.3 * after_dark)
-	if is_instance_valid(_cards):
-		_cards.strength = {"day": 0.0, "dusk": LookLightCards.DUSK, "night": LookLightCards.NIGHT}[key] \
-			if not dawn else LookLightCards.DAWN
-		_cards.follow()
+	var card_glow: float = float({"day": 0.0, "dusk": LookLightCards.DUSK, "night": LookLightCards.NIGHT}[key])
+	if dawn:
+		card_glow = LookLightCards.DAWN
+	var still: Array[Node3D] = []
+	for isle: Node3D in _isles:
+		if not is_instance_valid(isle):
+			continue
+		still.append(isle)
+		var cards := isle.get_node_or_null(LookLightCards.NAME) as LookLightCards
+		if cards != null:
+			cards.strength = card_glow
+			cards.follow()
+		# Only a lifted world takes the ease back: a look whose world is not
+		# drawn (the universe's close-ups) lends its island to another light.
+		if is_instance_valid(_world) and _world.is_inside_tree():
+			ease_ground(isle)
+	_isles = still
 	if _clouds != null:
 		var lit: Color = light[0]
 		_clouds.set_shader_parameter("top", Color.WHITE.lerp(lit, 0.25).lerp(sky[2], 0.12))
@@ -411,6 +427,8 @@ func island(statics: Node3D, grid: Vector2i, seed_from: int, colours: Dictionary
 	LookLightCards.forget()
 	_cards = LookLightCards.new(statics)
 	statics.add_child(_cards)
+	if statics not in _isles:
+		_isles.append(statics)
 	# Read the meshes' glows now, while the island loads, not at the switch to dusk.
 	_cards.follow()
 	# The hour's light and colours, the patches' sun among them.

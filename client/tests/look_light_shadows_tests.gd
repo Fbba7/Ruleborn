@@ -59,6 +59,7 @@ func run() -> void:
 	_ground_ease(view)
 	# The soft tones, light cards and undersides of 3D1-LL1-light.
 	LookLightCardsTests.new(tree, check).run(view)
+	_second_isle(view)
 	view.queue_free()
 	await tree.process_frame
 	await _follow()
@@ -983,6 +984,33 @@ func _ground_ease(view: WorldView) -> void:
 			+ "GROUND_EASE power), at each hour, and the kit's pieces keep it (3D1-LL1-light, D24)",
 		wrong.is_empty() and int(day[0]) >= 2 and float(day[1]) < 0.9,
 		"%s %s" % [wrong.slice(0, 6), by_hour])
+
+
+## A second island on the same look (the planner's outer isles, StagePlan.
+## outer) follows the hour as the first does: its meadow takes the ground
+## ease and its light cards the hour's strength, not only the last island's.
+func _second_isle(view: WorldView) -> void:
+	var was := view.hour
+	var isle := Node3D.new()
+	view.statics.get_parent().add_child(isle)
+	view.look.island(isle, Vector2i(10, 10), 4242, RealmPalette.of(view.look.realm))
+	view.set_sky_hour(12)
+	view.set_sky_hour(19)
+	var want := pow(WorldLook.lift_at(view.look.hour, view.look.realm), -WorldLook.GROUND_EASE)
+	var meadow := isle.get_node_or_null("Meadow") as MeshInstance3D
+	var gain: Variant = null
+	if meadow != null and meadow.material_override is ShaderMaterial:
+		gain = (meadow.material_override as ShaderMaterial).get_shader_parameter("light_gain")
+	var first := view.statics.get_node_or_null(LookLightCards.NAME) as LookLightCards
+	var second := isle.get_node_or_null(LookLightCards.NAME) as LookLightCards
+	var ok := gain != null and absf(float(gain) - want) < 0.001 and first != null and second != null \
+		and first.strength > 0.0 and is_equal_approx(first.strength, second.strength)
+	check.call("a second island on the same look follows the hour: its meadow is eased and the first "
+			+ "island's light cards keep the hour's strength (StagePlan's outer isles)", ok,
+		"gain %s want %.3f cards %s %s" % [gain, want, str(first.strength) if first else "none",
+			str(second.strength) if second else "none"])
+	view.set_sky_hour(was)
+	isle.free()
 
 
 ## A standing box `tall` metres high on the tile at `at`, every vertex of the
