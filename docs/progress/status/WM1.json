@@ -9,12 +9,12 @@
   "task_state": "in_progress",
   "claimed_at": "2026-12-02T00:25:00Z",
   "lease_until": "2026-12-02T06:40:00Z",
-  "updated_at": "2026-12-02T04:31:00Z",
-  "expected_next_update_by": "2026-12-02T05:16:00Z",
+  "updated_at": "2026-12-02T04:40:53Z",
+  "expected_next_update_by": "2026-12-02T05:25:53Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": null,
-    "next_step": "Vault D20 rework done in 5 rounds (docs/art/3d-quality/audit/buildings/vault/round1..5): drum 2.25x taller flaring to a dome 2.05x wide, foot still on its tile (0.91 m, was 0.96), 3.03 m tall (was 1.6), shadow height 3.1; on the heist screen it is now clearly the largest building and the first thing the eye finds; shade split 68 (was 36); Q4 unchanged from main (0.083, c1's head, not the vault). New D20 test in world_model_tests.gd. Next: hearth's split (37 -> 40+), re-measure all, bytes report, blind 20/20 scoring, handoff; then merge main once LL1-light is on it"
+    "next_step": "Vault D20 rework done (audit/buildings/vault/round1..5): 3.03 m (was 1.6), dome 2.05x wide, foot 0.91 m on its tile, shadow height 3.1, new D20 test. Route condition 1 now met by every sculpted model (world_model.gdshader: lit floor 0.16, form_shade 0.95): lit-shade splits hearth 48, storehouse 50, garden 50, star_well 49, guardian_post 45, vault 69, pylon_life 84, ward_static_coil 53, ward_lantern_glare 43. Client tests 519 ok, 25 not ok (all server-bound, as main). Next: re-render rounds with the new shade, bytes report, blind 20/20 vault scoring, handoff; then merge main once LL1-light is on it"
   },
   "precheck": null,
   "gate_request": null,

@@ -36,7 +36,7 @@ uniform float rim_strength : hint_range(0.0, 1.0) = 0.22;
 // darker than its lit neighbour (about 18 gray levels on the hearth). As the
 // toon light does for the kit, part of the fill is taken back there, toward
 // violet, so a main form's shade side reads clearly darker.
-uniform float form_shade : hint_range(0.0, 1.0) = 0.8;
+uniform float form_shade : hint_range(0.0, 1.0) = 0.95;
 // The sky's fill on an upward face, linear and times its energy (WorldLook
 // hands it out with the realm and the hour).
 global uniform vec3 look_fill;
@@ -79,9 +79,12 @@ void light() {
 	float shade = smoothstep(0.2, 0.8, ATTENUATION);
 	// A wrapped, smooth light: the paint already carries the form's shading,
 	// so the sun lifts the lit side warm and leaves the shade a clear violet
-	// step lower, colour kept.
+	// step lower, colour kept. The floor is low (0.16) so even a pale form,
+	// the star well's stone ring, keeps 40 gray levels or more between its
+	// lit and shade sides (the route's first condition); the fill below
+	// still lifts the shade side's colour.
 	float w = smoothstep(-0.25, 0.8, ndl);
-	float lit = mix(0.28, 1.12, w * mix(0.6, 1.0, shade));
+	float lit = mix(0.16, 1.12, w * mix(0.6, 1.0, shade));
 	vec3 tint = mix(shadow_tint.rgb, lit_tint.rgb, clamp(lit, 0.0, 1.0));
 	DIFFUSE_LIGHT += LIGHT_COLOR / PI * lit * tint;
 	if (LIGHT_IS_DIRECTIONAL) {
