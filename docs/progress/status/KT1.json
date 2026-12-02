@@ -8,13 +8,13 @@
   "task_id": "3D1-KT1-props",
   "task_state": "in_progress",
   "claimed_at": "2026-12-02T01:06:59Z",
-  "lease_until": "2026-12-02T04:55:36Z",
-  "updated_at": "2026-12-02T01:55:36Z",
-  "expected_next_update_by": "2026-12-02T02:40:36Z",
+  "lease_until": "2026-12-02T04:58:55Z",
+  "updated_at": "2026-12-02T01:58:55Z",
+  "expected_next_update_by": "2026-12-02T02:43:55Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "f959feba",
-    "next_step": "Round 1 saved (audit/props/round1, about 12 of 20). Round 2 in progress: the bake is lit from above only (a baked side light turned with each prop's yaw and fought the sun), with a firmer lit/shade split; heist_play green crown top 151 against underside 52 in gray (route: at least 40). A third garden cluster on one- or two-building realms. heist_play mesh 59,082 (limit 60,000; main 56,842, see KT1-R3). Rendering the round-2 audit set."
+    "next_step": "Rounds 1 and 2 saved (audit/props/round1 12/20, round2 13/20; crowns now lit top 151 against underside 52 in gray, route 40). Q3 inside 0.03 of main; heist_play mesh 59,082 (KT1-R3). Round 3: an accent (flowering bushes, small lanterns or mushrooms at cluster feet), stones with a lit top and moss cap, small open-field clusters off the lanes. Merge waits for 3D1-LL1-light on main."
   },
   "precheck": null,
   "gate_request": null,
