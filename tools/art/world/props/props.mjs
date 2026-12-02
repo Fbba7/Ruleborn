@@ -262,15 +262,15 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx) {
     // Leaf tips: a few sunlit specks on the lit clumps.
     if (noise3(x * 140, y * 140, z * 140) > 0.45 && clump > 0.6) col = lerp3(col, pal[0], 0.45);
     if (m === BLOOM) {
-      // Flowers: dots big enough to read at the play camera (a few pixels
-      // each), pink and white with a warm gold among them as the accent,
-      // on the bush's lit side.
-      const f = worley3(x * 10 + 3, y * 10, z * 10);
-      if (f.d1 < 0.34 && ny > -0.3) {
-        const p = f.id > 0.72 ? GOLD : FLOWER;
-        let fc = f.id > 0.4 && f.id <= 0.72 ? p[0] : p[1];
-        fc = lerp3(p[2], fc, smoothstep(-0.4, 0.6, ndl) * 0.7 + 0.3);
-        const k = smoothstep(0.34, 0.2, f.d1);
+      const f = worley3(x * 9 + 3, y * 9, z * 9);
+      if (f.d1 < 0.5 && ny > -0.35) {
+        // The bush in flower is the realm's warm accent: dense gold blooms
+        // over its lit side, a few white ones among them, so the whole
+        // bush reads as one bright spot at the play camera.
+        const p = f.id > 0.85 ? FLOWER : GOLD;
+        let fc = f.id > 0.85 ? p[0] : f.id > 0.4 ? p[0] : p[1];
+        fc = lerp3(p[2], fc, smoothstep(-0.4, 0.6, ndl) * 0.75 + 0.25);
+        const k = smoothstep(0.5, 0.3, f.d1);
         col = lerp3(col, fc, k);
         wall *= 1 - k;
       }
