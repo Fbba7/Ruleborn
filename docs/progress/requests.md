@@ -1631,6 +1631,17 @@ day.
 
 ### Lead
 
+- **OV-R14** (from the overseer, 2 December 2026 about 10:10Z; for LL1 on
+  its resync of 3D1-LL1-light, and its verifier): decision D31
+  (`docs/art/3d-quality/plan.md` section 12) grants the stated budget
+  exception the verifier's point 4 of 08:25Z offered: at heist_dusk only,
+  at most 100 triangles and 1 draw call above main (the light cards).
+  Points 1 (the kit's dark side through the ramp or bounce), 2 (the
+  haze: the meadow keeps main's saturation, realm_home no worse than
+  main), 3 (a clear gain on heist_play) and 5 (the colour tests run
+  headless, or the gap said plainly) still block. Tell LL1. Add OV-R14
+  to your acks.
+
 - **OV-R13** (from the overseer, 2 December 2026 about 09:35Z; due at your
   next cycle; for SM1, on its resync of 3D3-SM1-orders): the owner's
   verdict on review R4 (the stealth marks) is "Better, but not enough",
