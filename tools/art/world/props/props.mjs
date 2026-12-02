@@ -60,8 +60,8 @@ function worley3(x, y, z) {
 }
 
 // The size of a leaf clump (tile units) and how far its puff stands out.
-const CLUMP = 0.12;
-const PUFF = 0.035;
+const CLUMP = 0.17;
+const PUFF = 0.04;
 
 // A crown's surface, its leaf clumps raised at the bake.
 function leafy(d, x, y, z, seed) {
@@ -221,14 +221,15 @@ const FLOWER = [hex('#FFF4FA'), hex('#FF8AC8'), hex('#B0306E')];
 const MOSS = [hex('#C6EA7C'), hex('#6CB04E'), hex('#2C5A3A')];
 
 const SHADE = hex('#5C4A9C'); // the toon ramp's violet shadow
-const LX = 12, LY = 20, LZ = 8; // the heart realm's sun (RealmPalette LIGHTS)
-const LL = len3(LX, LY, LZ);
 
 // m: material; (x,y,z) point; (nx,ny,nz) normal; ao in [0,1] (1 open);
 // cx convexity in [0,1]. Returns [r, g, b, wall, roof, trim, emit].
 export function paint(m, x, y, z, nx, ny, nz, ao, cx) {
   const pal = PAL[m] || PAL[ROCK];
-  const ndl = (nx * LX + ny * LY + nz * LZ) / LL;
+  // The props are placed at any yaw, so the bake's light comes from above
+  // only (lit tops, dark undersides) and the game's sun adds the side light;
+  // a baked side light would turn with each prop and fight the sun.
+  const ndl = ny * 0.9 + 0.1;
   let wall = 0, roof = 0;
   let col;
   if (m === LEAF || m === BLOSSOM || m === BLOOM) {
@@ -242,16 +243,20 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx) {
     qx /= ql; qy /= ql; qz /= ql;
     const bx = nx * 0.55 + qx * 0.45, by = ny * 0.55 + qy * 0.45, bz = nz * 0.55 + qz * 0.45;
     const bl = len3(bx, by, bz) || 1;
-    const cl = (bx * LX + by * LY + bz * LZ) / (bl * LL);
+    const cl = (by / bl) * 0.9 + 0.1;
     // The crown's form light first (lit top, shaded underside), then each
     // clump's own light on it, and a dark crease between clumps.
-    const form = smoothstep(-0.55, 0.75, ndl);
+    // The form leads, so the crown reads as one lit mass at the play camera
+    // with its shade side well below its lit side; the clumps ride on it.
+    const form = smoothstep(-0.25, 0.85, ndl);
     const clump = smoothstep(-0.3, 0.9, cl);
-    let t = clamp(form * 0.65 + clump * 0.45 - 0.05, 0, 1);
-    t *= mix(0.55, 1, smoothstep(0.02, 0.18, w.d2 - w.d1));
+    let t = clamp(form * 0.85 + clump * 0.28 - 0.08, 0, 1);
+    t *= mix(0.72, 1, smoothstep(0.02, 0.18, w.d2 - w.d1));
+    // A firmer split between the lit top and the shaded sides and underside.
+    t = smoothstep(0.05, 0.95, t);
     col = t < 0.5 ? lerp3(pal[2], pal[1], t * 2) : lerp3(pal[1], pal[0], (t - 0.5) * 2);
     // Clumps differ a little in tone, as a painter's dabs.
-    col = mul3(col, 0.92 + 0.16 * w.id);
+    col = mul3(col, 0.95 + 0.1 * w.id);
     // Leaf tips: a few sunlit specks on the lit clumps.
     if (noise3(x * 140, y * 140, z * 140) > 0.45 && clump > 0.6) col = lerp3(col, pal[0], 0.45);
     if (m === BLOOM) {

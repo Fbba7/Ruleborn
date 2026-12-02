@@ -1075,6 +1075,9 @@ func place_groups(footprints: Array, blocked: Dictionary) -> void:
 	var sets := [["bush", "stones", "bush"], ["tree", "bush", "stones"], ["boulder", "stones", "bush"],
 		["bush", "tree", "stones"]]
 	var half := Vector2(kit.size) / 2.0
+	# A realm of one or two buildings (the heist's house) sets each in a
+	# fuller garden: three clusters instead of two.
+	var most := 3 if footprints.size() <= 2 else 2
 	for i in footprints.size():
 		var fp: Array = footprints[i]
 		if fp[0] == "keeper_s_spire":
@@ -1084,7 +1087,7 @@ func place_groups(footprints: Array, blocked: Dictionary) -> void:
 		var anchors: Array[Vector2] = []
 		var hs := int(fp[1]) * 31 + int(fp[2]) * 17
 		for k in 16:
-			if anchors.size() >= 2:
+			if anchors.size() >= most:
 				break
 			var a := TAU * (k * 7 % 16) / 16.0 + 0.4 * RealmKit.jitter(Vector2i(hs, k), 2)
 			var dir := Vector2(cos(a), sin(a))

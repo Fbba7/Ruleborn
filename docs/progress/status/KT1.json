@@ -8,13 +8,13 @@
   "task_id": "3D1-KT1-props",
   "task_state": "in_progress",
   "claimed_at": "2026-12-02T01:06:59Z",
-  "lease_until": "2026-12-02T04:27:30Z",
-  "updated_at": "2026-12-02T01:46:06Z",
-  "expected_next_update_by": "2026-12-02T02:31:06Z",
+  "lease_until": "2026-12-02T04:55:36Z",
+  "updated_at": "2026-12-02T01:55:36Z",
+  "expected_next_update_by": "2026-12-02T02:40:36Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "f959feba",
-    "next_step": "Round 1 rendered. Props slimmed (trees 100-111, boulder 56, stones 40, bushes 47 triangles) and edge clumps cut to two per sector: heist_play mesh 58,895 (main 56,842; limit 60,000), 90 draws (main 89). Lived-in: 13 feature, 26 group, 32 edge, 4,443 triangles. Tests pass. Next: score round 1, revise (rounds 2 and 3)."
+    "next_step": "Round 1 saved (audit/props/round1, about 12 of 20). Round 2 in progress: the bake is lit from above only (a baked side light turned with each prop's yaw and fought the sun), with a firmer lit/shade split; heist_play green crown top 151 against underside 52 in gray (route: at least 40). A third garden cluster on one- or two-building realms. heist_play mesh 59,082 (limit 60,000; main 56,842, see KT1-R3). Rendering the round-2 audit set."
   },
   "precheck": null,
   "gate_request": null,
