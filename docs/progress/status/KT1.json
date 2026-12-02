@@ -8,19 +8,34 @@
   "task_id": "3D1-KT1-props",
   "task_state": "in_progress",
   "claimed_at": "2026-12-02T01:06:59Z",
-  "lease_until": "2026-12-02T04:14:53Z",
-  "updated_at": "2026-12-02T01:14:53Z",
-  "expected_next_update_by": "2026-12-02T01:59:53Z",
+  "lease_until": "2026-12-02T04:27:30Z",
+  "updated_at": "2026-12-02T01:27:30Z",
+  "expected_next_update_by": "2026-12-02T02:12:30Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "f959feba",
-    "next_step": "Before set rendered from f959feba (audit/props/before). Next: failing placement test client/tests/kit_props_tests.gd, then prop SDF modules and exporter in tools/art/world/props/"
+    "next_step": "Failing placement test client/tests/kit_props_tests.gd committed (KitPropsTests: feature/group/edge props, lanes open, one inkless props mesh). Next: prop SDF module and exporter in tools/art/world/props/, then PropModels loader and RealmKit placement."
   },
   "precheck": null,
   "gate_request": null,
   "ready_sha": null,
   "stop_at": "2026-12-08T21:00:00Z",
   "acks": [],
-  "requests": [],
+  "requests": [
+    {
+      "id": "KT1-R1",
+      "to": "lead",
+      "at": "2026-12-02T01:27:30Z",
+      "ask": "At merge, hook KitPropsTests.new(check).run() into the client tests (e.g. world_model_tests.gd, which is yours; run.gd is at its line limit).",
+      "default": "Until hooked, I run it by hand in my own checks and say so in the handoff."
+    },
+    {
+      "id": "KT1-R2",
+      "to": "lead",
+      "at": "2026-12-02T01:27:30Z",
+      "ask": "KitTests requires kit.hero.triangles > 0 for TREE and BOULDER tiles; sculpted props now draw in their own mesh. May KitTests also count the props mesh?",
+      "default": "A small inked footing stays in the hero layer on those tiles, so KitTests passes unchanged."
+    }
+  ],
   "answers": []
 }
