@@ -9,12 +9,12 @@
   "task_state": "claimed",
   "claimed_at": "2026-12-02T04:20:00Z",
   "lease_until": "2026-12-02T08:30:00Z",
-  "updated_at": "2026-12-02T06:17:00Z",
-  "expected_next_update_by": "2026-12-02T07:02:00Z",
+  "updated_at": "2026-12-02T06:45:00Z",
+  "expected_next_update_by": "2026-12-02T07:30:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": null,
-    "next_step": "round 3 code is in and its tests pass (31 creature and actor checks): the Q3 levers, the sneak clip built from each kind's walk, and AC1-R5 way (a), where the guard's sash and lantern are one mesh 'guard_gear'. Next: the full tests, then the round-3 renders and scores"
+    "next_step": "round 3 committed (e8c9e0bc): Q3 about halved for every figure, guard_gear one mesh (90 draw calls against 89), wider scarf, sneak clip; scored 3-4 of 6 (10-11 of 20) in audit/actors/README.md. Outline on/off picture (D16) made: audit/actors/outline-d16.jpg, recommendation keep the thin outline on figures. Next: round 4 (the featherkin's scarf hue, guard edge), the handoff, then wait for LL1-light"
   },
   "precheck": null,
   "gate_request": null,
@@ -23,7 +23,8 @@
   "acks": [
     "M88",
     "M89",
-    "M93"
+    "M93",
+    "M97"
   ],
   "requests": [
     {
@@ -121,6 +122,20 @@
       "due": "2026-12-02T12:17:00Z",
       "default": "best effort: each figure's Q3 well below main's, the per-figure numbers and the seam's share in the handoff and the compare report, and the verifier judges it with the outline picture (D16). If D16 drops the outline on figures, Q3 is measured again without it",
       "escalate_to": "lead"
+    },
+    {
+      "id": "AC1-R8",
+      "from": "AC1",
+      "to": "lead",
+      "ask": "M97 grants fx_motion.gd's crouch line, but client/tests/heist_fx_tests.gd lines 286-293 pin the old answer: model_clip(false, true, \"Crouch\", false, false) must be \"walk\" in its expected list, and the clips a figure may be played (line 293) do not include \"sneak\". With the line changed alone that check fails. May I have those lines as an exception, to expect \"sneak\" for the crouch and accept \"sneak\" among the played clips? The check stays exact; nothing is loosened. Correction to AC1-R6's default: CreatureModel.play falls back to \"idle\", not to the walk, for a model without the clip; every kind has a sneak clip (ActorTests checks each), so this does not arise for a CreatureModel",
+      "files": [
+        "client/tests/heist_fx_tests.gd"
+      ],
+      "blocking": false,
+      "created_at": "2026-12-02T06:45:00Z",
+      "due": "2026-12-02T12:45:00Z",
+      "default": "fx_motion.gd stays as main's on the branch: the sneak clip is built and tested for each kind and shown in audit/actors/round3/gaits.jpg, and the world keeps playing the walk, slowed, when crouched until the lead grants the test lines",
+      "escalate_to": "lead"
     }
   ],
   "answers": [
@@ -143,7 +158,15 @@
     {
       "id": "AC1-R5",
       "answer": "way (a) granted, creature_tests.gd lines 113-116 (cycle 257, M93). Done on the branch: the guard's sash and lantern are one mesh 'guard_gear', and the test finds each part in it by its vertex colour. The take-off line that followed (it looked up the old 'lantern' node by name) now checks for 'guard_gear', so it keeps checking that the gear is removed and is not loosened. Both lines are in the owners diff"
+    },
+    {
+      "id": "AC1-R6",
+      "answer": "granted (cycle 258, M97): fx_motion.gd's crouch line and its doc comment; held by AC1-R8 (the test that pins the old answer is not in AC1's files)"
+    },
+    {
+      "id": "AC1-R7",
+      "answer": "sent to the overseer as LEAD-OV11 (cycle 258, M97); the default applies"
     }
   ],
-  "next_step": "Round 3: full tests, renders of the four shots, compare (draw calls about 90 against 89), pictures and scores in audit/actors/round3; then the outline on/off picture (D16), the simpler figure at distance if the budget needs it, and the handoff"
+  "next_step": "Round 4: the featherkin's scarf in a hue apart from its body, a crisper glass-golem guard edge; then the handoff (docs/progress/AC1.md) with scores, Q3 per figure, budget and the outline recommendation; after LL1-light merges: merge main in, re-render all pictures and the outline picture, pre-check, owners diff, ready_sha"
 }

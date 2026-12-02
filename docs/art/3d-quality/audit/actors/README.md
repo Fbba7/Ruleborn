@@ -104,3 +104,28 @@ scoring sheet in [`../../reference/README.md`](../../reference/README.md),
   - a scarf colour held apart from the body's own hue;
   - the sneak used in the scene;
   - the outline on/off picture (D16).
+
+## The outline on and off (D16)
+
+`outline-d16.jpg` shows the round-3 figures with the thin outline (left) and
+without it (right). It is noon, at the close camera (7 tiles, top) and the
+play camera (15 tiles, bottom). Everything else is the same.
+
+- **Without the outline at the play camera:**
+  - the featherkin melts into its gold ring;
+  - the tidewalker and the glass golem lose their edges against the lit
+    grass;
+  - the guards by the vault and by the hedge read as pale smudges.
+- **With it,** each figure is a closed shape at 40 px. It is also the one
+  thing that sets the figures apart from the softly shaded, ink-free world
+  of D16.
+- **Its cost** is the mid-gray seam where the ink's soft edge meets the
+  paint. It is most of the Q3 that is left (AC1-R7).
+- **Recommendation: keep the thin outline on the figures,** at 1.5 px, dark
+  in the figure's own tone (the guard's ink a deep red). Drop it from the
+  world, as D16 says. D28 keeps the kit's ink for now, so for the time being
+  figures and kit share the outline. Once the kit is replaced, the outline
+  is what marks a figure.
+- **Still to do:** this picture is on today's main, before 3D1-LL1-light. It
+  will be rendered again on LL1's soft world before the task is marked
+  ready.
