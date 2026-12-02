@@ -1,19 +1,44 @@
 # LL1 light and look track: progress
 
-- Status: Green. 3D1-LL1-shadows resync 3 ready at 6da32dc6 (full checks and owners diff below).
-- Progress: 0 of 3 tasks merged (3D1-LL1-shadows, then 3D1-LL1-light and 3D1-LL1-life).
-- Done: the verifier's third send-back (1 December 2026, 17:36Z), all three points. Emberreach at 19 is tinted by the realm's own shade. heist_dusk's shadows are warm and soft (near-black share 0.015 to 0.001). The home's patches are legible without dimming the walls. Q3 worst +0.023 against main 3661f17a at round 4, +0.030 at round 5 (the code review's fixes; particles only). Blind: after picked six of six, home crop clear, home full frame slight. The earlier send-backs are below.
-- Next: the verifier's review of 3D1-LL1-shadows resync 3; it merges before 3D1-LL1-light.
-- Blocked by: none.
+- Status: Amber. 3D1-LL1-light is complete except D24, which conflicts with the card's no-ink rule (LL1-R7, to the lead and the overseer).
+- Progress: 1 of 3 tasks merged (3D1-LL1-shadows at b4cdf494). 3D1-LL1-light is handed off at the `ready_sha` in `docs/progress/status/LL1.json`; 3D1-LL1-life is not started.
+- Done: the colour fix, three soft tones with no kit ink, D26's shade floor, light cards, undersides, the ground ease, and the budgets (heist frame 149,586 triangles and 135 calls, against main's 155,856 and 139). Q1 and Q2 match main; Q3 is at or under main.
+- Next: the verifier's review, and the overseer's answer to LL1-R7.
+- Blocked by: none. LL1-R7 has a default.
 - Owner decision needed: none.
 
 | Deliverable | Weight (h) | Status | Evidence |
 |---|---:|---|---|
-| 3D1-LL1-shadows: shadows and grounding (F1) | | ready (6da32dc6, resync 3) | docs/art/3d-quality/audit/shadows/README.md |
-| 3D1-LL1-light: three tones, key light | | not started | |
+| 3D1-LL1-shadows: shadows and grounding (F1) | | merged (b4cdf494) | docs/art/3d-quality/audit/shadows/README.md |
+| 3D1-LL1-light: three tones, key light | | ready (see LL1.json `ready_sha`) | docs/art/3d-quality/audit/light/README.md |
 | 3D1-LL1-life: glow and life | | not started | |
 
 ## Handoff
+
+### 3D1-LL1-light (2 December 2026)
+
+Ready at `ready_sha` in `docs/progress/status/LL1.json`. Full checks are recorded there. Pictures, tables and the blind rounds are in `docs/art/3d-quality/audit/light/README.md`.
+
+**Card done-when, item by item:**
+- **Colour fix:** done. The realms' noon light is at the design's brightness and hue. `look_light_colour_tests.gd` is a real render, run by hand; it is not in CI.
+- **Three soft tones and no ink on the kit:** done (LL1-R5 and LL1-R6 were granted).
+- **D26:** done.
+- **Light cards:** done.
+- **Undersides:** done.
+- **Budget:** done, lower than main.
+- **Q1 to Q3:** no worse than main.
+- **D24: not met while the kit carries no ink.**
+  - Blind picks against main (28 pairs per round): 22–6, 23–5, 19–9, then 22–6 for the handed-off look.
+  - The judge's reason in nearly every pair was main's outlines. The same branch with only the kit ink restored (trial c770d21d, reverted) won 18–9 with one tie.
+  - The two cannot both hold. LL1-R7 takes the choice to the overseer.
+  - **Default:** the card's no-ink look, as handed off.
+  - **If the ink is kept instead:** restore c770d21d's two arguments, and put `world_tests`' material check back to counting kit ink.
+- **heist_play at least 16 of 20:** for the verifier's scoring sheet. LL1 does not score its own work.
+
+**Files outside the card's list:**
+- `realm_kit.gd:425` and `stage_town.gd:41`, granted as LL1-R5.
+- `client/tests/world_tests.gd`, granted as LL1-R6.
+
 
 ### The fourth resync (send-back of 1 December 2026, 21:05Z), point by point
 Ready at the commit named in `docs/progress/status/LL1.json`

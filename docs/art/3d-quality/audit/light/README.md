@@ -1,0 +1,69 @@
+# 3D1-LL1-light: three tones and the key light (audit)
+
+Branch `claude/3d-light`, against main `92601443`. The card is in
+`docs/art/3d-quality/phase1-tasks.md` (3D1-LL1-light). The pictures in each
+round's folder are the audit set (`tools/render/audit.py`) and the realm
+sheets: one column, rows top to bottom heart, skyfield, crystalline,
+tidehold, emberreach, verdant, lanternvale, at 7, 12, 19 and 23 o'clock.
+
+## What changed
+
+| Change | Where | Test |
+|---|---|---|
+| The colour fix. On this renderer, vertex colours are not read as linear: under a white sun at energy 1, the kit shows the design hex within 6. The real error was dim light. In each realm's noon light, a fully lit top showed 0.32 (lanternvale) to 0.77 (verdant) of its design brightness. Each realm's light is now lifted toward the design's brightness and hue, by hour (`LIFT_BY_HOUR`). Dawn is set apart from dusk. | `world_look.gd`, `toon_light.gdshaderinc` | `look_light_colour_tests.gd`, a real render run by hand with `tools/render/shoot.sh` (not in CI; the headless suite cannot render). |
+| Shade lifted to D26's floor, with a bounce. Grass and bush patches are cut (1c77616a). | `toon_light.gdshaderinc`, `look_shadow_patches.gd` | colour test (worst shade 0.63), `look_light_shadows_tests.gd` |
+| Three soft tones on the kit and the ground; the figures keep their four steps. | `kit_toon.gdshader`, `toon_light.gdshaderinc`, `creature_look.gdshaderinc` | `look_light_shadows_tests.gd` |
+| No ink on the kit's buildings, props and town houses: the `true` is dropped at `realm_kit.gd:425` and `stage_town.gd:41`. This saves one draw call per layer. | LL1-R5 | `world_tests.gd` now counts `kit_toon` meshes as models that must carry no ink, as the sculpted ones do (LL1-R6). The threshold of 8 and the figures' 1.5-pixel rule are unchanged. |
+| A soft painted silhouette on the kit by day: a rim darkening, which stays at or under `DAY_EDGE` 0.85 by day and drops at least 0.15 at night. | `kit_toon.gdshader` | colour test (day edge 0.74, drop 0.20) |
+| Light cards: windows and lamps glow at dusk and night in one draw call, hidden by day, only on parts that glow. | `look_light_cards.gd`, `look_light_card.gdshader` | `look_light_cards_tests.gd` (called from the shadow suite) |
+| Undersides in soft shade, and a taller wall-foot shade. | `kit_toon.gdshader` | shadow suite |
+| The ground ease. The meadow and the kit's ground washed out to a pale flat sheet under the lift. They now take `light_gain = lift^-1.4` (`WorldLook.GROUND_EASE`), set by `WorldLook.ease_ground` from `world_view.gd` at every hour change. It scales directional light only, and takes the same share of the sky's fill back from upward faces. | `toon_light.gdshaderinc`, `world_look.gd`, `world_view.gd` | `_ground_ease` in the shadow suite (red first: GROUND_EASE missing) |
+
+## Budgets and measures (round 4 against main, the audit set)
+
+- **heist_play budget:**
+  - Main: 84,694 triangles and 89 draw calls in the heist, a frame of 155,856 triangles and 139 calls.
+  - Branch: 81,557 triangles and 85 calls, a frame of 149,586 and 135. The kit's outline passes are gone.
+- **Q1 (band, panels) and Q2 (figure sizes):** the same as main on heist_play, heist_close, heist_dusk and heist_world.
+- **Q3 (figure darkness share), worst per picture, main → branch:**
+  - heist_play: 0.244 → 0.169
+  - heist_close: 0.179 → 0.179
+  - heist_dusk: 0.304 → 0.260
+  - heist_world: 0.243 → 0.165
+  - No figure rises more than 0.03.
+
+## D24: the blind pick against main
+
+Every round below used the same 28 pairs (7 realms × 4 hours, crops of the realm sheets) and the same judge prompt. Each round had a fresh shuffle and a fresh random left or right, so the judge was told nothing of the task.
+
+| Scratch round | What it was | Main | Branch | Tie |
+|---|---|---:|---:|---:|
+| r3 | colour fix, three tones, no ink | 22 | 6 | 0 |
+| r4 | light cards, undersides | 23 | 5 | 0 |
+| r5 | soft silhouette, Skyfield lift | 19 | 9 | 0 |
+| r6 (`round4/`, the handed-off look) | the ground ease | 22 | 6 | 0 |
+| r7 (trial, reverted) | a stronger soft edge, dawn specks at a half | 23 | 5 | 0 |
+| r8 (trial, reverted; `ink-trial/`) | r7 with only the kit ink restored | 9 | 18 | 1 |
+
+- **What the judge rewarded:**
+  - In r3 to r7, main's reason in nearly every pair was its outlines on buildings and props. The branch's losses were called "washed" or "hazy" next to the inked frames.
+  - Without ink, the branch won Lantern Vale at every hour (it leaves the dim band). It also won Emberreach at 12, and sometimes at 19.
+- **What r8 shows:**
+  - Putting the ink back, two arguments and nothing else, turns 23–5 into 18–9.
+  - Main's 9 remaining wins are all slight: heart at 7, 12 and 19; tidehold at 12 and 19; crystalline at 7; emberreach at 7; skyfield at 19; verdant at 19.
+- **The conflict:** the card's no-ink rule and D24 cannot both hold. Request LL1-R7, in `docs/progress/status/LL1.json`, takes it to the lead, and through the lead to the overseer, since the choice changes the card's done-when.
+  - **The default:** hand off as the card says.
+  - **If the ink is kept instead:** restore c770d21d's two arguments, and put `world_tests`' material check back to counting kit ink.
+- `ink-trial/realms-H-main-card-ink.jpg` shows main, the handed-off look and the ink trial side by side, at each hour.
+
+## Notes for the verifier and later tasks
+
+- The `toon_light` changes also reach the universe map and the water, which include it.
+- Heart's dawn warm weight is 0.76.
+- The light cards cache their parts and re-hash when the statics follow the hour.
+- The card shader divides by a fade width. A zero width would give NaN; none is set to zero today.
+- D26's shade floor is in 1c77616a.
+- heist_play guard g1's Q3 was 0.186 against main's 0.138 in an early round; in round 4 it is 0.130.
+- The ground ease applies only to directional lights. Lamps and cards light the ground in full.
+- The "no black under the moon" test pins the line `DIFFUSE_LIGHT += max(given - taken, least)`. The ease is a separate subtraction after it, so the test is unchanged.
+- Rounds 1 to 3 in this folder are the earlier pictures of this task (light cards; undersides).
