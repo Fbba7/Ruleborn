@@ -403,8 +403,8 @@ func _heist_pieces() -> void:
 			if b == null or str(b.get_meta("kind", "")) == "":
 				continue
 			var m := b.material_override as ShaderMaterial
-			got[b.position] = [str(b.get_meta("kind")), Color(m.get_shader_parameter("glow_colour")) if m != null else Color.BLACK,
-				int(b.get_meta("detail", -1))]
+			var glow := Color(m.get_shader_parameter("glow_colour")) if m != null else Color.BLACK
+			got[b.position] = [str(b.get_meta("kind")), glow, int(b.get_meta("detail", -1))]
 	var ok := want.size() > 0 and got.size() == want.size()
 	for at: Vector3 in want:
 		ok = ok and got.has(at) and got[at][0] == want[at][0] and Color(got[at][1]).is_equal_approx(want[at][1]) \

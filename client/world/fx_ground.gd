@@ -219,13 +219,15 @@ static func pieces(view: WorldView) -> void:
 		return true
 	for p: Dictionary in pylons:
 		var school := str(p.get("school", "matter"))
-		if p["standing"] and sculpted.call(WorldModel.pylon_model(school), Palette.SCHOOL.get(school, Color.WHITE), p["at"]):
+		var tint: Color = Palette.SCHOOL.get(school, Color.WHITE)
+		if p["standing"] and sculpted.call(WorldModel.pylon_model(school), tint, p["at"]):
 			continue
 		var mesh := PieceKit.pylon(school) if p["standing"] else PieceKit.broken_pylon()
 		any = _append(st, mesh, view.world_at(p["at"])) or any
 	for w: Dictionary in wards:
 		var kind := str(w["kind"])
-		if w["live"] and sculpted.call(WorldModel.ward_model(kind), Palette.WARD.get(kind.to_pascal_case(), Color.WHITE), w["at"]):
+		var glow: Color = Palette.WARD.get(kind.to_pascal_case(), Color.WHITE)
+		if w["live"] and sculpted.call(WorldModel.ward_model(kind), glow, w["at"]):
 			continue
 		var mesh := PieceKit.ward(kind, int(w.get("level", 1))) if w["live"] else PieceKit.dead_ward()
 		any = _append(st, mesh, view.world_at(w["at"])) or any
