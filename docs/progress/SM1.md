@@ -1,10 +1,10 @@
 # SM1 stealth markers: progress
 
-- Status: Green. Ready at ccce013c (full checks PASS 01:38 UTC, 2 December 2026).
-- Progress: 0 of 2 tasks merged; 0 items passed by the gate.
-- Done: the zones, cover marks, meter, six icons and heard pointer are built, with 9 client tests (all pass headless).
-- Next: the verifier's review and the merge; then 3D3-SM1-orders.
-- Blocked by: none (SM1-R3 answered by M78; 3D3-DT1-cover merged).
+- Status: Green, pending the full checks on 1c64928f (3D3-SM1-orders).
+- Progress: 3D3-SM1-stealth merged; 3D3-SM1-orders built, its proofs committed.
+- Done: the order preview (path, seen point and guard, noise, who hears) on the heist screen, with 15 client checks (all pass headless).
+- Next: the verifier's review and the merge of 3D3-SM1-orders.
+- Blocked by: none. SM1-R4 (hooks) granted in cycle 256; SM1-R5 is with the overseer (not blocking); SM1-R6 (gait menu at 200% text) is new, not blocking.
 - Owner decision needed: none.
 
 | Deliverable | State |
@@ -35,6 +35,61 @@ Line 9 (Density) by round: round 1 scored 1 (the marker was too small); round 2 
 2 December 2026, 01:05 UTC, resume: base merged (ddd47ab1; run.gd conflict resolved by keeping LL1's LookLightShadowsTests line and StealthTests in place of ScreenClearTests, 1000 lines). The marks already read bit 4 only (deb4c558). Acked M77 and M78. Added the one screens.data_files line for client/world/stealth_anchors.gd in tools/ui_bake/budgets.json (a pure one-line insertion, 4ae916e0). Re-rendered the hiding-ring picture from bit 4 (`zones_hide_bit4.jpg`, `SEE=3,8`; ccce013c). Line 9 score of the bit-4 picture: 2, as round 3 (the ring is the same mark, now only where a crew member hides now). Full checks started on ccce013c. owners.py diff lists only SM1-R1's hook lines (run.gd, world_view.gd) and the two client/world .uid files, all in SM1-R1.
 
 01:42 UTC: full checks PASS on ccce013c (All checks passed, DONE exit=0); recorded; ready_sha set; agent_state waiting.
+
+## 3D3-SM1-orders (Q8), 2 December 2026
+
+The order preview. While a player holds the ground with a crew member chosen,
+the screen shows where that order would take them:
+
+- the path from `route()`;
+- the first point a guard would see them, and which guard, from the dry run of
+  `foresee()`;
+- the gait's noise from `noise()`, and the guards that would hear it.
+
+The screen only reads these. It draws them in the zones' soft painted finish
+(`stealth_paint.gd`), and the zones lose their hard tile outlines.
+
+**Files and hooks.** The new files are `client/world/stealth_preview.gd`,
+`client/world/stealth_paint.gd`, `client/tests/stealth_orders_tests.gd`,
+`client/tests/stealth_orders_shots_tests.gd`, and the proofs in
+`docs/art/3d-quality/audit/3D3-SM1-orders/` (with a README). The hooks are the
+SM1-R4 lines: a world_view.gd `aimed` signal, and heist_screen.gd's
+`StealthPreview.hook(self)`.
+
+**Look rounds on line 9 (Density, 0 to 2).**
+
+| Round | Look | Score |
+|---|---|---|
+| 1 | Pale noise at alpha 0.5 or less: invisible on lit grass | 1 |
+| 2 | Amber #F2AE3A, stronger: shows, but reads as a muddy stain | 1 |
+| 3 | Warm yellow #FFD447, heard rings in its darker tone | 2 |
+
+Round 1 gave the failing check "a loud order's noise field is strong at its
+source, so it shows on lit ground (Q8)".
+
+**Rule 5.** audit.py figures are identical on main and this branch for
+heist_play, heist_world, heist_close and heist_dusk. Only the budget line
+differs: heist_play draws 70 fewer mesh triangles.
+
+**Code review (requesting-code-review).** It found three real faults. Each was
+fixed after a failing check (check "the open preview follows the heist tick by
+tick, a finger pressed on a gait's button aims that gait, and holding a crew
+member aims nothing"):
+
+- **A held crew member's menu drew a preview.** The menu was told apart by its
+  button count, and Stop/Drop also has 3 buttons. The screen now reads
+  `crew()` for an active member on the held tile.
+- **The preview went stale while the heist ran under the open menu.** It now
+  reads again on each new tick, from `StealthZones.sight` (`StealthPreview.follow`).
+- **The gait buttons never reached the preview.** A finger pressed on a
+  gait's button now aims that gait before the release gives the order, so the
+  unsure tone of SM1-R5 can show on screen.
+
+The drag check now asks for exactly one dry run per tile. Left as is:
+
+- the gait menu's haptic tap on each tile while dragging (heist_screen.gd, not
+  SM1's file);
+- the gait menu running off the screen at 200% text (SM1-R6).
 
 ## Tried and failed
 
