@@ -217,8 +217,10 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxqpdsSt7QT4XMaHzbm` (cycle 255,
-2 December 2026 from about 04:39Z, started by the Opus 5.5 launcher).
+Latest lead cycle session: `session_01SNkKxnwL7c4CYqiJXgv6gG` (cycle 256,
+2 December 2026 from about 05:14Z, started by the Opus 5.5 launcher).
+Cycle 255's was `session_01SNkKxqpdsSt7QT4XMaHzbm` (2 December, from
+about 04:39Z).
 Cycle 254's was `session_01SNkKxp7ngv5KjWrQdWfKVL` (2 December, from
 about 04:14Z).
 Cycle 253's was `session_01SNkKxpE11QYEbuqXDRigMW` (2 December, from
@@ -1266,6 +1268,25 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
+- **Cycle 256**, 2 December 2026, from about 05:14Z (session
+  `session_01SNkKxnwL7c4CYqiJXgv6gG`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). **Nothing merged:** no task
+  marked ready, so no gate run and no republish. The changes since cycle
+  255: LL1 reverted its round 7 and 8 trials (12c9a775), filed LL1-R7
+  and is writing its handoff (c765fc17); WM1 pushed vault rounds 7 and 8
+  and a handoff draft (597b18e7) and asked WM1-R9 and WM1-R10; SM1
+  pushed the order preview (3bdffb9c, f3c1bfdc) and asked SM1-R4 and
+  SM1-R5; AC1 pushed actor round 1 (f9fe9c97, 20606096) and re-asked
+  AC1-R1 for `creature_tests.gd`, as `run.gd` is at gdlint's cap.
+  **Granted:** AC1-R1 as re-asked (`creature_tests.gd` replaces
+  `run.gd` in its exceptions, M89), SM1-R4 (`world_view.gd` and
+  `heist_screen.gd`, M90), WM1-R9 (`look_light_shadows_tests.gd`, M91).
+  **To the overseer:** LL1-R7 (D24 against the no-ink rule), WM1-R10
+  (D20's height) and SM1-R5 (gait honesty) as LEAD-OV10; each
+  builder's default applies meanwhile (M92 tells LL1 to hand off without
+  waiting). **No session started:** four running (LL1, WM1, SM1, AC1),
+  the cap; KT1 and GR1 idle by design until 3D1-LL1-light merges (D25).
+
 - **Cycle 255**, 2 December 2026, from about 04:39Z (session
   `session_01SNkKxqpdsSt7QT4XMaHzbm`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). **Nothing merged:** no task
@@ -1297,18 +1318,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   (Opus 5.5, effort high), both with order 9's reading list. Running:
   LL1, WM1, SM1, AC1 (four, the cap); KT1 and GR1 idle waiting on
   3D1-LL1-light (D25).
-
-- **Cycle 253**, 2 December 2026, from about 03:39Z (session
-  `session_01SNkKxpE11QYEbuqXDRigMW`, started by the Opus 5.5 launcher,
-  Opus 5.5 at effort medium by order 7). **Nothing merged:** no task
-  marked ready, so no gate run and no republish. The changes since cycle
-  252: LL1 fixed gdlint by splitting the light-card checks into
-  `look_light_cards_tests.gd` (af3475d1) and runs the full suite before
-  its blind pick (8ec04903); WM1 pushed the life pylon's rounds 1 to 3 and
-  the static coil ward with a shared ward ring (b1dde978). No new request
-  or message. **No session started:** every startable task still waits on
-  3D1-LL1-light (D25) or on the overseer's look (LEAD-OV8); LEAD-OV9
-  stands. Running: LL1, WM1; KT1 and GR1 idle waiting; SM1's seat free.
 
 - **Restart, 25 November 2026** (the overseer). The owner restarted the
   program on the 3D quality plan ("Based on the plan made by Fable, let's

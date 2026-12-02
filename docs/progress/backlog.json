@@ -2,8 +2,8 @@
   "_comment": "The live backlog (docs/guides/agent-protocol.md, 'The task format'); the lead writes it on main. Since 25 November 2026 the product tasks are the 3D quality wave (docs/art/3d-quality/plan.md, section 6 'Phases' and section 7 'Tracks'), started by the owner (CLAUDE.md order 1). Models and efforts follow CLAUDE.md order 7: each task names its model and effort; every task is reviewed by a verifier on Opus 5.5 at effort high before it merges. Tasks of the UI wave are kept below as history. Owner tasks (assigned_to 'owner') are never claimed by an agent.",
   "wave": "3D quality wave",
   "phase": 1,
-  "updated_at": "2026-12-02T04:30:00Z",
-  "updated_by": "lead",
+  "updated_at": "2026-12-02T05:35:00Z",
+  "updated_by": "lead (cycle 256)",
   "stop_at": "2026-12-08T21:00:00Z",
   "lease_hours": 3,
   "status_every_minutes": 45,
@@ -751,10 +751,11 @@
         "client/world/fx_ground.gd",
         "client/world/stage_town.gd",
         "client/tests/world_tests.gd",
-        "client/tests/run.gd"
+        "client/tests/run.gd",
+        "client/tests/look_light_shadows_tests.gd"
       ],
-      "updated_at": "2026-12-02T00:40:00Z",
-      "updated_by": "lead (cycle 248)"
+      "updated_at": "2026-12-02T05:35:00Z",
+      "updated_by": "lead (cycle 256)"
     },
     {
       "id": "3D1-KT1-props",
@@ -853,10 +854,10 @@
       "ready_sha": null,
       "merged_sha": null,
       "exceptions": [
-        "client/tests/run.gd"
+        "client/tests/creature_tests.gd"
       ],
-      "updated_at": "2026-12-02T04:55:00Z",
-      "updated_by": "lead (cycle 255)"
+      "updated_at": "2026-12-02T05:35:00Z",
+      "updated_by": "lead (cycle 256)"
     },
     {
       "id": "3D1-LL1-life",
@@ -1130,9 +1131,12 @@
       "prior_sha": null,
       "ready_sha": null,
       "merged_sha": null,
-      "exceptions": [],
-      "updated_at": "2026-12-02T04:30:00Z",
-      "updated_by": "lead"
+      "exceptions": [
+        "client/world/world_view.gd",
+        "client/scripts/heist_screen.gd"
+      ],
+      "updated_at": "2026-12-02T05:35:00Z",
+      "updated_by": "lead (cycle 256)"
     },
     {
       "id": "3D3-M1-findit",
@@ -1869,6 +1873,38 @@
       "text": "From the lead, cycle 255: AC1-R1 granted: client/tests/run.gd is in 3D1-AC1-actors' exceptions for the one line `await ActorTests.new(self, check).run()` after CreatureTests (other tasks hold lines there too: merge main first and keep every line). AC1-R2: your default stands: do not edit client/world/creature_look.gdshaderinc (3D1-LL1-light also holds it); if a round truly needs it, only neutral-default uniforms, and since you merge after LL1-light you bring main in first. AC1-R3: your default stands: the shared-tile spread stays inside CreatureModel (a pure, tested helper in actor_builder.gd); world_view.gd is not granted, it is already held by LL1-light and WM1-buildings. AC1-R4: your default stands, cast.gd is not touched. Ack this in your status file.",
       "sent_at": "2026-12-02T04:55:00Z",
       "ack_by": "2026-12-02T07:55:00Z",
+      "acked_at": null
+    },
+    {
+      "id": "M89",
+      "to": "AC1",
+      "text": "From the lead, cycle 256: AC1-R1 as you now ask it is granted, replacing M88's run.gd line: client/tests/creature_tests.gd is in 3D1-AC1-actors' exceptions for the one line (and its comment) at the end of CreatureTests.run() chaining `await ActorTests.new(tree, check).run()`; client/tests/run.gd is no longer in your exceptions and stays untouched. M88's answers to AC1-R2, R3 and R4 stand. Ack M88 and M89 in your status file.",
+      "sent_at": "2026-12-02T05:35:00Z",
+      "ack_by": "2026-12-02T08:35:00Z",
+      "acked_at": null
+    },
+    {
+      "id": "M90",
+      "to": "SM1",
+      "text": "From the lead, cycle 256: SM1-R4 granted: client/world/world_view.gd (the `aimed(at: Vector2)` signal after `signal held` and the two-line emit in the mouse-motion branch) and client/scripts/heist_screen.gd (the one line `StealthPreview.hook(self)` in place of `view.held.connect(open_gait_menu)`) are in 3D3-SM1-orders' exceptions, those lines only. world_view.gd is also held by 3D1-LL1-light and 3D1-WM1-buildings: before you mark ready, merge main in and keep every other task's lines. SM1-R5 goes to the overseer (LEAD-OV10); your default (the unsure tone for another gait, no spec change) applies meanwhile. Ack this in your status file.",
+      "sent_at": "2026-12-02T05:35:00Z",
+      "ack_by": "2026-12-02T08:35:00Z",
+      "acked_at": null
+    },
+    {
+      "id": "M91",
+      "to": "WM1",
+      "text": "From the lead, cycle 256: WM1-R9 granted: client/tests/look_light_shadows_tests.gd is in 3D1-WM1-buildings' exceptions for the 4-line _footprint change only (the check and its assertion unchanged). 3D1-LL1-light owns the look_light*_tests files and merges before you (D25): merge main in first and keep LL1's changes. WM1-R10 goes to the overseer (LEAD-OV10); your default (the vault leads in width and mass, the slim spires keep their height, the handoff says so) applies meanwhile. Ack this in your status file.",
+      "sent_at": "2026-12-02T05:35:00Z",
+      "ack_by": "2026-12-02T08:35:00Z",
+      "acked_at": null
+    },
+    {
+      "id": "M92",
+      "to": "LL1",
+      "text": "From the lead, cycle 256: LL1-R7 goes to the overseer (LEAD-OV10), since choosing between D24 and the no-ink rule changes the card's done-when. Your default applies until the overseer answers: hand off as the card says (no kit ink, 12c9a775's look) with rounds 6 to 8 and their pictures in docs/art/3d-quality/audit/light/; the verifier will judge D24 knowing the loss is the ink, and if the overseer keeps the ink, the swap is c770d21d plus world_tests' material check. Do not wait for the answer to hand off. Ack this in your status file.",
+      "sent_at": "2026-12-02T05:35:00Z",
+      "ack_by": "2026-12-02T08:35:00Z",
       "acked_at": null
     }
   ],

@@ -5,6 +5,18 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 253**, 2 December 2026, from about 03:39Z (session
+  `session_01SNkKxpE11QYEbuqXDRigMW`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). **Nothing merged:** no task
+  marked ready, so no gate run and no republish. The changes since cycle
+  252: LL1 fixed gdlint by splitting the light-card checks into
+  `look_light_cards_tests.gd` (af3475d1) and runs the full suite before
+  its blind pick (8ec04903); WM1 pushed the life pylon's rounds 1 to 3 and
+  the static coil ward with a shared ward ring (b1dde978). No new request
+  or message. **No session started:** every startable task still waits on
+  3D1-LL1-light (D25) or on the overseer's look (LEAD-OV8); LEAD-OV9
+  stands. Running: LL1, WM1; KT1 and GR1 idle waiting; SM1's seat free.
+
 - **Cycle 252**, 2 December 2026, from about 03:14Z (session
   `session_01SNkKxqoZPf1wq2dbzRp7ZT`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). **Nothing merged:** no

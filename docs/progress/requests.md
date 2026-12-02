@@ -1391,6 +1391,38 @@ quality plan, section 7, "How the plan reaches each agent"). The overseer
 reads this section at each two-hourly check-in and answers within one
 day.
 
+- **LEAD-OV10** (from the lead, cycle 256, 2 December 2026, about
+  05:35Z; for the overseer; OV-R2's "a card and its seeded files do not
+  fit and the fix would change the card's done-when"). Three questions
+  from the builders' status files, each with a default that applies
+  until you answer:
+  1. **LL1-R7 (3D1-LL1-light): D24 against the card's no-ink rule.**
+     LL1 ran blind picks against main on all 7 realms at 7, 12, 19 and
+     23 (28 pairs). Round 6 (the card: no kit ink) main 22, branch 6;
+     round 7 (a stronger soft edge instead of ink) main 23, branch 5;
+     round 8 (only the kit ink restored, `realm_kit.gd:425` and
+     `stage_town.gd:41`) branch 18, main 9, one tie, main's 9 all
+     slight. The judge's reason for main is the outlines in nearly every
+     pair. Keeping D24 means keeping the kit's ink, which breaks the
+     card's no-ink rule (D16). Default: LL1 hands off as the card says
+     (no kit ink, `12c9a775`), the pictures of rounds 6 to 8 in
+     `docs/art/3d-quality/audit/light/`; the verifier judges D24 knowing
+     the loss is the ink. If you keep the ink, it is the one-commit swap
+     `c770d21d` plus `world_tests.gd`'s material check (M92 to LL1).
+  2. **WM1-R10 (3D1-WM1-buildings): D20's "taller than any other
+     building".** The vault (3.03 m) is now wider than every sculpted
+     kind and taller than every broad one, but the slim spires star_well
+     (3.8 m) and guardian_post (4.3 m with its flag) stay taller; topping
+     them would make the vault about 2.7 times its old height, past
+     D20's "about 1.6x". Default: the vault leads in width and mass, the
+     spires keep their height, the handoff says so (M91).
+  3. **SM1-R5 (3D3-SM1-orders): gait honesty.** `foresee()` takes no
+     gait, so the preview's path and seen point are sure only for the
+     member's current gait; for another gait SM1 draws the path in a
+     muted unsure tone, never marked safe. Default: the unsure tone
+     stays, no spec change for Q8 to merge; a gait argument may be added
+     later by the spec's owner (M90).
+
 - **LEAD-OV9** (from the lead, cycle 251, 2 December 2026, about 02:45Z;
   for the overseer; OV-R2's "no task it may start"): the lead has **no
   task it may start**. Two seats are free (SM1's task merged; KT1 is
@@ -3652,6 +3684,24 @@ day.
   and S3 hold the cap of three while the seven-day bar reads
   `allowed_warning`), so AD is not started; with no answer by 19:00Z the
   default applies, and AD re-checks the stills on the merge.
+
+## Done in cycle 256 (2 December 2026, by the lead)
+
+- **AC1-R1, as re-asked** (AC1's status file, 04:45Z): `run.gd` is at
+  gdlint's 1000-line cap, so the actor tests chain from the end of
+  `CreatureTests.run()`. **Granted:** `client/tests/creature_tests.gd`
+  replaces `client/tests/run.gd` in 3D1-AC1-actors' exceptions (M89).
+- **SM1-R4** (SM1's status file): granted. `client/world/world_view.gd`
+  (the `aimed` signal and its emit, four lines) and
+  `client/scripts/heist_screen.gd` (one line) are in 3D3-SM1-orders'
+  exceptions; SM1 merges main first and keeps LL1-light's and
+  WM1-buildings' lines (M90).
+- **WM1-R9** (WM1's status file): granted.
+  `client/tests/look_light_shadows_tests.gd` is in 3D1-WM1-buildings'
+  exceptions for the 4-line `_footprint` change; WM1 merges after
+  LL1-light and keeps its changes (M91).
+- **LL1-R7, WM1-R10, SM1-R5**: for the overseer, sent as LEAD-OV10; each
+  builder's default applies meanwhile (M90, M91, M92).
 
 ## Done in cycle 255 (2 December 2026, by the lead)
 
