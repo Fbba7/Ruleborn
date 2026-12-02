@@ -1,6 +1,6 @@
 # WM1 world models: progress
 
-- Status: Working on 3D1-WM1-buildings (task 5): every kind built, vault at round 7, ready waits for LL1-light on main (D25); see the handoff.
+- Status: Working on 3D1-WM1-buildings (task 5): every kind built, vault at round 9, ready waits for LL1-light on main (D25); see the handoff.
 - Earlier: 3D1-WM1-hero-piece: merged at cec2fbe6 (ready at 721a48de); four render-look-revise rounds, scored 13 of 14 (18.6 of 20) by my own reading; full checks green.
 - Progress: 1 of 1 tasks merged; the hero piece is built, scored and pictured.
 - Done: the vault is sculpted in code, painted with its light baked in, exported at two levels, and loaded in the heist and at home through WorldView; its ground piece is drawn without a shadow map; both questions are answered below.
@@ -11,7 +11,7 @@
 | Deliverable | Weight (h) | Status | Evidence |
 |---|---:|---|---|
 | 3D1-WM1-hero-piece | 16 | merged at cec2fbe6 | `docs/art/3d-quality/audit/hero/round1` to `round4`; handoff below |
-| 3D1-WM1-buildings | | in progress (vault round 7 at 7fdf3a69) | `docs/art/3d-quality/audit/buildings/`; handoff below |
+| 3D1-WM1-buildings | | in progress (vault round 9 at cbe944b5) | `docs/art/3d-quality/audit/buildings/`; handoff below |
 
 ## Handoff
 
@@ -20,6 +20,7 @@
 - Built so far: the storehouse, garden, star well, guardian post, life pylon, static coil ward and lantern glare ward, each with three or more rounds under `docs/art/3d-quality/audit/buildings/`.
 - The first building (the hearth): its pictures are in `docs/art/3d-quality/audit/buildings/round1` to `round3` (heist level, with `round3/notes.md`); the other kinds have their own folders beside them.
 - The vault (D20): rounds 5, 6 and 7 are in `audit/buildings/vault/round5` to `round7`, each with play and close pictures, their gray versions, a before picture and notes. Round 7 (7fdf3a69) fixed the orange fringe on the gold ribs: it came from DXT1 VRAM compression at import, not from the bake. Every texture under `client/art/world/` now imports at high quality (BPTC on desktop, ASTC on phones) with "detect 3D" off. That costs about 0.35 MB of video memory per 512 map with mipmaps, against about 0.17 MB before; the files on disk are unchanged. The ribs are also painted from their own lines (`vault.mjs`), and `bake.mjs` passes the low mesh's point to `paint` as three extra arguments; the other models ignore them.
+- Round 8 (597b18e7) answered the round 7 blind score: a deep plum dome, quieter than the gem, so the star is the one accent; the gem's glow down to 0.48; bolder stone courses on the drum. Round 9 (cbe944b5) adds 32 gold bolt heads on the rim and a boss at each rib's foot (baked; triangles unchanged). Each round's notes are in `round8/notes.md` and `round9/notes.md`.
 - Scores (the scoring sheet's lines; the blind scorer saw pictures only, not my score):
 
   | Picture | Blind | Self | Target |
@@ -27,12 +28,14 @@
   | vault, play camera (round 5) | 7 of 14, about 10 of 20 | | 20 of 20 (D20) |
   | vault, close zoom (round 5) | 6 of 14, about 9 of 20, line 7 at 0 | | 20 of 20 (D20) |
   | vault round 6 | not scored blind | 8 of 14, about 11.4 of 20 | |
-  | vault round 7 | not scored blind | 9 of 14, about 12.9 of 20 | |
+  | vault round 7, play and close | 6 of 14 each, about 8.6 of 20; line 3 (grounding) at 0 | 9 of 14, about 12.9 of 20 | |
+  | vault round 8 | not scored blind | 6 of 14, about 8.6 of 20 | |
+  | vault round 9 | not scored blind | 6 of 14, about 8.6 of 20 | |
   | heist_play (round 4) | 10 of 20, no line at 0 | | 16 of 20 (D21) |
 
   Neither D20's 20 of 20 nor D21's 16 of 20 is reached. D21 is a score for the whole screen: the ground, the light (LL1's tasks, not yet on main) and the crew weigh in it as much as the buildings do. It is re-scored on main after LL1-light merges.
-- Still missing on the vault: facets from decimation at the dome's edge at the close zoom; a weak drum (plain wall, small door); the saturated roof tint competes with the gem as the accent; small dark specks by the star at the dome's top (gaps between the rim and the decimated dome); the ribs' relief is flatter than in round 6.
-- Route's four conditions: (1) the gray split between the lit and shade sides is 40 or more levels for every model: hearth 48, storehouse 50, garden 50, star well 49, guardian post 45, vault 74, life pylon 84, static coil 53, lantern glare 43; (2) detail reads at play size first: tiles, ribs and gem on the vault, the roofs' courses on the others (see each folder's play pictures); (3) the base stands off the ground in gray: each model's plinth (see the gray pictures); (4) one neutral bake: every paint map is baked once under the same neutral light, and the hour's colour is applied at run time.
+- Still missing on the vault (the round 7 blind scorer's list, less what rounds 8 and 9 did): grounding, a contact patch and a cast shadow, which scores 0 on the branch because LL1's shadows are not on it (re-scored on main); gold that reads as metal, with a highlight; chips and wear on the tile edges; a chunkier base and a heavy door (the gray shape still reads as a gazebo); black slivers at the rim near the star and down the right edge; bevelled rib ends; facets from decimation at the dome's edge at the close zoom.
+- Route's four conditions: (1) the gray split between the lit and shade sides is 40 or more levels for every model: hearth 48, storehouse 50, garden 50, star well 49, guardian post 45, vault 64 (round 9; 71 in round 8, 74 in round 7), life pylon 84, static coil 53, lantern glare 43; (2) detail reads at play size first: tiles, ribs and gem on the vault, the roofs' courses on the others (see each folder's play pictures); (3) the base stands off the ground in gray: each model's plinth (see the gray pictures); (4) one neutral bake: every paint map is baked once under the same neutral light, and the hour's colour is applied at run time.
 - Triangles: FULL 1,769 to 1,779 for every kind (vault 1,473 shut / 1,773 open), MID 675 to 690 (vault 575 / 675), within about 1,800 and 700. The 60,000-triangle budget of section 21.3 is shared with KT1-props (M87): whichever merges second measures it.
 - Bytes on disk (paint jpg plus mask png), in MB:
 

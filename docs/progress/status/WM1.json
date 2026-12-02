@@ -9,12 +9,12 @@
   "task_state": "in_progress",
   "claimed_at": "2026-12-02T00:25:00Z",
   "lease_until": "2026-12-02T06:40:00Z",
-  "updated_at": "2026-12-02T05:12:02Z",
-  "expected_next_update_by": "2026-12-02T05:57:02Z",
+  "updated_at": "2026-12-02T05:20:51Z",
+  "expected_next_update_by": "2026-12-02T06:05:51Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "d2fb226824fc52d7a42d08cc143289146ab482a8",
-    "next_step": "Vault round 7 (7fdf3a69, audit/buildings/vault/round7): orange rib fringe fixed (cause: DXT1 VRAM import; all client/art/world textures now import high quality BPTC/ASTC, detect 3D off); ribs painted from their own lines; split 74; self-score 9/14 (about 12.9/20), not scored blind. Blind scores so far: vault round 5 play 7/14 (about 10/20), close 6/14 (about 9/20, line 7 at 0); heist_play round 4 10/20, no line at 0. D20's 20/20 and D21's 16/20 not reached. Bytes: every FULL look <= 0.35 MB, FULL+MID 0.32 to 0.43 MB, 3.28 MB in all; triangles FULL 1473 to 1779, MID 575 to 690. Client tests 519 ok / 25 server-bound as main; full checks of 7fdf3a69 started. First building's pictures (hearth) in audit/buildings/round1..round3. Handoff in WM1.md has scores, what is missing, bytes and route. Ready waits for 3D1-LL1-light on main (D25), then merge main, R8 if R9, final pictures and route check on it"
+    "next_step": "Vault round 9 (cbe944b5, audit/buildings/vault/round9): gold rim bolts and rib-foot bosses; round 8 (597b18e7): deep plum dome so the gem is the one accent, gem glow 0.48, bolder drum courses. Split 64. Blind scores: vault round 7 play and close 6/14 each (about 8.6/20), grounding 0 because LL1's shadows are not on the branch; round 5 play 7/14, close 6/14; heist_play round 4 10/20, no line at 0. Self-score rounds 8 and 9: 6/14. D20's 20/20 and D21's 16/20 not reached. Bytes: every FULL look <= 0.35 MB, 3.28 MB in all; triangles FULL 1473 to 1779, MID 575 to 690. Client tests 519 ok / 25 server-bound as main; full checks of 7fdf3a69 running (d2fb2268 PASS). First building's pictures (hearth) in audit/buildings/round1..round3. Handoff in WM1.md has scores, what is missing, bytes and route. Ready waits for 3D1-LL1-light on main (D25), then merge main, R8 if R9, final pictures, re-score with grounding, route check and shared 60k triangles on it"
   },
   "precheck": null,
   "gate_request": null,
