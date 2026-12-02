@@ -6,19 +6,25 @@
   "effort": "medium",
   "agent_state": "active",
   "task_id": "3D1-LL1-light",
-  "task_state": "working",
+  "task_state": "ready",
   "claimed_at": "2026-12-02T01:07:00Z",
   "lease_until": "2026-12-02T09:21:36Z",
-  "updated_at": "2026-12-02T06:36:06Z",
-  "expected_next_update_by": "2026-12-02T07:21:06Z",
+  "updated_at": "2026-12-02T07:41:55Z",
+  "expected_next_update_by": "2026-12-02T08:26:55Z",
   "long_run": null,
   "progress_marker": {
-    "last_green_sha": "52dfc6f0",
-    "next_step": "D28 (M94): ink kept, D24 pictures and blind picks at 4e1861f1 (21-7 vs pre-shadow main); full checks running on 4e1861f1, then hand off"
+    "last_green_sha": "4b1c457a",
+    "next_step": "handed off, awaiting verifier: ink kept (D28), full checks PASS at 4b1c457a; 4588cbf0 adds only docs and pictures on top"
   },
-  "precheck": null,
+  "precheck": {
+    "sha": "4b1c457aa2e78cb569f0c99314493013cbe9f27c",
+    "state": "PASS",
+    "exit": 0,
+    "finished_at": "2026-12-02T07:41:08Z",
+    "summary": "All checks passed."
+  },
   "gate_request": null,
-  "ready_sha": null,
+  "ready_sha": "4588cbf0",
   "stop_at": "2026-12-08T21:00:00Z",
   "acks": [
     {
@@ -101,6 +107,11 @@
       "id": "LL1-R7",
       "state": "answered by the overseer (plan D28, OV-R11): the kit keeps its ink",
       "at": "2026-12-02T06:21:36Z"
+    },
+    {
+      "id": "M94",
+      "state": "acked and done: swap c770d21d applied (kit keeps its ink, incl. world_view.gd:324), world_tests counts kit ink again, main 37db7608 brought in, D24 pictures re-rendered at 4b1c457a (blind picks 28-0 vs d90d1a2, 17-11 vs main), full checks PASS at 4b1c457a, ready_sha 4588cbf0",
+      "at": "2026-12-02T07:41:55Z"
     }
   ],
   "requests": [
