@@ -97,14 +97,14 @@
         "full": {
           "size": 512,
           "tris": {
-            "body": 1757
+            "body": 1769
           },
           "files": [
             "pylon_life.glb",
             "pylon_life_mask.png",
             "pylon_life_paint.jpg"
           ],
-          "bytes": 281392
+          "bytes": 289998
         },
         "mid": {
           "size": 256,
@@ -116,11 +116,11 @@
             "pylon_life_mid_mask.png",
             "pylon_life_mid_paint.jpg"
           ],
-          "bytes": 108613
+          "bytes": 114813
         }
       },
       "source": "tools/art/world/pylon_life.mjs",
-      "source_sha1": "a035364590d1c23515daddb61457a25099b913be"
+      "source_sha1": "f245d279b3b41c587fef8d2ccbecd3c900bccdca"
     },
     "star_well": {
       "levels": {

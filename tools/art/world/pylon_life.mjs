@@ -54,7 +54,7 @@ const shaftHalf = (y) => SA0 + (SA1 - SA0) * clamp((y - P1) / (S1 - P1), 0, 1);
 // A square with its corners chamfered: the obelisk's section.
 function section(x, z, a) {
   const ax = Math.abs(x), az = Math.abs(z);
-  return Math.max(Math.max(ax, az) - a, (ax + az) * Math.SQRT1_2 - a * 1.18);
+  return Math.max(Math.max(ax, az) - a, (ax + az) * Math.SQRT1_2 - a * 1.05);
 }
 
 // The face a point looks out of (0 front +z, 1 right +x, 2 back, 3 left) and
@@ -123,8 +123,8 @@ function shaft(x, y, z) {
   if (DET > 0 && d < 0.012) {
     const [f, u] = face(x, z);
     const g = glyph(u, y, f);
-    if (g < 0.0075) {
-      d += 0.005 * (1 - smoothstep(0.004, 0.0075, g));
+    if (g < 0.009) {
+      d += 0.005 * (1 - smoothstep(0.005, 0.009, g));
       m = RUNE;
     }
     // Chisel marks and weather.
@@ -180,9 +180,12 @@ function body(x, y, z) {
 // An octahedron stretched to (a, b, c): a crystal.
 const crystalSdf = (x, y, z, a, b, c) => (Math.abs(x) / a + Math.abs(y) / b + Math.abs(z) / c - 1) * Math.min(a, b, c) * 0.58;
 
-function crest(x, y, z) {
+const CREST = 1.35; // the crest's size against PieceKit's crystal
+
+function crest(px, py, pz) {
   acc.reset();
   const cy = PIVOT[1] / PS;
+  const x = px / CREST, y = cy + (py - cy) / CREST, z = pz / CREST;
   // The bud, upright on the axis.
   U(crystalSdf(x, y - cy, z, 0.04, 0.095, 0.04), BUD);
   // Three leaves, tilted out.
@@ -196,7 +199,7 @@ function crest(x, y, z) {
     const up = ct * ry + st * rr, out = -st * ry + ct * rr;
     U(crystalSdf(out, up - 0.085, tan, 0.02, 0.11, 0.04), CRYSTAL);
   }
-  return acc.done();
+  return acc.done() * CREST;
 }
 
 // The parts' fields, in model units.
@@ -214,7 +217,7 @@ export function crestPart(x, y, z) {
 
 export const PARTS = {
   Body: { sdf: bodyPart, min: [-0.66, -0.02, -0.66], max: [0.66, 2.98, 0.66] },
-  Crest: { sdf: crestPart, min: [-0.4, 3.04, -0.4], max: [0.4, 3.8, 0.4] },
+  Crest: { sdf: crestPart, min: [-0.5, 3.0, -0.5], max: [0.5, 4.0, 0.5] },
 };
 
 // One draw: the crest moves (red 1 in COLOR_0), the rest stands.
@@ -240,8 +243,8 @@ const PAL = {
   [GOLD]: [hex('#FFF6BE'), hex('#FFC531'), hex('#B4621A')],
   [LEAF]: [hex('#9CE07A'), hex('#4E9E48'), hex('#1A4A34')],
   [STEM]: [hex('#6A6A3A'), hex('#46402A'), hex('#201A16')],
-  [CRYSTAL]: [hex('#D8FFD0'), hex('#6EDC7E'), hex('#2A8A50')],
-  [BUD]: [hex('#F4FFE8'), hex('#9CF0A0'), hex('#3AA060')],
+  [CRYSTAL]: [hex('#C0FFC4'), hex('#3ED06A'), hex('#17783E')],
+  [BUD]: [hex('#E8FFD8'), hex('#6AE88A'), hex('#239A50')],
 };
 
 export const EMIT = { [RUNE]: 0.4, [CRYSTAL]: 0.42, [BUD]: 0.44, [GOLD]: 0.3 };
