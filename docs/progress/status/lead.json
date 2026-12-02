@@ -232,5 +232,12 @@
       "SP-bt-06@2026-11-25T00:10:00Z+late"
     ]
   },
-  "merging": null
+  "merging": {
+    "candidate_sha": "283e5a45f11bfd225ef1267c56b77aef251bb660",
+    "task_ids": [
+      "3D1-LL1-light"
+    ],
+    "started_at": "2026-12-02T08:18:59Z",
+    "expires_at": "2026-12-02T09:18:59Z"
+  }
 }
