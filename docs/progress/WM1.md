@@ -37,6 +37,29 @@
 
   Neither D20's 20 of 20 nor D21's 16 of 20 is reached. D21 is a score for the whole screen: the ground, the light (LL1's tasks, not yet on main) and the crew weigh in it as much as the buildings do. It is re-scored on main after LL1-light merges.
 - Still missing on the vault (the round 7 blind scorer's list, less what rounds 8 to 10 did): grounding, a contact patch and a cast shadow, which scores 0 on the branch because LL1's shadows are not on it (re-scored on main); chips and wear on the tile edges; a chunkier base and a heavy door (the gray shape still reads as a gazebo; the drum's foot already fills the plinth, which fills the tile, so the fix is in the door and the drum's detail, not a wider profile; round 12 showed that a wide surround bakes dark, so a heavier door needs a lighter, crisper frame that the bake keeps lit; round 13 showed that bigger hardware breaks in the bake at this budget, so the bake of small, deep parts needs fixing first); black slivers at the rim near the star and down the right edge; bevelled rib ends; facets from decimation at the dome's edge at the close zoom.
+- Screen area at the play camera (D28, M95; reported as the card asks). Measured with each model alone, its ground piece hidden, at the heist's camera (pitch 50 degrees, orthographic, the sculpted kinds at their heist scale, side 2), counting its pixels in a 600 by 600 frame. The vault at FULL covers 23,687 pixels (MID 23,128):
+
+  | Against | Pixels (FULL) | Vault's ratio |
+  |---|---:|---:|
+  | guardian post (spire) | 25,083 | 0.94 |
+  | star well (spire) | 24,321 | 0.97 |
+  | storehouse | 21,801 | 1.09 |
+  | hearth | 18,729 | 1.26 |
+  | garden | 14,074 | 1.68 |
+  | beacon (kit, not sculpted) | 26,828 | 0.88 |
+  | keeper's spire (kit, side 3) | 44,088 | 0.54 |
+
+  MID gives the same order (vault 23,128; guardian post 24,741; star well 23,873; storehouse 21,178; hearth 17,926; garden 13,710). D28's 1.5 times is not met. Growing the whole vault was tried in the heist's sneak still (`tools/render/audit.py`, heist_world), and crew c0, who stands just behind the vault, loses its head (Q4, 80% seen):
+
+  | Vault scale | Vault pixels | Ratio to guardian post / storehouse / hearth | c0's head seen |
+  |---|---:|---|---:|
+  | 1.00 (now) | 23,687 | 0.94 / 1.09 / 1.26 | 1.00 |
+  | 1.08 | 27,629 | 1.10 / 1.27 / 1.48 | 1.00 |
+  | 1.14 | 30,775 | 1.23 / 1.41 / 1.64 | 0.94 |
+  | 1.20 | 34,107 | 1.36 / 1.56 / 1.82 | 0.70 |
+  | 1.26 | 37,590 | 1.50 / 1.72 / 2.01 | 0.30 |
+
+  1.5 times every sculpted kind needs about 1.26, which hides c0's head (Q4 fails), puts the foot past its tile (the foot half-width test, 0.96 m) and makes the vault about twice the hero piece's size, against D28's "about 1.6 times". The figures' own shadows also fall inside the bigger ground patch (Q12: c2's shadow pixels 2,872 now, 644 at 1.14, 0 at 1.20). 1.5 times the kit's keeper's spire would need about 1.67 and is out of reach. Request WM1-R11 asks the overseer which to keep; its default is in `docs/progress/status/WM1.json`.
 - Route's four conditions: (1) the gray split between the lit and shade sides is 40 or more levels for every model: hearth 48, storehouse 50, garden 50, star well 49, guardian post 45, vault 64 (rounds 9 and 10; 71 in round 8, 74 in round 7), life pylon 84, static coil 53, lantern glare 47 (43 before round 10's glint); (2) detail reads at play size first: tiles, ribs and gem on the vault, the roofs' courses on the others (see each folder's play pictures); (3) the base stands off the ground in gray: each model's plinth (see the gray pictures); (4) one neutral bake: every paint map is baked once under the same neutral light, and the hour's colour is applied at run time.
 - Triangles: FULL 1,769 to 1,779 for every kind (vault 1,473 shut / 1,773 open), MID 675 to 690 (vault 575 / 675), within about 1,800 and 700. The 60,000-triangle budget of section 21.3 is shared with KT1-props (M87): whichever merges second measures it.
 - Bytes on disk (paint jpg plus mask png), in MB:
@@ -55,8 +78,8 @@
   | in all | | | 3.28 |
 
   If "about 0.35 MB per look" means one level, every look fits (the largest is 0.317). If it means both levels together, five kinds are over by up to 0.08. Everything together is 3.28 MB against about 25 MB.
-- Checks: client tests 519 ok and 25 not ok, the same 25 server-bound failures as main; export test 5 of 5. Full checks of d2fb2268 PASS; full checks of 7fdf3a69 started at 05:12Z and were still running at 05:30Z. Round 10's client tests: 519 ok, the same 25 server-bound failures as main.
-- Requests: WM1-R5 to R8 granted (M82); R5 and R6 are applied, R7 is unused so far, and R8 is held for R9. WM1-R9 (LL1's test file) is granted (M91, cycle 256): it lands with R8 after main, with LL1-light in, is merged. WM1-R10 (the vault against the two spire kinds' height) went to the overseer as LEAD-OV10; its default applies meanwhile.
+- Checks: client tests 519 ok and 25 not ok, the same 25 server-bound failures as main; export test 5 of 5. Full checks of d2fb2268, 7fdf3a69 and fe625c01 (round 10) PASS. Round 10's client tests: 519 ok, the same 25 server-bound failures as main.
+- Requests: WM1-R5 to R8 granted (M82); R5 and R6 are applied, R7 is unused so far, and R8 is held for R9. WM1-R9 (LL1's test file) is granted (M91, cycle 256): it lands with R8 after main, with LL1-light in, is merged. WM1-R10 (the vault against the two spire kinds' height) was answered by D28 (M95): its default stands, measured as screen area. WM1-R11 (D28's 1.5 times against Q4 and the foot) is open.
 - Before ready (D25): LL1-light (`origin/claude/3d-light`) is not on main yet (main at 42fb3636, lead cycle 256, checked at 05:31Z). Once it is: merge main, keeping LL1's and SM1's lines and both sets of world tests; apply R8 and R9 together, keeping LL1's changes; run the owners diff; render the final pictures and check the route on that main; measure the shared triangle budget if KT1-props merged first; then run the full checks on the ready sha.
 - Leftover: an early run with an unset scratch path wrote a stray `/t.log` at the root of the container's filesystem, outside the repository. Its deletion was blocked; it can be removed.
 - In the game: WM1-R5 (world_view.gd, heist statics) and WM1-R6 (fx_ground.gd `pieces()`: live wards and standing pylons of the sculpted kinds stand as their models; broken and dead ones stay the kit's) are on the branch, each with a test in `client/tests/world_model_tests.gd`.
