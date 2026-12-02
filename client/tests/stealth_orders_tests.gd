@@ -99,6 +99,16 @@ func _preview() -> void:
 	check.call("the preview reads foresee() once on a change of the target tile, never again on the same tile, "
 			+ "and a change of gait redraws the noise without a new dry run (Q8, spec section 7)",
 		once and moved and gait, "%d -> %d" % [before, StealthPreview.foresee_calls])
+	# The run's noise field reads on lit grass: at its source it is near opaque,
+	# not a pale wash (the proof's loud still showed none at 0.4).
+	var sheet := StealthPaint.Sheet.new()
+	p._draw_noise(sheet)
+	var peak := 0.0
+	for c: Color in sheet.cols:
+		if c.r == StealthPreview.NOISE.r and c.g == StealthPreview.NOISE.g and c.b == StealthPreview.NOISE.b:
+			peak = maxf(peak, c.a)
+	check.call("a loud order's noise field is strong at its source, so it shows on lit ground (Q8)",
+		peak >= 0.6, "peak %.2f" % peak)
 	p.aim(0, SEEN_TO, 0)
 	var shown := p.last.duplicate()
 	var drawn := p.mesh.visible and p.mesh.mesh != null

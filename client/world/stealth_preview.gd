@@ -34,7 +34,7 @@ const OPACITY := 0.9
 ## The tones: calm for unseen, the alarm's red once seen, the wall's own.
 const CALM := Color("#E9F5E1")
 const WALL := Color("#B9A6F0")
-const NOISE := Color("#F4D58A")
+const NOISE := Color("#FFD447")
 ## The path's tone when the chosen gait is not the one the dry run walks at:
 ## neither safe nor seen for sure, a plain pale line.
 const UNSURE := Color("#D8D2C4", 0.75)
@@ -251,7 +251,7 @@ func _draw_noise(g: Geo) -> void:
 	var strength := {}
 	for k in tiles.size():
 		var s := float(steps[k]) if k < steps.size() else 0.0
-		strength[tiles[k]] = 0.55 - 0.3 * s / float(reach)
+		strength[tiles[k]] = 0.9 - 0.45 * s / float(reach)
 	var near := {}
 	for t: int in strength:
 		for dy in range(-1, 2):
