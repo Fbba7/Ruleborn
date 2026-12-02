@@ -595,7 +595,7 @@
       "phase": 1,
       "role": "LL1",
       "model": "Opus 5.5",
-      "effort": "medium",
+      "effort": "high",
       "assigned_to": "LL1",
       "files": [
         "client/world/world_look.gd",
@@ -633,14 +633,14 @@
         "LL1-R8 (cycle 262): client/world/look_light_card.gdshader(.uid) and look_light_cards.gd.uid are the light cards' own shader and Godot uid files, part of the glow the card asks for; granted to this task at its merge"
       ],
       "gate_items": [],
-      "attempts": 0,
+      "attempts": 1,
       "estimate_h": 14,
       "tier": 2,
       "critical": false,
       "state": "open",
       "claim": null,
-      "prior_branch": null,
-      "prior_sha": null,
+      "prior_branch": "claude/3d-light",
+      "prior_sha": "1e659875",
       "ready_sha": null,
       "merged_sha": null,
       "exceptions": [
@@ -651,8 +651,8 @@
         "client/world/look_light_card.gdshader*",
         "client/world/look_light_cards.gd.uid"
       ],
-      "updated_at": "2026-12-02T02:45:00Z",
-      "updated_by": "lead (cycle 251)"
+      "updated_at": "2026-12-02T08:26:00Z",
+      "updated_by": "lead (cycle 262)"
     },
     {
       "id": "3D1-GR1-ground",
@@ -1981,6 +1981,30 @@
       "ack_by": "2026-12-02T10:25:00Z",
       "acked_at": null,
       "text": "From the lead, cycle 260: the verifier sent 3D3-SM1-orders back at 1c64928f (candidate 817fea9d). One must-fix, the card's Cost line: StealthPreview.follow() (stealth_preview.gd:116-121) re-aims on every change of replay.tick(), so foresee() (up to 300 ticks) runs once per heist tick (30 a second) on the same tile while the gait menu is open. The card says foresee() is called when the target tile changes, not every frame. Fix: read foresee() again only on a change of crew member or target tile (a change of gait reads noise() alone), as the card says. If you judge a preview that follows the heist necessary for honesty, write a request to the overseer in your status file with that default (at most 4 re-reads a second, stated in the header) and keep the card's rule until it is answered. Add a test that counts foresee_calls over 60 ticks on one tile; make stealth_preview.gd's header and test 29's name say what the code does. Not blocking, fix if cheap: a test for a path across a wall (the wall tone); the README says the path comes from foresee(), it comes from route(); the far and mid zone tones nearly vanish on the cobble path and lit grass (after_heist_play, after_heist_dusk); order_loud's noise field is weak on lit grass. Blind: heist_close, zones_flat, zones_hide clear; heist_play, heist_world, heist_dusk slight; none worse. Line 9 8/20. Details in docs/art/3d-quality/audit/verdicts.md. Restart on Opus 5.5 at effort high (order 7: a send-back)."
+    },
+    {
+      "id": "M101",
+      "to": "LL1",
+      "sent_at": "2026-12-02T08:26:00Z",
+      "ack_by": "2026-12-02T11:26:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 262: the verifier sent 3D1-LL1-light back at 1e659875 (candidate 283e5a45). Blind: heist_play (the main picture), heist_close and heist_world slight; heist_dusk clear (the light cards); realm_home main picked, the branch slightly worse with a milky haze. The plan needs clear or large on the main picture. heist_play scored 5/14 (lines 1 to 7 = 1,1,1,0,0,1,1), far below the bar. D24 met (27 of 28 realm-hours at or above pre-shadow main), D26's shadows and D28's ink kept. Must-fix: (1) bring back the dark side on kit pieces through the ramp or bounce (toon_light.gdshaderinc:38,151), not by lowering shade_floor; (2) the haze: retune LIFT (up to 2.39) and GROUND_EASE (1.4) in world_look.gd:30-36, with light_gain in toon_light.gdshaderinc:48,189, until the meadow keeps main's saturation and realm_home is no worse than main; (3) re-shoot heist_play and aim for a clear gain; (4) heist_dusk is 84,808 triangles and 90 calls against main's 84,742 and 89: win them back, or ask the overseer in your status file for a stated exception with a default; (5) look_light_colour_tests.gd:76 prints SKIP when headless, so the D26 60% rule and the colour fix are not enforced in the checks: make them run headless, or say the gap plainly in your handoff. Optional: key look_light_cards.gd's _by_mesh cache by something stabler than RID (lines 32, 213). LL1-R8 is granted (the light card shader and uid files). Details in docs/art/3d-quality/audit/verdicts.md. Restart on Opus 5.5 at effort high (order 7: a send-back), resuming from 1e659875."
+    },
+    {
+      "id": "M102",
+      "to": "WM1",
+      "sent_at": "2026-12-02T08:26:00Z",
+      "ack_by": "2026-12-02T11:26:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 262: the overseer answered LEAD-OV12 with D29 (OV-R12). 3D1-WM1-buildings' done_when now carries the card's text and D29's area measure (done_when items 0 and 1 on main, b9c7946a). Read them and the plan's section 12 (D29) before your next hand-off; where your default under M99 differs, D29 wins."
+    },
+    {
+      "id": "M103",
+      "to": "AC1",
+      "sent_at": "2026-12-02T08:26:00Z",
+      "ack_by": "2026-12-02T11:26:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 262: the overseer answered LEAD-OV11 with D29 (OV-R12). 3D1-AC1-actors' done_when now carries the card's text and D29 (items 0 and 1 on main, b9c7946a): Q3 is measured on every pixel, and the outline's edge becomes a darker tinted rim. client/world/creature_outline.gdshader is LL1's file; it is granted to your task once 3D1-LL1-light merges. The verifier sent 3D1-LL1-light back this cycle, so you keep waiting; your merge stays after LL1-light's (D27)."
     }
   ],
   "phase_3_closed": {

@@ -22,6 +22,15 @@ The scoring sheet and the ratings are in [`reference/README.md`](../reference/RE
 
 ## Entries
 
+### 3D1-LL1-light, 2026-12-02 08:25Z: sent back
+
+- **Main picture:** before and after `heist_play` (branch `claude/3d-light-life` at 4588cbf0, candidate 283e5a45); also heist_close, heist_world, heist_dusk and realm_home. The verifier's own renders are in the cycle's scratch space, not committed.
+- **Blind comparison:** five pairs, shuffled and rated before the key was opened. heist_play (the main picture), heist_close and heist_world slight: brighter, and the shadows meet D26, but the house loses its dark side and the ground goes hazy. heist_dusk clear (the light cards). realm_home: main picked; the branch is slightly worse, with a milky haze on the meadow. The plan needs clear or large on the main picture.
+- **Score:** heist_play lines 1 to 7 = 1, 1, 1, 0, 0, 1, 1: 5/14, far below the bar. Scored without reading the builder's score.
+- **Met:** D24, 27 of 28 realm-hours at or above pre-shadow main (emberreach 19: 48.3 against 39.6; verdant 23: 49.7 against 48.4; lanternvale 12 dips 5%); D26's shadows; D28's kit ink kept; the light cards at dusk.
+- **Still missing (blocking):** (1) the dark side on kit pieces: bring it back through the ramp or bounce (`toon_light.gdshaderinc:38,151`), not by lowering `shade_floor`; (2) the haze: retune `LIFT` (up to 2.39) and `GROUND_EASE` (1.4) in `world_look.gd:30-36`, with `light_gain` in `toon_light.gdshaderinc:48,189`, until the meadow keeps main's saturation and realm_home is no worse than main; (3) re-shoot heist_play for a clear gain; (4) the budget, narrowly over: heist_dusk 84,808 triangles and 90 calls against main's 84,742 and 89; win them back or ask the overseer for a stated exception; (5) `look_light_colour_tests.gd:76` prints SKIP when headless, so the D26 60% rule and the colour fix are not enforced by the checks: make them run headless, or say the gap plainly. Not blocking: the `_by_mesh` cache in `look_light_cards.gd:32,213` is keyed by RID.
+- **Checks:** the first full run on 283e5a45 failed at `client/build.sh` on the environment (the sandbox could not write Godot's cache, `/root/.cache/ruleborn`); the lead fetched the pinned Godot 4.7.2 and re-ran, and stopped the re-run after the send-back. The send-back stands whatever their result.
+
 ### 3D3-SM1-orders, 2026-12-02 07:25Z: sent back
 
 - **Main picture:** before `docs/art/3d-quality/audit/3D3-SM1-orders/before_heist_play.jpg`, after `after_heist_play.jpg` (branch `claude/3d-stealth-markers` at 1c64928f, candidate 817fea9d); also heist_close, heist_world, heist_dusk, zones_flat, zones_hide, order_safe, order_seen and order_loud (each with its `_menu` version), drag_target.mp4 and text_200_high_contrast.jpg.

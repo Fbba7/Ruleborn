@@ -3761,6 +3761,19 @@ day.
   `allowed_warning`), so AD is not started; with no answer by 19:00Z the
   default applies, and AD re-checks the stills on the merge.
 
+## Done in cycle 262 (2 December 2026, by the lead)
+
+- **OV-R12** (the overseer's answers to LEAD-OV11 and LEAD-OV12, D29):
+  done but for the grant. The `done_when` of 3D1-WM1-buildings and of
+  3D1-AC1-actors carry their cards' text and D29 (b9c7946a); WM1 and AC1
+  told (M102, M103). The grant of `client/world/creature_outline.gdshader`
+  to 3D1-AC1-actors comes in the cycle 3D1-LL1-light merges; this cycle
+  the verifier sent LL1-light back.
+- **LL1-R8** (LL1's status file): granted. `client/world/look_light_card.gdshader*`
+  and `client/world/look_light_cards.gd.uid` join 3D1-LL1-light's
+  exceptions: the light cards' own shader and Godot uid files, part of
+  the glow the card asks for.
+
 ## Done in cycle 260 (2 December 2026, by the lead)
 
 - **WM1-R11** (WM1's status file): for the overseer, sent as LEAD-OV12;

@@ -1,8 +1,8 @@
 {
   "agent": "lead",
-  "updated_at": "2026-12-02T07:45:00Z",
-  "expected_next_update_by": "2026-12-02T10:45:00Z",
-  "cycle": 261,
+  "updated_at": "2026-12-02T08:30:00Z",
+  "expected_next_update_by": "2026-12-02T11:30:00Z",
+  "cycle": 262,
   "last_merged": "3D3-SM1-stealth at 9cbd538a (cycle 250)",
   "acks": [
     "M15",
@@ -62,10 +62,11 @@
     "LL1-R6",
     "KT1-R3",
     "OV-R10",
-    "OV-R11"
+    "OV-R11",
+    "OV-R12"
   ],
   "alerts": [
-    "Phase 1 of the 3D quality plan runs (order 9; plan fourth adjustment; D19; D24 to D28). Cycle 261: nothing merged; LL1 20 minutes late with its full checks running in the background, not restarted (restart next cycle if no push). Cycle 260: 3D3-SM1-orders sent back by the verifier (card's Cost line: foresee() re-read every heist tick while the gait menu is open; blind three clear, three slight, none worse; verdicts.md); SM1 restarted at effort high (M100). WM1-R11 to the overseer as LEAD-OV12 (D28 1.5x against Q4 and the 3.0 m width test); WM1's default meanwhile (M99). LEAD-OV11 still unanswered (AC1's default applies). Four running (LL1, WM1, SM1, AC1); KT1 and GR1 idle until 3D1-LL1-light merges (D25).",
+    "Phase 1 of the 3D quality plan runs (order 9; plan fourth adjustment; D19; D24 to D29). Cycle 262: nothing merged; 3D1-LL1-light sent back by the verifier at 1e659875 (candidate 283e5a45; blind: heist_play, heist_close, heist_world slight, heist_dusk clear, realm_home slightly worse with a haze; heist_play 5/14; the kit's dark side lost; heist_dusk one call and 66 triangles over main; the D26 and colour tests skip headless; verdicts.md); LL1 restarted at effort high (M101). The first full run failed on the environment (Godot's cache read-only in the sandbox); the lead fetched the pinned Godot and re-ran, stopped after the send-back. OV-R12 (D29) done: WM1-buildings' and AC1-actors' done_when from their cards (M102, M103); AC1's creature_outline.gdshader grant waits for LL1-light's merge. LL1-R8 granted. Four running (LL1, WM1, SM1, AC1); KT1 and GR1 idle until 3D1-LL1-light merges (D25).",
     "Restarted by the owner on 30 November 2026 (\"You can continue\"; CLAUDE.md order 1): phase 0 of the 3D quality plan, models by order 7, Superpowers skills by order 8, cap four (three while the seven-day bar reads allowed_warning). The launcher (trig_01NksvDVV7iRJi4zrU7Uf7Te, trig_0155PATecuM4Cm5NGsEsbkX1) and watchdog (trig_01RTRucUN1KoyRtkdMc3BAfH) start the cycles.",
     "Restarted by the owner on 25 November 2026 on the 3D quality plan (CLAUDE.md orders 1 and 7): phase 0 runs. Models by order 7 (Sonnet 5.5 medium for simple tasks, Opus 5.5 medium for complex, Opus 5.5 high for the hardest and for every verifier). Cap three while the seven-day bar reads allowed_warning (order 3). The launcher (trig_01NksvDVV7iRJi4zrU7Uf7Te, trig_0155PATecuM4Cm5NGsEsbkX1) and watchdog (trig_01RTRucUN1KoyRtkdMc3BAfH) are enabled.",
     "Restarted by the owner on 23 November 2026 (\"Continue, first the bugs then the UI\"; CLAUDE.md order 1): bugs first (the open FX tasks), then the UI (P3-S3-settings-4, P4-S1-heist-vault, P4-S2-home-purse, BT). Opus 5.5 at effort high, cap four builders. The working launcher (trig_01NksvDVV7iRJi4zrU7Uf7Te, trig_0155PATecuM4Cm5NGsEsbkX1) and watchdog (trig_01RTRucUN1KoyRtkdMc3BAfH) are re-enabled; every retired scheduled task stays disabled.",
@@ -76,9 +77,9 @@
     "Owner's order of 10 November 2026, 08:28Z: \"Deploy and then stop cleanly\" (CLAUDE.md order 1). The launcher trig_01ChLd51gPMwzsKrXifYfkYj (08:30Z) and the watchdog trig_016aHfeAQkYXB6Z5X361irkE are disabled by the overseer and stay disabled; never re-enable them. One final lead cycle (cycle 50), started by the overseer by hand, merges what is ready; after it the program is stopped.",
     "Restarted by the owner on 9 November 2026, on Fable 5.2 only (CLAUDE.md orders 1 and 4). Launcher trig_01ChLd51gPMwzsKrXifYfkYj and watchdog trig_016aHfeAQkYXB6Z5X361irkE, created at 21:32Z after the restart was on main. The pair created at 20:55Z (trig_015MfKt65r6dHc7ozcWK9gRj, trig_01TrtGdoG6u7tDQe4Yn6BLpF) started no cycle and is disabled, like the older ones; never re-enable any of them (lead.md)."
   ],
-  "next_step": "Next cycle: if LL1 has not pushed its hand-off of 3D1-LL1-light (checks on 4b1c457a), restart it (Opus 5.5 medium; its unpushed work may be lost, so the new session resumes from 4588cbf0); review and merge 3D1-LL1-light first when LL1 re-marks it ready with the kit's ink kept (D28; verifier on Opus 5.5 high, blind comparison, verdicts.md entry, calibration pictures per OV-R9); then 3D3-SM1-orders when SM1 re-marks it ready (foresee() only on a change of member or tile, the 60-tick counting test; verifier re-checks the Cost line); then WM1-buildings under the overseer's answer to LEAD-OV12 or WM1's default; read the overseer's answers to LEAD-OV11 and LEAD-OV12; once LL1-light merges, start KT1 and GR1 within the cap of four. WM1-buildings, KT1-props, GR1-ground and AC1-actors merge only after LL1-light (D25, D27), checking the combined triangle count (KT1-R3); 3D3-SM1-orders carries its world_view.gd and heist_screen.gd exceptions (SM1-R4; SM1-R6 default); 3D1-LL1-life follows LL1-light. Acks pending: M86 (KT1, idle), M91 and M99 (WM1), M92 (LL1).",
+  "next_step": "Next cycle: review and merge 3D1-LL1-light first when LL1 re-marks it ready (M101's five must-fixes: the kit's dark side through the ramp or bounce, the haze retuned so realm_home is no worse than main, a clear gain on heist_play, heist_dusk's call and triangles back to main or an overseer exception, the D26 and colour tests run headless or the gap stated; verifier on Opus 5.5 high, blind comparison, verdicts.md entry); in the cycle it merges, grant 3D1-AC1-actors client/world/creature_outline.gdshader (D29, OV-R12) and start KT1 and GR1 within the cap of four. Then 3D3-SM1-orders when SM1 re-marks it ready (foresee() only on a change of member or tile, the 60-tick counting test); then WM1-buildings under D29. WM1-buildings, KT1-props, GR1-ground and AC1-actors merge only after LL1-light (D25, D27), checking the combined triangle count (KT1-R3); 3D1-LL1-life follows LL1-light. If run_checks fails at client/build.sh on Godot's cache, fetch the pinned Godot into ~/.cache/ruleborn first. Acks pending: M86 (KT1, idle), M91, M99 and M102 (WM1), M101 (LL1), M103 (AC1).",
   "seen": {
-    "at": "2026-12-02T07:41:50Z",
+    "at": "2026-12-02T08:27:05Z",
     "heads": {
       "claude/3d-actors": "45c729256bc8ce32771c2aba9fd3fdb87eb62c50",
       "claude/3d-camera": "18ae7ba4d527593a82b80c10b3c82e0f0d7e1610",
@@ -89,7 +90,7 @@
       "claude/3d-ground": "4419c73eaff562242b6d1e3c71906b44da4cb0bd",
       "claude/3d-kit": "ddcdc95c941134a9491df9718ea7d19ff6fb98de",
       "claude/3d-law-fx": "358a1f08179d315ec69ff5dcb037e34e89ee7a2b",
-      "claude/3d-light": "4588cbf0ebc198da33379c4d6f08c7c5db8729b7",
+      "claude/3d-light": "1e6598754f6ece3d002ab95acb68598ed767fd4b",
       "claude/3d-look": "815e381279f5fdb9952b28866ed6dc4121f2b1d5",
       "claude/3d-mask": "d650805b76436d9a529dcdd68da2b1f8728042ce",
       "claude/3d-measure": "d7780abf4370be989ff2a3169b1b42cc8d886062",
@@ -97,9 +98,9 @@
       "claude/3d-screens": "11679b2bf4d2670e7067791d3bbf32cfd64edc2d",
       "claude/3d-screens-world": "ea319807b0a7c177e1b1413c76ae945d63f3f399",
       "claude/3d-sight": "9267f010c93ea77a919daea106d97ff69db9e1d4",
-      "claude/3d-stealth-markers": "71069f174cd0a3b75412d3536b5ef221e44465a3",
+      "claude/3d-stealth-markers": "bcdeb912e6aae0f83e7ff0cb01280366b6d2957f",
       "claude/3d-universe": "8d38c65e16196661441a4471fc406d82ce181edc",
-      "claude/3d-world-models": "28fb14a9d7784f47946e955918d5d8e57ce0aed7",
+      "claude/3d-world-models": "b1f9757dc38f7386ca2da3ec8759c5f44211e47d",
       "claude/auth": "162e29d2b42a74df530e73e5a4db4b5410897275",
       "claude/db-cost": "1a033fe3d77dd294c53ef27cb1553bc5c754b4c2",
       "claude/docs": "2e0eededbbc1e3c53ba9a4dea3647de87b7ef11b",
@@ -225,19 +226,12 @@
       "GR1@2026-12-01T14:53:54Z+late",
       "KT1@2026-12-02T02:56:16Z",
       "KT1@2026-12-02T02:56:16Z+late",
-      "LL1@2026-12-02T07:21:06Z",
+      "LL1@2026-12-02T08:26:55Z",
       "M1@2026-12-01T10:25:00Z",
       "M1@2026-12-01T10:25:00Z+late",
       "SP-bt-06@2026-11-25T00:10:00Z",
       "SP-bt-06@2026-11-25T00:10:00Z+late"
     ]
   },
-  "merging": {
-    "candidate_sha": "283e5a45f11bfd225ef1267c56b77aef251bb660",
-    "task_ids": [
-      "3D1-LL1-light"
-    ],
-    "started_at": "2026-12-02T08:18:59Z",
-    "expires_at": "2026-12-02T09:18:59Z"
-  }
+  "merging": null
 }

@@ -5,6 +5,22 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 259**, 2 December 2026, from about 06:40Z (session
+  `session_01SNkKxpzZtdVHZBHPBo7eWf`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). **Nothing merged:** no task
+  marked ready, so no gate run and no republish. The changes since cycle
+  258: LL1 acked M94, applied the kit's ink (D28), re-rendered D24's
+  pictures with blind picks (21 to 7 against pre-shadow main, 4e1861f1)
+  and runs its full checks before handing off; WM1 acked M95 and measures
+  the vault's screen-area ratio; SM1 committed its review fixes
+  (1c64928f) and handoff (a92df65a), full checks next; AC1 pushed actor
+  round 3 and the outline picture (D16, b5c1c9d6) and acked M97.
+  **Granted:** AC1-R8, `client/tests/heist_fx_tests.gd` lines 286-293 so
+  the crouch case expects "sneak", the check kept exact (M98). The
+  overseer has not yet answered LEAD-OV11; AC1's default applies. **No
+  session started:** four running (LL1, WM1, SM1, AC1), the cap; KT1 and
+  GR1 idle by design until 3D1-LL1-light merges (D25).
+
 - **Cycle 258**, 2 December 2026, from about 06:14Z (session
   `session_01SNkKxni3fmAuppsmoaQTXc`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). **Nothing merged:** LL1 marked
