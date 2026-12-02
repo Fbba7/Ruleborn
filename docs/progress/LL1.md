@@ -1,10 +1,14 @@
 # LL1 light and look track: progress
 
-- Status: Amber. 3D1-LL1-light is complete except D24, which conflicts with the card's no-ink rule (LL1-R7, to the lead and the overseer).
+- Status: Green. 3D1-LL1-light is handed off again with the kit's ink kept (plan D28, M94).
 - Progress: 1 of 3 tasks merged (3D1-LL1-shadows at b4cdf494). 3D1-LL1-light is handed off at the `ready_sha` in `docs/progress/status/LL1.json`; 3D1-LL1-life is not started.
-- Done: the colour fix, three soft tones with no kit ink, D26's shade floor, light cards, undersides, the ground ease, and the budgets (heist frame 149,586 triangles and 135 calls, against main's 155,856 and 139). Q1 and Q2 match main; Q3 is at or under main.
-- Next: the verifier's review, and the overseer's answer to LL1-R7.
-- Blocked by: none. LL1-R7 has a default.
+- Done:
+  - the colour fix, three soft tones, D26's shade floor, light cards, undersides and the ground ease;
+  - the kit's ink kept (D28);
+  - the budgets: heist frame 152,818 triangles and 137 calls, against main's 155,856 and 139;
+  - Q1 and Q2 match main, and Q3 is at or under main.
+- Next: the verifier's review.
+- Blocked by: none. LL1-R7 is answered by D28.
 - Owner decision needed: none.
 
 | Deliverable | Weight (h) | Status | Evidence |
@@ -15,32 +19,38 @@
 
 ## Handoff
 
-### 3D1-LL1-light (2 December 2026)
+### 3D1-LL1-light, with the ink kept (2 December 2026, M94)
 
-Ready at `ready_sha` in `docs/progress/status/LL1.json`. Full checks are recorded there. Pictures, tables and the blind rounds are in `docs/art/3d-quality/audit/light/README.md`.
+Ready at `ready_sha` in `docs/progress/status/LL1.json`, where the full checks are recorded. The branch contains main `37db7608` (cycle 258; the pictures were rendered at `e56abaf1`, the same code). Pictures, tables and the blind rounds are in `docs/art/3d-quality/audit/light/README.md`, section "The D28 round (ink kept)", with the pictures in `audit/light/d28/`.
+
+**What changed since the first handoff:**
+- Commit 589f693 applies the swap c770d21d:
+  - `realm_kit.gd:425` and `stage_town.gd:41` are main's again, so the assembled buildings and the town houses keep their ink.
+  - `world_tests.gd` is main's again: its material check counts kit ink, and the LL1-R6 carve-out is gone.
+- `_ink` in `look_light_cards_tests.gd` holds D28: the kit's buildings and the figures keep their ink.
 
 **Card done-when, item by item:**
 - **Colour fix:** done. The realms' noon light is at the design's brightness and hue. `look_light_colour_tests.gd` is a real render, run by hand; it is not in CI.
-- **Three soft tones and no ink on the kit:** done (LL1-R5 and LL1-R6 were granted).
+- **Three soft tones:** done. The kit keeps its ink until each piece is replaced (D28 replaces the card's no-ink line).
 - **D26:** done.
 - **Light cards:** done.
 - **Undersides:** done.
-- **Budget:** done, lower than main.
+- **Budget:** done, lower than main on every audit picture.
 - **Q1 to Q3:** no worse than main.
-- **D24: not met while the kit carries no ink.**
-  - Blind picks against main (28 pairs per round): 22–6, 23–5, 19–9, then 22–6 for the handed-off look.
-  - The judge's reason in nearly every pair was main's outlines. The same branch with only the kit ink restored (trial c770d21d, reverted) won 18–9 with one tie.
-  - The two cannot both hold. LL1-R7 takes the choice to the overseer.
-  - **Default:** the card's no-ink look, as handed off.
-  - **If the ink is kept instead:** restore c770d21d's two arguments, and put `world_tests`' material check back to counting kit ink.
+- **D24:** blind picks with the ink kept, 28 realm-hour pairs each, by a judge told nothing of the task:
+  - against main before the shadow pass (`d90d1a2`): **branch 21, base 7**;
+  - against main now: branch 17, base 11.
+  - The base's seven wins, mostly "brighter" in close calls: emberreach at 7 and 19; tidehold at 7 and 19; skyfield at 19 and 23; verdant at 23.
+  - Read literally, D24 allows none, so this is the verifier's call. The ink is no longer the cause.
 - **heist_play at least 16 of 20:** for the verifier's scoring sheet. LL1 does not score its own work.
 
 **Files outside the card's list:**
-- `realm_kit.gd:425` and `stage_town.gd:41`, granted as LL1-R5.
-- `client/tests/world_tests.gd`, granted as LL1-R6.
+- None beyond main's own versions. `realm_kit.gd`, `stage_town.gd` and `world_tests.gd` no longer differ from main.
 
-**Code review before the handoff:** every island on a look now follows the hour (StagePlan's outer isles kept the whole lift and lost their light cards; test `_second_isle`, red first). The soft-tone test holds the shader to its tones. Lint fixes split the light tests across `look_light_cards_tests.gd`. The review's remaining notes for the verifier are in the audit README, "Code review before the handoff".
-
+**Code review before the handoff:**
+- Every island on a look now follows the hour: StagePlan's outer isles kept the whole lift and lost their light cards. Test `_second_isle`, red first.
+- The soft-tone test holds the shader to its tones.
+- The remaining notes for the verifier are in the audit README, "Code review before the handoff".
 
 ### The fourth resync (send-back of 1 December 2026, 21:05Z), point by point
 Ready at the commit named in `docs/progress/status/LL1.json`

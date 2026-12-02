@@ -1,6 +1,6 @@
 # 3D1-LL1-light: three tones and the key light (audit)
 
-Branch `claude/3d-light`, against main `92601443`. The card is in
+Branch `claude/3d-light`, against main `e56abaf1` (the D28 round; earlier rounds against `92601443`). The card is in
 `docs/art/3d-quality/phase1-tasks.md` (3D1-LL1-light). The pictures in each
 round's folder are the audit set (`tools/render/audit.py`) and the realm
 sheets: one column, rows top to bottom heart, skyfield, crystalline,
@@ -13,11 +13,30 @@ tidehold, emberreach, verdant, lanternvale, at 7, 12, 19 and 23 o'clock.
 | The colour fix. On this renderer, vertex colours are not read as linear: under a white sun at energy 1, the kit shows the design hex within 6. The real error was dim light. In each realm's noon light, a fully lit top showed 0.32 (lanternvale) to 0.77 (verdant) of its design brightness. Each realm's light is now lifted toward the design's brightness and hue, by hour (`LIFT_BY_HOUR`). Dawn is set apart from dusk. | `world_look.gd`, `toon_light.gdshaderinc` | `look_light_colour_tests.gd`, a real render run by hand with `tools/render/shoot.sh` (not in CI; the headless suite cannot render). |
 | Shade lifted to D26's floor, with a bounce. Grass and bush patches are cut (1c77616a). | `toon_light.gdshaderinc`, `look_shadow_patches.gd` | colour test (worst shade 0.63), `look_light_shadows_tests.gd` |
 | Three soft tones on the kit and the ground; the figures keep their four steps. | `kit_toon.gdshader`, `toon_light.gdshaderinc`, `creature_look.gdshaderinc` | `look_light_shadows_tests.gd` |
-| No ink on the kit's buildings, props and town houses: the `true` is dropped at `realm_kit.gd:425` and `stage_town.gd:41`. This saves one draw call per layer. | LL1-R5 | `world_tests.gd` now counts `kit_toon` meshes as models that must carry no ink, as the sculpted ones do (LL1-R6). The threshold of 8 and the figures' 1.5-pixel rule are unchanged. |
+| The kit keeps its ink (plan D28, M94): the assembled buildings and town houses keep their outline until each piece is replaced by its sculpted model. `realm_kit.gd:425` and `stage_town.gd:41` are as on main; the no-ink trial (LL1-R5) is undone. | D28 | `world_tests.gd` is main's again (it counts kit ink). `_ink` in `look_light_cards_tests.gd` holds D28: the kit's buildings and the figures keep their ink. |
 | A soft painted silhouette on the kit by day: a rim darkening, which stays at or under `DAY_EDGE` 0.85 by day and drops at least 0.15 at night. | `kit_toon.gdshader` | colour test (day edge 0.74, drop 0.20) |
 | Light cards: windows and lamps glow at dusk and night in one draw call, hidden by day, only on parts that glow. | `look_light_cards.gd`, `look_light_card.gdshader` | `look_light_cards_tests.gd` (called from the shadow suite) |
 | Undersides in soft shade, and a taller wall-foot shade. | `kit_toon.gdshader` | shadow suite |
 | The ground ease. The meadow and the kit's ground washed out to a pale flat sheet under the lift. They now take `light_gain = lift^-1.4` (`WorldLook.GROUND_EASE`), set by `WorldLook.ease_ground` from `world_view.gd` at every hour change. It scales directional light only, and takes the same share of the sky's fill back from upward faces. | `toon_light.gdshaderinc`, `world_look.gd`, `world_view.gd` | `_ground_ease` in `look_light_cards_tests.gd`, run from the shadow suite (red first: GROUND_EASE missing) |
+
+## The D28 round (ink kept), against main `e56abaf1`
+
+Pictures in `d28/`: `realms-H-pre-main-branch.jpg` (main before the shadow pass `d90d1a2` | main now | branch, at each hour) and `NAME-main-branch.jpg` for the slice (half size).
+
+- **Budget, branch against main, no worse on any picture:**
+  - heist_play: 83,173 triangles and 87 calls (main 84,694 and 89); frame 152,818 and 137 (main 155,856 and 139).
+  - heist_close: 74,987 and 79 (main 76,508 and 81). heist_dusk: 83,291 and 88 (main 84,742 and 89). realm_home: 26,608 and 90 (main 27,567 and 93).
+- **Q1 and Q2:** the same as main on every picture (`audit.py compare` reports only the budget line and Q3).
+- **Q3, worst per picture, main → branch:** heist_play 0.244 → 0.167; heist_close 0.180 → 0.180; heist_dusk 0.303 → 0.260; heist_world 0.243 → 0.167. No figure rises.
+- **D24 blind picks, ink kept** (the same 28 realm-hour pairs, a fresh shuffle and sides, a judge told nothing of the task):
+
+| Against | Base | Branch | Tie | Base's wins |
+|---|---:|---:|---:|---|
+| main before the shadow pass (`d90d1a2`, the card's baseline) | 7 | 21 | 0 | emberreach 7 and 19; tidehold 7 and 19; skyfield 19 and 23; verdant 23 |
+| main now (`e56abaf1`) | 11 | 17 | 0 | all six realms but lanternvale at 7; skyfield and tidehold at 12; emberreach 19; skyfield and verdant 23 |
+
+  - The judge's reasons for the base's wins were mostly "brighter" or "crisper contrast", in close calls. The branch's wins were mostly its glowing lamps and cards at dusk and night.
+  - Read literally, D24 asks for no realm-hour to lose. Seven of 28 still lose a single judge's pick against the baseline. That is the verifier's call (plan section 8); the ink, the rule D28 settled, is no longer the cause.
 
 ## Budgets and measures (round 4 against main, the audit set)
 
@@ -51,9 +70,8 @@ Every round below used the same 28 pairs (7 realms × 4 hours, crops of the real
 - **What r8 shows:**
   - Putting the ink back, two arguments and nothing else, turns 23–5 into 18–9.
   - Main's 9 remaining wins are all slight: heart at 7, 12 and 19; tidehold at 12 and 19; crystalline at 7; emberreach at 7; skyfield at 19; verdant at 19.
-- **The conflict:** the card's no-ink rule and D24 cannot both hold. Request LL1-R7, in `docs/progress/status/LL1.json`, takes it to the lead, and through the lead to the overseer, since the choice changes the card's done-when.
-  - **The default:** hand off as the card says.
-  - **If the ink is kept instead:** restore c770d21d's two arguments, and put `world_tests`' material check back to counting kit ink.
+- **The conflict (settled by D28):** the card's no-ink rule and D24 cannot both hold. Request LL1-R7, in `docs/progress/status/LL1.json`, takes it to the lead, and through the lead to the overseer, since the choice changes the card's done-when.
+  - **The answer, D28:** the ink is kept. c770d21d's two arguments are restored, and `world_tests` counts kit ink again (the D28 round above).
 - `ink-trial/realms-H-main-card-ink.jpg` shows main, the handed-off look and the ink trial side by side, at each hour.
 
 ## Notes for the verifier and later tasks
@@ -79,4 +97,4 @@ A review of `git diff 92601443..HEAD -- client/` found these. What was fixed has
   - The take-back sits in `light()`, so it would run once per directional light. Only the realm views call `ease_ground`, and they have one sun. A scene with two suns (`stage_hero`) would need it moved before it is eased.
   - The light cards poll every 0.25 s while it is night, to catch new buildings. A bare island at night polls with nothing to draw. The static mesh cache is cleared at each island.
   - `kit_toon`'s underside uses `MODEL_MATRIX * NORMAL`, which is right under the kit's uniform scale. Its rim darkening reads the up-normal that grass and reeds are given, so tufts darken a little toward the far edge at night. Neither showed in the rounds' pictures.
-  - `world_tests`' material count now includes the kit's ink-free pieces (LL1-R6). A missing figure outline is still caught by the separate `_ink` test.
+  - `world_tests` is main's again (D28): the kit carries ink, and the LL1-R6 carve-out is gone.
