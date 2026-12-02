@@ -207,3 +207,15 @@ func _sneak_clip() -> void:
 		c.free()
 	check.call("actors: each of the slice's cast has a sneak clip, slower than its walk, low on its legs and "
 		+ "leaning in, told from the walk and the run (L6)", bad.is_empty(), ", ".join(bad))
+	# The heist plays "sneak" for a crouching actor (FxMotion.model_clip); a
+	# model without one walks, it does not stand still.
+	var bare := CreatureModel.make(&"featherkin")
+	var lib := bare.player().get_animation_library(&"")
+	if lib != null and lib.has_animation(&"sneak"):
+		lib.remove_animation(&"sneak")
+	bare.play(&"sneak")
+	var walks := bare.clip == &"walk"
+	bare.free()
+	check.call("actors: a crouching actor plays the sneak, and a model without one walks rather than stands",
+		FxMotion.model_clip(false, true, "Crouch", false, false) == "sneak" and walks,
+		"crouch %s, bare plays %s" % [FxMotion.model_clip(false, true, "Crouch", false, false), walks])

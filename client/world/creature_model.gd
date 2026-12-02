@@ -190,9 +190,11 @@ func face(direction: Vector3) -> void:
 ## Play one of the design's clips: idle, idle2, walk, run, carry, climb, leap,
 ## slide, wade, hit, ko, celebrate, nap, work, ability, sneak (made from the
 ## walk) and any the kind adds.
-## `speed` scales it (a walk matched to the ground speed). An unknown clip
-## falls back to idle.
+## `speed` scales it (a walk matched to the ground speed). A missing sneak
+## falls back to the walk, any other unknown clip to idle.
 func play(clip_name: StringName, speed := 1.0) -> void:
+	if clip_name == &"sneak" and not _player.has_animation(clip_name):
+		clip_name = &"walk"
 	var name_ok := clip_name if _player.has_animation(clip_name) else &"idle"
 	clip = name_ok
 	expression = &""

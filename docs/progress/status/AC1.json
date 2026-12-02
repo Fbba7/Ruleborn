@@ -8,13 +8,13 @@
   "task_id": "3D1-AC1-actors",
   "task_state": "claimed",
   "claimed_at": "2026-12-02T04:20:00Z",
-  "lease_until": "2026-12-02T10:42:00Z",
-  "updated_at": "2026-12-02T06:42:00Z",
-  "expected_next_update_by": "2026-12-02T07:27:00Z",
+  "lease_until": "2026-12-02T09:53:00Z",
+  "updated_at": "2026-12-02T06:53:00Z",
+  "expected_next_update_by": "2026-12-02T07:38:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": null,
-    "next_step": "round 4 committed: the scarf spreads into a collar over the shoulders (role colour lightened, broad ink rim), seen from the high camera; Q3 at or under round 3 on every figure (c0 0.053, c1 0.127, c2 0.090 on the play shot), 84598 triangles against main's 84694, 90 draw calls; scored 4 of 6 (12 of 20) in audit/actors/README.md. Next: the handoff (docs/progress/AC1.md), then wait for LL1-light on main and the answers to AC1-R7 (LEAD-OV11) and AC1-R8"
+    "next_step": "round 4 and the sneak in the scene are on the branch; the handoff is docs/progress/AC1.md. Waiting for 3D1-LL1-light on main: then merge main in, re-render every picture and the outline picture, full checks, owners diff, ready_sha"
   },
   "precheck": null,
   "gate_request": null,
@@ -24,7 +24,8 @@
     "M88",
     "M89",
     "M93",
-    "M97"
+    "M97",
+    "M98"
   ],
   "requests": [
     {
@@ -161,12 +162,16 @@
     },
     {
       "id": "AC1-R6",
-      "answer": "granted (cycle 258, M97): fx_motion.gd's crouch line and its doc comment; held by AC1-R8 (the test that pins the old answer is not in AC1's files)"
+      "answer": "granted (cycle 258, M97): fx_motion.gd's crouch line and its doc comment; applied with AC1-R8 (model_clip returns \"sneak\" for 'Crouch')"
     },
     {
       "id": "AC1-R7",
       "answer": "sent to the overseer as LEAD-OV11 (cycle 258, M97); the default applies"
+    },
+    {
+      "id": "AC1-R8",
+      "answer": "granted (cycle 259, M98). Applied: heist_fx_tests.gd's crouch case expects \"sneak\" (line 290) and \"sneak\" joins the clips a figure may be played (line 294, the same check's condition, one line past 286-293 as the file stands); the check stays exact. A model without a sneak walks (CreatureModel.play), tested in actor_tests.gd"
     }
   ],
-  "next_step": "Round 4: the featherkin's scarf in a hue apart from its body, a crisper glass-golem guard edge; then the handoff (docs/progress/AC1.md) with scores, Q3 per figure, budget and the outline recommendation; after LL1-light merges: merge main in, re-render all pictures and the outline picture, pre-check, owners diff, ready_sha"
+  "next_step": "Wait for 3D1-LL1-light on main (and LEAD-OV11, whose default applies); then merge main in, re-render all pictures and outline-d16.jpg on that main, check Q3/Q4/Q11/budget against it, pre-check, owners diff, ready_sha"
 }

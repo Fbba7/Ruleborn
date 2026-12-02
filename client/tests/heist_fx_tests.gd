@@ -287,11 +287,11 @@ func _models(replay: RulebornReplay) -> void:
 		FxMotion.model_clip(false, false, "Walk", true, true),
 		FxMotion.model_clip(false, true, "Run", true, false), FxMotion.model_clip(false, true, "Run", false, false),
 		FxMotion.model_clip(false, true, "Crouch", false, false), FxMotion.model_clip(false, false, "Walk", false, false)]
-	played = played if clips == ["ko", "hit", "carry", "run", "walk", "idle"] else []
+	played = played if clips == ["ko", "hit", "carry", "run", "sneak", "idle"] else []
 	check.call("a character model, when the integrator gives one, takes each actor's figure and is played the clip "
 			+ "for what the simulation says it is doing (TD.9)",
 		made.size() == replay.crew().size() + replay.guards().size() and made.has("guard") and played.size() == 1
-			and str(played[0]) in ["idle", "walk", "run", "carry", "hit", "ko"] and guard_figure.get_script() == model,
+			and str(played[0]) in ["idle", "walk", "sneak", "run", "carry", "hit", "ko"] and guard_figure.get_script() == model,
 		"%s %s" % [made, played])
 	view.queue_free()
 	await tree.process_frame

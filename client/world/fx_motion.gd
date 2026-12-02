@@ -98,7 +98,7 @@ static func play_model(view: WorldView, node: Node3D, rig: Node3D, key: String, 
 
 ## The design's clip for what the simulation says an actor is doing: "ko"
 ## when down, "hit" as a blow lands, "carry" moving with loot, "run" at a run,
-## "walk" walking or crouched, else "idle".
+## "walk" walking, "sneak" crouched (a model without one walks), else "idle".
 static func model_clip(down: bool, moving: bool, gait: String, carrying: bool, struck: bool) -> String:
 	if down:
 		return "ko"
@@ -108,7 +108,7 @@ static func model_clip(down: bool, moving: bool, gait: String, carrying: bool, s
 		return "idle"
 	if carrying:
 		return "carry"
-	return "run" if gait == "Run" else "walk"
+	return {"Run": "run", "Crouch": "sneak"}.get(gait, "walk")
 
 
 ## Arms swing against the steps and feet step out in turn: `phase` is the
