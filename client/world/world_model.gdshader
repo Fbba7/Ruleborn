@@ -48,6 +48,14 @@ global uniform vec3 look_fill;
 #include "res://world/kit_anim.gdshaderinc"
 uniform vec4 motion = vec4(0.0);
 
+// The gold trim's glint (task 5, the vault's sheet line 4: gold that reads
+// as metal). The trim channel of the mask carries it from the fragment to
+// the light, so only the gold shines; walls, roofs and gems stay matte.
+uniform float metal_glint : hint_range(0.0, 2.0) = 1.3;
+uniform float metal_tightness = 12.0;
+varying float trim_amount;
+varying vec3 trim_albedo;
+
 void vertex() {
 	if (motion.w > 0.5 && COLOR.r > 0.5) {
 		// Each piece keeps its own phase, from where it stands.
@@ -71,6 +79,8 @@ void fragment() {
 	float gem = smoothstep(0.05, 0.1, m.a) * (1.0 - smoothstep(0.45, 0.55, m.a)) * (1.0 - m.b);
 	c = clamp(retint(c, glow_colour.rgb, glow_ref.rgb, gem), 0.0, 1.0);
 	ALBEDO = c;
+	trim_amount = m.b;
+	trim_albedo = c;
 	EMISSION = c * m.a * glow * (1.0 + 1.6 * night);
 }
 
@@ -99,4 +109,8 @@ void light() {
 	}
 	float rim = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0) * step(0.0, ndl) * shade;
 	SPECULAR_LIGHT += LIGHT_COLOR / PI * rim_colour.rgb * rim * rim_strength;
+	// Metal: a tight highlight tinted by the gold itself, where the sun falls.
+	vec3 h = normalize(LIGHT + VIEW);
+	float glint = pow(max(dot(NORMAL, h), 0.0), metal_tightness) * step(0.0, ndl) * shade;
+	SPECULAR_LIGHT += LIGHT_COLOR / PI * mix(trim_albedo, vec3(1.0), 0.35) * glint * metal_glint * trim_amount;
 }
