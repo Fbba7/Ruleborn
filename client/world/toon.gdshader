@@ -3,6 +3,8 @@
 shader_type spatial;
 render_mode diffuse_toon, specular_disabled;
 
+// The figures keep the diorama's four hard steps; the kit is shaded softly.
+#define TOON_STEPPED
 #include "res://world/toon_light.gdshaderinc"
 
 uniform vec4 tint : source_color = vec4(1.0);

@@ -54,6 +54,7 @@ func run() -> void:
 	_ground_reading()
 	_tufts_and_bushes()
 	_ink(view)
+	_soft()
 	view.queue_free()
 	await tree.process_frame
 	await _follow()
@@ -933,3 +934,45 @@ func _standing(holder: Node3D, at: Vector3, tall: float, kind: int) -> MeshInsta
 		Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT)
 	mi.mesh = mesh
 	return mi
+
+
+## The kit's buildings, props and ground are shaded softly, in three tones
+## from one key light: a lit top, a middle side and a dark side, blended at
+## their edges (3D1-LL1-light). The figures keep the diorama's four hard
+## steps until 3D1-AC1-actors decides. A cast shadow still reads as the
+## dark tone: the soft ramp gives the same value where the shadow takes a
+## face (N·L at -0.12), so D26's shade measures hold.
+func _soft() -> void:
+	var code := FileAccess.get_file_as_string("res://world/toon_light.gdshaderinc")
+	var start := code.find("float toon_ramp(")
+	var body := code.substr(start, code.find("\n}", start) - start) if start >= 0 else ""
+	var pairs: Array = []
+	for found: RegExMatch in RegEx.create_from_string("smoothstep\\(([0-9.]+), ([0-9.]+), x\\)").search_all(body):
+		pairs.append([found.get_string(1).to_float(), found.get_string(2).to_float()])
+	pairs.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
+	var edges: Array[float] = []
+	if pairs.size() == 2:
+		edges = [pairs[0][0], pairs[0][1], pairs[1][0], pairs[1][1]]
+	var ramp := func(ndl: float) -> float:
+		if edges.size() < 4:
+			return -1.0
+		var x := ndl * 0.5 + 0.5
+		var mid := lerpf(215.0, 255.0, smoothstep(edges[2], edges[3], x))
+		return lerpf(140.0, mid, smoothstep(edges[0], edges[1], x))
+	var dark: float = ramp.call(-1.0)
+	var shadowed: float = ramp.call(-0.12)
+	var side: float = ramp.call(0.2)
+	var top: float = ramp.call(0.8)
+	var soft := code.contains("#ifdef TOON_STEPPED") or code.contains("#ifndef TOON_STEPPED")
+	check.call("kit and ground shade in three soft tones (dark side, middle side, lit top) and a cast shadow keeps the dark tone",
+		soft and absf(dark - 140.0) < 1.0 and absf(shadowed - 140.0) < 2.0 and absf(side - 215.0) < 2.0 \
+			and absf(top - 255.0) < 1.0 and edges.size() == 4 and edges[1] > edges[0] and edges[3] > edges[2],
+		"soft branch %s, dark %.0f, shadowed %.0f, side %.0f, top %.0f" % [soft, dark, shadowed, side, top])
+	var figure := FileAccess.get_file_as_string("res://world/toon.gdshader")
+	var stepped := figure.find("#define TOON_STEPPED")
+	var kit_soft := true
+	for path: String in ["res://world/kit_toon.gdshader", "res://world/kit_ground.gdshader", "res://world/look_ground.gdshader"]:
+		kit_soft = kit_soft and not FileAccess.get_file_as_string(path).contains("TOON_STEPPED")
+	check.call("the figures keep the four hard steps; the kit, its ground and the look ground take the soft ramp",
+		stepped >= 0 and stepped < figure.find("toon_light.gdshaderinc") and kit_soft,
+		"figures stepped %s, kit soft %s" % [stepped >= 0, kit_soft])

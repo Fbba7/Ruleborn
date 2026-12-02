@@ -47,12 +47,23 @@ vec3 saturated(vec3 c) {
 	return clamp(mix(vec3(l), c, 1.1), 0.0, 1.0);
 }
 
+// The kit's buildings, props and ground are shaded softly, in three tones
+// from the one key light: a lit top, a middle side and a dark side, blended
+// at their edges (3D1-LL1-light). The cast shadow takes a face to N·L -0.12
+// (x 0.44), where the dark tone holds, so a shadow reads as before. The
+// figures keep the diorama's four hard steps (toon.gdshader defines
+// TOON_STEPPED) until 3D1-AC1-actors decides.
 float toon_ramp(float ndl) {
 	float x = ndl * 0.5 + 0.5;
+#ifndef TOON_STEPPED
+	float upper = mix(215.0 / 255.0, 1.0, smoothstep(0.70, 0.80, x));
+	return mix(140.0 / 255.0, upper, smoothstep(0.44, 0.56, x));
+#else
 	if (x < 0.25) return 62.0 / 255.0;
 	if (x < 0.5) return 140.0 / 255.0;
 	if (x < 0.75) return 215.0 / 255.0;
 	return 1.0;
+#endif
 }
 
 void light() {
