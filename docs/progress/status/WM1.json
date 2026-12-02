@@ -9,8 +9,8 @@
   "task_state": "in_progress",
   "claimed_at": "2026-12-02T00:25:00Z",
   "lease_until": "2026-12-02T04:40:00Z",
-  "updated_at": "2026-12-02T02:54:44Z",
-  "expected_next_update_by": "2026-12-02T03:39:44Z",
+  "updated_at": "2026-12-02T02:58:54Z",
+  "expected_next_update_by": "2026-12-02T03:43:54Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": null,
@@ -35,6 +35,16 @@
       "id": "OV-R8",
       "acked_at": "2026-12-02T00:25:00Z",
       "note": "D25: start now, merge after LL1's two tasks; read reference, plan 4-8 and 12, the card"
+    },
+    {
+      "id": "M82",
+      "acked_at": "2026-12-02T02:58:54Z",
+      "note": "WM1-R5..R8 granted; merge main before hand-off, keep LL1-light's and SM1-stealth's lines; fx_ground.gd: pieces() loop only"
+    },
+    {
+      "id": "M87",
+      "acked_at": "2026-12-02T02:58:54Z",
+      "note": "shared 60,000-triangle budget with KT1-props (second to merge measures); world_tests.gd shared with LL1 (second merges main first, keeps both)"
     }
   ],
   "requests": [
@@ -42,25 +52,29 @@
       "id": "WM1-R5",
       "to": "lead",
       "ask": "owners exception for 3D1-WM1-buildings on client/world/world_view.gd (lead's): in _build_statics, set an opt-in meta on kit.hero before kit.build() and add the sculpted buildings after it (about 4 lines, beside the WM1-R1 vault hunks)",
-      "default": "granted at merge, as WM1-R1 was"
+      "default": "granted at merge, as WM1-R1 was",
+      "answer": "granted by the lead in cycle 250 (M82)"
     },
     {
       "id": "WM1-R6",
       "to": "lead",
       "ask": "owners exception for 3D1-WM1-buildings on client/world/fx_ground.gd (lead's): in pieces(), live wards and standing pylons of the slice's kinds are drawn as sculpted models by WorldModel and skipped in the merged mesh (a few lines in the loop); broken and dead ones stay PieceKit's",
-      "default": "granted at merge, as WM1-R1 was"
+      "default": "granted at merge, as WM1-R1 was",
+      "answer": "granted by the lead in cycle 250 (M82)"
     },
     {
       "id": "WM1-R7",
       "to": "lead",
       "ask": "owners exception for 3D1-WM1-buildings on client/tests/world_tests.gd and client/tests/run.gd only if a new shader or test file must be listed (one line each)",
-      "default": "granted at merge if used; the handoff will say whether it was"
+      "default": "granted at merge if used; the handoff will say whether it was",
+      "answer": "granted by the lead in cycle 250 (M82)"
     },
     {
       "id": "WM1-R8",
       "to": "lead",
       "ask": "owners exception for 3D1-WM1-buildings on client/world/stage_town.gd (home screen): the sculpted kinds are drawn through WorldModel instead of the merged kit mesh (a few lines in the building loop)",
-      "default": "granted at merge, as WM1-R1 was"
+      "default": "granted at merge, as WM1-R1 was",
+      "answer": "granted by the lead in cycle 250 (M82)"
     }
   ],
   "answers": [],
