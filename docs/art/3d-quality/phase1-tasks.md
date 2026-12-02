@@ -129,7 +129,7 @@ The realm is the one `screen_heist` shows ([`baseline.md`](baseline.md)). Task 1
 |---|---|
 | Seat | WM1 (world models) |
 | Hours | 26 |
-| Deps | 3D1-WM1-hero-piece, 3D1-LL1-shadows, 3D1-LL1-light, and the overseer's route decision in `plan.md` section 6 |
+| Deps | To start: 3D1-WM1-hero-piece and the overseer's route decision in `plan.md` section 6 (both done; D25). To merge: 3D1-LL1-shadows and 3D1-LL1-light are on main, and the pictures and the route's conditions are rendered and checked on that main |
 | Scoring lines | 1 to 7 |
 
 **Done when:** each of the slice's other building kinds loads from a sculpted model at the look the slice shows, at both detail levels, in the realm's colours; each is named from its gray shape at play size; the vault is brought to the same conditions and becomes the largest building of the realm (`plan.md` section 12, D20: about 1.6 times its height and width at the play camera, taller and wider than any other building, its base on its own tile, the crew's lanes open, heads and markers by it at least 80% visible), and the vault scores 20 of 20 on the scoring sheet (D20, the owner's verdict of 13:21Z: lines 1 to 7 each at 2, at the play camera and at the close zoom, scored blind by the verifier; the dome's shade side clearly darker than its lit side and its tiles reading at play size); each building's bytes are reported; the models stay inside the budgets of `plan.md` section 5; the conditions of the route decision hold (`plan.md` section 6, "The decision": the shade side of each main form at least 40 gray levels darker than its lit side; detail that reads at the play camera first; the base stands off the ground in gray; one neutral bake tinted by the game); rules 1 to 7.
@@ -144,7 +144,7 @@ The realm is the one `screen_heist` shows ([`baseline.md`](baseline.md)). Task 1
 |---|---|
 | Seat | KT1 (kit) |
 | Hours | 16 |
-| Deps | 3D1-WM1-hero-piece, 3D1-LL1-shadows, 3D1-LL1-light, and the route decision |
+| Deps | To start: 3D1-WM1-hero-piece and the route decision (both done; D25). To merge: 3D1-LL1-shadows and 3D1-LL1-light are on main, and the pictures and the route's conditions are rendered and checked on that main |
 | Scoring lines | 8, 9; and 1 to 7 for each prop |
 
 **Done when:** the slice's props, trees and rocks are sculpted models; props sit in groups near buildings and none is scattered evenly; the island's edge is dressed with trees, rocks and scenery, with no bare border; the lanes the crew use stay open (a test); draw calls hold; the conditions of the route decision hold (`plan.md` section 6, "The decision": the shade side of each main form at least 40 gray levels darker than its lit side; detail that reads at the play camera first; the base stands off the ground in gray; one neutral bake tinted by the game); rules 1 to 7.

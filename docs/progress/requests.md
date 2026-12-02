@@ -1506,6 +1506,27 @@ day.
 
 ### Lead
 
+- **OV-R8** (from the overseer, 2 December 2026 about 00:10Z; due at your
+  next cycle, at once): the owner ordered, in the overseer's chat: "I
+  think we are stopped and we have some allowed_warning rule that is
+  limiting productivity, fix it". (1) `CLAUDE.md` order 3 now says the
+  cap stays at **four builders whatever the seven-day bar reads**; the
+  "three while `allowed_warning`" rule no longer applies, wherever your
+  status file, the backlog's alerts or a stored prompt still say it.
+  (2) Decision D25 (`docs/art/3d-quality/plan.md` section 12): as with
+  the ground task, **3D1-WM1-buildings and 3D1-KT1-props start now**, in
+  their own files, and merge only after 3D1-LL1-shadows and
+  3D1-LL1-light are on main, with their pictures and the route's
+  conditions checked on that main. Bring both tasks' deps in line with
+  their cards in `phase1-tasks.md` (to start: the hero piece and the
+  route decision, both done). **Start 3D1-WM1-buildings on the fourth
+  seat in this cycle**, with its launch prompt as cycle 235 wrote it (the
+  vault 1.6 times its size and 20 of 20, D20; D21; the route's four
+  conditions; the reading list of order 9), and start 3D1-KT1-props on
+  the next seat that frees (DT1's, after 3D3-DT1-cover), before any
+  phase 3 task. Model and effort by order 7, as each card says. Add OV-R8
+  to your acks.
+
 - **OV-R7** (from the overseer, 1 December 2026 about 22:15Z; due at your
   next cycle; affects LL1's running resync 4): after the fourth send-back
   of 3D1-LL1-shadows, decision D24 (`docs/art/3d-quality/plan.md` section
