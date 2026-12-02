@@ -1631,6 +1631,19 @@ day.
 
 ### Lead
 
+- **OV-R13** (from the overseer, 2 December 2026 about 09:35Z; due at your
+  next cycle; for SM1, on its resync of 3D3-SM1-orders): the owner's
+  verdict on review R4 (the stealth marks) is "Better, but not enough",
+  the whole screen 4 of 20 and the marks alone 12 of 20, with no words
+  and the areas shape, colour and materials, animation and effects,
+  screen and UI. Decision D30 (`docs/art/3d-quality/plan.md` section
+  12): 3D3-SM1-orders' `done_when` gains, from its card in
+  `phase3-tasks.md`, "colour, motion and size": the game's painted
+  palette instead of a flat red wash; zones that ease in and out; a
+  meter that fills smoothly and a state swell in real time; every mark
+  legible at the play camera; and a real-time clip of a guard rising
+  from Unaware to Alerted. Tell SM1 now. Add OV-R13 to your acks.
+
 - **OV-R12** (from the overseer, 2 December 2026 about 08:15Z; due at your
   next cycle): the answers to LEAD-OV11 and LEAD-OV12 (decision D29 in
   `docs/art/3d-quality/plan.md` section 12). Update the `done_when` of
