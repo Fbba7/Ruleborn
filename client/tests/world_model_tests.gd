@@ -33,6 +33,9 @@ func run() -> void:
 	_open_and_levels()
 	_no_lods()
 	_realm_tint()
+	_sculpted_kinds()
+	_hand_over()
+	_form_shade()
 
 
 ## The loaded model under a view's vault (or the vault itself), or null.
@@ -243,3 +246,75 @@ func _realm_tint() -> void:
 	check.call("one bake serves every realm: the Vault's wall, roof and glow take the realm's colours through its "
 			+ "tint mask (3D1-WM1-hero-piece)", ok, "%s" % [m])
 	v.free()
+
+
+## Task 5: each of the slice's other kinds loads its sculpted model at its
+## first look, at FULL and MID, within the card's budgets, tinted to the
+## realm, one soft look over a ground piece; the later looks stay the kit's.
+func _sculpted_kinds() -> void:
+	var ok := WorldModel.KINDS.size() > 0
+	var detail := []
+	for kind: String in WorldModel.KINDS:
+		ok = ok and WorldModel.sculpted(kind, 1) and WorldModel.sculpted(kind, WorldModel.LAST_LEVEL) \
+			and not WorldModel.sculpted(kind, WorldModel.LAST_LEVEL + 1)
+		for level: int in [BuildingKit.FULL, BuildingKit.MID]:
+			var budget := FULL_TRIS if level == BuildingKit.FULL else MID_TRIS
+			var b := WorldModel.building(kind, "tidehold", level)
+			tree.root.add_child(b)
+			var t := body_tris(b)
+			var bb := body_box(b)
+			var m := WorldModel.surface_material(b)
+			var want: Array = BuildingKit.look(1, RealmPalette.of("tidehold"))
+			var good := t > 0 and t <= budget and absf(bb.position.y) < 0.05 and bb.size.y > 0.5 \
+				and b.find_child("Ground", true, false) != null and not extra_passes(b) \
+				and visible_meshes(b).size() <= DRAWS and m != null \
+				and Color(m.get_shader_parameter("wall")).is_equal_approx(want[0]) \
+				and Color(m.get_shader_parameter("roof")).is_equal_approx(want[1])
+			ok = ok and good
+			detail.append("%s level %d: tris %d (<= %d), foot %.2f, height %.2f" % [kind, level, t, budget,
+				bb.position.y, bb.size.y])
+			b.free()
+	check.call("the slice's sculpted kinds load at FULL and MID within the card's triangles, in the realm's "
+			+ "colours over a ground piece, and their later looks stay the kit's (3D1-WM1-buildings)", ok,
+			", ".join(detail))
+
+
+## The kit hands a sculpted kind over to the view when its layer asks, and
+## assembles everything else as before.
+func _hand_over() -> void:
+	var layer := Geo.new()
+	WorldModel.ask(layer)
+	var kind: String = WorldModel.KINDS.keys()[0]
+	var colours := RealmPalette.of("heart")
+	var taken := WorldModel.take(layer, kind, Vector3(3, 0, 5), 2, 1, colours, PI / 2)
+	var later := WorldModel.take(layer, kind, Vector3(1, 0, 1), 2, WorldModel.LAST_LEVEL + 1, colours, 0.0)
+	var other := WorldModel.take(layer, "library", Vector3(1, 0, 1), 2, 1, colours, 0.0)
+	var plain := Geo.new()
+	var unasked := WorldModel.take(plain, kind, Vector3(1, 0, 1), 2, 1, colours, 0.0)
+	var placed := WorldModel.placed(layer)
+	var ok := taken and not later and not other and not unasked and placed.size() == 1 \
+		and placed[0].transform.origin.is_equal_approx(Vector3(3, 0, 5)) \
+		and str(placed[0].get_meta("kind")) == kind
+	check.call("a layer that asks gets the sculpted kinds handed over, placed and turned as the kit would; "
+			+ "other kinds, later looks and layers that did not ask stay the kit's (3D1-WM1-buildings)", ok,
+			"taken %s later %s other %s unasked %s placed %d" % [taken, later, other, unasked, placed.size()])
+	for b: MeshInstance3D in placed:
+		b.free()
+
+
+## The route's first condition: a main form's side turned from the sun reads
+## clearly darker than its lit side, so the sky's fill (which lights every
+## side alike) is partly taken back there, as the toon light does for the
+## kit (the look's global `look_fill`).
+func _form_shade() -> void:
+	var shader: Shader = WorldModel.SHADER
+	var found := -1.0
+	for u: Dictionary in shader.get_shader_uniform_list():
+		if str(u["name"]) == "form_shade":
+			found = float(RenderingServer.shader_get_parameter_default(shader.get_rid(), "form_shade"))
+	var code := shader.code
+	var ok := found >= 0.5 and code.contains("global uniform vec3 look_fill") \
+		and code.contains("DIFFUSE_LIGHT -=")
+	check.call("the sculpted buildings take part of the sky fill back on sides turned from the sun "
+			+ "(form_shade %.2f), so a main form's shade side reads darker than its lit side "
+			% found + "(3D1-WM1-buildings, the route's first condition)", ok, "form_shade %.2f" % found)

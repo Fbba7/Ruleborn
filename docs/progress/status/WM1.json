@@ -9,12 +9,12 @@
   "task_state": "in_progress",
   "claimed_at": "2026-12-02T00:25:00Z",
   "lease_until": "2026-12-02T04:40:00Z",
-  "updated_at": "2026-12-02T01:19:50Z",
-  "expected_next_update_by": "2026-12-02T02:04:50Z",
+  "updated_at": "2026-12-02T01:40:56Z",
+  "expected_next_update_by": "2026-12-02T02:25:56Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": null,
-    "next_step": "main merged (3D1-LL1-shadows, b4cdf494); hearth round 2 in audit/buildings/round2 (shade split about 18 gray levels, base met); round 3 adds a sky-fill take-back on sun-turned faces in world_model.gdshader to reach 40 levels, then star_well"
+    "next_step": "hearth rounds 1-3 in audit/buildings (round 3: form shade take-back in world_model.gdshader, shade split 41 gray levels, all four route conditions met, about 17/20); next star_well (tools/art/world/star_well.mjs), then garden, storehouse, guardian_post"
   },
   "precheck": null,
   "gate_request": null,

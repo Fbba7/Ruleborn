@@ -30,6 +30,16 @@ uniform vec4 shadow_tint : source_color = vec4(0.66, 0.6, 0.9, 1.0);
 uniform vec4 lit_tint : source_color = vec4(1.0, 0.96, 0.88, 1.0);
 uniform vec4 rim_colour : source_color = vec4(1.0, 0.86, 0.96, 1.0);
 uniform float rim_strength : hint_range(0.0, 1.0) = 0.22;
+// How much of the sky's fill a side turned from the sun gives back (task 5,
+// the route's first condition). The fill lights every side alike and
+// outweighs the sun, so without this a wall in the sun's shade read barely
+// darker than its lit neighbour (about 18 gray levels on the hearth). As the
+// toon light does for the kit, part of the fill is taken back there, toward
+// violet, so a main form's shade side reads clearly darker.
+uniform float form_shade : hint_range(0.0, 1.0) = 0.8;
+// The sky's fill on an upward face, linear and times its energy (WorldLook
+// hands it out with the realm and the hour).
+global uniform vec3 look_fill;
 
 vec3 retint(vec3 c, vec3 to, vec3 from, float w) {
 	return c * mix(vec3(1.0), to / max(from, vec3(0.02)), w);
@@ -56,9 +66,19 @@ void light() {
 	// so the sun lifts the lit side warm and leaves the shade a clear violet
 	// step lower, colour kept.
 	float w = smoothstep(-0.25, 0.8, ndl);
-	float lit = mix(0.42, 1.12, w * mix(0.6, 1.0, shade));
+	float lit = mix(0.28, 1.12, w * mix(0.6, 1.0, shade));
 	vec3 tint = mix(shadow_tint.rgb, lit_tint.rgb, clamp(lit, 0.0, 1.0));
 	DIFFUSE_LIGHT += LIGHT_COLOR / PI * lit * tint;
+	if (LIGHT_IS_DIRECTIONAL) {
+		// Turned from the sun: the fill is partly taken back, its blue kept
+		// most, so the shade side cools toward violet rather than going gray.
+		float away = 1.0 - smoothstep(-0.1, 0.5, ndl);
+		// A dim moon on a dim fill: half as much, so night's shade side stays
+		// violet, not black.
+		float strength = max(LIGHT_COLOR.r, max(LIGHT_COLOR.g, LIGHT_COLOR.b)) / PI;
+		float dim = 1.0 - smoothstep(0.17, 0.23, strength);
+		DIFFUSE_LIGHT -= look_fill * form_shade * away * mix(1.0, 0.5, dim) * (vec3(1.0) - shadow_tint.rgb * 0.45);
+	}
 	float rim = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0) * step(0.0, ndl) * shade;
 	SPECULAR_LIGHT += LIGHT_COLOR / PI * rim_colour.rgb * rim * rim_strength;
 }
