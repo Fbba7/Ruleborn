@@ -3,38 +3,35 @@
   "role": "stealth markers",
   "branch": "claude/3d-stealth-markers",
   "model": "Opus 5.5, effort medium",
-  "agent_state": "waiting",
-  "task_id": "3D3-SM1-stealth",
-  "task_state": "ready",
-  "claimed_at": "2026-12-02T01:10:00Z",
-  "lease_until": "2026-12-02T04:10:00Z",
-  "updated_at": "2026-12-02T01:42Z",
-  "expected_next_update_by": null,
+  "agent_state": "active",
+  "task_id": "3D3-SM1-orders",
+  "task_state": "claimed",
+  "claimed_at": "2026-12-02T04:25:00Z",
+  "lease_until": "2026-12-02T07:25:00Z",
+  "updated_at": "2026-12-02T04:25Z",
+  "expected_next_update_by": "2026-12-02T05:10Z",
   "long_run": null,
   "progress_marker": {
-    "last_green_sha": "ccce013cae483593c873c1d6983f3338244ab70b",
-    "next_step": "Ready: the verifier reviews and the lead merges, with SM1-R1's hook lines and the two client/world .uid files as exceptions."
+    "last_green_sha": null,
+    "next_step": "Read the preview code paths (world_view input, overlay_route), then build stealth_preview.gd: route(), foresee(), noise() on target-tile change; soft painted marks; bring stealth zones to the same finish."
   },
-  "precheck": {
-    "sha": "ccce013cae483593c873c1d6983f3338244ab70b",
-    "state": "PASS",
-    "exit": 0,
-    "finished_at": "2026-12-02T01:38:57Z",
-    "summary": "All checks passed."
-  },
+  "precheck": null,
   "gate_request": null,
-  "ready_sha": "ccce013cae483593c873c1d6983f3338244ab70b",
+  "ready_sha": null,
   "stop_at": "2026-12-08T21:00:00Z",
   "acks": [
     "M77",
-    "M78"
+    "M78",
+    "M84",
+    "OV-R10"
   ],
   "requests": [
     {
       "id": "SM1-R1",
       "to": "lead",
       "what": "Hook lines outside SM1's files, applied on claude/3d-stealth-markers so the checks run: client/world/world_view.gd line 182 `anchors = StealthAnchors.new(self)` (was FxAnchors.new), line 691 `StealthZones.sight(self)` (was FxGround.sight); client/tests/run.gd line 618 `await StealthTests.new(self, check).run()` (StealthTests runs ScreenClearTests first, as run.gd is at gdlint's 1000 lines). overlay_hud.gd is not touched. The .uid files of SM1's new files are committed with them: client/world/stealth_anchors.gd.uid, client/world/stealth_zones.gd.uid, client/tests/stealth_tests.gd.uid, client/tests/stealth_shots_tests.gd.uid.",
-      "default": "The lead applies these three lines at the merge as exceptions."
+      "default": "The lead applies these three lines at the merge as exceptions.",
+      "answered": "granted at the merge of 3D3-SM1-stealth (9cbd538a)"
     },
     {
       "id": "SM1-R2",
@@ -53,11 +50,8 @@
   ],
   "answers": [],
   "files": [
-    "client/world/stealth_zones.gd",
-    "client/world/stealth_anchors.gd",
-    "client/tests/stealth_tests.gd",
-    "client/tests/stealth_shots_tests.gd",
-    "and their .uid files",
-    "tools/ui_bake/budgets.json (exception: one screens.data_files line, M78)"
+    "client/world/stealth_*.gd (3D3-SM1-orders: new files listed here as they are made)",
+    "client/tests/stealth*_tests.gd",
+    "docs/art/3d-quality/audit/3D3-SM1-orders/**"
   ]
 }
