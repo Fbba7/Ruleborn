@@ -195,7 +195,7 @@
             "vault_mask.png",
             "vault_paint.jpg"
           ],
-          "bytes": 319117
+          "bytes": 317690
         },
         "mid": {
           "size": 256,
@@ -208,11 +208,11 @@
             "vault_mid_mask.png",
             "vault_mid_paint.jpg"
           ],
-          "bytes": 116008
+          "bytes": 115557
         }
       },
       "source": "tools/art/world/vault.mjs",
-      "source_sha1": "a9da77801598247015f2aa06444ff673b053386a"
+      "source_sha1": "b5aa212e31d6c77a2be4882a90247909e9b412d2"
     },
     "ward_lantern_glare": {
       "levels": {

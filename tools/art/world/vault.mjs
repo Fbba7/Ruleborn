@@ -491,7 +491,8 @@ const PAL = {
   [BRASS]: [hex('#FFE59A'), hex('#E0A63E'), hex('#8E4F22')],
   [GOLD]: [hex('#FFF6BE'), hex('#FFC531'), hex('#B4621A')],
   [IRON]: [hex('#9E95C0'), hex('#5A5070'), hex('#2C2440')],
-  [ROOF]: [hex('#C9509E'), hex('#8E2A72'), hex('#420C3C')],
+  // A deep plum, quieter than the gem, so the star is the one accent.
+  [ROOF]: [hex('#A84E8E'), hex('#6A2660'), hex('#2C0A30')],
   [GEM]: [hex('#FFE0F6'), hex('#FF5ECB'), hex('#9A1880')],
   [FIRE]: [hex('#FFF7C0'), hex('#FFB23A'), hex('#FF5A1E')],
   [DARK]: [hex('#5A4A6E'), hex('#3A2E4C'), hex('#1E1628')],
@@ -509,7 +510,7 @@ if (typeof process !== 'undefined' && process.env.WORLD_REALM === 'tidehold') Ob
 
 // How much each material glows. Glows under one half take the realm's
 // accent in the game (the gems); fires above it keep their own colour.
-export const EMIT = { [FIRE]: 1.0, [COALS]: 0.8, [GEM]: 0.4, [COINS]: 0.12 };
+export const EMIT = { [FIRE]: 1.0, [COALS]: 0.8, [GEM]: 0.48, [COINS]: 0.12 };
 
 const SHADE = hex('#5C4A9C'); // the violet of the toon ramp's shadow
 // The baked key light comes from where the game's sun stands at noon
@@ -598,9 +599,10 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx, ox = x, oy = y, oz = z) {
       // middle, sun-bleached, than at its worn edges.
       if (m === STONE) {
         const b = drumBlock(dx, dy, dz);
-        base = lerp3(base, b.id > 0.5 ? pal[0] : pal[2], Math.abs(b.id - 0.5) * 0.45);
-        base = lerp3(base, pal[0], smoothstep(0.02, 0.06, b.e) * 0.18);
-        const joint = 1 - smoothstep(0.004, 0.016, b.e);
+        // Bold enough to read at the play camera, where the drum is small.
+        base = lerp3(base, b.id > 0.5 ? pal[0] : pal[2], Math.abs(b.id - 0.5) * 0.8);
+        base = lerp3(base, pal[0], smoothstep(0.02, 0.06, b.e) * 0.3);
+        const joint = 1 - smoothstep(0.007, 0.022, b.e);
         base = lerp3(base, [pal[2][0] * 0.62, pal[2][1] * 0.55, pal[2][2] * 0.6], joint * 0.8);
         // The drum's foot sits in its own shadow where it meets the plinth.
         base = lerp3(base, pal[2], (1 - smoothstep(0.24, 0.36, dy)) * 0.5);
