@@ -5,6 +5,20 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 247**, 1 December 2026, from about 23:40Z (session
+  `session_01SNkKxo1KjKSBhvPkrZNBom`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 246: LL1
+  merged main into resync 4 of 3D1-LL1-shadows (e28188e3; round 10 holds
+  point 3, heist_dusk g0 Q3 0.2972 against main 0.2944; the blind slice
+  review won all five pictures) and runs the full checks on it,
+  `ready_sha` null. DT1 finished 3D3-DT1-cover's code and its own review's
+  five fixes (3bdd8f13) and runs the pre-check, `ready_sha` null; its
+  DT1-R4 (the card cites data-spec section 6 for `cover()`, which is in
+  section 5) is passed to the overseer as LEAD-OV7. GR1 and SM1 stay idle,
+  waiting. **Verify / merge:** nothing ready. **Sessions:** none started;
+  three builders (LL1, GR1, DT1), the cap while the seven-day bar reads
+  `allowed_warning`.
+
 - **Cycle 246**, 1 December 2026, from about 23:14Z (session
   `session_01SNkKxqnwfpHHzPHsgXRMgf`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). The changes since cycle 245: LL1

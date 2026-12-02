@@ -2,7 +2,7 @@
   "_comment": "The live backlog (docs/guides/agent-protocol.md, 'The task format'); the lead writes it on main. Since 25 November 2026 the product tasks are the 3D quality wave (docs/art/3d-quality/plan.md, section 6 'Phases' and section 7 'Tracks'), started by the owner (CLAUDE.md order 1). Models and efforts follow CLAUDE.md order 7: each task names its model and effort; every task is reviewed by a verifier on Opus 5.5 at effort high before it merges. Tasks of the UI wave are kept below as history. Owner tasks (assigned_to 'owner') are never claimed by an agent.",
   "wave": "3D quality wave",
   "phase": 1,
-  "updated_at": "2026-12-02T01:45:00Z",
+  "updated_at": "2026-12-02T02:30:00Z",
   "updated_by": "lead (cycle 250)",
   "stop_at": "2026-12-08T21:00:00Z",
   "lease_hours": 3,
@@ -1002,48 +1002,6 @@
       "updated_by": "lead"
     },
     {
-      "id": "3D3-DT1-sight",
-      "title": "Sight data: zones(), cover() and heard, from the frozen data spec",
-      "phase": 3,
-      "role": "DT1",
-      "model": "Opus 5.5",
-      "effort": "high",
-      "assigned_to": "DT1",
-      "files": [
-        "sim/src/lib.rs",
-        "sim/src/guard.rs",
-        "sim/src/tests.rs",
-        "client/ext/src/lib.rs",
-        "client/ext/src/tests.rs",
-        "docs/art/3d-quality/data-spec.md"
-      ],
-      "deps": [
-        "3D1-SC1-screen"
-      ],
-      "done_when": [
-        "zones(index), cover() and the heard key of guards() exist as data-spec.md sections 5 and 6 describe them; the zone tests are one private helper that noticed() and sight_zones both call; a sim test shows that the tiles with a zone and bit 2 clear equal seen_tiles; the golden replay tests pass unchanged; the extension's byte-for-byte test also reads zones() and cover() every tick and still passes; zones() is timed on the pilot realm's largest island in the client's build, and the figure is added to the spec's section 8; bash tools/run_checks.sh passes",
-        "Rules 1 to 6 of docs/art/3d-quality/phase3-tasks.md (read data-spec.md whole, plan.md sections 4.2 and 9, then the card; the data spec is frozen; the simulation's results do not change; the slice's gains Q1, Q4, Q6 are kept; before and after pictures of marker tasks in docs/art/3d-quality/audit/<task>/; the Superpowers skills and the verifier of orders 7 and 8)",
-        "Opens not before 3D1-SC1-screen has merged, and only on a seat no phase 1 art task is waiting for (phase3-tasks.md, 'When these tasks may start')",
-        "Done-when from the overseer's card in docs/art/3d-quality/phase3-tasks.md (seeded in cycle 231); where this list and the card differ, the card wins"
-      ],
-      "gate_items": [],
-      "attempts": 0,
-      "estimate_h": 7,
-      "tier": 2,
-      "critical": false,
-      "state": "merged",
-      "claim": null,
-      "prior_branch": null,
-      "prior_sha": null,
-      "ready_sha": "015fac3c",
-      "merged_sha": "a2aff30a",
-      "exceptions": [
-        "sim/systems.json"
-      ],
-      "updated_at": "2026-12-01T18:25:00Z",
-      "updated_by": "lead"
-    },
-    {
       "id": "3D3-DT1-orders",
       "title": "Order previews: noise(), route() and foresee(), from the frozen data spec",
       "phase": 3,
@@ -1086,48 +1044,6 @@
       "updated_by": "lead (cycle 240)"
     },
     {
-      "id": "3D3-DT1-cover",
-      "title": "Cover bit 4, 'hides now': the cover check noticed() makes, moved into one pub helper (D23)",
-      "phase": 3,
-      "role": "DT1",
-      "model": "Opus 5.5",
-      "effort": "high",
-      "assigned_to": "DT1",
-      "files": [
-        "sim/src/lib.rs",
-        "sim/src/guard.rs",
-        "sim/src/tests.rs",
-        "client/ext/src/lib.rs",
-        "client/ext/src/tests.rs",
-        "docs/art/3d-quality/data-spec.md"
-      ],
-      "deps": [
-        "3D3-DT1-orders"
-      ],
-      "done_when": [
-        "`cover()` sets bit 4, \"hides now\", as [`data-spec.md`](data-spec.md) section 6 describes it: the cover check `noticed()` makes, the bush's crew count included, is moved into one pub helper that `noticed()` and `cover_tiles` both call (a move, not a new rule); a sim test shows that, on every tick of a heist with crew in tall grass and in bushes (one and two crew members in a bush), the tiles with bit 4 set are exactly the tiles where `noticed()` treats a still crew member as hidden; bits 0 to 3 are unchanged (a test); the golden replay tests and the extension's byte-for-byte test pass unchanged; `bash tools/run_checks.sh` passes.",
-        "Rules 1 to 6 of docs/art/3d-quality/phase3-tasks.md (read data-spec.md whole, plan.md sections 4.2 and 9, then the card; the data spec is frozen; the simulation's results do not change; the slice's gains Q1, Q4, Q6 are kept; before and after pictures of marker tasks in docs/art/3d-quality/audit/<task>/; the Superpowers skills and the verifier of orders 7 and 8)",
-        "Opens not before 3D1-SC1-screen has merged, and only on a seat no phase 1 art task is waiting for (phase3-tasks.md, 'When these tasks may start')",
-        "Seeded in cycle 244 from the overseer's card in docs/art/3d-quality/phase3-tasks.md (OV-R6, D23); DT1's seat, Opus 5.5 at effort high (it changes sim/ and spans sim/ and client/); where this list and the card differ, the card wins"
-      ],
-      "gate_items": [],
-      "attempts": 0,
-      "estimate_h": 2,
-      "tier": 2,
-      "critical": false,
-      "state": "merged",
-      "claim": null,
-      "prior_branch": null,
-      "prior_sha": null,
-      "ready_sha": null,
-      "merged_sha": "b4cdf494",
-      "exceptions": [
-        "sim/systems.json"
-      ],
-      "updated_at": "2026-12-02T01:01:00Z",
-      "updated_by": "lead (cycle 248)"
-    },
-    {
       "id": "3D3-SM1-stealth",
       "title": "Stealth markers (Q7): three zones, hiding places, the suspicion meter, six state icons, heard",
       "phase": 3,
@@ -1159,17 +1075,21 @@
       "estimate_h": 11,
       "tier": 2,
       "critical": false,
-      "state": "open",
+      "state": "merged",
       "claim": null,
       "prior_branch": null,
       "prior_sha": null,
-      "ready_sha": null,
-      "merged_sha": null,
+      "ready_sha": "ccce013c",
+      "merged_sha": "9cbd538a",
       "exceptions": [
-        "tools/ui_bake/budgets.json"
+        "tools/ui_bake/budgets.json",
+        "client/tests/run.gd",
+        "client/world/world_view.gd",
+        "client/world/stealth_anchors.gd.uid",
+        "client/world/stealth_zones.gd.uid"
       ],
-      "updated_at": "2026-12-01T23:20:00Z",
-      "updated_by": "lead (cycle 246)"
+      "updated_at": "2026-12-02T02:30:00Z",
+      "updated_by": "lead (cycle 250)"
     },
     {
       "id": "3D3-SM1-orders",
@@ -1905,6 +1825,14 @@
       "text": "From the lead, cycle 250: KT1-R1 granted: client/tests/world_model_tests.gd is in 3D1-KT1-props' exceptions for one line hooking KitPropsTests.new(check).run() (3D1-GR1-ground also holds a line there; merge main first and keep both). KT1-R2: your default stands, a small inked footing stays in the hero layer on TREE and BOULDER tiles so KitTests passes unchanged; KitTests is not loosened. Ack this in your status file.",
       "sent_at": "2026-12-02T01:45:00Z",
       "ack_by": "2026-12-02T04:45:00Z",
+      "acked_at": null
+    },
+    {
+      "id": "M84",
+      "to": "SM1",
+      "text": "From the lead, cycle 250: 3D3-SM1-stealth is merged at 9cbd538a (full checks passed on d8e88bed; verifier: MERGE, no must-fix, blind call clear). Your exceptions run.gd, world_view.gd and the two client/world .uid files were granted at the merge. 3D3-SM1-orders does not start yet: the overseer looks at the stealth pictures first (phase3-tasks.md), and a phase 1 art task (3D1-GR1-ground) comes first for a seat. The verifier's non-blocking notes for your next touch: re-render the proof set after the cover() bit 4 switch; add a short real-time clip of one state change; give the hide mark a shape distinct from the heard ripples; strengthen the closed-eye vs open-eye pair in gray; three blank lines near stealth_shots_tests.gd:121. Set agent_state stopped, write 'Stopped here' in your handoff, and end your turn. Ack this in your status file.",
+      "sent_at": "2026-12-02T02:30:00Z",
+      "ack_by": "2026-12-02T05:30:00Z",
       "acked_at": null
     }
   ],
