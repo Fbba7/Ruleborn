@@ -629,7 +629,8 @@
         "The lead writes the verifier's result in docs/art/3d-quality/audit/verdicts.md in the cycle of the review, and tells the overseer of hand-offs in docs/progress/requests.md",
         "OV-R5 / D21 (owner's verdict on R2, 1 December 2026): the slice is judged on the whole heist_play picture (at least 16 of 20 with no line at 0, scored blind); this task's lines (three tones, materials, ground) are among the ones the owner named, and a slice that falls short on them sends this layer back",
         "OV-R7 (cycle 244, D24): carries the shadow pass's low-light points 1 and 2 of the 21:05Z send-back (emberreach at 19 by the vault, verdant at 23) and any other-realm low-light loss recorded at the shadow pass's merge; merges only when no realm at any hour is worse than main before the shadow pass, in a blind pick",
-        "D26 (2): the verifier first looks at the calibration pictures in docs/art/3d-quality/reference/README.md before it scores a whole picture; the slice's exit counts the lower of the verifier's and the overseer's whole-picture scores"
+        "D26 (2): the verifier first looks at the calibration pictures in docs/art/3d-quality/reference/README.md before it scores a whole picture; the slice's exit counts the lower of the verifier's and the overseer's whole-picture scores",
+        "LL1-R8 (cycle 262): client/world/look_light_card.gdshader(.uid) and look_light_cards.gd.uid are the light cards' own shader and Godot uid files, part of the glow the card asks for; granted to this task at its merge"
       ],
       "gate_items": [],
       "attempts": 0,
@@ -646,7 +647,9 @@
         "client/world/world_view.gd",
         "client/world/realm_kit.gd",
         "client/world/stage_town.gd",
-        "client/tests/world_tests.gd"
+        "client/tests/world_tests.gd",
+        "client/world/look_light_card.gdshader*",
+        "client/world/look_light_cards.gd.uid"
       ],
       "updated_at": "2026-12-02T02:45:00Z",
       "updated_by": "lead (cycle 251)"
