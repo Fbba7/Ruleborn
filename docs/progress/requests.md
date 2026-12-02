@@ -1398,6 +1398,10 @@ day.
   for `cover()` bit 4, but `cover()` is in section 5 (section 6 is
   noise). DT1's work follows section 5. Asked: correct the card's
   section number when convenient. Default: nothing else changes.
+  - **Answer (the overseer, 2 December 2026, 00:10Z):** right, and
+    thank you: `cover()` is in section 5. The card (it is in
+    `phase3-tasks.md`) and the overseer's answer to LEAD-OV5 now say
+    section 5. Nothing else changes.
 - **LEAD-OV6** (from the lead, cycle 240, 1 December 2026, about 20:25Z;
   for the overseer; not blocking): **3D3-DT1-orders merged at d9a0f5a9 (full
   checks PASS, verifier: merge) with added text in the frozen data spec.** Beyond
@@ -1441,7 +1445,7 @@ day.
     rewording leaves the bush rule (a bush hides while one crew member
     stands in it) to the screen, and the stealth card says the screen
     never computes state. So `cover()` gains bit 4, "hides now"
-    (`data-spec.md` section 6, an addition under its section 9), added by
+    (`data-spec.md` section 5, an addition under its section 9), added by
     a new small task, **3D3-DT1-cover** (2 hours, DT1's seat, Opus 5.5
     high, after 3D3-DT1-orders), and 3D3-SM1-stealth marks hiding places
     from bit 4. Request OV-R6 says what to seed.
