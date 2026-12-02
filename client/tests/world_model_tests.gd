@@ -38,6 +38,7 @@ func run() -> void:
 	_form_shade()
 	_shadow_turns_not()
 	_pieces()
+	await _heist_pieces()
 
 
 ## The loaded model under a view's vault (or the vault itself), or null.
@@ -372,3 +373,44 @@ func _pieces() -> void:
 			+ "their sculpted models at FULL and MID within the card's triangles, at the game's size, "
 			+ "their glow and motion set; the game's ward kinds find them (3D1-WM1-buildings)", ok,
 			", ".join(detail))
+
+
+## In the heist, each live ward and standing pylon of a kind with a sculpted
+## model is drawn as that model, standing at its tile at the view's detail and
+## glowing in its ward's or school's colour; the rest stay the kit's merged
+## mesh, and a ward that goes down drops its model.
+func _heist_pieces() -> void:
+	var replay := RulebornReplay.new()
+	replay.start("7", 4500, 3, WorldTests.island())
+	var view := WorldView.new()
+	view.size = Vector2(540, 1170)
+	tree.root.add_child(view)
+	view.show_replay(replay)
+	await tree.process_frame
+	var want := {}
+	for p: Dictionary in replay.pylons():
+		var n := WorldModel.pylon_model(str(p.get("school", "matter")))
+		if p["standing"] and n != "":
+			want[view.world_at(p["at"])] = [n, Palette.SCHOOL.get(str(p.get("school", "")), Color.WHITE)]
+	for w: Dictionary in replay.wards():
+		var n := WorldModel.ward_model(str(w["kind"]))
+		if w["live"] and n != "":
+			want[view.world_at(w["at"])] = [n, Palette.WARD.get(str(w["kind"]), Color.WHITE)]
+	var got := {}
+	if view._pieces != null:
+		for c: Node in view._pieces.get_children():
+			var b := c as MeshInstance3D
+			if b == null or str(b.get_meta("kind", "")) == "":
+				continue
+			var m := b.material_override as ShaderMaterial
+			got[b.position] = [str(b.get_meta("kind")), Color(m.get_shader_parameter("glow_colour")) if m != null else Color.BLACK,
+				int(b.get_meta("detail", -1))]
+	var ok := want.size() > 0 and got.size() == want.size()
+	for at: Vector3 in want:
+		ok = ok and got.has(at) and got[at][0] == want[at][0] and Color(got[at][1]).is_equal_approx(want[at][1]) \
+			and got[at][2] == view.kit_detail
+	check.call("the heist draws each live ward and standing pylon of a sculpted kind as its model, at its tile, "
+			+ "at the view's detail, in its colour (3D1-WM1-buildings, WM1-R6)", ok,
+			"want %s got %s" % [want, got])
+	view.queue_free()
+	await tree.process_frame

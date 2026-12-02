@@ -13,6 +13,32 @@
 
 ## Handoff
 
+### 3D1-WM1-buildings (task 5): work in progress
+
+- Built so far: the storehouse, garden, star well, guardian post, life pylon, static coil ward and lantern glare ward, each with three or more rounds under `docs/art/3d-quality/audit/buildings/`.
+- In the game: WM1-R5 (world_view.gd, heist statics) and WM1-R6 (fx_ground.gd `pieces()`: live wards and standing pylons of the sculpted kinds stand as their models; broken and dead ones stay the kit's) are on the branch, each with a test in `client/tests/world_model_tests.gd`.
+- WM1-R8 (home screen) is held off the branch, pending WM1-R9. Its test passes, but it turns LL1's `_follow` check in `client/tests/look_light_shadows_tests.gd` red, because that file's `_footprint` measures only `StageTown.houses`. The patches do follow the model: one is laid at each building's mid, moves with it and goes with it. The two changes, to apply together once WM1-R9 is granted:
+
+```gdscript
+# client/world/stage_town.gd, build(): after `var fine := Geo.new()`
+	for c: Node in get_children():
+		if c.has_meta("model"):
+			c.queue_free()
+	WorldModel.ask(g)
+# ... and after `trim.mesh = fine.mesh()`
+	for m: MeshInstance3D in WorldModel.placed(g, BuildingKit.MID):
+		WorldModel.by_hour(m, view.look.hour)
+		add_child(m)
+
+# client/tests/look_light_shadows_tests.gd, _footprint(): before the return
+	for c: Node in town.get_children():
+		if c.has_meta("model") and not c.is_queued_for_deletion():
+			box = box.merge((c as MeshInstance3D).global_transform * (c as MeshInstance3D).get_aabb())
+```
+
+  Its test, `_home_town` (a StageView and StageTown with a level 2 hearth: one model, kind hearth, at MID, at the building's mid; one after a rebuild; none after building without it), goes back into `world_model_tests.gd` with it.
+- Known gap (outside the granted hooks): `WorldView.set_sky_hour` calls only `RealmKit.by_hour(statics)`, so the sculpted models keep the hour they were built at when the hour changes later.
+
 ### 3D1-WM1-hero-piece (task H)
 
 **What is built.**

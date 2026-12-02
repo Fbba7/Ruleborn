@@ -205,11 +205,29 @@ static func pieces(view: WorldView) -> void:
 	view._piece_key = key
 	var st := SurfaceTool.new()
 	var any := false
+	# Standing pylons and live wards of the slice's sculpted kinds are
+	# WorldModel's (3D quality plan, task 5); broken and dead ones stay the kit's.
+	for c in view._pieces.get_children():
+		c.queue_free()
+	var sculpted := func(model: String, colour: Color, at: Variant) -> bool:
+		if model == "":
+			return false
+		var b := WorldModel.piece(model, colour, view.kit_detail)
+		b.position = view.world_at(at)
+		WorldModel.by_hour(b, view.look.hour)
+		view._pieces.add_child(b)
+		return true
 	for p: Dictionary in pylons:
-		var mesh := PieceKit.pylon(str(p.get("school", "matter"))) if p["standing"] else PieceKit.broken_pylon()
+		var school := str(p.get("school", "matter"))
+		if p["standing"] and sculpted.call(WorldModel.pylon_model(school), Palette.SCHOOL.get(school, Color.WHITE), p["at"]):
+			continue
+		var mesh := PieceKit.pylon(school) if p["standing"] else PieceKit.broken_pylon()
 		any = _append(st, mesh, view.world_at(p["at"])) or any
 	for w: Dictionary in wards:
-		var mesh := PieceKit.ward(str(w["kind"]), int(w.get("level", 1))) if w["live"] else PieceKit.dead_ward()
+		var kind := str(w["kind"])
+		if w["live"] and sculpted.call(WorldModel.ward_model(kind), Palette.WARD.get(kind.to_pascal_case(), Color.WHITE), w["at"]):
+			continue
+		var mesh := PieceKit.ward(kind, int(w.get("level", 1))) if w["live"] else PieceKit.dead_ward()
 		any = _append(st, mesh, view.world_at(w["at"])) or any
 	view._pieces.mesh = st.commit() if any else null
 
