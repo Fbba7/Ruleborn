@@ -8,13 +8,13 @@
   "task_id": "3D1-WM1-buildings",
   "task_state": "in_progress",
   "claimed_at": "2026-12-02T00:25:00Z",
-  "lease_until": "2026-12-02T04:05:00Z",
-  "updated_at": "2026-12-02T01:05:00Z",
-  "expected_next_update_by": "2026-12-02T01:50:00Z",
+  "lease_until": "2026-12-02T04:40:00Z",
+  "updated_at": "2026-12-02T00:40:00Z",
+  "expected_next_update_by": "2026-12-02T01:25:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": null,
-    "next_step": "before pictures rendering from 9b0ffd21; then failing tests for the generalised exporter and WorldModel.building(kind, realm, detail)"
+    "next_step": "before pictures done (docs/art/3d-quality/audit/buildings/before/, from 9b0ffd21); now failing tests for the generalised exporter and WorldModel.building(kind, realm, detail)"
   },
   "precheck": null,
   "gate_request": null,
