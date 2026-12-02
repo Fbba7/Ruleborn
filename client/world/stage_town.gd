@@ -38,7 +38,7 @@ func _init(on: StageView) -> void:
 	houses = MeshInstance3D.new()
 	# The kit's own toon: it reads each part's foot and motion from the
 	# kit's vertex data (kit_toon.gdshader), which the plain toon does not.
-	houses.material_override = RealmKit.material("toon")
+	houses.material_override = RealmKit.material("toon", true)
 	add_child(houses)
 	trim = MeshInstance3D.new()
 	trim.material_override = RealmKit.material("toon")

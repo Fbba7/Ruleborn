@@ -109,13 +109,12 @@ static func meshes(view: WorldView) -> Array:
 func _materials(view: WorldView) -> void:
 	var sky_shader := load("res://world/sky.gdshader")
 	var sculpted := load("res://world/world_model.gdshader")
-	var kit_toon := load("res://world/kit_toon.gdshader")
 	var kit := [load("res://world/toon.gdshader"), load("res://world/toon_clear.gdshader"),
 		load("res://world/water.gdshader"), load("res://world/look_ground.gdshader"),
 		load("res://world/look_fall.gdshader"), load("res://world/look_mist.gdshader"),
 		load("res://world/look_cloud.gdshader"), load("res://world/look_glow.gdshader"),
 		load("res://world/look_bird.gdshader"), load("res://world/look_streak.gdshader"), sky_shader,
-		kit_toon, load("res://world/kit_clear.gdshader"),
+		load("res://world/kit_toon.gdshader"), load("res://world/kit_clear.gdshader"),
 		load("res://world/kit_ground.gdshader"), load("res://world/creature.gdshader"),
 		load("res://world/creature_glass.gdshader"), load("res://world/creature_fur.gdshader"),
 		load("res://world/creature_blob.gdshader"),
@@ -132,9 +131,8 @@ func _materials(view: WorldView) -> void:
 			m = mi.get_surface_override_material(0) as ShaderMaterial
 		if m == null or not (m.shader in kit):
 			stray.append(mi.name)
-		elif m.shader == sculpted or m.shader == kit_toon:
-			# A sculpted hero feature is drawn soft and never inked (D16), and
-			# so are the kit's buildings, props and ground (3D1-LL1-light).
+		elif m.shader == sculpted:
+			# A sculpted hero feature is drawn soft and never inked (D16).
 			outlined += 1
 			if m.next_pass != null:
 				stray.append(mi.name)
@@ -145,9 +143,9 @@ func _materials(view: WorldView) -> void:
 					and float(o.get_shader_parameter("width_px")) != 1.5:
 				stray.append(mi.name)
 	var sky := view.look.sky_material.shader == sky_shader
-	check.call("every model in the world carries the toon kit's material, the figures its 1.5-pixel ink "
-			+ "outline (a sculpted hero feature its soft look, no ink: D16; the kit's buildings, props and "
-			+ "ground soft, no ink: 3D1-LL1-light), under §21.2's sky (21.3, 21.2, TD.8)",
+	check.call("every model in the world carries the toon kit's material, the figures and hero features its "
+			+ "1.5-pixel ink outline (a sculpted hero feature its soft look, no ink: D16), under §21.2's sky "
+			+ "(21.3, 21.2, TD.8)",
 		stray.is_empty() and outlined >= 8 and sky, "%s %d %s" % [stray, outlined, sky])
 
 

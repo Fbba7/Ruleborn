@@ -174,9 +174,10 @@ func _undersides() -> void:
 		"under %s, foot %.2f m, foot shade %.2f" % [under, tall, deep])
 
 
-## The kit's buildings, props and ground draw soft three-tone shading with
-## no ink outline; the figures keep theirs, so they stand out from the set
-## (3D1-LL1-light's card).
+## The kit's buildings draw soft three-tone shading and keep their ink
+## outline until each piece is replaced by its sculpted model (plan D28: the
+## blind picks against main went main 22 to 6 with the kit's ink removed,
+## 18 to 9 for the branch with it kept); the figures keep theirs too.
 func _ink(view: WorldView) -> void:
 	var kit := KIT_TOON
 	var figure := TOON
@@ -190,8 +191,8 @@ func _ink(view: WorldView) -> void:
 			inked.append(String(mi.get_path()).get_file())
 		elif m.shader == figure and m.next_pass != null:
 			figures += 1
-	check.call("the kit's buildings, props and ground carry no ink outline; the figures keep theirs (3D1-LL1-light)",
-		inked.is_empty() and figures > 0, "inked %s, figures inked %d" % [inked, figures])
+	check.call("the assembled kit's buildings keep their ink outline until replaced (D28); the figures keep theirs",
+		not inked.is_empty() and figures > 0, "inked %s, figures inked %d" % [inked, figures])
 
 
 ## The realm's light is lifted so the kit's tops read at their design
