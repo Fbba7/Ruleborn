@@ -9,12 +9,12 @@
   "task_state": "in_progress",
   "claimed_at": "2026-12-02T01:07:00Z",
   "lease_until": "2026-12-02T04:07:00Z",
-  "updated_at": "2026-12-02T01:20:00Z",
-  "expected_next_update_by": "2026-12-02T02:05:00Z",
+  "updated_at": "2026-12-02T01:28:00Z",
+  "expected_next_update_by": "2026-12-02T02:13:00Z",
   "long_run": null,
   "progress_marker": {
-    "last_green_sha": null,
-    "next_step": "Retune each realm's sun and sky fill in world_look.gd so a lit top at noon shows its design colour (failing test client/tests/look_light_colour_tests.gd), then round 1 of the look"
+    "last_green_sha": "492514aa",
+    "next_step": "Round 1 of the look: drop the kit's ink outline (LL1-R5 default), soft three-tone shading on buildings, props and ground, the D24 points (emberreach 19 by the vault, verdant 23); render and score the first round. Colour fix and its test pushed at 492514aa (noon brightness worst 0.05, hue worst 9 of 255)."
   },
   "precheck": null,
   "gate_request": null,
