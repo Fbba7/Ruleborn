@@ -615,7 +615,8 @@
         "3D1-LL1-shadows"
       ],
       "done_when": [
-        "the design's colours show as designed (the colour error fixed, with a test); buildings, props and ground are shaded softly, with a lit top, a middle side and a dark side from one key light, and no ink outline; figures keep their outline for now (3D1-AC1-actors decides); each of dawn, noon, dusk and night looks different on sight; at dawn, dusk and night the thrown shadows and patches of every realm take the hour's tint and soften at a low sun, never a near-black hard pool, and a self-shadow never blackens a whole side (D24: emberreach at 19 by the vault and verdant at 23 are named); no realm's picture at any hour is worse than main before the shadow pass, in a blind pick; windows and lamps are lit at dusk and night, with glow drawn by light cards and no full-screen pass; the assembled kit gets darker creases, undersides and wall feet (at most 3 hours); rules 1 to 7.",
+        "the design's colours show as designed (the colour error fixed, with a test); buildings, props and ground are shaded softly, with a lit top, a middle side and a dark side from one key light, and no ink outline on the sculpted models (the assembled kit keeps its ink until each piece is replaced by its sculpted model, D28); figures keep their outline for now (3D1-AC1-actors decides); each of dawn, noon, dusk and night looks different on sight; at dawn, dusk and night the thrown shadows and patches of every realm take the hour's tint and soften at a low sun, never a near-black hard pool, and a self-shadow never blackens a whole side (D24: emberreach at 19 by the vault and verdant at 23 are named); no realm's picture at any hour is worse than main before the shadow pass, in a blind pick; in gray, every thrown shadow and patch stays at least 60% as bright as the lit ground beside it, and faces turned from the sun get bounced light, so no side goes black (D26, the owner's \"some shadows are too dark\"); grass clumps, flowers and petals cast no patch and no shadow, and bushes and hedges throw one soft shadow shaped like the bush, while the big buildings keep theirs (D26, \"random shadows ... close to the bushes\", \"in bushes are weird\"); windows and lamps are lit at dusk and night, with glow drawn by light cards and no full-screen pass; the assembled kit gets darker creases, undersides and wall feet (at most 3 hours); rules 1 to 7.",
+        "D28 (OV-R11, cycle 258, from the card): the assembled kit keeps its ink until each piece is replaced by its sculpted model; the verifier judges D24 on the branch with the ink kept (LL1's one-commit swap c770d21d plus world_tests' material check counting kit ink)",
         "D26 (OV-R9, cycle 250, from the card): in gray, every thrown shadow and patch stays at least 60% as bright as the lit ground beside it, tinted to the hour, never near-black, and faces turned from the sun get bounced light, so no side goes black; grass clumps, flowers and petals cast no patch and no shadow, and bushes and hedges throw one soft shadow shaped like the bush, while the big buildings keep theirs",
         "Fourth adjustment (cycle 225, OV-R2): look_paint.gd and look_flora.gd are the ground's (3D1-GR1-ground); if the colour fix needs one before GR1 starts, LL1 asks the lead, who lends it for this task",
         "Kept from the seeded card: The design's colours show as designed (colour error fixed, with a test)",
@@ -720,6 +721,7 @@
       ],
       "done_when": [
         "each of the slice's other building kinds loads from a sculpted model at the look the slice shows, at both detail levels, in the realm's colours; each is named from its gray shape at play size; the models stay inside the budgets the overseer set after the hero piece; rules 1 to 7.",
+        "D28 (OV-R11, cycle 258, from the card): the vault is the largest building by mass and footprint, covering at the play camera at least 1.5 times the screen area of any other building; slim spires such as the star well and the guardian post may stand taller",
         "Route decision (overseer, 1 December 2026, LEAD-OV2: the route spreads; plan.md section 6, \"The decision\", D18): the shade side of each main form at least 40 gray levels darker than its lit side; detail that reads at the play camera first; the base stands off the ground in gray; one neutral bake tinted by the game",
         "The vault is brought to the route decision's first condition inside this task (LEAD-OV2's answer)",
         "Fourth adjustment (cycle 225, OV-R2): WM1 puts the first building's pictures in the task's audit folder and says so in its status file; the lead tells the overseer the same cycle; WM1 goes on without waiting for the answer. Starts only once the overseer's route decision is written in plan.md section 6; no longer waits for the owner's verdict",
@@ -840,7 +842,8 @@
         "Verifier (plan section 8): reads reference/README.md and plan sections 4 and 8, runs the blind before-and-after comparison, scores the task's lines with the scoring sheet without reading the builder's score; merges only on a gain of 'clear' or 'large' on its main picture, with no picture worse",
         "Merges only after 3D1-M1-audit-set has merged and day 0 is stored",
         "Done-when from the overseer's card in docs/art/3d-quality/phase1-tasks.md (cycle 224, order 9); where this list and the card differ, the card wins",
-        "The lead writes the verifier's result in docs/art/3d-quality/audit/verdicts.md in the cycle of the review, and tells the overseer of hand-offs in docs/progress/requests.md"
+        "The lead writes the verifier's result in docs/art/3d-quality/audit/verdicts.md in the cycle of the review, and tells the overseer of hand-offs in docs/progress/requests.md",
+        "AC1-R6 (cycle 258): client/world/fx_motion.gd is lent for one line only, model_clip returning \"sneak\" for the 'Crouch' gait, and its doc comment; a model without a sneak clip falls back to walk"
       ],
       "gate_items": [],
       "attempts": 0,
@@ -854,7 +857,8 @@
       "ready_sha": null,
       "merged_sha": null,
       "exceptions": [
-        "client/tests/creature_tests.gd"
+        "client/tests/creature_tests.gd",
+        "client/world/fx_motion.gd"
       ],
       "updated_at": "2026-12-02T06:00:00Z",
       "updated_by": "lead (cycle 257)"
@@ -1914,6 +1918,38 @@
       "ack_by": "2026-12-02T09:00:00Z",
       "acked_at": null,
       "text": "From the lead, cycle 257: AC1-R5, way (a) is granted: client/tests/creature_tests.gd, already in 3D1-AC1-actors' exceptions for the ActorTests chain (M89), also covers lines 113-116 so the guard's sash and lantern can be one mesh; the check keeps its meaning (both parts still found and asserted). Bring heist_play as close to main's 89 draw calls as you can and state the remaining difference (+1 expected) and the triangle count in the handoff and the compare report; the verifier rules on it at review."
+    },
+    {
+      "id": "M94",
+      "to": "LL1",
+      "sent_at": "2026-12-02T06:45:00Z",
+      "ack_by": "2026-12-02T09:45:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 258 (OV-R11, plan D28): the assembled kit keeps its ink until each piece is replaced by its sculpted model. 3D1-LL1-light is not merged at 52dfc6f0: apply your one-commit swap c770d21d (two arguments) plus world_tests' material check back to counting kit ink, bring main in, re-render the D24 pictures with the ink kept, re-run bash tools/run_checks.sh, and hand off with the new ready_sha. The verifier judges D24 on the branch with the ink. Your done_when in backlog.json is updated from the card."
+    },
+    {
+      "id": "M95",
+      "to": "WM1",
+      "sent_at": "2026-12-02T06:45:00Z",
+      "ack_by": "2026-12-02T09:45:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 258 (OV-R11, plan D28): your default stands, with the card's measure: the vault leads by mass and footprint, covering at the play camera at least 1.5 times the screen area of any other building; slim spires (the star well, the guardian post) may stand taller. Report the screen-area ratio in your handoff. Your done_when in backlog.json is updated from the card."
+    },
+    {
+      "id": "M96",
+      "to": "SM1",
+      "sent_at": "2026-12-02T06:45:00Z",
+      "ack_by": "2026-12-02T09:45:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 258 (OV-R11, plan D28): the unsure gait tone stands; no spec change. SM1-R6: the default applies, Q8 merges without a fix to the gait menu; the lead records the gait menu's clipping at TEXT=200 as a follow-up for its owner. Note it in your handoff."
+    },
+    {
+      "id": "M97",
+      "to": "AC1",
+      "sent_at": "2026-12-02T06:45:00Z",
+      "ack_by": "2026-12-02T09:45:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 258: AC1-R6 granted: client/world/fx_motion.gd is now in 3D1-AC1-actors' exceptions for the one line (model_clip returns \"sneak\" for the 'Crouch' gait) and its doc comment; nothing else in that file. AC1-R7: sent to the overseer as LEAD-OV11; meanwhile your default applies: best effort on Q3, numbers per figure in the handoff, and the verifier judges it with the outline picture (D16)."
     }
   ],
   "phase_3_closed": {

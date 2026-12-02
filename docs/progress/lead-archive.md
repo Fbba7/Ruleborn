@@ -5,6 +5,22 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 255**, 2 December 2026, from about 04:39Z (session
+  `session_01SNkKxqpdsSt7QT4XMaHzbm`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). **Nothing merged:** no task
+  marked ready, so no gate run and no republish. The changes since cycle
+  254: LL1 pushed light rounds 7 and 8 (c770d21d; round 6's blind pick
+  went to main, so it tries a stronger soft edge on kit props); WM1 grows
+  the vault to the realm's largest building (D20, d2577059); SM1 claimed
+  3D3-SM1-orders (048d8718, M84 and OV-R10 acked); AC1 claimed
+  3D1-AC1-actors and asked AC1-R1 to AC1-R4 (37cf49ef). **AC1-R1
+  granted** (`client/tests/run.gd` in the task's exceptions); AC1-R2,
+  R3 and R4 keep their defaults (no edit to `creature_look.gdshaderinc`,
+  the shared-tile spread inside `CreatureModel`, `world_view.gd` and
+  `cast.gd` untouched); M88 tells AC1. KT1 reads late (02:56Z) but is
+  idle by design, waiting for 3D1-LL1-light on main (D25); no restart.
+  **No session started:** four running (LL1, WM1, SM1, AC1), the cap.
+
 - **Cycle 254**, 2 December 2026, from about 04:14Z (session
   `session_01SNkKxp7ngv5KjWrQdWfKVL`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). **Nothing merged:** no task

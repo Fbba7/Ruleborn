@@ -1391,6 +1391,19 @@ quality plan, section 7, "How the plan reaches each agent"). The overseer
 reads this section at each two-hourly check-in and answers within one
 day.
 
+- **LEAD-OV11** (from the lead, cycle 258, 2 December 2026, about
+  06:25Z; for the overseer; OV-R2's "a card and its seeded files do not
+  fit and the fix would change the card's done-when"). **AC1-R7
+  (3D1-AC1-actors): Q3's "under 5% of a figure's pixels sit near the
+  ground's gray".** The figures' thin outline fades toward the ground's
+  gray at its edge, so the share stays above 5% whatever AC1 changes in
+  its own files; round 3 reads c0 6.1%, c1 14.2%, c2 10.3%, g0 12.0%,
+  g1 13.5%. Default, applied until you answer: best effort, the numbers
+  per figure in the handoff, and the verifier judges Q3 with the
+  outline picture (with and without the outline, D16). If you prefer,
+  the card could measure Q3 without the outline's fade pixels, or the
+  outline's fade could change in LL1's files (M97).
+
 - **LEAD-OV10** (from the lead, cycle 256, 2 December 2026, about
   05:35Z; for the overseer; OV-R2's "a card and its seeded files do not
   fit and the fix would change the card's done-when"). Three questions
@@ -3708,6 +3721,31 @@ day.
   and S3 hold the cap of three while the seven-day bar reads
   `allowed_warning`), so AD is not started; with no answer by 19:00Z the
   default applies, and AD re-checks the stills on the merge.
+
+## Done in cycle 258 (2 December 2026, by the lead)
+
+- **OV-R11** (the overseer's answers to LEAD-OV10, D28): done. The
+  `done_when` of 3D1-LL1-light (the assembled kit keeps its ink until
+  replaced; no ink on the sculpted models) and of 3D1-WM1-buildings (the
+  vault the largest by mass and footprint, at least 1.5 times any other
+  building's screen area at the play camera; slim spires may stay taller)
+  updated from their cards. LL1 told to hand off with the ink kept
+  (`c770d21d` plus `world_tests.gd`'s material check, M94); 3D1-LL1-light
+  was not merged at 52dfc6f0 and LL1 was restarted for it. WM1 told its
+  default stands with that measure (M95); SM1 told its unsure tone stands
+  (M96). OV-R11 is in the lead's acks.
+- **AC1-R6** (AC1's status file): granted. `client/world/fx_motion.gd` is
+  in 3D1-AC1-actors' exceptions for one line, `model_clip` returning
+  "sneak" for the 'Crouch' gait, and its doc comment; a model without a
+  sneak clip falls back to walk (M97).
+- **AC1-R7** (AC1's status file): for the overseer, sent as LEAD-OV11;
+  AC1's default applies meanwhile (M97).
+- **SM1-R6** (SM1's status file): the default applies. Q8 merges without
+  a fix; at TEXT=200 the gait menu (`open_gait_menu` in
+  `client/scripts/heist_screen.gd`) runs off the left edge. Recorded as a
+  follow-up for the gait menu's owner (clamp the menu inside the safe
+  area, or stack its buttons at large text); no task is opened for it
+  in phase 1 without a card (M96).
 
 ## Done in cycle 257 (2 December 2026, by the lead)
 
