@@ -615,6 +615,7 @@ func _run() -> void:
 	await CreatureTests.new(self, check).run()
 	await LawFxTests.new(self, check).run()
 	await LookTests.new(self, check).run()
+	await LookLightShadowsTests.new(self, check).run()
 	await ScreenClearTests.new(self, check).run()
 	A11yMotionTests.new(check).run()
 	await StageTests.new(self, check, _mount).run()
@@ -632,7 +633,6 @@ func _run() -> void:
 	await CurationTests.new(self, check, _mount, server_url).run()
 	# Online first, offline the exception (G41; tests/offline_tests.gd).
 	await OfflineTests.new(self, check, _mount).run()
-
 	# §20.6's settings survive a relaunch: each change on the settings screen
 	# is saved as it is made, and the next launch reads it back and applies it.
 	var settings: SettingsScreen = await _mount("settings")

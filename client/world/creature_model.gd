@@ -343,7 +343,7 @@ func _build(kind_name: StringName, entry: Dictionary, fur_shells: int) -> void:
 	_skeleton = _model.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
 	_mesh = _skeleton.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D
 	_player = _model.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
-	_mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 	_materials()
 	_set_loops()
 	_make_sockets()
