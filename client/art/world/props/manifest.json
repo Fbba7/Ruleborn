@@ -1,7 +1,7 @@
 {
   "generator": "tools/art/world/props/export_props.mjs",
   "source": "tools/art/world/props/props.mjs",
-  "source_sha1": "16861915baba283b0c1b5ee023cde8f12a1b2c7a",
+  "source_sha1": "7bb4e3afb0073c4c9ff373da1343d50d25377e7f",
   "realm": "heart (tinted in the game)",
   "size": 512,
   "tris": {
@@ -19,5 +19,5 @@
     "props_paint.jpg",
     "props_mask.png"
   ],
-  "bytes": 228664
+  "bytes": 230643
 }

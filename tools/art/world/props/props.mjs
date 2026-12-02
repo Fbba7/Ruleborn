@@ -218,6 +218,8 @@ const PAL = {
   [ROCK]: [hex('#F2E6D2'), hex('#9C8A7A'), hex('#3E3450')],
 };
 const FLOWER = [hex('#FFF4FA'), hex('#FF8AC8'), hex('#B0306E')];
+const GOLD = [hex('#FFF0B0'), hex('#FFC23C'), hex('#B0601E')];
+const BERRY = [hex('#FFB27A'), hex('#E8503C')];
 const MOSS = [hex('#C6EA7C'), hex('#6CB04E'), hex('#2C5A3A')];
 
 const SHADE = hex('#5C4A9C'); // the toon ramp's violet shadow
@@ -260,14 +262,26 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx) {
     // Leaf tips: a few sunlit specks on the lit clumps.
     if (noise3(x * 140, y * 140, z * 140) > 0.45 && clump > 0.6) col = lerp3(col, pal[0], 0.45);
     if (m === BLOOM) {
-      // Flowers: small pink and white dots on the bush's lit side.
-      const f = worley3(x * 26 + 3, y * 26, z * 26);
-      if (f.d1 < 0.28 && ny > -0.2) {
-        const p = FLOWER;
-        let fc = f.id > 0.5 ? p[0] : p[1];
+      // Flowers: dots big enough to read at the play camera (a few pixels
+      // each), pink and white with a warm gold among them as the accent,
+      // on the bush's lit side.
+      const f = worley3(x * 10 + 3, y * 10, z * 10);
+      if (f.d1 < 0.34 && ny > -0.3) {
+        const p = f.id > 0.72 ? GOLD : FLOWER;
+        let fc = f.id > 0.4 && f.id <= 0.72 ? p[0] : p[1];
         fc = lerp3(p[2], fc, smoothstep(-0.4, 0.6, ndl) * 0.7 + 0.3);
-        col = lerp3(col, fc, smoothstep(0.28, 0.16, f.d1));
-        wall *= 1 - smoothstep(0.28, 0.16, f.d1);
+        const k = smoothstep(0.34, 0.2, f.d1);
+        col = lerp3(col, fc, k);
+        wall *= 1 - k;
+      }
+    } else if (m === LEAF && cl > 0.35) {
+      // A few warm berries on the leafy bushes and trees' lit clumps: small
+      // accents of a second hue, so the green does not read as one flat field.
+      const f = worley3(x * 12 - 5, y * 12, z * 12 + 5);
+      if (f.id > 0.8 && f.d1 < 0.3 && ny > 0) {
+        const k = smoothstep(0.3, 0.16, f.d1);
+        col = lerp3(col, lerp3(BERRY[1], BERRY[0], smoothstep(0.2, 0.9, ndl)), k);
+        wall *= 1 - k;
       }
     }
   } else if (m === BARK) {
