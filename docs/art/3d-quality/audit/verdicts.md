@@ -22,6 +22,15 @@ The scoring sheet and the ratings are in [`reference/README.md`](../reference/RE
 
 ## Entries
 
+### 3D3-SM1-stealth, 2026-12-02 02:30Z: merged at 9cbd538a
+
+- **Main picture:** before `docs/art/3d-quality/audit/3D3-SM1-stealth/before_heist_play.jpg`, after `after_heist_play.jpg` (branch `claude/3d-stealth-markers` at ccce013c); also heist_close, the six state chips in colour and gray, zones_flat, zones_height and zones_hide_bit4(_close).
+- **Blind comparison:** clear at the close zoom, borderline clear at the play camera (the tonal zone bands with pale band lines replace the flat red wash; the ring-and-icon chip replaces the pip and "!" bubble). No picture worse; Q1 at heist_play 55.64% before and after.
+- **Score:** line 9 (density) 1/2 (10/20): grouped, purpose-made marks, the play area stays clear, but small at play size. Whole heist_play picture 6/20, far below the bar, read against the owner's calibration (the owner's 5/20 on the cycle 248 shot); this task leaves models, materials and ground as they were. Scored without reading the builder's score.
+- **Met:** three zones by tone, readable in gray; hiding places from `cover()` bit 4, inside zones only (OV-R6); one meter per guard toward 200/600/1000; six state icons that differ in gray (raster test, at least 25% of pixels); state read from data, swell 1.22x over 0.3 s, none under reduced motion; heard pointer toward the source tile; no change to `data-spec.md` or `sim/`; budgets.json one data_files line, no raise; `StealthTests` runs `ScreenClearTests` first, so that suite still runs.
+- **Still missing (not blocking):** most proof pictures were rendered before the switch to bit 4 (only zones_hide_bit4 after); the clip is a time-lapse, not a real-time swell; the pale-green hide ring looks like the heard ripples at close zoom; the closed and open eye icons are the weakest pair in gray at play size; three blank lines near `stealth_shots_tests.gd:121`.
+- **Checks:** `bash tools/run_checks.sh` passed on the candidate d8e88bed (All checks passed, 02:26Z; a first run failed only because the container had no Godot yet). Main moved only under `docs/progress/` before the merge. Owners diff clean (exceptions `run.gd`, `world_view.gd` and the two `client/world` .uid files, SM1-R1).
+
 ### 3D1-LL1-shadows, 2026-12-02 01:01Z: merged at b4cdf494
 
 - **Main picture:** heist_play, rendered with the audit set by the verifier: before from main c06d47c1, after from the merge candidate 75abdc41 (main plus `claude/3d-light` at e28188e3 and `claude/3d-sight` at 3bdd8f13). The pictures (before and after of heist_play, heist_world, heist_close, heist_dusk and realm_home), the blind key and the judgments are in `docs/art/3d-quality/audit/shadows/verifier-248/`.

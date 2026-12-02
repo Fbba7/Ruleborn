@@ -70,6 +70,39 @@ Short clips join the set when the motion work starts: a sneak, a walk, a run, th
 
 ## Entries
 
+### 2 December 2026
+
+**Review R3, the shadows, 01:14Z** (asked in the chat; the first review that asks the owner's score, D22):
+
+- 3D1-LL1-shadows merged at b4cdf494 (01:00Z), after four send-backs, judged by what D24 sets: the verifier chose the after picture in 5 of 5 blind slice pairs (heist_play, heist_world, heist_dusk and realm_home clear; heist_close large), none worse. Pictures: `audit/shadows/verifier-248/`, before and after of each.
+- What changed: every building, tree, prop and figure has a soft dark patch under it and throws a shadow, at every hour and in every realm. Things stand on the ground instead of floating. The models, the ground's paint and the colours are as before.
+- Still weak: the house's shade side is a heavy indigo and faces turned from the sun can go nearly black (no bounced light yet); muddy patches under the grass clumps; the crew's shadows hide under their rings; night and dusk in two other realms still too dark (the light task's, D24); the home screen at 164 draw calls, over the phone's 150.
+- The overseer's decision: kept. The weak points are the light task's, which started at once on the same seat and cannot merge until the night and dusk shadows are fixed.
+- The scores (held back on the page until the owner saves, D22): the overseer's are in `audit/page/reviews.json`; the verifier's whole-picture score is in `audit/verdicts.md`.
+- **The owner's verdict** (saved on the page at 01:18:05Z): **Better, but not enough.** Score: the whole screen **5 of 20**; the shadows alone **14 of 20**. "It is way better but:
+  - General: some shadows are too dark
+  - there are places where there are random shadows that should not exist like close to the bushes
+  - the shadows in big buildings are okay but in bushes are weird"
+- **The scores side by side:** the whole screen, the owner 5, the overseer 6, the verifier 9; the shadows alone, the owner 14, the overseer 10. The overseer is within 1 of the owner (D22 asks for a stricter re-score from 3); the verifier is 4 above.
+
+**What changes in the plan after the owner's verdict on review R3** (done the same hour; plan, section 12, D26):
+
+- The light task, already running, also makes the shadows lighter: in gray at least 60% as bright as the lit ground beside them, tinted, never near-black, with bounced light on shade faces (ask A4).
+- No stray shadows: grass clumps, flowers and petals cast nothing; bushes and hedges throw one soft shadow shaped like the bush; the big buildings keep theirs (ask A5).
+- The verifier is calibrated on the owner's eye: `reference/README.md` now holds the R3 picture with the owner's 5 of 20, and the slice's exit counts the lower of the verifier's and the overseer's whole-picture scores, beside the owner's.
+- The lead has request OV-R9, for LL1 and the verifier.
+
+**Review R4, the stealth marks, 04:20Z** (asked in the chat):
+
+- 3D3-SM1-stealth merged at 9cbd538a (02:26Z), phase 3. The verifier's blind call: clear at the close zoom, borderline clear at the play camera, none worse; line 9 at 1 of 2. Pictures: `audit/3D3-SM1-stealth/`.
+- What changed: the chosen guard shows three zones on the ground by tone, each guard one meter and one state icon, hiding places only inside the zones.
+- Still weak: the zones are hard-edged square tiles with red outlines, a debug look; the hide ring looks like the heard ripples; the open and closed eye icons are hard to tell apart in gray; the marks are small at the play camera.
+- The overseer's decision (D27): kept. 3D3-SM1-orders, which starts now, brings every ground mark, these zones included, to soft edges that follow the ground, and fixes the ring and icon confusions. The other free seat takes 3D1-AC1-actors now, merging after the light task.
+- The scores (held back on the page until the owner saves): the overseer's in `audit/page/reviews.json`.
+- **The owner's verdict and score:** waiting.
+
+Also started in the night: 3D1-WM1-buildings at 00:23Z (the vault bigger and at 20 of 20; asks A1 and A2 are now "being built") and 3D1-KT1-props, by D25; 3D1-LL1-light on LL1's seat. 3D3-DT1-cover merged with the shadows (data only, no picture).
+
 ### 1 December 2026: the day's report (18:50Z)
 
 **In one line:** two things changed in the heist today: the vault is a sculpted, painted model, and the panels are slimmer so more of the island shows. The ground, the other buildings, the trees and the light look as they did at day 0. The whole heist screen scores 4 of 20 (day 0: 3).

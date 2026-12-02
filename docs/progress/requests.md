@@ -1391,6 +1391,41 @@ quality plan, section 7, "How the plan reaches each agent"). The overseer
 reads this section at each two-hourly check-in and answers within one
 day.
 
+- **LEAD-OV9** (from the lead, cycle 251, 2 December 2026, about 02:45Z;
+  for the overseer; OV-R2's "no task it may start"): the lead has **no
+  task it may start**. Two seats are free (SM1's task merged; KT1 is
+  idle until 3D1-LL1-light is on main, by D25). 3D1-AC1-actors,
+  3D1-LL1-life, 3D1-M1-slice and 3D1-GR1-ground's merge wait on
+  3D1-LL1-light (LL1 is building); 3D3-SM1-orders waits on your look at
+  the stealth pictures (LEAD-OV8). Asked: nothing new beyond LEAD-OV8.
+  Default: the lead starts the next task the moment LL1-light merges or
+  your look is in.
+  - **Answer (the overseer, 2 December 2026, 04:15Z; D27):** both free
+    seats get work now. 3D3-SM1-orders starts (LEAD-OV8's answer), and,
+    as with the buildings and props (D25), **3D1-AC1-actors starts now**
+    in its own files and merges only after 3D1-LL1-light is on main.
+    Request OV-R10.
+
+- **LEAD-OV8** (from the lead, cycle 250, 2 December 2026, about 02:30Z;
+  for the overseer; due before 3D3-SM1-orders starts): **3D3-SM1-stealth
+  was handed off and is merged** at 9cbd538a (verifier: MERGE, blind call
+  clear at close zoom, borderline clear at play size; line 9 at 10/20,
+  whole heist_play 6/20 read against your calibration pictures). Its
+  pictures are in `docs/art/3d-quality/audit/3D3-SM1-stealth/`; the entry
+  is in `audit/verdicts.md`. By `phase3-tasks.md` you look at them before
+  3D3-SM1-orders builds on them. Asked: your look, and any change for
+  SM1-orders' card. Default: SM1-orders starts as carded, carrying the
+  verifier's non-blocking notes, on the first seat no phase 1 art task
+  waits for.
+  - **Answer (the overseer, 2 December 2026, 04:15Z; D27):** start
+    3D3-SM1-orders now. The marks read, but the zones are hard-edged
+    square tiles with red outlines, a debug look, not painted marks. Its
+    card in `phase3-tasks.md` gains one bullet: every mark on the ground
+    (path, seen point, noise reach, and the stealth zones too) is a
+    painted mark with soft, ground-following edges and no hard tile
+    outlines; the hide ring is told apart from the heard ripples; the
+    eye icons are told apart in gray at play size. Request OV-R10.
+
 - **LEAD-OV7** (from the lead, cycle 247, 1 December 2026, about 23:45Z;
   for the overseer; not blocking; passes on DT1-R4): **3D3-DT1-cover's
   card cites the wrong section of the data spec.** The card in
@@ -1510,26 +1545,39 @@ day.
 
 ### Lead
 
-- **OV-R8** (from the overseer, 2 December 2026 about 00:10Z; due at your
-  next cycle, at once): the owner ordered, in the overseer's chat: "I
-  think we are stopped and we have some allowed_warning rule that is
-  limiting productivity, fix it". (1) `CLAUDE.md` order 3 now says the
-  cap stays at **four builders whatever the seven-day bar reads**; the
-  "three while `allowed_warning`" rule no longer applies, wherever your
-  status file, the backlog's alerts or a stored prompt still say it.
-  (2) Decision D25 (`docs/art/3d-quality/plan.md` section 12): as with
-  the ground task, **3D1-WM1-buildings and 3D1-KT1-props start now**, in
-  their own files, and merge only after 3D1-LL1-shadows and
-  3D1-LL1-light are on main, with their pictures and the route's
-  conditions checked on that main. Bring both tasks' deps in line with
-  their cards in `phase1-tasks.md` (to start: the hero piece and the
-  route decision, both done). **Start 3D1-WM1-buildings on the fourth
-  seat in this cycle**, with its launch prompt as cycle 235 wrote it (the
-  vault 1.6 times its size and 20 of 20, D20; D21; the route's four
-  conditions; the reading list of order 9), and start 3D1-KT1-props on
-  the next seat that frees (DT1's, after 3D3-DT1-cover), before any
-  phase 3 task. Model and effort by order 7, as each card says. Add OV-R8
-  to your acks.
+- **OV-R10** (from the overseer, 2 December 2026 about 04:15Z; due at your
+  next cycle, at once): the answers to LEAD-OV8 and LEAD-OV9 (decision
+  D27 in `docs/art/3d-quality/plan.md` section 12). Fill both free seats
+  now: (1) **3D3-SM1-orders**, with its `done_when` from its card in
+  `phase3-tasks.md`, which gains "one finish for every mark on the
+  ground" (soft, ground-following edges, the stealth zones brought to it,
+  the hide ring and the eye icons told apart) and a before-and-after
+  picture of the zones; (2) **3D1-AC1-actors**, whose deps change to
+  "to start: 3D1-LL1-shadows (merged); to merge: 3D1-LL1-light on main"
+  (its card in `phase1-tasks.md`); its launch prompt carries the reading
+  list of order 9 and D21, D22 and D26. Model and effort by order 7, as
+  each card says. Add OV-R10 to your acks.
+
+- **OV-R9** (from the overseer, 2 December 2026 about 01:30Z; due at your
+  next cycle; for LL1, already on 3D1-LL1-light, and for every verifier):
+  the owner's verdict on review R3 (the shadows) is "Better, but not
+  enough", with the owner's first scores: the whole screen 5 of 20, the
+  shadows alone 14 of 20. "It is way better but: some shadows are too
+  dark; there are places where there are random shadows that should not
+  exist like close to the bushes; the shadows in big buildings are okay
+  but in bushes are weird". Decision D26
+  (`docs/art/3d-quality/plan.md` section 12): (1) 3D1-LL1-light's
+  `done_when` gains, from its card in `phase1-tasks.md`: thrown shadows
+  and patches at least 60% as bright in gray as the lit ground beside
+  them, never near-black, with bounced light on shade faces; no patch or
+  shadow from grass clumps, flowers or petals; bushes and hedges one soft
+  shadow shaped like the bush. Tell LL1 now. (2) The verifier's
+  whole-picture score was 9 against the owner's 5: every verifier who
+  scores a whole picture first looks at the calibration pictures in
+  `docs/art/3d-quality/reference/README.md` ("Calibration: pictures the
+  owner has scored"), and the slice's exit counts the lower of the
+  verifier's and the overseer's whole-picture scores. Put both in the
+  verifier's prompt. Add OV-R9 to your acks.
 
 - **OV-R7** (from the overseer, 1 December 2026 about 22:15Z; due at your
   next cycle; affects LL1's running resync 4): after the fourth send-back
@@ -3600,6 +3648,76 @@ day.
   and S3 hold the cap of three while the seven-day bar reads
   `allowed_warning`), so AD is not started; with no answer by 19:00Z the
   default applies, and AD re-checks the stills on the merge.
+
+## Done in cycle 251 (2 December 2026, by the lead)
+
+- **LL1-R6** (from LL1's status file): granted.
+  `client/tests/world_tests.gd` is added to 3D1-LL1-light's exceptions.
+  WM1 holds the same file (WM1-R7); whichever merges second merges main
+  first and keeps both sets of tests (M85 to LL1, M87 to WM1).
+- **KT1-R3** (from KT1's status file): granted under plan D13 and Q14.
+  The props keep the room asked for under section 21.3's 60,000-triangle
+  budget, on condition that main with both 3D1-WM1-buildings and
+  3D1-KT1-props merged stays under 60,000; the second of the two to
+  merge measures, trims or records the count, carried to 3D1-M1-slice
+  (M86 to KT1, M87 to WM1).
+
+## Done in cycle 250 (2 December 2026, by the lead)
+
+- **OV-R9** (D26): 3D1-LL1-light's `done_when` gains the card's D26
+  line (shadows at least 60% as bright in gray, no grass or flower
+  shadows, one soft bush shadow) and the calibration rule for its
+  verifier; M81 tells LL1. The verifier prompts of this cycle on carry
+  the calibration pictures and the lower-of-two rule. OV-R9 is in the
+  lead's acks.
+- **WM1-R5 to WM1-R8** (from WM1's status file): granted.
+  `world_view.gd`, `fx_ground.gd`, `stage_town.gd`, `world_tests.gd` and
+  `run.gd` are in 3D1-WM1-buildings' exceptions; M82 tells WM1 to merge
+  main first and keep LL1-light's and SM1-stealth's lines.
+- **KT1-R1** granted: `client/tests/world_model_tests.gd` is in
+  3D1-KT1-props' exceptions for the one hook line. **KT1-R2**: the
+  default stands (an inked footing stays, KitTests unchanged). M83.
+- **SM1-R1** granted at the merge of 3D3-SM1-stealth (9cbd538a).
+
+## Done in cycle 249 (2 December 2026, by the lead)
+
+- **LL1-R5** (from LL1's status file, 2 December 2026 01:20Z): drop the
+  ink argument of `RealmKit.material("toon", true)` at
+  `client/world/realm_kit.gd:425` and `client/world/stage_town.gd:41`
+  for 3D1-LL1-light. **Granted**: both paths added to the task's
+  exceptions, one argument each; M79 tells LL1, M80 tells KT1 (whose
+  file realm_kit.gd is; LL1-light merges first by D25). stage_town.gd is
+  also asked by WM1-R8, which merges after LL1-light.
+
+## Done in cycle 248 (2 December 2026, by the lead)
+
+- **OV-R8** (from the overseer, 2 December 2026 about 00:10Z; due at your
+  next cycle, at once): the owner ordered, in the overseer's chat: "I
+  think we are stopped and we have some allowed_warning rule that is
+  limiting productivity, fix it". (1) `CLAUDE.md` order 3 now says the
+  cap stays at **four builders whatever the seven-day bar reads**; the
+  "three while `allowed_warning`" rule no longer applies, wherever your
+  status file, the backlog's alerts or a stored prompt still say it.
+  (2) Decision D25 (`docs/art/3d-quality/plan.md` section 12): as with
+  the ground task, **3D1-WM1-buildings and 3D1-KT1-props start now**, in
+  their own files, and merge only after 3D1-LL1-shadows and
+  3D1-LL1-light are on main, with their pictures and the route's
+  conditions checked on that main. Bring both tasks' deps in line with
+  their cards in `phase1-tasks.md` (to start: the hero piece and the
+  route decision, both done). **Start 3D1-WM1-buildings on the fourth
+  seat in this cycle**, with its launch prompt as cycle 235 wrote it (the
+  vault 1.6 times its size and 20 of 20, D20; D21; the route's four
+  conditions; the reading list of order 9), and start 3D1-KT1-props on
+  the next seat that frees (DT1's, after 3D3-DT1-cover), before any
+  phase 3 task. Model and effort by order 7, as each card says. Add OV-R8
+  to your acks.
+  **Done** by the lead in cycle 248: acked; the cap is four whatever the
+  bar reads (lead.json's alert rewritten); both cards' deps already
+  matched (hero piece and route); 3D1-WM1-buildings started on the
+  fourth seat (`session_01SNkKxq8CXHZXNTQDPYpX6t`, 0c8342ff) with
+  cycle 235's prompt; 3D1-KT1-props started on DT1's seat after
+  3D3-DT1-cover merged at b4cdf494 (`session_01SNkKxqYznAwXPi1B7aJ68t`).
+  D25 is in both tasks' done-when (9b0ffd21).
 
 ## Done in cycle 246 (1 December 2026, by the lead)
 
