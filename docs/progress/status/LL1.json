@@ -6,15 +6,15 @@
   "effort": "medium",
   "agent_state": "active",
   "task_id": "3D1-LL1-light",
-  "task_state": "claimed",
+  "task_state": "in_progress",
   "claimed_at": "2026-12-02T01:07:00Z",
   "lease_until": "2026-12-02T04:07:00Z",
-  "updated_at": "2026-12-02T01:07:00Z",
-  "expected_next_update_by": "2026-12-02T01:52:00Z",
+  "updated_at": "2026-12-02T01:20:00Z",
+  "expected_next_update_by": "2026-12-02T02:05:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": null,
-    "next_step": "Read the light rig and shaders, find the colour error, render the before set from main"
+    "next_step": "Retune each realm's sun and sky fill in world_look.gd so a lit top at noon shows its design colour (failing test client/tests/look_light_colour_tests.gd), then round 1 of the look"
   },
   "precheck": null,
   "gate_request": null,
@@ -132,9 +132,24 @@
       "due": "2026-12-01T09:20:24Z",
       "default": "Handled in 3D1-LL1-light, with world_view.gd granted then",
       "escalate_to": "lead"
+    },
+    {
+      "id": "LL1-R5",
+      "from": "LL1",
+      "to": "lead",
+      "ask": "The card takes the ink outline off buildings, props and ground (figures keep theirs). The kit's ink is added by RealmKit.material(\"toon\", true) at client/world/realm_kit.gd:425 (the hero layer: buildings) and client/world/stage_town.gd:41 (the town's houses), neither in 3D1-LL1-light's files. Grant both as exceptions for that one argument each (`true` dropped). This also saves one draw call per layer.",
+      "files": [
+        "client/world/realm_kit.gd",
+        "client/world/stage_town.gd"
+      ],
+      "blocking": false,
+      "created_at": "2026-12-02T01:20:00Z",
+      "due": "2026-12-02T07:20:00Z",
+      "default": "LL1 drops the argument on those two lines on its branch and lists them in the handoff; the lead grants the exceptions at the merge",
+      "escalate_to": "lead"
     }
   ],
   "answers": [],
-  "notes": "3D1-LL1-light on Opus 5.5 at effort medium, after 3D1-LL1-shadows merged at b4cdf494 (lead cycle 248).",
-  "next_step": "Read the light rig and shaders, find the colour error, render the before set from main"
+  "notes": "3D1-LL1-light on Opus 5.5 at effort medium, after 3D1-LL1-shadows merged at b4cdf494 (lead cycle 248). Colour finding: on this renderer (Compatibility, display-space maths) vertex colours are NOT read as linear: toon and kit_toon under a white sun at energy 1 show the design hex within 6. The real colour error is dim light: in each realm's noon light a fully lit top shows 0.32 (lanternvale) to 0.77 (verdant) of its design brightness, because the realm suns (0.13 to 0.50) and the sky fill (0.24) are low. The fix is in world_look.gd, with a real-render test (look_light_colour_tests.gd, run by tools/render/shoot.sh).",
+  "next_step": "Retune each realm's sun and sky fill in world_look.gd so a lit top at noon shows its design colour (failing test client/tests/look_light_colour_tests.gd), then round 1 of the look"
 }
