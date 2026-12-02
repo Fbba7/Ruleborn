@@ -217,8 +217,10 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxp7ngv5KjWrQdWfKVL` (cycle 254,
-2 December 2026 from about 04:14Z, started by the Opus 5.5 launcher).
+Latest lead cycle session: `session_01SNkKxqpdsSt7QT4XMaHzbm` (cycle 255,
+2 December 2026 from about 04:39Z, started by the Opus 5.5 launcher).
+Cycle 254's was `session_01SNkKxp7ngv5KjWrQdWfKVL` (2 December, from
+about 04:14Z).
 Cycle 253's was `session_01SNkKxpE11QYEbuqXDRigMW` (2 December, from
 about 03:39Z).
 Cycle 252's was `session_01SNkKxqoZPf1wq2dbzRp7ZT` (2 December, from
@@ -1264,6 +1266,22 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
+- **Cycle 255**, 2 December 2026, from about 04:39Z (session
+  `session_01SNkKxqpdsSt7QT4XMaHzbm`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). **Nothing merged:** no task
+  marked ready, so no gate run and no republish. The changes since cycle
+  254: LL1 pushed light rounds 7 and 8 (c770d21d; round 6's blind pick
+  went to main, so it tries a stronger soft edge on kit props); WM1 grows
+  the vault to the realm's largest building (D20, d2577059); SM1 claimed
+  3D3-SM1-orders (048d8718, M84 and OV-R10 acked); AC1 claimed
+  3D1-AC1-actors and asked AC1-R1 to AC1-R4 (37cf49ef). **AC1-R1
+  granted** (`client/tests/run.gd` in the task's exceptions); AC1-R2,
+  R3 and R4 keep their defaults (no edit to `creature_look.gdshaderinc`,
+  the shared-tile spread inside `CreatureModel`, `world_view.gd` and
+  `cast.gd` untouched); M88 tells AC1. KT1 reads late (02:56Z) but is
+  idle by design, waiting for 3D1-LL1-light on main (D25); no restart.
+  **No session started:** four running (LL1, WM1, SM1, AC1), the cap.
+
 - **Cycle 254**, 2 December 2026, from about 04:14Z (session
   `session_01SNkKxp7ngv5KjWrQdWfKVL`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). **Nothing merged:** no task
@@ -1291,20 +1309,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   or message. **No session started:** every startable task still waits on
   3D1-LL1-light (D25) or on the overseer's look (LEAD-OV8); LEAD-OV9
   stands. Running: LL1, WM1; KT1 and GR1 idle waiting; SM1's seat free.
-
-- **Cycle 252**, 2 December 2026, from about 03:14Z (session
-  `session_01SNkKxqoZPf1wq2dbzRp7ZT`, started by the Opus 5.5 launcher,
-  Opus 5.5 at effort medium by order 7). **Nothing merged:** no
-  task marked ready, so no gate run and no republish. The changes since
-  cycle 251: LL1 pushed fb6e541b (light cards make no MultiMesh where
-  nothing glows; island budget 26 draw calls), merged main 92601443 into
-  its branch and runs the full suite before its blind pick and hand-off
-  (M85 acked); WM1 pushed the sculpted guardian post's rounds 1 to 3 and
-  a lease to 06:40Z (M82, M87 acked). KT1 reads late (02:56Z) but its
-  session is idle by design, waiting for 3D1-LL1-light on main (D25); no
-  restart. **No session started:** every startable task still waits on
-  3D1-LL1-light or on the overseer's look (LEAD-OV8); LEAD-OV9 stands.
-  Running: LL1, WM1; KT1 and GR1 idle waiting; SM1 idle (M84).
 
 - **Restart, 25 November 2026** (the overseer). The owner restarted the
   program on the 3D quality plan ("Based on the plan made by Fable, let's

@@ -3653,6 +3653,23 @@ day.
   `allowed_warning`), so AD is not started; with no answer by 19:00Z the
   default applies, and AD re-checks the stills on the merge.
 
+## Done in cycle 255 (2 December 2026, by the lead)
+
+- **AC1-R1** (from AC1's status file): granted.
+  `client/tests/run.gd` is in 3D1-AC1-actors' exceptions for one line
+  registering `ActorTests` after `CreatureTests`; other tasks hold lines
+  there, so AC1 merges main first and keeps every line (M88).
+- **AC1-R2**: default stands. AC1 does not edit
+  `client/world/creature_look.gdshaderinc` (3D1-LL1-light also holds
+  it); if a round needs it, only neutral-default uniforms, merged after
+  LL1-light with main brought in first (M88).
+- **AC1-R3**: default stands. The shared-tile spread stays inside
+  `CreatureModel` (a pure, tested helper in `actor_builder.gd`);
+  `world_view.gd` is not granted, as LL1-light and WM1-buildings already
+  hold it (M88).
+- **AC1-R4**: default stands; `client/world/cast.gd` is not touched
+  (M88).
+
 ## Done in cycle 251 (2 December 2026, by the lead)
 
 - **LL1-R6** (from LL1's status file): granted.

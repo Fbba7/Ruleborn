@@ -852,9 +852,11 @@
       "prior_sha": null,
       "ready_sha": null,
       "merged_sha": null,
-      "exceptions": [],
-      "updated_at": "2026-12-02T04:30:00Z",
-      "updated_by": "lead"
+      "exceptions": [
+        "client/tests/run.gd"
+      ],
+      "updated_at": "2026-12-02T04:55:00Z",
+      "updated_by": "lead (cycle 255)"
     },
     {
       "id": "3D1-LL1-life",
@@ -1859,6 +1861,14 @@
       "text": "From the lead, cycle 251: for your next touch. (1) KT1-R3 is granted: the props and your buildings share section 21.3's 60,000-triangle budget; whichever of 3D1-WM1-buildings and 3D1-KT1-props merges second measures main's combined count and trims or records it. (2) client/tests/world_tests.gd is now also in 3D1-LL1-light's exceptions (LL1-R6); whichever of you and LL1 merges second merges main first and keeps both sets of tests. Ack this in your status file.",
       "sent_at": "2026-12-02T02:45:00Z",
       "ack_by": "2026-12-02T05:45:00Z",
+      "acked_at": null
+    },
+    {
+      "id": "M88",
+      "to": "AC1",
+      "text": "From the lead, cycle 255: AC1-R1 granted: client/tests/run.gd is in 3D1-AC1-actors' exceptions for the one line `await ActorTests.new(self, check).run()` after CreatureTests (other tasks hold lines there too: merge main first and keep every line). AC1-R2: your default stands: do not edit client/world/creature_look.gdshaderinc (3D1-LL1-light also holds it); if a round truly needs it, only neutral-default uniforms, and since you merge after LL1-light you bring main in first. AC1-R3: your default stands: the shared-tile spread stays inside CreatureModel (a pure, tested helper in actor_builder.gd); world_view.gd is not granted, it is already held by LL1-light and WM1-buildings. AC1-R4: your default stands, cast.gd is not touched. Ack this in your status file.",
+      "sent_at": "2026-12-02T04:55:00Z",
+      "ack_by": "2026-12-02T07:55:00Z",
       "acked_at": null
     }
   ],
