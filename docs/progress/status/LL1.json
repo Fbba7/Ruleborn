@@ -8,13 +8,13 @@
   "task_id": "3D1-LL1-light",
   "task_state": "in_progress",
   "claimed_at": "2026-12-02T01:07:00Z",
-  "lease_until": "2026-12-02T04:07:00Z",
-  "updated_at": "2026-12-02T01:28:00Z",
-  "expected_next_update_by": "2026-12-02T02:13:00Z",
+  "lease_until": "2026-12-02T05:40:00Z",
+  "updated_at": "2026-12-02T02:40:00Z",
+  "expected_next_update_by": "2026-12-02T03:25:00Z",
   "long_run": null,
   "progress_marker": {
-    "last_green_sha": "492514aa",
-    "next_step": "Round 1 of the look: drop the kit's ink outline (LL1-R5 default), soft three-tone shading on buildings, props and ground, the D24 points (emberreach 19 by the vault, verdant 23); render and score the first round. Colour fix and its test pushed at 492514aa (noon brightness worst 0.05, hue worst 9 of 255)."
+    "last_green_sha": "1c77616a",
+    "next_step": "Drop the kit's ink outline (LL1-R5), three-tone kit shading, the D24 points, then render and score round 1. Pushed at 1c77616a: D26 shade floor (thrown shadows 0.63, patches 0.68 of lit gray; were 0.32 and 0.41), bounce light, no patches under grass, flowers, smoke or drops, small soft bush and hedge patches, full building patches; tests red before the change, green after (shadows suite 36/36)."
   },
   "precheck": null,
   "gate_request": null,
@@ -76,6 +76,11 @@
       "id": "M76",
       "state": "acked: OV-R7 and plan.md D24 read. Resync 4 is held to point 3 (heist_dusk g0 Q3 within 0.03 of main: round 9 reads 0.3055 against 0.2958) and to a blind win on the slice's pictures (heist_play, heist_world, heist_close, heist_dusk, realm_home) with none worse; points 1 and 2 are recorded as 3D1-LL1-light's, no more rounds on other realms' low light",
       "at": "2026-12-01T22:34:30Z"
+    },
+    {
+      "id": "LL1-R5",
+      "state": "granted by the lead",
+      "at": "2026-12-02T02:40:00Z"
     }
   ],
   "requests": [
@@ -150,6 +155,6 @@
     }
   ],
   "answers": [],
-  "notes": "3D1-LL1-light on Opus 5.5 at effort medium, after 3D1-LL1-shadows merged at b4cdf494 (lead cycle 248). Colour finding: on this renderer (Compatibility, display-space maths) vertex colours are NOT read as linear: toon and kit_toon under a white sun at energy 1 show the design hex within 6. The real colour error is dim light: in each realm's noon light a fully lit top shows 0.32 (lanternvale) to 0.77 (verdant) of its design brightness, because the realm suns (0.13 to 0.50) and the sky fill (0.24) are low. The fix is in world_look.gd, with a real-render test (look_light_colour_tests.gd, run by tools/render/shoot.sh).",
-  "next_step": "Retune each realm's sun and sky fill in world_look.gd so a lit top at noon shows its design colour (failing test client/tests/look_light_colour_tests.gd), then round 1 of the look"
+  "notes": "3D1-LL1-light on Opus 5.5 at effort medium, after 3D1-LL1-shadows merged at b4cdf494 (lead cycle 248). Colour finding: on this renderer (Compatibility, display-space maths) vertex colours are NOT read as linear: toon and kit_toon under a white sun at energy 1 show the design hex within 6. The real colour error is dim light: in each realm's noon light a fully lit top shows 0.32 (lanternvale) to 0.77 (verdant) of its design brightness, because the realm suns (0.13 to 0.50) and the sky fill (0.24) are low. The fix is in world_look.gd, with a real-render test (look_light_colour_tests.gd, run by tools/render/shoot.sh). FYI: the owner's R3 'random shadows close to the bushes' fix is inside look_shadow_patches.gd (owned): no patch under grass, flower, smoke or drop pieces (Geo.Anim 8-10), and a small soft patch (0.75 wide, 0.5 dense) for pieces under 1 m.",
+  "next_step": "Drop the kit's ink outline (LL1-R5), three-tone kit shading, the D24 points, then render and score round 1. Pushed at 1c77616a: D26 shade floor (thrown shadows 0.63, patches 0.68 of lit gray; were 0.32 and 0.41), bounce light, no patches under grass, flowers, smoke or drops, small soft bush and hedge patches, full building patches; tests red before the change, green after (shadows suite 36/36)."
 }
