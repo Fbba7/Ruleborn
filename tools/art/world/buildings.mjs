@@ -70,6 +70,14 @@ export const BUILDINGS = {
     },
     tris: { full: { Body: 1560, Orb: 220 }, mid: { Body: 580, Orb: 110 } },
   },
+  ward_lantern_glare: {
+    module: './ward_lantern_glare.mjs',
+    parts: {
+      Body: { cell: 0.008, underside: 0.006, crease: 50 },
+      Lantern: { cell: 0.007, crease: 50 },
+    },
+    tris: { full: { Body: 1420, Lantern: 360 }, mid: { Body: 540, Lantern: 150 } },
+  },
 };
 
 // The files one building writes at one level.

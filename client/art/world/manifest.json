@@ -214,6 +214,36 @@
       "source": "tools/art/world/vault.mjs",
       "source_sha1": "49f874a76f60dade3acd9a9f016c885d2a5b5c79"
     },
+    "ward_lantern_glare": {
+      "levels": {
+        "full": {
+          "size": 512,
+          "tris": {
+            "body": 1779
+          },
+          "files": [
+            "ward_lantern_glare.glb",
+            "ward_lantern_glare_mask.png",
+            "ward_lantern_glare_paint.jpg"
+          ],
+          "bytes": 249451
+        },
+        "mid": {
+          "size": 256,
+          "tris": {
+            "body": 680
+          },
+          "files": [
+            "ward_lantern_glare_mid.glb",
+            "ward_lantern_glare_mid_mask.png",
+            "ward_lantern_glare_mid_paint.jpg"
+          ],
+          "bytes": 103278
+        }
+      },
+      "source": "tools/art/world/ward_lantern_glare.mjs",
+      "source_sha1": "4789c4d79b0d63491cc3b9844aa8766506e1645c"
+    },
     "ward_static_coil": {
       "levels": {
         "full": {
