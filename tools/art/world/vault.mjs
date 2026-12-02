@@ -362,9 +362,20 @@ export function lid(wx, wy, wz) {
     }
   }
   // The gold rim and its bolts.
-  if (y < DOME_Y + 0.08) {
+  if (y < DOME_Y + 0.1) {
     U(torusY(x, y - DOME_Y - 0.012, z, 0.61, 0.046), GOLD);
     U(cylY(x, y, z, 0.59, DOME_Y, DOME_Y + 0.02, 0.006), GOLD);
+    // Round bolt heads on the rim's upper face, and a bigger boss where
+    // each rib comes down onto it: the small size of detail (sheet line 5).
+    const r = len2(x, z);
+    if (Math.abs(r - 0.63) < 0.06) {
+      const a = Math.atan2(x, z);
+      const k = Math.round((a - TAU / 16) / (TAU / 32));
+      const ak = k * (TAU / 32) + TAU / 16;
+      const rib = k % 4 === 0;
+      const br = rib ? 0.034 : 0.019;
+      U(sphere(x - Math.sin(ak) * 0.632, y - DOME_Y - 0.05, z - Math.cos(ak) * 0.632, br), GOLD);
+    }
   }
   // The hinge at the back.
   if (z < -0.5 && Math.abs(x) < 0.15) {
