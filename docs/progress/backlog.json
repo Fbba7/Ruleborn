@@ -711,9 +711,7 @@
         "docs/art/3d-quality/audit/buildings/**"
       ],
       "deps": [
-        "3D1-WM1-hero-piece",
-        "3D1-LL1-shadows",
-        "3D1-LL1-light"
+        "3D1-WM1-hero-piece"
       ],
       "done_when": [
         "each of the slice's other building kinds loads from a sculpted model at the look the slice shows, at both detail levels, in the realm's colours; each is named from its gray shape at play size; the models stay inside the budgets the overseer set after the hero piece; rules 1 to 7.",
@@ -729,7 +727,8 @@
         "The lead writes the verifier's result in docs/art/3d-quality/audit/verdicts.md in the cycle of the review, and tells the overseer of hand-offs in docs/progress/requests.md",
         "OV-R3 / D20 (owner's verdict, 1 December 2026; card in docs/art/3d-quality/phase1-tasks.md wins): the vault becomes the largest building of the realm, about 1.6 times its present height and width at the play camera, taller and wider than any other building; its base stays on its own tile, the crew's lanes stay open, and heads and markers by it stay at least 80% visible. The verifier checks the vault's size on the play-camera picture.",
         "OV-R4 / D20 (owner's verdict of 13:21Z, 1 December 2026; card wins): the vault scores 20 of 20 on the scoring sheet, lines 1 to 7 each at 2, at the play camera and at the close zoom, scored blind by the verifier (the dome's shade side clearly darker than its lit side; its tiles reading at play size); a vault under 20 of 20 goes back to WM1",
-        "OV-R5 / D21: the slice is judged on the whole heist_play picture (at least 16 of 20, no line at 0); this task's lines (outline, three tones, materials, detail, form) are the ones the owner named"
+        "OV-R5 / D21: the slice is judged on the whole heist_play picture (at least 16 of 20, no line at 0); this task's lines (outline, three tones, materials, detail, form) are the ones the owner named",
+        "D25 (plan.md section 12; OV-R8, cycle 248): starts now, in its own files; merges only after 3D1-LL1-shadows and 3D1-LL1-light are on main, with its pictures rendered on that main and the route's conditions (plan section 6) checked there"
       ],
       "gate_items": [],
       "attempts": 0,
@@ -743,8 +742,8 @@
       "ready_sha": null,
       "merged_sha": null,
       "exceptions": [],
-      "updated_at": "2026-12-01T16:20:00Z",
-      "updated_by": "lead"
+      "updated_at": "2026-12-02T00:40:00Z",
+      "updated_by": "lead (cycle 248)"
     },
     {
       "id": "3D1-KT1-props",
@@ -765,9 +764,7 @@
         "docs/art/3d-quality/audit/props/**"
       ],
       "deps": [
-        "3D1-WM1-hero-piece",
-        "3D1-LL1-shadows",
-        "3D1-LL1-light"
+        "3D1-WM1-hero-piece"
       ],
       "done_when": [
         "the slice's props, trees and rocks are sculpted models; props sit in groups near buildings and none is scattered evenly; the island's edge is dressed with trees, rocks and scenery, with no bare border; the lanes the crew use stay open (a test); draw calls hold; rules 1 to 7.",
@@ -780,7 +777,8 @@
         "Merges only after 3D1-M1-audit-set has merged and day 0 is stored",
         "Done-when from the overseer's card in docs/art/3d-quality/phase1-tasks.md (cycle 224, order 9); where this list and the card differ, the card wins",
         "The lead writes the verifier's result in docs/art/3d-quality/audit/verdicts.md in the cycle of the review, and tells the overseer of hand-offs in docs/progress/requests.md",
-        "OV-R5 / D21 (owner's verdict on R2, 1 December 2026): the slice is judged on the whole heist_play picture (at least 16 of 20 with no line at 0, scored blind); this task's lines (outline, three tones, materials, detail, form) are among the ones the owner named, and a slice that falls short on them sends this layer back"
+        "OV-R5 / D21 (owner's verdict on R2, 1 December 2026): the slice is judged on the whole heist_play picture (at least 16 of 20 with no line at 0, scored blind); this task's lines (outline, three tones, materials, detail, form) are among the ones the owner named, and a slice that falls short on them sends this layer back",
+        "D25 (plan.md section 12; OV-R8, cycle 248): starts now, in its own files; merges only after 3D1-LL1-shadows and 3D1-LL1-light are on main, with its pictures rendered on that main and the route's conditions (plan section 6) checked there"
       ],
       "gate_items": [],
       "attempts": 0,
@@ -794,8 +792,8 @@
       "ready_sha": null,
       "merged_sha": null,
       "exceptions": [],
-      "updated_at": "2026-12-01T16:20:00Z",
-      "updated_by": "lead"
+      "updated_at": "2026-12-02T00:40:00Z",
+      "updated_by": "lead (cycle 248)"
     },
     {
       "id": "3D1-AC1-actors",
