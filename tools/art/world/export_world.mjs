@@ -105,8 +105,10 @@ function turned(m, pivot, a) {
   return { ...m, pos, nrm };
 }
 
-// Several meshes as one (one draw).
-function merged(name, list) {
+// Several meshes as one (one draw). `moving` (one flag per mesh) marks a
+// piece's moving part: its vertices get red 1 in COLOR_0, the rest 0; without
+// it no colour is written.
+function merged(name, list, moving) {
   let nv = 0, ni = 0;
   for (const m of list) {
     nv += m.pos.length / 3;
@@ -123,7 +125,17 @@ function merged(name, list) {
     ov += m.pos.length / 3;
     oi += m.idx.length;
   }
-  return { name, translation: [0, 0, 0], pos, nrm, uv, idx };
+  const out = { name, translation: [0, 0, 0], pos, nrm, uv, idx };
+  if (moving) {
+    const col = new Float32Array(nv * 4);
+    let v = 0;
+    list.forEach((m, k) => {
+      const f = moving[k] ? 1 : 0;
+      for (let i = 0; i < m.pos.length / 3; i++, v++) col.set([f, f, f, 1], v * 4);
+    });
+    out.col = col;
+  }
+  return out;
 }
 
 // A float image of `chans` channels, `side` square, boxed down by two.

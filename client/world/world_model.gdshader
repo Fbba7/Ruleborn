@@ -41,6 +41,21 @@ uniform float form_shade : hint_range(0.0, 1.0) = 0.8;
 // hands it out with the realm and the hour).
 global uniform vec3 look_fill;
 
+// A piece's moving part (task 5: a pylon's crest, a ward's coil ball or
+// lantern): the vertices with red 1 in COLOR move by the kit's idle motion
+// about `motion`'s pivot (xyz, in the model's units), of `motion`'s kind (w,
+// Geo.Anim's; 0 keeps the model still, as every building is).
+#include "res://world/kit_anim.gdshaderinc"
+uniform vec4 motion = vec4(0.0);
+
+void vertex() {
+	if (motion.w > 0.5 && COLOR.r > 0.5) {
+		// Each piece keeps its own phase, from where it stands.
+		float t = TIME + dot(NODE_POSITION_WORLD.xz, vec2(1.31, 0.77));
+		kit_move(VERTEX, NORMAL, motion, t);
+	}
+}
+
 vec3 retint(vec3 c, vec3 to, vec3 from, float w) {
 	return c * mix(vec3(1.0), to / max(from, vec3(0.02)), w);
 }

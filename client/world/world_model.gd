@@ -42,6 +42,19 @@ const LAST_LEVEL := 3
 ## meta of its layer, instead of assembling it, when the view asks for it.
 const SCULPT := "world_model_sculpt"
 
+## The slice's pieces (fx_ground.gd's pieces()) that load from sculpted
+## models: a standing pylon of a school and a live ward of a kind, each built
+## at PIECE_SCALE times its metres (so the bake's fixed widths suit it). Each
+## has its height and footprint radius in the model's units (its ground
+## piece), the colour its glow was painted in, and its moving part's motion:
+## a pivot in the model's units and Geo.Anim's kind.
+const PIECES := {
+	"pylon_life": {"height": 2.92, "radius": 0.6, "glow": Color("#5CC46A"),
+		"motion": Vector4(0, 3.36, 0, Geo.Anim.SPIN_Y)},
+}
+## How much larger than in the game a piece is built.
+const PIECE_SCALE := 2.0
+
 static var _meshes: Dictionary = {}
 static var _maps: Dictionary = {}
 
@@ -129,6 +142,45 @@ static func building(kind: String, realm_type := "heart", detail := BuildingKit.
 	m.set_shader_parameter("roof_ref", ref[1])
 	b.material_override = m
 	var spec: Dictionary = KINDS[kind]
+	b.add_child(_ground(float(spec["height"]), float(spec["radius"])))
+	by_hour(b, 12)
+	return b
+
+
+## The model file of a standing pylon of `school` ("pylon_life"), or "" when
+## that school's pylon is still the kit's.
+static func pylon_model(school: String) -> String:
+	var name := "pylon_" + school
+	return name if PIECES.has(name) else ""
+
+
+## The model file of a live ward of `kind` ("ward_static_coil"), or "" when
+## that ward is still the kit's.
+static func ward_model(kind: String) -> String:
+	var name := "ward_" + kind
+	return name if PIECES.has(name) else ""
+
+
+## Piece `name` (one of PIECES) at `detail`, standing at the origin at the
+## game's size, its glow in `colour` (its school's or its ward's), its moving
+## part moving.
+static func piece(name: String, colour: Color, detail := BuildingKit.FULL) -> MeshInstance3D:
+	var src := source(name, detail)
+	var spec: Dictionary = PIECES[name]
+	var b := MeshInstance3D.new()
+	b.name = name.to_pascal_case()
+	b.set_meta("model", src)
+	b.set_meta("detail", detail)
+	b.set_meta("realm", PAINTED_REALM)
+	b.set_meta("kind", name)
+	b.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	b.mesh = _mesh(src, "Body")
+	var m := _body_material(src, PAINTED_REALM)
+	m.set_shader_parameter("glow_ref", spec["glow"])
+	m.set_shader_parameter("glow_colour", colour)
+	m.set_shader_parameter("motion", spec["motion"])
+	b.material_override = m
+	b.scale = Vector3.ONE / PIECE_SCALE
 	b.add_child(_ground(float(spec["height"]), float(spec["radius"])))
 	by_hour(b, 12)
 	return b

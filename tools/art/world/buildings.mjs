@@ -52,6 +52,16 @@ export const BUILDINGS = {
     parts: { Body: { cell: 0.01, underside: 0.006, crease: 50 } },
     tris: { full: { Body: 1780 }, mid: { Body: 690 } },
   },
+  // The slice's pieces (fx_ground.gd's pieces()): built at twice their size
+  // in metres (their module's PS), each one draw with its moving part.
+  pylon_life: {
+    module: './pylon_life.mjs',
+    parts: {
+      Body: { cell: 0.01, underside: 0.006, crease: 50 },
+      Crest: { cell: 0.008, crease: 50 },
+    },
+    tris: { full: { Body: 1500, Crest: 280 }, mid: { Body: 560, Crest: 130 } },
+  },
 };
 
 // The files one building writes at one level.

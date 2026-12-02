@@ -92,6 +92,36 @@
       "source": "tools/art/world/hearth.mjs",
       "source_sha1": "d596f5200b19453a16984cb072a2f1823cecc774"
     },
+    "pylon_life": {
+      "levels": {
+        "full": {
+          "size": 512,
+          "tris": {
+            "body": 1757
+          },
+          "files": [
+            "pylon_life.glb",
+            "pylon_life_mask.png",
+            "pylon_life_paint.jpg"
+          ],
+          "bytes": 281392
+        },
+        "mid": {
+          "size": 256,
+          "tris": {
+            "body": 680
+          },
+          "files": [
+            "pylon_life_mid.glb",
+            "pylon_life_mid_mask.png",
+            "pylon_life_mid_paint.jpg"
+          ],
+          "bytes": 108613
+        }
+      },
+      "source": "tools/art/world/pylon_life.mjs",
+      "source_sha1": "a035364590d1c23515daddb61457a25099b913be"
+    },
     "star_well": {
       "levels": {
         "full": {
