@@ -3,13 +3,13 @@
 // each detail level (FULL for the heist, MID for home): its parts are meshed
 // from their signed distance fields, decimated to the level's budget,
 // unwrapped into one atlas and baked at twice the map's size, then boxed
-// down. Written per level: a .glb of two meshes, "Shut" and "Open" (the lid
-// swung back on its hinge, the hoard in), sharing one atlas; the paint (jpg,
-// sRGB, its light baked in) and the tint mask (png, RGBA: wall, roof, trim,
-// glow), with a manifest. The same sources give the same bytes.
+// down. Written per level: a .glb of the building's looks (one "Body", or
+// the module's own: the vault's "Shut" and "Open"), sharing one atlas; the
+// paint (jpg, sRGB, its light baked in) and the tint mask (png, RGBA: wall,
+// roof, trim, glow), with a manifest. The same sources give the same bytes.
 //
 //   node tools/art/world/export_world.mjs [--out client/art/world] [--threads 4]
-//        [--levels full,mid] [--realm tidehold]
+//        [--levels full,mid] [--realm tidehold] [--only vault,hearth]
 //
 // --realm paints that realm's own palette into the bake instead of heart's
 // (question 1 of the brief: one tinted bake against a bake per realm); give
@@ -17,7 +17,7 @@
 //
 // Nothing here reads art/design/; the shapes and paint are in this folder.
 
-import { mkdirSync, writeFileSync, unlinkSync, readFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync, unlinkSync, readFileSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
@@ -28,6 +28,7 @@ import {
 } from './mesh.mjs';
 import { bake } from './bake.mjs';
 import { writeGlb, writePng } from './glb.mjs';
+import { BUILDINGS, LEVEL, files as levelFiles } from './buildings.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.resolve(here, '../../..');
@@ -42,25 +43,11 @@ const REALM = arg('--realm', '');
 if (REALM) process.env.WORLD_REALM = REALM; // read by the module (and its bake workers)
 const LEVELS = arg('--levels', 'full,mid').split(',');
 
-// The detail levels (BuildingKit.FULL and MID): the map's side and each
-// part's triangle budget. The open look (base, lid and hoard) stays within
-// the brief's ~1,800 (FULL) and ~700 (MID).
-const LEVEL = {
-  full: { suffix: '', size: 512, tris: { Base: 960, Lid: 520, Hoard: 300 } },
-  mid: { suffix: '_mid', size: 256, tris: { Base: 300, Lid: 280, Hoard: 100 } },
-};
-
-// Each building: its module, and per part the meshing grid cell.
-const BUILDINGS = {
-  vault: {
-    module: './vault.mjs',
-    parts: {
-      Base: { cell: 0.009, underside: 0.006 },
-      Lid: { cell: 0.008 },
-      Hoard: { cell: 0.01 },
-    },
-  },
-};
+// --only vault,hearth exports those buildings alone and adds them to the
+// manifest already in --out.
+const ONLY = arg('--only', '');
+const WANTED = ONLY ? ONLY.split(',') : Object.keys(BUILDINGS);
+for (const n of WANTED) if (!BUILDINGS[n]) throw new Error(`no building "${n}" in buildings.mjs`);
 
 function log(...a) {
   console.log(`[${(process.uptime()).toFixed(1)}s]`, ...a);
@@ -155,7 +142,7 @@ async function exportLevel(name, spec, mod, modUrl, parts, lv) {
   const meshes = [];
   for (const part of names) {
     const d = parts[part];
-    const idx = await decimate(d.pos, d.nrm, d.idx, L.tris[part], 1.0);
+    const idx = await decimate(d.pos, d.nrm, d.idx, spec.tris[lv][part], 1.0);
     const c = compact(d.pos, idx);
     meshes.push({ pos: c.pos, nrm: meshNormals(c.pos, c.idx), idx: c.idx });
     log(name, lv, part, d.idx.length / 3, '->', c.idx.length / 3, 'triangles');
@@ -175,15 +162,15 @@ async function exportLevel(name, spec, mod, modUrl, parts, lv) {
   writePng(tmp, size, size, 3, toBytes(paint, size * size * 3, (v) => v));
   jpg(tmp, path.join(OUT, `${base}_paint.jpg`), 92);
   writePng(path.join(OUT, `${base}_mask.png`), size, size, 4, toBytes(mask, size * size * 4, (v) => v));
-  // Two meshes on one atlas: shut, and open (the lid turned back on its
-  // hinge, the hoard in the drum).
+  // The building's looks, all on one atlas: the module's own (the vault's
+  // shut and open), or one mesh of every part.
   const byPart = Object.fromEntries(names.map((p, i) => [p, atlas.meshes[i]]));
-  const shut = merged('Shut', [byPart.Base, byPart.Lid]);
-  const open = merged('Open', [byPart.Base, turned(byPart.Lid, mod.PIVOT, mod.OPEN_ANGLE), byPart.Hoard]);
-  writeGlb(path.join(OUT, `${base}.glb`), name[0].toUpperCase() + name.slice(1), [shut, open], name);
-  const files = [`${base}.glb`, `${base}_paint.jpg`, `${base}_mask.png`];
+  const looks = mod.MESHES ? mod.MESHES(byPart, { merged, turned }) : [merged('Body', atlas.meshes)];
+  writeGlb(path.join(OUT, `${base}.glb`), name[0].toUpperCase() + name.slice(1), looks, name);
+  const files = levelFiles(name, lv);
   const bytes = files.reduce((t, f) => t + readFileSync(path.join(OUT, f)).length, 0);
-  return { size, tris: { shut: shut.idx.length / 3, open: open.idx.length / 3 }, files, bytes };
+  const tris = Object.fromEntries(looks.map((m) => [m.name.toLowerCase(), m.idx.length / 3]));
+  return { size, tris, files, bytes };
 }
 
 async function exportBuilding(name, spec) {
@@ -201,7 +188,10 @@ async function exportBuilding(name, spec) {
 }
 
 const manifest = { generator: 'tools/art/world/export_world.mjs', realm: REALM || 'heart (tinted in the game)', buildings: {} };
-for (const [name, spec] of Object.entries(BUILDINGS)) {
+const old = path.join(OUT, 'manifest.json');
+if (ONLY && existsSync(old)) Object.assign(manifest.buildings, JSON.parse(readFileSync(old, 'utf8')).buildings);
+for (const name of WANTED) {
+  const spec = BUILDINGS[name];
   const r = await exportBuilding(name, spec);
   const src = readFileSync(new URL(spec.module, import.meta.url));
   manifest.buildings[name] = {
@@ -211,5 +201,7 @@ for (const [name, spec] of Object.entries(BUILDINGS)) {
   };
   log(name, 'written', JSON.stringify(Object.fromEntries(Object.entries(r.levels).map(([k, v]) => [k, v.tris]))));
 }
-writeFileSync(path.join(OUT, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
+// Sorted by name, so the manifest does not depend on the order of exports.
+manifest.buildings = Object.fromEntries(Object.keys(manifest.buildings).sort().map((k) => [k, manifest.buildings[k]]));
+writeFileSync(old, JSON.stringify(manifest, null, 2) + '\n');
 log('done');

@@ -9,12 +9,12 @@
   "task_state": "in_progress",
   "claimed_at": "2026-12-02T00:25:00Z",
   "lease_until": "2026-12-02T04:40:00Z",
-  "updated_at": "2026-12-02T00:45:06Z",
-  "expected_next_update_by": "2026-12-02T01:30:06Z",
+  "updated_at": "2026-12-02T00:50:21Z",
+  "expected_next_update_by": "2026-12-02T01:35:21Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": null,
-    "next_step": "failing tests for the generalised exporter (per-kind files, --only) and WorldModel.building(kind, realm, detail); then a shared paint library and the hearth as the first building"
+    "next_step": "exporter generalised (buildings.mjs, --only, per-module looks; vault bytes unchanged); next a shared paint library and the hearth as the first building"
   },
   "precheck": null,
   "gate_request": null,

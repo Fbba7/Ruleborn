@@ -1,0 +1,41 @@
+// The world's sculpted buildings (3D quality plan, tasks H and 5): each
+// one's sculpt module and, per part, its meshing grid cell and its
+// triangle budget at each detail level. A building's looks (its meshes in
+// the .glb) stay within the plan's ~1,800 triangles at FULL and ~700 at
+// MID (plan section 5).
+//
+// A module exports PARTS (its signed distance fields and their boxes),
+// `mat`, `paint`, `occluder` and, if it has more than one look, MESHES:
+// (byPart, { merged, turned }) -> the meshes to write. Without MESHES the
+// building is one mesh, "Body", of all its parts.
+
+export const LEVEL = {
+  full: { suffix: '', size: 512 },
+  mid: { suffix: '_mid', size: 256 },
+};
+
+export const BUILDINGS = {
+  vault: {
+    module: './vault.mjs',
+    parts: {
+      Base: { cell: 0.009, underside: 0.006 },
+      Lid: { cell: 0.008 },
+      Hoard: { cell: 0.01 },
+    },
+    tris: {
+      full: { Base: 960, Lid: 520, Hoard: 300 },
+      mid: { Base: 300, Lid: 280, Hoard: 100 },
+    },
+  },
+  hearth: {
+    module: './hearth.mjs',
+    parts: { Body: { cell: 0.009, underside: 0.006 } },
+    tris: { full: { Body: 1780 }, mid: { Body: 690 } },
+  },
+};
+
+// The files one building writes at one level.
+export function files(name, level) {
+  const base = `${name}${LEVEL[level].suffix}`;
+  return [`${base}.glb`, `${base}_mask.png`, `${base}_paint.jpg`];
+}

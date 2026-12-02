@@ -23,6 +23,15 @@ export const PAD = 0, PLINTH = 1, STONE = 2, BRASS = 3, GOLD = 4, IRON = 5, ROOF
 export const PIVOT = [0, 0.75, -0.6];
 export const OPEN_ANGLE = -1.95;
 
+// The vault's two looks on one atlas: shut, and open (the lid turned back on
+// its hinge, the hoard in the drum).
+export function MESHES(p, { merged, turned }) {
+  return [
+    merged('Shut', [p.Base, p.Lid]),
+    merged('Open', [p.Base, turned(p.Lid, PIVOT, OPEN_ANGLE), p.Hoard]),
+  ];
+}
+
 const TAU = Math.PI * 2;
 
 // The nearest-surface accumulator shared by the parts.
