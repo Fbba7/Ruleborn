@@ -183,6 +183,22 @@ the status files, requests and scheduled-task prompts.
     [`docs/progress/lead.md`](docs/progress/lead.md), "The program's
     scheduled tasks and sessions".
 
+- **2 December 2026, about 10:20 UTC:** the owner ordered, in the chat
+  of the overseer session, after asking what a stop would cost: "Then
+  when stopping does not hurt our plan in terms of timing stop".
+  - **The clean point is the end of the lead's review of
+    3D3-SM1-orders** (its merge lock on candidate `ec8e2934`, until about
+    11:00 UTC): merged or sent back, its result is kept, and nothing
+    running is thrown away.
+  - **Until then** the lead starts no new task and merges nothing but
+    that candidate. The running builders keep working on their current
+    tasks, committing and pushing to their own branches as they go.
+  - **When that review ends, the program stops**, as a stop under this
+    section: every builder stops cleanly (below), the lead merges
+    nothing more, and the overseer disables every enabled scheduled
+    task. It stays stopped until the owner, in their own words, says
+    what comes next.
+
 A session that is in the middle of a turn when the program is stopped
 finishes cleanly, so no work is lost: commit and push what it has to its
 own branch (never to main), set `agent_state: stopped` in its status file,
