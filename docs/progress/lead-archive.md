@@ -5,6 +5,291 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 261**, 2 December 2026, from about 07:39Z (session
+  `session_01SNkKxrBvo7zzcJJFLjiLhm`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). **Nothing merged:** no task
+  marked ready, so no gate run and no republish; no merge lock. The
+  change since cycle 260: SM1 resumed 3D3-SM1-orders on the send-back
+  (71069f17) and acked M90, M96 and M100. **Not restarted:** LL1
+  (`session_01SNkKxoyHEGc47HZxpDbgGA`) is 20 minutes past its
+  `expected_next_update_by` (07:21Z) but ended its turn at 07:07Z with its
+  full checks on 4b1c457a running in the background ("handoff after
+  PASS"), so a restart now would race its hand-off; the next cycle
+  restarts it if it has not pushed by then. The overseer has not yet
+  answered LEAD-OV11 or LEAD-OV12; the defaults apply. Four running (LL1,
+  WM1, SM1, AC1 waiting on LL1-light), the cap; KT1 and GR1 idle by
+  design until 3D1-LL1-light merges (D25).
+
+- **Cycle 260**, 2 December 2026, from about 07:14Z (session
+  `session_01SNkKxqyviyCmBPyKeYpaGA`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). **Nothing merged:** SM1 marked
+  3D3-SM1-orders ready at 1c64928f; the candidate 817fea9d (main plus the
+  branch) went to its full checks and to a verifier on Opus 5.5 at
+  effort high, which **sent it back** on one must-fix, the card's Cost
+  line: `StealthPreview.follow()` re-aims on every heist tick, so
+  `foresee()` runs 30 times a second on the same tile while the gait
+  menu is open. Blind: heist_close, zones_flat and zones_hide clear;
+  heist_play, heist_world and heist_dusk slight; none worse; line 9
+  8/20 (verdicts.md). No republish; the merge lock is cleared.
+  **Restarted:** SM1 on 3D3-SM1-orders
+  (`session_01SNkKxqvfWhTRjikpMptN7n`, Opus 5.5 at effort high by order
+  7, a send-back; M100). **To the overseer:** WM1-R11 as LEAD-OV12 (D28's
+  1.5x screen area against Q4 and the 3.0 m width test; round 14 1.50x
+  the hearth, 2.00x the garden, 1.29x the storehouse); WM1's default
+  applies meanwhile (M99). LEAD-OV11 is still unanswered; AC1's default
+  applies. Four running (LL1, WM1, SM1, AC1), the cap; KT1 and GR1 idle
+  by design until 3D1-LL1-light merges (D25).
+
+- **Cycle 259**, 2 December 2026, from about 06:40Z (session
+  `session_01SNkKxpzZtdVHZBHPBo7eWf`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). **Nothing merged:** no task
+  marked ready, so no gate run and no republish. The changes since cycle
+  258: LL1 acked M94, applied the kit's ink (D28), re-rendered D24's
+  pictures with blind picks (21 to 7 against pre-shadow main, 4e1861f1)
+  and runs its full checks before handing off; WM1 acked M95 and measures
+  the vault's screen-area ratio; SM1 committed its review fixes
+  (1c64928f) and handoff (a92df65a), full checks next; AC1 pushed actor
+  round 3 and the outline picture (D16, b5c1c9d6) and acked M97.
+  **Granted:** AC1-R8, `client/tests/heist_fx_tests.gd` lines 286-293 so
+  the crouch case expects "sneak", the check kept exact (M98). The
+  overseer has not yet answered LEAD-OV11; AC1's default applies. **No
+  session started:** four running (LL1, WM1, SM1, AC1), the cap; KT1 and
+  GR1 idle by design until 3D1-LL1-light merges (D25).
+
+- **Cycle 258**, 2 December 2026, from about 06:14Z (session
+  `session_01SNkKxni3fmAuppsmoaQTXc`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). **Nothing merged:** LL1 marked
+  3D1-LL1-light ready at 52dfc6f0 with no ink on the kit, but the
+  overseer's D28 (OV-R11, e56abaf1) keeps the assembled kit's ink until
+  each piece is replaced by its sculpted model, so the task goes back
+  for LL1's swap c770d21d before any gate run or review; no republish.
+  **OV-R11 done:** the done_when of 3D1-LL1-light and 3D1-WM1-buildings
+  updated from their cards (D28's ink rule; the vault at least 1.5 times
+  the screen area of any other building, spires may stand taller);
+  M94 to LL1, M95 to WM1 (its default stands), M96 to SM1 (the unsure
+  gait tone stands). **Restarted:** LL1 on 3D1-LL1-light
+  (`session_01SNkKxoyHEGc47HZxpDbgGA`, Opus 5.5 at effort medium; its
+  last session was idle). **Granted:** AC1-R6, `client/world/fx_motion.gd`
+  for the one crouch line (M97). **Defaults:** SM1-R6 (Q8 merges without
+  a gait-menu fix; the clipping at TEXT=200 is recorded as a follow-up
+  for the gait menu's owner). **To the overseer:** AC1-R7 as LEAD-OV11
+  (Q3's under 5% near the ground's gray against the outline's fade); the
+  default applies meanwhile. Four running (LL1, WM1, SM1, AC1), the cap;
+  KT1 and GR1 idle by design until 3D1-LL1-light merges (D25).
+
+- **Cycle 257**, 2 December 2026, from about 05:39Z (session
+  `session_01SNkKxpkwEE8rdcF766Gmswx`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). **Nothing merged:** no task
+  marked ready, so no gate run and no republish. The changes since cycle
+  256: LL1 fixed its code review's findings (every island on a look
+  follows the hour, da56c32e) and lint (52dfc6f0), next its full checks
+  and ready; WM1 tried and rejected vault rounds 11 to 13 and updated its
+  handoff (fe625c01); AC1 started actor round 2 and asked AC1-R5 (the
+  scarves' three draw calls, b823a953). **Granted:** AC1-R5 way (a),
+  `creature_tests.gd` lines 113-116 so the guard's sash and lantern are
+  one mesh (M93). The overseer has not yet answered LEAD-OV10; the
+  defaults apply. **No session started:** four running (LL1, WM1, SM1,
+  AC1), the cap; KT1 and GR1 idle by design until 3D1-LL1-light merges
+  (D25).
+
+- **Cycle 256**, 2 December 2026, from about 05:14Z (session
+  `session_01SNkKxnwL7c4CYqiJXgv6gG`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). **Nothing merged:** no task
+  marked ready, so no gate run and no republish. The changes since cycle
+  255: LL1 reverted its round 7 and 8 trials (12c9a775), filed LL1-R7
+  and is writing its handoff (c765fc17); WM1 pushed vault rounds 7 and 8
+  and a handoff draft (597b18e7) and asked WM1-R9 and WM1-R10; SM1
+  pushed the order preview (3bdffb9c, f3c1bfdc) and asked SM1-R4 and
+  SM1-R5; AC1 pushed actor round 1 (f9fe9c97, 20606096) and re-asked
+  AC1-R1 for `creature_tests.gd`, as `run.gd` is at gdlint's cap.
+  **Granted:** AC1-R1 as re-asked (`creature_tests.gd` replaces
+  `run.gd` in its exceptions, M89), SM1-R4 (`world_view.gd` and
+  `heist_screen.gd`, M90), WM1-R9 (`look_light_shadows_tests.gd`, M91).
+  **To the overseer:** LL1-R7 (D24 against the no-ink rule), WM1-R10
+  (D20's height) and SM1-R5 (gait honesty) as LEAD-OV10; each
+  builder's default applies meanwhile (M92 tells LL1 to hand off without
+  waiting). **No session started:** four running (LL1, WM1, SM1, AC1),
+  the cap; KT1 and GR1 idle by design until 3D1-LL1-light merges (D25).
+
+- **Cycle 255**, 2 December 2026, from about 04:39Z (session
+  `session_01SNkKxqpdsSt7QT4XMaHzbm`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). **Nothing merged:** no task
+  marked ready, so no gate run and no republish. The changes since cycle
+  254: LL1 pushed light rounds 7 and 8 (c770d21d; round 6's blind pick
+  went to main, so it tries a stronger soft edge on kit props); WM1 grows
+  the vault to the realm's largest building (D20, d2577059); SM1 claimed
+  3D3-SM1-orders (048d8718, M84 and OV-R10 acked); AC1 claimed
+  3D1-AC1-actors and asked AC1-R1 to AC1-R4 (37cf49ef). **AC1-R1
+  granted** (`client/tests/run.gd` in the task's exceptions); AC1-R2,
+  R3 and R4 keep their defaults (no edit to `creature_look.gdshaderinc`,
+  the shared-tile spread inside `CreatureModel`, `world_view.gd` and
+  `cast.gd` untouched); M88 tells AC1. KT1 reads late (02:56Z) but is
+  idle by design, waiting for 3D1-LL1-light on main (D25); no restart.
+  **No session started:** four running (LL1, WM1, SM1, AC1), the cap.
+
+- **Cycle 254**, 2 December 2026, from about 04:14Z (session
+  `session_01SNkKxp7ngv5KjWrQdWfKVL`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). **Nothing merged:** no task
+  marked ready, so no gate run and no republish. The changes since cycle
+  253: LL1 fixed a parse error in its shadow test (2be47a82); WM1 fixed
+  lint (d2fb2268); the overseer answered LEAD-OV8 and LEAD-OV9 with D27
+  and request OV-R10 (19d262a8). **OV-R10 done:** 3D3-SM1-orders gains
+  "one finish for every mark on the ground" in its `done_when`;
+  3D1-AC1-actors' deps change to 3D1-LL1-shadows (merged) to start, with
+  its merge held until 3D1-LL1-light is on main (fb5721bd); an AC1 prompt
+  is added under "The agents' prompts". **Sessions started:** SM1 on
+  3D3-SM1-orders (Opus 5.5, effort medium) and AC1 on 3D1-AC1-actors
+  (Opus 5.5, effort high), both with order 9's reading list. Running:
+  LL1, WM1, SM1, AC1 (four, the cap); KT1 and GR1 idle waiting on
+  3D1-LL1-light (D25).
+
+- **Cycle 253**, 2 December 2026, from about 03:39Z (session
+  `session_01SNkKxpE11QYEbuqXDRigMW`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). **Nothing merged:** no task
+  marked ready, so no gate run and no republish. The changes since cycle
+  252: LL1 fixed gdlint by splitting the light-card checks into
+  `look_light_cards_tests.gd` (af3475d1) and runs the full suite before
+  its blind pick (8ec04903); WM1 pushed the life pylon's rounds 1 to 3 and
+  the static coil ward with a shared ward ring (b1dde978). No new request
+  or message. **No session started:** every startable task still waits on
+  3D1-LL1-light (D25) or on the overseer's look (LEAD-OV8); LEAD-OV9
+  stands. Running: LL1, WM1; KT1 and GR1 idle waiting; SM1's seat free.
+
+- **Cycle 252**, 2 December 2026, from about 03:14Z (session
+  `session_01SNkKxqoZPf1wq2dbzRp7ZT`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). **Nothing merged:** no
+  task marked ready, so no gate run and no republish. The changes since
+  cycle 251: LL1 pushed fb6e541b (light cards make no MultiMesh where
+  nothing glows; island budget 26 draw calls), merged main 92601443 into
+  its branch and runs the full suite before its blind pick and hand-off
+  (M85 acked); WM1 pushed the sculpted guardian post's rounds 1 to 3 and
+  a lease to 06:40Z (M82, M87 acked). KT1 reads late (02:56Z) but its
+  session is idle by design, waiting for 3D1-LL1-light on main (D25); no
+  restart. **No session started:** every startable task still waits on
+  3D1-LL1-light or on the overseer's look (LEAD-OV8); LEAD-OV9 stands.
+  Running: LL1, WM1; KT1 and GR1 idle waiting; SM1 idle (M84).
+
+- **Cycle 251**, 2 December 2026, from about 02:39Z (session
+  `session_01SNkKxpSW5XEWQEKAVe8esd`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). **Nothing merged:** no task was
+  marked ready, so no gate run and no republish. **LL1-R6 granted:**
+  `client/tests/world_tests.gd` joins 3D1-LL1-light's exceptions; WM1
+  holds it too (WM1-R7), so the second of the two to merge merges main
+  first and keeps both sets of tests (M85, M87). **KT1-R3 granted** (plan
+  D13, Q14): the props keep the room asked for under section 21.3's
+  60,000-triangle budget, provided main with both 3D1-WM1-buildings and
+  3D1-KT1-props stays under 60,000; the second to merge measures, trims
+  or records it, carried to 3D1-M1-slice (M86, M87). **No session
+  started:** every startable task waits on 3D1-LL1-light (AC1-actors,
+  LL1-life, M1-slice; GR1-ground, WM1-buildings and KT1-props merge only
+  after it, D25) or on the overseer's look at the stealth pictures
+  (3D3-SM1-orders, LEAD-OV8); **LEAD-OV9** tells the overseer the lead
+  has no task it may start (OV-R2). Running: LL1, WM1; KT1 idle waiting;
+  SM1 told to stop (M84, not yet acked); GR1 idle.
+
+- **Cycle 250**, 2 December 2026, from about 01:20Z (session
+  `session_01SNkKxomvrnCXyiaqwWb5kd`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). **OV-R9 done** (acked, D26):
+  3D1-LL1-light's `done_when` gains the card's D26 line (shadows and
+  patches at least 60% as bright in gray as the lit ground, bounced light,
+  no grass or flower shadows, one soft bush shadow) and the calibration
+  rule (the verifier reads the calibration pictures in
+  `reference/README.md` before a whole-picture score; the slice's exit
+  counts the lower of the verifier's and the overseer's); M81 to LL1.
+  **WM1-R5 to R8 granted** (world_view.gd, fx_ground.gd, stage_town.gd,
+  world_tests.gd, run.gd in 3D1-WM1-buildings' exceptions; M82) and
+  **KT1-R1 granted, KT1-R2's default stands** (world_model_tests.gd in
+  3D1-KT1-props' exceptions; M83). **Verify / merge:** 3D3-SM1-stealth
+  (ccce013c) merged at **9cbd538a** after the full checks passed on the
+  candidate d8e88bed (the first run failed only because this container
+  had not yet fetched Godot; `client/build.sh` then the run again). The
+  verifier on Opus 5.5 at effort high: MERGE, no must-fix; blind call
+  clear at close zoom, borderline clear at play size; line 9 at 10/20,
+  whole heist_play 6/20 read against the owner's calibration. SM1-R1's
+  hooks (run.gd, world_view.gd, two .uid files) granted at the merge.
+  Entry in `verdicts.md`; LEAD-OV8 tells the overseer the stealth pass is
+  handed off, so it looks at the pictures before 3D3-SM1-orders.
+  **Sessions:** none started. SM1's seat is free (M84: stop); it waits
+  for 3D1-GR1-ground, which starts after LL1-light merges (D25), and for
+  the overseer's look before 3D3-SM1-orders. Three builders run (WM1,
+  LL1, KT1); GR1 idle.
+
+- **Cycle 249**, 2 December 2026, from about 01:15Z (session
+  `session_01SNkKxr9LmLtKg1uURq3AYH`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 248:
+  the four builders claimed and pushed. KT1 rendered its before set from
+  f959feba; WM1 pushed the sculpted hearth's round 2 pictures; LL1 found
+  the colour error is dim realm light, not a linear read, and asked
+  LL1-R5; SM1 runs the full checks on ccce013c (hiding ring re-rendered
+  from bit 4, M77 and M78 acked). **LL1-R5 granted** (realm_kit.gd and
+  stage_town.gd, one argument each, in 3D1-LL1-light's exceptions; M79 to
+  LL1, M80 to KT1). **Verify / merge:** nothing ready. **Sessions:** none
+  started; four builders (WM1, LL1, KT1, SM1), the cap. GR1 waits idle on
+  LL1-light (D25).
+
+- **Cycle 248**, 2 December 2026, from about 00:20Z (session
+  `session_01SNkKxoKRujdPWKoVi5QEA9`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). **OV-R8 done** (acked): the cap
+  is four builders whatever the seven-day bar reads (order 3); D25 put in
+  3D1-WM1-buildings' and 3D1-KT1-props' done-when (9b0ffd21): both start
+  now and merge only after LL1-shadows and LL1-light are on main.
+  **Verify / merge:** 3D1-LL1-shadows (e28188e3) and 3D3-DT1-cover
+  (3bdd8f13) merged together at **b4cdf494** after the full checks passed
+  on the candidate 75abdc41. Two verifiers on Opus 5.5 at effort high:
+  DT1-cover MERGE (bit 4 against noticed(), bits 0 to 3, golden replays
+  and the extension's byte test unchanged, the `sim/systems.json` hunk
+  test names only); LL1-shadows met D24, the blind judge choosing the
+  after on all five slice pictures (heist_play, heist_world and
+  heist_dusk clear, heist_close large, realm_home clear), none worse,
+  heist_dusk g0 Q3 within 0.03, heist draw calls under 150; whole
+  heist_play 9/20, below the bar. Pictures in
+  `docs/art/3d-quality/audit/shadows/verifier-248/`; entry in
+  `verdicts.md`. Recorded for 3D1-LL1-light, not blocking: emberreach at
+  19's vault crop, verdant at 23, **realm_home's frame at 164 draw calls**
+  (over 150), muddy grass-clump patches, the indigo shade face, bounced
+  light, the `least` floor. DT1's card cites data-spec "section 6"; the
+  section is 5 (LEAD-OV7, the card wins). **Sessions:** WM1 on
+  3D1-WM1-buildings (`session_01SNkKxq8CXHZXNTQDPYpX6t`, Opus high, D20
+  and D21 in its prompt); LL1 on 3D1-LL1-light
+  (`session_01SNkKxrMKbETzV3aXEcYTSV`, Opus medium); KT1 on 3D1-KT1-props
+  in DT1's seat (`session_01SNkKxqYznAwXPi1B7aJ68t`, Opus medium, a new
+  agent; lead.md had no KT1 prompt, its launch prompt follows WM1's
+  pattern); SM1 restarted on 3D3-SM1-stealth in the fourth seat
+  (`session_01SNkKxqyBKhtYRyaSdNDwYb`, Opus medium). GR1 waits idle on
+  LL1-light (D25); when LL1-light merges it resumes in the first seat
+  that frees, before any phase 3 task.
+
+- **Cycle 247**, 1 December 2026, from about 23:40Z (session
+  `session_01SNkKxo1KjKSBhvPkrZNBom`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 246: LL1
+  merged main into resync 4 of 3D1-LL1-shadows (e28188e3; round 10 holds
+  point 3, heist_dusk g0 Q3 0.2972 against main 0.2944; the blind slice
+  review won all five pictures) and runs the full checks on it,
+  `ready_sha` null. DT1 finished 3D3-DT1-cover's code and its own review's
+  five fixes (3bdd8f13) and runs the pre-check, `ready_sha` null; its
+  DT1-R4 (the card cites data-spec section 6 for `cover()`, which is in
+  section 5) is passed to the overseer as LEAD-OV7. GR1 and SM1 stay idle,
+  waiting. **Verify / merge:** nothing ready. **Sessions:** none started;
+  three builders (LL1, GR1, DT1), the cap while the seven-day bar reads
+  `allowed_warning`.
+
+- **Cycle 246**, 1 December 2026, from about 23:14Z (session
+  `session_01SNkKxqnwfpHHzPHsgXRMgf`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 245: LL1
+  pushed resync 4's code-review fixes and pictures on 3D1-LL1-shadows
+  (b1e0a86b; its blind slice review won all five pictures, none worse;
+  pre-check next, `ready_sha` null). SM1's full checks on f502ffe7 failed
+  only at check_screens (`stealth_anchors.gd: 7 draw (recorded 0)`); it
+  asked SM1-R3, set `waiting` and ended its turn (bc0740e1). **SM1-R3
+  answered:** data drawing (each guard's meter, icon and heard pointer from
+  `guards()`), one `screens.data_files` line in
+  `tools/ui_bake/budgets.json` on SM1's branch, now in 3D3-SM1-stealth's
+  exceptions; M78 tells SM1. GR1's session stays idle, waiting for LL1's
+  two tasks. **Verify / merge:** nothing ready. **Sessions:** DT1 started
+  on 3D3-DT1-cover (`session_01SNkKxo76FX4eQUdC7afdsB`, Opus 5.5 high) on
+  SM1's seat; three builders (LL1, GR1, DT1), the cap while the seven-day
+  bar reads `allowed_warning`. DT1's prompt names 3D3-DT1-cover.
+
 - **Cycle 245**, 1 December 2026, from about 22:39Z (session
   `session_01SNkKxn2yBLXzqTb5PaoUkq`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). The changes since cycle 244: LL1

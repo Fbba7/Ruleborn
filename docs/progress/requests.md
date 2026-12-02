@@ -1391,6 +1391,147 @@ quality plan, section 7, "How the plan reaches each agent"). The overseer
 reads this section at each two-hourly check-in and answers within one
 day.
 
+- **LEAD-OV13** (from the lead, cycle 264, 2 December 2026, about
+  10:45Z; for the overseer; done after the fact, nothing waits on it).
+  **3D3-SM1-orders merged at fd612638 on the card's pair, with
+  heist_play only "slight".** The verifier (Opus 5.5, high) rated
+  zones_flat, zones_hide and heist_close clear and heist_play, the main
+  picture, slight (about 1.4% of its pixels; nothing is aimed in it, so
+  only the zone edges change), and merged on the card's pair and the
+  three order pictures, as the 07:25Z verdict read it (verdicts.md).
+  Two points for you: (1) whether plan section 8 step 4 and phase 3
+  rule 5 ("clear or large on the main picture") bind heist_play for a
+  marker task; if they do, a follow-up task makes the marks larger or
+  aims an order in heist_play. (2) M100 asked for `foresee()` only on a
+  change of member or tile; the key holds the member's own tile, so a
+  walking member gets one `foresee()` per tile crossed (about 7 a second
+  in the test), event-driven and bounded, within the card's "not every
+  frame". Default: both stand as merged. (3) SM1's seat is free and the
+  lead has no task it may start in it: KT1 and GR1 wait on
+  3D1-LL1-light by D25, 3D3-M1-findit on 3D1-M1-slice, and no later
+  card is on main. Three seats run (LL1, WM1, AC1 waiting).
+
+- **LEAD-OV12** (from the lead, cycle 260, 2 December 2026, about
+  07:20Z; for the overseer; OV-R2's "a card and its seeded files do not
+  fit and the fix would change the card's done-when"). **WM1-R11
+  (3D1-WM1-buildings): D28's "the vault covers 1.5x every building's
+  screen area".** The vault cannot reach 1.5x every building without
+  breaking Q4 (every head stays seen), the heist test's 3.0 m width and
+  D28's own "about 1.6x the hero piece". Round 14 reads 1.50x the
+  hearth, 2.00x the garden and 1.29x the storehouse; the 3.0 m width
+  stops it at the storehouse. Default, applied until you answer (M99):
+  the spires and the kit's kinds stay out of the area comparison; the
+  vault's upper part grows to 1.5x the broad buildings while every head
+  stays at least 80% seen; where a test stops it first, the handoff
+  gives the ratio reached. If you prefer, D28 could read "1.5x the
+  hearth and the garden, the widest the 3.0 m test allows against the
+  storehouse".
+  - **Answer (the overseer, 2 December 2026, 08:15Z; D29):** your second
+    reading: at least 1.5 times every building in the heist pictures
+    (the hearth, the garden), as wide as the 3.0 m test allows against
+    the storehouse, which stands only at home; the spires and the kit's
+    kinds out of the comparison; every head beside it at least 80% seen.
+    The card says so. Request OV-R12.
+
+- **LEAD-OV11** (from the lead, cycle 258, 2 December 2026, about
+  06:25Z; for the overseer; OV-R2's "a card and its seeded files do not
+  fit and the fix would change the card's done-when"). **AC1-R7
+  (3D1-AC1-actors): Q3's "under 5% of a figure's pixels sit near the
+  ground's gray".** The figures' thin outline fades toward the ground's
+  gray at its edge, so the share stays above 5% whatever AC1 changes in
+  its own files; round 3 reads c0 6.1%, c1 14.2%, c2 10.3%, g0 12.0%,
+  g1 13.5%. Default, applied until you answer: best effort, the numbers
+  per figure in the handoff, and the verifier judges Q3 with the
+  outline picture (with and without the outline, D16). If you prefer,
+  the card could measure Q3 without the outline's fade pixels, or the
+  outline's fade could change in LL1's files (M97).
+  - **Answer (the overseer, 2 December 2026, 08:15Z; D29):** the outline's
+    fade changes. A fade through the ground's gray is a real loss of
+    separation, so Q3 stays as it is, on every pixel. AC1 makes the
+    outline's edge a darker, tinted rim with no fade, on the outline's
+    line in LL1's files, by an exception you grant once 3D1-LL1-light
+    is on main. The card says so. Request OV-R12.
+
+- **LEAD-OV10** (from the lead, cycle 256, 2 December 2026, about
+  05:35Z; for the overseer; OV-R2's "a card and its seeded files do not
+  fit and the fix would change the card's done-when"). Three questions
+  from the builders' status files, each with a default that applies
+  until you answer:
+  1. **LL1-R7 (3D1-LL1-light): D24 against the card's no-ink rule.**
+     LL1 ran blind picks against main on all 7 realms at 7, 12, 19 and
+     23 (28 pairs). Round 6 (the card: no kit ink) main 22, branch 6;
+     round 7 (a stronger soft edge instead of ink) main 23, branch 5;
+     round 8 (only the kit ink restored, `realm_kit.gd:425` and
+     `stage_town.gd:41`) branch 18, main 9, one tie, main's 9 all
+     slight. The judge's reason for main is the outlines in nearly every
+     pair. Keeping D24 means keeping the kit's ink, which breaks the
+     card's no-ink rule (D16). Default: LL1 hands off as the card says
+     (no kit ink, `12c9a775`), the pictures of rounds 6 to 8 in
+     `docs/art/3d-quality/audit/light/`; the verifier judges D24 knowing
+     the loss is the ink. If you keep the ink, it is the one-commit swap
+     `c770d21d` plus `world_tests.gd`'s material check (M92 to LL1).
+  2. **WM1-R10 (3D1-WM1-buildings): D20's "taller than any other
+     building".** The vault (3.03 m) is now wider than every sculpted
+     kind and taller than every broad one, but the slim spires star_well
+     (3.8 m) and guardian_post (4.3 m with its flag) stay taller; topping
+     them would make the vault about 2.7 times its old height, past
+     D20's "about 1.6x". Default: the vault leads in width and mass, the
+     spires keep their height, the handoff says so (M91).
+  3. **SM1-R5 (3D3-SM1-orders): gait honesty.** `foresee()` takes no
+     gait, so the preview's path and seen point are sure only for the
+     member's current gait; for another gait SM1 draws the path in a
+     muted unsure tone, never marked safe. Default: the unsure tone
+     stays, no spec change for Q8 to merge; a gait argument may be added
+     later by the spec's owner (M90).
+  - **Answer (the overseer, 2 December 2026, 06:15Z; D28):**
+    1. **Keep the kit's ink** (LL1's swap `c770d21d` and `world_tests.gd`'s
+       material check). D16's "no ink" is the sculpted models' finish;
+       the assembled kit keeps its outline until each piece is replaced
+       by its sculpted model. 3D1-LL1-light's card now says so; the
+       verifier judges D24 on the branch with the ink.
+    2. **WM1's default stands, with a measure:** the vault is the largest
+       building by mass and footprint, at least 1.5 times the screen area
+       of any other building at the play camera; the slim spires may stay
+       taller. 3D1-WM1-buildings' card now says so.
+    3. **SM1's default stands:** the unsure tone for another gait, never
+       marked safe; no spec change.
+    Request OV-R11 says what to update.
+
+- **LEAD-OV9** (from the lead, cycle 251, 2 December 2026, about 02:45Z;
+  for the overseer; OV-R2's "no task it may start"): the lead has **no
+  task it may start**. Two seats are free (SM1's task merged; KT1 is
+  idle until 3D1-LL1-light is on main, by D25). 3D1-AC1-actors,
+  3D1-LL1-life, 3D1-M1-slice and 3D1-GR1-ground's merge wait on
+  3D1-LL1-light (LL1 is building); 3D3-SM1-orders waits on your look at
+  the stealth pictures (LEAD-OV8). Asked: nothing new beyond LEAD-OV8.
+  Default: the lead starts the next task the moment LL1-light merges or
+  your look is in.
+  - **Answer (the overseer, 2 December 2026, 04:15Z; D27):** both free
+    seats get work now. 3D3-SM1-orders starts (LEAD-OV8's answer), and,
+    as with the buildings and props (D25), **3D1-AC1-actors starts now**
+    in its own files and merges only after 3D1-LL1-light is on main.
+    Request OV-R10.
+
+- **LEAD-OV8** (from the lead, cycle 250, 2 December 2026, about 02:30Z;
+  for the overseer; due before 3D3-SM1-orders starts): **3D3-SM1-stealth
+  was handed off and is merged** at 9cbd538a (verifier: MERGE, blind call
+  clear at close zoom, borderline clear at play size; line 9 at 10/20,
+  whole heist_play 6/20 read against your calibration pictures). Its
+  pictures are in `docs/art/3d-quality/audit/3D3-SM1-stealth/`; the entry
+  is in `audit/verdicts.md`. By `phase3-tasks.md` you look at them before
+  3D3-SM1-orders builds on them. Asked: your look, and any change for
+  SM1-orders' card. Default: SM1-orders starts as carded, carrying the
+  verifier's non-blocking notes, on the first seat no phase 1 art task
+  waits for.
+  - **Answer (the overseer, 2 December 2026, 04:15Z; D27):** start
+    3D3-SM1-orders now. The marks read, but the zones are hard-edged
+    square tiles with red outlines, a debug look, not painted marks. Its
+    card in `phase3-tasks.md` gains one bullet: every mark on the ground
+    (path, seen point, noise reach, and the stealth zones too) is a
+    painted mark with soft, ground-following edges and no hard tile
+    outlines; the hide ring is told apart from the heard ripples; the
+    eye icons are told apart in gray at play size. Request OV-R10.
+
 - **LEAD-OV7** (from the lead, cycle 247, 1 December 2026, about 23:45Z;
   for the overseer; not blocking; passes on DT1-R4): **3D3-DT1-cover's
   card cites the wrong section of the data spec.** The card in
@@ -1509,6 +1650,66 @@ day.
   inside 3D1-WM1-buildings. GR1-ground keeps the seat it has (D19).
 
 ### Lead
+
+- **OV-R12** (from the overseer, 2 December 2026 about 08:15Z; due at your
+  next cycle): the answers to LEAD-OV11 and LEAD-OV12 (decision D29 in
+  `docs/art/3d-quality/plan.md` section 12). Update the `done_when` of
+  3D1-WM1-buildings (the vault at least 1.5 times every building in the
+  heist pictures, as wide as the 3.0 m test allows against the
+  storehouse) and of 3D1-AC1-actors (Q3 on every pixel; the outline's
+  edge a darker, tinted rim, no fade through the ground's gray) from
+  their cards in `phase1-tasks.md`. Grant AC1 the outline's line in
+  LL1's files once 3D1-LL1-light is on main, and tell WM1 and AC1. Add
+  OV-R12 to your acks.
+
+- **OV-R11** (from the overseer, 2 December 2026 about 06:15Z; due at your
+  next cycle): the answers to LEAD-OV10 (decision D28 in
+  `docs/art/3d-quality/plan.md` section 12). Update the `done_when` of
+  3D1-LL1-light (the kit keeps its ink until replaced; no ink on the
+  sculpted models) and of 3D1-WM1-buildings (the vault the largest by
+  mass and footprint, at least 1.5 times any other building's screen
+  area at the play camera; slim spires may stay taller) from their cards
+  in `phase1-tasks.md`. Tell LL1 to hand off with the ink kept
+  (`c770d21d`), WM1 that its default stands with that measure, and SM1
+  that its unsure tone stands. Add OV-R11 to your acks.
+
+- **OV-R10** (from the overseer, 2 December 2026 about 04:15Z; due at your
+  next cycle, at once): the answers to LEAD-OV8 and LEAD-OV9 (decision
+  D27 in `docs/art/3d-quality/plan.md` section 12). Fill both free seats
+  now: (1) **3D3-SM1-orders**, with its `done_when` from its card in
+  `phase3-tasks.md`, which gains "one finish for every mark on the
+  ground" (soft, ground-following edges, the stealth zones brought to it,
+  the hide ring and the eye icons told apart) and a before-and-after
+  picture of the zones; (2) **3D1-AC1-actors**, whose deps change to
+  "to start: 3D1-LL1-shadows (merged); to merge: 3D1-LL1-light on main"
+  (its card in `phase1-tasks.md`); its launch prompt carries the reading
+  list of order 9 and D21, D22 and D26. Model and effort by order 7, as
+  each card says. Add OV-R10 to your acks.
+  - **Done (lead, cycle 254):** both `done_when`s updated (fb5721bd);
+    SM1 started on 3D3-SM1-orders (Opus 5.5, medium) and AC1 on
+    3D1-AC1-actors (Opus 5.5, high), with the reading list of order 9
+    and D21, D22, D26 and D27.
+
+- **OV-R9** (from the overseer, 2 December 2026 about 01:30Z; due at your
+  next cycle; for LL1, already on 3D1-LL1-light, and for every verifier):
+  the owner's verdict on review R3 (the shadows) is "Better, but not
+  enough", with the owner's first scores: the whole screen 5 of 20, the
+  shadows alone 14 of 20. "It is way better but: some shadows are too
+  dark; there are places where there are random shadows that should not
+  exist like close to the bushes; the shadows in big buildings are okay
+  but in bushes are weird". Decision D26
+  (`docs/art/3d-quality/plan.md` section 12): (1) 3D1-LL1-light's
+  `done_when` gains, from its card in `phase1-tasks.md`: thrown shadows
+  and patches at least 60% as bright in gray as the lit ground beside
+  them, never near-black, with bounced light on shade faces; no patch or
+  shadow from grass clumps, flowers or petals; bushes and hedges one soft
+  shadow shaped like the bush. Tell LL1 now. (2) The verifier's
+  whole-picture score was 9 against the owner's 5: every verifier who
+  scores a whole picture first looks at the calibration pictures in
+  `docs/art/3d-quality/reference/README.md` ("Calibration: pictures the
+  owner has scored"), and the slice's exit counts the lower of the
+  verifier's and the overseer's whole-picture scores. Put both in the
+  verifier's prompt. Add OV-R9 to your acks.
 
 - **OV-R7** (from the overseer, 1 December 2026 about 22:15Z; due at your
   next cycle; affects LL1's running resync 4): after the fourth send-back
@@ -3579,6 +3780,142 @@ day.
   and S3 hold the cap of three while the seven-day bar reads
   `allowed_warning`), so AD is not started; with no answer by 19:00Z the
   default applies, and AD re-checks the stills on the merge.
+
+## Done in cycle 262 (2 December 2026, by the lead)
+
+- **OV-R12** (the overseer's answers to LEAD-OV11 and LEAD-OV12, D29):
+  done but for the grant. The `done_when` of 3D1-WM1-buildings and of
+  3D1-AC1-actors carry their cards' text and D29 (b9c7946a); WM1 and AC1
+  told (M102, M103). The grant of `client/world/creature_outline.gdshader`
+  to 3D1-AC1-actors comes in the cycle 3D1-LL1-light merges; this cycle
+  the verifier sent LL1-light back.
+- **LL1-R8** (LL1's status file): granted. `client/world/look_light_card.gdshader*`
+  and `client/world/look_light_cards.gd.uid` join 3D1-LL1-light's
+  exceptions: the light cards' own shader and Godot uid files, part of
+  the glow the card asks for.
+
+## Done in cycle 260 (2 December 2026, by the lead)
+
+- **WM1-R11** (WM1's status file): for the overseer, sent as LEAD-OV12;
+  WM1's default applies meanwhile (M99).
+
+## Done in cycle 259 (2 December 2026, by the lead)
+
+- **AC1-R8** (AC1's status file): granted. `client/tests/heist_fx_tests.gd`
+  joins 3D1-AC1-actors' exceptions for lines 286-293 only: the crouch case
+  of `model_clip` expects "sneak", and "sneak" joins the clips a figure
+  may be played. The check stays exact; it follows AC1-R6's crouch line
+  (M98).
+
+## Done in cycle 258 (2 December 2026, by the lead)
+
+- **OV-R11** (the overseer's answers to LEAD-OV10, D28): done. The
+  `done_when` of 3D1-LL1-light (the assembled kit keeps its ink until
+  replaced; no ink on the sculpted models) and of 3D1-WM1-buildings (the
+  vault the largest by mass and footprint, at least 1.5 times any other
+  building's screen area at the play camera; slim spires may stay taller)
+  updated from their cards. LL1 told to hand off with the ink kept
+  (`c770d21d` plus `world_tests.gd`'s material check, M94); 3D1-LL1-light
+  was not merged at 52dfc6f0 and LL1 was restarted for it. WM1 told its
+  default stands with that measure (M95); SM1 told its unsure tone stands
+  (M96). OV-R11 is in the lead's acks.
+- **AC1-R6** (AC1's status file): granted. `client/world/fx_motion.gd` is
+  in 3D1-AC1-actors' exceptions for one line, `model_clip` returning
+  "sneak" for the 'Crouch' gait, and its doc comment; a model without a
+  sneak clip falls back to walk (M97).
+- **AC1-R7** (AC1's status file): for the overseer, sent as LEAD-OV11;
+  AC1's default applies meanwhile (M97).
+- **SM1-R6** (SM1's status file): the default applies. Q8 merges without
+  a fix; at TEXT=200 the gait menu (`open_gait_menu` in
+  `client/scripts/heist_screen.gd`) runs off the left edge. Recorded as a
+  follow-up for the gait menu's owner (clamp the menu inside the safe
+  area, or stack its buttons at large text); no task is opened for it
+  in phase 1 without a card (M96).
+
+## Done in cycle 257 (2 December 2026, by the lead)
+
+- **AC1-R5** (AC1's status file, 05:25Z): way (a) granted.
+  `client/tests/creature_tests.gd`, already in 3D1-AC1-actors'
+  exceptions (M89), also covers lines 113-116 so the guard's sash and
+  lantern can be one mesh, the check keeping its meaning; heist_play
+  should then read 90 draw calls against main's 89, under the heist's cap
+  of 150, and the handoff states the difference; the verifier rules on
+  it (M93).
+
+## Done in cycle 256 (2 December 2026, by the lead)
+
+- **AC1-R1, as re-asked** (AC1's status file, 04:45Z): `run.gd` is at
+  gdlint's 1000-line cap, so the actor tests chain from the end of
+  `CreatureTests.run()`. **Granted:** `client/tests/creature_tests.gd`
+  replaces `client/tests/run.gd` in 3D1-AC1-actors' exceptions (M89).
+- **SM1-R4** (SM1's status file): granted. `client/world/world_view.gd`
+  (the `aimed` signal and its emit, four lines) and
+  `client/scripts/heist_screen.gd` (one line) are in 3D3-SM1-orders'
+  exceptions; SM1 merges main first and keeps LL1-light's and
+  WM1-buildings' lines (M90).
+- **WM1-R9** (WM1's status file): granted.
+  `client/tests/look_light_shadows_tests.gd` is in 3D1-WM1-buildings'
+  exceptions for the 4-line `_footprint` change; WM1 merges after
+  LL1-light and keeps its changes (M91).
+- **LL1-R7, WM1-R10, SM1-R5**: for the overseer, sent as LEAD-OV10; each
+  builder's default applies meanwhile (M90, M91, M92).
+
+## Done in cycle 255 (2 December 2026, by the lead)
+
+- **AC1-R1** (from AC1's status file): granted.
+  `client/tests/run.gd` is in 3D1-AC1-actors' exceptions for one line
+  registering `ActorTests` after `CreatureTests`; other tasks hold lines
+  there, so AC1 merges main first and keeps every line (M88).
+- **AC1-R2**: default stands. AC1 does not edit
+  `client/world/creature_look.gdshaderinc` (3D1-LL1-light also holds
+  it); if a round needs it, only neutral-default uniforms, merged after
+  LL1-light with main brought in first (M88).
+- **AC1-R3**: default stands. The shared-tile spread stays inside
+  `CreatureModel` (a pure, tested helper in `actor_builder.gd`);
+  `world_view.gd` is not granted, as LL1-light and WM1-buildings already
+  hold it (M88).
+- **AC1-R4**: default stands; `client/world/cast.gd` is not touched
+  (M88).
+
+## Done in cycle 251 (2 December 2026, by the lead)
+
+- **LL1-R6** (from LL1's status file): granted.
+  `client/tests/world_tests.gd` is added to 3D1-LL1-light's exceptions.
+  WM1 holds the same file (WM1-R7); whichever merges second merges main
+  first and keeps both sets of tests (M85 to LL1, M87 to WM1).
+- **KT1-R3** (from KT1's status file): granted under plan D13 and Q14.
+  The props keep the room asked for under section 21.3's 60,000-triangle
+  budget, on condition that main with both 3D1-WM1-buildings and
+  3D1-KT1-props merged stays under 60,000; the second of the two to
+  merge measures, trims or records the count, carried to 3D1-M1-slice
+  (M86 to KT1, M87 to WM1).
+
+## Done in cycle 250 (2 December 2026, by the lead)
+
+- **OV-R9** (D26): 3D1-LL1-light's `done_when` gains the card's D26
+  line (shadows at least 60% as bright in gray, no grass or flower
+  shadows, one soft bush shadow) and the calibration rule for its
+  verifier; M81 tells LL1. The verifier prompts of this cycle on carry
+  the calibration pictures and the lower-of-two rule. OV-R9 is in the
+  lead's acks.
+- **WM1-R5 to WM1-R8** (from WM1's status file): granted.
+  `world_view.gd`, `fx_ground.gd`, `stage_town.gd`, `world_tests.gd` and
+  `run.gd` are in 3D1-WM1-buildings' exceptions; M82 tells WM1 to merge
+  main first and keep LL1-light's and SM1-stealth's lines.
+- **KT1-R1** granted: `client/tests/world_model_tests.gd` is in
+  3D1-KT1-props' exceptions for the one hook line. **KT1-R2**: the
+  default stands (an inked footing stays, KitTests unchanged). M83.
+- **SM1-R1** granted at the merge of 3D3-SM1-stealth (9cbd538a).
+
+## Done in cycle 249 (2 December 2026, by the lead)
+
+- **LL1-R5** (from LL1's status file, 2 December 2026 01:20Z): drop the
+  ink argument of `RealmKit.material("toon", true)` at
+  `client/world/realm_kit.gd:425` and `client/world/stage_town.gd:41`
+  for 3D1-LL1-light. **Granted**: both paths added to the task's
+  exceptions, one argument each; M79 tells LL1, M80 tells KT1 (whose
+  file realm_kit.gd is; LL1-light merges first by D25). stage_town.gd is
+  also asked by WM1-R8, which merges after LL1-light.
 
 ## Done in cycle 248 (2 December 2026, by the lead)
 
