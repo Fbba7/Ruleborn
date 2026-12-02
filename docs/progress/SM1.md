@@ -1,6 +1,6 @@
 # SM1 stealth markers: progress
 
-- Status: Green, pending the full checks on 1c64928f (3D3-SM1-orders).
+- Status: Ready. Full checks PASS on 1c64928f (3D3-SM1-orders), recorded; ready_sha 1c64928f, waiting for the verifier.
 - Progress: 3D3-SM1-stealth merged; 3D3-SM1-orders built, its proofs committed.
 - Done: the order preview (path, seen point and guard, noise, who hears) on the heist screen, with 15 client checks (all pass headless).
 - Next: the verifier's review and the merge of 3D3-SM1-orders.
@@ -90,6 +90,8 @@ The drag check now asks for exactly one dry run per tile. Left as is:
 - the gait menu's haptic tap on each tile while dragging (heist_screen.gd, not
   SM1's file);
 - the gait menu running off the screen at 200% text (SM1-R6).
+
+- Full checks PASS on 1c64928f (07:00:59Z), recorded with run_checks; ready_sha set. Later commits touch only SM1.md and the status file.
 
 ## Tried and failed
 

@@ -3,21 +3,27 @@
   "role": "stealth markers",
   "branch": "claude/3d-stealth-markers",
   "model": "Opus 5.5, effort medium",
-  "agent_state": "active",
+  "agent_state": "waiting",
   "task_id": "3D3-SM1-orders",
-  "task_state": "working",
+  "task_state": "ready",
   "claimed_at": "2026-12-02T04:25:00Z",
   "lease_until": "2026-12-02T08:55:00Z",
-  "updated_at": "2026-12-02T06:18:41Z",
+  "updated_at": "2026-12-02T07:01:26Z",
   "expected_next_update_by": "2026-12-02T07:18:41Z",
   "long_run": null,
   "progress_marker": {
-    "last_green_sha": "f3c1bfdc",
-    "next_step": "Suite green bar the server tests, lint clean at f3c1bfdc. Next: proof renders and three look rounds on line 9."
+    "last_green_sha": "1c64928f",
+    "next_step": "Full checks PASS on 1c64928f, recorded. Waiting for the verifier and merge."
   },
-  "precheck": null,
+  "precheck": {
+    "sha": "1c64928f08f9c560369f8e904772ff2b12931857",
+    "state": "PASS",
+    "exit": 0,
+    "finished_at": "2026-12-02T07:00:59Z",
+    "summary": "All checks passed."
+  },
   "gate_request": null,
-  "ready_sha": null,
+  "ready_sha": "1c64928f08f9c560369f8e904772ff2b12931857",
   "stop_at": "2026-12-08T21:00:00Z",
   "acks": [
     "M77",
@@ -72,5 +78,5 @@
     "client/tests/stealth*_tests.gd (3D3-SM1-orders new: stealth_orders_tests.gd, stealth_orders_shots_tests.gd)",
     "docs/art/3d-quality/audit/3D3-SM1-orders/**"
   ],
-  "next_step": "Review fixes (crew menu aims nothing, preview follows each tick, gait press aims that gait) committed; full suite then run_checks, ready_sha, handoff."
+  "next_step": "Q8 ready at 1c64928f (later commits are docs only: SM1.md, status). Waiting for the lead's verifier; SM1-R5 with the overseer, SM1-R6 has a default."
 }
