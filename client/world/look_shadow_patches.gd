@@ -32,8 +32,19 @@ const NAME := "Patches"
 ## How dense a tile's patch is at most: 1 lays the full cast shade.
 const DENSITY := 0.95
 ## How much of the light a footprint takes back at its middle, over the
-## cast shade (the ground's own occlusion under what stands).
-const OCCLUSION := 0.22
+## cast shade (the ground's own occlusion under what stands). Kept small: at
+## 0.22 a patch's middle read under half the lit ground's gray, a dark hole
+## (D26: every patch at least 60% of it).
+const OCCLUSION := 0.06
+## What stands under this height (metres) is a bush, a hedge or a low prop:
+## its patch is LOW_WIDTH wide and LOW_DENSITY dense.
+const LOW := 1.0
+const LOW_WIDTH := 0.75
+const LOW_DENSITY := 0.5
+## The kit's motions (Geo.Anim, CUSTOM0.w) whose pieces lay no patch: grass,
+## reeds, flowers and petals shiver; smoke rises and drops fall. A hand-high
+## tuft read as a dark spot on the meadow under its patch (D26).
+const NO_PATCH := [8, 9, 10]
 ## How far, in tiles, a tile with no ground read looks for the nearest one
 ## that was (the meadow is a radial mesh, so a tile between its rings can
 ## hold no point of it).
@@ -193,11 +204,11 @@ func _draw(pieces: Array[MeshInstance3D]) -> void:
 			_model(mi, at, alpha, held, shape)
 	var size := lerpf(SPOT_LOW, 1.0, smoothstep(0.2, SPOT_HIGH, sun.normalized().y))
 	for spot: Vector4 in _spots(parts):
-		var w := (1.3 + 0.45 * clampf(spot.w / 3.0, 0.0, 1.0)) * size
+		var d := disc(spot.w, size)
 		# Under a figure's own blob, 2 cm up (WorldView._blob), so the
 		# figure's contact shadow lies over the patch, not under it.
-		at.append(Transform3D(Basis().scaled(Vector3(w, 1, w)), Vector3(spot.x, spot.y + LIFT, spot.z)))
-		alpha.append(DENSITY * clampf(0.55 + spot.w / 3.0, 0.7, 1.0))
+		at.append(Transform3D(Basis().scaled(Vector3(d.x, 1, d.x)), Vector3(spot.x, spot.y + LIFT, spot.z)))
+		alpha.append(d.y)
 		held.append(OCCLUSION)
 		shape.append(Vector2.ZERO)
 	multimesh.instance_count = at.size()
@@ -216,6 +227,18 @@ func _draw(pieces: Array[MeshInstance3D]) -> void:
 		multimesh.set_instance_custom_data(i, Color(g[1], held[i], shape[i].x, shape[i].y))
 		cut[i] = Vector4(at[i].basis.x.length(), at[i].basis.z.length(), shape[i].x, shape[i].y)
 	visible = not at.is_empty()
+
+
+## A tile's patch, (width in metres, density), for what stands `tall`
+## metres there, at `size` of its full width (a low sun's). A bush or hedge
+## (under LOW metres) keeps a small soft contact: it throws its own shadow
+## in the bush's shape, and a dark disc wider than its tile beside that read
+## as a second, random shadow (D26; the owner's R3: "the shadows in big
+## buildings are okay but in bushes are weird").
+static func disc(tall: float, size: float) -> Vector2:
+	if tall < LOW:
+		return Vector2(LOW_WIDTH * size, LOW_DENSITY)
+	return Vector2((1.3 + 0.45 * clampf(tall / 3.0, 0.0, 1.0)) * size, DENSITY * clampf(0.55 + tall / 3.0, 0.7, 1.0))
 
 
 ## Each tile's top ground: its mean colour and how much of the meadow's
@@ -424,10 +447,16 @@ static func _read(mi: MeshInstance3D, statics: Node3D) -> Dictionary:
 			else PackedColorArray()
 		var uvs: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV] if is_ground and arrays[Mesh.ARRAY_TEX_UV] != null \
 			else PackedVector2Array()
+		var motion := PackedFloat32Array()
+		if not is_ground and arrays[Mesh.ARRAY_CUSTOM0] is PackedFloat32Array:
+			motion = arrays[Mesh.ARRAY_CUSTOM0]
+		var moving := motion.size() == verts.size() * 4
 		for j in verts.size():
 			var v := into * verts[j]
 			var key := Vector2i(floori(v.x), floori(v.z))
 			if not is_ground:
+				if moving and int(motion[j * 4 + 3] + 0.5) in NO_PATCH:
+					continue
 				low[key] = minf(low.get(key, INF), v.y)
 				high[key] = maxf(high.get(key, -INF), v.y)
 				continue

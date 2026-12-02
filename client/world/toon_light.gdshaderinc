@@ -27,6 +27,16 @@ uniform float lit_from_above : hint_range(0.0, 1.0) = 0.0;
 // side away from both keeps the darkest. A light from behind the subject (a
 // studio's rim) gets none (3D1-LL1-shadows).
 uniform float front_fill : hint_range(0.0, 1.0) = 0.35;
+// The least share of its unshadowed light a face keeps under a cast shadow
+// (3D1-LL1-light, D26): every thrown shadow and patch reads at least 60% of
+// the lit ground beside it in gray. At about a fifth they lay as near-black
+// navy holes ("some shadows are too dark", the owner's R3).
+uniform float shade_floor : hint_range(0.0, 1.0) = 0.5;
+// Light bounced up from the sunlit ground onto faces turned from the sun,
+// as a share of the sun, warmed by the ground (D26): a side away from the
+// sun reads as lit shade, not as a flat dark plane.
+uniform float bounce : hint_range(0.0, 1.0) = 0.16;
+uniform vec4 bounce_colour : source_color = vec4(1.0, 0.9, 0.74, 1.0);
 // The sky's fill on an upward face, linear and times its energy (WorldLook
 // sets it with the realm and the hour). The ambient is added outside light(),
 // so the light cannot read it otherwise.
@@ -117,6 +127,9 @@ void light() {
 	// Shade falls toward violet, not toward black.
 	vec3 tint = mix(shadow_tint.rgb, vec3(1.0), lit);
 	vec3 given = LIGHT_COLOR / PI * lit * tint;
+	if (LIGHT_IS_DIRECTIONAL) {
+		given += LIGHT_COLOR / PI * bounce * clamp(-sun_ndl, 0.0, 1.0) * bounce_colour.rgb;
+	}
 	vec3 taken = vec3(0.0);
 	if (LIGHT_IS_DIRECTIONAL) {
 		float cast = (1.0 - shade) * smoothstep(-0.05, 0.25, sun_ndl);
@@ -142,13 +155,13 @@ void light() {
 	// the fill), but never by more than a set share of that light: a face both
 	// turned from it and in its cast lost both, and went black.
 	vec3 least = -0.35 * LIGHT_COLOR / PI;
-	// Nor does a sun's cast shadow leave a face less than a share of what the
+	// Nor does a sun's cast shadow leave a face less than `shade_floor` of what the
 	// sun and the sky give it: the take-back was set where the fill is about
 	// half the sun (Verdant at noon, whose shade keeps about that share),
 	// and where the fill is weak (the Heart at noon, Emberreach at dusk,
 	// Lantern Vale at every hour) it left nothing under the shadow.
 	if (LIGHT_IS_DIRECTIONAL) {
-		least = max(least, 0.22 * (look_fill + LIGHT_COLOR / PI * toon_ramp(ndl)) - look_fill);
+		least = max(least, shade_floor * (look_fill + LIGHT_COLOR / PI * toon_ramp(ndl)) - look_fill);
 	}
 	DIFFUSE_LIGHT += max(given - taken, least);
 	// A soft rim on the lit side.

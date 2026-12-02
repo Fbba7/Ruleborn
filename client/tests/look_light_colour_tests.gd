@@ -122,6 +122,7 @@ func _go() -> void:
 		% ["PASS" if worst <= TOLERANCE else "FAIL", int(TOLERANCE), int(worst)])
 	view.queue_free()
 	await _noon()
+	await _shade()
 	quit()
 
 
@@ -189,6 +190,150 @@ func _noon() -> void:
 		% ["PASS" if worst <= NOON_TOLERANCE else "FAIL", NOON_TOLERANCE, worst])
 	print("%s noon hue: every lit top's channels within %d of the design's (worst %d)"
 		% ["PASS" if worst_hue <= NOON_HUE_TOLERANCE else "FAIL", int(NOON_HUE_TOLERANCE), int(worst_hue)])
+
+
+## D26 (the owner's R3 verdict, "some shadows are too dark"): at every
+## realm and hour a thrown shadow, and a grounding patch, leave the ground
+## at least SHADE_SHARE as bright in gray as the lit ground beside it. Each
+## realm's real light at dawn, noon, dusk and night (WorldLook, its sun where
+## the hour stands it), over a meadow-green ground: a slab held up in the air
+## (seen by the sun only) throws its shadow, and a pole (likewise) gets its
+## patch (LookShadowPatches).
+const SHADE_SHARE := 0.6
+const SHADE_HOURS := [7, 12, 19, 23]
+
+
+func _shade() -> void:
+	var worst := INF
+	var worst_patch := INF
+	var lines: Array[String] = []
+	for realm: String in REALMS:
+		for hour: int in SHADE_HOURS:
+			var got: Vector2 = await _shade_at(realm, hour)
+			worst = minf(worst, got.x)
+			worst_patch = minf(worst_patch, got.y)
+			lines.append("%s at %d: a thrown shadow %.2f, a patch %.2f of the lit ground's gray" % [realm, hour, got.x, got.y])
+	for line in lines:
+		print("  ", line)
+	print("%s shade: every thrown shadow at least %.2f of the lit ground's gray (worst %.2f)"
+		% ["PASS" if worst >= SHADE_SHARE else "FAIL", SHADE_SHARE, worst])
+	print("%s patch: every grounding patch at least %.2f of the lit ground's gray (worst %.2f)"
+		% ["PASS" if worst_patch >= SHADE_SHARE else "FAIL", SHADE_SHARE, worst_patch])
+
+
+## (thrown shadow, patch) over lit ground, in gray, for one realm and hour.
+func _shade_at(realm: String, hour: int) -> Vector2:
+	const SPAN := 24
+	const PX := 10
+	var view := SubViewport.new()
+	view.size = Vector2i(SPAN * PX, SPAN * PX)
+	view.own_world_3d = true
+	view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	root.add_child(view)
+	var world := Node3D.new()
+	view.add_child(world)
+	var look := WorldLook.new(world)
+	look.realm = realm
+	look.set_hour(hour)
+	look.vignette.visible = false
+	look.environment.fog_enabled = false
+	var at := -look.sun.global_transform.basis.z
+	var flat := Vector3(at.x, 0, at.z).normalized()
+	var cam := Camera3D.new()
+	cam.projection = Camera3D.PROJECTION_ORTHOGONAL
+	cam.size = SPAN
+	cam.position = Vector3(0, 20, 0)
+	cam.rotation_degrees = Vector3(-90, 0, 0)
+	cam.cull_mask = 1
+	world.add_child(cam)
+	cam.make_current()
+	var mat := ShaderMaterial.new()
+	mat.shader = load(SHADERS[1])
+	var ground := MeshInstance3D.new()
+	ground.name = "Meadow"
+	ground.mesh = _field(Color(COLOURS[0]), SPAN)
+	ground.material_override = mat
+	world.add_child(ground)
+	# The slab, a block high up (thick enough for the shadow map's bias), throws
+	# its shadow away from the sun.
+	var slab := MeshInstance3D.new()
+	var box := BoxMesh.new()
+	box.size = Vector3(3, 1.0, 3)
+	slab.mesh = box
+	slab.position = Vector3(0, 3.0, 0) + flat * 3.0
+	slab.material_override = mat
+	# Seen, not hidden on a layer the camera leaves out: the shadow map
+	# leaves out what the camera does. From straight above only its pale
+	# top shows, never darker than its shadow.
+	world.add_child(slab)
+	# The pole, a building's height, gets its patch; read on its sun side,
+	# clear of its own thin shadow.
+	var pole := MeshInstance3D.new()
+	pole.mesh = _pole(Vector3(-5.5, 0, -5.5) - flat * 3.0)
+	pole.material_override = mat
+	pole.layers = 2
+	world.add_child(pole)
+	var foot := Vector3(floorf(-5.5 - flat.x * 3.0) + 0.5, 0, floorf(-5.5 - flat.z * 3.0) + 0.5)
+	var patches := LookShadowPatches.new(world, [] as Array[Vector3])
+	patches.sun = at
+	world.add_child(patches)
+	patches.follow()
+	for i in 10:
+		await process_frame
+	var image := view.get_texture().get_image()
+	if OS.get_environment("SHADE_SHOT") != "":
+		image.save_png(OS.get_environment("SHADE_SHOT") % [realm, hour])
+	var read := func(p: Vector3) -> float:
+		var px := Vector2i(int((p.x + SPAN / 2.0) * PX), int((p.z + SPAN / 2.0) * PX))
+		return image.get_pixel(clampi(px.x, 0, view.size.x - 1), clampi(px.y, 0, view.size.y - 1)).get_luminance()
+	var lit: float = read.call(Vector3(6, 0, 6) - flat * 4.0)
+	# The shadow map's bias moves the slab's shadow a little toward the sun,
+	# so it is found, not projected: the darkest ground within 5 m of the
+	# slab (its pale top is lighter than any shade), past its softened edge (the
+	# hundredth darkest pixel; the shadow covers about nine hundred).
+	var grays: Array[float] = []
+	for x in range(-50, 51):
+		for z in range(-50, 51):
+			var p := slab.position + Vector3(x, 0, z) / PX
+			if Vector2(p.x, p.z).distance_to(Vector2(slab.position.x, slab.position.z)) <= 5.0:
+				grays.append(read.call(p))
+	grays.sort()
+	var shade: float = grays[100]
+	var patch: float = read.call(foot + flat * 0.2)
+	view.queue_free()
+	await process_frame
+	return Vector2(shade / maxf(lit, 0.001), patch / maxf(lit, 0.001))
+
+
+## A flat ground `span` tiles a side round the origin, one quad per tile, so
+## the patches read its colour on every tile.
+func _field(colour: Color, span: int) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.set_custom_format(0, SurfaceTool.CUSTOM_RGBA_FLOAT)
+	for x in span:
+		for z in span:
+			var o := Vector3(x - span / 2.0, 0, z - span / 2.0)
+			for v: Vector3 in [o, o + Vector3(1, 0, 0), o + Vector3(1, 0, 1), o, o + Vector3(1, 0, 1), o + Vector3(0, 0, 1)]:
+				st.set_normal(Vector3.UP)
+				st.set_color(colour)
+				st.set_custom(0, Color(0, -5, 0, 0))
+				st.add_vertex(v)
+	return st.commit()
+
+
+## A thin square pole 1.6 m tall standing at `at`.
+func _pole(at: Vector3) -> ArrayMesh:
+	var box := BoxMesh.new()
+	box.size = Vector3(0.08, 1.6, 0.08)
+	var arrays := box.get_mesh_arrays()
+	var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	for i in verts.size():
+		verts[i] += at + Vector3(0, 0.8, 0)
+	arrays[Mesh.ARRAY_VERTEX] = verts
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	return mesh
 
 
 ## A colour as the design shows it on a top lit full on in `realm`'s light,

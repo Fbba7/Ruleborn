@@ -189,7 +189,7 @@ func set_hour(new_hour: int) -> void:
 	var light: Array = RealmPalette.light_at(hour, realm)
 	# The lift is the noon light's; dusk keeps less of it and night little,
 	# so night still reads as night.
-	var lift: float = 1.0 + (float(LIFT.get(realm, 1.3)) - 1.0) * float(LIFT_BY_HOUR[key])
+	var lift := lift_at(hour, realm)
 	# By day the sun keeps the realm's own colour, as the design lights it
 	# (RealmPalette washes it toward white, and Emberreach's amber noon
 	# showed its meadow olive, not gold).
@@ -246,6 +246,11 @@ func set_hour(new_hour: int) -> void:
 	edge.a = 0.42
 	vm.set_shader_parameter("edge", edge)
 	_apply_haze(sky)
+
+
+## How much a realm's light is lifted at an hour (LIFT, eased by LIFT_BY_HOUR).
+static func lift_at(at_hour: int, of_realm: String) -> float:
+	return 1.0 + (float(LIFT.get(of_realm, 1.3)) - 1.0) * float(LIFT_BY_HOUR[RealmPalette.hour_key(at_hour)])
 
 
 ## Hands the toon light this look's sky fill while its world is drawn.

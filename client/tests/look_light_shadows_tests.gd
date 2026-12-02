@@ -52,6 +52,7 @@ func run() -> void:
 	_vault_shape(view)
 	_strip_fade(view)
 	_ground_reading()
+	_tufts_and_bushes()
 	view.queue_free()
 	await tree.process_frame
 	await _follow()
@@ -371,12 +372,17 @@ func _fill(view: WorldView) -> void:
 	var declared := ProjectSettings.has_setting("shader_globals/look_fill")
 	var code := FileAccess.get_file_as_string("res://world/toon_light.gdshaderinc")
 	var uses := code.find("global uniform vec3 look_fill;") >= 0
-	var at := RegEx.create_from_string(
-			"least = max\\(least, ([0-9.]+) \\* \\(look_fill \\+ LIGHT_COLOR / PI \\* toon_ramp\\(ndl\\)\\)"
-			+ " - look_fill\\)").search(code)
+	# The share is `shade_floor` (D26 raised it from 0.22: every thrown shadow
+	# at least 60% of the lit ground in gray, look_light_colour_tests.gd's
+	# rendered check); kept under 0.7 so a shadow still reads as one.
+	var wired_floor := code.find(
+			"least = max(least, shade_floor * (look_fill + LIGHT_COLOR / PI * toon_ramp(ndl)) - look_fill)") >= 0
+	var at := RegEx.create_from_string("uniform float shade_floor[^=]*= ([0-9.]+);").search(code)
+	if not wired_floor:
+		at = null
 	var share := at.get_string(1).to_float() if at != null else 0.0
 	check.call("a sun's shadow keeps a set share of the sun and sky a face gets (never near black where the sky is dim)",
-		declared and uses and share >= 0.18 and share <= 0.3,
+		declared and uses and share >= 0.45 and share <= 0.7,
 		"declared %s, read %s, share %s" % [declared, uses, ("%.2f" % share) if at != null else "none"])
 	var look := view.look
 	var keep := look.realm
@@ -387,7 +393,7 @@ func _fill(view: WorldView) -> void:
 			look.set_hour(hour)
 			var hemi: Array = RealmPalette.hemisphere_at(hour, realm)
 			var light: Array = RealmPalette.light_at(hour, realm)
-			var want := (hemi[0] as Color).srgb_to_linear() * float(light[3])
+			var want := (hemi[0] as Color).srgb_to_linear() * float(light[3]) * WorldLook.lift_at(hour, realm)
 			var got := look.fill
 			if absf(got.x - want.r) > 0.002 or absf(got.y - want.g) > 0.002 or absf(got.z - want.b) > 0.002:
 				wrong.append("%s at %d: %s, not %s" % [realm, hour, got, Vector3(want.r, want.g, want.b)])
@@ -845,3 +851,61 @@ func _footprint(town: StageTown) -> Rect2:
 		return Rect2()
 	var box := town.houses.global_transform * town.houses.mesh.get_aabb()
 	return Rect2(box.position.x, box.position.z, box.size.x, box.size.z).grow(-0.1)
+
+
+## Grass, flowers and petals cast no patch, and a bush or hedge keeps one
+## small soft contact under it, not a dark disc wider than its tile beside
+## its own cast shadow (D26; the owner's R3: "random shadows ... close to the
+## bushes"). A building keeps its full patch.
+func _tufts_and_bushes() -> void:
+	var holder := Node3D.new()
+	var parts: Array[Dictionary] = []
+	# A tuft of grass (Geo.Anim.SHIVER), a hand of rising smoke
+	# (Geo.Anim.RISE) and a falling drop (Geo.Anim.FALL), each 0.8 m tall.
+	for i in 3:
+		parts.append(LookShadowPatches._read(_standing(holder, Vector3(i * 2, 0, 0), 0.8, [8, 9, 10][i]), holder))
+	# A bush (swaying, 0.7 m), a hedge (still, 0.9 m) and a house (3 m).
+	parts.append(LookShadowPatches._read(_standing(holder, Vector3(0, 0, 4), 0.7, Geo.Anim.SWAY), holder))
+	parts.append(LookShadowPatches._read(_standing(holder, Vector3(2, 0, 4), 0.9, Geo.Anim.NONE), holder))
+	parts.append(LookShadowPatches._read(_standing(holder, Vector3(4, 0, 4), 3.0, Geo.Anim.NONE), holder))
+	holder.free()
+	var tiles := {}
+	for spot: Vector4 in LookShadowPatches._spots(parts):
+		tiles[Vector2i(floori(spot.x), floori(spot.z))] = spot.w
+	var tufts := [Vector2i(0, 0), Vector2i(2, 0), Vector2i(4, 0)].filter(func(k: Vector2i) -> bool: return tiles.has(k))
+	check.call("grass, flowers, smoke and drops lay no patch on the ground", tufts.is_empty(),
+		"patched under %s" % [tufts])
+	var script: GDScript = load("res://world/look_shadow_patches.gd")
+	var named := script.get_script_method_list().any(func(f: Dictionary) -> bool: return f["name"] == "disc")
+	var worst := ""
+	for key: Vector2i in [Vector2i(0, 4), Vector2i(2, 4)]:
+		var d: Vector2 = script.call("disc", float(tiles.get(key, 0.0)), 1.0) if named else Vector2(1.3, 0.66)
+		if not tiles.has(key) or d.x > 0.8 or d.y > 0.6:
+			worst += " %s: %s" % [key, str(d) if tiles.has(key) else "none"]
+	check.call("a bush or hedge keeps one small soft contact patch", worst == "", "too big or dense:%s" % worst)
+	var house: Vector2 = script.call("disc", float(tiles.get(Vector2i(4, 4), 0.0)), 1.0) if named else Vector2.ZERO
+	check.call("a building keeps its full patch", tiles.has(Vector2i(4, 4)) and house.x >= 1.6 and house.y >= 0.9,
+		"house patch %s" % house)
+
+
+## A standing box `tall` metres high on the tile at `at`, every vertex of the
+## kit's motion `kind` (CUSTOM0.w), as the kit's pieces carry it.
+func _standing(holder: Node3D, at: Vector3, tall: float, kind: int) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	holder.add_child(mi)
+	var box := BoxMesh.new()
+	box.size = Vector3(0.6, tall, 0.6)
+	var arrays := box.get_mesh_arrays()
+	var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	for j in verts.size():
+		verts[j] += at + Vector3(0.5, tall / 2.0, 0.5)
+	arrays[Mesh.ARRAY_VERTEX] = verts
+	var custom := PackedFloat32Array()
+	for j in verts.size():
+		custom.append_array([at.x + 0.5, at.y, at.z + 0.5, float(kind)])
+	arrays[Mesh.ARRAY_CUSTOM0] = custom
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {},
+		Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT)
+	mi.mesh = mesh
+	return mi
