@@ -52,6 +52,8 @@ var last := {}
 
 var _key := []
 var _menu_tile := Vector2i(-1, -1)
+## The aim the preview shows: [member, tile, gait], or empty.
+var _aim := []
 
 
 ## The view's preview, made on first use and kept on the view.
@@ -74,7 +76,8 @@ static func of(v: WorldView) -> StealthPreview:
 ## opens the screen's gait menu and aims the chosen crew member at the held
 ## tile, at its gait; the held finger dragged onto another tile moves the menu
 ## and the aim with it; the menu gone, the preview goes. A held crew member's
-## own menu (Stop, Drop) aims nothing.
+## own menu (Stop, Drop) aims nothing. A finger pressed on a gait's button,
+## before it lets go and gives the order, aims that gait.
 static func hook(screen: HeistScreen) -> void:
 	var p := of(screen.view)
 	screen.view.held.connect(func(at: Vector2) -> void: p._open(screen, at))
@@ -93,11 +96,29 @@ func _open(screen: HeistScreen, at: Vector2) -> void:
 	menu.tree_exiting.connect(func() -> void:
 		if screen.gait_menu == null or screen.gait_menu == menu:
 			clear())
-	if menu.find_children("*", "Button", true, false).size() != HeistController.GAITS.size():
-		clear()
-		return
+	# A crew member on the held tile: the menu is its own (Stop, Drop).
+	for c: Dictionary in view.replay.crew():
+		if Vector2i((c["at"] as Vector2).floor()) == _menu_tile and c["standing"] == "Active":
+			clear()
+			return
 	var member := screen.controller.selected
+	var tile := _menu_tile
+	for b: Button in menu.find_children("*", "Button", true, false):
+		for g in HeistController.GAITS.size():
+			if b.text == Strings.term("GAIT", HeistController.GAITS[g]):
+				b.button_down.connect(func() -> void: aim(member, tile, g))
 	aim(member, _menu_tile, HeistController.GAITS.find(str(_member(member).get("gait", ""))))
+
+
+## Follows the heist under an open preview (from StealthZones.sight, each
+## sync): on a new tick the aim is read again, so it shows what the order
+## would do now.
+static func follow(v: WorldView) -> void:
+	if not v.has_meta("stealth_preview"):
+		return
+	var p: StealthPreview = v.get_meta("stealth_preview")
+	if p.mesh.visible and not p._aim.is_empty() and (p._key.size() < 4 or p._key[3] != v.replay.tick()):
+		p.aim(p._aim[0], p._aim[1], p._aim[2])
 
 
 ## Aims crew member `member` at `tile` with gait `gait` (0 walk, 1 crouch,
@@ -106,7 +127,8 @@ func aim(member: int, tile: Vector2i, gait: int) -> void:
 	var replay := view.replay
 	if replay == null or member < 0:
 		return
-	var key := [replay.get_instance_id(), member, tile]
+	_aim = [member, tile, gait]
+	var key := [replay.get_instance_id(), member, tile, replay.tick()]
 	if key != _key:
 		_key = key
 		_read(member, tile)
@@ -129,6 +151,7 @@ func aim(member: int, tile: Vector2i, gait: int) -> void:
 func clear() -> void:
 	mesh.visible = false
 	_key = []
+	_aim = []
 	_menu_tile = Vector2i(-1, -1)
 
 
@@ -152,7 +175,7 @@ func _read(member: int, tile: Vector2i) -> void:
 	for t: Vector2i in path:
 		if walls.has(t):
 			crossing.append(t)
-	last = {"member": member, "tile": tile, "path": path, "crossing": crossing,
+	last = {"member": member, "tile": tile, "at_tick": replay.tick(), "path": path, "crossing": crossing,
 		"none": path.is_empty() and not here, "safe": false, "sure": false, "gait": -1}
 	if not on_grid or path.is_empty():
 		return

@@ -8,8 +8,8 @@
   "task_state": "working",
   "claimed_at": "2026-12-02T04:25:00Z",
   "lease_until": "2026-12-02T08:55:00Z",
-  "updated_at": "2026-12-02T07:30:00Z",
-  "expected_next_update_by": "2026-12-02T08:30:00Z",
+  "updated_at": "2026-12-02T06:18:41Z",
+  "expected_next_update_by": "2026-12-02T07:18:41Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "f3c1bfdc",
@@ -72,5 +72,5 @@
     "client/tests/stealth*_tests.gd (3D3-SM1-orders new: stealth_orders_tests.gd, stealth_orders_shots_tests.gd)",
     "docs/art/3d-quality/audit/3D3-SM1-orders/**"
   ],
-  "next_step": "Proofs committed. Next: full checks, owners diff, review, ready_sha, handoff."
+  "next_step": "Review fixes (crew menu aims nothing, preview follows each tick, gait press aims that gait) committed; full suite then run_checks, ready_sha, handoff."
 }

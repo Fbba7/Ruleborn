@@ -153,6 +153,7 @@ static func sight(view: WorldView) -> void:
 	var guards := view.replay.guards()
 	_read(view, shown)
 	_hold(view, guards)
+	StealthPreview.follow(view)
 	drawn = {}
 	marks = {}
 	var size := view._size

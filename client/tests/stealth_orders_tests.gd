@@ -52,16 +52,40 @@ func _screen() -> void:
 	screen.view.aimed.emit(screen.view.screen_at(Vector2i(6, 6)))
 	screen.view.aimed.emit(screen.view.screen_at(Vector2i(7, 6)))
 	var dragged: bool = p.last.get("tile", Vector2i(-1, -1)) == Vector2i(7, 6) \
-		and StealthPreview.foresee_calls - before <= 1 and screen.gait_menu != null
+		and StealthPreview.foresee_calls - before == 1 and screen.gait_menu != null
+	# The heist runs on under the open menu: the preview follows each tick, so
+	# what it shows is what the order would do now.
+	var world := screen.controller.world
+	for i in 5:
+		screen.controller.advance(1)
+		screen.view._process(1.0 / 30.0)
+	var follows: bool = p.mesh.visible and int(p.last.get("at_tick", -1)) == world.tick()
+	# A finger pressed on a gait's button, before it lets go, aims that gait.
+	var run_button: Button = null
+	for b: Button in screen.gait_menu.find_children("*", "Button", true, false):
+		if b.text == Strings.term("GAIT", HeistController.GAITS[2]):
+			run_button = b
+	if run_button != null:
+		run_button.button_down.emit()
+	var pressed: bool = run_button != null and int(p.last.get("gait", -1)) == 2
 	screen.close_gait_menu()
 	await tree.process_frame
 	var cleared := not p.mesh.visible
+	# Holding a crew member opens its own menu (Stop, Drop): nothing is aimed.
+	var mine := Vector2i((world.crew()[0]["at"] as Vector2).floor())
+	screen.view.held.emit(screen.view.screen_at(mine))
+	var crew_menu := screen.gait_menu != null and not p.mesh.visible
+	screen.close_gait_menu()
+	await tree.process_frame
 	screen.queue_free()
 	await tree.process_frame
 	WorldView.figure_maker = maker
 	check.call("on the heist screen, holding the ground shows the order preview, dragging the held finger moves it "
 			+ "a tile at a time, and closing the menu clears it (Q8, SM1-R4)", aimed and dragged and cleared,
 		"%s %s %s %s" % [aimed, dragged, cleared, p.last.get("tile")])
+	check.call("on the heist screen, the open preview follows the heist tick by tick, a finger pressed on a gait's "
+			+ "button aims that gait, and holding a crew member aims nothing (Q8)", follows and pressed and crew_menu,
+		"%s %s %s" % [follows, pressed, crew_menu])
 
 
 ## A replay with crew 0 landed and 30 ticks on, as the probe ran it.

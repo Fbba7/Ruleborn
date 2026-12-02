@@ -3,8 +3,16 @@
 The order preview on the heist screen (Q8). While a player holds the ground
 with a crew member chosen, the screen draws where the order would take them:
 the path from `foresee()`, safe or seen (and by which guard) from its dry run,
-the noise the chosen gait makes from `noise()`, and which guards would hear it.
-The screen reads these and never works a state out. Every picture comes from
+the noise the gait makes from `noise()`, and which guards would hear it.
+The screen reads these and never works a state out.
+
+- The preview first shows the member's own gait.
+- A finger pressed on Crouch, Walk or Run, before it lets go and gives the
+  order, shows that gait. A gait other than the member's own draws the path in
+  an unsure tone and never marks it safe (SM1-R5).
+- While the menu stays open the heist runs on, and the preview reads again
+  each tick, so it always shows what the order would do now.
+- Holding a crew member opens its own menu (Stop, Drop) and aims nothing. Every picture comes from
 WorldTests' island after a real landing and 30 ticks; nothing is staged.
 
 The pictures are 540 px wide JPEGs, scaled down from the 1080×2340 renders.
