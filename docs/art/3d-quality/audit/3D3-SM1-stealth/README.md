@@ -27,14 +27,20 @@ The slice's gains hold:
 
 ## Hiding places and D23
 
-The pictures were rendered while the screen still marked hiding places from
-`cover()` bits 2 and 3, the feature alone, so the pale rings sit on every tall
-grass tile inside a shown zone. Decision D23 (plan section 12) moved that to
-bit 4, "hides now", which 3D3-DT1-cover adds to the simulation. The screen now
-reads bit 4 only (check 373). Until DT1-cover merges no tile sets it, so no
-hiding ring shows; the unlit dots, the zones, markers and heard rings are
-unchanged. Once bit 4 is set, the rings fall only where a still crew member
-would be hidden now.
+The state, zone and before-and-after pictures below were rendered while the
+screen still marked hiding places from `cover()` bits 2 and 3, the feature
+alone, so the pale rings sit on every tall grass tile inside a shown zone.
+Decision D23 (plan section 12) moved that to bit 4, "hides now", which
+3D3-DT1-cover added to the simulation (merged at b4cdf494). The screen reads
+bit 4 only (check 373); the unlit dots, the zones, markers and heard rings
+are unchanged.
+
+Re-rendered from bit 4, on main with 3D3-DT1-cover:
+
+- `zones_hide_bit4.jpg` and its crop `zones_hide_bit4_close.jpg`: `SEE=3,8`,
+  the first tick a guard sees the tall grass at (3, 8) on WorldTests' island.
+  The pale double ring under the crew member on the tall grass is the mark
+  read from bit 4; tiles of the zone that hide nobody now carry none.
 
 ## One picture per state
 
