@@ -224,6 +224,7 @@ func set_sky_hour(when: int) -> void:
 	hour = when
 	look.set_hour(when)
 	RealmKit.by_hour(statics, look.hour)
+	look.ease_ground(statics)
 	_light_figures()
 
 
@@ -313,6 +314,7 @@ func _build_statics() -> void:
 	for mi: MeshInstance3D in kit.instances():
 		statics.add_child(mi)
 	RealmKit.by_hour(statics, look.hour)
+	look.ease_ground(statics)
 	# The Vault, the pylons and the wards change as the heist goes, so each
 	# is its own piece.
 	# The vault is sculpted and painted in advance (3D quality plan, task H).

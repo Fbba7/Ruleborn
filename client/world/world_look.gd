@@ -29,6 +29,11 @@ const SUN_OWN := 1.0
 ## blind pick against main, so they stand a tenth under the design's.
 const LIFT := {"heart": 1.70, "skyfield": 1.72, "crystalline": 1.85, "tidehold": 1.61,
 	"emberreach": 2.11, "verdant": 1.43, "lanternvale": 2.39}
+## How much of the lift the meadow and the kit's ground give back: their
+## light_gain is lift^-GROUND_EASE. Lifted as the kit's tops are, the open
+## ground washed out to a pale flat sheet and lost its props (the round 5
+## blind pick, Skyfield at noon); at 1.0 it still read paler than main.
+const GROUND_EASE := 1.4
 const LIFT_BY_HOUR := {"day": 1.0, "dusk": 0.7, "night": 0.2}
 ## Dawn keeps less of the lift than dusk: lifted as dusk is, its pale sun
 ## greyed Verdant, Crystalline and Tidehold at 7 in the blind pick.
@@ -265,6 +270,22 @@ static func lift_at(at_hour: int, of_realm: String) -> float:
 	var key := RealmPalette.hour_key(at_hour)
 	var share: float = DAWN_LIFT if key == "dusk" and at_hour < 12 else float(LIFT_BY_HOUR[key])
 	return 1.0 + (float(LIFT.get(of_realm, 1.3)) - 1.0) * share
+
+
+## Sets the ground's share of the lifted light (GROUND_EASE) on every meadow
+## and kit-ground material under `root`; the kit's pieces keep the whole lift.
+## Called once the kit is built and again at each change of hour.
+func ease_ground(root: Node) -> void:
+	if root == null:
+		return
+	var g := pow(lift_at(hour, realm), -GROUND_EASE)
+	for n in root.find_children("*", "MeshInstance3D", true, false):
+		var sm := (n as MeshInstance3D).material_override as ShaderMaterial
+		if sm == null or sm.shader == null:
+			continue
+		var path := sm.shader.resource_path
+		if path.ends_with("kit_ground.gdshader") or path.ends_with("look_ground.gdshader"):
+			sm.set_shader_parameter("light_gain", g)
 
 
 ## Hands the toon light this look's sky fill while its world is drawn.

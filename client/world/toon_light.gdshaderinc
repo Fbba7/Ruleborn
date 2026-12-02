@@ -41,6 +41,11 @@ uniform vec4 bounce_colour : source_color = vec4(1.0, 0.9, 0.74, 1.0);
 // sets it with the realm and the hour). The ambient is added outside light(),
 // so the light cannot read it otherwise.
 global uniform vec3 look_fill;
+// The share of the realm's lifted light this material takes (1 = all of it).
+// WorldLook.ease_ground sets it on the meadow and the kit's ground, which
+// washed out to a pale flat sheet under the lift; it scales the key light and
+// takes the same share of the sky's fill back from upward faces.
+uniform float light_gain : hint_range(0.0, 2.0) = 1.0;
 
 vec3 saturated(vec3 c) {
 	float l = dot(c, vec3(0.299, 0.587, 0.114));
@@ -179,6 +184,12 @@ void light() {
 		least = max(least, shade_floor * (look_fill + LIGHT_COLOR / PI * toon_ramp(ndl)) - look_fill);
 	}
 	DIFFUSE_LIGHT += max(given - taken, least);
+	// An eased ground (light_gain under 1) gives back that share of the key
+	// light and of the sky's fill on its upward faces.
+	if (LIGHT_IS_DIRECTIONAL && light_gain != 1.0) {
+		float up = clamp(dot(n, (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz), 0.0, 1.0);
+		DIFFUSE_LIGHT -= (1.0 - light_gain) * (max(given - taken, least) + look_fill * up);
+	}
 	// A soft rim on the lit side.
 	float rim = pow(1.0 - clamp(dot(n, VIEW), 0.0, 1.0), 3.0) * step(0.0, ndl) * shade;
 	SPECULAR_LIGHT += LIGHT_COLOR / PI * rim_colour.rgb * rim * rim_strength;

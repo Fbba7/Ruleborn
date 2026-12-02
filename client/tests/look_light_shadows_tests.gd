@@ -56,6 +56,7 @@ func run() -> void:
 	_ground_reading()
 	_tufts_and_bushes()
 	_ink(view)
+	_ground_ease(view)
 	# The soft tones, light cards and undersides of 3D1-LL1-light.
 	LookLightCardsTests.new(tree, check).run(view)
 	view.queue_free()
@@ -948,6 +949,40 @@ func _ink(view: WorldView) -> void:
 			figures += 1
 	check.call("the kit's buildings, props and ground carry no ink outline; the figures keep theirs (3D1-LL1-light)",
 		inked.is_empty() and figures > 0, "inked %s, figures inked %d" % [inked, figures])
+
+
+## The realm's light is lifted so the kit's tops read at their design
+## colours, but the open ground under that lift washed out to a pale, flat
+## sheet and lost the props on it (the round 5 blind pick, Skyfield at noon):
+## the meadow and the kit's ground take back most of the lift, and only they.
+func _ground_ease(view: WorldView) -> void:
+	var grounds := [load("res://world/kit_ground.gdshader"), load("res://world/look_ground.gdshader")]
+	var kit := load("res://world/kit_toon.gdshader")
+	var wrong := []
+	var by_hour := {}
+	var was := view.hour
+	for at: int in [12, 19]:
+		view.set_sky_hour(at)
+		var want := pow(WorldLook.lift_at(view.look.hour, view.look.realm), -WorldLook.GROUND_EASE)
+		var eased := 0
+		for mi: MeshInstance3D in view.statics.find_children("*", "MeshInstance3D", true, false):
+			var m := mi.material_override as ShaderMaterial
+			if m == null:
+				continue
+			var gain: Variant = m.get_shader_parameter("light_gain")
+			if m.shader in grounds:
+				eased += 1
+				if gain == null or absf(float(gain) - want) > 0.001:
+					wrong.append([at, mi.name, gain, want])
+			elif m.shader == kit and gain != null and absf(float(gain) - 1.0) > 0.001:
+				wrong.append([at, mi.name, gain, 1.0])
+		by_hour[at] = [eased, want]
+	view.set_sky_hour(was)
+	var day: Array = by_hour[12]
+	check.call("under the lifted light the meadow and the kit's ground take back the lift (its "
+			+ "GROUND_EASE power), at each hour, and the kit's pieces keep it (3D1-LL1-light, D24)",
+		wrong.is_empty() and int(day[0]) >= 2 and float(day[1]) < 0.9,
+		"%s %s" % [wrong.slice(0, 6), by_hour])
 
 
 ## A standing box `tall` metres high on the tile at `at`, every vertex of the
