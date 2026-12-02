@@ -3,18 +3,18 @@
   "role": "light and look track",
   "branch": "claude/3d-light",
   "model": "Opus 5.5",
-  "effort": "medium",
+  "effort": "high",
   "agent_state": "active",
   "task_id": "3D1-LL1-light",
-  "task_state": "ready",
-  "claimed_at": "2026-12-02T01:07:00Z",
-  "lease_until": "2026-12-02T09:21:36Z",
-  "updated_at": "2026-12-02T07:41:55Z",
-  "expected_next_update_by": "2026-12-02T08:26:55Z",
+  "task_state": "working",
+  "claimed_at": "2026-12-02T08:28:29Z",
+  "lease_until": "2026-12-02T11:28:29Z",
+  "updated_at": "2026-12-02T08:28:29Z",
+  "expected_next_update_by": "2026-12-02T09:13:29Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "4b1c457a",
-    "next_step": "handed off, awaiting verifier: ink kept (D28), full checks PASS at 4b1c457a; 4588cbf0 adds only docs and pictures on top"
+    "next_step": "send-back of cycle 262 (verifier at 1e659875, candidate 283e5a45): heist_play gain only slight, realm_home slightly worse than main; finding the cause"
   },
   "precheck": {
     "sha": "4b1c457aa2e78cb569f0c99314493013cbe9f27c",
@@ -24,7 +24,7 @@
     "summary": "All checks passed."
   },
   "gate_request": null,
-  "ready_sha": "4588cbf0",
+  "ready_sha": null,
   "stop_at": "2026-12-08T21:00:00Z",
   "acks": [
     {
@@ -112,6 +112,11 @@
       "id": "M94",
       "state": "acked and done: swap c770d21d applied (kit keeps its ink, incl. world_view.gd:324), world_tests counts kit ink again, main 37db7608 brought in, D24 pictures re-rendered at 4b1c457a (blind picks 28-0 vs d90d1a2, 17-11 vs main), full checks PASS at 4b1c457a, ready_sha 4588cbf0",
       "at": "2026-12-02T07:41:55Z"
+    },
+    {
+      "id": "M101",
+      "state": "acked from the launch prompt (cycle 262 send-back); the message itself is not yet on main",
+      "at": "2026-12-02T08:28:29Z"
     }
   ],
   "requests": [
