@@ -484,5 +484,93 @@
   ],
   "decision": "Kept: the scene clearly stands on the ground now. The weak points above all belong to the light task, which started at once on the same seat and cannot merge until the night and dusk shadows are fixed.",
   "next": "The light task (shade faces with bounced warmth, each hour looking different, lit windows), then the first sculpted buildings with the bigger vault."
+ },
+ {
+  "id": "R4",
+  "day": "2026-12-02",
+  "askedAt": "2026-12-02T04:20:00Z",
+  "component": "Stealth marks: what each guard sees",
+  "task": "3D3-SM1-stealth",
+  "askScore": true,
+  "sceneScore": 6,
+  "pieceLabel": "The stealth marks alone",
+  "pieceScore": 9,
+  "oneLine": "The chosen guard now shows three zones on the ground (near, mid, far) told apart by tone, each guard carries one meter and one state icon, and hiding places are marked inside the zones. The pictures were taken before the shadows merged, so the scene behind the marks is as it was.",
+  "pairs": [
+   {
+    "label": "Heist, close zoom",
+    "before": "audit/3D3-SM1-stealth/before_heist_close.jpg",
+    "after": "audit/3D3-SM1-stealth/after_heist_close.jpg"
+   },
+   {
+    "label": "Heist, play camera (the game's real view)",
+    "before": "audit/3D3-SM1-stealth/before_heist_play.jpg",
+    "after": "audit/3D3-SM1-stealth/after_heist_play.jpg"
+   },
+   {
+    "label": "Hiding places inside a zone (close)",
+    "before": "audit/3D3-SM1-stealth/zones_flat.jpg",
+    "after": "audit/3D3-SM1-stealth/zones_hide_bit4_close.jpg"
+   }
+  ],
+  "bar": {
+   "max": 20,
+   "marks": [
+    {
+     "at": 5,
+     "kind": "scene",
+     "label": "Your score of the whole screen at R3"
+    },
+    {
+     "at": 6,
+     "kind": "scene",
+     "label": "The whole screen now, overseer (the marks do not change the models, ground or light)"
+    },
+    {
+     "at": 16,
+     "kind": "target",
+     "label": "Where the slice must end: 16 of 20 (D21)"
+    }
+   ],
+   "note": "The whole heist picture at the play camera, on all ten lines."
+  },
+  "facts": [
+   [
+    "Merged",
+    "3D3-SM1-stealth (9cbd538a), 2 December 02:26Z, phase 3"
+   ],
+   [
+    "Blind test",
+    "Clear at the close zoom, borderline clear at the play camera; none worse"
+   ],
+   [
+    "Verifier score, density (line 9)",
+    "1 of 2"
+   ],
+   [
+    "Verifier score, whole picture",
+    "6 of 20 (calibrated on your 5)"
+   ],
+   [
+    "Overseer score, the marks alone",
+    "9 of 20: they read, but the zones look like square debug tiles"
+   ],
+   [
+    "Clear world on screen",
+    "55.6%, unchanged"
+   ]
+  ],
+  "weak": [
+   "The zones are hard-edged square tiles with red outlines: they read as a debug overlay, not as marks painted on the ground.",
+   "The pale-green hide ring looks like the 'heard' ripples at close zoom.",
+   "The open and closed eye icons are the hardest pair to tell apart in gray at play size.",
+   "At the play camera the marks are small; most of the gain shows close up."
+  ],
+  "notDone": [
+   "3D3-SM1-orders (order previews) starts now and also brings these zones to a finished look (D27).",
+   "3D1-AC1-actors (the characters) starts now beside the light, buildings and props tasks (D27)."
+  ],
+  "decision": "Kept: the guards' sight now reads on the ground. The order-preview task, which starts now, must give every ground mark, these zones included, soft edges that follow the ground, and fix the ring and icon confusions.",
+  "next": "The light task's review, then the first sculpted buildings with the bigger vault; the order previews after that."
  }
 ]

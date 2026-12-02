@@ -92,6 +92,15 @@ Short clips join the set when the motion work starts: a sneak, a walk, a run, th
 - The verifier is calibrated on the owner's eye: `reference/README.md` now holds the R3 picture with the owner's 5 of 20, and the slice's exit counts the lower of the verifier's and the overseer's whole-picture scores, beside the owner's.
 - The lead has request OV-R9, for LL1 and the verifier.
 
+**Review R4, the stealth marks, 04:20Z** (asked in the chat):
+
+- 3D3-SM1-stealth merged at 9cbd538a (02:26Z), phase 3. The verifier's blind call: clear at the close zoom, borderline clear at the play camera, none worse; line 9 at 1 of 2. Pictures: `audit/3D3-SM1-stealth/`.
+- What changed: the chosen guard shows three zones on the ground by tone, each guard one meter and one state icon, hiding places only inside the zones.
+- Still weak: the zones are hard-edged square tiles with red outlines, a debug look; the hide ring looks like the heard ripples; the open and closed eye icons are hard to tell apart in gray; the marks are small at the play camera.
+- The overseer's decision (D27): kept. 3D3-SM1-orders, which starts now, brings every ground mark, these zones included, to soft edges that follow the ground, and fixes the ring and icon confusions. The other free seat takes 3D1-AC1-actors now, merging after the light task.
+- The scores (held back on the page until the owner saves): the overseer's in `audit/page/reviews.json`.
+- **The owner's verdict and score:** waiting.
+
 Also started in the night: 3D1-WM1-buildings at 00:23Z (the vault bigger and at 20 of 20; asks A1 and A2 are now "being built") and 3D1-KT1-props, by D25; 3D1-LL1-light on LL1's seat. 3D3-DT1-cover merged with the shadows (data only, no picture).
 
 ### 1 December 2026: the day's report (18:50Z)

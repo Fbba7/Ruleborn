@@ -77,7 +77,8 @@ The data tasks change `sim/` and `client/ext/`, so they run at effort high (orde
 - **How loud.** The reach of the order's noise from `noise()` is drawn on the ground for the chosen gait, and a guard inside it is marked.
 - **Cost.** `foresee()` is called when the target tile changes, not every frame. The heist holds its frame budget of §21.3 while the player drags a target, measured on the pilot realm's largest island.
 - **The preview is honest.** A test gives the order after a preview and shows the crew is seen where the mark said, or not seen when it said safe.
-- **Proof.** Three pictures (a safe order, a seen order, a loud order) and one clip of a dragged target. Rules 4 and 5.
+- **One finish for every mark on the ground** (D27, the overseer's look at 3D3-SM1-stealth). The path, the seen point and the noise reach are painted marks with soft edges that follow the ground, and the stealth zones are brought to the same finish: no hard square tile outlines. The hide ring is told apart from the heard ripples, and the open and closed eye icons are told apart in gray at play size.
+- **Proof.** Three pictures (a safe order, a seen order, a loud order), one picture of the stealth zones before and after their new edges, and one clip of a dragged target. Rules 4 and 5.
 
 ### 3D3-M1-findit
 

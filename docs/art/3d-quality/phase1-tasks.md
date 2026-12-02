@@ -157,7 +157,7 @@ The realm is the one `screen_heist` shows ([`baseline.md`](baseline.md)). Task 1
 |---|---|
 | Seat | AC1 (actors) |
 | Hours | 16 |
-| Deps | 3D1-LL1-shadows, 3D1-LL1-light |
+| Deps | To start: 3D1-LL1-shadows (merged; D27). To merge: 3D1-LL1-light is on main, and the pictures are rendered and checked on that main |
 | Scoring lines | 1, 3, 6 |
 
 **Done when:** each figure in the heist has its own shadow; under 5% of a figure's pixels sit near the ground's gray (Q3); crew are told from guards at a glance; the slice's cast has a sneak clip told apart from walk and run; one picture shows the figures with their thin outline and without it, on the softly shaded world, and the builder recommends one; figures that share a tile or stand together by the vault are drawn apart, so that each head is at least 80% visible (Q4), with no change to where the game's rules place them; a simpler figure is drawn at distance where the budget needs it, with nothing lost at the play camera; `art/design/` is not edited; rules 1 to 7.

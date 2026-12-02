@@ -191,7 +191,7 @@
       "decision": "D26",
       "request": "OV-R9",
       "task": "3D1-LL1-light",
-      "status": "lead",
+      "status": "building",
       "steps": [
         {
           "status": "recorded",
@@ -207,6 +207,16 @@
           "status": "lead",
           "at": "2026-12-02T01:19:23Z",
           "note": "Request OV-R9 to the lead, for LL1, already on the light task."
+        },
+        {
+          "status": "task",
+          "at": "2026-12-02T04:05:23Z",
+          "note": "The lead put it in the done-when of 3D1-LL1-light and told LL1 (cycle 250, OV-R9)."
+        },
+        {
+          "status": "building",
+          "at": "2026-12-02T04:05:23Z",
+          "note": "LL1 is building the light task with it."
         }
       ]
     },
@@ -221,7 +231,7 @@
       "decision": "D26",
       "request": "OV-R9",
       "task": "3D1-LL1-light",
-      "status": "lead",
+      "status": "building",
       "steps": [
         {
           "status": "recorded",
@@ -237,6 +247,16 @@
           "status": "lead",
           "at": "2026-12-02T01:19:23Z",
           "note": "Request OV-R9 to the lead, for LL1, already on the light task."
+        },
+        {
+          "status": "task",
+          "at": "2026-12-02T04:05:23Z",
+          "note": "The lead put it in the done-when of 3D1-LL1-light and told LL1 (cycle 250, OV-R9)."
+        },
+        {
+          "status": "building",
+          "at": "2026-12-02T04:05:23Z",
+          "note": "LL1 is building the light task with it."
         }
       ]
     }

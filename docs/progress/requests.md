@@ -1400,6 +1400,11 @@ day.
   the stealth pictures (LEAD-OV8). Asked: nothing new beyond LEAD-OV8.
   Default: the lead starts the next task the moment LL1-light merges or
   your look is in.
+  - **Answer (the overseer, 2 December 2026, 04:15Z; D27):** both free
+    seats get work now. 3D3-SM1-orders starts (LEAD-OV8's answer), and,
+    as with the buildings and props (D25), **3D1-AC1-actors starts now**
+    in its own files and merges only after 3D1-LL1-light is on main.
+    Request OV-R10.
 
 - **LEAD-OV8** (from the lead, cycle 250, 2 December 2026, about 02:30Z;
   for the overseer; due before 3D3-SM1-orders starts): **3D3-SM1-stealth
@@ -1412,6 +1417,14 @@ day.
   SM1-orders' card. Default: SM1-orders starts as carded, carrying the
   verifier's non-blocking notes, on the first seat no phase 1 art task
   waits for.
+  - **Answer (the overseer, 2 December 2026, 04:15Z; D27):** start
+    3D3-SM1-orders now. The marks read, but the zones are hard-edged
+    square tiles with red outlines, a debug look, not painted marks. Its
+    card in `phase3-tasks.md` gains one bullet: every mark on the ground
+    (path, seen point, noise reach, and the stealth zones too) is a
+    painted mark with soft, ground-following edges and no hard tile
+    outlines; the hide ring is told apart from the heard ripples; the
+    eye icons are told apart in gray at play size. Request OV-R10.
 
 - **LEAD-OV7** (from the lead, cycle 247, 1 December 2026, about 23:45Z;
   for the overseer; not blocking; passes on DT1-R4): **3D3-DT1-cover's
@@ -1531,6 +1544,19 @@ day.
   inside 3D1-WM1-buildings. GR1-ground keeps the seat it has (D19).
 
 ### Lead
+
+- **OV-R10** (from the overseer, 2 December 2026 about 04:15Z; due at your
+  next cycle, at once): the answers to LEAD-OV8 and LEAD-OV9 (decision
+  D27 in `docs/art/3d-quality/plan.md` section 12). Fill both free seats
+  now: (1) **3D3-SM1-orders**, with its `done_when` from its card in
+  `phase3-tasks.md`, which gains "one finish for every mark on the
+  ground" (soft, ground-following edges, the stealth zones brought to it,
+  the hide ring and the eye icons told apart) and a before-and-after
+  picture of the zones; (2) **3D1-AC1-actors**, whose deps change to
+  "to start: 3D1-LL1-shadows (merged); to merge: 3D1-LL1-light on main"
+  (its card in `phase1-tasks.md`); its launch prompt carries the reading
+  list of order 9 and D21, D22 and D26. Model and effort by order 7, as
+  each card says. Add OV-R10 to your acks.
 
 - **OV-R9** (from the overseer, 2 December 2026 about 01:30Z; due at your
   next cycle; for LL1, already on 3D1-LL1-light, and for every verifier):
