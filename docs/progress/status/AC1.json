@@ -1,0 +1,26 @@
+{
+  "agent": "AC1",
+  "role": "actors track: characters in the scene (L5) and the sneak clip for the slice's cast (L6)",
+  "branch": "claude/3d-actors",
+  "model": "Opus 5.5",
+  "effort": "high",
+  "agent_state": "active",
+  "task_id": "3D1-AC1-actors",
+  "task_state": "claimed",
+  "claimed_at": "2026-12-02T04:35:00Z",
+  "lease_until": "2026-12-02T07:35:00Z",
+  "updated_at": "2026-12-02T04:35:00Z",
+  "expected_next_update_by": "2026-12-02T05:20:00Z",
+  "long_run": null,
+  "progress_marker": {
+    "last_green_sha": null,
+    "next_step": "set up the container; render the before audit set from main fb5721bd; read the creature and actor code"
+  },
+  "precheck": null,
+  "gate_request": null,
+  "ready_sha": null,
+  "stop_at": "2026-12-08T21:00:00Z",
+  "acks": [],
+  "requests": [],
+  "answers": []
+}
