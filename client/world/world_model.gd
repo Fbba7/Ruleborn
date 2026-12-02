@@ -1,8 +1,10 @@
 class_name WorldModel
 ## The world's sculpted buildings (3D quality plan, task H): models sculpted,
 ## painted and baked in advance by tools/art/world/export_world.mjs, loaded
-## from res://art/world/ in place of PieceKit's assembled pieces. The vault
-## is the first; every other kind keeps its assembled version.
+## from res://art/world/ in place of PieceKit's and BuildingKit's assembled
+## pieces. The vault came first (task H); task 5 adds the slice's other kinds
+## (KINDS), at the first look; every other kind and look keeps its assembled
+## version.
 ##
 ## Each model is two draws: its body, in one soft painted look (D16: no
 ## steps, no outline), and its ground piece (a contact patch, a worn patch
@@ -22,6 +24,19 @@ const PAINTED_REALM := "heart"
 const GROUND_SIDE := 4.4
 ## The vault's height (metres), for its thrown shadow's length.
 const VAULT_HEIGHT := 1.6
+
+## The sculpted kinds besides the vault, built in the building kit's units at
+## side 2 (so the game scales each by side / 2), with each one's height and
+## footprint radius in the model's metres (its ground piece's shadow).
+const KINDS := {
+	"hearth": {"height": 1.9, "radius": 1.0},
+}
+## The kit's looks a sculpted kind stands for: the first (levels 1 to 3, the
+## thatch); the later looks are other buildings and stay the kit's.
+const LAST_LEVEL := 3
+## BuildingKit.build hands a sculpted kind's placement to a list held in this
+## meta of its layer, instead of assembling it, when the view asks for it.
+const SCULPT := "world_model_sculpt"
 
 static var _meshes: Dictionary = {}
 static var _maps: Dictionary = {}
@@ -46,6 +61,76 @@ static func vault(open: bool, realm_type := "heart", detail := BuildingKit.FULL)
 	v.set_meta("realm", realm_type)
 	v.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	v.material_override = _body_material(src, realm_type)
+	v.add_child(_ground(VAULT_HEIGHT))
+	set_open(v, open)
+	by_hour(v, 12)
+	return v
+
+
+## Whether `kind` at `lvl` is drawn as a sculpted model.
+static func sculpted(kind: String, lvl: int) -> bool:
+	return KINDS.has(kind) and lvl <= LAST_LEVEL
+
+
+## Asks the kit to hand the sculpted kinds over instead of assembling them:
+## call before RealmKit.build (or BuildingKit.build) on its layer, then
+## `placed` after it.
+static func ask(layer: Geo) -> void:
+	layer.set_meta(SCULPT, [])
+
+
+## Records a sculpted building's placement on its layer, if the layer asked
+## for them (`ask`): true when it did, and the kit draws nothing for it.
+static func take(layer: Geo, kind: String, mid: Vector3, side: int, lvl: int, colours: Dictionary,
+		yaw: float) -> bool:
+	if not layer.has_meta(SCULPT) or not sculpted(kind, lvl):
+		return false
+	(layer.get_meta(SCULPT) as Array).append({"kind": kind, "mid": mid, "side": side, "level": lvl,
+		"realm": KitStyle.realm_of(colours), "yaw": yaw})
+	return true
+
+
+## The sculpted buildings the kit handed over on `layer` (`ask`), placed, at
+## `detail`.
+static func placed(layer: Geo, detail := BuildingKit.FULL) -> Array[MeshInstance3D]:
+	var out: Array[MeshInstance3D] = []
+	for p: Dictionary in layer.get_meta(SCULPT, []):
+		var b := building(str(p["kind"]), str(p["realm"]), detail, int(p["level"]))
+		b.transform = Transform3D(Basis(Vector3.UP, float(p["yaw"])).scaled(Vector3.ONE * int(p["side"]) / 2.0),
+			p["mid"])
+		out.append(b)
+	return out
+
+
+## Building `kind` (one of KINDS) in `realm_type`'s colours at `lvl`'s look,
+## at `detail`, standing at the origin, door toward +Z, at side 2.
+static func building(kind: String, realm_type := "heart", detail := BuildingKit.FULL, lvl := 1) -> MeshInstance3D:
+	var src := source(kind, detail)
+	var b := MeshInstance3D.new()
+	b.name = kind.to_pascal_case()
+	b.set_meta("model", src)
+	b.set_meta("detail", detail)
+	b.set_meta("realm", realm_type)
+	b.set_meta("kind", kind)
+	b.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	b.mesh = _mesh(src, "Body")
+	var m := _body_material(src, realm_type)
+	# Tinted from the look it was painted in (heart's first) to the realm's
+	# at this level, as BuildingKit.look colours the kit's.
+	var to := BuildingKit.look(lvl, RealmPalette.of(realm_type))
+	var ref := BuildingKit.look(1, RealmPalette.of(PAINTED_REALM))
+	m.set_shader_parameter("wall", to[0])
+	m.set_shader_parameter("roof", to[1])
+	m.set_shader_parameter("wall_ref", ref[0])
+	m.set_shader_parameter("roof_ref", ref[1])
+	b.material_override = m
+	var spec: Dictionary = KINDS[kind]
+	b.add_child(_ground(float(spec["height"]), float(spec["radius"])))
+	by_hour(b, 12)
+	return b
+
+
+static func _ground(height: float, radius := 0.92) -> MeshInstance3D:
 	var ground := MeshInstance3D.new()
 	ground.name = "Ground"
 	var quad := PlaneMesh.new()
@@ -55,12 +140,10 @@ static func vault(open: bool, realm_type := "heart", detail := BuildingKit.FULL)
 	ground.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var gm := ShaderMaterial.new()
 	gm.shader = GROUND
-	gm.set_shader_parameter("height", VAULT_HEIGHT)
+	gm.set_shader_parameter("height", height)
+	gm.set_shader_parameter("radius", radius)
 	ground.material_override = gm
-	v.add_child(ground)
-	set_open(v, open)
-	by_hour(v, 12)
-	return v
+	return ground
 
 
 ## Opens or shuts the vault: the body becomes the open model (the lid swung

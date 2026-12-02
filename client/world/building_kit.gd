@@ -83,6 +83,10 @@ static func look(lvl: int, colours: Dictionary) -> Array[Color]:
 ## `detail` (`FULL`, or `MID` for the realm view and the home camera).
 static func build(geo: Geo, kind: String, mid: Vector3, side: int, lvl: int, colours: Dictionary,
 		details: Geo = null, panes: Geo = null, yaw := 0.0, detail := FULL) -> void:
+	# A sculpted kind (3D quality plan, task 5) is drawn by WorldModel when the
+	# view asked for it on this layer: the kit only records where it stands.
+	if WorldModel.take(geo, kind, mid, side, lvl, colours, yaw):
+		return
 	if absf(yaw) > 0.01:
 		var tg := Geo.new()
 		var td := Geo.new()

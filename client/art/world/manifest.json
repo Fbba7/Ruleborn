@@ -2,6 +2,36 @@
   "generator": "tools/art/world/export_world.mjs",
   "realm": "heart (tinted in the game)",
   "buildings": {
+    "hearth": {
+      "levels": {
+        "full": {
+          "size": 512,
+          "tris": {
+            "body": 1774
+          },
+          "files": [
+            "hearth.glb",
+            "hearth_mask.png",
+            "hearth_paint.jpg"
+          ],
+          "bytes": 241443
+        },
+        "mid": {
+          "size": 256,
+          "tris": {
+            "body": 688
+          },
+          "files": [
+            "hearth_mid.glb",
+            "hearth_mid_mask.png",
+            "hearth_mid_paint.jpg"
+          ],
+          "bytes": 78225
+        }
+      },
+      "source": "tools/art/world/hearth.mjs",
+      "source_sha1": "9a104dfd00be987023da54b3b084ccb4cbe31550"
+    },
     "vault": {
       "levels": {
         "full": {
