@@ -9,12 +9,12 @@
   "task_state": "in_progress",
   "claimed_at": "2026-12-02T00:25:00Z",
   "lease_until": "2026-12-02T04:40:00Z",
-  "updated_at": "2026-12-02T00:40:00Z",
-  "expected_next_update_by": "2026-12-02T01:25:00Z",
+  "updated_at": "2026-12-02T00:45:06Z",
+  "expected_next_update_by": "2026-12-02T01:30:06Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": null,
-    "next_step": "before pictures done (docs/art/3d-quality/audit/buildings/before/, from 9b0ffd21); now failing tests for the generalised exporter and WorldModel.building(kind, realm, detail)"
+    "next_step": "failing tests for the generalised exporter (per-kind files, --only) and WorldModel.building(kind, realm, detail); then a shared paint library and the hearth as the first building"
   },
   "precheck": null,
   "gate_request": null,
@@ -55,6 +55,12 @@
       "to": "lead",
       "ask": "owners exception for 3D1-WM1-buildings on client/tests/world_tests.gd and client/tests/run.gd only if a new shader or test file must be listed (one line each)",
       "default": "granted at merge if used; the handoff will say whether it was"
+    },
+    {
+      "id": "WM1-R8",
+      "to": "lead",
+      "ask": "owners exception for 3D1-WM1-buildings on client/world/stage_town.gd (home screen): the sculpted kinds are drawn through WorldModel instead of the merged kit mesh (a few lines in the building loop)",
+      "default": "granted at merge, as WM1-R1 was"
     }
   ],
   "answers": [],
