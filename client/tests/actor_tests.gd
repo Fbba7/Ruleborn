@@ -23,6 +23,7 @@ func run() -> void:
 	await _scene_look()
 	_spread_helper()
 	await _spread_in_scene()
+	_sneak_clip()
 
 
 # A model under a world-view actor's "Rig", the way world_view.gd's `_actor` holds it.
@@ -105,8 +106,22 @@ func _scene_look() -> void:
 		lifted and ember_exp < float(m.get_shader_parameter("exposure")),
 		"crew far %.2f (default %.2f), guard far %s, exposure %.2f against %s" % [crew_far, far_default,
 			guard.material().get_shader_parameter("far_value"), ember_exp, m.get_shader_parameter("exposure")])
+	# Round 3: at 40 px no part of a figure sits on the ground's mid gray (the
+	# mask's Q3 under 5%): a light kind's shaded side is held well up, a dark
+	# kind is drawn darker still, and a guard's sash is a deep red under a gold
+	# trim, not a red of the grass's value.
+	var held := float(m.get_shader_parameter("far_floor")) >= floor_default + 0.15 and ember_exp <= 0.5
+	var sash := _luma(CreatureGear.SASH)
+	check.call("actors: no part of a figure sits on the ground's mid gray at 40 px: a light kind's shade held up, "
+		+ "a dark kind darker, a guard's sash a deep red under its gold trim (the mask's Q3)",
+		held and sash < 0.33 and _luma(CreatureGear.SASH_TRIM) > 0.6,
+		"far_floor %s, ember exposure %.2f, sash luma %.2f" % [m.get_shader_parameter("far_floor"), ember_exp, sash])
 	host.queue_free()
 	await tree.process_frame
+
+
+func _luma(c: Color) -> float:
+	return 0.299 * c.r + 0.587 * c.g + 0.114 * c.b
 
 
 # A uniform's default as the shared include writes it (the rendering server
@@ -153,3 +168,33 @@ func _spread_in_scene() -> void:
 		and roots_kept and alone.position.is_zero_approx(), "apart %.2f, alone %s" % [apart, alone.position])
 	host.queue_free()
 	await tree.process_frame
+
+
+# The slice's cast sneaks (L6): a clip of its own, slower than the walk, low on
+# its legs and leaning in, so a sneaking figure is told from a walking or a
+# running one at a glance.
+func _sneak_clip() -> void:
+	var bad: PackedStringArray = []
+	for kind: StringName in Cast.KIND.values():
+		var c := CreatureModel.make(kind)
+		var p := c.player()
+		if not c.clip_names().has("sneak"):
+			bad.append("%s: no sneak" % kind)
+			c.free()
+			continue
+		var sneak := p.get_animation(&"sneak")
+		var walk := p.get_animation(&"walk")
+		var bones := String(c.skeleton().get_parent().name) + "/Skeleton3D:"
+		var squat := sneak.find_track(NodePath(bones + "rig"), Animation.TYPE_SCALE_3D)
+		var low := squat >= 0 and (sneak.track_get_key_value(squat, 0) as Vector3).y < 0.9
+		var lean_s := sneak.find_track(NodePath(bones + "lean"), Animation.TYPE_ROTATION_3D)
+		var lean_w := walk.find_track(NodePath(bones + "lean"), Animation.TYPE_ROTATION_3D)
+		var leans := lean_s >= 0 and lean_w >= 0 and (sneak.track_get_key_value(lean_s, 0) as Quaternion).get_euler().x \
+			> (walk.track_get_key_value(lean_w, 0) as Quaternion).get_euler().x + 0.15
+		var paced := sneak.length > walk.length and walk.length > p.get_animation(&"run").length \
+			and sneak.loop_mode == Animation.LOOP_LINEAR and sneak != walk
+		if not (low and leans and paced):
+			bad.append("%s: low %s, leans %s, paced %s" % [kind, low, leans, paced])
+		c.free()
+	check.call("actors: each of the slice's cast has a sneak clip, slower than its walk, low on its legs and "
+		+ "leaning in, told from the walk and the run (L6)", bad.is_empty(), ", ".join(bad))

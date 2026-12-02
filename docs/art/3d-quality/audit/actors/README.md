@@ -58,3 +58,49 @@ scoring sheet in [`../../reference/README.md`](../../reference/README.md),
     - the emberling's mid tones on the red carpet;
     - the glass golem's pale, see-through edges and its lantern's glow.
   - **The scarf** needs a larger, more saturated shape to read at 40 px.
+
+## Round 3
+
+- **What changed:**
+  - a light kind's shaded side is held well up at 40 px (a higher far floor);
+  - a dark kind is exposed lower still, so the emberling's mid tones leave the
+    ground's gray;
+  - the guard's sash is a deep red under a gold trim, set lower on the body,
+    and its lantern and sash are one mesh (`guard_gear`), so the guard adds no
+    draw call;
+  - the crew's scarf is wider (at least 9% of the figure's height) with
+    longer ends;
+  - each of the slice's cast has a sneak clip: slower than its walk, low on
+    its legs and leaning in (`round3/gaits.jpg`: rows walk, sneak, run).
+- **Q3 against before** (the play shot; every figure is better):
+
+  | figure | before | round 3 |
+  |---|---|---|
+  | c0 | 0.124 | 0.067 |
+  | c1 | 0.185 | 0.154 |
+  | c2 | 0.149 | 0.108 |
+  | g0 | 0.243 | 0.121 |
+  | g1 | (not measured) | 0.135 |
+
+  In the close shot, c0 goes from 0.142 to 0.072, and at dusk g0 goes from
+  0.305 to 0.146 and c2 from 0.158 to 0.097.
+- Heights and Q11 are unchanged.
+- **Budget.** heist_play has 90 draw calls against main's 89: the scarves
+  share one draw call (AC1-R5 (a)), and the guard's gear adds none.
+  Triangles are as in round 2, at or under main's.
+- **Q4.** The emberling, which stood behind the guard by the vault, now
+  shows beside it, its head clear.
+- **Line 1: 1.** Every figure's Q3 is about halved, but none is under 5%.
+  What is left is mostly the seam where the ink meets the paint (AC1-R7).
+- **Line 3: 1.** Unchanged: each figure has its own shadow and ring.
+- **Line 6: 1-2.**
+  - At the play camera the guard is told by its red sash and its lantern.
+  - The tidewalker's green scarf reads.
+  - The featherkin's scarf is weak: an orange-red on an orange body.
+  - The sneak is not yet played in the scene (AC1-R6).
+- **Total: 3-4 of 6, 10-11 of 20.**
+- **Still missing:**
+  - Q3 under 5%, which needs the outline seam answered (AC1-R7);
+  - a scarf colour held apart from the body's own hue;
+  - the sneak used in the scene;
+  - the outline on/off picture (D16).

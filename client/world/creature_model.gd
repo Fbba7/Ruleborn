@@ -32,7 +32,7 @@ const MANIFEST := "res://art/creatures/manifest.json"
 ## The guard form's rim (CreatureGear.SASH, lifted).
 const GUARD_RIM := Color("#FF6F5E")
 ## A guard's ink (§21.3's #1A0C14 toward the sash's red, as dark).
-const GUARD_INK := Color("#4A0A14")
+const GUARD_INK := Color("#2A0510")
 ## Each kind's own form pattern (§21.6: forms change "pattern, glow and one
 ## accessory"; creature_look.gdshaderinc): [shape, cells over the body's
 ## height]. Shapes: 0 spots, 1 bands, 2 chevrons, 3 rings, 4 scales, 5 swirl,
@@ -82,15 +82,25 @@ const READABLE := Vector2(0.95, 1.4)
 ## paints it: no lift toward white, a low floor small on screen, so a gold
 ## kind reads gold and a dark kind dark against the ground (scoring lines 1
 ## and 6). Then per kind, over that. LOOK stays the portrait's look.
-const SCENE := {"tone": 0.04, "far_value": 0.26, "far_floor": 0.5, "exposure": 1.0}
+const SCENE := {"tone": 0.04, "far_value": 0.26, "far_floor": 0.65, "exposure": 1.0, "flatten": 0.35}
 const SCENE_KIND := {
 	"featherkin": {"paint_tint": Vector3(1.04, 0.98, 0.84)},
-	"emberling": {"far_value": 0.0, "far_floor": 0.0, "exposure": 0.6},
-	"tidewalker": {"exposure": 1.2, "far_value": 0.32},
-	"glassgolem": {"far_value": 0.3},
+	"emberling": {"far_value": 0.0, "far_floor": 0.0, "exposure": 0.45, "flatten": 0.0,
+		"paint_tint": Vector3(0.55, 0.5, 0.5), "glow_from": 0.5},
+	"tidewalker": {"exposure": 1.45, "far_value": 0.32, "flatten": 0.6},
+	"glassgolem": {"far_value": 0.3, "exposure": 1.5, "flatten": 0.9},
 }
 ## The crew's day rim in the scene: their role colour, a little stronger.
 const SCENE_RIM := 0.55
+## The sneak (L6), made from the walk: this much slower, the rig squashed from
+## the ground (low on its legs), the lean bone tipped this far forward, and
+## its bob kept to this share, so it is told from the walk and the run.
+const SNEAK_PACE := 1.45
+const SNEAK_SQUAT := Vector3(1.06, 0.84, 1.06)
+const SNEAK_LEAN := 0.25
+const SNEAK_BOB := 0.5
+## Keys a second when the walk is sampled into the sneak.
+const SNEAK_RATE := 30.0
 
 static var _manifest: Dictionary = {}
 static var _shader: Shader = load("res://world/creature.gdshader")
@@ -178,7 +188,8 @@ func face(direction: Vector3) -> void:
 
 
 ## Play one of the design's clips: idle, idle2, walk, run, carry, climb, leap,
-## slide, wade, hit, ko, celebrate, nap, work, ability (and any the kind adds).
+## slide, wade, hit, ko, celebrate, nap, work, ability, sneak (made from the
+## walk) and any the kind adds.
 ## `speed` scales it (a walk matched to the ground speed). An unknown clip
 ## falls back to idle.
 func play(clip_name: StringName, speed := 1.0) -> void:
@@ -393,6 +404,7 @@ func _build(kind_name: StringName, entry: Dictionary, fur_shells: int) -> void:
 	_mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 	_materials()
 	_set_loops()
+	_make_sneak()
 	_make_sockets()
 	_player.animation_finished.connect(_on_finished)
 	_fur = clampi(fur_shells, 0, int((entry.get("fur", {}) as Dictionary).get("shells", 0)))
@@ -496,6 +508,64 @@ func _set_loops() -> void:
 	for a: StringName in _player.get_animation_list():
 		var anim := _player.get_animation(a)
 		anim.loop_mode = Animation.LOOP_NONE if ONCE.has(a) else Animation.LOOP_LINEAR
+
+
+# The sneak from the walk (SNEAK_*). The import compresses a clip's tracks,
+# which cannot be edited, so the walk is sampled into a new clip. A kind's
+# clips are one library that its models share, so it is made once.
+func _make_sneak() -> void:
+	if _player.has_animation(&"sneak") or not _player.has_animation(&"walk"):
+		return
+	var walk := _player.get_animation(&"walk")
+	var sneak := Animation.new()
+	sneak.length = walk.length * SNEAK_PACE
+	var steps := maxi(8, ceili(walk.length * SNEAK_RATE))
+	var rig := NodePath(String(_skeleton.get_parent().name) + "/Skeleton3D:rig")
+	var lean := NodePath(String(_skeleton.get_parent().name) + "/Skeleton3D:lean")
+	var tip := Quaternion(Vector3.RIGHT, SNEAK_LEAN)
+	var leaned := false
+	var squatted := false
+	for t: int in range(walk.get_track_count()):
+		var type := walk.track_get_type(t)
+		var path := walk.track_get_path(t)
+		if type not in [Animation.TYPE_POSITION_3D, Animation.TYPE_ROTATION_3D, Animation.TYPE_SCALE_3D]:
+			continue
+		var n := sneak.add_track(type)
+		sneak.track_set_path(n, path)
+		var values: Array = []
+		for i: int in range(steps + 1):
+			var at := walk.length * i / steps
+			match type:
+				Animation.TYPE_POSITION_3D:
+					values.append(walk.position_track_interpolate(t, at))
+				Animation.TYPE_ROTATION_3D:
+					values.append(walk.rotation_track_interpolate(t, at))
+				_:
+					values.append(walk.scale_track_interpolate(t, at))
+		if type == Animation.TYPE_POSITION_3D and path == rig:
+			var mean := 0.0
+			for v: Vector3 in values:
+				mean += v.y / values.size()
+			values = values.map(func(v: Vector3) -> Vector3: return Vector3(v.x, mean + (v.y - mean) * SNEAK_BOB, v.z))
+		elif type == Animation.TYPE_ROTATION_3D and path == lean:
+			values = values.map(func(q: Quaternion) -> Quaternion: return tip * q)
+			leaned = true
+		elif type == Animation.TYPE_SCALE_3D and path == rig:
+			values = values.map(func(v: Vector3) -> Vector3: return v * SNEAK_SQUAT)
+			squatted = true
+		for i: int in range(steps + 1):
+			sneak.track_insert_key(n, sneak.length * i / steps, values[i])
+	if not leaned:
+		var n := sneak.add_track(Animation.TYPE_ROTATION_3D)
+		sneak.track_set_path(n, lean)
+		sneak.rotation_track_insert_key(n, 0.0, tip)
+	if not squatted:
+		var n := sneak.add_track(Animation.TYPE_SCALE_3D)
+		sneak.track_set_path(n, rig)
+		sneak.scale_track_insert_key(n, 0.0, SNEAK_SQUAT)
+		sneak.scale_track_insert_key(n, sneak.length, SNEAK_SQUAT)
+	sneak.loop_mode = Animation.LOOP_LINEAR
+	_player.get_animation_library(&"").add_animation(&"sneak", sneak)
 
 
 func _make_sockets() -> void:
