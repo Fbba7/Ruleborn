@@ -3,7 +3,7 @@ extends RefCounted
 ## The order preview while aiming (3D3-SM1-orders, Q8): the path from
 ## `route()`, the first point a guard would see the crew member from
 ## `foresee()`, how far the chosen gait carries from `noise()`, all read from
-## the extension on a change of the target tile, and drawn in the same soft,
+## the extension on a change of crew member or target tile (never per tick), and drawn in the same soft,
 ## painted finish as the stealth zones (D27, OV-R10). The preview is honest:
 ## the order given after it does what it showed.
 
@@ -53,13 +53,20 @@ func _screen() -> void:
 	screen.view.aimed.emit(screen.view.screen_at(Vector2i(7, 6)))
 	var dragged: bool = p.last.get("tile", Vector2i(-1, -1)) == Vector2i(7, 6) \
 		and StealthPreview.foresee_calls - before == 1 and screen.gait_menu != null
-	# The heist runs on under the open menu: the preview follows each tick, so
-	# what it shows is what the order would do now.
+	# The heist runs on under the open menu for 60 ticks (two seconds) on one
+	# tile: the reading stays the one the aim took, with no new dry run (the
+	# card's Cost line), and only the drawing is redone each tick, so the marks
+	# stay under the crew member as it walks.
 	var world := screen.controller.world
-	for i in 5:
+	var aim_tick := int(p.last.get("at_tick", -1))
+	var calls := StealthPreview.foresee_calls
+	for i in 60:
 		screen.controller.advance(1)
 		screen.view._process(1.0 / 30.0)
-	var follows: bool = p.mesh.visible and int(p.last.get("at_tick", -1)) == world.tick()
+	var still: bool = p.mesh.visible and StealthPreview.foresee_calls == calls \
+		and int(p.last.get("at_tick", -1)) == aim_tick and p.drawn_tick == world.tick()
+	var still_got := "%d dry runs in 60 ticks, read at %d, drawn at %d of %d" % [
+		StealthPreview.foresee_calls - calls, int(p.last.get("at_tick", -1)), p.drawn_tick, world.tick()]
 	# A finger pressed on a gait's button, before it lets go, aims that gait.
 	var run_button: Button = null
 	for b: Button in screen.gait_menu.find_children("*", "Button", true, false):
@@ -83,9 +90,10 @@ func _screen() -> void:
 	check.call("on the heist screen, holding the ground shows the order preview, dragging the held finger moves it "
 			+ "a tile at a time, and closing the menu clears it (Q8, SM1-R4)", aimed and dragged and cleared,
 		"%s %s %s %s" % [aimed, dragged, cleared, p.last.get("tile")])
-	check.call("on the heist screen, the open preview follows the heist tick by tick, a finger pressed on a gait's "
-			+ "button aims that gait, and holding a crew member aims nothing (Q8)", follows and pressed and crew_menu,
-		"%s %s %s" % [follows, pressed, crew_menu])
+	check.call("on the heist screen, the open preview reads foresee() no more over 60 ticks on one tile, and is "
+			+ "drawn again each tick (Q8, the card's Cost line)", still, still_got)
+	check.call("on the heist screen, a finger pressed on a gait's button aims that gait, and holding a crew member "
+			+ "aims nothing (Q8)", pressed and crew_menu, "%s %s" % [pressed, crew_menu])
 
 
 ## A replay with crew 0 landed and 30 ticks on, as the probe ran it.
@@ -120,8 +128,8 @@ func _preview() -> void:
 	var moved := StealthPreview.foresee_calls == before + 2
 	p.aim(0, SEEN_TO + Vector2i(0, -1), 2)
 	var gait := StealthPreview.foresee_calls == before + 2 and int(p.last["gait"]) == 2
-	check.call("the preview reads foresee() once on a change of the target tile, never again on the same tile, "
-			+ "and a change of gait redraws the noise without a new dry run (Q8, spec section 7)",
+	check.call("the preview reads foresee() once per crew member and target tile, never again on the same tile, "
+			+ "and a change of gait reads noise() alone, with no new dry run (Q8, spec section 7)",
 		once and moved and gait, "%d -> %d" % [before, StealthPreview.foresee_calls])
 	# The run's noise field reads on lit grass: at its source it is near opaque,
 	# not a pale wash (the proof's loud still showed none at 0.4).
@@ -192,6 +200,25 @@ func _safe() -> void:
 	p.aim(0, Vector2i(-3, -3), 0)
 	check.call("a target with no way to it shows no path, marked as such (Q8)",
 		p.last["path"].is_empty() and p.last["none"] and p.mesh.visible, str(p.last))
+	# A path over a crystal wall (only a returned echo with its wall pass
+	# walks one: the sim's own tests set that up, see route_for's): fed such
+	# a reading, the stretch on the wall takes the wall's tone, and only it.
+	p.aim(0, SEEN_TO, now)
+	var plain := StealthPaint.Sheet.new()
+	p._draw_path(plain, p.last["path"])
+	var walled: Array = p.last["path"]
+	var on_wall: Vector2i = walled[walled.size() / 2]
+	p.last["crossing"] = [on_wall] as Array[Vector2i]
+	var sheet := StealthPaint.Sheet.new()
+	p._draw_path(sheet, walled)
+	var purple := func(cols: PackedColorArray) -> int:
+		var n := 0
+		for c: Color in cols:
+			n += 1 if c.b - c.g > 0.12 else 0
+		return n
+	check.call("a path over a crystal wall draws the stretch on the wall in the wall's own tone, and a path over "
+			+ "none has no such stretch (Q8)", purple.call(sheet.cols) > 0 and purple.call(plain.cols) == 0,
+		"%d wall-toned vertices over %s, %d with no wall" % [purple.call(sheet.cols), on_wall, purple.call(plain.cols)])
 	p.clear()
 	check.call("letting go of the aim clears the preview from the ground (Q8)", not p.mesh.visible)
 	view.queue_free()
