@@ -132,8 +132,8 @@
           },
           "files": [
             "vault.glb",
-            "vault_paint.jpg",
-            "vault_mask.png"
+            "vault_mask.png",
+            "vault_paint.jpg"
           ],
           "bytes": 325367
         },
@@ -145,14 +145,14 @@
           },
           "files": [
             "vault_mid.glb",
-            "vault_mid_paint.jpg",
-            "vault_mid_mask.png"
+            "vault_mid_mask.png",
+            "vault_mid_paint.jpg"
           ],
           "bytes": 122632
         }
       },
       "source": "tools/art/world/vault.mjs",
-      "source_sha1": "99eece970dddc471097ab77620acbb3cb50a7ff1"
+      "source_sha1": "49f874a76f60dade3acd9a9f016c885d2a5b5c79"
     }
   }
 }
