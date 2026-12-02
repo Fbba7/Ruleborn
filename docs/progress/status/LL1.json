@@ -9,12 +9,12 @@
   "task_state": "working",
   "claimed_at": "2026-12-02T01:07:00Z",
   "lease_until": "2026-12-02T09:21:36Z",
-  "updated_at": "2026-12-02T06:21:36Z",
-  "expected_next_update_by": "2026-12-02T07:06:36Z",
+  "updated_at": "2026-12-02T06:36:06Z",
+  "expected_next_update_by": "2026-12-02T07:21:06Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "52dfc6f0",
-    "next_step": "D28 (M94): kit ink restored (589f693), main brought in; re-render the D24 pictures with the ink kept, run_checks, hand off"
+    "next_step": "D28 (M94): ink kept, D24 pictures and blind picks at 4e1861f1 (21-7 vs pre-shadow main); full checks running on 4e1861f1, then hand off"
   },
   "precheck": null,
   "gate_request": null,
@@ -205,6 +205,6 @@
     }
   ],
   "answers": [],
-  "notes": "3D1-LL1-light on Opus 5.5 at effort medium, after 3D1-LL1-shadows merged at b4cdf494 (lead cycle 248). Colour finding: on this renderer (Compatibility, display-space maths) vertex colours are NOT read as linear: toon and kit_toon under a white sun at energy 1 show the design hex within 6. The real colour error is dim light: in each realm's noon light a fully lit top shows 0.32 (lanternvale) to 0.77 (verdant) of its design brightness, because the realm suns (0.13 to 0.50) and the sky fill (0.24) are low. The fix is in world_look.gd, with a real-render test (look_light_colour_tests.gd, run by tools/render/shoot.sh). FYI: the owner's R3 'random shadows close to the bushes' fix is inside look_shadow_patches.gd (owned): no patch under grass, flower, smoke or drop pieces (Geo.Anim 8-10), and a small soft patch (0.75 wide, 0.5 dense) for pieces under 1 m.",
-  "next_step": "D28 (M94): kit ink restored (589f693), main brought in; re-render the D24 pictures with the ink kept, run_checks, hand off"
+  "notes": "3D1-LL1-light on Opus 5.5 at effort medium, after 3D1-LL1-shadows merged at b4cdf494 (lead cycle 248). Colour finding: on this renderer (Compatibility, display-space maths) vertex colours are NOT read as linear: toon and kit_toon under a white sun at energy 1 show the design hex within 6. The real colour error is dim light: in each realm's noon light a fully lit top shows 0.32 (lanternvale) to 0.77 (verdant) of its design brightness, because the realm suns (0.13 to 0.50) and the sky fill (0.24) are low. The fix is in world_look.gd, with a real-render test (look_light_colour_tests.gd, run by tools/render/shoot.sh). FYI: the owner's R3 'random shadows close to the bushes' fix is inside look_shadow_patches.gd (owned): no patch under grass, flower, smoke or drop pieces (Geo.Anim 8-10), and a small soft patch (0.75 wide, 0.5 dense) for pieces under 1 m. FYI for the lead (cycle 258): the repository's `main` ref on origin is a stale November history (2455f3b5, lead cycle 41, unrelated to the program's history); the default branch claude/videogame-project-analysis-ewkkk2 is the program's main, and that is what LL1 brought in (37db7608).",
+  "next_step": "D28 (M94): ink kept, D24 pictures and blind picks at 4e1861f1 (21-7 vs pre-shadow main); full checks running on 4e1861f1, then hand off"
 }
