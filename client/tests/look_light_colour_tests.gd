@@ -47,6 +47,17 @@ const DESIGN_LIGHT := {
 }
 
 
+## D26 (the owner's R3 verdict, "some shadows are too dark"): at every
+## realm and hour a thrown shadow, and a grounding patch, leave the ground
+## at least SHADE_SHARE as bright in gray as the lit ground beside it. Each
+## realm's real light at dawn, noon, dusk and night (WorldLook, its sun where
+## the hour stands it), over a meadow-green ground: a slab held up in the air
+## (seen by the sun only) throws its shadow, and a pole (likewise) gets its
+## patch (LookShadowPatches).
+const SHADE_SHARE := 0.6
+const SHADE_HOURS := [7, 12, 19, 23]
+
+
 func _initialize() -> void:
 	_go()
 
@@ -180,8 +191,9 @@ func _noon() -> void:
 		var meadow := image.get_pixel(CELL / 2, CELL / 2)
 		worst = maxf(worst, absf(ratio - 1.0))
 		worst_hue = maxf(worst_hue, hue)
-		lines.append("%s at noon: a lit top shows %.2f of its brightness in the design (meadow #%s, design #%s; a channel off by up to %d)"
-			% [realm, ratio, meadow.to_html(false).to_upper(), design_lit(Color(COLOURS[0]), realm).to_html(false).to_upper(), int(hue)])
+		var design := design_lit(Color(COLOURS[0]), realm).to_html(false).to_upper()
+		lines.append(("%s at noon: a lit top shows %.2f of its brightness in the design (meadow #%s, design #%s; "
+			+ "a channel off by up to %d)") % [realm, ratio, meadow.to_html(false).to_upper(), design, int(hue)])
 		view.queue_free()
 		await process_frame
 	for line in lines:
@@ -192,17 +204,8 @@ func _noon() -> void:
 		% ["PASS" if worst_hue <= NOON_HUE_TOLERANCE else "FAIL", int(NOON_HUE_TOLERANCE), int(worst_hue)])
 
 
-## D26 (the owner's R3 verdict, "some shadows are too dark"): at every
-## realm and hour a thrown shadow, and a grounding patch, leave the ground
-## at least SHADE_SHARE as bright in gray as the lit ground beside it. Each
-## realm's real light at dawn, noon, dusk and night (WorldLook, its sun where
-## the hour stands it), over a meadow-green ground: a slab held up in the air
-## (seen by the sun only) throws its shadow, and a pole (likewise) gets its
-## patch (LookShadowPatches).
-const SHADE_SHARE := 0.6
-const SHADE_HOURS := [7, 12, 19, 23]
 
-
+## D26: see SHADE_SHARE.
 func _shade() -> void:
 	var worst := INF
 	var worst_patch := INF

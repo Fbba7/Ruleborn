@@ -28,6 +28,11 @@ const NIGHT := 1.0
 ## How often what stands is looked over, in seconds.
 const EVERY := 0.25
 
+## A mesh's glows in its own space, by its RID: [middle, colour, count] per cell.
+static var _by_mesh := {}
+## A shader's default glow_from_alpha, by its path.
+static var _glow_default := {}
+
 ## The cards' middles, in the statics' space (read by the tests).
 var laid := PackedVector3Array()
 ## 0 by day, DAWN at dawn, DUSK at dusk, NIGHT at night.
@@ -50,10 +55,6 @@ var _statics: Node3D
 var _seen := 0
 var _drawn := false
 var _wait := 0.0
-## A mesh's glows in its own space, by its RID: [middle, colour, count] per cell.
-static var _by_mesh := {}
-## A shader's default glow_from_alpha, by its path.
-static var _glow_default := {}
 
 
 func _init(statics: Node3D) -> void:
