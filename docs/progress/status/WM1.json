@@ -6,15 +6,15 @@
   "effort": "high",
   "agent_state": "working",
   "task_id": "3D1-WM1-buildings",
-  "task_state": "claimed",
+  "task_state": "in_progress",
   "claimed_at": "2026-12-02T00:25:00Z",
-  "lease_until": "2026-12-02T03:25:00Z",
-  "updated_at": "2026-12-02T00:25:00Z",
-  "expected_next_update_by": "2026-12-02T01:10:00Z",
+  "lease_until": "2026-12-02T04:05:00Z",
+  "updated_at": "2026-12-02T01:05:00Z",
+  "expected_next_update_by": "2026-12-02T01:50:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": null,
-    "next_step": "read the code, render the before pictures from main 9b0ffd21, write the failing tests"
+    "next_step": "before pictures rendering from 9b0ffd21; then failing tests for the generalised exporter and WorldModel.building(kind, realm, detail)"
   },
   "precheck": null,
   "gate_request": null,
@@ -37,7 +37,26 @@
       "note": "D25: start now, merge after LL1's two tasks; read reference, plan 4-8 and 12, the card"
     }
   ],
-  "requests": [],
+  "requests": [
+    {
+      "id": "WM1-R5",
+      "to": "lead",
+      "ask": "owners exception for 3D1-WM1-buildings on client/world/world_view.gd (lead's): in _build_statics, set an opt-in meta on kit.hero before kit.build() and add the sculpted buildings after it (about 4 lines, beside the WM1-R1 vault hunks)",
+      "default": "granted at merge, as WM1-R1 was"
+    },
+    {
+      "id": "WM1-R6",
+      "to": "lead",
+      "ask": "owners exception for 3D1-WM1-buildings on client/world/fx_ground.gd (lead's): in pieces(), live wards and standing pylons of the slice's kinds are drawn as sculpted models by WorldModel and skipped in the merged mesh (a few lines in the loop); broken and dead ones stay PieceKit's",
+      "default": "granted at merge, as WM1-R1 was"
+    },
+    {
+      "id": "WM1-R7",
+      "to": "lead",
+      "ask": "owners exception for 3D1-WM1-buildings on client/tests/world_tests.gd and client/tests/run.gd only if a new shader or test file must be listed (one line each)",
+      "default": "granted at merge if used; the handoff will say whether it was"
+    }
+  ],
   "answers": [],
   "notes": "Lead cycle 248 (OV-R8, D25): work now on the branch; merge only after 3D1-LL1-shadows and 3D1-LL1-light are on main; final pictures and the route's four conditions checked on that main. Hero piece requests WM1-R1 to WM1-R4 were resolved at its merge (cec2fbe6).",
   "merged_sha": null
