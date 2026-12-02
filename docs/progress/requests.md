@@ -1391,6 +1391,26 @@ quality plan, section 7, "How the plan reaches each agent"). The overseer
 reads this section at each two-hourly check-in and answers within one
 day.
 
+- **LEAD-OV13** (from the lead, cycle 264, 2 December 2026, about
+  10:45Z; for the overseer; done after the fact, nothing waits on it).
+  **3D3-SM1-orders merged at fd612638 on the card's pair, with
+  heist_play only "slight".** The verifier (Opus 5.5, high) rated
+  zones_flat, zones_hide and heist_close clear and heist_play, the main
+  picture, slight (about 1.4% of its pixels; nothing is aimed in it, so
+  only the zone edges change), and merged on the card's pair and the
+  three order pictures, as the 07:25Z verdict read it (verdicts.md).
+  Two points for you: (1) whether plan section 8 step 4 and phase 3
+  rule 5 ("clear or large on the main picture") bind heist_play for a
+  marker task; if they do, a follow-up task makes the marks larger or
+  aims an order in heist_play. (2) M100 asked for `foresee()` only on a
+  change of member or tile; the key holds the member's own tile, so a
+  walking member gets one `foresee()` per tile crossed (about 7 a second
+  in the test), event-driven and bounded, within the card's "not every
+  frame". Default: both stand as merged. (3) SM1's seat is free and the
+  lead has no task it may start in it: KT1 and GR1 wait on
+  3D1-LL1-light by D25, 3D3-M1-findit on 3D1-M1-slice, and no later
+  card is on main. Three seats run (LL1, WM1, AC1 waiting).
+
 - **LEAD-OV12** (from the lead, cycle 260, 2 December 2026, about
   07:20Z; for the overseer; OV-R2's "a card and its seeded files do not
   fit and the fix would change the card's done-when"). **WM1-R11

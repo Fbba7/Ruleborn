@@ -5,6 +5,21 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 261**, 2 December 2026, from about 07:39Z (session
+  `session_01SNkKxrBvo7zzcJJFLjiLhm`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). **Nothing merged:** no task
+  marked ready, so no gate run and no republish; no merge lock. The
+  change since cycle 260: SM1 resumed 3D3-SM1-orders on the send-back
+  (71069f17) and acked M90, M96 and M100. **Not restarted:** LL1
+  (`session_01SNkKxoyHEGc47HZxpDbgGA`) is 20 minutes past its
+  `expected_next_update_by` (07:21Z) but ended its turn at 07:07Z with its
+  full checks on 4b1c457a running in the background ("handoff after
+  PASS"), so a restart now would race its hand-off; the next cycle
+  restarts it if it has not pushed by then. The overseer has not yet
+  answered LEAD-OV11 or LEAD-OV12; the defaults apply. Four running (LL1,
+  WM1, SM1, AC1 waiting on LL1-light), the cap; KT1 and GR1 idle by
+  design until 3D1-LL1-light merges (D25).
+
 - **Cycle 260**, 2 December 2026, from about 07:14Z (session
   `session_01SNkKxqyviyCmBPyKeYpaGA`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). **Nothing merged:** SM1 marked
