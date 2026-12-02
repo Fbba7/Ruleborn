@@ -1,0 +1,26 @@
+{
+  "agent": "KT1",
+  "role": "kit props track",
+  "branch": "claude/3d-kit",
+  "model": "Opus 5.5",
+  "effort": "medium",
+  "agent_state": "active",
+  "task_id": "3D1-KT1-props",
+  "task_state": "claimed",
+  "claimed_at": "2026-12-02T01:06:59Z",
+  "lease_until": "2026-12-02T04:06:59Z",
+  "updated_at": "2026-12-02T01:06:59Z",
+  "expected_next_update_by": "2026-12-02T01:51:59Z",
+  "long_run": null,
+  "progress_marker": {
+    "last_green_sha": "f959feba",
+    "next_step": "Read the sculpt/export route and today's prop placement; render the before set from main f959feba; write the failing placement test"
+  },
+  "precheck": null,
+  "gate_request": null,
+  "ready_sha": null,
+  "stop_at": "2026-12-08T21:00:00Z",
+  "acks": [],
+  "requests": [],
+  "answers": []
+}
