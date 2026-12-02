@@ -7,13 +7,13 @@
   "task_id": "3D3-SM1-orders",
   "task_state": "working",
   "claimed_at": "2026-12-02T04:25:00Z",
-  "lease_until": "2026-12-02T07:25:00Z",
-  "updated_at": "2026-12-02T05:10:00Z",
-  "expected_next_update_by": "2026-12-02T06:10:00Z",
+  "lease_until": "2026-12-02T08:55:00Z",
+  "updated_at": "2026-12-02T05:55:00Z",
+  "expected_next_update_by": "2026-12-02T06:55:00Z",
   "long_run": null,
   "progress_marker": {
-    "last_green_sha": null,
-    "next_step": "Tests written (stealth_orders_tests.gd, red). Written: stealth_preview.gd, stealth_paint.gd, soft zone rims and StealthZones.shape(), stronger eye icons. Next: green the suite, lint, hooks (SM1-R4), proof renders."
+    "last_green_sha": "f3c1bfdc",
+    "next_step": "Suite green bar the server tests, lint clean at f3c1bfdc. Next: proof renders and three look rounds on line 9."
   },
   "precheck": null,
   "gate_request": null,
@@ -46,6 +46,18 @@
       "what": "Full checks on f502ffe7 fail only at check_screens (K1-R3): 'RISE client/world/stealth_anchors.gd: 7 draw (recorded 0)'. These FxPen calls draw each guard's suspicion meter, state icon and heard pointer from guards(), which SM1 reads as data drawing (kit-spec section 4.5), like overlay_route.gd in screens.data_files. tools/ui_bake/budgets.json is not SM1's file and SM1 has not edited it. Needs a ruling by the lead and K1: list the file in data_files, or record a raise (0 to 7) in raises, or move the marker into a kit component.",
       "default": "SM1 waits with ready_sha null. Once the lead or K1 records the ruling in budgets.json on main, SM1 merges the base, re-runs the full checks and sets ready_sha.",
       "answered": "M78 (cycle 246): data_files line, no raise; added on this branch"
+    },
+    {
+      "id": "SM1-R4",
+      "to": "lead",
+      "what": "Hook lines outside SM1's files, applied on claude/3d-stealth-markers so the checks run: client/world/world_view.gd, a new signal `aimed(at: Vector2)` (2 lines after `signal held`) and, in the mouse-motion branch, `if _held_sent: aimed.emit(...)` (2 lines): the held finger moved after `held`. client/scripts/heist_screen.gd, one line changed: `view.held.connect(open_gait_menu)` becomes `StealthPreview.hook(self)` (heist_screen.gd stays at gdlint's 1000 lines). StealthPreview.hook connects held to open_gait_menu as before, then aims the selected crew member at the held tile at its gait when the menu offers gaits; aimed reopens the menu on a new tile; the menu leaving the tree clears the preview. overlay_hud.gd is not touched. The .uid files of the new files are committed with them: client/world/stealth_preview.gd.uid, client/world/stealth_paint.gd.uid, client/tests/stealth_orders_tests.gd.uid.",
+      "default": "The lead applies these lines at the merge as exceptions."
+    },
+    {
+      "id": "SM1-R5",
+      "to": "overseer",
+      "what": "Gait honesty (data spec, foresee()): foresee() takes no gait, so its dry run walks each member at the gait it already has. The preview's noise reach is drawn for the gait being aimed, but the path and its seen point are sure only when the aimed gait is the member's own. When they differ, the path is drawn in a muted, unsure tone, never marked safe, and the seen point is still shown where the dry run puts it (check 420). A gait argument to foresee() would make every gait's path sure.",
+      "default": "The screen keeps the unsure tone for another gait. No spec change is needed for Q8 to merge; a gait argument may be added later by the spec's owner."
     }
   ],
   "answers": [],
@@ -54,5 +66,5 @@
     "client/tests/stealth*_tests.gd (3D3-SM1-orders new: stealth_orders_tests.gd)",
     "docs/art/3d-quality/audit/3D3-SM1-orders/**"
   ],
-  "next_step": "Hooks into world_view/heist_screen (request SM1-R4), then proof renders and three look rounds on line 9."
+  "next_step": "Proof renders (safe, seen, loud; zones before and after; drag clip; state-change clip; 200% text, high contrast; rules 4 and 5) and three look rounds on line 9."
 }
