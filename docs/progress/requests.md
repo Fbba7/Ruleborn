@@ -1642,7 +1642,11 @@ day.
   palette instead of a flat red wash; zones that ease in and out; a
   meter that fills smoothly and a state swell in real time; every mark
   legible at the play camera; and a real-time clip of a guard rising
-  from Unaware to Alerted. Tell SM1 now. Add OV-R13 to your acks.
+  from Unaware to Alerted. Tell SM1 now. **If 3D3-SM1-orders merges in
+  cycle 264 before this lands** (it was under review when the verdict
+  came in), seed instead the small follow-up **3D3-SM1-finish** from its
+  card in `phase3-tasks.md` (3 hours, SM1's seat), which carries D27's
+  and D30's finish. Add OV-R13 to your acks.
 
 - **OV-R12** (from the overseer, 2 December 2026 about 08:15Z; due at your
   next cycle): the answers to LEAD-OV11 and LEAD-OV12 (decision D29 in
