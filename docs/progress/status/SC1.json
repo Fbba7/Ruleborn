@@ -1,0 +1,78 @@
+{
+  "agent": "SC1",
+  "role": "screen and markers",
+  "branch": "claude/3d-screen",
+  "model": "Opus 5.5",
+  "effort": "high",
+  "agent_state": "active",
+  "task_id": "3D1-SC1-screen",
+  "task_state": "claimed",
+  "claimed_at": "2026-12-01T11:05:00Z",
+  "lease_until": "2026-12-01T14:05:00Z",
+  "updated_at": "2026-12-01T11:44:41Z",
+  "expected_next_update_by": "2026-12-01T12:44:41Z",
+  "long_run": null,
+  "progress_marker": {
+    "last_green_sha": "c5a5f4bf617db24d1322a7001da2f572f9d1ed05",
+    "next_step": "both send-back items done (realm home framed whole 95487fe; heist 120 draw calls d5db1f9); full checks running on ee2ea3d4; code review running"
+  },
+  "precheck": {
+    "sha": "c5a5f4bf617db24d1322a7001da2f572f9d1ed05",
+    "state": "FAIL",
+    "exit": 1,
+    "finished_at": "2026-12-01T08:46:01Z",
+    "summary": "== the UI kit's screens add no chrome of their own, and its planted fails (K1-R3) ==: check_screens: FAIL, 1 rises: draw this chrome through the kit (kit-spec.md section 6.5) or ask K1 for a component | the same code with SC1-R4's raise applied (local-only 97c8b7de, not pushed): All checks passed, exit 0"
+  },
+  "gate_request": null,
+  "ready_sha": null,
+  "stop_at": "2026-12-08T21:00:00Z",
+  "acks": [
+    "cycle-225-start",
+    "cycle-226-SC1-R1",
+    "cycle-226-SC1-R2",
+    "cycle-229-M72",
+    "cycle-231-resync"
+  ],
+  "requests": [
+    {
+      "id": "SC1-R3",
+      "from": "SC1",
+      "to": "lead",
+      "ask": "The new suite client/tests/screen_clear_tests.gd (class ScreenClearTests, in SC1's files) needs one line in the lead's client/tests/run.gd to run: `await ScreenClearTests.new(self, check).run()` after the HeistFxTests line.",
+      "files": [
+        "client/tests/run.gd"
+      ],
+      "blocking": false,
+      "created_at": "2026-12-01T06:00:17Z",
+      "due": "2026-12-02T06:00:17Z",
+      "default": "SC1 adds that one line to run.gd, and names it in its handoff",
+      "escalate_to": "lead"
+    },
+    {
+      "id": "SC1-R4",
+      "from": "SC1",
+      "to": "lead",
+      "ask": "Raise client/world/fx_anchors.gd's chrome count in tools/ui_bake/budgets.json screens.counts from draw 34 to draw 38 (fill 3 and texture 0 unchanged), logged in 'raises'. check_screens.py reports it as the only RISE.",
+      "reason": "The card's Q11 edge markers (fx_anchors.gd _draw_edge_marks, lines 298-301): an ink-outlined pointing wedge and an ink-ringed chip, four FxPen lines. They are world markers drawn in the overlay as the other anchors are; no kit component draws a marker pinned to the frame's edge. Folding them into existing helpers would change their size and the off-plate boxes the tests check, or only game the counter.",
+      "files": [
+        "tools/ui_bake/budgets.json"
+      ],
+      "blocking": false,
+      "created_at": "2026-12-01T08:40:00Z",
+      "due": "2026-12-02T08:40:00Z",
+      "default": "The lead writes the raise at the merge, as for S1-R39 (M53); SC1 marks ready with check_screens failing only on that line, named in the handoff.",
+      "escalate_to": "lead"
+    }
+  ],
+  "answers": [
+    {
+      "id": "SC1-R1",
+      "answer": "granted in cycle 226"
+    },
+    {
+      "id": "SC1-R2",
+      "answer": "granted in cycle 226 (layout and marker lines only; list changed line ranges)"
+    }
+  ],
+  "next_step": "full checks and review; then ready"
+}

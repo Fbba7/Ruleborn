@@ -1,46 +1,34 @@
 {
   "agent": "DT1",
   "role": "data track",
-  "branch": "claude/3d-data",
+  "branch": "claude/3d-sight",
   "model": "Opus 5.5, effort high",
-  "agent_state": "waiting",
-  "task_id": "3D0-DT1-data-spec",
-  "task_state": "ready",
-  "claimed_at": "2026-11-25T15:45:00Z",
-  "lease_until": "2026-11-25T23:00:00Z",
-  "updated_at": "2026-11-25T20:35:00Z",
-  "expected_next_update_by": null,
+  "agent_state": "active",
+  "task_id": "3D3-DT1-orders",
+  "task_state": "in_progress",
+  "claimed_at": "2026-12-01T18:25:00Z",
+  "lease_until": "2026-12-01T21:25:00Z",
+  "updated_at": "2026-12-01T18:44:00Z",
+  "expected_next_update_by": "2026-12-01T19:29:00Z",
   "long_run": null,
   "progress_marker": {
-    "last_green_sha": "1657b2903bd2cd39d37382629d0ce5eac9938c57",
-    "next_step": "ready (resync of cycle 200): full checks green on 1657b290; the verifier reviews the realm-watch fixes in data-spec.md"
+    "last_green_sha": "120d0ac3",
+    "next_step": "extension's noise(), route(), foresee() done with 6 tests (13 ext tests pass, golden 697 bytes unchanged); next the 300-tick timing of foresee for section 8, then review and the pre-check"
   },
-  "precheck": {
-    "sha": "1657b2903bd2cd39d37382629d0ce5eac9938c57",
-    "state": "PASS",
-    "exit": 0,
-    "finished_at": "2026-11-25T20:30:01Z",
-    "summary": "All checks passed."
-  },
+  "precheck": null,
   "gate_request": null,
-  "ready_sha": "1657b2903bd2cd39d37382629d0ce5eac9938c57",
+  "ready_sha": null,
   "stop_at": "2026-12-02T21:00:00Z",
   "acks": [],
   "requests": [
     {
-      "id": "DT1-R1",
-      "from": "DT1",
+      "id": "DT1-R3",
       "to": "lead",
-      "ask": "Commit client/tests/shots/heist_suspicious.gd.uid (Godot writes it on first run; it is outside DT1's files, and every other shot .gd has its .uid tracked)",
-      "files": [
-        "client/tests/shots/heist_suspicious.gd.uid"
-      ],
       "blocking": false,
-      "created_at": "2026-11-25T16:10:00Z",
-      "due": "2026-11-25T22:10:00Z",
-      "default": "The lead adds the .uid at merge; DT1 leaves it untracked",
-      "escalate_to": "lead"
+      "text": "sim/systems.json gains the three new sim tests' names (two under Crew control, one under Noise), which sim/status.py requires; it is outside 3D3-DT1-orders' files. Default: the lead adds sim/systems.json to the task's exceptions at merge, as for DT1-R2."
     }
   ],
-  "answers": []
+  "answers": [],
+  "last_green_sha": "3f8f3dd8",
+  "next_step": "Code review (running), then merge main, the pre-check and the handoff."
 }

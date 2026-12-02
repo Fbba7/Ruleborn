@@ -280,8 +280,9 @@ One byte of flags per tile, row by row, **this tick**:
 |---|---|---|
 | 0 | Unlit: the fill is halved | `World::unlit(tile) && !World::lantern_lit(tile)` |
 | 1 | Lit by a lantern post: nothing hides there | `World::lantern_lit` |
-| 2 | Hides a still crew member: tall grass, a bush with one crew member | `Grid::feature` |
+| 2 | Hides a still crew member: tall grass, a bush (it hides while one crew member stands in it) | `Grid::feature` |
 | 3 | Hides anyone beyond some tiles: a thicket, a shade canopy, steam | `Feature::hides_beyond` |
+| 4 | Hides now: a still crew member standing here this tick is hidden by the tile's feature, with the bush rule applied (a bush hides while one crew member stands in it). Added on 1 December 2026 (plan section 12, D23) | the cover check `noticed()` makes, moved into a pub helper that `noticed()` calls (3D3-DT1-cover) |
 
 - **Why the simulation.** "Unlit" changes with the tick: Flicker's bright
   and dark seconds, Tempest's lightning and the bands of Northern lights.
@@ -290,6 +291,11 @@ One byte of flags per tile, row by row, **this tick**:
   `World::hiding_tiles()` (the Hush harmony and Iron bell), so a phase 1
   key gives it per tile only if the markers track asks for it. The default
   is the flag alone.
+- **Bit 2 is the feature alone.** It is set on every tall grass and bush
+  tile. Whether a bush hides depends on how many crew members stand in it,
+  which `noticed()` checks. The client does not count the crew itself: it reads bit 4, which applies that rule (D23, an addition under section 9).
+- **Bit 1 includes an ember vent's burst**, which `lantern_lit` counts as
+  light for its second.
 - **Sim source.** A new pub `World::cover_tiles() -> Vec<u8>`, made public
   over the existing private `unlit` and `lantern_lit`.
 - **Cost.** O(tiles × lanterns), once a tick group.
@@ -385,7 +391,9 @@ it the crew will be seen.
 The tiles crew member `actor` would walk if ordered to `(x, y)` now, in
 order, from the first tile after its own to `(x, y)`: its own tile is left
 out, as in `path::Route`. It is empty when it is already there or when
-there is no way there (`MoveTo` then leaves it standing).
+there is no way there (`MoveTo` then leaves it standing). Inside a tunnel
+it is at least the far mouth, which the crew member walks out to first
+whatever the target, as `MoveTo` does.
 
 - **Sim source.** A new pub
   `World::route_for(&self, ri, to) -> (Vec<TileIndex>, bool)`: the route,
@@ -431,13 +439,43 @@ for `ticks` ticks with no other order.
 
 - **The limit.** `ticks` is capped at 300 (10 seconds). The run stops early
   once all of `seen_tick`, `heard_tick` and `arrives` are known.
+- **Reading the answer** (3D3-DT1-orders; this spells out the steps above
+  and adds no rule):
+  - `x` and `y` are whole tiles, for `route()` and `noise()` too. The
+    order is given at the tile's centre, as a tap gives it.
+  - The copy is read before its first step and after each, so a count of 0
+    means "true now": `arrives` 0 for the tile it stands on.
+  - `seen_tick` k means `noticed` answers on the world after k ticks. The
+    next tick's perception counts that sighting toward the meter, after
+    that tick's laws have run.
+  - Guards are asked in index order, and the lowest index that notices is
+    `seen_by`.
+  - `heard_tick` reads `Guard::heard()`, the nearest sound a guard heard
+    that tick. Another crew member's sound nearer the guard is the one it
+    names, so it can mask this one.
+  - `heard_tick` matches the tile the guard heard: another crew member
+    on the same tile (crew pass through one another) also sets it. Rare,
+    and left as it is.
+  - Every key is -1, and `seen_at` and `seen_by` are absent, for a crew
+    member or tile that is not there, or an order the replay's own `give`
+    would refuse: the clock no longer takes it, the replay has no room
+    left, or a universe heist has not landed yet.
+  - On a replay opened with `load`, the log already holds the heist's
+    later orders, and the copy plays them as the real run would.
+- **One limit on "exact"** (3D3-DT1-orders): across a universe the copy is
+  the current realm's world, `w()`, and the dry run does not cross a rift.
+  An answer that needs the crew to pass a rift within `ticks` is the
+  answer for this realm alone, and the markers track should not draw past
+  a rift from it.
 - **Cost.** One clone (0.6 µs) plus up to `ticks` steps (2.3 µs each), on
   the example island (section 8): about 0.7 ms at the cap.
   - That is too much for every frame, and enough for every change of the
     target tile.
   - The markers track calls it on that change, not per frame.
   - Larger islands scale with tiles and actors. Phase 1 measures it on the
-    pilot realm's largest island before relying on it.
+    pilot realm's largest island before relying on it: under 1 ms on
+    average and 2.47 ms at worst, on its two largest levels (section 8,
+    3D3-DT1-orders).
 - **Why a dry run, not a formula.** The moment of being seen depends on
   guards turning, patrolling and hearing while the crew walks. A formula
   over today's cones would be wrong as soon as a guard moves. The dry run
@@ -477,6 +515,63 @@ These were measured on this container on 25 November 2026:
   re-measures them on the pilot realm's largest island, in the client's
   build.
 
+### `zones()` on the pilot realm's largest island (3D3-DT1-sight)
+
+Measured on this container on 1 December 2026:
+
+- **The build.** The extension crate in its release profile, the profile
+  `client/build.sh` builds the client with; a temporary benchmark (not
+  committed) calling the extension's own `zones()` body.
+- **The island.** The pilot realm is the Heart. Its largest island is realm
+  level 5, 14 × 14 = 196 tiles (`Island::generated(seed, 5)`, seeds 1 to 8).
+  The slice's level-3 island (12 × 12 = 144 tiles) is measured beside it.
+- **The heist.** A crew of 3 landed, `MIN_TICKS` stepped, every guard timed
+  every 10th tick. Each figure is the best of 5 calls, so the mean is
+  of quiet calls.
+
+| Operation | Island | Mean | Worst | Used by |
+|---|---|---|---|---|
+| `World::sight_zones`, one guard | level 5, 196 tiles | 15.8 µs | 30.1 µs | `zones()` |
+| `World::sight_zones`, one guard | level 3, 144 tiles | 12.2 µs | 33.1 µs | `zones()` |
+| `World::cover_tiles` | level 5, 196 tiles | 1.0 µs | — | `cover()` |
+| `World::cover_tiles` | level 3, 144 tiles | 0.8 µs | — | `cover()` |
+
+- **What it means.** One `zones()` call costs well under 0.1 ms. It is
+  called for one guard, on a change of guard or of tick group, so it needs
+  no cache.
+- **Not included.** The GDScript boundary: copying the bytes into a
+  `PackedByteArray`, O(tiles), small next to the above.
+
+### `foresee()` on the pilot realm's largest island (3D3-DT1-orders)
+
+Measured on this container on 1 December 2026:
+
+- **The build.** As for `zones()` above: the extension crate in its release
+  profile, and a temporary benchmark (not committed) calling the
+  extension's own `foresee()` body.
+- **The islands.** As above: realm level 5 (196 tiles, the largest) and
+  level 3 (144 tiles), seeds 1 to 8.
+- **The calls.** A crew of 3 landed. Every 300th tick from tick 30, each
+  crew member is foreseen to five tiles (the four corners one tile in, and
+  the centre) at the cap of 300 ticks: 1,680 calls an island level. Each
+  figure is the best of 3 calls. "Full length" counts the calls that did
+  not stop early, that is, ran all 300 ticks or to the clock.
+
+| Calls | Island | Mean | Worst |
+|---|---|---|---|
+| All, 300-tick cap | level 5, 196 tiles | 0.75 ms | 1.17 ms |
+| Full length (1,544 of 1,680) | level 5, 196 tiles | 0.75 ms | 1.17 ms |
+| All, 300-tick cap | level 3, 144 tiles | 0.81 ms | 2.47 ms |
+| Full length (1,328 of 1,680) | level 3, 144 tiles | 0.83 ms | 2.47 ms |
+
+- **What it means.** At its cap `foresee()` stays under the 4 ms the
+  phase 3 card sets, with room to spare, on both islands. As section 7
+  says, it is called on a change of the target tile, not every frame.
+- **Level 3's worst call.** The means of the two levels are close; one
+  level-3 call cost 2.47 ms. Its cause was not looked into; it is still
+  under the 4 ms bar.
+- **Not included.** The GDScript boundary: building the dictionary, O(1).
+
 ## 9. Freeze rules
 
 From the end of phase 0:
@@ -492,7 +587,8 @@ From the end of phase 0:
   - `cover_tiles`;
   - `sound_reach`;
   - `route_for`;
-  - `Guard::heard()`.
+  - `Guard::heard()`;
+  - `World::silent()` and `Gait::from_command`, moved from existing code by 3D3-DT1-orders (listed on 1 December 2026, the overseer's answer to LEAD-OV6).
 
   The simulation's golden replay tests and the extension's byte-for-byte
   test must pass unchanged on each.

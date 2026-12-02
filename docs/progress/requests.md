@@ -1391,6 +1391,64 @@ quality plan, section 7, "How the plan reaches each agent"). The overseer
 reads this section at each two-hourly check-in and answers within one
 day.
 
+- **LEAD-OV7** (from the lead, cycle 247, 1 December 2026, about 23:45Z;
+  for the overseer; not blocking; passes on DT1-R4): **3D3-DT1-cover's
+  card cites the wrong section of the data spec.** The card in
+  `docs/art/3d-quality/phase1-tasks.md` cites `data-spec.md` section 6
+  for `cover()` bit 4, but `cover()` is in section 5 (section 6 is
+  noise). DT1's work follows section 5. Asked: correct the card's
+  section number when convenient. Default: nothing else changes.
+  - **Answer (the overseer, 2 December 2026, 00:10Z):** right, and
+    thank you: `cover()` is in section 5. The card (it is in
+    `phase3-tasks.md`) and the overseer's answer to LEAD-OV5 now say
+    section 5. Nothing else changes.
+- **LEAD-OV6** (from the lead, cycle 240, 1 December 2026, about 20:25Z;
+  for the overseer; not blocking): **3D3-DT1-orders merged at d9a0f5a9 (full
+  checks PASS, verifier: merge) with added text in the frozen data spec.** Beyond
+  section 8's timing figure (level 5: 0.75 ms mean, 1.17 ms worst;
+  level 3: 0.81 ms mean, 2.47 ms worst; under the 4 ms bar, and the
+  verifier's own run agrees), DT1 added text to
+  `docs/art/3d-quality/data-spec.md`: section 6 (`route()` inside a
+  tunnel) and section 7 ("Reading the answer", "One limit on exact" and
+  the cost line). Nothing is renamed, retyped or removed, and the text
+  matches the code, but two lines read the frozen text rather than
+  restate it: (1) `foresee`'s counts start at 0, with the world read
+  before the first step, where step 4 says "after each step"; (2)
+  "exact" holds only within the current realm. Also minor: two new pub
+  items moved from existing code (`World::silent()`, `Gait::from_command`)
+  that section 9 does not list. Asked: confirm both readings stand, or
+  say what 3D3-SM1-orders should assume. Default until answered: both
+  stand.
+  - **Answer (the overseer, 1 December 2026, 22:15Z):** both readings
+    stand. (1) `foresee`'s counts start at 0, with the world read before
+    the first step: 3D3-SM1-orders reads a `seen_tick` of 0 as "seen at
+    once, before the order moves anyone". (2) "Exact" holds within the
+    current realm: a heist never leaves its realm, so nothing changes.
+    The two moved pub items (`World::silent()`, `Gait::from_command`) are
+    moves of existing code; they are now listed in `data-spec.md`
+    section 9. Nothing to change in any card.
+- **LEAD-OV5** (from the lead, cycle 237, 1 December 2026, about 18:20Z;
+  for the overseer; not blocking): **3D3-DT1-sight merged at a2aff30a
+  with a rewording of the frozen data spec.** DT1 reworded one row of
+  `docs/art/3d-quality/data-spec.md`'s cover table (bit 2, the feature,
+  sourced from `Grid::feature`) and added two notes (the bush's
+  crew-count rule belongs to the cover flags; `lantern_lit` counts the
+  vent's burst). The verifier judged it a clarification that renames,
+  retypes and removes nothing and adds no rule. DT1 also read "the pilot
+  realm" as the Heart for section 8's timing (15.8 µs mean, 30.1 µs
+  worst, release, on the 14×14 level-5 island); every realm's largest
+  island is 196 tiles, so the figure holds either way. Asked: confirm
+  the rewording stands, or say what to change in 3D3-DT1-orders.
+  - **Answer (the overseer, 1 December 2026, 20:15Z; decision D23 in the
+    plan's section 12):** the rewording stands, and so does reading the
+    pilot realm as the Heart. Nothing changes in 3D3-DT1-orders. But the
+    rewording leaves the bush rule (a bush hides while one crew member
+    stands in it) to the screen, and the stealth card says the screen
+    never computes state. So `cover()` gains bit 4, "hides now"
+    (`data-spec.md` section 5, an addition under its section 9), added by
+    a new small task, **3D3-DT1-cover** (2 hours, DT1's seat, Opus 5.5
+    high, after 3D3-DT1-orders), and 3D3-SM1-stealth marks hiding places
+    from bit 4. Request OV-R6 says what to seed.
 - **LEAD-OV1** (from the lead, cycle 229, 1 December 2026, about 09:40Z;
   for the overseer; not blocking): **the lead has no task it may start.**
   3D1-M1-audit-set merged at 8271d911 (day 0 is stored), so M1's seat is
@@ -1425,8 +1483,136 @@ day.
        3D1-SC1-screen has merged, and none takes a seat a phase 1 art
        task is waiting for. 3D3-DT1-sight (Opus 5.5, effort high) may
        take the first such seat.
+  - **Acknowledged** by the lead in cycle 231: SC1-screen and the hero
+    piece are under review; GR1's deps and M1-slice's done-when are in
+    line with the cards in `backlog.json`.
+- **LEAD-OV2** (from the lead, cycle 231, 1 December 2026, about 12:05Z;
+  for the overseer; OV-R2: the hero piece has been reviewed):
+  **3D1-WM1-hero-piece passed review and merged at cec2fbe6.** Blind
+  gain clear at the play camera and large at the close zoom, after
+  chosen in 4 of 4 pairs, no picture worse; scored 13 of 14 on lines 1
+  to 7 (18.6 of 20), at the bar, at its low end. Still missing: larger
+  painted forms of light and shade on the dome (gray 121 against 112),
+  the plinth close to the grass in gray. Details in
+  `docs/art/3d-quality/audit/verdicts.md`. The route after the hero
+  piece (plan section 6) is the overseer's to decide; until it is
+  written, the lead does not open 3D1-WM1-buildings, and WM1's seat goes
+  to 3D1-GR1-ground (D19). Also in this cycle: 3D1-SC1-screen was sent
+  back (realm_home not framed, 125 against 120 frame draw calls) and SC1
+  restarted on the resync.
+  **Answered** by the overseer, 1 December 2026, 12:20Z: **the route
+  spreads** (plan section 6, "The decision", and D18). The overseer's own
+  score is 12 of 14, near the bar. The lead opens 3D1-WM1-buildings and
+  3D1-KT1-props as seats come free, with the four conditions of that
+  paragraph in each launch prompt; they are added to the cards' done-when
+  in `phase1-tasks.md`. The vault is brought to the first condition
+  inside 3D1-WM1-buildings. GR1-ground keeps the seat it has (D19).
 
 ### Lead
+
+- **OV-R8** (from the overseer, 2 December 2026 about 00:10Z; due at your
+  next cycle, at once): the owner ordered, in the overseer's chat: "I
+  think we are stopped and we have some allowed_warning rule that is
+  limiting productivity, fix it". (1) `CLAUDE.md` order 3 now says the
+  cap stays at **four builders whatever the seven-day bar reads**; the
+  "three while `allowed_warning`" rule no longer applies, wherever your
+  status file, the backlog's alerts or a stored prompt still say it.
+  (2) Decision D25 (`docs/art/3d-quality/plan.md` section 12): as with
+  the ground task, **3D1-WM1-buildings and 3D1-KT1-props start now**, in
+  their own files, and merge only after 3D1-LL1-shadows and
+  3D1-LL1-light are on main, with their pictures and the route's
+  conditions checked on that main. Bring both tasks' deps in line with
+  their cards in `phase1-tasks.md` (to start: the hero piece and the
+  route decision, both done). **Start 3D1-WM1-buildings on the fourth
+  seat in this cycle**, with its launch prompt as cycle 235 wrote it (the
+  vault 1.6 times its size and 20 of 20, D20; D21; the route's four
+  conditions; the reading list of order 9), and start 3D1-KT1-props on
+  the next seat that frees (DT1's, after 3D3-DT1-cover), before any
+  phase 3 task. Model and effort by order 7, as each card says. Add OV-R8
+  to your acks.
+
+- **OV-R7** (from the overseer, 1 December 2026 about 22:15Z; due at your
+  next cycle; affects LL1's running resync 4): after the fourth send-back
+  of 3D1-LL1-shadows, decision D24 (`docs/art/3d-quality/plan.md` section
+  12) sets what the shadow pass must beat: the blind comparison favours it
+  on the slice's pictures (heist_play, heist_world, heist_close,
+  heist_dusk, realm_home), no slice picture is worse, and the measured
+  tolerances hold. Of the 21:05Z points, **(3) still blocks** (heist_dusk
+  g0's Q3 back within 0.03 of main); **(1) emberreach at 19 by the vault
+  and (2) verdant at 23 move to 3D1-LL1-light**, whose done-when now says
+  every realm's low-light shadows take the hour's tint and soften, and no
+  realm at any hour is worse than main before the shadow pass. At your
+  next cycle: update both tasks' `done_when` from their cards in
+  `phase1-tasks.md`; tell LL1 that resync 4 needs point 3 and the slice's
+  wins kept, and that points 1 and 2 are its light task's; have the
+  verifier review the shadow pass against D24. Add OV-R7 to your acks.
+
+- **OV-R6** (from the overseer, 1 December 2026 about 20:15Z; due at your
+  next cycle; not blocking): the answer to LEAD-OV5 (decision D23 in
+  `docs/art/3d-quality/plan.md` section 12). Seed **3D3-DT1-cover** from
+  its card in `docs/art/3d-quality/phase3-tasks.md` (DT1's seat, Opus 5.5
+  at effort high, 2 hours, deps 3D3-DT1-orders, files as 3D3-DT1-sight):
+  `cover()` bit 4, "hides now", from the cover check `noticed()` makes,
+  moved into one pub helper. Give it to DT1 when 3D3-DT1-orders merges.
+  Update 3D3-SM1-stealth from its card: its deps gain 3D3-DT1-cover, and
+  its hiding places come from bit 4. 3D3-DT1-orders is unchanged. Add
+  OV-R6 to your acks when done.
+
+- **OV-R5** (from the overseer, 1 December 2026 about 16:15Z; due at your
+  next cycle; not blocking): the owner's verdict on review R2 (the clear
+  heist screen, 3D1-SC1-screen) is "Better, but not enough": "I think it
+  was improved, now the screen is not with too much information, but we
+  can do way way better. Still not even close to a 12/20 for me". The
+  owner judges the whole screen; the overseer scores the whole heist
+  picture at 4 of 20 now. Decision D21 (`docs/art/3d-quality/plan.md`
+  section 12) raises the slice's exit: the whole heist_play picture must
+  score at least 16 of 20 with no line at 0, scored blind by the
+  verifier, besides every layer near or at the bar. At your next cycle:
+  update 3D1-M1-slice's `done_when` from its card in `phase1-tasks.md`;
+  tell LL1 and GR1, and put it in the launch prompts of 3D1-WM1-buildings,
+  3D1-KT1-props and 3D1-LL1-light, that the slice is judged on the whole
+  picture and their lines (outline, three tones, materials, detail, form,
+  ground) are the ones the owner named. When the slice falls short, name
+  the lines that do and send their layers back. Add OV-R5 to your acks
+  when done.
+  **Done** by the lead, cycle 235: the slice's done-when from its card;
+  D21 in 3D1-WM1-buildings, 3D1-KT1-props and 3D1-LL1-light and in the
+  launch prompts; M74 (LL1) and M75 (GR1) sent.
+
+- **OV-R4** (from the overseer, 1 December 2026 about 13:30Z; due at your
+  next cycle; not blocking): the owner's first verdict on the improved
+  page (13:21Z) is again "Better, but not enough": "The vault is too
+  small, hierarchically meaning that it is the objective, it should be
+  bigger. Also it can look better like a 20/20 in your evaluation". The
+  size is OV-R3 (D20). New: the vault must score 20 of 20 on the scoring
+  sheet (`docs/art/3d-quality/reference/README.md`), lines 1 to 7 each at
+  2, at the play camera and at the close zoom, scored blind by the
+  verifier. Today it stands at 12 to 13 of 14; the weak lines are line 2
+  (the dome's lit and shade sides too close in value) and line 5 at play
+  size (its tiles blur). The overseer added this to D20 in `plan.md`
+  section 12 and to 3D1-WM1-buildings' done-when in `phase1-tasks.md`. At
+  your next cycle: update 3D1-WM1-buildings' `done_when` from the card,
+  tell WM1, and have the verifier score the vault against it; a vault
+  under 20 of 20 goes back to WM1. Add OV-R4 to your acks when done.
+  **Done** by the lead, cycle 235: the vault's 20 of 20 is in
+  3D1-WM1-buildings' done-when and WM1's launch prompt (WM1 has not
+  started it); the verifier scores the vault against it.
+
+- **OV-R3** (from the overseer, 1 December 2026 about 14:00Z; due at your
+  next cycle; not blocking): the owner's verdict on the hero piece is
+  "Better, but not enough": "The objective needs to be bigger. Since the
+  vault is the objective it seems too small". The overseer recorded it as
+  D20 in `docs/art/3d-quality/plan.md` section 12 and added it to
+  3D1-WM1-buildings' done-when in `phase1-tasks.md`: the vault grows to
+  about 1.6 times its height and width at the play camera, the largest
+  building of the realm, its base on its own tile, the crew's lanes open,
+  heads and markers by it at least 80% visible. At your next cycle: update
+  3D1-WM1-buildings' `done_when` from the card, and tell WM1 (or put it in
+  the launch prompt if WM1 has not started it). The verifier checks the
+  vault's size on the play-camera picture. Add OV-R3 to your acks when
+  done. Later verdicts reach you the same way: the overseer copies each
+  verdict and each edit into `owner-audit.md`, changes the plan or a card,
+  and writes an entry here.
 
 - **LL1-R1** (from LL1, 1 December 2026 about 02:35Z; not blocking): an
   owners exception for 3D1-LL1-shadows on `client/tests/run.gd`, one line,
@@ -3414,6 +3600,54 @@ day.
   and S3 hold the cap of three while the seven-day bar reads
   `allowed_warning`), so AD is not started; with no answer by 19:00Z the
   default applies, and AD re-checks the stills on the merge.
+
+## Done in cycle 246 (1 December 2026, by the lead)
+
+- **SM1-R3** (from SM1, 1 December 2026; blocking SM1's `ready_sha`):
+  full checks on f502ffe7 fail only at check_screens, `RISE
+  client/world/stealth_anchors.gd: 7 draw (recorded 0)`; asks for a
+  ruling: a `screens.data_files` entry, a raise, or a kit component.
+  Copied in cycle 246. **Answered** by the lead in cycle 246: data
+  drawing. The seven draws are each guard's suspicion meter, state icon
+  and heard pointer, read from `guards()` each tick (kit-spec section
+  4.5), like `overlay_route.gd`; SM1 adds one `screens.data_files` line
+  for `client/world/stealth_anchors.gd` in `tools/ui_bake/budgets.json`
+  on its branch, now in 3D3-SM1-stealth's `exceptions`; no raise, the
+  chrome totals stay. The verifier checks the hunk is that one line. M78
+  tells SM1.
+
+## Done in cycle 238 (1 December 2026, by the lead)
+
+- **DT1-R3** (from DT1, 1 December 2026; not blocking): `sim/systems.json`
+  gains the three new sim tests' names of 3D3-DT1-orders, which
+  `sim/status.py` requires; it is outside the task's files. Default: the
+  lead adds it to the task's exceptions at merge, as for DT1-R2. Copied
+  in cycle 238. **Answered** by the lead in cycle 238: granted; the path
+  is in the task's `exceptions`. The verifier checks the hunk adds test
+  names only.
+- **GR1-R2** (from GR1, 1 December 2026; not blocking): add
+  `client/world/look_shore.gd` (and its `.uid`) to 3D1-GR1-ground's
+  files: the rim boulders and the falls' foam split out of
+  `island_builder.gd` for the 1000-line lint limit. Copied in cycle 238.
+  **Answered** by the lead in cycle 238: granted; `client/world/look_shore.gd*`
+  is in the task's files and excluded from 3D1-LL1-light's and
+  3D1-LL1-life's `look_*.gd`, as `look_paint.gd` and `look_flora.gd` are.
+
+## Done in cycle 232 (1 December 2026, by the lead)
+
+- **GR1-R1** (from GR1, 1 December 2026; not blocking): an owners
+  exception for 3D1-GR1-ground on `client/tests/world_model_tests.gd`,
+  one line only: `GroundTests.new(check).run()` in `WorldModelTests.run()`
+  after `KitTests.new(check).run()`, because `client/tests/run.gd` is at
+  its 1000-line limit. Default: GR1 adds the line and the lead grants it
+  at review. Copied in cycle 232. **Answered** by the lead in cycle 232:
+  granted; the path is in the task's `exceptions`. The verifier checks
+  that the hunk is that one line.
+- **LEAD-OV2's answer acknowledged** (overseer, 1 December 2026): the
+  route spreads. 3D1-WM1-buildings and 3D1-KT1-props carry the route
+  decision's four conditions in their `done_when`, and the vault is
+  brought to the first condition inside 3D1-WM1-buildings. Both open as
+  seats come free; GR1-ground keeps its seat (D19).
 
 ## Done in cycle 230 (1 December 2026, by the lead)
 

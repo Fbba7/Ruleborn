@@ -402,7 +402,8 @@ pub enum Gait {
 }
 
 impl Gait {
-    fn from_command(x: i16) -> Option<Gait> {
+    /// The gait a `Kind::Gait` command's x names; any other number is none.
+    pub fn from_command(x: i16) -> Option<Gait> {
         match x {
             0 => Some(Gait::Walk),
             1 => Some(Gait::Crouch),
@@ -555,6 +556,12 @@ pub struct Guard {
 }
 
 impl Guard {
+    /// The tile of the sound it heard this tick, if it heard one: the
+    /// client's mark for a guard that heard (data-spec section 6).
+    pub fn heard(&self) -> Option<grid::TileIndex> {
+        self.heard
+    }
+
     /// Neither knocked out nor stunned: able to see, hear, move and act.
     pub fn awake(&self, now: u32) -> bool {
         !self.knocked_out && now >= self.stunned_until
@@ -1322,6 +1329,15 @@ impl World {
                 self.cast(command);
                 continue;
             }
+            // The route a move order takes is the route its preview shows
+            // (`route_for`), worked out before the crew member is changed.
+            let moved = match command.kind {
+                Kind::MoveTo => {
+                    let (x, y) = command.target();
+                    Some(self.route_for(command.actor as usize, self.grid.tile_at(x, y)))
+                }
+                _ => None,
+            };
             let Some(raider) = self.raiders.get_mut(command.actor as usize) else {
                 continue;                 // a command for a crew member who is
                                           // not here is dropped, not fatal: the
@@ -1333,36 +1349,17 @@ impl World {
             }
             match command.kind {
                 Kind::MoveTo => {
-                    let (x, y) = command.target();
-                    // Inside a tunnel there is no turning back: the new route
-                    // starts at the far mouth, and the tunnel is walked first.
                     let inside = underground(&self.grid, raider);
                     let from = match inside {
                         Some((_, far)) => Some(far),
                         None => self.grid.tile_at(raider.at.x, raider.at.y),
                     };
-                    let to = self.grid.tile_at(x, y);
-                    // A destination off the grid or inside a wall is not
-                    // re-aimed at the nearest open tile. §12.18: "the crew
-                    // never makes a decision the player did not make."
-                    raider.route = match (from, to) {
-                        (Some(a), Some(b)) if raider.wall_pass => {
-                            match path::find_over_wall(&self.grid, a, b) {
-                                Some((route, used)) => {
-                                    raider.wall_pass &= !used;
-                                    route
-                                }
-                                None => Vec::new(),
-                            }
-                        }
-                        (Some(a), Some(b)) => path::find_through(&self.grid, a, b)
-                            .unwrap_or_default(),
-                        _ => Vec::new(),
-                    };
+                    let (route, used) = moved.unwrap_or_default();
+                    raider.route = route;
+                    raider.wall_pass &= !used;
                     raider.along = 0;
                     raider.came_from = from.unwrap_or(raider.came_from);
-                    if let Some((near, far)) = inside {
-                        raider.route.insert(0, far);
+                    if let Some((near, _)) = inside {
                         raider.came_from = near;
                     }
                     raider.skid = false;
@@ -2271,7 +2268,8 @@ impl World {
             return None;
         }
         // In range and in the cone is not enough: something between may
-        // stop sight, checked below, last, because it is the costly test.
+        // stop sight. `sight_zone` checks it with the cone, before the hides
+        // below, so the drawn zones and this test share one helper.
         // Mirage: "anything moving appears one tile from where it really
         // is" — a guard sees a walking crew member on the tile it just left.
         let seen_at = match raider.prev_tile {
@@ -2281,10 +2279,7 @@ impl World {
             }
             _ => raider.at,
         };
-        let (d, in_cone, from, to) = self.sees_geometry(gi, seen_at)?;
-        if self.below_sight(from, to) {
-            return None;
-        }
+        let (d, in_cone, from, to, zone) = self.sight_zone(gi, seen_at)?;
         // A lantern post: "Lights 3 tiles: nothing hides inside the light".
         let lit = self.lantern_lit(to);
         // "Standing still in tall grass makes you invisible until a
@@ -2309,17 +2304,10 @@ impl World {
             }
             _ => {}
         }
-        if !self.line_clear(from, to) {
-            return None;
-        }
-        let sight = self.sight_at(to);
-        // Beyond mid is the far zone, which height stretches or removes.
-        let zone = if d <= scale(guard.near, sight) {
-            FILL_NEAR
-        } else if d <= scale(guard.mid, sight) {
-            FILL_MID
-        } else {
-            FILL_FAR
+        let zone = match zone {
+            1 => FILL_NEAR,
+            2 => FILL_MID,
+            _ => FILL_FAR,
         };
         let (mut num, mut den) = raider.gait.noticed();
         let (fn_, fd) = here.factor(Param::SuspicionFill);
@@ -2367,6 +2355,67 @@ impl World {
             }
         }
         out
+    }
+
+    /// The zone tests `noticed` and `sight_zones` share: the reach and arcs,
+    /// what ground hides from a guard looking down, and the sight line, then
+    /// which zone the point is in — 1 near, 2 mid, 3 far, which height
+    /// stretches or removes. `None` where the guard cannot see the point at
+    /// all. What hides a crew member on its tile (grass, a bush, a thicket, a
+    /// lantern's light against them) is not here: it is `cover_tiles`'.
+    fn sight_zone(&self, gi: usize, at: Point)
+        -> Option<(Fx, bool, grid::TileIndex, grid::TileIndex, u8)> {
+        let (d, in_cone, from, to) = self.sees_geometry(gi, at)?;
+        if self.below_sight(from, to) || !self.line_clear(from, to) {
+            return None;
+        }
+        let guard = &self.guards[gi];
+        let sight = self.sight_at(to);
+        let zone = if d <= scale(guard.near, sight) {
+            1
+        } else if d <= scale(guard.mid, sight) {
+            2
+        } else {
+            3
+        };
+        Some((d, in_cone, from, to, zone))
+    }
+
+    /// One byte a tile: the zone of a guard's sight each tile's centre falls
+    /// in (bits 0 and 1: 0 unseen, 1 near, 2 mid, 3 far), and bit 2 set where
+    /// only the corner of the eye reaches it. The same tests `noticed` runs,
+    /// through `sight_zone`, so the drawing cannot disagree with the rule; the
+    /// tiles with a zone and bit 2 clear are `seen_tiles`. Empty for a guard
+    /// out of range, asleep or stunned. Data-spec section 5.
+    pub fn sight_zones(&self, gi: usize) -> Vec<u8> {
+        let Some(guard) = self.guards.get(gi) else { return Vec::new() };
+        if !guard.awake(self.tick) {
+            return Vec::new();
+        }
+        (0..self.grid.len()).map(|i| {
+            let (x, y) = self.grid.centre(i as grid::TileIndex);
+            match self.sight_zone(gi, Point { x, y }) {
+                Some((_, in_cone, _, _, zone)) => zone | if in_cone { 0 } else { 4 },
+                None => 0,
+            }
+        }).collect()
+    }
+
+    /// One byte a tile, this tick: bit 0 unlit ground no lantern lights,
+    /// bit 1 inside a lantern post's or a vent's light, bit 2 tall grass or a
+    /// bush, bit 3 a feature that hides anyone inside beyond some tiles (a
+    /// thicket, a shade canopy, a hot spring's steam). The light and hides
+    /// `noticed` reads. Data-spec section 5.
+    pub fn cover_tiles(&self) -> Vec<u8> {
+        (0..self.grid.len()).map(|i| {
+            let tile = i as grid::TileIndex;
+            let lit = self.lantern_lit(tile);
+            let f = self.grid.feature(tile);
+            (self.unlit(tile) && !lit) as u8
+                | (lit as u8) << 1
+                | (matches!(f, Some(Feature::TallGrass | Feature::Bush)) as u8) << 2
+                | (f.is_some_and(|f| f.hides_beyond().is_some()) as u8) << 3
+        }).collect()
     }
 
     /// Whether a guard sees a body. §12.8 (v3.3): "a body is seen exactly as
@@ -3028,6 +3077,72 @@ impl World {
         }
     }
 
+    /// Wild hunt: "anyone running makes no noise at all". Whether a step
+    /// in `gait` is silent, whatever it is walking on.
+    pub fn silent(&self, gait: Gait) -> bool {
+        gait == Gait::Run && self.combos.chord(Chord::WildHunt)
+    }
+
+    /// How many steps `sound`, made on `tile`, carries: the surface, the
+    /// laws' circles, the alarm and the chords. The noise phase hears every
+    /// sound through this, and a preview of an order reads the same reach
+    /// (data spec, section 6). It reads the world and changes nothing.
+    pub fn sound_reach(&self, tile: grid::TileIndex, sound: noise::Sound) -> u16 {
+        use noise::Sound as S;
+        let footstep = matches!(sound, S::Crawling | S::CrouchedWalk | S::Walking | S::Running);
+        // From alarm level 2 "every noise ... carries 1 m further, except
+        // a crouched step on moss".
+        let surface = self.grid.surface(tile);
+        let (sx, sy) = self.grid.centre(tile);
+        let carry = zoned(&self.sheet, &self.circles, Point { x: sx, y: sy }).factor(Param::NoiseRadius);
+        let mut reach = sound.steps_further(surface, carry,
+                                            alarm_noise_extra(self.alarm, sound, surface));
+        // Deep sleep's flowers muffle footsteps; Iron bell's every step
+        // echoes, "guards hear 2 tiles further".
+        if footstep && self.combos.chord(Chord::DeepSleep) {
+            reach = reach.saturating_sub(heist::MUFFLED_STEPS);
+        }
+        if self.combos.chord(Chord::IronBell) {
+            reach += heist::IRON_BELL_TILES as u16;
+        }
+        reach
+    }
+
+    /// The route a move order to `to` would give crew member `ri` now, and
+    /// whether it floats over a wall (Drifting echoes' one pass). A move
+    /// order sets this route and spends the pass; a preview only reads it
+    /// (data spec, section 7). Nobody there or nobody active: no route.
+    /// Outside a tunnel, no tile at either end or no way there: no route.
+    /// Inside one, the route is at least the far mouth, as a move order
+    /// there always walks the tunnel out first.
+    pub fn route_for(&self, ri: usize, to: Option<grid::TileIndex>) -> (Vec<grid::TileIndex>, bool) {
+        let Some(raider) = self.raiders.get(ri) else { return (Vec::new(), false) };
+        if !raider.active() {
+            return (Vec::new(), false);
+        }
+        // Inside a tunnel there is no turning back: the new route starts at
+        // the far mouth, and the tunnel is walked first.
+        let inside = underground(&self.grid, raider);
+        let from = match inside {
+            Some((_, far)) => Some(far),
+            None => self.grid.tile_at(raider.at.x, raider.at.y),
+        };
+        // A destination off the grid or inside a wall is not re-aimed at the
+        // nearest open tile. §12.18: "the crew never makes a decision the
+        // player did not make."
+        let (mut route, used) = match (from, to) {
+            (Some(a), Some(b)) if raider.wall_pass => {
+                path::find_over_wall(&self.grid, a, b).unwrap_or_default()
+            }
+            (Some(a), Some(b)) => (path::find_through(&self.grid, a, b).unwrap_or_default(), false),
+            _ => (Vec::new(), false),
+        };
+        if let Some((_, far)) = inside {
+            route.insert(0, far);
+        }
+        (route, used)
+    }
+
     /// Noise. §12.17: a sound carries a walkable distance, and a guard that
     /// hears one turns toward "the way around, not toward you" and starts
     /// investigating — the table's "600, or on hearing something".
@@ -3083,8 +3198,7 @@ impl World {
                 raider.gait
             };
             let footstep = !breaking && landing.is_none();
-            // Wild hunt: "anyone running makes no noise at all".
-            if footstep && gait == Gait::Run && self.combos.chord(Chord::WildHunt) {
+            if footstep && self.silent(gait) {
                 continue;
             }
             let sound = if breaking {
@@ -3092,21 +3206,7 @@ impl World {
             } else {
                 landing.unwrap_or(gait.sound())
             };
-            // From alarm level 2 "every noise ... carries 1 m further, except
-            // a crouched step on moss".
-            let surface = self.grid.surface(source);
-            let (sx, sy) = self.grid.centre(source);
-            let carry = zoned(&self.sheet, &self.circles, Point { x: sx, y: sy }).factor(Param::NoiseRadius);
-            let mut reach = sound.steps_further(surface, carry,
-                                                alarm_noise_extra(self.alarm, sound, surface));
-            // Deep sleep's flowers muffle footsteps; Iron bell's every step
-            // echoes, "guards hear 2 tiles further".
-            if footstep && self.combos.chord(Chord::DeepSleep) {
-                reach = reach.saturating_sub(heist::MUFFLED_STEPS);
-            }
-            if self.combos.chord(Chord::IronBell) {
-                reach += heist::IRON_BELL_TILES as u16;
-            }
+            let reach = self.sound_reach(source, sound);
             let field = noise::field(&self.grid, source, reach);
             for (gi, guard) in self.guards.iter().enumerate() {
                 if !guard.awake(self.tick) {

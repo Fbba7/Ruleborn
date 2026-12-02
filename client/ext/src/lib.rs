@@ -80,6 +80,8 @@ struct GuardView {
     state: sim::guard::State,
     /// Knocked out.
     down: bool,
+    /// The tile of the sound it heard this tick, if it heard one.
+    heard: Option<(i32, i32)>,
 }
 
 fn guard_views(w: &World) -> Vec<GuardView> {
@@ -94,7 +96,139 @@ fn guard_views(w: &World) -> Vec<GuardView> {
         suspicion: g.suspicion,
         state: g.state,
         down: g.knocked_out,
+        heard: g.heard().map(|t| {
+            let (x, y) = w.grid.coords(t);
+            (x as i32, y as i32)
+        }),
     }).collect()
+}
+
+/// Guard `index`'s sight zones, one byte a tile, by `World::sight_zones`;
+/// empty for a negative index. Plain types, so a cargo test can read it.
+fn zone_bytes(w: &World, index: i64) -> Vec<u8> {
+    if index < 0 {
+        return Vec::new();
+    }
+    w.sight_zones(index as usize)
+}
+
+/// The tile at `(x, y)`, in whole tiles, or none off the grid.
+fn tile_of(w: &World, x: i64, y: i64) -> Option<sim::grid::TileIndex> {
+    let (Ok(x), Ok(y)) = (u16::try_from(x), u16::try_from(y)) else { return None };
+    w.grid.index(x, y)
+}
+
+fn coords_of(w: &World, t: sim::grid::TileIndex) -> (i32, i32) {
+    let (x, y) = w.grid.coords(t);
+    (x as i32, y as i32)
+}
+
+/// `noise()`'s answer, in plain types (data spec, section 6).
+#[derive(Debug, Default, PartialEq, Eq)]
+struct NoiseView {
+    reach: u16,
+    tiles: Vec<i32>,
+    steps: Vec<u8>,
+    heard_by: Vec<i32>,
+}
+
+/// How far a step in `gait` (0 walk, 1 crouch, 2 run) made on tile `(x, y)`
+/// carries now, with the noise phase's own rules: Wild hunt's skip first,
+/// then `World::sound_reach` and `noise::field`. Nothing for a tile off the
+/// grid or not standable, a gait that is none, or a silent run.
+fn noise_view(w: &World, x: i64, y: i64, gait: i64) -> NoiseView {
+    let Some(t) = tile_of(w, x, y).filter(|&t| w.grid.standable(t)) else { return NoiseView::default() };
+    let Some(gait) = i16::try_from(gait).ok().and_then(sim::Gait::from_command) else { return NoiseView::default() };
+    if w.silent(gait) {
+        return NoiseView::default();
+    }
+    let reach = w.sound_reach(t, gait.sound());
+    let field = sim::noise::field(&w.grid, t, reach);
+    let mut view = NoiseView { reach, ..NoiseView::default() };
+    for (i, &d) in field.iter().enumerate() {
+        if d != sim::noise::UNHEARD {
+            view.tiles.push(i as i32);
+            view.steps.push(d.min(255) as u8);
+        }
+    }
+    view.heard_by = w.guards.iter().enumerate()
+        .filter(|(_, g)| g.awake(w.tick))
+        .filter(|(_, g)| w.grid.tile_at(g.at.x, g.at.y).is_some_and(|at| field[at as usize] != sim::noise::UNHEARD))
+        .map(|(gi, _)| gi as i32)
+        .collect();
+    view
+}
+
+/// The tiles crew member `actor` would walk if ordered to `(x, y)` now,
+/// its own tile left out: `World::route_for`, the route `MoveTo` sets, read
+/// without spending a wall pass (data spec, section 7).
+fn route_tiles(w: &World, actor: i64, x: i64, y: i64) -> Vec<(i32, i32)> {
+    let (Ok(ri), Some(to)) = (usize::try_from(actor), tile_of(w, x, y)) else { return Vec::new() };
+    w.route_for(ri, Some(to)).0.into_iter().map(|t| coords_of(w, t)).collect()
+}
+
+/// `foresee()`'s cap: 10 seconds of heist.
+const FORESEE_TICKS: i64 = 300;
+
+/// `foresee()`'s answer, in plain types: ticks from now, or -1.
+#[derive(Debug, PartialEq, Eq)]
+struct Foreseen {
+    seen_tick: i64,
+    seen_at: Option<(i32, i32)>,
+    seen_by: i64,
+    heard_tick: i64,
+    arrives: i64,
+}
+
+const UNFORESEEN: Foreseen = Foreseen { seen_tick: -1, seen_at: None, seen_by: -1, heard_tick: -1, arrives: -1 };
+
+/// What happens if crew member `actor` is ordered to `(x, y)` now and the
+/// heist runs on with no other order, for up to `ticks` ticks (300 at most):
+/// a dry run on a copy of `w`, which is dropped (data spec, section 7). The
+/// world is read before the first tick and after each, so 0 is "already":
+/// `seen_tick` the first time `World::noticed` answers for a guard, lowest
+/// index first; `heard_tick` the first time a guard's `heard()` is the crew
+/// member's tile; `arrives` the first time it stands on `(x, y)`. All -1
+/// for a crew member or tile that is not there, or an order the clock no
+/// longer takes.
+fn foreseen(w: &World, actor: i64, x: i64, y: i64, ticks: i64) -> Foreseen {
+    let (Ok(ri), Some(to)) = (usize::try_from(actor), tile_of(w, x, y)) else { return UNFORESEEN };
+    let (Ok(a), Ok(tx), Ok(ty)) = (u8::try_from(ri), i16::try_from(x * 256 + 128), i16::try_from(y * 256 + 128))
+    else {
+        return UNFORESEEN;
+    };
+    if ri >= w.raiders.len() {
+        return UNFORESEEN;
+    }
+    let mut copy = w.clone();
+    if !copy.give(a, sim::replay::Kind::MoveTo, tx, ty) {
+        return UNFORESEEN;
+    }
+    let mut out = UNFORESEEN;
+    let ticks = ticks.clamp(0, FORESEE_TICKS);
+    let mut k = 0;
+    loop {
+        if out.seen_tick < 0 {
+            if let Some((gi, (_, at))) = (0..copy.guards.len()).find_map(|gi| copy.noticed(gi, ri).map(|n| (gi, n))) {
+                out.seen_tick = k;
+                out.seen_at = Some(coords_of(&copy, at));
+                out.seen_by = gi as i64;
+            }
+        }
+        let here = copy.grid.tile_at(copy.raiders[ri].at.x, copy.raiders[ri].at.y);
+        if out.heard_tick < 0 && here.is_some() && copy.guards.iter().any(|g| g.heard() == here) {
+            out.heard_tick = k;
+        }
+        if out.arrives < 0 && here == Some(to) {
+            out.arrives = k;
+        }
+        let known = out.seen_tick >= 0 && out.heard_tick >= 0 && out.arrives >= 0;
+        if known || k >= ticks || copy.tick >= copy.clock {
+            return out;
+        }
+        copy.step();
+        k += 1;
+    }
 }
 
 /// An island from its bundle bytes, or the fixture realm for none.
@@ -190,6 +324,25 @@ impl RulebornReplay {
         let commands = log.iter().copied().chain([command]).filter(|c| c.actor < 16).collect();
         let checksums = vec![0; (heist.ticks / sim::TICKS_PER_SECOND) as usize];
         Heist { commands, checksums, ..heist.clone() }.encode().len() <= sim::replay::MAX_HEIST_BYTES
+    }
+
+    /// `foresee` behind the replay's own refusals: where `give` would refuse
+    /// the move (before the landing across a universe, or with no room left
+    /// in the replay), the preview is refused too, so the two cannot differ.
+    fn foresight(&self, actor: i64, x: i64, y: i64, ticks: i64) -> Foreseen {
+        let Some(w) = self.w() else { return UNFORESEEN };
+        if self.universe.is_some() && self.crossing.is_none() {
+            return UNFORESEEN;
+        }
+        let (Ok(a), Some((tx, ty))) = (u8::try_from(actor), x.checked_mul(256).zip(y.checked_mul(256))) else {
+            return UNFORESEEN;
+        };
+        let (Ok(tx), Ok(ty)) = (i16::try_from(tx + 128), i16::try_from(ty + 128)) else { return UNFORESEEN };
+        let order = sim::replay::Command { tick: w.tick, actor: a, kind: sim::replay::Kind::MoveTo, x: tx, y: ty };
+        if a >= 16 || !self.room_for(order) {
+            return UNFORESEEN;
+        }
+        foreseen(w, actor, x, y, ticks)
     }
 }
 
@@ -796,6 +949,9 @@ impl RulebornReplay {
             d.set("suspicion", g.suspicion as i64);
             d.set("state", &GString::from(&format!("{:?}", g.state)));
             d.set("down", g.down);
+            if let Some((x, y)) = g.heard {
+                d.set("heard", Vector2i::new(x, y));
+            }
             out.push(&d);
         }
         out
@@ -899,6 +1055,75 @@ impl RulebornReplay {
             return PackedInt32Array::new();
         }
         w.seen_tiles(index as usize).into_iter().map(|t| t as i32).collect()
+    }
+
+    /// Guard `index`'s three zones on the ground, one byte a tile, row by
+    /// row: bits 0 and 1 the zone (0 unseen, 1 near, 2 mid, 3 far), bit 2 the
+    /// corner of the eye only. `World::sight_zones`, the tests `noticed` runs;
+    /// empty for a sleeping or stunned guard or an index out of range
+    /// (docs/art/3d-quality/data-spec.md, section 5).
+    #[func]
+    fn zones(&self, index: i64) -> PackedByteArray {
+        let Some(w) = self.w() else { return PackedByteArray::new() };
+        PackedByteArray::from(zone_bytes(w, index).as_slice())
+    }
+
+    /// Each tile's light and hides this tick, one byte of flags a tile, row
+    /// by row: bit 0 unlit, bit 1 lantern-lit, bit 2 tall grass or a bush,
+    /// bit 3 a feature that hides anyone beyond some tiles.
+    /// `World::cover_tiles` (docs/art/3d-quality/data-spec.md, section 5).
+    #[func]
+    fn cover(&self) -> PackedByteArray {
+        let Some(w) = self.w() else { return PackedByteArray::new() };
+        PackedByteArray::from(w.cover_tiles().as_slice())
+    }
+
+    /// How far a step in `gait` (0 walk, 1 crouch, 2 run) made now on tile
+    /// `(x, y)`, in whole tiles, carries: `{"reach"` steps, `"tiles"` the
+    /// tile indices it reaches, `"steps"` the steps to each (255 at most),
+    /// `"heard_by"` the awake guards standing on one of them`}`. The noise
+    /// phase's own rules (`World::sound_reach`); a silent run under Wild hunt
+    /// reaches nothing (docs/art/3d-quality/data-spec.md, section 6).
+    #[func]
+    fn noise(&self, x: i64, y: i64, gait: i64) -> VarDictionary {
+        let view = self.w().map_or_else(NoiseView::default, |w| noise_view(w, x, y, gait));
+        let mut d = VarDictionary::new();
+        d.set("reach", view.reach as i64);
+        d.set("tiles", &PackedInt32Array::from(view.tiles.as_slice()));
+        d.set("steps", &PackedByteArray::from(view.steps.as_slice()));
+        d.set("heard_by", &PackedInt32Array::from(view.heard_by.as_slice()));
+        d
+    }
+
+    /// The tiles crew member `actor` would walk to `(x, y)`, in whole tiles,
+    /// if ordered now, its own tile left out: the route `MoveTo` sets
+    /// (`World::route_for`), read without spending a wall pass. Empty when
+    /// there is no way, or for a crew member or tile that is not there
+    /// (docs/art/3d-quality/data-spec.md, section 7).
+    #[func]
+    fn route(&self, actor: i64, x: i64, y: i64) -> Array<Vector2i> {
+        let Some(w) = self.w() else { return Array::new() };
+        route_tiles(w, actor, x, y).into_iter().map(|(x, y)| Vector2i::new(x, y)).collect()
+    }
+
+    /// A dry run of ordering crew member `actor` to `(x, y)`, in whole tiles,
+    /// now, for up to `ticks` ticks (300 at most), on a copy of the world:
+    /// `{"seen_tick"`, `"seen_at"` and `"seen_by"` (only when seen),
+    /// `"heard_tick"`, `"arrives"}`, in ticks from now, -1 for never. The
+    /// heist, its command log and its replay are not touched
+    /// (docs/art/3d-quality/data-spec.md, section 7).
+    #[func]
+    fn foresee(&self, actor: i64, x: i64, y: i64, ticks: i64) -> VarDictionary {
+        let f = self.foresight(actor, x, y, ticks);
+        let mut d = VarDictionary::new();
+        d.set("seen_tick", f.seen_tick);
+        if let Some((sx, sy)) = f.seen_at {
+            d.set("seen_at", Vector2i::new(sx, sy));
+            d.set("seen_by", f.seen_by);
+        }
+        d.set("heard_tick", f.heard_tick);
+        d.set("arrives", f.arrives);
+        d
     }
 
     #[func]
@@ -1043,7 +1268,7 @@ impl RulebornStability {
 mod guard_view_tests {
     //! `guards`' fields (3D0-DT1-data-spec): reading them every tick leaves
     //! the heist, and so the replay, byte for byte what it was.
-    use super::{guard_views, RulebornReplay};
+    use super::{guard_views, zone_bytes, RulebornReplay};
     use ruleborn_sim as sim;
     use sim::guard::State;
     use sim::island::Island;
@@ -1062,12 +1287,14 @@ mod guard_view_tests {
     /// of the example realm and, at one second, one of them walks down the
     /// west side into the south guard's sight, which fills its meter
     /// through Suspicious to Alerted.
-    fn heist(read: bool) -> (RulebornReplay, Vec<u64>, Vec<State>) {
+    fn heist(read: bool) -> (RulebornReplay, Vec<u64>, Vec<State>, [usize; 3]) {
         let island = Island::example();
         let mut r = played(&island, 7, sim::MIN_TICKS, 3);
         let (lx, ly) = island.landings()[0];
         assert!(r.give(0, Kind::Land as i64, lx as i64 * 256 + 128, ly as i64 * 256 + 128), "the landing");
         let (mut sums, mut seen) = (Vec::new(), Vec::new());
+        // Ticks with a zoned tile, a covered tile and a guard that heard.
+        let mut shown = [0usize; 3];
         loop {
             if r.w().unwrap().tick == 30 {
                 assert!(r.give(0, Kind::MoveTo as i64, 2 * 256 + 128, 8 * 256 + 128), "the walk");
@@ -1086,19 +1313,43 @@ mod guard_view_tests {
                         seen.push(g.state);
                     }
                 }
+                // The ground's sight (3D3-DT1-sight): every guard's zones,
+                // one past the last and a negative index, and the cover.
+                let w = r.w().unwrap();
+                let tiles = (w.grid.width as usize) * (w.grid.height as usize);
+                let views = guard_views(w);
+                for gi in -1..=views.len() as i64 {
+                    let z = zone_bytes(w, gi);
+                    let awake = usize::try_from(gi).ok()
+                        .and_then(|i| w.guards.get(i))
+                        .is_some_and(|g| g.awake(w.tick));
+                    assert_eq!(z.len(), if awake { tiles } else { 0 }, "guard {gi}: one byte a tile, or none");
+                    assert!(z.iter().all(|b| b & !7 == 0), "guard {gi}: bits 0 to 2");
+                    shown[0] += z.iter().any(|&b| b != 0) as usize;
+                }
+                let c = w.cover_tiles();
+                assert_eq!(c.len(), tiles);
+                shown[1] += c.iter().any(|&b| b != 0) as usize;
+                for g in &views {
+                    if let Some((x, y)) = g.heard {
+                        assert!(x >= 0 && y >= 0 && (x as u16) < w.grid.width && (y as u16) < w.grid.height, "{g:?}");
+                        shown[2] += 1;
+                    }
+                }
             }
             sums.push(r.w().unwrap().checksum());
             if !r.step() {
                 break;
             }
         }
-        (r, sums, seen)
+        (r, sums, seen, shown)
     }
 
     #[test]
     fn reading_the_guards_every_tick_leaves_the_replay_byte_for_byte() {
-        let (read, read_sums, seen) = heist(true);
-        let (unread, unread_sums, _) = heist(false);
+        let (read, read_sums, seen, shown) = heist(true);
+        let (unread, unread_sums, _, _) = heist(false);
+        assert!(shown.iter().all(|&n| n > 0), "the heist shows zones, cover and a guard that heard: {shown:?}");
         assert_eq!(read_sums, unread_sums, "the world drifted once its guards were read");
         let (a, b) = (read.recorded(), unread.recorded());
         assert!(!a.is_empty(), "a replay was recorded");

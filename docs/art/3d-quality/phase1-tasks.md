@@ -91,7 +91,7 @@ The realm is the one `screen_heist` shows ([`baseline.md`](baseline.md)). Task 1
 | Deps | none |
 | Scoring lines | 3 |
 
-**Done when:** every building, prop, tree and figure in the heist and home pictures has a soft dark patch under it and a soft thrown shadow, on today's renderer, in every realm and hour; the hand-off says why the sun's shadow map did not show; the heist stays under 150 draw calls; rules 1 to 7.
+**Done when:** every building, prop, tree and figure in the heist and home pictures has a soft dark patch under it and a soft thrown shadow, on today's renderer, in every realm and hour; the hand-off says why the sun's shadow map did not show; the heist stays under 150 draw calls; rules 1 to 7. **What it must beat** (`plan.md` section 12, D24): the blind comparison favours it on the slice's pictures (heist_play, heist_world, heist_close, heist_dusk, realm_home), no slice picture is worse, and the measured tolerances hold; a slight loss in another realm's dawn, dusk or night is recorded and goes to 3D1-LL1-light.
 
 **How.** Spend at most 3 hours on the sun's shadow map. If it does not show by then, or costs more than the budget allows, draw the shadows: a soft dark flat piece under each object, shaped from its footprint and pushed along the sun's direction. The sculpted models bring their own (task H). `project.godot` stays as it is unless the shadow map shows and needs a setting.
 
@@ -106,7 +106,7 @@ The realm is the one `screen_heist` shows ([`baseline.md`](baseline.md)). Task 1
 | Deps | 3D1-LL1-shadows |
 | Scoring lines | 2, 3, 6 |
 
-**Done when:** the design's colours show as designed (the colour error fixed, with a test); buildings, props and ground are shaded softly, with a lit top, a middle side and a dark side from one key light, and no ink outline; figures keep their outline for now (3D1-AC1-actors decides); each of dawn, noon, dusk and night looks different on sight; windows and lamps are lit at dusk and night, with glow drawn by light cards and no full-screen pass; the assembled kit gets darker creases, undersides and wall feet (at most 3 hours); rules 1 to 7.
+**Done when:** the design's colours show as designed (the colour error fixed, with a test); buildings, props and ground are shaded softly, with a lit top, a middle side and a dark side from one key light, and no ink outline; figures keep their outline for now (3D1-AC1-actors decides); each of dawn, noon, dusk and night looks different on sight; at dawn, dusk and night the thrown shadows and patches of every realm take the hour's tint and soften at a low sun, never a near-black hard pool, and a self-shadow never blackens a whole side (D24: emberreach at 19 by the vault and verdant at 23 are named); no realm's picture at any hour is worse than main before the shadow pass, in a blind pick; windows and lamps are lit at dusk and night, with glow drawn by light cards and no full-screen pass; the assembled kit gets darker creases, undersides and wall feet (at most 3 hours); rules 1 to 7.
 
 **Files.** `look_paint.gd` and `look_flora.gd` are the ground's, and this card's `look_*.gd` does not include them. If the colour fix needs one of them before 3D1-GR1-ground has started, LL1 asks the lead, who lends it for this task.
 
@@ -129,10 +129,10 @@ The realm is the one `screen_heist` shows ([`baseline.md`](baseline.md)). Task 1
 |---|---|
 | Seat | WM1 (world models) |
 | Hours | 26 |
-| Deps | 3D1-WM1-hero-piece, 3D1-LL1-shadows, 3D1-LL1-light, and the overseer's route decision in `plan.md` section 6 |
+| Deps | To start: 3D1-WM1-hero-piece and the overseer's route decision in `plan.md` section 6 (both done; D25). To merge: 3D1-LL1-shadows and 3D1-LL1-light are on main, and the pictures and the route's conditions are rendered and checked on that main |
 | Scoring lines | 1 to 7 |
 
-**Done when:** each of the slice's other building kinds loads from a sculpted model at the look the slice shows, at both detail levels, in the realm's colours; each is named from its gray shape at play size; the models stay inside the budgets the overseer set after the hero piece; rules 1 to 7.
+**Done when:** each of the slice's other building kinds loads from a sculpted model at the look the slice shows, at both detail levels, in the realm's colours; each is named from its gray shape at play size; the vault is brought to the same conditions and becomes the largest building of the realm (`plan.md` section 12, D20: about 1.6 times its height and width at the play camera, taller and wider than any other building, its base on its own tile, the crew's lanes open, heads and markers by it at least 80% visible), and the vault scores 20 of 20 on the scoring sheet (D20, the owner's verdict of 13:21Z: lines 1 to 7 each at 2, at the play camera and at the close zoom, scored blind by the verifier; the dome's shade side clearly darker than its lit side and its tiles reading at play size); each building's bytes are reported; the models stay inside the budgets of `plan.md` section 5; the conditions of the route decision hold (`plan.md` section 6, "The decision": the shade side of each main form at least 40 gray levels darker than its lit side; detail that reads at the play camera first; the base stands off the ground in gray; one neutral bake tinted by the game); rules 1 to 7.
 
 **Does not start** until the overseer has written the route decision. It no longer waits for the owner's verdict.
 
@@ -144,10 +144,10 @@ The realm is the one `screen_heist` shows ([`baseline.md`](baseline.md)). Task 1
 |---|---|
 | Seat | KT1 (kit) |
 | Hours | 16 |
-| Deps | 3D1-WM1-hero-piece, 3D1-LL1-shadows, 3D1-LL1-light, and the route decision |
+| Deps | To start: 3D1-WM1-hero-piece and the route decision (both done; D25). To merge: 3D1-LL1-shadows and 3D1-LL1-light are on main, and the pictures and the route's conditions are rendered and checked on that main |
 | Scoring lines | 8, 9; and 1 to 7 for each prop |
 
-**Done when:** the slice's props, trees and rocks are sculpted models; props sit in groups near buildings and none is scattered evenly; the island's edge is dressed with trees, rocks and scenery, with no bare border; the lanes the crew use stay open (a test); draw calls hold; rules 1 to 7.
+**Done when:** the slice's props, trees and rocks are sculpted models; props sit in groups near buildings and none is scattered evenly; the island's edge is dressed with trees, rocks and scenery, with no bare border; the lanes the crew use stay open (a test); draw calls hold; the conditions of the route decision hold (`plan.md` section 6, "The decision": the shade side of each main form at least 40 gray levels darker than its lit side; detail that reads at the play camera first; the base stands off the ground in gray; one neutral bake tinted by the game); rules 1 to 7.
 
 **Files.** KT1 holds the `props/` folders under `tools/art/world/` and `client/art/world/`. WM1 holds the rest of those two folders: the shared sculpting and export code, and the loader. KT1 uses them as they are and asks for any change in its hand-off.
 
@@ -199,7 +199,7 @@ The realm is the one `screen_heist` shows ([`baseline.md`](baseline.md)). Task 1
 | Deps | every art task above |
 | Scoring lines | 1 to 10 |
 
-**Done when:** the audit set's four open notes are closed first (`tools/render/test_audit.py` runs in `tools/check_all.sh`; `--only` with an unknown name gives a clear message; `main_hash` labels a fall-back to HEAD as such; the Q3_TOL comment's wording, as `audit/verdicts.md` lists them); the heist and the home view are measured against the budgets of §21.3, and they hold; replay and result are each checked in one picture, and show the slice's layers; a board shows each audit picture on day 0 beside the slice, with the builder's score on all ten lines; one phone build is named for the owner's trial under "Owner steps" in `docs/progress/requests.md`, with the steps to put it on the phone; `bash tools/run_checks.sh` passes.
+**Done when:** the audit set's four open notes are closed first (`tools/render/test_audit.py` runs in `tools/check_all.sh`; `--only` with an unknown name gives a clear message; `main_hash` labels a fall-back to HEAD as such; the Q3_TOL comment's wording, as `audit/verdicts.md` lists them); the heist and the home view are measured against the budgets of §21.3, and they hold; replay and result are each checked in one picture, and show the slice's layers; a board shows each audit picture on day 0 beside the slice, with the builder's score on all ten lines; the verifier, scoring blind, rates the whole heist_play picture at least 16 of 20 with no line at 0 (`plan.md` section 12, D21; under that, the lead names the lines that fall short and sends their layers back to their tasks); one phone build is named for the owner's trial under "Owner steps" in `docs/progress/requests.md`, with the steps to put it on the phone; `bash tools/run_checks.sh` passes.
 
 **If a budget does not hold.** This task changes no figure, model or effect. It says which layer runs over and by how much, and the lead sends that layer back to its own track.
 

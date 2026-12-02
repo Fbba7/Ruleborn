@@ -217,8 +217,36 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxo6yZ1m9h2YaqQjepv` (cycle 230,
-1 December 2026 from about 09:39Z, started by the Opus 5.5 launcher).
+Latest lead cycle session: `session_01SNkKxo1KjKSBhvPkrZNBom` (cycle 247,
+1 December 2026 from about 23:40Z, started by the Opus 5.5 launcher).
+Cycle 246's was `session_01SNkKxqnwfpHHzPHsgXRMgf` (1 December, from
+about 23:14Z).
+Cycle 243's was `session_01SNkKxogZePhrWiYdwih7Hr` (1 December, from
+about 21:39Z).
+Cycle 242's was `session_01SNkKxpBzDHFMRZGA5Cpe4P` (1 December, from
+about 21:14Z).
+Cycle 241's was `session_01SNkKxpiNKG9DvHyT8H3oHU` (1 December, from
+about 20:40Z).
+Cycle 239's was `session_01SNkKxosBrsTLov1YAW5vFq` (1 December, from
+about 19:14Z).
+Cycle 238's was `session_01SNkKxrLMo9GJodBzMJ33s8` (1 December, from
+about 18:39Z).
+Cycle 237's was `session_01SNkKxof37w2o4uXN9TobjR` (1 December, from
+about 17:15Z).
+Cycle 236's was `session_01SNkKxn3m3Rz8pJGp6C25DE` (1 December, from
+about 16:39Z).
+Cycle 235's was `session_01SNkKxnMHzvnZNF9QT2T4xW` (1 December, from
+about 16:15Z).
+Cycle 234's was `session_01SNkKxp4BeUnDiWdvUBMKzz` (1 December, from
+about 15:50Z).
+Cycle 233's was `session_01SNkKxrMUmHdUi3sAVKgiu3` (1 December, from
+about 13:10Z).
+Cycle 232's was `session_01SNkKxntnpSMyfoUNoLyFKW` (1 December, from
+about 12:15Z).
+Cycle 231's was `session_01SNkKxnFr4xPrshr4Fwow8h` (1 December, from
+about 10:10Z).
+Cycle 230's was `session_01SNkKxo6yZ1m9h2YaqQjepv` (1 December, from
+about 09:39Z).
 Cycle 229's was `session_01SNkKxmgtgSrkM5dgZYqibK` (1 December, from
 about 07:10Z).
 Cycle 228's was `session_01SNkKxrDz55ETCK4ePSnbd5` (1 December, from
@@ -481,12 +509,21 @@ Agent sessions (on the repository at main, tagged `ruleborn:ui-wave` and
 
 | Agent | Session | Task | Branch | Created |
 |---|---|---|---|---|
-| SC1 | `session_01SNkKxnQUjeXHQPH8YMvb3Y` (Opus 5.5, effort medium) | 3D1-SC1-screen (start, cycle 225: OV-R2, the fourth seat starts at once; Opus 5.5 medium by order 7, judgement on looks) | `claude/3d-screen` | 2026-12-01 03:20Z |
+| DT1 | `session_01SNkKxo76FX4eQUdC7afdsB` (Opus 5.5, effort high) | 3D3-DT1-cover (start, cycle 246: SM1's turn ended waiting on this task (M77), its seat free; dep 3D3-DT1-orders merged; Opus 5.5 high by order 7, it changes `sim/` and spans `sim/` and `client/`; exception `sim/systems.json`) | `claude/3d-sight` | 2026-12-01 23:17Z |
+| SM1 | `session_01SNkKxoK4pZ5NcUrnCEqW91` (Opus 5.5, effort medium; idle, waiting on 3D3-DT1-cover and SM1-R3, answered cycle 246) | 3D3-SM1-stealth (start, cycle 240: DT1's seat freed by 3D3-DT1-orders' merge at d9a0f5a9; deps merged, no phase 1 art task waits for a seat; Opus 5.5 medium by its card, order 7) | `claude/3d-stealth-markers` | 2026-12-01 20:21Z |
+| DT1 | `session_01SNkKxmwMpsZkUpcqco1gPn` (Opus 5.5, effort high; idle, task merged at d9a0f5a9 in cycle 240) | 3D3-DT1-orders (start, cycle 237: 3D3-DT1-sight merged at a2aff30a; its dep merged, no phase 1 art task can start while LL1-shadows is on its resync; Opus 5.5 high by order 7, it changes `sim/` and spans `sim/` and `client/`) | `claude/3d-sight` | 2026-12-01 18:19Z |
+| DT1 | `session_01SNkKxpfpmdocjJs6vhZe7U` (Opus 5.5, effort high; idle, task merged at a2aff30a in cycle 237) | 3D3-DT1-sight (start, cycle 233: SC1's seat freed by 3D1-SC1-screen's merge at ecdaf351; LEAD-OV1's answer, DT1-sight takes the first seat no phase 1 art task waits for; Opus 5.5 high by order 7, it changes `sim/` and spans `sim/` and `client/`) | `claude/3d-sight` | 2026-12-01 15:51Z |
+| GR1 | `session_01SNkKxnxYJcEde7r7hCoTYv` (Opus 5.5, effort medium) | 3D1-GR1-ground (start, cycle 231: seat freed by the hero piece's merge at cec2fbe6; D19, no deps; Opus 5.5 medium by order 7, judgement on looks) | `claude/3d-ground` | 2026-12-01 12:04Z |
+| SC1 | `session_01SNkKxpcfmB6VgFvaWXP49M` (Opus 5.5, effort high; idle, task merged in cycle 233) | 3D1-SC1-screen (restart, cycle 231: the verifier sent it back at c5a5f4bf (realm_home not framed, 125 against 120 frame draw calls at heist sneak); resync, Opus 5.5 high by order 7; `realm_screen.gd` and `stage_view.gd` granted) | `claude/3d-screen` | 2026-12-01 10:58Z |
+| SC1 | `session_01SNkKxnQUjeXHQPH8YMvb3Y` (Opus 5.5, effort medium; idle, replaced in cycle 231) | 3D1-SC1-screen (start, cycle 225: OV-R2, the fourth seat starts at once; Opus 5.5 medium by order 7, judgement on looks) | `claude/3d-screen` | 2026-12-01 03:20Z |
 | M1 | `session_01SNkKxpdcpJXfeq6xhNGMwf` (Opus 5.5, effort high) | 3D1-M1-audit-set (restart, cycle 229: status past its `expected_next_update_by` of 06:20Z, last session idle since 06:46Z after pushing handoff 9a6f8227 with the pre-check of 4a25bda unrecorded and no `ready_sha`; resync, Opus 5.5 high by order 7; told to wait for its checks in the foreground; task merged at 8271d911 in cycle 229, seat free) | `claude/3d-measure` | 2026-12-01 07:19Z |
 | M1 | `session_01SNkKxpv4HRrcrYNhkmGMBP` (Opus 5.5, effort high; idle, replaced in cycle 229) | 3D1-M1-audit-set (restart, cycle 228: status past its `expected_next_update_by` of 05:00Z, last session idle since 06:06Z after pushing e7bf9299 with no `ready_sha`; resync, Opus 5.5 high by order 7) | `claude/3d-measure` | 2026-12-01 06:42Z |
 | M1 | `session_01SNkKxq8mWP5P4CqGW9u4GT` (Opus 5.5, effort high; idle, replaced in cycle 228) | 3D1-M1-audit-set (restart, cycle 225: resync after the verifier failed the README at a04fe8a0 (no slice realm, no building kinds); one tier up by order 7; M1's last session, `session_01SNkKxo2VS5aYNUp7rhZXj4`, is idle) | `claude/3d-measure` | 2026-12-01 03:20Z |
-| WM1 | `session_01SNkKxmvXidDswHDsbuqCfr` (Opus 5.5, effort high) | 3D1-WM1-hero-piece (start, cycle 223: phase 1 seeded from the plan's second revision; task H starts at once; Opus 5.5 high by order 7, it spans `tools/` and `client/`) | `claude/3d-world-models` | 2026-12-01 02:19Z |
-| LL1 | `session_01SNkKxmtK2RnnkqeC7o2mL9` (Opus 5.5, effort high) | 3D1-LL1-shadows (restart, cycle 229: the verifier sent it back at 0573b328 (M73: every realm and home, Q12, patches after statics change); resync, Opus 5.5 high by order 7; last session idle) | `claude/3d-light` | 2026-12-01 08:09Z |
+| WM1 | `session_01SNkKxmvXidDswHDsbuqCfr` (Opus 5.5, effort high; task merged at cec2fbe6 in cycle 231) | 3D1-WM1-hero-piece (start, cycle 223: phase 1 seeded from the plan's second revision; task H starts at once; Opus 5.5 high by order 7, it spans `tools/` and `client/`) | `claude/3d-world-models` | 2026-12-01 02:19Z |
+| LL1 | `session_01SNkKxn55AxBt8AYT8op2c2` (Opus 5.5, effort high) | 3D1-LL1-shadows (restart, cycle 241: the verifier sent it back at 6da32dc6 (main picture clear, but emberreach at 19's vault crop and verdant at 23 worse than main; heist_dusk Q3 +0.0307); resync 4, Opus 5.5 high by order 7; last session idle) | `claude/3d-light` | 2026-12-01 21:04Z |
+| LL1 | `session_01SNkKxotUFzi8RHqfMtEWq6` (Opus 5.5, effort high; idle, replaced in cycle 241) | 3D1-LL1-shadows (restart, cycle 237: the verifier sent it back at ae7debc5 (emberreach at 19 still worse, the vault's disc navy; heist_dusk shadows near-black and hard; home not reliably chosen); resync, Opus 5.5 high by order 7; last session idle) | `claude/3d-light` | 2026-12-01 17:38Z |
+| LL1 | `session_01SNkKxpC6f3CqyH2XKq1Aa3` (Opus 5.5, effort high; idle, replaced in cycle 237) | 3D1-LL1-shadows (restart, cycle 232: the verifier sent it back at efd9e4e4 (checks fail on today's main, the vault casts no shadow since cec2fbe6; emberreach at 19 and home worse than main; Q3 worse); resync, Opus 5.5 high by order 7; last session idle) | `claude/3d-light` | 2026-12-01 12:38Z |
+| LL1 | `session_01SNkKxmtK2RnnkqeC7o2mL9` (Opus 5.5, effort high; idle, replaced in cycle 232) | 3D1-LL1-shadows (restart, cycle 229: the verifier sent it back at 0573b328 (M73: every realm and home, Q12, patches after statics change); resync, Opus 5.5 high by order 7; last session idle) | `claude/3d-light` | 2026-12-01 08:09Z |
 | LL1 | `session_01SNkKxpg6tZh8n6fYo85Vce` (Opus 5.5, effort medium; idle, replaced in cycle 229) | 3D1-LL1-shadows (start, cycle 223: task 2, first on the light track; Opus 5.5 medium by order 7, judgement on looks; high if it stalls) | `claude/3d-light` | 2026-12-01 02:20Z |
 | M1 | `session_01SNkKxo2VS5aYNUp7rhZXj4` (Sonnet 5.5, effort medium; idle, task sent to resync in cycle 225) | 3D1-M1-audit-set (start, cycle 223: task 1, day 0 before any art task merges; Sonnet 5.5 medium by order 7, one track's files, a clear done_when; M1's last session, `session_01SNkKxo6qcVadNLBFmLCebf`, is idle, its task merged) | `claude/3d-measure` | 2026-12-01 02:20Z |
 | M1 | `session_01SNkKxo6qcVadNLBFmLCebf` (Sonnet 5.5, effort medium) | 3D0-M1-baseline-3, merged at c4623b0c in cycle 221; idle, no task open (started cycle 219, after 3D0-M1-baseline-2 merged at ffe2c3c8 from `session_01SNkKxnfnz7uyXqpx6nPBPF`; simple by order 7: one track's files, a clear done_when) | `claude/3d-measure` | 2026-11-30 21:23Z |
@@ -1069,16 +1106,16 @@ Your session was created with the repository checked out at main; work in that c
 ### DT1
 
 ```text
-You are agent DT1 of the Ruleborn agent program (3D quality wave). Read docs/guides/agent-brief.md first and follow it exactly; then docs/guides/agent-protocol.md where the brief links to it; then docs/art/3d-quality/plan.md, sections 6 and 7.
+You are agent DT1 of the Ruleborn agent program (3D quality wave). Read docs/guides/agent-brief.md first and follow it exactly; then docs/guides/agent-protocol.md where the brief links to it; then docs/art/3d-quality/plan.md, sections 4.2, 6, 7 and 9; then docs/art/3d-quality/data-spec.md, whole; then docs/art/3d-quality/phase3-tasks.md (its rules 1 to 6 and your task's card; the card wins over the seeded done_when).
 
-Agent: DT1            Role: data track: the data spec and guards() fields        Model: Opus 5.5, effort high
-Branch: claude/3d-data
+Agent: DT1            Role: data track: the data spec, guards() fields and sight data        Model: Opus 5.5, effort high
+Branch: claude/3d-sight
 Owned files: only the files each DT1 task lists in the backlog, docs/progress/DT1.md, docs/progress/status/DT1.json
-Tasks: 3D0-DT1-data-spec. Each task's done_when in docs/progress/backlog.json is the bar; a verifier on Opus 5.5 at effort high reviews your diff before it merges (CLAUDE.md order 7). If the task is harder than your model and effort, say so in your status file and end your turn.
+Tasks: 3D3-DT1-sight, then 3D3-DT1-orders, then 3D3-DT1-cover (D23). Each task's done_when in docs/progress/backlog.json is the bar; the data spec is frozen and the simulation's results do not change (golden replays and the extension's byte-for-byte test pass unchanged). A verifier on Opus 5.5 at effort high reviews your diff before it merges (CLAUDE.md order 7). Use the Superpowers skills of CLAUDE.md order 8 (docs/process/superpowers/README.md). If the task is harder than your model and effort, say so in your status file and end your turn.
 STOP_AT: 2026-12-02T21:00:00Z
-Wave plan: docs/art/3d-quality/plan.md section 6     Phase: 0
+Wave plan: docs/art/3d-quality/plan.md section 6     Phase: 3
 
-Your session was created with the repository checked out at main; work in that checkout. Before your first pre-check, set up the tools a fresh container lacks: rustup target add wasm32-unknown-unknown aarch64-linux-android aarch64-apple-ios; pip install "gdtoolkit==4.*" "playwright==1.63.0"; (cd tools/ui_research && npm ci); then bash client/build.sh. Main is claude/videogame-project-analysis-ewkkk2; branch claude/3d-data from it (create it if it does not exist) and push only to claude/3d-data with git push -u origin claude/3d-data, retrying after 2, 4, 8 and 16 seconds on network failures. Take the first task in docs/progress/backlog.json on main whose assigned_to is DT1, whose state is open or resync and whose deps are all merged; when none is left, set agent_state "done", push, and end the session. One task per session. Pre-check with bash tools/run_checks.sh (start, then wait in the background, then record) before marking a task ready. Do not open a pull request. Do not stop to ask the owner anything: requests go to the lead in your status file, with a default.
+Your session was created with the repository checked out at main; work in that checkout. Before your first pre-check, set up the tools a fresh container lacks: rustup target add wasm32-unknown-unknown aarch64-linux-android aarch64-apple-ios; pip install "gdtoolkit==4.*" "playwright==1.63.0"; (cd tools/ui_research && npm ci); (cd tools/art && npm ci); then bash client/build.sh. Main is claude/videogame-project-analysis-ewkkk2; branch claude/3d-sight from it (create it if it does not exist; claude/3d-data holds phase 0's old history and is not used) and push only to claude/3d-sight with git push -u origin claude/3d-sight, retrying after 2, 4, 8 and 16 seconds on network failures. Take the first task in docs/progress/backlog.json on main whose assigned_to is DT1, whose state is open or resync and whose deps are all merged; when none is left, set agent_state "done", push, and end the session. One task per session. Pre-check with bash tools/run_checks.sh (start, then wait in the background, then record) before marking a task ready. Do not open a pull request. Do not stop to ask the owner anything: requests go to the lead in your status file, with a default.
 ```
 
 ### WM1
@@ -1089,7 +1126,7 @@ You are agent WM1 of the Ruleborn agent program (3D quality wave). Read docs/gui
 Agent: WM1            Role: world models track: the hero piece, then the slice's buildings        Model: Opus 5.5, effort high
 Branch: claude/3d-world-models
 Owned files: only the files each WM1 task lists in the backlog, docs/progress/WM1.md, docs/progress/status/WM1.json
-Tasks: 3D1-WM1-hero-piece (phase 1, task H), then 3D1-WM1-buildings (only after the overseer's route decision, plan section 6, written within one day of the hero piece's hand-off; the lead opens it). The new sculpt modules live under tools/art/world/, never art/design/; export.mjs and harness.js belong to the actors track, so add your own files beside them and ask in your handoff for any change to them. Each task's done_when in docs/progress/backlog.json, with its card in phase1-tasks.md, is the bar; where they differ, the card wins. An art task is done only after at least three render-look-revise rounds, each scored with the scoring sheet on the task's lines, with before and after pictures and the score in your handoff (plan section 8); until 3D1-M1-audit-set merges, render your before and after with the shots in client/tests/shots/ and say which. A verifier on Opus 5.5 at effort high reviews your diff and compares your pictures blind before it merges (CLAUDE.md order 7). If the task is harder than your model and effort, say so in your status file and end your turn.
+Tasks: 3D1-WM1-hero-piece (phase 1, task H), then 3D1-WM1-buildings (its done_when carries D20, OV-R3 and OV-R4: the vault about 1.6 times its size, the largest building, and 20 of 20 on the scoring sheet at the play camera and the close zoom, scored blind; and D21, OV-R5: the slice is judged on the whole heist_play picture, at least 16 of 20 with no line at 0, and your lines (outline, three tones, materials, detail, form) are the ones the owner named) (only after the overseer's route decision, plan section 6, written within one day of the hero piece's hand-off; the lead opens it). The new sculpt modules live under tools/art/world/, never art/design/; export.mjs and harness.js belong to the actors track, so add your own files beside them and ask in your handoff for any change to them. Each task's done_when in docs/progress/backlog.json, with its card in phase1-tasks.md, is the bar; where they differ, the card wins. An art task is done only after at least three render-look-revise rounds, each scored with the scoring sheet on the task's lines, with before and after pictures and the score in your handoff (plan section 8); until 3D1-M1-audit-set merges, render your before and after with the shots in client/tests/shots/ and say which. A verifier on Opus 5.5 at effort high reviews your diff and compares your pictures blind before it merges (CLAUDE.md order 7). If the task is harder than your model and effort, say so in your status file and end your turn.
 STOP_AT: 2026-12-08T21:00:00Z
 Wave plan: docs/art/3d-quality/plan.md section 6     Phase: 1
 
@@ -1104,7 +1141,7 @@ You are agent LL1 of the Ruleborn agent program (3D quality wave). Read docs/gui
 Agent: LL1            Role: light and look track: shadows, then colour and light, then life and effects        Model: Opus 5.5, effort medium
 Branch: claude/3d-light
 Owned files: only the files each LL1 task lists in the backlog, docs/progress/LL1.md, docs/progress/status/LL1.json
-Tasks: 3D1-LL1-shadows (phase 1, task 2), then 3D1-LL1-light (task 3), then 3D1-LL1-life (task 8). Each task's done_when in docs/progress/backlog.json, with its card in phase1-tasks.md, is the bar; where they differ, the card wins. An art task is done only after at least three render-look-revise rounds, each scored with the scoring sheet on the task's lines, with before and after pictures and the score in your handoff (plan section 8); until 3D1-M1-audit-set merges, render your before and after with the shots in client/tests/shots/ and say which. A verifier on Opus 5.5 at effort high reviews your diff and compares your pictures blind before it merges (CLAUDE.md order 7). If the task is harder than your model and effort, say so in your status file and end your turn.
+Tasks: 3D1-LL1-shadows (phase 1, task 2), then 3D1-LL1-light (task 3), then 3D1-LL1-life (task 8). By D21 (OV-R5) the slice is judged on the whole heist_play picture, at least 16 of 20 with no line at 0, scored blind; your lines (three tones, materials, ground) are among the ones the owner named, so aim each round at the whole picture. Each task's done_when in docs/progress/backlog.json, with its card in phase1-tasks.md, is the bar; where they differ, the card wins. An art task is done only after at least three render-look-revise rounds, each scored with the scoring sheet on the task's lines, with before and after pictures and the score in your handoff (plan section 8); until 3D1-M1-audit-set merges, render your before and after with the shots in client/tests/shots/ and say which. A verifier on Opus 5.5 at effort high reviews your diff and compares your pictures blind before it merges (CLAUDE.md order 7). If the task is harder than your model and effort, say so in your status file and end your turn.
 STOP_AT: 2026-12-08T21:00:00Z
 Wave plan: docs/art/3d-quality/plan.md section 6     Phase: 1
 
@@ -1126,87 +1163,106 @@ Wave plan: docs/art/3d-quality/plan.md section 6     Phase: 1
 Your session was created with the repository checked out at main; work in that checkout. Before your first pre-check, set up the tools a fresh container lacks: rustup target add wasm32-unknown-unknown aarch64-linux-android aarch64-apple-ios; pip install "gdtoolkit==4.*" "playwright==1.63.0"; (cd tools/ui_research && npm ci); then bash client/build.sh. Main is claude/videogame-project-analysis-ewkkk2; branch claude/3d-screen from it (create it if it does not exist) and push only to claude/3d-screen with git push -u origin claude/3d-screen, retrying after 2, 4, 8 and 16 seconds on network failures. Take the first task in docs/progress/backlog.json on main whose assigned_to is SC1, whose state is open or resync and whose deps are all merged; when none is left, set agent_state "done", push, and end the session. One task per session. Pre-check with bash tools/run_checks.sh (start, then wait in the background, then record) before marking a task ready. Do not open a pull request. Do not stop to ask the owner anything: requests go to the lead in your status file, with a default.
 ```
 
+### GR1
+
+```text
+You are agent GR1 of the Ruleborn agent program (3D quality wave). Read docs/guides/agent-brief.md first and follow it exactly; then docs/guides/agent-protocol.md where the brief links to it; then docs/process/superpowers/README.md, and follow CLAUDE.md order 8 with the skills there; then, by CLAUDE.md order 9, docs/art/3d-quality/reference/README.md (the bar and the scoring sheet), docs/art/3d-quality/plan.md sections 4, 5, 6, 7 and 8, and your task's card in docs/art/3d-quality/phase1-tasks.md with its "Rules for every art task" 1 to 7 (the bar is Clash of Clans level of finish in Ruleborn's own world; nothing of that game is copied).
+
+Agent: GR1            Role: ground track: ground with form (L2), paths, plaza, banks, shore, painted ground, quiet play tiles        Model: Opus 5.5, effort medium
+Branch: claude/3d-ground
+Owned files: only the files each GR1 task lists in the backlog, docs/progress/GR1.md, docs/progress/status/GR1.json
+Tasks: 3D1-GR1-ground (phase 1, task 4; no deps to start, by D19). Its done_when in docs/progress/backlog.json, with its card in phase1-tasks.md, is the bar; where they differ, the card wins. It merges only once 3D1-LL1-shadows and 3D1-LL1-light are on main and its after pictures are rendered on that main: build and revise now, bring main in and re-render before you mark it ready. The play grid's heights do not change (a test). LL1's light and shadow files (world_look.gd, the toon and kit shaders, the other look_*.gd) are not yours; ask the lead in your status file, with a default, before touching any file outside your task's list. The rules: (1) read the reading list above first; (2) at least three render-look-revise rounds, each scored with the scoring sheet on the task's lines, each round's pictures kept in docs/art/3d-quality/audit/ground/; (3) before (from the main you started on) and after pictures of every audit picture you touch, same settings; (4) the score on the task's lines in your handoff, with what is still missing; (5) nothing of another game copied; (6) mask figures and the budget line no worse than main; (7) bash tools/run_checks.sh passes. Render your before and after with the audit set (docs/art/3d-quality/audit/README.md). A verifier on Opus 5.5 at effort high reviews your diff and compares your pictures blind before it merges, and needs a gain of "clear" or "large" on the main picture (CLAUDE.md order 7; plan section 8). If the task is harder than your model and effort, say so in your status file and end your turn.
+STOP_AT: 2026-12-08T21:00:00Z
+Wave plan: docs/art/3d-quality/plan.md section 6     Phase: 1
+
+Your session was created with the repository checked out at main; work in that checkout. Before your first pre-check, set up the tools a fresh container lacks: rustup target add wasm32-unknown-unknown aarch64-linux-android aarch64-apple-ios; pip install "gdtoolkit==4.*" "playwright==1.63.0"; (cd tools/ui_research && npm ci); (cd tools/art && npm ci); then bash client/build.sh. Main is claude/videogame-project-analysis-ewkkk2; branch claude/3d-ground from it (create it if it does not exist) and push only to claude/3d-ground with git push -u origin claude/3d-ground, retrying after 2, 4, 8 and 16 seconds on network failures. Take the first task in docs/progress/backlog.json on main whose assigned_to is GR1, whose state is open or resync and whose deps are all merged; when none is left, set agent_state "done", push, and end the session. One task per session. Pre-check with bash tools/run_checks.sh (start, then wait in the background, then record) before marking a task ready. Do not open a pull request. Do not stop to ask the owner anything: requests go to the lead in your status file, with a default.
+```
+
+### SM1
+
+```text
+You are agent SM1 of the Ruleborn agent program (3D quality wave). Read docs/guides/agent-brief.md first and follow it exactly; then docs/guides/agent-protocol.md where the brief links to it; then docs/process/superpowers/README.md, and follow CLAUDE.md order 8 with the skills there; then docs/art/3d-quality/data-spec.md, whole; then docs/art/3d-quality/plan.md sections 4.2 (Q1, Q4 to Q9) and 9; then docs/art/3d-quality/reference/README.md (line 9 of the scoring sheet); then docs/art/3d-quality/phase3-tasks.md, its "When these tasks may start", its rules 1 to 6 and your task's card (the card wins over the seeded done_when).
+
+Agent: SM1            Role: stealth markers track: zones, hiding places, the suspicion meter, state icons, heard (Q7), then order previews (Q8)        Model: Opus 5.5, effort medium
+Branch: claude/3d-stealth-markers
+Owned files: only the files each SM1 task lists in the backlog, docs/progress/SM1.md, docs/progress/status/SM1.json
+Tasks: 3D3-SM1-stealth (phase 3; deps 3D3-DT1-sight and 3D1-SC1-screen merged), then 3D3-SM1-orders once 3D3-DT1-orders has merged. Your new files go beside fx_ground.gd in client/world/ under the names stealth_*.gd (tests client/tests/stealth*_tests.gd); name every new file in your status file. The calls that hook them into client/world/world_view.gd and client/ui/overlay_hud.gd (or wherever overlay_hud.gd lives) are lead exceptions at the merge: keep them to a few lines and list them in your status file as a request, with a default. Do not edit fx_*.gd or law_fx*.gd (3D1-LL1-life holds them) nor LL1's look files; ask the lead for any change there. The data spec is frozen: the screen reads zones(), cover(), guards() and heard from the extension and never computes a state; a need the spec does not list is a request to the overseer in docs/progress/requests.md, before any code. The simulation's results do not change. Keep the slice's gains (rule 4: Q1 clear band at least 55%, Q4 every head and marker at least 80% visible, Q6 one marker per actor and per objective), measured with the audit set (docs/art/3d-quality/audit/README.md). Before and after pictures, the picture per state, the two zone pictures and the 10-second clip go in docs/art/3d-quality/audit/3D3-SM1-stealth/. At least three render-look-revise rounds, each scored on line 9 of the scoring sheet, with the score in your handoff. A verifier on Opus 5.5 at effort high reviews your diff and compares your pictures blind before it merges, and needs a gain of "clear" or "large" (CLAUDE.md order 7; plan section 8). If the task is harder than your model and effort, say so in your status file and end your turn.
+STOP_AT: 2026-12-08T21:00:00Z
+Wave plan: docs/art/3d-quality/plan.md section 6     Phase: 3
+
+Your session was created with the repository checked out at main; work in that checkout. Before your first pre-check, set up the tools a fresh container lacks: rustup target add wasm32-unknown-unknown aarch64-linux-android aarch64-apple-ios; pip install "gdtoolkit==4.*" "playwright==1.63.0"; (cd tools/ui_research && npm ci); (cd tools/art && npm ci); then bash client/build.sh. Main is claude/videogame-project-analysis-ewkkk2; branch claude/3d-stealth-markers from it (create it if it does not exist) and push only to claude/3d-stealth-markers with git push -u origin claude/3d-stealth-markers, retrying after 2, 4, 8 and 16 seconds on network failures. Take the first task in docs/progress/backlog.json on main whose assigned_to is SM1, whose state is open or resync and whose deps are all merged; when none is left, set agent_state "done", push, and end the session. One task per session. Pre-check with bash tools/run_checks.sh (start, then wait in the background, then record) before marking a task ready. Do not open a pull request. Do not stop to ask the owner anything: requests go to the lead in your status file, with a default.
+```
+
 ## Standing notes
 
 Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 - BT-10 and BT-11 (`flaky.md`) stay open on the lead, unstarted.
+- OV-R5 (D21, cycle 235): the launch prompts of 3D1-WM1-buildings,
+  3D1-KT1-props and 3D1-LL1-light say that the slice is judged on the
+  whole heist_play picture (at least 16 of 20, no line at 0, scored
+  blind) and that their lines (outline, three tones, materials, detail,
+  form, ground) are the ones the owner named. When the slice falls
+  short, the lead names the short lines and sends their layers back.
 - Tools in a fresh container: `rustup target add wasm32-unknown-unknown
   aarch64-linux-android aarch64-apple-ios`, `pip install "gdtoolkit==4.*"
-  "playwright==1.63.0"`, then `bash client/build.sh`, before
+  "playwright==1.63.0"`, `(cd tools/art && npm ci)` (the world
+  models' export test; `run_checks.sh` seeds its `node_modules` into the
+  checks' worktree), then `bash client/build.sh`, before
   `run_checks.sh start` (cycle 16 started one first and had to stop it).
   Run `guard.sh` in its own worktree of the candidate (`client/build.sh`
   there first); about 12 minutes beside check_all.
 
 ## Now
 
-- **Cycle 230**, 1 December 2026, from about 09:39Z (session
-  `session_01SNkKxo6yZ1m9h2YaqQjepv`, started by the Opus 5.5 launcher,
-  Opus 5.5 at effort medium by order 7). The changes since cycle 229: WM1
-  merged main (audit set and day 0) into the hero piece and runs its full
-  checks on 721a48de; LL1 pushed the resync's fixes (80b822f2: home and
-  realm pictures, Q12 note, patches after the island is laid) and runs
-  its pre-check, its status file late (09:12Z) but its session working.
-  plan.md, `phase1-tasks.md` and CLAUDE.md did not move (plan sections 6
-  and 12 unchanged). **Verify / merge:** nothing reviewed. 3D1-SC1-screen
-  stays ready at c5a5f4bf and waits: order 9 has LL1-shadows and LL1-light
-  merged first, and the overseer has not yet answered LEAD-OV1 (its
-  default holds). No merge lock, no `verdicts.md` entry. **Requests:**
-  WM1-R4 copied and granted (`client/tests/world_tests.gd`, `_materials`
-  only, in the hero piece's exceptions; the verifier checks it loosens
-  no check). **Sessions:** none started or restarted; LL1 is not
-  restarted because its session is working. Three builders (WM1, LL1,
-  SC1); M1's seat stays empty (no startable task, LEAD-OV1 open). No
-  artifact republish (main's code did not move).
-- **Cycle 229**, 1 December 2026, from about 07:10Z (session
-  `session_01SNkKxmgtgSrkM5dgZYqibK`, started by the Opus 5.5 launcher,
-  Opus 5.5 at effort medium by order 7). The changes since cycle 228: LL1
-  marked 3D1-LL1-shadows ready at 0573b328; M1 pushed the audit set's
-  fixes; SC1 marked 3D1-SC1-screen ready at c5a5f4bf (09:20Z); WM1 works
-  on the hero piece. plan.md, `phase1-tasks.md` and CLAUDE.md did not
-  move (plan sections 6 and 12 unchanged). **Verify / merge:** a
-  verifier (Opus 5.5 high) reviewed 3D1-LL1-shadows and **sent it back**
-  (blind gain clear, after chosen in 5 of 5 pairs, but scored 10/20,
-  below the bar; missing home and other realms, Q12's unexplained drop,
-  patches after a statics change); `verdicts.md` entry written, LL1
-  restarted on the resync. A second verifier passed
-  **3D1-M1-audit-set** at 4a25bda8 (full checks, day 0 valid, M69's
-  four points fixed); merged at **8271d911** (merge lock taken and
-  cleared) after the full checks passed on the candidate (09:32Z; the
-  reuse rule did not hold, since main's `verdicts.md` sits outside
-  `docs/progress`); owners diff clean; `verdicts.md` entry written. Day
-  0 is stored, so art tasks may now merge. SC1-screen waits: order 9
-  has LL1-shadows and LL1-light reviewed and merged first. **Acks:** M72
-  (SC1) acked 07:45Z; M68, M71 and M73 (LL1) acked 08:12Z.
-  **Requests:** WM1-R3 and SC1-R4 answered by their defaults (SC1-R4:
-  the lead writes the `budgets.json` raise at SC1-screen's merge).
-  **Sessions:** M1 restarted on the audit set at 07:19Z
-  (`session_01SNkKxpdcpJXfeq6xhNGMwf`, Opus 5.5 high), its task now
-  merged; LL1 restarted on the shadows resync at 08:09Z
-  (`session_01SNkKxmtK2RnnkqeC7o2mL9`, Opus 5.5 high). M1's seat is free
-  and no task may start (every open phase 1 task waits on LL1-shadows or
-  the hero piece), so the **Overseer note LEAD-OV1** is written in
-  `requests.md`. Three builders (WM1, LL1, SC1). No artifact republish:
-  the merge left `docs/audit/index.html` and `docs/roadmap/index.html`
-  unchanged (last changed in cycle 206).
-- **Cycle 228**, 1 December 2026, from about 06:40Z (session
-  `session_01SNkKxrDz55ETCK4ePSnbd5`, started by the Opus 5.5 launcher,
-  Opus 5.5 at effort medium by order 7). The changes since cycle 227:
-  SC1 pushed the edge markers and slimmer heist panels (bca84c6f); WM1
-  pushed round 3 of the hero piece (76dd6aa9, its own score 17/20,
-  "near"); M1's status was late. plan.md, `phase1-tasks.md` and
-  CLAUDE.md did not move (plan sections 6 and 12 unchanged). **Verify /
-  merge:** nothing ready (no `ready_sha` on any branch); no merge lock,
-  no `verdicts.md` entry. **Acks:** LL1 has still not acked M68 and M71
-  (`ack_by` 09:00Z, not passed; its session is running). **Requests:**
-  WM1-R2 copied and answered (the default: the lead adds the
-  `export_world.test.mjs` line to `tools/check_all.sh` at the merge,
-  with `npm ci` in `tools/art`). **Sessions:** M1 restarted on
-  3D1-M1-audit-set (`session_01SNkKxpv4HRrcrYNhkmGMBP`, Opus 5.5 high):
-  its status file read 04:05Z with `expected_next_update_by` 05:00Z and
-  its last session was idle since 06:06Z, after pushing e7bf9299 without
-  a `ready_sha`. Four builders (WM1, LL1, M1, SC1), the cap. No Overseer
-  note is due. No artifact republish.
+- **Cycle 247**, 1 December 2026, from about 23:40Z (session
+  `session_01SNkKxo1KjKSBhvPkrZNBom`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 246: LL1
+  merged main into resync 4 of 3D1-LL1-shadows (e28188e3; round 10 holds
+  point 3, heist_dusk g0 Q3 0.2972 against main 0.2944; the blind slice
+  review won all five pictures) and runs the full checks on it,
+  `ready_sha` null. DT1 finished 3D3-DT1-cover's code and its own review's
+  five fixes (3bdd8f13) and runs the pre-check, `ready_sha` null; its
+  DT1-R4 (the card cites data-spec section 6 for `cover()`, which is in
+  section 5) is passed to the overseer as LEAD-OV7. GR1 and SM1 stay idle,
+  waiting. **Verify / merge:** nothing ready. **Sessions:** none started;
+  three builders (LL1, GR1, DT1), the cap while the seven-day bar reads
+  `allowed_warning`.
+
+- **Cycle 246**, 1 December 2026, from about 23:14Z (session
+  `session_01SNkKxqnwfpHHzPHsgXRMgf`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 245: LL1
+  pushed resync 4's code-review fixes and pictures on 3D1-LL1-shadows
+  (b1e0a86b; its blind slice review won all five pictures, none worse;
+  pre-check next, `ready_sha` null). SM1's full checks on f502ffe7 failed
+  only at check_screens (`stealth_anchors.gd: 7 draw (recorded 0)`); it
+  asked SM1-R3, set `waiting` and ended its turn (bc0740e1). **SM1-R3
+  answered:** data drawing (each guard's meter, icon and heard pointer from
+  `guards()`), one `screens.data_files` line in
+  `tools/ui_bake/budgets.json` on SM1's branch, now in 3D3-SM1-stealth's
+  exceptions; M78 tells SM1. GR1's session stays idle, waiting for LL1's
+  two tasks. **Verify / merge:** nothing ready. **Sessions:** DT1 started
+  on 3D3-DT1-cover (`session_01SNkKxo76FX4eQUdC7afdsB`, Opus 5.5 high) on
+  SM1's seat; three builders (LL1, GR1, DT1), the cap while the seven-day
+  bar reads `allowed_warning`. DT1's prompt names 3D3-DT1-cover.
+
+- **Cycle 245**, 1 December 2026, from about 22:39Z (session
+  `session_01SNkKxn2yBLXzqTb5PaoUkq`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 244: LL1
+  acked M76 and pushed resync 4's round 9 on 3D1-LL1-shadows (heist_dusk
+  g0 Q3 0.3055 against main 0.2958, within D24's 0.03), merged main and
+  logged its tried-and-failed rounds (cf9a0d3f); its session runs the full
+  checks, `ready_sha` null. SM1 did not stop on M77: it read D23 into
+  3D3-SM1-stealth (deb4c558, hiding places from `cover()` bit 4 only;
+  f502ffe7 status and handoff; SM1-R2 asks for review after
+  3D3-DT1-cover merges, which is its dep anyway); its session works,
+  `ready_sha` null, M77 not acked in its status file. GR1's session stays
+  idle, waiting for LL1's two tasks. **Verify / merge:** nothing ready.
+  **Sessions:** none started; three builders (LL1, GR1, SM1), the cap
+  while the seven-day bar reads `allowed_warning` (LL1's and SM1's
+  sessions show it). DT1 takes SM1's seat for 3D3-DT1-cover when SM1's
+  turn ends.
+
 - **Restart, 25 November 2026** (the overseer). The owner restarted the
   program on the 3D quality plan ("Based on the plan made by Fable, let's
   start the work. Opus 5.5 Medium for complex tasks. Sonnet 5.5 Medium for
