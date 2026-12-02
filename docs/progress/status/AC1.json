@@ -9,12 +9,12 @@
   "task_state": "claimed",
   "claimed_at": "2026-12-02T04:20:00Z",
   "lease_until": "2026-12-02T08:30:00Z",
-  "updated_at": "2026-12-02T05:01:53Z",
-  "expected_next_update_by": "2026-12-02T05:46:53Z",
+  "updated_at": "2026-12-02T05:33:00Z",
+  "expected_next_update_by": "2026-12-02T06:18:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": null,
-    "next_step": "round 1 code in (scene look, role-colour scarf, sideways spread); 6 actor tests pass; full client tests running; then render round 1, Q3/Q4, budget, score"
+    "next_step": "round 2 code in (scene look: far lifts kept, low tone, guards lifted more, dark kinds exposed lower; gear trimmed so triangles come under main's); actor tests moved to run.gd line 615 (R1), creature_tests.gd back to main's; a round-1 test bug fixed (a null shader default aborted _scene_look silently, so its ember check never ran); now TDD check of the round-2 test, then render round 2 and score"
   },
   "precheck": null,
   "gate_request": null,
@@ -77,8 +77,39 @@
       "due": "2026-12-02T10:45:00Z",
       "default": "not touched: the role colour already reaches the figure through set_night(on, side)",
       "escalate_to": "lead"
+    },
+    {
+      "id": "AC1-R5",
+      "from": "AC1",
+      "to": "lead",
+      "ask": "Budget line. The crew's role scarf (the task's accent, scoring line 6) is one mesh per crew member: heist_play draws 92 calls against main's 89 (three crew). Triangles are offset (fewer segments on the knots, the guard's sash and the lantern's brass, with no change visible at 40 px). Two ways to win back draw calls: (a) grant client/tests/creature_tests.gd lines 113-116, so the guard's sash and lantern can be one mesh (that test looks both up by node name); heist_play would then be 90 against 89; (b) accept the scarves' cost as it is (the heist's cap is 150 draw calls). Neither reaches 89 without dropping the accent or the guard's halo.",
+      "files": [
+        "client/tests/creature_tests.gd"
+      ],
+      "blocking": false,
+      "created_at": "2026-12-02T05:25:00Z",
+      "due": "2026-12-02T11:25:00Z",
+      "default": "(b): AC1 keeps the scarves as one mesh each and leaves creature_tests.gd's guard check as it is; the handoff and the compare report state the budget difference (+3 draw calls, triangles no worse), and the verifier rules on it at review",
+      "escalate_to": "lead"
     }
   ],
-  "answers": [],
-  "next_step": "Round 2: scene look reworked for value separation (far lifts kept, low tone, brighter guards); bring every Q3 within 0.03 of main and the draw calls back to main's; then round 3, the sneak clip, the outline comparison and the handoff."
+  "answers": [
+    {
+      "id": "AC1-R1",
+      "answer": "granted as client/tests/run.gd (lead cycle 255, M88); run.gd is at gdlint's 1000-line cap, so ActorTests shares line 615 with CreatureTests (one line, semicolon), and the chain in creature_tests.gd is removed"
+    },
+    {
+      "id": "AC1-R2",
+      "answer": "default stands (cycle 255)"
+    },
+    {
+      "id": "AC1-R3",
+      "answer": "default stands (cycle 255)"
+    },
+    {
+      "id": "AC1-R4",
+      "answer": "default stands (cycle 255)"
+    }
+  ],
+  "next_step": "Round 2: verify the round-2 test fails on round 1's look and passes now; render all four shots; commit round 1 and 2 pictures and scores; then round 3, the sneak clip, the outline comparison and the handoff."
 }
