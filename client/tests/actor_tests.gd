@@ -1,0 +1,130 @@
+class_name ActorTests
+extends RefCounted
+## The characters in the heist's scene (3D1-AC1-actors, phase1-tasks.md task 7):
+## a crew member wears a scarf in its role's colour, so it is told from a guard
+## by its accent; under an actor's rig a model takes the scene's paint (its
+## kind's own colour, not washed pale by the far lifts); and figures that share
+## a tile are drawn a little apart, sideways on the screen, so neither hides the
+## other's head (the mask's Q4), while the rules' positions stay as they are.
+
+const SCOUT := Color("#F2B43C")
+
+var tree: SceneTree
+var check: Callable
+
+
+func _init(t: SceneTree, c: Callable) -> void:
+	tree = t
+	check = c
+
+
+func run() -> void:
+	await _crew_kit()
+	await _scene_look()
+	_spread_helper()
+	await _spread_in_scene()
+
+
+# A model under a world-view actor's "Rig", the way world_view.gd's `_actor` holds it.
+func _actor(host: Node3D, kind: StringName, at: Vector3, guard := false) -> CreatureModel:
+	var root := Node3D.new()
+	root.position = at
+	host.add_child(root)
+	var rig := Node3D.new()
+	rig.name = "Rig"
+	root.add_child(rig)
+	var c := CreatureModel.make(kind)
+	if guard:
+		c.set_guard(true)
+	c.name = "Figure"
+	rig.add_child(c)
+	return c
+
+
+func _crew_kit() -> void:
+	var host := Node3D.new()
+	tree.root.add_child(host)
+	var side := SCOUT.lightened(0.35)
+	var crew := _actor(host, &"featherkin", Vector3(1.5, 0, 1.5))
+	crew.set_night(false, side)
+	await tree.process_frame
+	var kit := crew.get_node_or_null("crew_kit")
+	var parts: Array = kit.get_meta("parts", []) if kit != null else []
+	var coloured := kit != null and (kit.get_meta("colour", Color.BLACK) as Color).is_equal_approx(SCOUT)
+	check.call("actors: a crew member wears a scarf in its role's colour, on its own bones (the accent, line 6)",
+		coloured and not parts.is_empty() and (parts[0] as Node).get_parent() == crew.socket(&"chest"),
+		"kit %s, parts %d" % [kit != null, parts.size()])
+	crew.set_night(true, side)
+	await tree.process_frame
+	var once := crew.find_children("crew_kit", "", false, false).size() == 1
+	var guard := _actor(host, &"glassgolem", Vector3(4.5, 0, 1.5), true)
+	guard.set_night(false, side)
+	await tree.process_frame
+	var guard_bare := guard.get_node_or_null("crew_kit") == null
+	crew.set_guard(true)
+	await tree.process_frame
+	var dropped := crew.get_node_or_null("crew_kit") == null
+	check.call("actors: the scarf is made once, a guard never wears it, and turning guard takes it off",
+		once and guard_bare and dropped, "once %s, guard bare %s, dropped %s" % [once, guard_bare, dropped])
+	host.queue_free()
+	await tree.process_frame
+
+
+func _scene_look() -> void:
+	var host := Node3D.new()
+	tree.root.add_child(host)
+	var loose := CreatureModel.make(&"featherkin")
+	host.add_child(loose)
+	var crew := _actor(host, &"featherkin", Vector3(1.5, 0, 1.5))
+	var dark := _actor(host, &"emberling", Vector3(3.5, 0, 1.5))
+	await tree.process_frame
+	var m := crew.material()
+	var tint: Vector3 = m.get_shader_parameter("paint_tint")
+	var kept := is_equal_approx(float(loose.material().get_shader_parameter("tone")), 0.15) \
+		and (loose.material().get_shader_parameter("paint_tint") as Vector3).is_equal_approx(Vector3(0.94, 1.03, 1.12))
+	check.call("actors: under an actor's rig a kind keeps its paint's colour (no lift toward white, a warm gold "
+		+ "featherkin), and elsewhere its portrait look is kept", crew.in_scene and not loose.in_scene and kept
+		and float(m.get_shader_parameter("tone")) < 0.05 and tint.x > tint.z,
+		"tone %s, tint %s, kept %s" % [m.get_shader_parameter("tone"), tint, kept])
+	var floor_default := float(RenderingServer.shader_get_parameter_default(m.shader.get_rid(), &"far_floor"))
+	var ember_floor := float(dark.material().get_shader_parameter("far_floor"))
+	check.call("actors: small on screen a dark kind stays dark (a lower far floor), so its three tones hold",
+		ember_floor < floor_default - 0.15, "far_floor %.2f against %.2f" % [ember_floor, floor_default])
+	host.queue_free()
+	await tree.process_frame
+
+
+func _spread_helper() -> void:
+	var a := Vector3(3.5, 0, 10.5)
+	var out: Array = ActorBuilder.spread([a, a, Vector3(9.5, 0, 2.5)], Vector3.RIGHT)
+	var gap := ((a + out[1]) - (a + out[0])) as Vector3
+	var ok := out.size() == 3 and gap.x >= ActorBuilder.SPREAD_PUSH * 1.5 and absf(gap.z) < 0.001 \
+		and absf(gap.y) < 0.001 and (out[2] as Vector3).is_zero_approx()
+	check.call("actors: two figures on one tile are drawn apart along the screen's sideways axis; a figure "
+		+ "alone is not moved", ok, "offsets %s" % [out])
+	var diag := Vector3(1, 0, -1).normalized()
+	var o2: Array = ActorBuilder.spread([a, a + diag * 0.2], diag)
+	var capped := (o2[0] as Vector3).length() <= ActorBuilder.SPREAD_PUSH + 0.001 \
+		and (o2[1] - o2[0] as Vector3).dot(diag) > 0.0
+	var same: Array = ActorBuilder.spread([a, a + diag * 0.2], diag)
+	check.call("actors: the spread keeps their order on screen, is capped and is the same every run",
+		capped and same == o2, "offsets %s" % [o2])
+
+
+func _spread_in_scene() -> void:
+	var host := Node3D.new()
+	tree.root.add_child(host)
+	var at := Vector3(3.5, 0, 10.5)
+	var crew := _actor(host, &"emberling", at)
+	var guard := _actor(host, &"glassgolem", at, true)
+	var alone := _actor(host, &"tidewalker", Vector3(9.5, 0, 2.5))
+	await tree.process_frame
+	await tree.process_frame
+	var apart := crew.global_position.distance_to(guard.global_position)
+	var roots_kept := (crew.get_parent().get_parent() as Node3D).position.is_equal_approx(at) \
+		and (guard.get_parent().get_parent() as Node3D).position.is_equal_approx(at)
+	check.call("actors: in the scene, a crew member and a guard on one tile stand apart on screen while the rules' "
+		+ "places are kept; a figure alone stays on its place", apart >= ActorBuilder.SPREAD_PUSH * 1.5
+		and roots_kept and alone.position.is_zero_approx(), "apart %.2f, alone %s" % [apart, alone.position])
+	host.queue_free()
+	await tree.process_frame

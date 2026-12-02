@@ -66,6 +66,8 @@ func run() -> void:
 	check.call("characters: every kind has the standard sockets (head, hands, feet), so a Stray's bundle or a guard's "
 		+ "lantern fits any kind (21.6)", no_sockets.is_empty(), "missing: %s" % [no_sockets])
 	await _model()
+	# The characters in the heist's scene (3D1-AC1-actors), chained here: run.gd is at its line cap.
+	await ActorTests.new(tree, check).run()
 
 
 func _model() -> void:

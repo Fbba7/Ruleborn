@@ -174,6 +174,63 @@ static func guard_kit(c: CreatureModel) -> Node3D:
 	return holder
 
 
+## The crew's mark (the heist's accent, scoring line 6): a scarf in the role's
+## colour round the neck, its ends hanging at the front, edged in ink so the
+## colour holds against grass and stone at the heist's 40 px. The paint takes
+## no lift toward white, so it stays saturated small on screen. A guard wears
+## the sash instead; the two never meet on one figure.
+static func crew_kit(c: CreatureModel, colour: Color) -> Node3D:
+	var holder := Node3D.new()
+	holder.name = "crew_kit"
+	holder.set_meta("colour", colour)
+	var s := _scale(c)
+	var chest := _anchor(c, &"chest")
+	var rad := float(c.info.get("chest_radius", c.height() * 0.22 / s)) * 1.12
+	var st := _tool()
+	var w := maxf(rad * 0.42, 0.07 * c.height() / s)
+	var deep := colour.darkened(0.3)
+	var n := 24
+	for i in n:
+		var a0 := TAU * float(i) / float(n)
+		var a1 := TAU * float(i + 1) / float(n)
+		for band: Array in [[-0.5, 0.5, colour, 0.15], [-0.62, -0.5, deep, 0.0], [0.5, 0.62, INK, 0.0]]:
+			var p00 := Vector3(cos(a0) * rad, float(band[0]) * w, sin(a0) * rad)
+			var p01 := Vector3(cos(a0) * rad * 0.96, float(band[1]) * w, sin(a0) * rad * 0.96)
+			var p10 := Vector3(cos(a1) * rad, float(band[0]) * w, sin(a1) * rad)
+			var p11 := Vector3(cos(a1) * rad * 0.96, float(band[1]) * w, sin(a1) * rad * 0.96)
+			var n0 := Vector3(cos(a0), 0.15, sin(a0)).normalized()
+			var n1 := Vector3(cos(a1), 0.15, sin(a1)).normalized()
+			_quad(st, [p00, p10, p11, p01], [n0, n1, n1, n0], band[2] as Color, float(band[3]), 0.0)
+	# The two ends, hanging at the front (−Z on this node, the model faces −Z
+	# after its turn; the chest socket follows the bone, so +Z is the front
+	# in the export's frame): broad, slightly apart, each with an ink hem.
+	for side: float in [-1.0, 1.0]:
+		var top := Vector3(side * rad * 0.28, -w * 0.3, rad * 0.98)
+		var length := rad * 1.15
+		var half := w * 0.42
+		var out := Vector3(0.0, 0.0, 1.0)
+		var tip := top + Vector3(side * rad * 0.12, -length, rad * 0.12)
+		var hem := top.lerp(tip, 0.84)
+		var x := Vector3(half, 0.0, 0.0)
+		_quad(st, [top - x, top + x, hem + x, hem - x], [out, out, out, out], colour, 0.15, 0.0)
+		_quad(st, [hem - x, hem + x, tip + x, tip - x], [out, out, out, out], INK, 0.0, 0.0)
+		# The back face, so the end is not see-through from behind.
+		var back := -out
+		_quad(st, [top + x, top - x, tip - x, tip + x], [back, back, back, back], deep, 0.0, 0.0)
+	# A knot where the ends leave the band.
+	_ball(st, Vector3(0.0, -w * 0.1, rad * 1.02), w * 0.38, deep, 0.1, 0.0)
+	var scarf := _instance(st, "scarf")
+	scarf.position.y = rad * 0.55
+	var m := scarf.material_override as ShaderMaterial
+	m.set_shader_parameter("tone", 0.0)
+	m.set_shader_parameter("far_value", 0.0)
+	m.set_shader_parameter("far_floor", 0.2)
+	chest.add_child(scarf)
+	holder.set_meta("parts", [scarf])
+	c.add_child(holder)
+	return holder
+
+
 # Where a socket stands at rest, in the chest socket's frame (export units).
 static func _rest_from_chest(c: CreatureModel, socket_name: StringName) -> Vector3:
 	var sk := c.skeleton()

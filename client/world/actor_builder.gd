@@ -27,6 +27,11 @@ const PUPIL := Color("#1B1430")
 ## Where an arm hangs from, and a foot stands, on a figure of height 1.
 const SHOULDER := Vector3(0.275, 0.43, 0.0)
 const HIP := Vector3(0.121, 0.0, -0.02)
+## Figures closer than `SPREAD_NEAR` metres (two on one tile: a guard on a
+## crew member's square) are drawn apart sideways on the screen, each by up to
+## `SPREAD_PUSH` metres, so neither hides the other's head at the heist's size.
+const SPREAD_NEAR := 0.7
+const SPREAD_PUSH := 0.3
 
 static var _cache := {}
 
@@ -176,3 +181,34 @@ static func sack() -> ArrayMesh:
 	var m := g.mesh()
 	_cache["sack"] = m
 	return m
+
+
+## How far to draw each figure aside so that figures standing together do not
+## cover each other (the rules' places are unchanged; only the drawing moves):
+## one offset per point of `at`, along `right` (the screen's sideways axis on
+## the ground) and nothing else. Each pair closer than `near` is pushed apart,
+## the more the closer, the one already further along `right` going that way
+## (the earlier in `at` going left when they coincide), and no offset is longer
+## than `push`. The same points give the same offsets.
+static func spread(at: Array, right: Vector3, near := SPREAD_NEAR, push := SPREAD_PUSH) -> Array:
+	var axis := Vector3(right.x, 0.0, right.z)
+	axis = axis.normalized() if axis.length() > 0.0001 else Vector3.RIGHT
+	var amount: Array[float] = []
+	amount.resize(at.size())
+	amount.fill(0.0)
+	for i in at.size():
+		for j in range(i + 1, at.size()):
+			var gap := (at[j] as Vector3) - (at[i] as Vector3)
+			gap.y = 0.0
+			var d := gap.length()
+			if d >= near:
+				continue
+			var along := gap.dot(axis)
+			var way := 1.0 if along > -0.01 else -1.0
+			var shove := push * (1.0 - d / near)
+			amount[i] -= shove * way
+			amount[j] += shove * way
+	var out: Array = []
+	for a in amount:
+		out.append(axis * clampf(a, -push, push))
+	return out

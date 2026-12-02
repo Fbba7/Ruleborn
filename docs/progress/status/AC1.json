@@ -1,83 +1,83 @@
 {
-  "agent": "AC1",
-  "role": "actors track: characters in the scene (L5) and the sneak clip for the slice's cast (L6)",
-  "branch": "claude/3d-actors",
-  "model": "Opus 5.5",
-  "effort": "high",
-  "agent_state": "active",
-  "task_id": "3D1-AC1-actors",
-  "task_state": "claimed",
-  "claimed_at": "2026-12-02T04:20:00Z",
-  "lease_until": "2026-12-02T08:30:00Z",
-  "updated_at": "2026-12-02T04:45:00Z",
-  "expected_next_update_by": "2026-12-02T05:30:00Z",
-  "long_run": null,
-  "progress_marker": {
-    "last_green_sha": null,
-    "next_step": "round 1: crew in-scene look (paint saturation and value per kind through CreatureModel uniforms), a role-colour crew_kit scarf so crew are told from guards, and a visual-only spread for figures that share a tile (c1 Breaker and guard g1 both at (3.5,10.5): c1's head is 8% visible, Q4)"
+ "agent": "AC1",
+ "role": "actors track: characters in the scene (L5) and the sneak clip for the slice's cast (L6)",
+ "branch": "claude/3d-actors",
+ "model": "Opus 5.5",
+ "effort": "high",
+ "agent_state": "active",
+ "task_id": "3D1-AC1-actors",
+ "task_state": "claimed",
+ "claimed_at": "2026-12-02T04:20:00Z",
+ "lease_until": "2026-12-02T08:30:00Z",
+ "updated_at": "2026-12-02T04:55:00Z",
+ "expected_next_update_by": "2026-12-02T05:40:00Z",
+ "long_run": null,
+ "progress_marker": {
+  "last_green_sha": null,
+  "next_step": "round 1 code in (scene look, role-colour scarf, sideways spread); 6 actor tests pass; full client tests running; then render round 1, Q3/Q4, budget, score"
+ },
+ "precheck": null,
+ "gate_request": null,
+ "ready_sha": null,
+ "stop_at": "2026-12-08T21:00:00Z",
+ "acks": [],
+ "requests": [
+  {
+   "id": "AC1-R1",
+   "from": "AC1",
+   "to": "lead",
+   "ask": "Register the actor tests. client/tests/run.gd is at gdlint's 1000-line cap, so instead of a line there, one line at the end of CreatureTests.run() in client/tests/creature_tests.gd chains them: `await ActorTests.new(tree, check).run()` (the pattern stealth_tests.gd uses for ScreenClearTests). Please grant client/tests/creature_tests.gd as an exception on 3D1-AC1-actors (the new file client/tests/actor_tests.gd is mine).",
+   "files": [
+    "client/tests/creature_tests.gd"
+   ],
+   "blocking": true,
+   "created_at": "2026-12-02T04:45:00Z",
+   "due": "2026-12-02T10:45:00Z",
+   "default": "AC1 adds that one line (and its comment) to creature_tests.gd under an exception, and the lead resolves it at merge; run.gd is untouched",
+   "escalate_to": "lead"
   },
-  "precheck": null,
-  "gate_request": null,
-  "ready_sha": null,
-  "stop_at": "2026-12-08T21:00:00Z",
-  "acks": [],
-  "requests": [
-    {
-      "id": "AC1-R1",
-      "from": "AC1",
-      "to": "lead",
-      "ask": "Register the actor tests: one line `await ActorTests.new(self, check).run()` after CreatureTests in client/tests/run.gd (new file client/tests/actor_tests.gd is mine). Please grant run.gd as an exception on 3D1-AC1-actors.",
-      "files": [
-        "client/tests/run.gd"
-      ],
-      "blocking": true,
-      "created_at": "2026-12-02T04:45:00Z",
-      "due": "2026-12-02T10:45:00Z",
-      "default": "AC1 adds that one line under an exception, as 3D1-LL1-shadows did, and the lead resolves it at merge",
-      "escalate_to": "lead"
-    },
-    {
-      "id": "AC1-R2",
-      "from": "AC1",
-      "to": "lead",
-      "ask": "client/world/creature_look.gdshaderinc is in both my files and 3D1-LL1-light's (creature*.gdshader*). I plan no edit to it; if a round needs one, I would only add uniforms whose defaults leave every picture unchanged.",
-      "files": [
-        "client/world/creature_look.gdshaderinc"
-      ],
-      "blocking": false,
-      "created_at": "2026-12-02T04:45:00Z",
-      "due": "2026-12-02T10:45:00Z",
-      "default": "AC1 does not edit it; any change it needs is per-model uniforms in creature_model.gd; if one is unavoidable, only neutral-default uniforms, merged with LL1-light's changes when main comes in",
-      "escalate_to": "lead"
-    },
-    {
-      "id": "AC1-R3",
-      "from": "AC1",
-      "to": "lead",
-      "ask": "Q4: figures that share a tile (heist_play: Breaker c1 and guard g1 at (3.5,10.5)) must be drawn apart without moving the rule position. Cleanest is a visual offset where world_view.gd places actors (lines ~700-730). May I have world_view.gd's actor-placement lines as an exception, or should it stay inside CreatureModel?",
-      "files": [
-        "client/world/world_view.gd"
-      ],
-      "blocking": false,
-      "created_at": "2026-12-02T04:45:00Z",
-      "due": "2026-12-02T10:45:00Z",
-      "default": "self-contained: CreatureModel offsets its own model and blob sideways along the camera (pure helper in actor_builder.gd, tested); world_view.gd untouched",
-      "escalate_to": "lead"
-    },
-    {
-      "id": "AC1-R4",
-      "from": "AC1",
-      "to": "lead",
-      "ask": "If crew vs guard reading needs the role passed to the figure beyond set_night's side colour, client/world/cast.gd (28 lines) would carry it.",
-      "files": [
-        "client/world/cast.gd"
-      ],
-      "blocking": false,
-      "created_at": "2026-12-02T04:45:00Z",
-      "due": "2026-12-02T10:45:00Z",
-      "default": "not touched: the role colour already reaches the figure through set_night(on, side)",
-      "escalate_to": "lead"
-    }
-  ],
-  "answers": []
+  {
+   "id": "AC1-R2",
+   "from": "AC1",
+   "to": "lead",
+   "ask": "client/world/creature_look.gdshaderinc is in both my files and 3D1-LL1-light's (creature*.gdshader*). I plan no edit to it; if a round needs one, I would only add uniforms whose defaults leave every picture unchanged.",
+   "files": [
+    "client/world/creature_look.gdshaderinc"
+   ],
+   "blocking": false,
+   "created_at": "2026-12-02T04:45:00Z",
+   "due": "2026-12-02T10:45:00Z",
+   "default": "AC1 does not edit it; any change it needs is per-model uniforms in creature_model.gd; if one is unavoidable, only neutral-default uniforms, merged with LL1-light's changes when main comes in",
+   "escalate_to": "lead"
+  },
+  {
+   "id": "AC1-R3",
+   "from": "AC1",
+   "to": "lead",
+   "ask": "Q4: figures that share a tile (heist_play: Breaker c1 and guard g1 at (3.5,10.5)) must be drawn apart without moving the rule position. Cleanest is a visual offset where world_view.gd places actors (lines ~700-730). May I have world_view.gd's actor-placement lines as an exception, or should it stay inside CreatureModel?",
+   "files": [
+    "client/world/world_view.gd"
+   ],
+   "blocking": false,
+   "created_at": "2026-12-02T04:45:00Z",
+   "due": "2026-12-02T10:45:00Z",
+   "default": "self-contained: CreatureModel offsets its own model and blob sideways along the camera (pure helper in actor_builder.gd, tested); world_view.gd untouched",
+   "escalate_to": "lead"
+  },
+  {
+   "id": "AC1-R4",
+   "from": "AC1",
+   "to": "lead",
+   "ask": "If crew vs guard reading needs the role passed to the figure beyond set_night's side colour, client/world/cast.gd (28 lines) would carry it.",
+   "files": [
+    "client/world/cast.gd"
+   ],
+   "blocking": false,
+   "created_at": "2026-12-02T04:45:00Z",
+   "due": "2026-12-02T10:45:00Z",
+   "default": "not touched: the role colour already reaches the figure through set_night(on, side)",
+   "escalate_to": "lead"
+  }
+ ],
+ "answers": []
 }

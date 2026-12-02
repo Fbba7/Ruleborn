@@ -78,12 +78,28 @@ const NIGHT_RIM_COLOUR := Color("#FFD89A")
 const FAR_RIM := Color(1.0, 0.96, 0.86)
 ## The heights the ruleborn band (0.5–1.4 m) is drawn at in a heist.
 const READABLE := Vector2(0.95, 1.4)
+## In the heist's scene (under an actor's "Rig"), the body's paint as the kind
+## paints it: no lift toward white, a low floor small on screen, so a gold
+## kind reads gold and a dark kind dark against the ground (scoring lines 1
+## and 6). Then per kind, over that. LOOK stays the portrait's look.
+const SCENE := {"tone": 0.0, "far_value": 0.04, "far_floor": 0.22, "exposure": 0.9}
+const SCENE_KIND := {
+	"featherkin": {"paint_tint": Vector3(1.04, 0.98, 0.84)},
+	"tidewalker": {"paint_tint": Vector3(0.8, 0.7, 0.62)},
+	"emberling": {"far_floor": 0.15, "far_value": 0.0},
+	"glassgolem": {"far_value": 0.06},
+}
+## The crew's day rim in the scene: their role colour, a little stronger.
+const SCENE_RIM := 0.55
 
 static var _manifest: Dictionary = {}
 static var _shader: Shader = load("res://world/creature.gdshader")
 static var _glass_shader: Shader = load("res://world/creature_glass.gdshader")
 static var _outline_shader: Shader = load("res://world/creature_outline.gdshader")
 static var _fur_shader: Shader = load("res://world/creature_fur.gdshader")
+# The figures in the scene, for drawing apart those that share a tile.
+static var _staged: Array[CreatureModel] = []
+static var _spread_frame := -1
 
 ## The kind (a key of the manifest), its manifest entry, and its state.
 var kind: StringName = &""
@@ -93,6 +109,8 @@ var guard := false
 var night := false
 var clip: StringName = &""
 var expression: StringName = &""
+## Whether the body wears the scene's look (`SCENE`): under an actor's rig.
+var in_scene := false
 
 var _model: Node3D
 var _skeleton: Skeleton3D
@@ -237,6 +255,7 @@ func set_guard(on: bool) -> void:
 	guard = on
 	_drop_gear(&"guard")
 	if on:
+		_drop_gear(&"crew")
 		_gear[&"guard"] = CreatureGear.guard_kit(self)
 	# A guard's rim is the sash's warm red, so at the heist's size a guard
 	# is told from the crew by its edge as well as its kit.
@@ -256,9 +275,37 @@ func set_guard(on: bool) -> void:
 func set_night(on: bool, side := Color(0, 0, 0, 0)) -> void:
 	night = on
 	_side = side
-	_material.set_shader_parameter("rim_strength", NIGHT_RIM if on else DAY_RIM)
+	_material.set_shader_parameter("rim_strength", NIGHT_RIM if on else _day_rim())
 	_body_param("lift", minf(1.0, _lift * (1.7 if on else 1.0)) * (0.25 if form == &"hush" else 1.0))
 	_material.set_shader_parameter("rim_colour", _rim())
+	# The crew's scarf in its role's colour (the side given is the role's,
+	# lightened for the rim; the scarf takes the role's own).
+	if guard or side.a <= 0.0:
+		_drop_gear(&"crew")
+	else:
+		var role := _unlighten(side)
+		var kit: Node = _gear.get(&"crew", null)
+		if kit == null or not (kit.get_meta("colour") as Color).is_equal_approx(role):
+			_drop_gear(&"crew")
+			_gear[&"crew"] = CreatureGear.crew_kit(self, role)
+
+
+## The scene's look on or off (on by itself under an actor's "Rig"): the
+## kind's paint unwashed, for the heist's play camera; off, the portrait's.
+func set_scene(on: bool) -> void:
+	in_scene = on
+	var look: Dictionary = LOOK.get(String(kind), {})
+	var scene := SCENE.duplicate()
+	scene.merge(SCENE_KIND.get(String(kind), {}), true)
+	for u: String in scene:
+		if on:
+			_body_param(StringName(u), scene[u])
+		elif look.has(u):
+			_body_param(StringName(u), look[u])
+		else:
+			_body_param(StringName(u), RenderingServer.shader_get_parameter_default(_shader.get_rid(), StringName(u)))
+	if not night:
+		_material.set_shader_parameter("rim_strength", _day_rim())
 
 
 ## A socket by name (a node that follows its bone): the design's glow points
@@ -482,6 +529,44 @@ func _ink() -> void:
 	_outline.set_shader_parameter("width_px", OUTLINE_PX * (0.7 if form == &"hush" else 1.0))
 
 
+# The day rim's strength: the crew's role colour a little stronger in the scene.
+func _day_rim() -> float:
+	return SCENE_RIM if in_scene and not guard else DAY_RIM
+
+
+# The role's colour from the rim's (world_view lightens it by 0.35 for the rim).
+static func _unlighten(side: Color) -> Color:
+	var k := 0.35
+	return Color(clampf((side.r - k) / (1.0 - k), 0.0, 1.0), clampf((side.g - k) / (1.0 - k), 0.0, 1.0),
+		clampf((side.b - k) / (1.0 - k), 0.0, 1.0))
+
+
+# Once a frame, the first figure on stage draws apart those that share a tile:
+# each by its own offset along the screen's sideways axis, its rig (the rules'
+# place) untouched.
+static func _spread() -> void:
+	var frame := Engine.get_process_frames()
+	if frame == _spread_frame:
+		return
+	_spread_frame = frame
+	var live: Array[CreatureModel] = []
+	var at: Array = []
+	for c: CreatureModel in _staged:
+		if is_instance_valid(c) and c.is_inside_tree() and c.get_parent() is Node3D:
+			live.append(c)
+			at.append((c.get_parent() as Node3D).global_position)
+	if live.is_empty():
+		return
+	var right := Vector3.RIGHT
+	var cam := live[0].get_viewport().get_camera_3d()
+	if cam != null:
+		right = cam.global_basis.x
+	var out := ActorBuilder.spread(at, right)
+	for i in live.size():
+		var rig := live[i].get_parent() as Node3D
+		live[i].position = rig.global_basis.inverse() * (out[i] as Vector3)
+
+
 # The rim's colour: the kind's, the guard's red, warmed toward lamplight by night.
 func _rim() -> Color:
 	var c := GUARD_RIM if guard else (_side if _side.a > 0.0 else Color(str(info.get("rim", "#9FD4FF"))))
@@ -516,7 +601,22 @@ func _ghost(strength: float) -> void:
 	_player.speed_scale = 1.0
 
 
+func _enter_tree() -> void:
+	var rig := get_parent()
+	if rig != null and rig.name == &"Rig" and rig is Node3D:
+		if not _staged.has(self):
+			_staged.append(self)
+		if not in_scene:
+			set_scene(true)
+
+
+func _exit_tree() -> void:
+	_staged.erase(self)
+
+
 func _process(delta: float) -> void:
+	if _staged.has(self):
+		_spread()
 	if _echoes.is_empty():
 		return
 	# Remember where the body has been; each ghost stands where it stood a
