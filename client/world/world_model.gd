@@ -31,6 +31,7 @@ const VAULT_HEIGHT := 1.6
 const KINDS := {
 	"hearth": {"height": 1.9, "radius": 1.0},
 	"star_well": {"height": 3.7, "radius": 1.0},
+	"garden": {"height": 1.46, "radius": 1.0},
 }
 ## The kit's looks a sculpted kind stands for: the first (levels 1 to 3, the
 ## thatch); the later looks are other buildings and stay the kit's.

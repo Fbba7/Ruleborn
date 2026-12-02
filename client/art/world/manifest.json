@@ -2,6 +2,36 @@
   "generator": "tools/art/world/export_world.mjs",
   "realm": "heart (tinted in the game)",
   "buildings": {
+    "garden": {
+      "levels": {
+        "full": {
+          "size": 512,
+          "tris": {
+            "body": 1770
+          },
+          "files": [
+            "garden.glb",
+            "garden_mask.png",
+            "garden_paint.jpg"
+          ],
+          "bytes": 259383
+        },
+        "mid": {
+          "size": 256,
+          "tris": {
+            "body": 680
+          },
+          "files": [
+            "garden_mid.glb",
+            "garden_mid_mask.png",
+            "garden_mid_paint.jpg"
+          ],
+          "bytes": 92754
+        }
+      },
+      "source": "tools/art/world/garden.mjs",
+      "source_sha1": "3764f646c4a17c5cbf6cb3deaa32d640b6a75c12"
+    },
     "hearth": {
       "levels": {
         "full": {
