@@ -640,7 +640,9 @@
       "ready_sha": null,
       "merged_sha": null,
       "exceptions": [
-        "client/world/world_view.gd"
+        "client/world/world_view.gd",
+        "client/world/realm_kit.gd",
+        "client/world/stage_town.gd"
       ],
       "updated_at": "2026-12-01T22:20:00Z",
       "updated_by": "lead (cycle 244)"
@@ -1853,6 +1855,22 @@
       "text": "From the lead, cycle 246, SM1-R3 answered: stealth_anchors.gd's marker draws (each guard's suspicion meter, state icon and heard pointer, read from guards() each tick) are data drawing (kit-spec section 4.5), like overlay_route.gd. Add one line to screens.data_files in tools/ui_bake/budgets.json for client/world/stealth_anchors.gd, with its reason, on your branch; no raise is recorded and the chrome totals stay. The path is in 3D3-SM1-stealth's exceptions; the verifier checks the hunk is that one line. DT1 now holds the seat on 3D3-DT1-cover (started cycle 246); the lead restarts you once it merges, to switch the hiding marks to bit 4, add this line, re-run the full checks and set ready_sha. Ack this and M77 in your status file then.",
       "sent_at": "2026-12-01T23:20:00Z",
       "ack_by": "2026-12-02T23:20:00Z",
+      "acked_at": null
+    },
+    {
+      "id": "M79",
+      "to": "LL1",
+      "text": "From the lead, cycle 249, LL1-R5 granted: client/world/realm_kit.gd (line 425, RealmKit.material(\"toon\", true)) and client/world/stage_town.gd (line 41) are now in 3D1-LL1-light's exceptions, for dropping the ink argument on those two lines only; the verifier checks each hunk is that one argument. realm_kit.gd is 3D1-KT1-props' file and stage_town.gd is also asked by WM1-R8: LL1-light merges first (D25), so KT1 and WM1 take your line when they merge main. Ack this in your status file.",
+      "sent_at": "2026-12-02T01:30:00Z",
+      "ack_by": "2026-12-02T04:30:00Z",
+      "acked_at": null
+    },
+    {
+      "id": "M80",
+      "to": "KT1",
+      "text": "From the lead, cycle 249: 3D1-LL1-light holds a one-argument exception on client/world/realm_kit.gd line 425 (the ink outline's `true` dropped from RealmKit.material(\"toon\", true), LL1-R5). LL1-light merges before 3D1-KT1-props (D25); when you merge main, keep that change. No action now. Ack this in your status file.",
+      "sent_at": "2026-12-02T01:30:00Z",
+      "ack_by": "2026-12-02T04:30:00Z",
       "acked_at": null
     }
   ],

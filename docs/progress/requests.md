@@ -3601,6 +3601,16 @@ day.
   `allowed_warning`), so AD is not started; with no answer by 19:00Z the
   default applies, and AD re-checks the stills on the merge.
 
+## Done in cycle 249 (2 December 2026, by the lead)
+
+- **LL1-R5** (from LL1's status file, 2 December 2026 01:20Z): drop the
+  ink argument of `RealmKit.material("toon", true)` at
+  `client/world/realm_kit.gd:425` and `client/world/stage_town.gd:41`
+  for 3D1-LL1-light. **Granted**: both paths added to the task's
+  exceptions, one argument each; M79 tells LL1, M80 tells KT1 (whose
+  file realm_kit.gd is; LL1-light merges first by D25). stage_town.gd is
+  also asked by WM1-R8, which merges after LL1-light.
+
 ## Done in cycle 248 (2 December 2026, by the lead)
 
 - **OV-R8** (from the overseer, 2 December 2026 about 00:10Z; due at your
