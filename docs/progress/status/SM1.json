@@ -2,34 +2,31 @@
   "agent": "SM1",
   "role": "stealth markers",
   "branch": "claude/3d-stealth-markers",
-  "model": "Opus 5.5, effort medium",
-  "agent_state": "waiting",
+  "model": "Opus 5.5, effort high (send-back, order 7)",
+  "agent_state": "active",
   "task_id": "3D3-SM1-orders",
-  "task_state": "ready",
-  "claimed_at": "2026-12-02T04:25:00Z",
-  "lease_until": "2026-12-02T08:55:00Z",
-  "updated_at": "2026-12-02T07:01:26Z",
-  "expected_next_update_by": "2026-12-02T07:18:41Z",
+  "task_state": "working",
+  "claimed_at": "2026-12-02T07:28:11Z",
+  "lease_until": "2026-12-02T10:28:11Z",
+  "updated_at": "2026-12-02T07:28:11Z",
+  "expected_next_update_by": "2026-12-02T08:13:11Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "1c64928f",
-    "next_step": "Full checks PASS on 1c64928f, recorded. Waiting for the verifier and merge."
+    "next_step": "M100: foresee() only on a change of member or tile; failing check first."
   },
-  "precheck": {
-    "sha": "1c64928f08f9c560369f8e904772ff2b12931857",
-    "state": "PASS",
-    "exit": 0,
-    "finished_at": "2026-12-02T07:00:59Z",
-    "summary": "All checks passed."
-  },
+  "precheck": null,
   "gate_request": null,
-  "ready_sha": "1c64928f08f9c560369f8e904772ff2b12931857",
+  "ready_sha": null,
   "stop_at": "2026-12-08T21:00:00Z",
   "acks": [
     "M77",
     "M78",
     "M84",
-    "OV-R10"
+    "OV-R10",
+    "M90",
+    "M96",
+    "M100"
   ],
   "requests": [
     {
@@ -78,5 +75,5 @@
     "client/tests/stealth*_tests.gd (3D3-SM1-orders new: stealth_orders_tests.gd, stealth_orders_shots_tests.gd)",
     "docs/art/3d-quality/audit/3D3-SM1-orders/**"
   ],
-  "next_step": "Q8 ready at 1c64928f (later commits are docs only: SM1.md, status). Waiting for the lead's verifier; SM1-R5 with the overseer, SM1-R6 has a default."
+  "next_step": "M100 send-back: fix the Cost line (no dry run per tick), cheap points, full checks, ready_sha."
 }
