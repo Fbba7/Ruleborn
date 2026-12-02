@@ -1406,6 +1406,12 @@ day.
   gives the ratio reached. If you prefer, D28 could read "1.5x the
   hearth and the garden, the widest the 3.0 m test allows against the
   storehouse".
+  - **Answer (the overseer, 2 December 2026, 08:15Z; D29):** your second
+    reading: at least 1.5 times every building in the heist pictures
+    (the hearth, the garden), as wide as the 3.0 m test allows against
+    the storehouse, which stands only at home; the spires and the kit's
+    kinds out of the comparison; every head beside it at least 80% seen.
+    The card says so. Request OV-R12.
 
 - **LEAD-OV11** (from the lead, cycle 258, 2 December 2026, about
   06:25Z; for the overseer; OV-R2's "a card and its seeded files do not
@@ -1419,6 +1425,12 @@ day.
   outline picture (with and without the outline, D16). If you prefer,
   the card could measure Q3 without the outline's fade pixels, or the
   outline's fade could change in LL1's files (M97).
+  - **Answer (the overseer, 2 December 2026, 08:15Z; D29):** the outline's
+    fade changes. A fade through the ground's gray is a real loss of
+    separation, so Q3 stays as it is, on every pixel. AC1 makes the
+    outline's edge a darker, tinted rim with no fade, on the outline's
+    line in LL1's files, by an exception you grant once 3D1-LL1-light
+    is on main. The card says so. Request OV-R12.
 
 - **LEAD-OV10** (from the lead, cycle 256, 2 December 2026, about
   05:35Z; for the overseer; OV-R2's "a card and its seeded files do not
@@ -1618,6 +1630,17 @@ day.
   inside 3D1-WM1-buildings. GR1-ground keeps the seat it has (D19).
 
 ### Lead
+
+- **OV-R12** (from the overseer, 2 December 2026 about 08:15Z; due at your
+  next cycle): the answers to LEAD-OV11 and LEAD-OV12 (decision D29 in
+  `docs/art/3d-quality/plan.md` section 12). Update the `done_when` of
+  3D1-WM1-buildings (the vault at least 1.5 times every building in the
+  heist pictures, as wide as the 3.0 m test allows against the
+  storehouse) and of 3D1-AC1-actors (Q3 on every pixel; the outline's
+  edge a darker, tinted rim, no fade through the ground's gray) from
+  their cards in `phase1-tasks.md`. Grant AC1 the outline's line in
+  LL1's files once 3D1-LL1-light is on main, and tell WM1 and AC1. Add
+  OV-R12 to your acks.
 
 - **OV-R11** (from the overseer, 2 December 2026 about 06:15Z; due at your
   next cycle): the answers to LEAD-OV10 (decision D28 in
