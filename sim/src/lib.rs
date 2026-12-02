@@ -2282,27 +2282,18 @@ impl World {
         let (d, in_cone, from, to, zone) = self.sight_zone(gi, seen_at)?;
         // A lantern post: "Lights 3 tiles: nothing hides inside the light".
         let lit = self.lantern_lit(to);
-        // "Standing still in tall grass makes you invisible until a
-        // guard walks into the tile."
-        if raider.still() && from != to && !lit
-            && self.grid.feature(to) == Some(Feature::TallGrass)
-        {
+        // Tall grass and a bush hide a still crew member: `hides_still`, the
+        // check `cover_tiles` draws as bit 4. A still crew member stands on
+        // its own tile (Mirage moves only the walking), so it counts itself.
+        if raider.still() && self.hides_still(to, from == to) {
             return None;
         }
-        match self.grid.feature(to) {
-            // A thicket, a shade canopy, a hot spring's steam: "hides anyone
-            // inside beyond N tiles".
-            Some(f) if !lit && f.hides_beyond().is_some_and(|n| d > Fx::from_int(n)) => {
+        // A thicket, a shade canopy, a hot spring's steam: "hides anyone
+        // inside beyond N tiles".
+        if let Some(f) = self.grid.feature(to) {
+            if !lit && f.hides_beyond().is_some_and(|n| d > Fx::from_int(n)) {
                 return None;
             }
-            // A bush "hides one still character completely".
-            Some(Feature::Bush) if !lit && raider.still()
-                && self.raiders.iter().filter(|o| o.active()
-                    && self.grid.tile_at(o.at.x, o.at.y) == Some(to)).count() == 1 =>
-            {
-                return None;
-            }
-            _ => {}
         }
         let zone = match zone {
             1 => FILL_NEAR,
@@ -2404,8 +2395,9 @@ impl World {
     /// One byte a tile, this tick: bit 0 unlit ground no lantern lights,
     /// bit 1 inside a lantern post's or a vent's light, bit 2 tall grass or a
     /// bush, bit 3 a feature that hides anyone inside beyond some tiles (a
-    /// thicket, a shade canopy, a hot spring's steam). The light and hides
-    /// `noticed` reads. Data-spec section 5.
+    /// thicket, a shade canopy, a hot spring's steam), bit 4 a still crew
+    /// member standing there now is hidden (`hides_still(tile, false)`). The
+    /// light and hides `noticed` reads. Data-spec section 5.
     pub fn cover_tiles(&self) -> Vec<u8> {
         (0..self.grid.len()).map(|i| {
             let tile = i as grid::TileIndex;
@@ -2415,7 +2407,30 @@ impl World {
                 | (lit as u8) << 1
                 | (matches!(f, Some(Feature::TallGrass | Feature::Bush)) as u8) << 2
                 | (f.is_some_and(|f| f.hides_beyond().is_some()) as u8) << 3
+                | (self.hides_still(tile, false) as u8) << 4
         }).collect()
+    }
+
+    /// Whether `tile`'s own feature hides a still crew member standing on it
+    /// this tick: the cover check `noticed` makes, moved here so `cover_tiles`
+    /// draws the same rule (data-spec.md, section 5, bit 4). "Standing still
+    /// in tall grass makes you invisible until a guard walks into the tile",
+    /// so grass hides unless `guard_here`; a bush "hides one still character
+    /// completely", so it hides while no more than one active crew member
+    /// stands in it (the one hiding, or nobody yet: whoever steps in is
+    /// alone); and "nothing hides inside the light" of a lantern post. The
+    /// features that hide only beyond some tiles stay in `noticed`: they
+    /// depend on the guard's distance.
+    pub fn hides_still(&self, tile: grid::TileIndex, guard_here: bool) -> bool {
+        if self.lantern_lit(tile) {
+            return false;
+        }
+        match self.grid.feature(tile) {
+            Some(Feature::TallGrass) => !guard_here,
+            Some(Feature::Bush) => self.raiders.iter().filter(|o| o.active()
+                && self.grid.tile_at(o.at.x, o.at.y) == Some(tile)).count() <= 1,
+            _ => false,
+        }
     }
 
     /// Whether a guard sees a body. §12.8 (v3.3): "a body is seen exactly as

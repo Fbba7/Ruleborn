@@ -53,6 +53,13 @@ uniform float night_gain = 1.7;
 // vertical surface, in the lower steps. The steps keep §21.3's values; on a
 // character they start earlier, so faces and fronts read in the light.
 uniform float ramp_bias : hint_range(0.0, 0.5) = 0.22;
+// The world's sun stands round to the camera's left (WorldLook.set_hour), so
+// a character's camera-facing side would turn half into shade. Under a
+// directional light on the camera's side the ramp is taken partway toward the
+// view's facing, never below the sun's own: the front stays lit, the side
+// away from the sun keeps its shade. A light from behind the subject (the
+// studios' rim) gets none, so it only edges the outline (3D1-LL1-shadows).
+uniform float front_fill : hint_range(0.0, 1.0) = 0.6;
 // The design's vcGlow: the body's warm paint glows (embers, lanterns).
 uniform float glow_vc = 0.0;
 // The paint glows where its red runs this far over its blue: an ember's
@@ -397,21 +404,40 @@ void light() {
 		sun *= clamp(pow(day_sun / sun_l, night_eye), 1.0, night_gain);
 	}
 	float ndl = dot(NORMAL, LIGHT) + ramp_bias;
+	if (LIGHT_IS_DIRECTIONAL) {
+		float facing = smoothstep(-0.1, 0.3, dot(LIGHT, VIEW));
+		ndl = max(ndl, mix(ndl, dot(NORMAL, VIEW) + ramp_bias, front_fill * facing));
+	}
 	// Close up (the hero view) the relief shades deeper: the fleece's lumps, the feathers' scallops.
 	float rd = mix(relief_detail, 1.6, hero);
 	float grain = clamp(1.0 + rd * (dot(normalize(relief_n), LIGHT) - dot(NORMAL, LIGHT)), mix(0.55, 0.3, hero), 1.3);
-	float lit = creature_ramp(ndl) * grain * mix(0.62, 1.0, smoothstep(0.3, 0.7, ATTENUATION));
+	// A figure now casts its own shadow (3D1-LL1-shadows), and under a low or
+	// warm sun its spikes, ears and lantern speckle its head and shoulders with
+	// it, down to the ground's gray (a dusk guard's Q3 0.288 on main to 0.328).
+	// There the shadow it takes is eased and softened, as the world's is
+	// (toon_light.gdshaderinc's `low`); a house's shade still darkens it.
+	float low = 0.0;
+	if (LIGHT_IS_DIRECTIONAL) {
+		low = 1.0 - smoothstep(0.2, 0.7, (INV_VIEW_MATRIX * vec4(LIGHT, 0.0)).y);
+		float warm = 1.0 - LIGHT_COLOR.b / max(LIGHT_COLOR.r, 0.001);
+		low = max(low, 0.7 * smoothstep(0.43, 0.52, warm));
+	}
+	float att = smoothstep(mix(0.3, 0.0, low), mix(0.7, 1.0, low), ATTENUATION);
+	float lit = creature_ramp(ndl) * grain * mix(mix(0.62, 0.85, low), 1.0, att);
 	// Small on screen the darkest step opens, so the shape is one clear value.
 	lit = mix(lit, far_floor + lit * (1.0 - far_floor), far_mix * 0.85);
 	lit = mix(lit, 0.62 + lit * 0.38, flatten);
 	vec3 shade = mix(shade_tint.rgb, vec3(1.0), lit);
 	DIFFUSE_LIGHT += sun / PI * lit * shade * exposure;
 	float rs = mix(ramp_soft, 0.16, hero);
+	// The sheen follows the lit tone, fill included: read from the sun alone it
+	// left a figure's camera-facing side dull, and a dusk guard sank toward the
+	// ground's gray (Q3 0.282 on main to 0.316; 3D1-LL1-shadows).
 	float top = smoothstep(0.33 - rs, 0.33 + rs, ndl) * 0.45 + smoothstep(0.66 - rs, 0.66 + rs, ndl) * 0.55;
 	// Only light paint pales (a tone curve's shoulder); pupils and ink stay dark.
 	float value = smoothstep(0.12, 0.55, dot(ALBEDO, vec3(0.2126, 0.7152, 0.0722)));
 	SPECULAR_LIGHT += sun / PI * (sheen.rgb - ALBEDO * sheen.rgb) * top * lift * value
-		* smoothstep(0.3, 0.7, ATTENUATION);
+		* mix(att, 1.0, 0.5 * low);
 	if (gloss_band > 0.0) {
 		// Brass and clearcoat: one hard highlight band, not a physical lobe.
 		vec3 h = normalize(LIGHT + VIEW);
