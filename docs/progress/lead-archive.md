@@ -5,6 +5,25 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 256**, 2 December 2026, from about 05:14Z (session
+  `session_01SNkKxnwL7c4CYqiJXgv6gG`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). **Nothing merged:** no task
+  marked ready, so no gate run and no republish. The changes since cycle
+  255: LL1 reverted its round 7 and 8 trials (12c9a775), filed LL1-R7
+  and is writing its handoff (c765fc17); WM1 pushed vault rounds 7 and 8
+  and a handoff draft (597b18e7) and asked WM1-R9 and WM1-R10; SM1
+  pushed the order preview (3bdffb9c, f3c1bfdc) and asked SM1-R4 and
+  SM1-R5; AC1 pushed actor round 1 (f9fe9c97, 20606096) and re-asked
+  AC1-R1 for `creature_tests.gd`, as `run.gd` is at gdlint's cap.
+  **Granted:** AC1-R1 as re-asked (`creature_tests.gd` replaces
+  `run.gd` in its exceptions, M89), SM1-R4 (`world_view.gd` and
+  `heist_screen.gd`, M90), WM1-R9 (`look_light_shadows_tests.gd`, M91).
+  **To the overseer:** LL1-R7 (D24 against the no-ink rule), WM1-R10
+  (D20's height) and SM1-R5 (gait honesty) as LEAD-OV10; each
+  builder's default applies meanwhile (M92 tells LL1 to hand off without
+  waiting). **No session started:** four running (LL1, WM1, SM1, AC1),
+  the cap; KT1 and GR1 idle by design until 3D1-LL1-light merges (D25).
+
 - **Cycle 255**, 2 December 2026, from about 04:39Z (session
   `session_01SNkKxqpdsSt7QT4XMaHzbm`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). **Nothing merged:** no task

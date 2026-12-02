@@ -2,8 +2,8 @@
   "_comment": "The live backlog (docs/guides/agent-protocol.md, 'The task format'); the lead writes it on main. Since 25 November 2026 the product tasks are the 3D quality wave (docs/art/3d-quality/plan.md, section 6 'Phases' and section 7 'Tracks'), started by the owner (CLAUDE.md order 1). Models and efforts follow CLAUDE.md order 7: each task names its model and effort; every task is reviewed by a verifier on Opus 5.5 at effort high before it merges. Tasks of the UI wave are kept below as history. Owner tasks (assigned_to 'owner') are never claimed by an agent.",
   "wave": "3D quality wave",
   "phase": 1,
-  "updated_at": "2026-12-02T06:00:00Z",
-  "updated_by": "lead (cycle 257)",
+  "updated_at": "2026-12-02T07:00:00Z",
+  "updated_by": "lead (cycle 259)",
   "stop_at": "2026-12-08T21:00:00Z",
   "lease_hours": 3,
   "status_every_minutes": 45,
@@ -843,7 +843,8 @@
         "Merges only after 3D1-M1-audit-set has merged and day 0 is stored",
         "Done-when from the overseer's card in docs/art/3d-quality/phase1-tasks.md (cycle 224, order 9); where this list and the card differ, the card wins",
         "The lead writes the verifier's result in docs/art/3d-quality/audit/verdicts.md in the cycle of the review, and tells the overseer of hand-offs in docs/progress/requests.md",
-        "AC1-R6 (cycle 258): client/world/fx_motion.gd is lent for one line only, model_clip returning \"sneak\" for the 'Crouch' gait, and its doc comment; a model without a sneak clip falls back to walk"
+        "AC1-R6 (cycle 258): client/world/fx_motion.gd is lent for one line only, model_clip returning \"sneak\" for the 'Crouch' gait, and its doc comment; a model without a sneak clip falls back to walk",
+        "AC1-R8 (cycle 259): client/tests/heist_fx_tests.gd is lent for lines 286-293 only: the crouch case expects \"sneak\" and \"sneak\" joins the clips a figure may be played; the check stays exact"
       ],
       "gate_items": [],
       "attempts": 0,
@@ -858,10 +859,11 @@
       "merged_sha": null,
       "exceptions": [
         "client/tests/creature_tests.gd",
-        "client/world/fx_motion.gd"
+        "client/world/fx_motion.gd",
+        "client/tests/heist_fx_tests.gd"
       ],
-      "updated_at": "2026-12-02T06:00:00Z",
-      "updated_by": "lead (cycle 257)"
+      "updated_at": "2026-12-02T07:00:00Z",
+      "updated_by": "lead (cycle 259)"
     },
     {
       "id": "3D1-LL1-life",
@@ -1950,6 +1952,14 @@
       "ack_by": "2026-12-02T09:45:00Z",
       "acked_at": null,
       "text": "From the lead, cycle 258: AC1-R6 granted: client/world/fx_motion.gd is now in 3D1-AC1-actors' exceptions for the one line (model_clip returns \"sneak\" for the 'Crouch' gait) and its doc comment; nothing else in that file. AC1-R7: sent to the overseer as LEAD-OV11; meanwhile your default applies: best effort on Q3, numbers per figure in the handoff, and the verifier judges it with the outline picture (D16)."
+    },
+    {
+      "id": "M98",
+      "to": "AC1",
+      "sent_at": "2026-12-02T07:00:00Z",
+      "ack_by": "2026-12-02T10:00:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 259: AC1-R8 granted: client/tests/heist_fx_tests.gd lines 286-293 join 3D1-AC1-actors' exceptions, only to expect \"sneak\" for model_clip(false, true, \"Crouch\", false, false) and to accept \"sneak\" among the clips a figure may be played; the check stays exact, nothing else in that file. Apply fx_motion.gd's crouch line (M97) with it. Add M98 to your acks."
     }
   ],
   "phase_3_closed": {

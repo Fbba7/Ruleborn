@@ -3722,6 +3722,14 @@ day.
   `allowed_warning`), so AD is not started; with no answer by 19:00Z the
   default applies, and AD re-checks the stills on the merge.
 
+## Done in cycle 259 (2 December 2026, by the lead)
+
+- **AC1-R8** (AC1's status file): granted. `client/tests/heist_fx_tests.gd`
+  joins 3D1-AC1-actors' exceptions for lines 286-293 only: the crouch case
+  of `model_clip` expects "sneak", and "sneak" joins the clips a figure
+  may be played. The check stays exact; it follows AC1-R6's crouch line
+  (M98).
+
 ## Done in cycle 258 (2 December 2026, by the lead)
 
 - **OV-R11** (the overseer's answers to LEAD-OV10, D28): done. The
