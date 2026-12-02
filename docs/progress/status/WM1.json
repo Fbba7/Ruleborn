@@ -9,12 +9,12 @@
   "task_state": "in_progress",
   "claimed_at": "2026-12-02T00:25:00Z",
   "lease_until": "2026-12-02T04:40:00Z",
-  "updated_at": "2026-12-02T01:08:50Z",
-  "expected_next_update_by": "2026-12-02T01:53:50Z",
+  "updated_at": "2026-12-02T01:19:50Z",
+  "expected_next_update_by": "2026-12-02T02:04:50Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": null,
-    "next_step": "hearth sculpted (FULL 1774 / MID 688 tris), drawn in the slice through WorldModel (BuildingKit hands sculpted kinds over; WM1-R5 hook in world_view); round 1 pictures in audit/buildings/round1; next score and revise the hearth, then star_well"
+    "next_step": "main merged (3D1-LL1-shadows, b4cdf494); hearth round 2 in audit/buildings/round2 (shade split about 18 gray levels, base met); round 3 adds a sky-fill take-back on sun-turned faces in world_model.gdshader to reach 40 levels, then star_well"
   },
   "precheck": null,
   "gate_request": null,
