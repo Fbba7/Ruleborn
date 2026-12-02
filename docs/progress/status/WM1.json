@@ -9,12 +9,12 @@
   "task_state": "in_progress",
   "claimed_at": "2026-12-02T00:25:00Z",
   "lease_until": "2026-12-02T06:40:00Z",
-  "updated_at": "2026-12-02T04:20:49Z",
-  "expected_next_update_by": "2026-12-02T05:05:49Z",
+  "updated_at": "2026-12-02T04:31:00Z",
+  "expected_next_update_by": "2026-12-02T05:16:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": null,
-    "next_step": "buildings, pylon and both wards done (about 16-18/20 each); WM1-R5, WM1-R6 on the branch; WM1-R8 held pending WM1-R9. Now: the vault's D20 rework (drum, door, hoard and dome carved in a grown space above the tile-sized pad and plinth; bake key moved to the game's noon sun so its shade side is the sun's), round 1 rendered on the heist screen: it is now near the hearth house's size, not yet wider; next rounds widen the upper part. Shade splits measured (lit minus shade, gray levels): storehouse 42, lantern ward 48, hearth 37 and vault 36 still under 40, being fixed. Full checks of d2fb2268 running"
+    "next_step": "Vault D20 rework done in 5 rounds (docs/art/3d-quality/audit/buildings/vault/round1..5): drum 2.25x taller flaring to a dome 2.05x wide, foot still on its tile (0.91 m, was 0.96), 3.03 m tall (was 1.6), shadow height 3.1; on the heist screen it is now clearly the largest building and the first thing the eye finds; shade split 68 (was 36); Q4 unchanged from main (0.083, c1's head, not the vault). New D20 test in world_model_tests.gd. Next: hearth's split (37 -> 40+), re-measure all, bytes report, blind 20/20 scoring, handoff; then merge main once LL1-light is on it"
   },
   "precheck": null,
   "gate_request": null,
@@ -81,6 +81,13 @@
       "to": "lead",
       "ask": "owners exception for 3D1-WM1-buildings on client/tests/look_light_shadows_tests.gd (LL1's): with WM1-R8 the home's sculpted buildings stand as their own models beside StageTown.houses, so _footprint (the town's houses as drawn) also merges the AABBs of the town's children that have meta \"model\" (4 lines; the check and its assertion unchanged). Without it _follow reads only the doorstep and fails although the patches do follow the model (measured: one laid at each mid, moved and removed with the building). The patch is in docs/progress/WM1.md",
       "default": "if granted, WM1-R8 and this 4-line change land together before ready; if not answered by ready, the home screen stays on the kit and the handoff says so",
+      "answer": null
+    },
+    {
+      "id": "WM1-R10",
+      "to": "lead",
+      "ask": "D20 says the vault is taller and wider than any other building of the realm. It is now wider than every sculpted kind and taller than every broad one (hearth 2.0, storehouse 1.86, garden 1.48; vault 3.03 m), but the two spire kinds, star_well (3.8 m) and guardian_post (4.3 m with its flag), stay taller: they are slim towers. Raising the vault above them would make it about 2.7x its old height, far past D20's 'about 1.6x'. For the overseer (D20)",
+      "default": "the vault leads in width and mass and is taller than every broad building; the spires keep their height. The handoff says so",
       "answer": null
     }
   ],

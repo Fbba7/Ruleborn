@@ -14,6 +14,10 @@ const MID_SOURCE := "res://art/world/vault_mid.glb"
 const FULL_TRIS := 1800
 const MID_TRIS := 700
 const DRAWS := 2
+## The hero piece's vault (D20 measures the growth from it): its height and
+## its foot's half-width, in metres.
+const OLD_HEIGHT := 1.6
+const OLD_FOOT := 0.96
 
 var tree: SceneTree
 var check: Callable
@@ -31,6 +35,7 @@ func run() -> void:
 	await _heist()
 	await _home()
 	_open_and_levels()
+	_vault_size()
 	_no_lods()
 	_realm_tint()
 	_sculpted_kinds()
@@ -213,6 +218,41 @@ func _open_and_levels() -> void:
 	check.call("the open Vault swings its lid back and shows its hoard at both levels, FULL within %d triangles and MID "
 			% FULL_TRIS + "within %d, in one soft look with no outline (3D1-WM1-hero-piece)" % MID_TRIS, ok,
 			", ".join(detail))
+
+
+## D20: the vault, the objective, is the realm's largest building. It grows
+## about 1.6 times from the hero piece's (1.6 m tall, its foot 0.96 m from its
+## centre) in its upper part: taller than 1.5 times that, wider than every
+## other sculpted kind and taller than every broad one (the spires, the star
+## well and the guardian post, are slim towers), while its foot stays on its
+## tile so the crew's lanes stay open. Its thrown shadow follows its height.
+func _vault_size() -> void:
+	var ok := WorldModel.VAULT_HEIGHT >= 1.5 * OLD_HEIGHT
+	var detail := ["shadow height %.2f" % WorldModel.VAULT_HEIGHT]
+	for level: int in [BuildingKit.FULL, BuildingKit.MID]:
+		var v := WorldModel.vault(false, "heart", level)
+		tree.root.add_child(v)
+		var vb := body_box(v)
+		var foot := 0.0
+		for p: Vector3 in v.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]:
+			if p.y < 0.25:
+				foot = maxf(foot, maxf(absf(p.x), absf(p.z)))
+		var good := vb.size.y >= 1.5 * OLD_HEIGHT and foot <= OLD_FOOT and absf(vb.position.y) < 0.05 \
+			and absf(vb.size.y - WorldModel.VAULT_HEIGHT) < 0.3
+		for kind: String in WorldModel.KINDS:
+			var b := WorldModel.building(kind, "heart", level)
+			tree.root.add_child(b)
+			var bb := body_box(b)
+			good = good and vb.size.x > bb.size.x and vb.size.z > bb.size.z
+			if float(WorldModel.KINDS[kind]["height"]) < 3.0:
+				good = good and vb.size.y > bb.size.y
+			b.free()
+		ok = ok and good
+		detail.append("level %d: height %.2f, width %.2f, foot %.2f" % [level, vb.size.y, vb.size.x, foot])
+		v.free()
+	check.call("the Vault is the realm's largest building: over 1.5 times the hero piece's height, wider than "
+			+ "every other sculpted kind and taller than every broad one, its foot still on its tile and its "
+			+ "thrown shadow as tall as it (3D1-WM1-buildings, D20)", ok, ", ".join(detail))
 
 
 ## The models are already cut to their budgets, so the importer must not cut

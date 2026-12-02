@@ -18,9 +18,9 @@ export const BUILDINGS = {
   vault: {
     module: './vault.mjs',
     parts: {
-      Base: { cell: 0.009, underside: 0.006 },
-      Lid: { cell: 0.008 },
-      Hoard: { cell: 0.01 },
+      Base: { cell: 0.014, underside: 0.006 },
+      Lid: { cell: 0.016 },
+      Hoard: { cell: 0.016 },
     },
     tris: {
       full: { Base: 960, Lid: 520, Hoard: 300 },

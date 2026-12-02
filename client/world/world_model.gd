@@ -23,7 +23,7 @@ const PAINTED_REALM := "heart"
 ## The ground piece's side (metres): room for the longest thrown shadow.
 const GROUND_SIDE := 4.4
 ## The vault's height (metres), for its thrown shadow's length.
-const VAULT_HEIGHT := 1.6
+const VAULT_HEIGHT := 3.1
 
 ## The sculpted kinds besides the vault, built in the building kit's units at
 ## side 2 (so the game scales each by side / 2), with each one's height and
