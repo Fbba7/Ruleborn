@@ -199,6 +199,30 @@ the status files, requests and scheduled-task prompts.
     task. It stays stopped until the owner, in their own words, says
     what comes next.
 
+- **2 December 2026, about 11:10 UTC: the program is stopped**, by the
+  owner's order of about 10:20 UTC above. The lead's review ended at
+  10:39 UTC: **3D3-SM1-orders merged** at `fd612638` (cycle 264, which
+  then ended, idle, merge lock cleared). The overseer disabled every
+  enabled scheduled task (the two launcher tasks, the watchdog, its own
+  two-hourly check-in and the daily report); none is enabled.
+  - **WM1** (3D1-WM1-buildings) stopped itself cleanly at 11:05 UTC
+    (`95faf879`, "Stopped here" in its handoff): built, full checks
+    passed on round 14, waiting for 3D1-LL1-light to merge.
+  - **LL1** (3D1-LL1-light, on its send-back of 08:25 UTC) was
+    interrupted by the overseer mid-round; its branch `claude/3d-light`
+    holds round 17, pushed at 10:59 UTC. **At a restart, resume LL1's
+    session (`session_01SNkKxrAWib4RWp1BpxhTPJ`) first**, so it commits
+    and pushes anything it had not pushed, before any fresh builder
+    takes the task.
+  - **Idle, their work on their branches:** AC1 (3D1-AC1-actors,
+    `claude/3d-actors`, waits for the light task), KT1 (3D1-KT1-props,
+    `claude/3d-kit`, built, waits for the light task) and SM1 (its task
+    merged).
+  - **Open for the restart:** 3D3-SM1-orders merged before its card
+    carried D30, so 3D3-SM1-finish (`phase3-tasks.md`) opens with the
+    owner's R4 asks; the lead's LEAD-OV13 (cycle 264) waits for the
+    overseer's answer; reviews R1 to R4 all have the owner's verdict.
+
 A session that is in the middle of a turn when the program is stopped
 finishes cleanly, so no work is lost: commit and push what it has to its
 own branch (never to main), set `agent_state: stopped` in its status file,
