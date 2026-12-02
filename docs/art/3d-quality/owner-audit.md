@@ -70,6 +70,19 @@ Short clips join the set when the motion work starts: a sneak, a walk, a run, th
 
 ## Entries
 
+### 2 December 2026
+
+**Review R3, the shadows, 01:25Z** (asked in the chat; the first review that asks the owner's score, D22):
+
+- 3D1-LL1-shadows merged at b4cdf494 (01:00Z), after four send-backs, judged by what D24 sets: the verifier chose the after picture in 5 of 5 blind slice pairs (heist_play, heist_world, heist_dusk and realm_home clear; heist_close large), none worse. Pictures: `audit/shadows/verifier-248/`, before and after of each.
+- What changed: every building, tree, prop and figure has a soft dark patch under it and throws a shadow, at every hour and in every realm. Things stand on the ground instead of floating. The models, the ground's paint and the colours are as before.
+- Still weak: the house's shade side is a heavy indigo and faces turned from the sun can go nearly black (no bounced light yet); muddy patches under the grass clumps; the crew's shadows hide under their rings; night and dusk in two other realms still too dark (the light task's, D24); the home screen at 164 draw calls, over the phone's 150.
+- The overseer's decision: kept. The weak points are the light task's, which started at once on the same seat and cannot merge until the night and dusk shadows are fixed.
+- The scores (held back on the page until the owner saves, D22): the overseer's are in `audit/page/reviews.json`; the verifier's whole-picture score is in `audit/verdicts.md`.
+- **The owner's verdict and score:** waiting.
+
+Also started in the night: 3D1-WM1-buildings at 00:23Z (the vault bigger and at 20 of 20; asks A1 and A2 are now "being built") and 3D1-KT1-props, by D25; 3D1-LL1-light on LL1's seat. 3D3-DT1-cover merged with the shadows (data only, no picture).
+
 ### 1 December 2026: the day's report (18:50Z)
 
 **In one line:** two things changed in the heist today: the vault is a sculpted, painted model, and the panels are slimmer so more of the island shows. The ground, the other buildings, the trees and the light look as they did at day 0. The whole heist screen scores 4 of 20 (day 0: 3).
