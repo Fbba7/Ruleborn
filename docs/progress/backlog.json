@@ -1136,18 +1136,19 @@
       "estimate_h": 10,
       "tier": 2,
       "critical": false,
-      "state": "open",
+      "state": "ready",
       "claim": null,
       "prior_branch": "claude/3d-stealth-markers",
       "prior_sha": "1a9d6821",
-      "ready_sha": null,
+      "ready_sha": "5ab900d2c000a81e461f3efd6e66137b75a41d2a",
       "merged_sha": null,
       "exceptions": [
         "client/world/world_view.gd",
-        "client/scripts/heist_screen.gd"
+        "client/scripts/heist_screen.gd",
+        "client/world/stealth_*.gd.uid"
       ],
-      "updated_at": "2026-12-02T07:25:00Z",
-      "updated_by": "lead (cycle 260)"
+      "updated_at": "2026-12-02T09:19:00Z",
+      "updated_by": "lead (cycle 264)"
     },
     {
       "id": "3D3-M1-findit",
