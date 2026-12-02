@@ -4,27 +4,21 @@
   "branch": "claude/3d-world-models",
   "model": "Opus 5.5",
   "effort": "high",
-  "agent_state": "done",
-  "task_id": "3D1-WM1-hero-piece",
-  "task_state": "merged",
-  "claimed_at": "2026-12-01T02:25:00Z",
-  "lease_until": null,
-  "updated_at": "2026-12-01T12:05:00Z",
-  "expected_next_update_by": null,
+  "agent_state": "working",
+  "task_id": "3D1-WM1-buildings",
+  "task_state": "claimed",
+  "claimed_at": "2026-12-02T00:25:00Z",
+  "lease_until": "2026-12-02T03:25:00Z",
+  "updated_at": "2026-12-02T00:25:00Z",
+  "expected_next_update_by": "2026-12-02T01:10:00Z",
   "long_run": null,
   "progress_marker": {
-    "last_green_sha": "721a48de80117d7954f40b6f940140037e6afad5",
-    "next_step": "merged at cec2fbe6 (lead cycle 231, part 3; full checks on 674e9a75); one task per session, so this session ends"
+    "last_green_sha": null,
+    "next_step": "read the code, render the before pictures from main 9b0ffd21, write the failing tests"
   },
-  "precheck": {
-    "sha": "721a48de80117d7954f40b6f940140037e6afad5",
-    "state": "PASS",
-    "exit": 0,
-    "finished_at": "2026-12-01T10:11:04Z",
-    "summary": "All checks passed."
-  },
+  "precheck": null,
   "gate_request": null,
-  "ready_sha": "721a48de80117d7954f40b6f940140037e6afad5",
+  "ready_sha": null,
   "stop_at": "2026-12-08T21:00:00Z",
   "acks": [
     {
@@ -36,48 +30,15 @@
       "id": "M70",
       "acked_at": "2026-12-01T06:00:00Z",
       "note": "props/ folders left to KT1; vault node lines in world_view.gd only; merge main first if second"
+    },
+    {
+      "id": "OV-R8",
+      "acked_at": "2026-12-02T00:25:00Z",
+      "note": "D25: start now, merge after LL1's two tasks; read reference, plan 4-8 and 12, the card"
     }
   ],
-  "requests": [
-    {
-      "id": "WM1-R1",
-      "to": "lead",
-      "ask": "owners exception for 3D1-WM1-hero-piece on client/world/world_view.gd (SC1's: the vault node becomes the loaded model, 3 small hunks) and client/tests/run.gd (one line, WorldModelTests)",
-      "default": "the lead adds the exception at merge"
-    },
-    {
-      "id": "WM1-R2",
-      "to": "lead",
-      "ask": "add `node --test tools/art/world/test/export_world.test.mjs` to tools/check_all.sh beside the ui_bake test (about 15 s; needs tools/art/node_modules, i.e. `npm ci` in tools/art, and python3 with PIL)",
-      "default": "the lead adds the line at merge; until then I run the test in my own pre-check and record its output in the handoff"
-    },
-    {
-      "id": "WM1-R3",
-      "to": "lead",
-      "ask": "client/tests/run.gd is at gdlint's 1000-line limit on main, so the branch swaps KitTests' line for WorldModelTests' line and WorldModelTests.run() runs KitTests first",
-      "default": "the lead keeps it so; or splits run.gd when another task needs a line"
-    },
-    {
-      "id": "WM1-R4",
-      "to": "lead",
-      "ask": "owners exception for 3D1-WM1-hero-piece on client/tests/world_tests.gd, _materials only: the kit list gains world_model.gdshader and world_model_ground.gdshader, and a mesh in world_model.gdshader counts toward the 8 figures and hero features only with no next pass (D16: soft, no ink); its count was 7 of 8 in the full run once the assembled vault's ink went. The 8, the ink width and the sky check are unchanged",
-      "default": "the lead adds the exception to the task in backlog.json; I mark ready (the full checks green) at the next status update after it is granted"
-    }
-  ],
-  "answers": [
-    {
-      "id": "WM1-R3",
-      "by": "lead",
-      "in": "cycle 229",
-      "answer": "the default: the swap stays; a split of run.gd becomes a lead task if a fourth suite needs a line"
-    },
-    {
-      "id": "WM1-R4",
-      "by": "lead",
-      "in": "cycle 230",
-      "answer": "granted: client/tests/world_tests.gd added to the task's exceptions"
-    }
-  ],
-  "notes": "The game places the vault through WorldView's vault piece (world_view.gd, the heist and StageView's home both), not through BuildingKit; the swap stays there (WM1-R1) with the kit's detail level choosing FULL or MID. BuildingKit's own 'vault' kind (universe islands, the builder's town) stays assembled.",
-  "merged_sha": "cec2fbe6"
+  "requests": [],
+  "answers": [],
+  "notes": "Lead cycle 248 (OV-R8, D25): work now on the branch; merge only after 3D1-LL1-shadows and 3D1-LL1-light are on main; final pictures and the route's four conditions checked on that main. Hero piece requests WM1-R1 to WM1-R4 were resolved at its merge (cec2fbe6).",
+  "merged_sha": null
 }
