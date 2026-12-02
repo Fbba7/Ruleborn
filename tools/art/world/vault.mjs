@@ -311,13 +311,13 @@ function domeScales(x, y, z) {
   const qx = x / DOME_RX, qy = (y - DOME_Y) / DOME_RY, qz = z / DOME_RX;
   const l = len3(qx, qy, qz) || 1;
   const el = Math.asin(clamp(qy / l, -1, 1));
-  const rows = 5, top = 1.22;
+  const rows = 4, top = 1.22;
   if (el > top || el < 0.04) return { h: 0, row: -1, u: 0, v: 0 };
   const rh = top / rows;
   const fr = el / rh;
   const row = Math.floor(fr);
   const vd = 1 - (fr - row); // 0 at the scale's top, 1 at its round lower edge
-  const count = Math.max(8, Math.round(20 * Math.cos((row + 0.5) * rh)));
+  const count = Math.max(8, Math.round(13 * Math.cos((row + 0.5) * rh)));
   const az = Math.atan2(qx, qz) / TAU * count + (row % 2) * 0.5;
   const u = az - Math.floor(az) - 0.5;
   // Rounded lower edge: the scale ends at vd = edge(u).
@@ -326,7 +326,7 @@ function domeScales(x, y, z) {
   const side = 0.5 - Math.abs(u);
   const dist = Math.min(inside * rh * 0.5, side / count * TAU * 0.6 * Math.cos(el));
   const prof = (0.25 + 0.75 * Math.min(vd / edge, 1)) * smoothstep(0.0, 0.012, dist);
-  return { h: 0.016 * prof, row, u, v: vd / edge, cnt: count };
+  return { h: 0.022 * prof, row, u, v: vd / edge, cnt: count };
 }
 
 const RIBS = Array.from({ length: 8 }, (_, k) => (k * TAU) / 8 + TAU / 16);
@@ -357,13 +357,13 @@ export function lid(wx, wy, wz) {
       const along = x * s + z * c;
       if (along < 0) continue;
       const across = x * c - z * s;
-      const rib = roundBox(across, e - 0.012, 0, 0.022, 0.016, 1, 0.012);
+      const rib = roundBox(across, e - 0.014, 0, 0.03, 0.02, 1, 0.014);
       U(rib, GOLD);
     }
   }
   // The gold rim and its bolts.
   if (y < DOME_Y + 0.08) {
-    U(torusY(x, y - DOME_Y - 0.018, z, 0.6, 0.032), GOLD);
+    U(torusY(x, y - DOME_Y - 0.012, z, 0.61, 0.046), GOLD);
     U(cylY(x, y, z, 0.59, DOME_Y, DOME_Y + 0.02, 0.006), GOLD);
   }
   // The hinge at the back.
@@ -613,9 +613,9 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx) {
       // Each scale lit at its top and shadowed under its lip.
       const v = sc.row >= 0 ? sc.v : 0.5;
       base = lerp3(pal[0], pal[1], smoothstep(0.0, 0.55, v));
-      base = lerp3(base, pal[2], smoothstep(0.7, 1.0, v) * 0.75);
+      base = lerp3(base, pal[2], smoothstep(0.7, 1.0, v) * 0.5);
       const tone = sc.row >= 0 ? hash2(Math.floor((sc.u + 0.5) * 97 + sc.row * 13), sc.row) : 0.5;
-      base = lerp3(base, tone > 0.5 ? pal[0] : pal[2], Math.abs(tone - 0.5) * 0.3);
+      base = lerp3(base, tone > 0.5 ? pal[0] : pal[2], Math.abs(tone - 0.5) * 0.15);
       // The dome brightens to its crown.
       base = lerp3(base, pal[0], smoothstep(0.95, 1.2, ly) * 0.3);
       break;
@@ -655,12 +655,15 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx) {
     // Form light, brush blotches, a cool shadow and warm-lit worn edges.
     // Roof and stone carry a wider range, so their form reads at the play camera.
     const form = m === ROOF || m === STONE || m === PLINTH;
-    const lit = form ? 0.3 + 0.86 * t * t * (3 - 2 * t) : 0.72 + 0.4 * t;
+    // The dome's scales are told apart by their lips, so its own light and
+    // dark stay smaller than its form's: its shade side is the darkest.
+    const floor = m === ROOF ? 0.16 : 0.3;
+    const lit = form ? floor + (1.16 - floor) * t * t * (3 - 2 * t) : 0.72 + 0.4 * t;
     col = [col[0] * lit, col[1] * lit, col[2] * lit];
     // The big forms' shade side turns cool, toward the toon ramp's violet,
     // so lit and shade part clearly at the play camera (scoring line 2).
     if (form) {
-      const away = (1 - smoothstep(0.25, 0.6, t)) * 0.5;
+      const away = (1 - smoothstep(0.25, 0.6, t)) * (m === ROOF ? 0.7 : 0.5);
       col = lerp3(col, [col[0] * SHADE[0] * 1.5, col[1] * SHADE[1] * 1.5, col[2] * SHADE[2] * 1.5], away);
     }
     col = lerp3(col, m === ROOF ? PAL[ROOF][0] : [col[0] * 1.15, col[1] * 1.12, col[2] * 1.05], clamp(blot, 0, 1) * 0.35);
