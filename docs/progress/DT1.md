@@ -1,15 +1,15 @@
 # DT1 data track: progress
 
-- Status: Working: 3D3-DT1-cover (branch `claude/3d-sight`). Code and
-  tests done, review fixes at `3bdd8f13`; pre-check running on
-  `3bdd8f13`.
+- Status: Ready: 3D3-DT1-cover (branch `claude/3d-sight`, ready_sha
+  `3bdd8f13`, pre-check PASS at 00:08Z on main `cd6b6698` merged in;
+  `owners.py diff` clean). Waiting for the lead's verifier.
 - Progress: 3 phase 3 data tasks (3D3-DT1-sight merged in cycle 237,
-  3D3-DT1-orders merged in cycle 240, 3D3-DT1-cover in review).
+  3D3-DT1-orders merged in cycle 240, 3D3-DT1-cover ready).
 - Done: `World::hides_still`, the tall grass and bush check moved out of
   `noticed()`; `cover_tiles` bit 4 from it; the sim test over every tick;
   the extension's heist test sees bit 4; the spec (additive); the
   review's five fixes.
-- Next: the pre-check's result, then ready.
+- Next: the lead's review and merge.
 - Blocked by: none.
 - Owner decision needed: none.
 

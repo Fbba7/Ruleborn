@@ -3,24 +3,27 @@
   "role": "data track",
   "branch": "claude/3d-sight",
   "model": "Opus 5.5, effort high",
-  "agent_state": "active",
+  "agent_state": "waiting",
   "task_id": "3D3-DT1-cover",
-  "task_state": "claimed",
+  "task_state": "ready",
   "claimed_at": "2026-12-01T23:25:00Z",
   "lease_until": "2026-12-02T02:25:00Z",
-  "updated_at": "2026-12-02T00:03:00Z",
-  "expected_next_update_by": "2026-12-02T00:48:00Z",
+  "updated_at": "2026-12-02T00:09:00Z",
+  "expected_next_update_by": null,
   "long_run": null,
   "progress_marker": {
-    "last_green_sha": "3560f41a",
-    "next_step": "pre-check on 3bdd8f13 (review fixes in); then ready"
+    "last_green_sha": "3bdd8f13",
+    "next_step": "the lead's verifier and merge"
   },
   "precheck": {
-    "sha": "3bdd8f13",
-    "state": "running"
+    "sha": "3bdd8f1382c57f4c72aeed4f72a5358bc37c131d",
+    "state": "PASS",
+    "exit": 0,
+    "finished_at": "2026-12-02T00:08:56Z",
+    "summary": "All checks passed."
   },
   "gate_request": null,
-  "ready_sha": null,
+  "ready_sha": "3bdd8f1382c57f4c72aeed4f72a5358bc37c131d",
   "stop_at": "2026-12-02T21:00:00Z",
   "acks": [],
   "requests": [
@@ -33,5 +36,5 @@
     }
   ],
   "answers": [],
-  "next_step": "pre-check on 3bdd8f13 (review fixes in); then ready"
+  "next_step": "the lead's verifier and merge; at merge, python3 sim/status.py on main records the new sim test"
 }
