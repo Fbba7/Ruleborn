@@ -1,16 +1,16 @@
 # SM1 stealth markers: progress
 
-- Status: Green. The last push claims 3D3-SM1-stealth.
+- Status: full checks running on ccce013c (resume after 3D3-DT1-cover merged).
 - Progress: 0 of 2 tasks merged; 0 items passed by the gate.
 - Done: the zones, cover marks, meter, six icons and heard pointer are built, with 9 client tests (all pass headless).
-- Next: merge main, the full checks, then hand off.
-- Blocked by: SM1-R3 (check_screens counts the marker's 7 FxPen draws as chrome; budgets.json needs the lead's or K1's ruling) for ready_sha; 3D3-DT1-cover for the hiding rings (bit 4, D23).
+- Next: record the full checks; set ready_sha on PASS.
+- Blocked by: none (SM1-R3 answered by M78; 3D3-DT1-cover merged).
 - Owner decision needed: none.
 
 | Deliverable | State |
 |---|---|
 | Three zones from `zones()` | built, tested |
-| Hiding places from `cover()` bit 4 (D23) | built, tested; shows once 3D3-DT1-cover sets bit 4 |
+| Hiding places from `cover()` bit 4 (D23) | built, tested; picture re-rendered from bit 4 (`zones_hide_bit4.jpg`) |
 | Meter on the guard's marker | built, tested |
 | Six state icons | built, tested |
 | Heard | built, tested |
@@ -29,6 +29,8 @@ First session, 1 December 2026: task claimed.
 Line 9 (Density) by round: round 1 scored 1 (the marker was too small); round 2 scored 1–2 (it reads at play size, but mid and far zones looked beige); round 3 scored 2 (three distinct red bands, though the gain is modest).
 
 22:25 UTC: code review (requesting-code-review) fixed. Heard sounds are kept per view and per replay, so a new replay clears them even at the same tick and one view no longer clears another's (`StealthZones._mine`). The swell memory resets on a new replay (`StealthAnchors.follow`). The marker-bounds check now proves the heard pointer widens the chip (check 379). New check 381. Base merged (1d4ac081), taking in D23: hiding places now come from `cover()` bit 4, "hides now", and the feature bits 2 and 3 alone mark nothing (check 373, seen failing first). Bit 4 arrives with 3D3-DT1-cover (request SM1-R2). Left as they are, all low: the corner-of-eye tones, icon polygons built each frame, and ScreenClearTests running inside StealthTests (run.gd is at gdlint's 1000 lines).
+
+2 December 2026, 01:05 UTC, resume: base merged (ddd47ab1; run.gd conflict resolved by keeping LL1's LookLightShadowsTests line and StealthTests in place of ScreenClearTests, 1000 lines). The marks already read bit 4 only (deb4c558). Acked M77 and M78. Added the one screens.data_files line for client/world/stealth_anchors.gd in tools/ui_bake/budgets.json (a pure one-line insertion, 4ae916e0). Re-rendered the hiding-ring picture from bit 4 (`zones_hide_bit4.jpg`, `SEE=3,8`; ccce013c). Line 9 score of the bit-4 picture: 2, as round 3 (the ring is the same mark, now only where a crew member hides now). Full checks started on ccce013c. owners.py diff lists only SM1-R1's hook lines (run.gd, world_view.gd) and the two client/world .uid files, all in SM1-R1.
 
 ## Tried and failed
 
