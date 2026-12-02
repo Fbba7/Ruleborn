@@ -189,12 +189,14 @@ static func crew_kit(c: CreatureModel, colour: Color) -> Node3D:
 	var rad := float(c.info.get("chest_radius", c.height() * 0.22 / s)) * 1.12
 	var st := _tool()
 	var w := maxf(rad * 0.55, 0.09 * c.height() / s)
-	var deep := colour.darkened(0.3)
-	var n := 10
+	# Round 4: dark, broad edges either side of the role's colour, so the band
+	# reads by value at 40 px on any body, a gold scarf on a gold kind too.
+	var deep := colour.darkened(0.6)
+	var n := 14
 	for i in n:
 		var a0 := TAU * float(i) / float(n)
 		var a1 := TAU * float(i + 1) / float(n)
-		for band: Array in [[-0.5, 0.5, colour, 0.15], [-0.62, -0.5, deep, 0.0], [0.5, 0.62, INK, 0.0]]:
+		for band: Array in [[-0.5, 0.5, colour, 0.15], [-0.78, -0.5, deep, 0.0], [0.5, 0.78, INK, 0.0]]:
 			var p00 := Vector3(cos(a0) * rad, float(band[0]) * w, sin(a0) * rad)
 			var p01 := Vector3(cos(a0) * rad * 0.96, float(band[1]) * w, sin(a0) * rad * 0.96)
 			var p10 := Vector3(cos(a1) * rad, float(band[0]) * w, sin(a1) * rad)
@@ -202,6 +204,21 @@ static func crew_kit(c: CreatureModel, colour: Color) -> Node3D:
 			var n0 := Vector3(cos(a0), 0.15, sin(a0)).normalized()
 			var n1 := Vector3(cos(a1), 0.15, sin(a1)).normalized()
 			_quad(st, [p00, p10, p11, p01], [n0, n1, n1, n0], band[2] as Color, float(band[3]), 0.0)
+		# The collar: from the band's top it spreads over the shoulders, so the
+		# heist's high camera sees the role's colour round the neck from above,
+		# whichever way the figure faces; an ink rim edges it on the grass.
+		for ring: Array in [[0.96, 1.46, 0.78, 0.12, colour.lightened(0.4), 0.15], [1.46, 1.7, 0.12, -0.12, INK, 0.0]]:
+			var r_in := rad * float(ring[0])
+			var r_out := rad * float(ring[1])
+			var y_in := w * float(ring[2])
+			var y_out := w * float(ring[3])
+			var q00 := Vector3(cos(a0) * r_out, y_out, sin(a0) * r_out)
+			var q01 := Vector3(cos(a0) * r_in, y_in, sin(a0) * r_in)
+			var q10 := Vector3(cos(a1) * r_out, y_out, sin(a1) * r_out)
+			var q11 := Vector3(cos(a1) * r_in, y_in, sin(a1) * r_in)
+			var m0 := Vector3(cos(a0), 1.4, sin(a0)).normalized()
+			var m1 := Vector3(cos(a1), 1.4, sin(a1)).normalized()
+			_quad(st, [q00, q10, q11, q01], [m0, m1, m1, m0], ring[4] as Color, float(ring[5]), 0.0)
 	# The two ends, hanging at the front (−Z on this node, the model faces −Z
 	# after its turn; the chest socket follows the bone, so +Z is the front
 	# in the export's frame): broad, slightly apart, each with an ink hem.

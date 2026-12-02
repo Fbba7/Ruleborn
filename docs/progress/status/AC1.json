@@ -8,13 +8,13 @@
   "task_id": "3D1-AC1-actors",
   "task_state": "claimed",
   "claimed_at": "2026-12-02T04:20:00Z",
-  "lease_until": "2026-12-02T08:30:00Z",
-  "updated_at": "2026-12-02T06:45:00Z",
-  "expected_next_update_by": "2026-12-02T07:30:00Z",
+  "lease_until": "2026-12-02T10:42:00Z",
+  "updated_at": "2026-12-02T06:42:00Z",
+  "expected_next_update_by": "2026-12-02T07:27:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": null,
-    "next_step": "round 3 committed (e8c9e0bc): Q3 about halved for every figure, guard_gear one mesh (90 draw calls against 89), wider scarf, sneak clip; scored 3-4 of 6 (10-11 of 20) in audit/actors/README.md. Outline on/off picture (D16) made: audit/actors/outline-d16.jpg, recommendation keep the thin outline on figures. Next: round 4 (the featherkin's scarf hue, guard edge), the handoff, then wait for LL1-light"
+    "next_step": "round 4 committed: the scarf spreads into a collar over the shoulders (role colour lightened, broad ink rim), seen from the high camera; Q3 at or under round 3 on every figure (c0 0.053, c1 0.127, c2 0.090 on the play shot), 84598 triangles against main's 84694, 90 draw calls; scored 4 of 6 (12 of 20) in audit/actors/README.md. Next: the handoff (docs/progress/AC1.md), then wait for LL1-light on main and the answers to AC1-R7 (LEAD-OV11) and AC1-R8"
   },
   "precheck": null,
   "gate_request": null,

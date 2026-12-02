@@ -105,6 +105,54 @@ scoring sheet in [`../../reference/README.md`](../../reference/README.md),
   - the sneak used in the scene;
   - the outline on/off picture (D16).
 
+## Round 4
+
+- **What I saw in round 3:** from the heist's high camera the chest band and
+  its ends sit under the head, so a crew member's accent barely showed, and
+  a gold scarf on the gold featherkin not at all.
+- **What changed:**
+  - the scarf spreads into a collar over the shoulders, wider than the chest
+    (at least 2.8 chest radii), so the camera sees it from above whichever
+    way the figure faces;
+  - the collar is the role's colour, lightened, so it sits above the grass's
+    value, edged by a broad ink rim, so it reads by its edge even where its
+    colour is near the body's (the featherkin);
+  - the band's lower edge is darker, and the ring has 14 sides, not 10.
+- **Picture:** `round4/collar.jpg` (round 3 left, round 4 right; the close
+  shot on top, the play shot below, doubled).
+- **Q3 against round 3** (the play shot; every figure is at or under round 3,
+  and every one is under main's):
+
+  | figure | before | round 3 | round 4 |
+  |---|---|---|---|
+  | c0 | 0.124 | 0.067 | 0.053 |
+  | c1 | 0.185 | 0.154 | 0.127 |
+  | c2 | 0.149 | 0.108 | 0.090 |
+  | g0 | 0.243 | 0.121 | 0.121 |
+  | g1 | (not measured) | 0.135 | 0.134 |
+
+  c0 is under 5% in the close shot (0.049) and at dusk (0.046).
+- **Trial and error.** The collar in the plain role colour raised Q3 (c2 to
+  0.148), because its mid value sits on the grass's. Lightened by 0.25 it
+  came to 0.134, and by 0.4 to 0.103, but the featherkin's pale gold collar
+  then vanished into its body. The broad ink rim fixed both.
+- Heights and Q11 are unchanged.
+- **Budget.** 84598 triangles against main's 84694, and 90 draw calls, as in
+  round 3: the collar is part of the scarf's mesh.
+- **Line 1: 1.** Q3 is lower again, but only c0 is near 5%.
+- **Line 3: 1.** Unchanged.
+- **Line 6: 2.**
+  - At the play camera each crew member has a ring of colour and ink round
+    the neck, and a guard has none: crew are told from guards by the figure
+    itself, not only by the ground ring.
+  - The tidewalker's mint collar reads best. The featherkin's reads by its
+    ink edge more than by its colour.
+- **Total: 4 of 6, 12 of 20.**
+- **Still missing:**
+  - Q3 under 5% on every figure (AC1-R7);
+  - the sneak played in the scene (AC1-R8);
+  - the pictures re-rendered on LL1's world before ready.
+
 ## The outline on and off (D16)
 
 `outline-d16.jpg` shows the round-3 figures with the thin outline (left) and

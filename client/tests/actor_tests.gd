@@ -55,6 +55,15 @@ func _crew_kit() -> void:
 	check.call("actors: a crew member wears a scarf in its role's colour, on its own bones (the accent, line 6)",
 		coloured and not parts.is_empty() and (parts[0] as Node).get_parent() == crew.socket(&"chest"),
 		"kit %s, parts %d" % [kit != null, parts.size()])
+	# Round 4: from the heist's high camera the chest band hides under the head,
+	# so the scarf spreads into a collar over the shoulders, wider than the
+	# chest, that the camera sees from above whichever way the figure faces.
+	var scarf := (parts[0] as MeshInstance3D) if not parts.is_empty() else null
+	var rad := float(crew.info.get("chest_radius", 0.0)) * 1.12
+	var wide := scarf != null and rad > 0.0 and scarf.get_aabb().size.x >= rad * 2.8 \
+		and scarf.get_aabb().size.z >= rad * 2.8
+	check.call("actors: the scarf spreads into a collar wider than the chest, seen from the heist's high camera",
+		wide, "aabb %s, chest %.2f" % [scarf.get_aabb() if scarf != null else AABB(), rad])
 	crew.set_night(true, side)
 	await tree.process_frame
 	var once := crew.find_children("crew_kit", "", false, false).size() == 1
