@@ -217,8 +217,10 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxqoZPf1wq2dbzRp7ZT` (cycle 252,
-2 December 2026 from about 03:14Z, started by the Opus 5.5 launcher).
+Latest lead cycle session: `session_01SNkKxpE11QYEbuqXDRigMW` (cycle 253,
+2 December 2026 from about 03:39Z, started by the Opus 5.5 launcher).
+Cycle 252's was `session_01SNkKxqoZPf1wq2dbzRp7ZT` (2 December, from
+about 03:14Z).
 Cycle 251's was `session_01SNkKxpSW5XEWQEKAVe8esd` (2 December, from
 about 02:39Z).
 Cycle 250's was `session_01SNkKxomvrnCXyiaqwWb5kd` (2 December, from
@@ -1243,6 +1245,18 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
+- **Cycle 253**, 2 December 2026, from about 03:39Z (session
+  `session_01SNkKxpE11QYEbuqXDRigMW`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). **Nothing merged:** no task
+  marked ready, so no gate run and no republish. The changes since cycle
+  252: LL1 fixed gdlint by splitting the light-card checks into
+  `look_light_cards_tests.gd` (af3475d1) and runs the full suite before
+  its blind pick (8ec04903); WM1 pushed the life pylon's rounds 1 to 3 and
+  the static coil ward with a shared ward ring (b1dde978). No new request
+  or message. **No session started:** every startable task still waits on
+  3D1-LL1-light (D25) or on the overseer's look (LEAD-OV8); LEAD-OV9
+  stands. Running: LL1, WM1; KT1 and GR1 idle waiting; SM1's seat free.
+
 - **Cycle 252**, 2 December 2026, from about 03:14Z (session
   `session_01SNkKxqoZPf1wq2dbzRp7ZT`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). **Nothing merged:** no
@@ -1274,33 +1288,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   (3D3-SM1-orders, LEAD-OV8); **LEAD-OV9** tells the overseer the lead
   has no task it may start (OV-R2). Running: LL1, WM1; KT1 idle waiting;
   SM1 told to stop (M84, not yet acked); GR1 idle.
-
-- **Cycle 250**, 2 December 2026, from about 01:20Z (session
-  `session_01SNkKxomvrnCXyiaqwWb5kd`, started by the Opus 5.5 launcher,
-  Opus 5.5 at effort medium by order 7). **OV-R9 done** (acked, D26):
-  3D1-LL1-light's `done_when` gains the card's D26 line (shadows and
-  patches at least 60% as bright in gray as the lit ground, bounced light,
-  no grass or flower shadows, one soft bush shadow) and the calibration
-  rule (the verifier reads the calibration pictures in
-  `reference/README.md` before a whole-picture score; the slice's exit
-  counts the lower of the verifier's and the overseer's); M81 to LL1.
-  **WM1-R5 to R8 granted** (world_view.gd, fx_ground.gd, stage_town.gd,
-  world_tests.gd, run.gd in 3D1-WM1-buildings' exceptions; M82) and
-  **KT1-R1 granted, KT1-R2's default stands** (world_model_tests.gd in
-  3D1-KT1-props' exceptions; M83). **Verify / merge:** 3D3-SM1-stealth
-  (ccce013c) merged at **9cbd538a** after the full checks passed on the
-  candidate d8e88bed (the first run failed only because this container
-  had not yet fetched Godot; `client/build.sh` then the run again). The
-  verifier on Opus 5.5 at effort high: MERGE, no must-fix; blind call
-  clear at close zoom, borderline clear at play size; line 9 at 10/20,
-  whole heist_play 6/20 read against the owner's calibration. SM1-R1's
-  hooks (run.gd, world_view.gd, two .uid files) granted at the merge.
-  Entry in `verdicts.md`; LEAD-OV8 tells the overseer the stealth pass is
-  handed off, so it looks at the pictures before 3D3-SM1-orders.
-  **Sessions:** none started. SM1's seat is free (M84: stop); it waits
-  for 3D1-GR1-ground, which starts after LL1-light merges (D25), and for
-  the overseer's look before 3D3-SM1-orders. Three builders run (WM1,
-  LL1, KT1); GR1 idle.
 
 - **Restart, 25 November 2026** (the overseer). The owner restarted the
   program on the 3D quality plan ("Based on the plan made by Fable, let's

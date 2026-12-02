@@ -5,6 +5,33 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 250**, 2 December 2026, from about 01:20Z (session
+  `session_01SNkKxomvrnCXyiaqwWb5kd`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). **OV-R9 done** (acked, D26):
+  3D1-LL1-light's `done_when` gains the card's D26 line (shadows and
+  patches at least 60% as bright in gray as the lit ground, bounced light,
+  no grass or flower shadows, one soft bush shadow) and the calibration
+  rule (the verifier reads the calibration pictures in
+  `reference/README.md` before a whole-picture score; the slice's exit
+  counts the lower of the verifier's and the overseer's); M81 to LL1.
+  **WM1-R5 to R8 granted** (world_view.gd, fx_ground.gd, stage_town.gd,
+  world_tests.gd, run.gd in 3D1-WM1-buildings' exceptions; M82) and
+  **KT1-R1 granted, KT1-R2's default stands** (world_model_tests.gd in
+  3D1-KT1-props' exceptions; M83). **Verify / merge:** 3D3-SM1-stealth
+  (ccce013c) merged at **9cbd538a** after the full checks passed on the
+  candidate d8e88bed (the first run failed only because this container
+  had not yet fetched Godot; `client/build.sh` then the run again). The
+  verifier on Opus 5.5 at effort high: MERGE, no must-fix; blind call
+  clear at close zoom, borderline clear at play size; line 9 at 10/20,
+  whole heist_play 6/20 read against the owner's calibration. SM1-R1's
+  hooks (run.gd, world_view.gd, two .uid files) granted at the merge.
+  Entry in `verdicts.md`; LEAD-OV8 tells the overseer the stealth pass is
+  handed off, so it looks at the pictures before 3D3-SM1-orders.
+  **Sessions:** none started. SM1's seat is free (M84: stop); it waits
+  for 3D1-GR1-ground, which starts after LL1-light merges (D25), and for
+  the overseer's look before 3D3-SM1-orders. Three builders run (WM1,
+  LL1, KT1); GR1 idle.
+
 - **Cycle 249**, 2 December 2026, from about 01:15Z (session
   `session_01SNkKxr9LmLtKg1uURq3AYH`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). The changes since cycle 248:
