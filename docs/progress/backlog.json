@@ -576,18 +576,18 @@
       "estimate_h": 10,
       "tier": 2,
       "critical": true,
-      "state": "resync",
+      "state": "merged",
       "claim": null,
       "prior_branch": "claude/3d-light",
       "prior_sha": "6da32dc6530158819862b24e0323892486356988",
       "ready_sha": null,
-      "merged_sha": null,
+      "merged_sha": "b4cdf494",
       "exceptions": [
         "client/tests/run.gd",
         "client/world/creature_model.gd"
       ],
-      "updated_at": "2026-12-01T22:20:00Z",
-      "updated_by": "lead (cycle 244)"
+      "updated_at": "2026-12-02T01:01:00Z",
+      "updated_by": "lead (cycle 248)"
     },
     {
       "id": "3D1-LL1-light",
@@ -1103,17 +1103,17 @@
       "estimate_h": 2,
       "tier": 2,
       "critical": false,
-      "state": "open",
+      "state": "merged",
       "claim": null,
       "prior_branch": null,
       "prior_sha": null,
       "ready_sha": null,
-      "merged_sha": null,
+      "merged_sha": "b4cdf494",
       "exceptions": [
         "sim/systems.json"
       ],
-      "updated_at": "2026-12-01T22:20:00Z",
-      "updated_by": "lead (cycle 244)"
+      "updated_at": "2026-12-02T01:01:00Z",
+      "updated_by": "lead (cycle 248)"
     },
     {
       "id": "3D3-SM1-stealth",
