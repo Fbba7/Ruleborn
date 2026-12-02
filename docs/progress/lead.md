@@ -217,8 +217,10 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxpSW5XEWQEKAVe8esd` (cycle 251,
-2 December 2026 from about 02:39Z, started by the Opus 5.5 launcher).
+Latest lead cycle session: `session_01SNkKxqoZPf1wq2dbzRp7ZT` (cycle 252,
+2 December 2026 from about 03:14Z, started by the Opus 5.5 launcher).
+Cycle 251's was `session_01SNkKxpSW5XEWQEKAVe8esd` (2 December, from
+about 02:39Z).
 Cycle 250's was `session_01SNkKxomvrnCXyiaqwWb5kd` (2 December, from
 about 01:20Z).
 Cycle 249's was `session_01SNkKxr9LmLtKg1uURq3AYH` (2 December, from
@@ -1241,6 +1243,20 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
+- **Cycle 252**, 2 December 2026, from about 03:14Z (session
+  `session_01SNkKxqoZPf1wq2dbzRp7ZT`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). **Nothing merged:** no
+  task marked ready, so no gate run and no republish. The changes since
+  cycle 251: LL1 pushed fb6e541b (light cards make no MultiMesh where
+  nothing glows; island budget 26 draw calls), merged main 92601443 into
+  its branch and runs the full suite before its blind pick and hand-off
+  (M85 acked); WM1 pushed the sculpted guardian post's rounds 1 to 3 and
+  a lease to 06:40Z (M82, M87 acked). KT1 reads late (02:56Z) but its
+  session is idle by design, waiting for 3D1-LL1-light on main (D25); no
+  restart. **No session started:** every startable task still waits on
+  3D1-LL1-light or on the overseer's look (LEAD-OV8); LEAD-OV9 stands.
+  Running: LL1, WM1; KT1 and GR1 idle waiting; SM1 idle (M84).
+
 - **Cycle 251**, 2 December 2026, from about 02:39Z (session
   `session_01SNkKxpSW5XEWQEKAVe8esd`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). **Nothing merged:** no task was
@@ -1285,19 +1301,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   for 3D1-GR1-ground, which starts after LL1-light merges (D25), and for
   the overseer's look before 3D3-SM1-orders. Three builders run (WM1,
   LL1, KT1); GR1 idle.
-
-- **Cycle 249**, 2 December 2026, from about 01:15Z (session
-  `session_01SNkKxr9LmLtKg1uURq3AYH`, started by the Opus 5.5 launcher,
-  Opus 5.5 at effort medium by order 7). The changes since cycle 248:
-  the four builders claimed and pushed. KT1 rendered its before set from
-  f959feba; WM1 pushed the sculpted hearth's round 2 pictures; LL1 found
-  the colour error is dim realm light, not a linear read, and asked
-  LL1-R5; SM1 runs the full checks on ccce013c (hiding ring re-rendered
-  from bit 4, M77 and M78 acked). **LL1-R5 granted** (realm_kit.gd and
-  stage_town.gd, one argument each, in 3D1-LL1-light's exceptions; M79 to
-  LL1, M80 to KT1). **Verify / merge:** nothing ready. **Sessions:** none
-  started; four builders (WM1, LL1, KT1, SM1), the cap. GR1 waits idle on
-  LL1-light (D25).
 
 - **Restart, 25 November 2026** (the overseer). The owner restarted the
   program on the 3D quality plan ("Based on the plan made by Fable, let's

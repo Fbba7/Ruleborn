@@ -5,6 +5,19 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 249**, 2 December 2026, from about 01:15Z (session
+  `session_01SNkKxr9LmLtKg1uURq3AYH`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 248:
+  the four builders claimed and pushed. KT1 rendered its before set from
+  f959feba; WM1 pushed the sculpted hearth's round 2 pictures; LL1 found
+  the colour error is dim realm light, not a linear read, and asked
+  LL1-R5; SM1 runs the full checks on ccce013c (hiding ring re-rendered
+  from bit 4, M77 and M78 acked). **LL1-R5 granted** (realm_kit.gd and
+  stage_town.gd, one argument each, in 3D1-LL1-light's exceptions; M79 to
+  LL1, M80 to KT1). **Verify / merge:** nothing ready. **Sessions:** none
+  started; four builders (WM1, LL1, KT1, SM1), the cap. GR1 waits idle on
+  LL1-light (D25).
+
 - **Cycle 248**, 2 December 2026, from about 00:20Z (session
   `session_01SNkKxoKRujdPWKoVi5QEA9`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). **OV-R8 done** (acked): the cap
