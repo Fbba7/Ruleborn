@@ -8,12 +8,15 @@
   "task_state": "working",
   "claimed_at": "2026-12-02T01:10:00Z",
   "lease_until": "2026-12-02T04:10:00Z",
-  "updated_at": "2026-12-02T01:12Z",
-  "expected_next_update_by": "2026-12-02T01:55Z",
-  "long_run": null,
+  "updated_at": "2026-12-02T01:45Z",
+  "expected_next_update_by": "2026-12-02T02:30Z",
+  "long_run": {
+    "log": "/tmp/check-ccce013cae483593c873c1d6983f3338244ab70b.log",
+    "expected_end": "2026-12-02T02:15Z"
+  },
   "progress_marker": {
     "last_green_sha": null,
-    "next_step": "Base merged (bit 4 on main); budgets.json data_files line added (M78). Re-render a hiding-ring picture from bit 4, run the full checks, record, set ready_sha."
+    "next_step": "Full checks running on ccce013c; on PASS record and set ready_sha."
   },
   "precheck": null,
   "gate_request": null,
