@@ -9,12 +9,12 @@
   "task_state": "in_progress",
   "claimed_at": "2026-12-02T00:25:00Z",
   "lease_until": "2026-12-02T06:40:00Z",
-  "updated_at": "2026-12-02T07:55:13Z",
-  "expected_next_update_by": "2026-12-02T08:39:13Z",
+  "updated_at": "2026-12-02T08:01:40Z",
+  "expected_next_update_by": "2026-12-02T08:45:40Z",
   "long_run": null,
   "progress_marker": {
-    "last_green_sha": "fe625c01c65228d967961d295707c093e511c864",
-    "next_step": "Vault round 14 applies WM1-R11's default (upper part grows, foot unchanged; vault/round14/notes.md, WM1.md Handoff): at FULL the vault covers 1.50x the hearth, 2.00x the garden, 1.29x the storehouse (MID 1.54, 2.01, 1.30), 1.16x the star well and 1.12x the guardian post. 1.5x the storehouse is not reached: the heist world test keeps the vault under 3.0 m wide (2.930 now; not loosened) and extra height adds almost no screen area. Q4: c0 0.945, c2 0.974, g0 1.00, g1 0.964; c1 0.08 as before the round. Split 60; 1,773/677 triangles; client tests 519 ok, 25 server-bound. Next: full checks on 28fb14a9 are running (started 07:15Z; client tests already 519 ok, 25 server-bound). Ready waits for 3D1-LL1-light on main (D25), then merge main, R8 with R9, final pictures, blind re-score with grounding, route check, shared 60k triangles with KT1-props. Blind scores so far: vault round 7 6/14; heist_play round 4 10/20; D20's 20/20 and D21's 16/20 not reached."
+    "last_green_sha": "28fb14a9d7784f47946e955918d5d8e57ce0aed7",
+    "next_step": "Vault round 14 applies WM1-R11's default (upper part grows, foot unchanged; vault/round14/notes.md, WM1.md Handoff): at FULL the vault covers 1.50x the hearth, 2.00x the garden, 1.29x the storehouse (MID 1.54, 2.01, 1.30), 1.16x the star well and 1.12x the guardian post. 1.5x the storehouse is not reached: the heist world test keeps the vault under 3.0 m wide (2.930 now; not loosened) and extra height adds almost no screen area. Q4: c0 0.945, c2 0.974, g0 1.00, g1 0.964; c1 0.08 as before the round. Split 60; 1,773/677 triangles; client tests 519 ok, 25 server-bound. Full checks of 28fb14a9 (round 14) PASS (08:01Z). Ready waits for 3D1-LL1-light on main (D25), then merge main, R8 with R9, final pictures, blind re-score with grounding, route check, shared 60k triangles with KT1-props. Blind scores so far: vault round 7 6/14; heist_play round 4 10/20; D20's 20/20 and D21's 16/20 not reached."
   },
   "precheck": null,
   "gate_request": null,
