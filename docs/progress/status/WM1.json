@@ -9,12 +9,12 @@
   "task_state": "in_progress",
   "claimed_at": "2026-12-02T00:25:00Z",
   "lease_until": "2026-12-02T06:40:00Z",
-  "updated_at": "2026-12-02T04:00:05Z",
-  "expected_next_update_by": "2026-12-02T04:45:05Z",
+  "updated_at": "2026-12-02T04:20:49Z",
+  "expected_next_update_by": "2026-12-02T05:05:49Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": null,
-    "next_step": "buildings, pylon and both wards done (about 16-18/20 each); WM1-R5 (world_view) and WM1-R6 (fx_ground: heist wards and pylons as their sculpted models, test passes) on the branch; WM1-R8 (home screen) built and its test passes, but it turns LL1's look_light_shadows_tests _follow red (its _footprint reads only the merged houses mesh), so it is held off the branch pending WM1-R9; next: the shade-split measures, the vault's D20 rework, the bytes report"
+    "next_step": "buildings, pylon and both wards done (about 16-18/20 each); WM1-R5, WM1-R6 on the branch; WM1-R8 held pending WM1-R9. Now: the vault's D20 rework (drum, door, hoard and dome carved in a grown space above the tile-sized pad and plinth; bake key moved to the game's noon sun so its shade side is the sun's), round 1 rendered on the heist screen: it is now near the hearth house's size, not yet wider; next rounds widen the upper part. Shade splits measured (lit minus shade, gray levels): storehouse 42, lantern ward 48, hearth 37 and vault 36 still under 40, being fixed. Full checks of d2fb2268 running"
   },
   "precheck": null,
   "gate_request": null,
