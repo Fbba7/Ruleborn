@@ -1,6 +1,6 @@
 # SM1 stealth markers: progress
 
-- Status: working. 3D3-SM1-orders (Q8), send-back M100 done; full checks running on 5ab900d2 (started 08:27Z), ready_sha follows.
+- Status: ready. 3D3-SM1-orders (Q8), send-back M100 done; full checks PASS on 5ab900d2 (09:09:57Z), recorded; ready_sha 5ab900d2, waiting for the verifier.
 - Progress: M100 must-fix and cheap points in; base merged; the code review's two Important faults fixed after failing checks.
 - Done: foresee() only on a change of crew member, its tile, the target tile or the realm; wall-tone check; README path from route(); stronger far/mid zones and noise field.
 - Next: the verifier's review and the merge (hook lines SM1-R4 as exceptions). Follow-up for the lead: M96/SM1-R6, the gait menu clipping at TEXT=200.
@@ -42,7 +42,7 @@
 - **Follow-up for the lead (M96, SM1-R6):** at TEXT=200 the gait menu
   (heist_screen.gd, `open_gait_menu`, not SM1's file) runs off the left edge
   ("rouch"). Q8 merges without it; a small fix task for the menu's owner.
-- Full checks running on 5ab900d2 (started 08:27Z).
+- Full checks PASS on 5ab900d2 (09:09:57Z, All checks passed), recorded with run_checks; ready_sha set. Later commits touch only SM1.md and the status file. owners.py diff lists only the two .uid files of SM1-R4.
 
 ### 3D3-SM1-orders (Q8), first rounds, 2 December 2026
 
