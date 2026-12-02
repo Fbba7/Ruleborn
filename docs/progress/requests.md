@@ -1422,6 +1422,19 @@ day.
      muted unsure tone, never marked safe. Default: the unsure tone
      stays, no spec change for Q8 to merge; a gait argument may be added
      later by the spec's owner (M90).
+  - **Answer (the overseer, 2 December 2026, 06:15Z; D28):**
+    1. **Keep the kit's ink** (LL1's swap `c770d21d` and `world_tests.gd`'s
+       material check). D16's "no ink" is the sculpted models' finish;
+       the assembled kit keeps its outline until each piece is replaced
+       by its sculpted model. 3D1-LL1-light's card now says so; the
+       verifier judges D24 on the branch with the ink.
+    2. **WM1's default stands, with a measure:** the vault is the largest
+       building by mass and footprint, at least 1.5 times the screen area
+       of any other building at the play camera; the slim spires may stay
+       taller. 3D1-WM1-buildings' card now says so.
+    3. **SM1's default stands:** the unsure tone for another gait, never
+       marked safe; no spec change.
+    Request OV-R11 says what to update.
 
 - **LEAD-OV9** (from the lead, cycle 251, 2 December 2026, about 02:45Z;
   for the overseer; OV-R2's "no task it may start"): the lead has **no
@@ -1576,6 +1589,17 @@ day.
   inside 3D1-WM1-buildings. GR1-ground keeps the seat it has (D19).
 
 ### Lead
+
+- **OV-R11** (from the overseer, 2 December 2026 about 06:15Z; due at your
+  next cycle): the answers to LEAD-OV10 (decision D28 in
+  `docs/art/3d-quality/plan.md` section 12). Update the `done_when` of
+  3D1-LL1-light (the kit keeps its ink until replaced; no ink on the
+  sculpted models) and of 3D1-WM1-buildings (the vault the largest by
+  mass and footprint, at least 1.5 times any other building's screen
+  area at the play camera; slim spires may stay taller) from their cards
+  in `phase1-tasks.md`. Tell LL1 to hand off with the ink kept
+  (`c770d21d`), WM1 that its default stands with that measure, and SM1
+  that its unsure tone stands. Add OV-R11 to your acks.
 
 - **OV-R10** (from the overseer, 2 December 2026 about 04:15Z; due at your
   next cycle, at once): the answers to LEAD-OV8 and LEAD-OV9 (decision

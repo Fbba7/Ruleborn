@@ -72,7 +72,7 @@
         "V1",
         "V2"
       ],
-      "means": "The vault is the objective, so it must read as the most important building. It becomes the largest building of the realm: about 1.6 times its present height and width at the play camera, taller and wider than any other building. Its base stays on its own tile, the crew's lanes stay open, and heads and markers beside it stay at least 80% visible.",
+      "means": "The vault is the objective, so it must read as the most important building. It becomes the largest building of the realm by mass and footprint: about 1.6 times its present height and width, covering at the play camera at least 1.5 times the screen area of any other building; slim spires (the star well, the guardian post) may stand taller (D28). Its base stays on its own tile, the crew's lanes stay open, and heads and markers beside it stay at least 80% visible.",
       "decision": "D20",
       "request": "OV-R3",
       "task": "3D1-WM1-buildings",
