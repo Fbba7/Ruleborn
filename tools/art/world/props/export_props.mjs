@@ -36,14 +36,14 @@ const THREADS = Number(arg('--threads', String(Math.max(1, Math.min(8, os.cpus()
 // 9,000 triangles.
 const SIZE = 512;
 export const SPEC = {
-  tree_a: { cell: 0.02, tris: 170 },
-  tree_b: { cell: 0.02, tris: 150 },
-  tree_blossom_a: { cell: 0.02, tris: 170 },
-  tree_blossom_b: { cell: 0.02, tris: 150 },
-  boulder: { cell: 0.012, tris: 80 },
-  stones: { cell: 0.01, tris: 60 },
-  bush: { cell: 0.014, tris: 70 },
-  bush_bloom: { cell: 0.014, tris: 70 },
+  tree_a: { cell: 0.02, tris: 112 },
+  tree_b: { cell: 0.02, tris: 100 },
+  tree_blossom_a: { cell: 0.02, tris: 112 },
+  tree_blossom_b: { cell: 0.02, tris: 100 },
+  boulder: { cell: 0.012, tris: 56 },
+  stones: { cell: 0.01, tris: 40 },
+  bush: { cell: 0.014, tris: 48 },
+  bush_bloom: { cell: 0.014, tris: 48 },
 };
 const UNDERSIDE = 0.012;
 

@@ -1164,8 +1164,7 @@ func _clear_of_signature(p: Vector2, r: float, tall: bool) -> bool:
 ## grid, so the border never reads bare. Trees stand back from the very rim
 ## (they would hang over the cliff); the stones sit nearest it.
 func place_edge(isl: IslandBuilder) -> void:
-	var clumps := [["tree", "bush", "stones"], ["boulder", "stones", "bush"], ["tree", "tree", "bush"],
-		["bush", "boulder", "stones"]]
+	var clumps := [["tree", "bush"], ["boulder", "stones"], ["tree", "stones"], ["bush", "boulder"]]
 	for s in EDGE_SECTORS:
 		var placed := 0
 		var members: Array = clumps[(s * 5 + isl.island_seed) % clumps.size()]

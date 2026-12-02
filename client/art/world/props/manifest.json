@@ -5,19 +5,19 @@
   "realm": "heart (tinted in the game)",
   "size": 512,
   "tris": {
-    "tree_a": 169,
-    "tree_b": 149,
-    "tree_blossom_a": 169,
-    "tree_blossom_b": 149,
-    "boulder": 80,
-    "stones": 60,
-    "bush": 69,
-    "bush_bloom": 69
+    "tree_a": 111,
+    "tree_b": 100,
+    "tree_blossom_a": 111,
+    "tree_blossom_b": 100,
+    "boulder": 56,
+    "stones": 40,
+    "bush": 47,
+    "bush_bloom": 47
   },
   "files": [
     "props.glb",
     "props_paint.jpg",
     "props_mask.png"
   ],
-  "bytes": 251215
+  "bytes": 231529
 }
