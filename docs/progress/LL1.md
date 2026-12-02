@@ -39,6 +39,8 @@ Ready at `ready_sha` in `docs/progress/status/LL1.json`. Full checks are recorde
 - `realm_kit.gd:425` and `stage_town.gd:41`, granted as LL1-R5.
 - `client/tests/world_tests.gd`, granted as LL1-R6.
 
+**Code review before the handoff:** every island on a look now follows the hour (StagePlan's outer isles kept the whole lift and lost their light cards; test `_second_isle`, red first). The soft-tone test holds the shader to its tones. Lint fixes split the light tests across `look_light_cards_tests.gd`. The review's remaining notes for the verifier are in the audit README, "Code review before the handoff".
+
 
 ### The fourth resync (send-back of 1 December 2026, 21:05Z), point by point
 Ready at the commit named in `docs/progress/status/LL1.json`
