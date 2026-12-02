@@ -56,6 +56,7 @@ func run() -> void:
 	_ink(view)
 	_soft()
 	_cards(view)
+	_bare_cards()
 	_undersides()
 	view.queue_free()
 	await tree.process_frame
@@ -980,6 +981,23 @@ func _soft() -> void:
 		"figures stepped %s, kit soft %s" % [stepped >= 0, kit_soft])
 
 
+## Where nothing glows (a bare island), the cards make no MultiMesh at all,
+## so the island's share of §21.3's draw calls is unchanged.
+func _bare_cards() -> void:
+	var world := Node3D.new()
+	tree.root.add_child(world)
+	var look := WorldLook.new(world)
+	var statics := Node3D.new()
+	world.add_child(statics)
+	look.island(statics, Vector2i(14, 14), 5, RealmPalette.of("skyfield"), "skyfield")
+	look.set_hour(23)
+	var node := statics.get_node_or_null(LookLightCards.NAME)
+	var drawers := node.find_children("*", "MultiMeshInstance3D", true, false).size() if node != null else -1
+	check.call("light cards: an island where nothing glows makes no cards and costs no draw call (21.3)",
+		node != null and drawers == 0, "cards node %s, %d MultiMesh drawers" % [node != null, drawers])
+	world.free()
+
+
 ## Windows and lamps are lit at dusk and night, their glow drawn by light
 ## cards (camera-facing soft discs added over the scene, one draw call),
 ## with no full-screen pass; by day the cards are hidden and cost nothing
@@ -990,10 +1008,10 @@ func _cards(view: WorldView) -> void:
 	var shown := {}
 	var count := 0
 	var near := true
-	var node: MultiMeshInstance3D = null
+	var node: LookLightCards = null
 	for at_hour: int in [12, 19, 23]:
 		view.set_sky_hour(at_hour)
-		node = view.statics.get_node_or_null("LightCards") as MultiMeshInstance3D
+		node = view.statics.get_node_or_null("LightCards") as LookLightCards
 		if node == null or not node.has_method("follow"):
 			break
 		node.call("follow")
@@ -1037,8 +1055,10 @@ func _cards(view: WorldView) -> void:
 		"dawn strength %.2f (dusk %s), cards on a dull piece %d" % [dawn, strengths.get(19, 0.0), dull_cells])
 	var m := node.material_override as ShaderMaterial if node != null else null
 	var code := m.shader.code if m != null and m.shader != null else ""
+	var drawers: Array[Node] = node.find_children("*", "MultiMeshInstance3D", false, false) if node != null else []
 	var card := code.contains("blend_add") and code.contains("unshaded") and not code.contains("screen_texture") \
-		and node.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		and drawers.size() == 1 \
+		and (drawers[0] as GeometryInstance3D).cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	check.call("windows and lamps glow at dusk and night through light cards on their glowing parts, hidden by day",
 		node != null and card and count >= 3 and near and not shown.get(12, true) and shown.get(19, false) \
 			and shown.get(23, false) and float(strengths.get(23, 0.0)) > float(strengths.get(19, 0.0)) \

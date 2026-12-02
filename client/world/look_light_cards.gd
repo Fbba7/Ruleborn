@@ -1,10 +1,11 @@
 class_name LookLightCards
-extends MultiMeshInstance3D
+extends Node3D
 ## Windows and lamps lit at dusk and night (3D1-LL1-light): a light card, a
 ## soft camera-facing disc added over the scene, stands on each glowing part
 ## of the kit (a window, a lantern, a crystal: the vertex colour's alpha
 ## under 1, which kit_toon turns to emission). One MultiMesh, one draw call,
-## and no full-screen pass; by day the node is hidden and costs nothing.
+## and no full-screen pass; by day the node is hidden and costs nothing, and
+## where nothing glows the MultiMesh is not made at all (§21.3's island share).
 ##
 ## What stands changes after the island is laid (the view adds its kit, the
 ## home redraws its town), so the cards follow the statics as the shadow
@@ -33,8 +34,17 @@ var laid := PackedVector3Array()
 var strength := 0.0:
 	set(value):
 		strength = value
-		visible = strength > 0.0 and multimesh.instance_count > 0
-		(material_override as ShaderMaterial).set_shader_parameter("strength", strength)
+		visible = strength > 0.0 and multimesh != null and multimesh.instance_count > 0
+		material_override.set_shader_parameter("strength", strength)
+## The cards' MultiMesh, or null while nothing glows.
+var multimesh: MultiMesh:
+	get:
+		return _drawer.multimesh if _drawer != null else null
+## The cards' material (made once, kept while the drawer comes and goes).
+var material_override: ShaderMaterial
+
+var _drawer: MultiMeshInstance3D
+var _quad: ArrayMesh
 
 var _statics: Node3D
 var _seen := 0
@@ -49,14 +59,9 @@ static var _glow_default := {}
 func _init(statics: Node3D) -> void:
 	name = NAME
 	_statics = statics
-	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var m := ShaderMaterial.new()
-	m.shader = preload("res://world/look_light_card.gdshader")
-	m.render_priority = 2
-	material_override = m
-	multimesh = MultiMesh.new()
-	multimesh.transform_format = MultiMesh.TRANSFORM_3D
-	multimesh.use_colors = true
+	material_override = ShaderMaterial.new()
+	material_override.shader = preload("res://world/look_light_card.gdshader")
+	material_override.render_priority = 2
 	var plane := PlaneMesh.new()
 	plane.size = Vector2.ONE
 	var arrays := plane.get_mesh_arrays()
@@ -64,12 +69,33 @@ func _init(statics: Node3D) -> void:
 	white.resize((arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array).size())
 	white.fill(Color.WHITE)
 	arrays[Mesh.ARRAY_COLOR] = white
-	var quad := ArrayMesh.new()
-	quad.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-	multimesh.mesh = quad
-	# Cards stand anywhere over the island, and are spread in view space.
-	extra_cull_margin = 4.0
+	_quad = ArrayMesh.new()
+	_quad.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 	visible = false
+
+
+## Makes the MultiMesh when the first card is laid, and drops it when none is.
+func _drawer_for(count: int) -> void:
+	if count == 0:
+		if _drawer != null:
+			_drawer.queue_free()
+			remove_child(_drawer)
+			_drawer = null
+		return
+	if _drawer != null:
+		return
+	_drawer = MultiMeshInstance3D.new()
+	_drawer.name = "Cards"
+	_drawer.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_drawer.material_override = material_override
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_colors = true
+	mm.mesh = _quad
+	_drawer.multimesh = mm
+	# Cards stand anywhere over the island, and are spread in view space.
+	_drawer.extra_cull_margin = 4.0
+	add_child(_drawer)
 
 
 func _process(delta: float) -> void:
@@ -93,8 +119,12 @@ func follow() -> void:
 	_seen = seen
 	_drawn = true
 	var cells := _cells(pieces, _statics)
-	multimesh.instance_count = cells.size()
+	_drawer_for(cells.size())
 	laid.resize(cells.size())
+	if cells.is_empty():
+		strength = strength
+		return
+	multimesh.instance_count = cells.size()
 	for i in cells.size():
 		var cell: Array = cells[i]
 		var count: int = cell[2]
