@@ -387,7 +387,7 @@ const paintTable = painter({
   [IRON]: { pal: PAL[IRON], kind: METAL },
   [LANTERN]: { pal: PAL[LANTERN], kind: GLOW, emit: EMIT[LANTERN] },
   [DARK]: { pal: PAL[DARK], kind: MATTE },
-});
+}, { turns: true });
 
 export function paint(m, x, y, z, nx, ny, nz, ao, cx) {
   return paintTable(m, x, y, z, nx, ny, nz, ao, cx);

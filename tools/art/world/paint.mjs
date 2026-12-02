@@ -11,6 +11,13 @@
 //     pattern is broad (blocks, tiers, planks) before it is fine;
 //   - one neutral bake: everything is painted in heart's colours and the
 //     game tints walls, roofs, trim and glows through the mask.
+//
+// A building the game turns to face its lanes (every kind but the round
+// vault) cannot carry the sun in its bake: turned a quarter, its baked lit
+// side would face away from the game's sun. Its table is painted with
+// `{ turns: true }`: the key light comes from straight overhead (tops lit,
+// sides even, undersides dark), and world_model.gdshader's own sun light
+// makes the lit and shade sides in the game, whichever way it faces.
 
 import { clamp, mix, smoothstep, len2, len3, fbm3, noise3, hash2, voronoi2 } from './sdf.mjs';
 
@@ -92,11 +99,13 @@ export function planks(u, v, w, pal, x, y, z) {
 //   pattern(m, x, y, z, nx, ny, nz, pal) -> a base colour, or undefined for
 //   the plain mid tone brightened toward its top.
 // The paint returns [r, g, b, wall, roof, trim, glow], as bake.mjs reads it.
-export function painter(table) {
+export function painter(table, opts = {}) {
+  const turns = !!opts.turns;
+  const K = turns ? [0, 1, 0] : L;
   return function paint(m, x, y, z, nx, ny, nz, ao, cx) {
     const spec = table[m] || table[0];
     const pal = spec.pal;
-    const ndl = ndotl(nx, ny, nz);
+    const ndl = nx * K[0] + ny * K[1] + nz * K[2];
     const t = clamp(0.5 + 0.5 * ndl, 0, 1);
     let base = spec.pattern ? spec.pattern(m, x, y, z, nx, ny, nz, pal) : undefined;
     if (!base) base = lerp3(pal[1], pal[0], smoothstep(0.3, 0.9, ny) * 0.5);
@@ -106,16 +115,16 @@ export function painter(table) {
       col = base;
     } else {
       let lit;
-      if (kind === FORM) lit = 0.46 + 0.72 * smoothstep(0.3, 0.95, t);
+      if (kind === FORM) lit = turns ? 0.74 + 0.36 * smoothstep(0.3, 0.95, t) : 0.46 + 0.72 * smoothstep(0.3, 0.95, t);
       else if (kind === METAL) {
-        const hx = L[0] + V[0], hy = L[1] + V[1], hz = L[2] + V[2];
+        const hx = K[0] + V[0], hy = K[1] + V[1], hz = K[2] + V[2];
         const ndh = clamp((nx * hx + ny * hy + nz * hz) / len3(hx, hy, hz), 0, 1);
         col = lerp3(pal[2], col, smoothstep(-0.45, 0.35, ndl));
         col = lerp3(col, pal[0], clamp(Math.pow(ndh, 10) * 2.0, 0, 1));
         col = lerp3(col, [1, 1, 0.92], clamp((Math.pow(ndh, 40) - 0.2) * 1.4, 0, 0.7));
         lit = 0.8 + 0.25 * t;
       } else if (kind === MATTE) lit = 0.75 + 0.3 * t;
-      else lit = 0.62 + 0.5 * smoothstep(0.15, 0.95, t);
+      else lit = turns ? 0.78 + 0.3 * smoothstep(0.15, 0.95, t) : 0.62 + 0.5 * smoothstep(0.15, 0.95, t);
       col = mul3(col, lit);
       // The shade side cools toward the toon ramp's violet; the lit side warms.
       if (kind === FORM || kind === SOFT) {
