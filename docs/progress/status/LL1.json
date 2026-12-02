@@ -9,12 +9,12 @@
   "task_state": "in_progress",
   "claimed_at": "2026-12-02T01:07:00Z",
   "lease_until": "2026-12-02T05:40:00Z",
-  "updated_at": "2026-12-02T03:05:00Z",
-  "expected_next_update_by": "2026-12-02T03:50:00Z",
+  "updated_at": "2026-12-02T03:30:00Z",
+  "expected_next_update_by": "2026-12-02T04:15:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "ac8eadf6",
-    "next_step": "Done since: light cards fixed after review (only on parts that glow, a little at dawn, glows read at load; 36e28dea); kit undersides in soft shade and a taller wall-foot shade (bf2f79d8); rounds 2 and 3 pictures in docs/art/3d-quality/audit/light; D24 crops (emberreach 19 and verdant 23 by the vault) show no side blackened; heist at dusk 86 draw calls. Branch brought onto main 92601443. Next: full suite (running), main render for a blind pick, handoff with the score, run_checks."
+    "next_step": "Done since: an island with no glow makes no light-card MultiMesh, so the island budget stays at 26 calls (fb6e541b); gdlint fixed by splitting the cards checks into client/tests/look_light_cards_tests.gd (af3475d1). run_checks running on af3475d1; main's render for the blind pick restarted (its worktree lacked the native library). Next: blind pick against main, Q1-Q3 and budget, score, handoff."
   },
   "precheck": null,
   "gate_request": null,
@@ -180,5 +180,5 @@
   ],
   "answers": [],
   "notes": "3D1-LL1-light on Opus 5.5 at effort medium, after 3D1-LL1-shadows merged at b4cdf494 (lead cycle 248). Colour finding: on this renderer (Compatibility, display-space maths) vertex colours are NOT read as linear: toon and kit_toon under a white sun at energy 1 show the design hex within 6. The real colour error is dim light: in each realm's noon light a fully lit top shows 0.32 (lanternvale) to 0.77 (verdant) of its design brightness, because the realm suns (0.13 to 0.50) and the sky fill (0.24) are low. The fix is in world_look.gd, with a real-render test (look_light_colour_tests.gd, run by tools/render/shoot.sh). FYI: the owner's R3 'random shadows close to the bushes' fix is inside look_shadow_patches.gd (owned): no patch under grass, flower, smoke or drop pieces (Geo.Anim 8-10), and a small soft patch (0.75 wide, 0.5 dense) for pieces under 1 m.",
-  "next_step": "Done since: light cards fixed after review (only on parts that glow, a little at dawn, glows read at load; 36e28dea); kit undersides in soft shade and a taller wall-foot shade (bf2f79d8); rounds 2 and 3 pictures in docs/art/3d-quality/audit/light; D24 crops (emberreach 19 and verdant 23 by the vault) show no side blackened; heist at dusk 86 draw calls. Branch brought onto main 92601443. Next: full suite (running), main render for a blind pick, handoff with the score, run_checks."
+  "next_step": "Done since: an island with no glow makes no light-card MultiMesh, so the island budget stays at 26 calls (fb6e541b); gdlint fixed by splitting the cards checks into client/tests/look_light_cards_tests.gd (af3475d1). run_checks running on af3475d1; main's render for the blind pick restarted (its worktree lacked the native library). Next: blind pick against main, Q1-Q3 and budget, score, handoff."
 }
