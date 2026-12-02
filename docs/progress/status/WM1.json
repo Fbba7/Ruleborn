@@ -9,7 +9,7 @@
   "task_state": "in_progress",
   "claimed_at": "2026-12-02T00:25:00Z",
   "lease_until": "2026-12-02T06:40:00Z",
-  "updated_at": "2026-12-02T05:20:51Z",
+  "updated_at": "2026-12-02T05:21:19Z",
   "expected_next_update_by": "2026-12-02T06:05:51Z",
   "long_run": null,
   "progress_marker": {
@@ -45,6 +45,11 @@
       "id": "M87",
       "acked_at": "2026-12-02T02:58:54Z",
       "note": "shared 60,000-triangle budget with KT1-props (second to merge measures); world_tests.gd shared with LL1 (second merges main first, keeps both)"
+    },
+    {
+      "id": "M91",
+      "acked_at": "2026-12-02T05:21:19Z",
+      "note": "WM1-R9 granted (look_light_shadows_tests.gd, the 4-line _footprint change only); applied with WM1-R8 after merging main with LL1-light in, keeping LL1's changes. WM1-R10 to the overseer; default applies meanwhile"
     }
   ],
   "requests": [
@@ -81,14 +86,14 @@
       "to": "lead",
       "ask": "owners exception for 3D1-WM1-buildings on client/tests/look_light_shadows_tests.gd (LL1's): with WM1-R8 the home's sculpted buildings stand as their own models beside StageTown.houses, so _footprint (the town's houses as drawn) also merges the AABBs of the town's children that have meta \"model\" (4 lines; the check and its assertion unchanged). Without it _follow reads only the doorstep and fails although the patches do follow the model (measured: one laid at each mid, moved and removed with the building). The patch is in docs/progress/WM1.md",
       "default": "if granted, WM1-R8 and this 4-line change land together before ready; if not answered by ready, the home screen stays on the kit and the handoff says so",
-      "answer": null
+      "answer": "granted by the lead in cycle 256 (M91); lands with WM1-R8 after main (with LL1-light) is merged in"
     },
     {
       "id": "WM1-R10",
       "to": "lead",
       "ask": "D20 says the vault is taller and wider than any other building of the realm. It is now wider than every sculpted kind and taller than every broad one (hearth 2.0, storehouse 1.86, garden 1.48; vault 3.03 m), but the two spire kinds, star_well (3.8 m) and guardian_post (4.3 m with its flag), stay taller: they are slim towers. Raising the vault above them would make it about 2.7x its old height, far past D20's 'about 1.6x'. For the overseer (D20)",
       "default": "the vault leads in width and mass and is taller than every broad building; the spires keep their height. The handoff says so",
-      "answer": null
+      "answer": "sent to the overseer as LEAD-OV10 (cycle 256); default applies meanwhile"
     }
   ],
   "answers": [],
