@@ -9,18 +9,22 @@
   "task_state": "claimed",
   "claimed_at": "2026-12-02T04:20:00Z",
   "lease_until": "2026-12-02T08:30:00Z",
-  "updated_at": "2026-12-02T06:03:00Z",
-  "expected_next_update_by": "2026-12-02T06:48:00Z",
+  "updated_at": "2026-12-02T06:17:00Z",
+  "expected_next_update_by": "2026-12-02T07:02:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": null,
-    "next_step": "round 2 pushed (12d98f94); round 3 in progress: a failing test for the Q3 levers is red as it should be (light kinds' far floor held up, the emberling darker, the guard's sash a deep red under its gold trim), the fix is in and being rendered"
+    "next_step": "round 3 code is in and its tests pass (31 creature and actor checks): the Q3 levers, the sneak clip built from each kind's walk, and AC1-R5 way (a), where the guard's sash and lantern are one mesh 'guard_gear'. Next: the full tests, then the round-3 renders and scores"
   },
   "precheck": null,
   "gate_request": null,
   "ready_sha": null,
   "stop_at": "2026-12-08T21:00:00Z",
-  "acks": [],
+  "acks": [
+    "M88",
+    "M89",
+    "M93"
+  ],
   "requests": [
     {
       "id": "AC1-R1",
@@ -105,12 +109,24 @@
       "due": "2026-12-02T12:03:00Z",
       "default": "AC1 changes only model_clip's crouch line (\"walk\" to \"sneak\") and its doc comment in fx_motion.gd, under this request; a model without a sneak clip falls back to its walk in CreatureModel.play, so nothing else changes; the owners diff shows the one file",
       "escalate_to": "lead"
+    },
+    {
+      "id": "AC1-R7",
+      "from": "AC1",
+      "to": "lead",
+      "ask": "Q3's 'under 5% of a figure's pixels near the ground's gray' cannot be reached for some figures at the heist's 40 px. The outline's fade from ink to paint alone crosses the ground's luma band and makes up 1.5 to 8.3% of a figure's pixels (measured per figure on heist_play). Round 3 figures: play c0 6.1%, c1 14.2%, c2 10.3%, g0 12.0%, g1 13.5%. Please raise the card misfit with the overseer (the done-when's 5% against the outline D16 keeps).",
+      "files": [],
+      "blocking": false,
+      "created_at": "2026-12-02T06:17:00Z",
+      "due": "2026-12-02T12:17:00Z",
+      "default": "best effort: each figure's Q3 well below main's, the per-figure numbers and the seam's share in the handoff and the compare report, and the verifier judges it with the outline picture (D16). If D16 drops the outline on figures, Q3 is measured again without it",
+      "escalate_to": "lead"
     }
   ],
   "answers": [
     {
       "id": "AC1-R1",
-      "answer": "granted as client/tests/run.gd (lead cycle 255, M88); run.gd is at gdlint's 1000-line cap, so ActorTests shares line 615 with CreatureTests (one line, semicolon), and the chain in creature_tests.gd is removed"
+      "answer": "granted as client/tests/run.gd (lead cycle 255, M88); run.gd is at gdlint's 1000-line cap, so ActorTests shares line 615 with CreatureTests (one line, semicolon), and the chain in creature_tests.gd is removed; superseded by cycle 256 (M89): granted as client/tests/creature_tests.gd, the chain is at the end of CreatureTests.run() and client/tests/run.gd equals main's again (done)"
     },
     {
       "id": "AC1-R2",
@@ -123,7 +139,11 @@
     {
       "id": "AC1-R4",
       "answer": "default stands (cycle 255)"
+    },
+    {
+      "id": "AC1-R5",
+      "answer": "way (a) granted, creature_tests.gd lines 113-116 (cycle 257, M93). Done on the branch: the guard's sash and lantern are one mesh 'guard_gear', and the test finds each part in it by its vertex colour. The take-off line that followed (it looked up the old 'lantern' node by name) now checks for 'guard_gear', so it keeps checking that the gear is removed and is not loosened. Both lines are in the owners diff"
     }
   ],
-  "next_step": "Round 3: Q3 under 5% per figure and a larger scarf; then the sneak clip (L6, AC1-R6) and the outline picture (D16)."
+  "next_step": "Round 3: full tests, renders of the four shots, compare (draw calls about 90 against 89), pictures and scores in audit/actors/round3; then the outline on/off picture (D16), the simpler figure at distance if the budget needs it, and the handoff"
 }
