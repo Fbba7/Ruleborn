@@ -2,8 +2,8 @@
   "_comment": "The live backlog (docs/guides/agent-protocol.md, 'The task format'); the lead writes it on main. Since 25 November 2026 the product tasks are the 3D quality wave (docs/art/3d-quality/plan.md, section 6 'Phases' and section 7 'Tracks'), started by the owner (CLAUDE.md order 1). Models and efforts follow CLAUDE.md order 7: each task names its model and effort; every task is reviewed by a verifier on Opus 5.5 at effort high before it merges. Tasks of the UI wave are kept below as history. Owner tasks (assigned_to 'owner') are never claimed by an agent.",
   "wave": "3D quality wave",
   "phase": 1,
-  "updated_at": "2026-12-02T02:30:00Z",
-  "updated_by": "lead (cycle 250)",
+  "updated_at": "2026-12-02T04:30:00Z",
+  "updated_by": "lead",
   "stop_at": "2026-12-08T21:00:00Z",
   "lease_hours": 3,
   "status_every_minutes": 45,
@@ -829,11 +829,11 @@
         "docs/art/3d-quality/audit/actors/**"
       ],
       "deps": [
-        "3D1-LL1-shadows",
-        "3D1-LL1-light"
+        "3D1-LL1-shadows"
       ],
       "done_when": [
         "each figure in the heist has its own shadow; under 5% of a figure's pixels sit near the ground's gray (Q3); crew are told from guards at a glance; the slice's cast has a sneak clip told apart from walk and run; one picture shows the figures with their thin outline and without it, on the softly shaded world, and the builder recommends one; figures that share a tile or stand together by the vault are drawn apart, so that each head is at least 80% visible (Q4), with no change to where the game's rules place them; a simpler figure is drawn at distance where the budget needs it, with nothing lost at the play camera; `art/design/` is not edited; rules 1 to 7.",
+        "Starts now in its own files (D27, OV-R10; deps to start: 3D1-LL1-shadows, merged); merges only after 3D1-LL1-light is on main, with its pictures rendered and checked on that main: build and revise now, bring main in and re-render before marking ready",
         "Kept from the seeded card: Plan section 5, L5 and the sneak clip of L6, on the slice's cast; art/design/ not edited",
         "Rules 1 to 7 of docs/art/3d-quality/phase1-tasks.md: read reference/README.md (the bar and the scoring sheet), plan.md sections 4 to 8 and the card first; at least three look-and-revise rounds scored with the scoring sheet on the task's lines, each round's pictures kept in the task's audit folder; before (from the main it started on) and after pictures of every audit picture it touches, same settings; the score on the task's lines in the handoff, with what is still missing; nothing of another game copied; mask figures and the budget: line no worse than main; bash tools/run_checks.sh passes",
         "Verifier (plan section 8): reads reference/README.md and plan sections 4 and 8, runs the blind before-and-after comparison, scores the task's lines with the scoring sheet without reading the builder's score; merges only on a gain of 'clear' or 'large' on its main picture, with no picture worse",
@@ -853,7 +853,7 @@
       "ready_sha": null,
       "merged_sha": null,
       "exceptions": [],
-      "updated_at": "2026-12-01T03:35:00Z",
+      "updated_at": "2026-12-02T04:30:00Z",
       "updated_by": "lead"
     },
     {
@@ -1111,6 +1111,7 @@
       ],
       "done_when": [
         "Q8: while aiming, the path from route() is drawn before confirming (no path or across a wall shown as such); the point from foresee() is marked with the guard that sees it, a safe path reads safe at a glance; the noise reach from noise() for the chosen gait drawn on the ground, a guard inside it marked; foresee() called when the target tile changes, not every frame, and the heist holds its §21.3 frame budget while dragging, on the pilot realm's largest island; a test gives the order after a preview and shows the crew is seen where the mark said (or not when safe); proof: three pictures (safe, seen, loud) and one clip of a dragged target",
+        "One finish for every mark on the ground (D27, the overseer's look at 3D3-SM1-stealth; OV-R10): the path, the seen point and the noise reach are painted marks with soft edges that follow the ground, and the stealth zones are brought to the same finish: no hard square tile outlines; the hide ring is told apart from the heard ripples, and the open and closed eye icons are told apart in gray at play size; proof adds one picture of the stealth zones before and after their new edges",
         "Files: new files of its own beside fx_ground.gd in client/world/ (named in its status file; the lead widens the claim to those names), and the calls that hook them into world_view.gd and overlay_hud.gd (lead exceptions at the merge); it does not edit fx_*.gd or law_fx*.gd (3D1-LL1-life holds them)",
         "Rules 1 to 6 of docs/art/3d-quality/phase3-tasks.md (read data-spec.md whole, plan.md sections 4.2 and 9, then the card; the data spec is frozen; the simulation's results do not change; the slice's gains Q1, Q4, Q6 are kept; before and after pictures of marker tasks in docs/art/3d-quality/audit/<task>/; the Superpowers skills and the verifier of orders 7 and 8)",
         "Opens not before 3D1-SC1-screen has merged, and only on a seat no phase 1 art task is waiting for (phase3-tasks.md, 'When these tasks may start')",
@@ -1128,7 +1129,7 @@
       "ready_sha": null,
       "merged_sha": null,
       "exceptions": [],
-      "updated_at": "2026-12-01T11:00:00Z",
+      "updated_at": "2026-12-02T04:30:00Z",
       "updated_by": "lead"
     },
     {
