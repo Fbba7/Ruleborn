@@ -37,6 +37,7 @@ func run() -> void:
 	_hand_over()
 	_form_shade()
 	_shadow_turns_not()
+	_pieces()
 
 
 ## The loaded model under a view's vault (or the vault itself), or null.
@@ -334,3 +335,40 @@ func _shadow_turns_not() -> void:
 	check.call("a sculpted building's thrown shadow falls away from the world's sun however the "
 			+ "building is turned (3D1-WM1-buildings, the ground piece's shadow in world turning)", ok,
 			"the ground piece reads its own turning")
+
+
+## The slice's pieces: the standing pylon of each school and the live ward of
+## each kind that has a sculpted model load at FULL and MID within the card's
+## triangles, at the game's size, over a ground piece, their glow retinted to
+## the colour asked and their moving part's motion set; the game's ward kinds
+## (CamelCase, as Palette.WARD names them) find their models.
+func _pieces() -> void:
+	var wards := {"StaticCoil": "ward_static_coil", "LanternGlare": "ward_lantern_glare"}
+	var ok := WorldModel.pylon_model("life") == "pylon_life" and WorldModel.pylon_model("nope") == ""
+	for kind: String in wards:
+		ok = ok and WorldModel.ward_model(kind) == wards[kind]
+	ok = ok and WorldModel.ward_model("NoSuchWard") == ""
+	var detail := []
+	for name: String in WorldModel.PIECES:
+		for level: int in [BuildingKit.FULL, BuildingKit.MID]:
+			var budget := FULL_TRIS if level == BuildingKit.FULL else MID_TRIS
+			var b := WorldModel.piece(name, Color.RED, level)
+			tree.root.add_child(b)
+			var t := body_tris(b)
+			var bb := body_box(b)
+			var spec: Dictionary = WorldModel.PIECES[name]
+			var m := b.material_override as ShaderMaterial
+			var good := t > 0 and t <= budget and absf(bb.position.y) < 0.05 \
+				and bb.size.y > 0.3 and bb.size.y >= float(spec["height"]) / WorldModel.PIECE_SCALE * 0.9 \
+				and b.find_child("Ground", true, false) != null and not extra_passes(b) \
+				and visible_meshes(b).size() <= DRAWS and m != null \
+				and Color(m.get_shader_parameter("glow_colour")).is_equal_approx(Color.RED) \
+				and Vector4(m.get_shader_parameter("motion")).is_equal_approx(spec["motion"])
+			ok = ok and good
+			detail.append("%s level %d: tris %d (<= %d), foot %.2f, height %.2f" % [name, level, t, budget,
+				bb.position.y, bb.size.y])
+			b.free()
+	check.call("the slice's pieces (the life pylon, the static coil and lantern glare wards) load from "
+			+ "their sculpted models at FULL and MID within the card's triangles, at the game's size, "
+			+ "their glow and motion set; the game's ward kinds find them (3D1-WM1-buildings)", ok,
+			", ".join(detail))

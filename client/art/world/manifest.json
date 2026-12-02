@@ -213,6 +213,36 @@
       },
       "source": "tools/art/world/vault.mjs",
       "source_sha1": "49f874a76f60dade3acd9a9f016c885d2a5b5c79"
+    },
+    "ward_static_coil": {
+      "levels": {
+        "full": {
+          "size": 512,
+          "tris": {
+            "body": 1778
+          },
+          "files": [
+            "ward_static_coil.glb",
+            "ward_static_coil_mask.png",
+            "ward_static_coil_paint.jpg"
+          ],
+          "bytes": 286356
+        },
+        "mid": {
+          "size": 256,
+          "tris": {
+            "body": 688
+          },
+          "files": [
+            "ward_static_coil_mid.glb",
+            "ward_static_coil_mid_mask.png",
+            "ward_static_coil_mid_paint.jpg"
+          ],
+          "bytes": 114582
+        }
+      },
+      "source": "tools/art/world/ward_static_coil.mjs",
+      "source_sha1": "521b36ccb13cd83adb521f7d095d6371462e35c1"
     }
   }
 }

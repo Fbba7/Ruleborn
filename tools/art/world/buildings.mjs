@@ -62,6 +62,14 @@ export const BUILDINGS = {
     },
     tris: { full: { Body: 1500, Crest: 280 }, mid: { Body: 560, Crest: 130 } },
   },
+  ward_static_coil: {
+    module: './ward_static_coil.mjs',
+    parts: {
+      Body: { cell: 0.008, underside: 0.006, crease: 50 },
+      Orb: { cell: 0.008, crease: 50 },
+    },
+    tris: { full: { Body: 1560, Orb: 220 }, mid: { Body: 580, Orb: 110 } },
+  },
 };
 
 // The files one building writes at one level.

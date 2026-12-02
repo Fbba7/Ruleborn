@@ -51,6 +51,8 @@ const SCULPT := "world_model_sculpt"
 const PIECES := {
 	"pylon_life": {"height": 2.92, "radius": 0.6, "glow": Color("#5CC46A"),
 		"motion": Vector4(0, 3.36, 0, Geo.Anim.SPIN_Y)},
+	"ward_static_coil": {"height": 1.52, "radius": 0.84, "glow": Color("#F2C640"),
+		"motion": Vector4(0, 1.37, 0, Geo.Anim.BOB)},
 }
 ## How much larger than in the game a piece is built.
 const PIECE_SCALE := 2.0
@@ -154,10 +156,10 @@ static func pylon_model(school: String) -> String:
 	return name if PIECES.has(name) else ""
 
 
-## The model file of a live ward of `kind` ("ward_static_coil"), or "" when
-## that ward is still the kit's.
+## The model file of a live ward of `kind` (the game's "StaticCoil" gives
+## "ward_static_coil"), or "" when that ward is still the kit's.
 static func ward_model(kind: String) -> String:
-	var name := "ward_" + kind
+	var name := "ward_" + kind.to_snake_case()
 	return name if PIECES.has(name) else ""
 
 
