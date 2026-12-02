@@ -31,7 +31,7 @@ export const PAD = 0, PLINTH = 1, STONE = 2, BRASS = 3, GOLD = 4, IRON = 5, ROOF
 
 // The growth above the plinth (D20): the carving space's DRUM_Y1 is drawn
 // at TOP, the lid's foot.
-export const KX_DRUM = 1.42, KX_DRUM_TOP = 2.08, KY_DRUM = 2.25, KX_LID = 2.05, KY_LID = 1.8;
+export const KX_DRUM = 1.42, KX_DRUM_TOP = 2.34, KY_DRUM = 2.565, KX_LID = 2.27, KY_LID = 2.052;
 const Y0 = 0.185;
 export const TOP = Y0 + (0.75 - Y0) * KY_DRUM;
 export const PIVOT = [0, TOP, -0.6 * KX_LID];
@@ -472,9 +472,9 @@ export function hoard(wx, wy, wz) {
 }
 
 export const PARTS = {
-  Base: { sdf: base, min: [-1.22, -0.02, -1.22], max: [1.22, 1.52, 1.22] },
-  Lid: { sdf: lid, min: [-1.36, 1.41, -1.4], max: [1.36, 3.17, 1.36] },
-  Hoard: { sdf: hoard, min: [-0.9, 0.9, -0.9], max: [0.9, 1.75, 0.9] },
+  Base: { sdf: base, min: [-1.4, -0.02, -1.4], max: [1.4, 1.8, 1.4] },
+  Lid: { sdf: lid, min: [-1.56, 1.58, -1.6], max: [1.56, 3.65, 1.56] },
+  Hoard: { sdf: hoard, min: [-1.04, 0.9, -1.04], max: [1.04, 2.05, 1.04] },
 };
 
 // The open look's lid space and the shut model's occluders, for the bake.

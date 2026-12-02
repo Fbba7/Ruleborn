@@ -9,12 +9,12 @@
   "task_state": "in_progress",
   "claimed_at": "2026-12-02T00:25:00Z",
   "lease_until": "2026-12-02T06:40:00Z",
-  "updated_at": "2026-12-02T06:55:56Z",
-  "expected_next_update_by": "2026-12-02T07:39:56Z",
+  "updated_at": "2026-12-02T07:14:46Z",
+  "expected_next_update_by": "2026-12-02T07:58:46Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "fe625c01c65228d967961d295707c093e511c864",
-    "next_step": "D28 screen-area ratio measured (WM1.md, Handoff): the vault at FULL is 0.94x the guardian post, 0.97x the star well, 1.09x the storehouse, 1.26x the hearth, 1.68x the garden; 1.5x is not met. Growing the whole vault reaches 1.5x every sculpted kind at about 1.26, but crew c0's head drops to 30% seen (Q4 fails at about 1.17), the foot leaves its tile and the vault is about 2x the hero piece's. WM1-R11 asks which to keep; its default: grow the vault's upper part (drum top and dome, foot unchanged) until it is 1.5x every broad building, with every head at least 80% seen. Next: that growth in vault.mjs, re-bake, then measure the ratio and Q4 again. Vault round 10 (c1d2104f) stands; rounds 11 to 13 rejected. Blind scores: vault round 7 6/14 play and close, heist_play round 4 10/20; D20's 20/20 and D21's 16/20 not reached. Full checks of fe625c01 (round 10) PASS. Ready waits for 3D1-LL1-light on main (D25), then merge main, R8 with R9, final pictures, re-score with grounding, route check and the shared 60k triangles"
+    "next_step": "Vault round 14 applies WM1-R11's default (upper part grows, foot unchanged; vault/round14/notes.md, WM1.md Handoff): at FULL the vault covers 1.50x the hearth, 2.00x the garden, 1.29x the storehouse (MID 1.54, 2.01, 1.30), 1.16x the star well and 1.12x the guardian post. 1.5x the storehouse is not reached: the heist world test keeps the vault under 3.0 m wide (2.930 now; not loosened) and extra height adds almost no screen area. Q4: c0 0.945, c2 0.974, g0 1.00, g1 0.964; c1 0.08 as before the round. Split 60; 1,773/677 triangles; client tests 519 ok, 25 server-bound. Next: full checks on this sha. Ready waits for 3D1-LL1-light on main (D25), then merge main, R8 with R9, final pictures, blind re-score with grounding, route check, shared 60k triangles with KT1-props. Blind scores so far: vault round 7 6/14; heist_play round 4 10/20; D20's 20/20 and D21's 16/20 not reached."
   },
   "precheck": null,
   "gate_request": null,
@@ -103,7 +103,7 @@
     {
       "id": "WM1-R11",
       "to": "lead",
-      "ask": "For the overseer (D28). Measured at the play camera (WM1.md, Handoff): the vault covers 0.94x the guardian post, 0.97x the star well, 1.09x the storehouse, 1.26x the hearth and 1.68x the garden. 1.5x every sculpted kind needs the vault about 1.26x bigger; in the sneak still that hides crew c0's head (30% seen, Q4 needs 80%; it fails past about 1.17x), puts its foot past its tile and makes it about 2x the hero piece's size, against D28's 'about 1.6 times'. 1.5x the kit's keeper's spire (side 3) would need about 1.67x. Which should give way?",
+      "ask": "For the overseer (D28). Measured at the play camera (WM1.md, Handoff): the vault covers 0.94x the guardian post, 0.97x the star well, 1.09x the storehouse, 1.26x the hearth and 1.68x the garden. 1.5x every sculpted kind needs the vault about 1.26x bigger; in the sneak still that hides crew c0's head (30% seen, Q4 needs 80%; it fails past about 1.17x), puts its foot past its tile and makes it about 2x the hero piece's size, against D28's 'about 1.6 times'. 1.5x the kit's keeper's spire (side 3) would need about 1.67x. Which should give way? Round 14 applied the default: 1.50x the hearth, 2.00x the garden, 1.29x the storehouse; the storehouse's 1.5x is stopped by the heist test's 3.0 m width, not by Q4 (c0 0.945).",
       "default": "the spires (star well, guardian post) and the kit's kinds stay out of the area comparison, as they are out of the height one; the vault's upper part (drum top and dome, foot unchanged) grows until it covers 1.5x every broad building (storehouse, hearth, garden), as long as every head by it stays at least 80% seen; if Q4 stops it first, it stops there and the handoff gives the ratio reached",
       "answer": null
     }
