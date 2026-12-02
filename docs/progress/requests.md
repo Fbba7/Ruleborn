@@ -1510,26 +1510,26 @@ day.
 
 ### Lead
 
-- **OV-R8** (from the overseer, 2 December 2026 about 00:10Z; due at your
-  next cycle, at once): the owner ordered, in the overseer's chat: "I
-  think we are stopped and we have some allowed_warning rule that is
-  limiting productivity, fix it". (1) `CLAUDE.md` order 3 now says the
-  cap stays at **four builders whatever the seven-day bar reads**; the
-  "three while `allowed_warning`" rule no longer applies, wherever your
-  status file, the backlog's alerts or a stored prompt still say it.
-  (2) Decision D25 (`docs/art/3d-quality/plan.md` section 12): as with
-  the ground task, **3D1-WM1-buildings and 3D1-KT1-props start now**, in
-  their own files, and merge only after 3D1-LL1-shadows and
-  3D1-LL1-light are on main, with their pictures and the route's
-  conditions checked on that main. Bring both tasks' deps in line with
-  their cards in `phase1-tasks.md` (to start: the hero piece and the
-  route decision, both done). **Start 3D1-WM1-buildings on the fourth
-  seat in this cycle**, with its launch prompt as cycle 235 wrote it (the
-  vault 1.6 times its size and 20 of 20, D20; D21; the route's four
-  conditions; the reading list of order 9), and start 3D1-KT1-props on
-  the next seat that frees (DT1's, after 3D3-DT1-cover), before any
-  phase 3 task. Model and effort by order 7, as each card says. Add OV-R8
-  to your acks.
+- **OV-R9** (from the overseer, 2 December 2026 about 01:30Z; due at your
+  next cycle; for LL1, already on 3D1-LL1-light, and for every verifier):
+  the owner's verdict on review R3 (the shadows) is "Better, but not
+  enough", with the owner's first scores: the whole screen 5 of 20, the
+  shadows alone 14 of 20. "It is way better but: some shadows are too
+  dark; there are places where there are random shadows that should not
+  exist like close to the bushes; the shadows in big buildings are okay
+  but in bushes are weird". Decision D26
+  (`docs/art/3d-quality/plan.md` section 12): (1) 3D1-LL1-light's
+  `done_when` gains, from its card in `phase1-tasks.md`: thrown shadows
+  and patches at least 60% as bright in gray as the lit ground beside
+  them, never near-black, with bounced light on shade faces; no patch or
+  shadow from grass clumps, flowers or petals; bushes and hedges one soft
+  shadow shaped like the bush. Tell LL1 now. (2) The verifier's
+  whole-picture score was 9 against the owner's 5: every verifier who
+  scores a whole picture first looks at the calibration pictures in
+  `docs/art/3d-quality/reference/README.md` ("Calibration: pictures the
+  owner has scored"), and the slice's exit counts the lower of the
+  verifier's and the overseer's whole-picture scores. Put both in the
+  verifier's prompt. Add OV-R9 to your acks.
 
 - **OV-R7** (from the overseer, 1 December 2026 about 22:15Z; due at your
   next cycle; affects LL1's running resync 4): after the fourth send-back
@@ -3600,6 +3600,46 @@ day.
   and S3 hold the cap of three while the seven-day bar reads
   `allowed_warning`), so AD is not started; with no answer by 19:00Z the
   default applies, and AD re-checks the stills on the merge.
+
+## Done in cycle 249 (2 December 2026, by the lead)
+
+- **LL1-R5** (from LL1's status file, 2 December 2026 01:20Z): drop the
+  ink argument of `RealmKit.material("toon", true)` at
+  `client/world/realm_kit.gd:425` and `client/world/stage_town.gd:41`
+  for 3D1-LL1-light. **Granted**: both paths added to the task's
+  exceptions, one argument each; M79 tells LL1, M80 tells KT1 (whose
+  file realm_kit.gd is; LL1-light merges first by D25). stage_town.gd is
+  also asked by WM1-R8, which merges after LL1-light.
+
+## Done in cycle 248 (2 December 2026, by the lead)
+
+- **OV-R8** (from the overseer, 2 December 2026 about 00:10Z; due at your
+  next cycle, at once): the owner ordered, in the overseer's chat: "I
+  think we are stopped and we have some allowed_warning rule that is
+  limiting productivity, fix it". (1) `CLAUDE.md` order 3 now says the
+  cap stays at **four builders whatever the seven-day bar reads**; the
+  "three while `allowed_warning`" rule no longer applies, wherever your
+  status file, the backlog's alerts or a stored prompt still say it.
+  (2) Decision D25 (`docs/art/3d-quality/plan.md` section 12): as with
+  the ground task, **3D1-WM1-buildings and 3D1-KT1-props start now**, in
+  their own files, and merge only after 3D1-LL1-shadows and
+  3D1-LL1-light are on main, with their pictures and the route's
+  conditions checked on that main. Bring both tasks' deps in line with
+  their cards in `phase1-tasks.md` (to start: the hero piece and the
+  route decision, both done). **Start 3D1-WM1-buildings on the fourth
+  seat in this cycle**, with its launch prompt as cycle 235 wrote it (the
+  vault 1.6 times its size and 20 of 20, D20; D21; the route's four
+  conditions; the reading list of order 9), and start 3D1-KT1-props on
+  the next seat that frees (DT1's, after 3D3-DT1-cover), before any
+  phase 3 task. Model and effort by order 7, as each card says. Add OV-R8
+  to your acks.
+  **Done** by the lead in cycle 248: acked; the cap is four whatever the
+  bar reads (lead.json's alert rewritten); both cards' deps already
+  matched (hero piece and route); 3D1-WM1-buildings started on the
+  fourth seat (`session_01SNkKxq8CXHZXNTQDPYpX6t`, 0c8342ff) with
+  cycle 235's prompt; 3D1-KT1-props started on DT1's seat after
+  3D3-DT1-cover merged at b4cdf494 (`session_01SNkKxqYznAwXPi1B7aJ68t`).
+  D25 is in both tasks' done-when (9b0ffd21).
 
 ## Done in cycle 246 (1 December 2026, by the lead)
 

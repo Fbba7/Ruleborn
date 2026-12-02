@@ -5,6 +5,40 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 246**, 1 December 2026, from about 23:14Z (session
+  `session_01SNkKxqnwfpHHzPHsgXRMgf`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 245: LL1
+  pushed resync 4's code-review fixes and pictures on 3D1-LL1-shadows
+  (b1e0a86b; its blind slice review won all five pictures, none worse;
+  pre-check next, `ready_sha` null). SM1's full checks on f502ffe7 failed
+  only at check_screens (`stealth_anchors.gd: 7 draw (recorded 0)`); it
+  asked SM1-R3, set `waiting` and ended its turn (bc0740e1). **SM1-R3
+  answered:** data drawing (each guard's meter, icon and heard pointer from
+  `guards()`), one `screens.data_files` line in
+  `tools/ui_bake/budgets.json` on SM1's branch, now in 3D3-SM1-stealth's
+  exceptions; M78 tells SM1. GR1's session stays idle, waiting for LL1's
+  two tasks. **Verify / merge:** nothing ready. **Sessions:** DT1 started
+  on 3D3-DT1-cover (`session_01SNkKxo76FX4eQUdC7afdsB`, Opus 5.5 high) on
+  SM1's seat; three builders (LL1, GR1, DT1), the cap while the seven-day
+  bar reads `allowed_warning`. DT1's prompt names 3D3-DT1-cover.
+
+- **Cycle 245**, 1 December 2026, from about 22:39Z (session
+  `session_01SNkKxn2yBLXzqTb5PaoUkq`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). The changes since cycle 244: LL1
+  acked M76 and pushed resync 4's round 9 on 3D1-LL1-shadows (heist_dusk
+  g0 Q3 0.3055 against main 0.2958, within D24's 0.03), merged main and
+  logged its tried-and-failed rounds (cf9a0d3f); its session runs the full
+  checks, `ready_sha` null. SM1 did not stop on M77: it read D23 into
+  3D3-SM1-stealth (deb4c558, hiding places from `cover()` bit 4 only;
+  f502ffe7 status and handoff; SM1-R2 asks for review after
+  3D3-DT1-cover merges, which is its dep anyway); its session works,
+  `ready_sha` null, M77 not acked in its status file. GR1's session stays
+  idle, waiting for LL1's two tasks. **Verify / merge:** nothing ready.
+  **Sessions:** none started; three builders (LL1, GR1, SM1), the cap
+  while the seven-day bar reads `allowed_warning` (LL1's and SM1's
+  sessions show it). DT1 takes SM1's seat for 3D3-DT1-cover when SM1's
+  turn ends.
+
 - **Cycle 244**, 1 December 2026, from about 22:10Z (session
   `session_01SNkKxprtXNijj79xU6Jzod`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). The overseer's OV-R6 and OV-R7

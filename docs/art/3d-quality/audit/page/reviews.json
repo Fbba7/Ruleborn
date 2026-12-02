@@ -306,5 +306,183 @@
   },
   "askScore": false,
   "sceneScore": 4
+ },
+ {
+  "id": "R3",
+  "day": "2026-12-02",
+  "askedAt": "2026-12-02T01:14:00Z",
+  "component": "Shadows: every building, prop, tree and figure grounded",
+  "task": "3D1-LL1-shadows",
+  "askScore": true,
+  "sceneScore": 6,
+  "pieceLabel": "The shadows alone",
+  "pieceScore": 10,
+  "oneLine": "Every building, tree, prop and figure now has a soft dark patch under it and throws a shadow, at every hour and in every realm. Things stand on the ground instead of floating on it. The models, the ground's paint and the colours are as before.",
+  "pairs": [
+   {
+    "label": "Heist, play camera (the game's real view)",
+    "before": "audit/shadows/verifier-248/heist_play_before.jpg",
+    "after": "audit/shadows/verifier-248/heist_play_after.jpg"
+   },
+   {
+    "label": "Heist, close zoom",
+    "before": "audit/shadows/verifier-248/heist_close_before.jpg",
+    "after": "audit/shadows/verifier-248/heist_close_after.jpg"
+   },
+   {
+    "label": "Heist at dusk",
+    "before": "audit/shadows/verifier-248/heist_dusk_before.jpg",
+    "after": "audit/shadows/verifier-248/heist_dusk_after.jpg"
+   },
+   {
+    "label": "Your realm at home",
+    "before": "audit/shadows/verifier-248/realm_home_before.jpg",
+    "after": "audit/shadows/verifier-248/realm_home_after.jpg"
+   }
+  ],
+  "bar": {
+   "max": 20,
+   "marks": [
+    {
+     "at": 3,
+     "kind": "scene",
+     "label": "Day 0, the whole heist scene"
+    },
+    {
+     "at": 4,
+     "kind": "scene",
+     "label": "After the vault and the clearer screen (R2), overseer"
+    },
+    {
+     "at": 6,
+     "kind": "scene",
+     "label": "Now, with the shadows, overseer"
+    },
+    {
+     "at": 9,
+     "kind": "scene",
+     "label": "Now, with the shadows, verifier (scored more generously)"
+    },
+    {
+     "at": 16,
+     "kind": "target",
+     "label": "Where the slice must end: 16 of 20, no line at 0 (D21)"
+    }
+   ],
+   "note": "The whole heist picture at the play camera, on all ten lines of the scoring sheet."
+  },
+  "sheet": {
+   "cols": [
+    "Day 0, whole scene",
+    "Whole scene now, overseer",
+    "Whole scene now, verifier"
+   ],
+   "rows": [
+    [
+     "Outline",
+     1,
+     1,
+     1
+    ],
+    [
+     "Three tones",
+     0,
+     1,
+     1
+    ],
+    [
+     "Grounding",
+     0,
+     1,
+     1
+    ],
+    [
+     "Materials",
+     0,
+     0,
+     1
+    ],
+    [
+     "Three sizes of detail",
+     0,
+     0,
+     1
+    ],
+    [
+     "Accent",
+     1,
+     1,
+     1
+    ],
+    [
+     "Chunky, bevelled form",
+     1,
+     1,
+     1
+    ],
+    [
+     "Ground",
+     0,
+     0,
+     1
+    ],
+    [
+     "Density",
+     0,
+     1,
+     0
+    ],
+    [
+     "Life and effects",
+     0,
+     0,
+     1
+    ]
+   ],
+   "note": "The overseer scores more strictly than the verifier on materials, detail, ground and life: outside the vault, the models are still plain and the ground is still flat paint."
+  },
+  "facts": [
+   [
+    "Merged",
+    "3D1-LL1-shadows (b4cdf494), 2 December 01:00Z, after four send-backs"
+   ],
+   [
+    "Blind test",
+    "Verifier chose the after picture in 5 of 5 slice pairs; none worse"
+   ],
+   [
+    "Gain",
+    "Clear at the play camera, the world view, dusk and home; large at the close zoom"
+   ],
+   [
+    "Verifier score, shadows' own line (grounding)",
+    "1 of 2"
+   ],
+   [
+    "Verifier score, whole picture",
+    "9 of 20"
+   ],
+   [
+    "Overseer score, whole picture",
+    "6 of 20, far below the bar"
+   ],
+   [
+    "Draw calls (heist)",
+    "120 before, 139 after; the budget is 150"
+   ]
+  ],
+  "weak": [
+   "The house's shade side is a heavy, saturated indigo, and faces turned away from the sun can go nearly black: there is no bounced, warm light in the shade yet.",
+   "Dark, muddy patches sit under the grass clumps.",
+   "The crew's own shadows hide under their selection rings, and small props and lamps have little darkening where they touch the ground.",
+   "At night and dusk in two other realms the shadows are still too dark and hard; the light task must fix that before it merges (D24).",
+   "Your home realm's screen now costs 164 draw calls, over the phone budget of 150."
+  ],
+  "notDone": [
+   "3D1-LL1-light (the light task) started: it owns bounced light, the hour's tint and the night shadows.",
+   "3D1-WM1-buildings started at 00:23Z (the vault bigger and at 20 of 20); 3D1-KT1-props started (D25)."
+  ],
+  "decision": "Kept: the scene clearly stands on the ground now. The weak points above all belong to the light task, which started at once on the same seat and cannot merge until the night and dusk shadows are fixed.",
+  "next": "The light task (shade faces with bounced warmth, each hour looking different, lit windows), then the first sculpted buildings with the bigger vault."
  }
 ]

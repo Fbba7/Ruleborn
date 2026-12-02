@@ -47,6 +47,20 @@
       "feedback": "I think it was improved, now the screen is not with too much information, but we can do way way better. Still not even close to a 12/20 for me",
       "source": "page",
       "recordedAt": "2026-12-01T16:11:38Z"
+    },
+    {
+      "id": "V4",
+      "review": "R3",
+      "day": "2026-12-02",
+      "at": "2026-12-02T01:18:05Z",
+      "kind": "first",
+      "verdict": "notenough",
+      "areas": [],
+      "scene": 5,
+      "piece": 14,
+      "feedback": "It is way better but:\n- General: some shadows are too dark\n- there are places where there are random shadows that should not exist like close to the bushes\n- the shadows in big buildings are okay but in bushes are weird",
+      "source": "page",
+      "recordedAt": "2026-12-02T01:19:23Z"
     }
   ],
   "asks": [
@@ -62,7 +76,7 @@
       "decision": "D20",
       "request": "OV-R3",
       "task": "3D1-WM1-buildings",
-      "status": "task",
+      "status": "building",
       "steps": [
         {
           "status": "recorded",
@@ -83,6 +97,11 @@
           "status": "task",
           "at": "2026-12-01T13:22:22Z",
           "note": "The lead added it to the done-when of 3D1-WM1-buildings (its commit ba69a53b). The task has not started yet."
+        },
+        {
+          "status": "building",
+          "at": "2026-12-02T01:13:14Z",
+          "note": "3D1-WM1-buildings started at 00:23Z (lead cycle 248, D25): WM1 builds the slice's buildings and the bigger vault; it merges after the shadow and light tasks."
         }
       ]
     },
@@ -97,7 +116,7 @@
       "decision": "D20",
       "request": "OV-R4",
       "task": "3D1-WM1-buildings",
-      "status": "task",
+      "status": "building",
       "steps": [
         {
           "status": "recorded",
@@ -118,6 +137,11 @@
           "status": "task",
           "at": "2026-12-01T18:04:57Z",
           "note": "The lead put it in the done-when of 3D1-WM1-buildings (cycle 235, its commit c415d832). The task has not started yet: it waits for the shadow and light tasks."
+        },
+        {
+          "status": "building",
+          "at": "2026-12-02T01:13:14Z",
+          "note": "3D1-WM1-buildings started at 00:23Z (lead cycle 248, D25), with 20 of 20 in its done-when."
         }
       ]
     },
@@ -153,6 +177,66 @@
           "status": "task",
           "at": "2026-12-01T18:04:57Z",
           "note": "The lead put it in the done-when of 3D1-M1-slice, and told the shadow, ground and light builders and the next buildings and props builders (cycle 235, its commit c415d832)."
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "day": "2026-12-02",
+      "title": "Shadows are lighter, never too dark",
+      "from": [
+        "V4"
+      ],
+      "means": "Thrown shadows and patches keep the ground's colour readable under them: in gray, a thrown shadow stays at least 60% as bright as the lit ground beside it, takes the hour's tint, and is never near-black. Faces turned from the sun get bounced light, so no side of a building goes black.",
+      "decision": "D26",
+      "request": "OV-R9",
+      "task": "3D1-LL1-light",
+      "status": "lead",
+      "steps": [
+        {
+          "status": "recorded",
+          "at": "2026-12-02T01:19:23Z",
+          "note": "Written under review R3 in owner-audit.md, word for word, with the owner's scores (5 and 14)."
+        },
+        {
+          "status": "planned",
+          "at": "2026-12-02T01:19:23Z",
+          "note": "Plan section 12, decision D26; the card of 3D1-LL1-light in phase1-tasks.md."
+        },
+        {
+          "status": "lead",
+          "at": "2026-12-02T01:19:23Z",
+          "note": "Request OV-R9 to the lead, for LL1, already on the light task."
+        }
+      ]
+    },
+    {
+      "id": "A5",
+      "day": "2026-12-02",
+      "title": "No stray shadows; bushes' shadows look right",
+      "from": [
+        "V4"
+      ],
+      "means": "A shadow appears only where something stands that the eye reads at play size: grass clumps, flowers and petals cast no patch and no shadow. Bushes and hedges throw one soft shadow shaped like the bush, with no ragged or scattered pieces beside them. Big buildings keep the shadows they have now.",
+      "decision": "D26",
+      "request": "OV-R9",
+      "task": "3D1-LL1-light",
+      "status": "lead",
+      "steps": [
+        {
+          "status": "recorded",
+          "at": "2026-12-02T01:19:23Z",
+          "note": "Written under review R3 in owner-audit.md, word for word, with the owner's scores (5 and 14)."
+        },
+        {
+          "status": "planned",
+          "at": "2026-12-02T01:19:23Z",
+          "note": "Plan section 12, decision D26; the card of 3D1-LL1-light in phase1-tasks.md."
+        },
+        {
+          "status": "lead",
+          "at": "2026-12-02T01:19:23Z",
+          "note": "Request OV-R9 to the lead, for LL1, already on the light task."
         }
       ]
     }
