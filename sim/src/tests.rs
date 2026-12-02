@@ -7453,13 +7453,131 @@ fn cover_flags_are_the_lights_and_hides_of_each_tile_this_tick() {
                 | (lit as u8) << 1
                 | (matches!(f, Some(Feature::TallGrass | Feature::Bush)) as u8) << 2
                 | (f.is_some_and(|f| f.hides_beyond().is_some()) as u8) << 3;
-            assert_eq!(c, want, "tick {} tile {t}", w.tick);
+            // Bit 4 came later (3D3-DT1-cover) and has its own test; bits 0
+            // to 3 are unchanged by it, and nothing sets bits 5 to 7.
+            assert_eq!(c & 15, want, "tick {} tile {t}", w.tick);
+            assert_eq!(c >> 5, 0, "tick {} tile {t}: only bits 0 to 4", w.tick);
             for (b, n) in bits.iter_mut().enumerate() {
                 *n += (c >> b & 1) as usize;
             }
         }
     }
     assert!(bits.iter().all(|&n| n > 0), "the heists show the dark, a lantern's light and both hides: {bits:?}");
+}
+
+// 3D3-DT1-cover (data-spec.md, section 5, bit 4; plan section 12, D23): the
+// tiles that hide a still crew member now are the ones `noticed` hides one on.
+
+/// Every tick of a heist on the example realm with the crew hiding about the
+/// south guard: two crew members in one bush, then one of them in a bush of
+/// its own and another in tall grass, a third bush left empty, and a lantern
+/// post lighting part of the grass and the empty bush.
+fn hiding_worlds() -> Vec<World> {
+    use crate::island::Island;
+    let mut island = Island::example();
+    for (x, y, f) in [(2, 8, Feature::Bush), (0, 8, Feature::Bush), (5, 8, Feature::Bush),
+                      (1, 7, Feature::TallGrass), (3, 8, Feature::TallGrass), (6, 6, Feature::LanternPost)] {
+        assert!(island.set_feature(x, y, Some(f)), "({x}, {y}) takes {f:?}");
+    }
+    let heist = Heist { seed: 7, island: island.digest(), rules: crate::rules_version(), ticks: crate::MIN_TICKS,
+                        crew: 3, era: None, manifest: None, commands: Vec::new(), checksums: Vec::new() };
+    let mut w = World::from_island(&island, &heist);
+    let (lx, ly) = island.landings()[0];
+    assert!(w.give(0, Kind::Land, lx as i16 * 256 + 128, ly as i16 * 256 + 128), "the landing");
+    let at = |x: i16, y: i16| (x * 256 + 128, y * 256 + 128);
+    // (tick, crew member, tile): two into the first bush, one into the grass;
+    // later one leaves the shared bush for the second, the grass one joins it.
+    let orders = [(30, 0, at(2, 8)), (30, 1, at(2, 8)), (30, 2, at(3, 7)),
+                  (1500, 1, at(0, 8)), (2500, 2, at(2, 8)), (3500, 0, at(3, 8))];
+    let mut out = Vec::new();
+    while w.tick < heist.ticks {
+        for &(tick, actor, (x, y)) in &orders {
+            if w.tick == tick {
+                assert!(w.give(actor, Kind::MoveTo, x, y), "the order at tick {tick}");
+            }
+        }
+        out.push(w.clone());
+        w.step();
+    }
+    out
+}
+
+#[test]
+fn hides_now_is_where_noticed_hides_a_still_crew_member() {
+    // Section 5, bit 4: "a still crew member standing here this tick is
+    // hidden by the tile's feature, with the bush rule applied". On every
+    // tick, a still crew member is stood on each tile with a feature in an
+    // awake guard's zones (the one already there, or another moved in, as
+    // `noticed` would count them), and `noticed` hides them exactly where
+    // bit 4 is set. A guard on the tile itself and the features that hide
+    // only beyond some tiles (bit 3) are left out: bit 4 is the tile's, for
+    // a guard on another tile at any distance. Plain tiles never set it.
+    // Tallies: grass hid, lit grass showed, a lone crew member in a bush hid,
+    // two crew members in one bush showed, an empty bush hid (whoever steps
+    // in is alone), a lit bush showed.
+    let mut seen = [0usize; 6];
+    let mut checked = std::collections::BTreeSet::new();
+    for w in hiding_worlds() {
+        let cover = w.cover_tiles();
+        for (t, &c) in cover.iter().enumerate() {
+            let tile = t as crate::grid::TileIndex;
+            if w.grid.feature(tile).is_none() {
+                assert_eq!(c & 16, 0, "tick {} tile {t}: bare ground hides nobody", w.tick);
+            }
+            // Bit 4 only on tall grass or a bush (bit 2), never in the light
+            // (bit 1): a thicket, a canopy or steam never sets it.
+            assert!(c & 16 == 0 || (c & 4 != 0 && c & 2 == 0),
+                    "tick {} tile {t}: bit 4 outside grass and bushes, or lit ({c:#010b})", w.tick);
+        }
+        for gi in 0..w.guards.len() {
+            if !w.guards[gi].awake(w.tick) {
+                continue;
+            }
+            let zones = w.sight_zones(gi);
+            let post = w.grid.tile_at(w.guards[gi].at.x, w.guards[gi].at.y);
+            for (t, &z) in zones.iter().enumerate() {
+                let tile = t as crate::grid::TileIndex;
+                let Some(f) = w.grid.feature(tile) else { continue };
+                if z == 0 || post == Some(tile) || f.hides_beyond().is_some() {
+                    continue;
+                }
+                let on = |r: &crate::Raider| r.active() && w.grid.tile_at(r.at.x, r.at.y) == Some(tile);
+                let here = w.raiders.iter().filter(|r| on(r)).count();
+                let Some(ri) = w.raiders.iter().position(on).or_else(|| w.raiders.iter().position(|r| r.active()))
+                    else { continue };
+                let mut moved = w.clone();
+                let (x, y) = moved.grid.centre(tile);
+                let r = &mut moved.raiders[ri];
+                r.at = Point { x, y };
+                r.route.clear();
+                r.along = 0;
+                r.prev_tile = None;
+                r.still_for = 0;
+                let hidden = moved.noticed(gi, ri).is_none();
+                assert_eq!(hidden, cover[t] & 16 != 0,
+                           "tick {} guard {gi} tile {t} ({f:?}, {here} crew there): noticed hides {hidden}", w.tick);
+                checked.insert(t);
+                let lit = w.lantern_lit(tile);
+                let n = match (f, lit, here) {
+                    (Feature::TallGrass, false, _) => 0,
+                    (Feature::TallGrass, true, _) => 1,
+                    (Feature::Bush, false, 1) => 2,
+                    (Feature::Bush, false, 2..) => 3,
+                    (Feature::Bush, false, 0) => 4,
+                    (Feature::Bush, true, _) => 5,
+                    _ => continue,
+                };
+                // The rule itself, apart from `hides_still`: grass and a bush
+                // with one crew member (or one stepping into an empty one)
+                // hide; two in a bush, or the light, do not.
+                assert_eq!(hidden, [true, false, true, false, true, false][n],
+                           "tick {} guard {gi} tile {t}: case {n}", w.tick);
+                seen[n] += 1;
+            }
+        }
+    }
+    assert!(seen.iter().all(|&n| n > 0), "grass, lit grass, a lone, a shared, an empty and a lit bush: {seen:?}");
+    assert!(checked.len() >= 6, "the featured tiles stood on in a zone: {checked:?}");
 }
 
 #[test]

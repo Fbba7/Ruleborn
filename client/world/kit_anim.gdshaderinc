@@ -4,7 +4,7 @@
 // Kinds are Geo.Anim's: 1 sway, 2 spin about Y, 3 about X, 4 about Z, 5 bob,
 // 6 flag, 7 swing (a bell), 8 shiver (grass and reeds), 9 rise and 10 fall
 // (a loop of half a metre over two seconds, shrinking at its ends: sparks,
-// drops, falling stars).
+// drops, falling stars). The shiver, rise and fall cast no shadow.
 
 uniform float wind = 1.0;
 
@@ -30,6 +30,12 @@ void kit_move(inout vec3 v, inout vec3 n, vec4 custom, float t) {
 		float sp = kind == 1 ? 1.5 : 2.6;
 		vec2 push = vec2(sin(t * sp + ph), cos(t * sp * 0.8 + ph * 1.3)) * amp * wind * h * h;
 		v.xz += push;
+		// Grass, reeds and flower heads stand a hand high: under the toon
+		// light's deeper cast shadow theirs speckled a meadow with dark grit,
+		// so they cast none.
+		if (IN_SHADOW_PASS && kind == 8) {
+			v = pivot;
+		}
 	} else if (kind >= 2 && kind <= 4) {
 		vec3 axis = kind == 2 ? vec3(0.0, 1.0, 0.0) : (kind == 3 ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 0.0, 1.0));
 		float a = t * (kind == 2 ? 0.9 : 1.4) + ph;
@@ -44,6 +50,11 @@ void kit_move(inout vec3 v, inout vec3 n, vec4 custom, float t) {
 	} else if (kind == 9 || kind == 10) {
 		float f = fract(t * 0.5 + ph * 0.37);
 		float shrink = smoothstep(0.0, 0.15, f) * (1.0 - smoothstep(0.8, 1.0, f));
+		// Smoke, sparks and drops hang in the air: a shadow of theirs lay on
+		// the ground as a loose dark blob under nothing, so they cast none.
+		if (IN_SHADOW_PASS) {
+			shrink = 0.0;
+		}
 		v = pivot + d * shrink;
 		v.y += (kind == 9 ? f : -f) * 0.5;
 	} else if (kind == 7) {
