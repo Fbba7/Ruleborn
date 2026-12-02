@@ -3685,6 +3685,16 @@ day.
   `allowed_warning`), so AD is not started; with no answer by 19:00Z the
   default applies, and AD re-checks the stills on the merge.
 
+## Done in cycle 257 (2 December 2026, by the lead)
+
+- **AC1-R5** (AC1's status file, 05:25Z): way (a) granted.
+  `client/tests/creature_tests.gd`, already in 3D1-AC1-actors'
+  exceptions (M89), also covers lines 113-116 so the guard's sash and
+  lantern can be one mesh, the check keeping its meaning; heist_play
+  should then read 90 draw calls against main's 89, under the heist's cap
+  of 150, and the handoff states the difference; the verifier rules on
+  it (M93).
+
 ## Done in cycle 256 (2 December 2026, by the lead)
 
 - **AC1-R1, as re-asked** (AC1's status file, 04:45Z): `run.gd` is at

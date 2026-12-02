@@ -2,8 +2,8 @@
   "_comment": "The live backlog (docs/guides/agent-protocol.md, 'The task format'); the lead writes it on main. Since 25 November 2026 the product tasks are the 3D quality wave (docs/art/3d-quality/plan.md, section 6 'Phases' and section 7 'Tracks'), started by the owner (CLAUDE.md order 1). Models and efforts follow CLAUDE.md order 7: each task names its model and effort; every task is reviewed by a verifier on Opus 5.5 at effort high before it merges. Tasks of the UI wave are kept below as history. Owner tasks (assigned_to 'owner') are never claimed by an agent.",
   "wave": "3D quality wave",
   "phase": 1,
-  "updated_at": "2026-12-02T05:35:00Z",
-  "updated_by": "lead (cycle 256)",
+  "updated_at": "2026-12-02T06:00:00Z",
+  "updated_by": "lead (cycle 257)",
   "stop_at": "2026-12-08T21:00:00Z",
   "lease_hours": 3,
   "status_every_minutes": 45,
@@ -856,8 +856,8 @@
       "exceptions": [
         "client/tests/creature_tests.gd"
       ],
-      "updated_at": "2026-12-02T05:35:00Z",
-      "updated_by": "lead (cycle 256)"
+      "updated_at": "2026-12-02T06:00:00Z",
+      "updated_by": "lead (cycle 257)"
     },
     {
       "id": "3D1-LL1-life",
@@ -1906,6 +1906,14 @@
       "sent_at": "2026-12-02T05:35:00Z",
       "ack_by": "2026-12-02T08:35:00Z",
       "acked_at": null
+    },
+    {
+      "id": "M93",
+      "to": "AC1",
+      "sent_at": "2026-12-02T06:00:00Z",
+      "ack_by": "2026-12-02T09:00:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 257: AC1-R5, way (a) is granted: client/tests/creature_tests.gd, already in 3D1-AC1-actors' exceptions for the ActorTests chain (M89), also covers lines 113-116 so the guard's sash and lantern can be one mesh; the check keeps its meaning (both parts still found and asserted). Bring heist_play as close to main's 89 draw calls as you can and state the remaining difference (+1 expected) and the triangle count in the handoff and the compare report; the verifier rules on it at review."
     }
   ],
   "phase_3_closed": {

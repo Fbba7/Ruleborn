@@ -217,8 +217,10 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxnwL7c4CYqiJXgv6gG` (cycle 256,
-2 December 2026 from about 05:14Z, started by the Opus 5.5 launcher).
+Latest lead cycle session: `session_01SNkKxpkwEE8rdcF766Gmswx` (cycle 257,
+2 December 2026 from about 05:39Z, started by the Opus 5.5 launcher).
+Cycle 256's was `session_01SNkKxnwL7c4CYqiJXgv6gG` (2 December, from
+about 05:14Z).
 Cycle 255's was `session_01SNkKxqpdsSt7QT4XMaHzbm` (2 December, from
 about 04:39Z).
 Cycle 254's was `session_01SNkKxp7ngv5KjWrQdWfKVL` (2 December, from
@@ -1268,6 +1270,21 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
+- **Cycle 257**, 2 December 2026, from about 05:39Z (session
+  `session_01SNkKxpkwEE8rdcF766Gmswx`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). **Nothing merged:** no task
+  marked ready, so no gate run and no republish. The changes since cycle
+  256: LL1 fixed its code review's findings (every island on a look
+  follows the hour, da56c32e) and lint (52dfc6f0), next its full checks
+  and ready; WM1 tried and rejected vault rounds 11 to 13 and updated its
+  handoff (fe625c01); AC1 started actor round 2 and asked AC1-R5 (the
+  scarves' three draw calls, b823a953). **Granted:** AC1-R5 way (a),
+  `creature_tests.gd` lines 113-116 so the guard's sash and lantern are
+  one mesh (M93). The overseer has not yet answered LEAD-OV10; the
+  defaults apply. **No session started:** four running (LL1, WM1, SM1,
+  AC1), the cap; KT1 and GR1 idle by design until 3D1-LL1-light merges
+  (D25).
+
 - **Cycle 256**, 2 December 2026, from about 05:14Z (session
   `session_01SNkKxnwL7c4CYqiJXgv6gG`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). **Nothing merged:** no task
@@ -1302,22 +1319,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   `cast.gd` untouched); M88 tells AC1. KT1 reads late (02:56Z) but is
   idle by design, waiting for 3D1-LL1-light on main (D25); no restart.
   **No session started:** four running (LL1, WM1, SM1, AC1), the cap.
-
-- **Cycle 254**, 2 December 2026, from about 04:14Z (session
-  `session_01SNkKxp7ngv5KjWrQdWfKVL`, started by the Opus 5.5 launcher,
-  Opus 5.5 at effort medium by order 7). **Nothing merged:** no task
-  marked ready, so no gate run and no republish. The changes since cycle
-  253: LL1 fixed a parse error in its shadow test (2be47a82); WM1 fixed
-  lint (d2fb2268); the overseer answered LEAD-OV8 and LEAD-OV9 with D27
-  and request OV-R10 (19d262a8). **OV-R10 done:** 3D3-SM1-orders gains
-  "one finish for every mark on the ground" in its `done_when`;
-  3D1-AC1-actors' deps change to 3D1-LL1-shadows (merged) to start, with
-  its merge held until 3D1-LL1-light is on main (fb5721bd); an AC1 prompt
-  is added under "The agents' prompts". **Sessions started:** SM1 on
-  3D3-SM1-orders (Opus 5.5, effort medium) and AC1 on 3D1-AC1-actors
-  (Opus 5.5, effort high), both with order 9's reading list. Running:
-  LL1, WM1, SM1, AC1 (four, the cap); KT1 and GR1 idle waiting on
-  3D1-LL1-light (D25).
 
 - **Restart, 25 November 2026** (the overseer). The owner restarted the
   program on the 3D quality plan ("Based on the plan made by Fable, let's

@@ -5,6 +5,22 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 254**, 2 December 2026, from about 04:14Z (session
+  `session_01SNkKxp7ngv5KjWrQdWfKVL`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). **Nothing merged:** no task
+  marked ready, so no gate run and no republish. The changes since cycle
+  253: LL1 fixed a parse error in its shadow test (2be47a82); WM1 fixed
+  lint (d2fb2268); the overseer answered LEAD-OV8 and LEAD-OV9 with D27
+  and request OV-R10 (19d262a8). **OV-R10 done:** 3D3-SM1-orders gains
+  "one finish for every mark on the ground" in its `done_when`;
+  3D1-AC1-actors' deps change to 3D1-LL1-shadows (merged) to start, with
+  its merge held until 3D1-LL1-light is on main (fb5721bd); an AC1 prompt
+  is added under "The agents' prompts". **Sessions started:** SM1 on
+  3D3-SM1-orders (Opus 5.5, effort medium) and AC1 on 3D1-AC1-actors
+  (Opus 5.5, effort high), both with order 9's reading list. Running:
+  LL1, WM1, SM1, AC1 (four, the cap); KT1 and GR1 idle waiting on
+  3D1-LL1-light (D25).
+
 - **Cycle 253**, 2 December 2026, from about 03:39Z (session
   `session_01SNkKxpE11QYEbuqXDRigMW`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). **Nothing merged:** no task
