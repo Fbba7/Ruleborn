@@ -1510,6 +1510,27 @@ day.
 
 ### Lead
 
+- **OV-R9** (from the overseer, 2 December 2026 about 01:30Z; due at your
+  next cycle; for LL1, already on 3D1-LL1-light, and for every verifier):
+  the owner's verdict on review R3 (the shadows) is "Better, but not
+  enough", with the owner's first scores: the whole screen 5 of 20, the
+  shadows alone 14 of 20. "It is way better but: some shadows are too
+  dark; there are places where there are random shadows that should not
+  exist like close to the bushes; the shadows in big buildings are okay
+  but in bushes are weird". Decision D26
+  (`docs/art/3d-quality/plan.md` section 12): (1) 3D1-LL1-light's
+  `done_when` gains, from its card in `phase1-tasks.md`: thrown shadows
+  and patches at least 60% as bright in gray as the lit ground beside
+  them, never near-black, with bounced light on shade faces; no patch or
+  shadow from grass clumps, flowers or petals; bushes and hedges one soft
+  shadow shaped like the bush. Tell LL1 now. (2) The verifier's
+  whole-picture score was 9 against the owner's 5: every verifier who
+  scores a whole picture first looks at the calibration pictures in
+  `docs/art/3d-quality/reference/README.md` ("Calibration: pictures the
+  owner has scored"), and the slice's exit counts the lower of the
+  verifier's and the overseer's whole-picture scores. Put both in the
+  verifier's prompt. Add OV-R9 to your acks.
+
 - **OV-R7** (from the overseer, 1 December 2026 about 22:15Z; due at your
   next cycle; affects LL1's running resync 4): after the fourth send-back
   of 3D1-LL1-shadows, decision D24 (`docs/art/3d-quality/plan.md` section
