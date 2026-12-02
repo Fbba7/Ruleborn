@@ -87,21 +87,25 @@ void light() {
 	// and its shadows must lie as tinted shade, never as black blocks, even
 	// where the realm keeps the sun high (the heart at 19 stands at about
 	// 0.6, so `low` alone barely eases it). LIGHT_COLOR is linear: dusk's
-	// amber suns have blue at most 0.46 of red, every realm's day and night
-	// sun at least 0.60 (Emberreach's warm noon), so the edge lies between.
+	// amber suns have blue at most 0.46 of red. Emberreach's and Verdant's
+	// noon suns are as warm (WorldLook lifts them toward their own colour),
+	// but stronger: every dusk sun stands at most 0.56 (below), every warm
+	// noon at least 0.65, so only a warm sun under 0.58 is read as dusk's.
 	// It is read as a low sun.
+	float strength = max(LIGHT_COLOR.r, max(LIGHT_COLOR.g, LIGHT_COLOR.b)) / PI;
 	if (LIGHT_IS_DIRECTIONAL) {
 		float warm = 1.0 - LIGHT_COLOR.b / max(LIGHT_COLOR.r, 0.001);
-		low = max(low, 0.7 * smoothstep(0.43, 0.52, warm));
+		low = max(low, 0.7 * smoothstep(0.43, 0.52, warm) * (1.0 - smoothstep(0.58, 0.63, strength)));
 	}
 	// The moon is a dim light on a dim fill, and stands high, so `low` leaves
 	// it alone: its shadows took back nearly all of the fill under it and lay
 	// as black pools, with a tree's far side black beside them (Verdant at 23).
 	// A dim light is eased as a low one is, its edge softened and its shadowed
 	// step lifted. LIGHT_COLOR carries the light's energy times PI. Every
-	// realm's moon stands at most 0.15, every day and dusk sun at least 0.24,
-	// but Lantern Vale's, which is twilight at every hour (about 0.12).
-	float strength = max(LIGHT_COLOR.r, max(LIGHT_COLOR.g, LIGHT_COLOR.b)) / PI;
+	// realm's moon stands at most 0.17, every day and dusk sun at least 0.24,
+	// and Lantern Vale's dawn is eased as a moon (0.17). Lantern Vale's day
+	// and dusk (0.31 and 0.24, lifted by 3D1-LL1-light) now throw their
+	// shadows as the other realms' days do.
 	float dim = 1.0 - smoothstep(0.17, 0.23, strength);
 	if (!LIGHT_IS_DIRECTIONAL) {
 		dim = 0.0;

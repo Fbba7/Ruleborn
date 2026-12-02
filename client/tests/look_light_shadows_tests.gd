@@ -49,6 +49,7 @@ func run() -> void:
 	_fill(view)
 	_fill_owner()
 	_drift()
+	_key_out_of_tree()
 	_patches(view)
 	_vault_shape(view)
 	_strip_fade(view)
@@ -60,6 +61,20 @@ func run() -> void:
 	view.queue_free()
 	await tree.process_frame
 	await _follow()
+
+
+## The look builds an island's patches and cards before the island joins the
+## tree: a piece moved there must still read as moved (its own transform, not
+## the identity an out-of-tree global transform returns, with an error).
+func _key_out_of_tree() -> void:
+	var mi := MeshInstance3D.new()
+	mi.mesh = BoxMesh.new()
+	var before := LookShadowPatches._key(mi)
+	mi.position = Vector3(2, 0, 3)
+	var after := LookShadowPatches._key(mi)
+	mi.free()
+	check.call("a piece not yet in the tree reads as moved when it moves, so the patches and cards built before "
+			+ "the island joins the tree follow it", before != after, "%d %d" % [before, after])
 
 
 ## Over the long reach the heist needs, one orthogonal map grows too coarse
@@ -529,8 +544,11 @@ func _strip_fade(view: WorldView) -> void:
 ## Only dusk's sun is read as warm. The renderer hands a light's colour to the
 ## shader in linear, where Emberreach's day sun (sRGB 1, 0.89, 0.80) has
 ## blue at 0.60 of red: an edge set for sRGB took its noon and its night for
-## dusk and eased their shadows to a third (review of resync 3). Every realm's
-## sun is run through the shader's own sum, with its own edges.
+## dusk and eased their shadows to a third (review of resync 3). The sun read
+## is the one WorldLook really sets, colour and energy (3D1-LL1-light gives
+## the day sun the realm's own colour, as warm as dusk's in Emberreach and
+## Verdant, but lifted brighter: code review of 3D1-LL1-light), run through
+## the shader's own sum, with its own edges.
 func _warm_hours(code: String, what: String) -> void:
 	var at := RegEx.create_from_string("0\\.7 \\* smoothstep\\(([0-9.]+), ([0-9.]+), warm\\)").search(code)
 	if at == null:
@@ -538,18 +556,32 @@ func _warm_hours(code: String, what: String) -> void:
 		return
 	var from := at.get_string(1).to_float()
 	var to := at.get_string(2).to_float()
+	# A bright warm sun is a day's: the shader may gate the ease on strength.
+	var gate := RegEx.create_from_string("warm\\) \\* \\(1\\.0 - smoothstep\\(([0-9.]+), ([0-9.]+), strength\\)\\)").search(code)
+	var g0 := gate.get_string(1).to_float() if gate != null else INF
+	var g1 := gate.get_string(2).to_float() if gate != null else INF
+	var stage := Node3D.new()
+	var look := WorldLook.new(stage)
 	var wrong: Array[String] = []
 	for realm: String in REALMS:
+		look.realm = realm
 		for hour: int in [12, 19, 23]:
-			var sun := (RealmPalette.light_at(hour, realm)[0] as Color).srgb_to_linear()
+			look.set_hour(hour)
+			var sun := look.sun.light_color.srgb_to_linear()
+			var strength := maxf(sun.r, maxf(sun.g, sun.b)) * look.sun.light_energy
 			var weight := smoothstep(from, to, 1.0 - sun.b / maxf(sun.r, 0.001))
+			if gate != null:
+				weight *= 1.0 - smoothstep(g0, g1, strength)
 			# The four realms whose dusk sun is amber kept their full dusk ease
 			# in the looks the verifier passed (heist_dusk, Emberreach at 19).
 			var dusk := hour == 19 and realm in ["heart", "skyfield", "emberreach", "verdant"]
 			if (dusk and weight < 0.99) or (not dusk and hour != 19 and weight > 0.01):
 				wrong.append("%s at %d: %.2f" % [realm, hour, weight])
-	check.call("the %s shader reads only dusk's amber sun as warm, never a realm's day or night sun" % what,
-		wrong.is_empty(), "edges %.2f to %.2f; wrong: %s" % [from, to, ", ".join(wrong) if wrong else "none"])
+	stage.free()
+	check.call("the %s shader reads only dusk's amber sun as warm, never a realm's day or night sun, as WorldLook "
+			% what + "sets them",
+		wrong.is_empty(), "edges %.2f to %.2f, gate %s; wrong: %s"
+			% [from, to, [g0, g1] if gate != null else "none", ", ".join(wrong) if wrong else "none"])
 
 
 ## Smoke, sparks and drops (Geo.Anim's rise and fall) hang in the air: a

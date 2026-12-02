@@ -134,6 +134,7 @@ func _go() -> void:
 	view.queue_free()
 	await _noon()
 	await _shade()
+	await _night_edge()
 	quit()
 
 
@@ -306,6 +307,88 @@ func _shade_at(realm: String, hour: int) -> Vector2:
 	view.queue_free()
 	await process_frame
 	return Vector2(shade / maxf(lit, 0.001), patch / maxf(lit, 0.001))
+
+
+## The card took the ink off the kit's props, and at night they sank into
+## the dark ground with nothing round them (the blind pick: Skyfield,
+## Crystalline and Tidehold at 23), and by day blended into the ground
+## round them (round 4 of the blind pick). The kit's toon darkens a prop's
+## silhouette, a soft painted edge: by day to at most DAY_EDGE of its
+## middle, and at night deeper by at least NIGHT_EDGE. A ball lit from the
+## camera, its rim's gray against its middle's, at night and by day.
+const NIGHT_EDGE := 0.15
+const DAY_EDGE := 0.85
+
+
+func _night_edge() -> void:
+	var share := []
+	for night: float in [0.0, 1.0]:
+		var view := SubViewport.new()
+		view.size = Vector2i(CELL * 4, CELL * 4)
+		view.own_world_3d = true
+		view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+		root.add_child(view)
+		var world := Node3D.new()
+		view.add_child(world)
+		var env := WorldEnvironment.new()
+		env.environment = Environment.new()
+		env.environment.background_mode = Environment.BG_COLOR
+		env.environment.background_color = Color.BLACK
+		env.environment.tonemap_mode = Environment.TONE_MAPPER_LINEAR
+		world.add_child(env)
+		var sun := DirectionalLight3D.new()
+		sun.shadow_enabled = false
+		sun.rotation_degrees = Vector3(-90, 0, 0)
+		world.add_child(sun)
+		var cam := Camera3D.new()
+		cam.projection = Camera3D.PROJECTION_ORTHOGONAL
+		cam.size = 1.2
+		cam.position = Vector3(0, 10.0, 0)
+		cam.rotation_degrees = Vector3(-90, 0, 0)
+		world.add_child(cam)
+		cam.make_current()
+		var mat := ShaderMaterial.new()
+		mat.shader = load(SHADERS[1])
+		mat.set_shader_parameter("night", night)
+		var mi := MeshInstance3D.new()
+		mi.mesh = _ball(Color(COLOURS[4]))
+		mi.material_override = mat
+		world.add_child(mi)
+		for i in 8:
+			await process_frame
+		var image := view.get_texture().get_image()
+		var c := CELL * 2
+		var middle := image.get_pixel(c, c).get_luminance()
+		# Just inside the rim (the ball is 1 m across in a 1.2 m frame).
+		var rim := image.get_pixel(c + int(c * 0.78), c).get_luminance()
+		share.append(rim / maxf(middle, 0.001))
+		view.queue_free()
+		await process_frame
+	var drop: float = share[0] - share[1]
+	print("  a prop's rim: %.2f of its middle by day, %.2f at night" % [share[0], share[1]])
+	print("%s night edge: the kit's props darken their silhouette, by day to at most %.2f of the middle "
+		% ["PASS" if drop >= NIGHT_EDGE and share[0] <= DAY_EDGE else "FAIL", DAY_EDGE]
+		+ "and at night by at least %.2f more (day %.2f, drop %.2f)" % [NIGHT_EDGE, share[0], drop])
+
+
+## A ball 1 m across, in one vertex colour, its foot well below it.
+func _ball(colour: Color) -> ArrayMesh:
+	var sphere := SphereMesh.new()
+	sphere.radius = 0.5
+	sphere.height = 1.0
+	var a := sphere.get_mesh_arrays()
+	var count: int = (a[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()
+	var c := PackedColorArray()
+	var custom := PackedFloat32Array()
+	for i in count:
+		c.append(colour)
+		custom.append_array([0.0, -5.0, 0.0, 0.0])
+	a[Mesh.ARRAY_COLOR] = c
+	a[Mesh.ARRAY_CUSTOM0] = custom
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a, [], {},
+		Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT)
+	return mesh
 
 
 ## A flat ground `span` tiles a side round the origin, one quad per tile, so

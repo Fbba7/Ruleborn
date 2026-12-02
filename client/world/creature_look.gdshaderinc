@@ -419,8 +419,10 @@ void light() {
 	float low = 0.0;
 	if (LIGHT_IS_DIRECTIONAL) {
 		low = 1.0 - smoothstep(0.2, 0.7, (INV_VIEW_MATRIX * vec4(LIGHT, 0.0)).y);
+		// Only dusk's amber sun, never a warm realm's stronger noon (toon_light).
+		float strength = max(LIGHT_COLOR.r, max(LIGHT_COLOR.g, LIGHT_COLOR.b)) / PI;
 		float warm = 1.0 - LIGHT_COLOR.b / max(LIGHT_COLOR.r, 0.001);
-		low = max(low, 0.7 * smoothstep(0.43, 0.52, warm));
+		low = max(low, 0.7 * smoothstep(0.43, 0.52, warm) * (1.0 - smoothstep(0.58, 0.63, strength)));
 	}
 	float att = smoothstep(mix(0.3, 0.0, low), mix(0.7, 1.0, low), ATTENUATION);
 	float lit = creature_ramp(ndl) * grain * mix(mix(0.62, 0.85, low), 1.0, att);

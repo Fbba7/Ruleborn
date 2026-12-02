@@ -25,9 +25,16 @@ const SUN_ROUND := 70.0
 ## dim and muddy. Measured by client/tests/look_light_colour_tests.gd.
 const HEMI_STRENGTH := 0.4
 const SUN_OWN := 1.0
-const LIFT := {"heart": 1.88, "skyfield": 1.87, "crystalline": 1.85, "tidehold": 1.61,
+## Heart's and Skyfield's noon washed their pale meadows toward white in the
+## blind pick against main, so they stand a tenth under the design's.
+const LIFT := {"heart": 1.70, "skyfield": 1.72, "crystalline": 1.85, "tidehold": 1.61,
 	"emberreach": 2.11, "verdant": 1.43, "lanternvale": 2.39}
 const LIFT_BY_HOUR := {"day": 1.0, "dusk": 0.7, "night": 0.2}
+## Dawn keeps less of the lift than dusk: lifted as dusk is, its pale sun
+## greyed Verdant, Crystalline and Tidehold at 7 in the blind pick.
+const DAWN_LIFT := 0.45
+## How far dawn's sun goes toward DAWN_SUN from the realm's dusk sun.
+const DAWN_SUN_SHARE := 0.35
 ## Dawn's sky (top, middle, horizon, glow) and its light, blended over the
 ## realm's dusk.
 const DAWN_SKY: Array[Color] = [Color("#86AEE6"), Color("#F4C6D8"), Color("#FFF0D6"), Color("#FFE6C4")]
@@ -197,7 +204,7 @@ func set_hour(new_hour: int) -> void:
 	var own := Color(RealmPalette.TYPES.get(realm, RealmPalette.TYPES["heart"])["light"])
 	sun.light_color = (light[0] as Color).lerp(own, SUN_OWN if key == "day" else 0.0)
 	if dawn:
-		sun.light_color = sun.light_color.lerp(DAWN_SUN, 0.6)
+		sun.light_color = sun.light_color.lerp(DAWN_SUN, DAWN_SUN_SHARE)
 	sun.light_energy = light[1] * lift
 	environment.ambient_light_color = light[2]
 	environment.ambient_light_energy = light[3]
@@ -255,7 +262,9 @@ func set_hour(new_hour: int) -> void:
 
 ## How much a realm's light is lifted at an hour (LIFT, eased by LIFT_BY_HOUR).
 static func lift_at(at_hour: int, of_realm: String) -> float:
-	return 1.0 + (float(LIFT.get(of_realm, 1.3)) - 1.0) * float(LIFT_BY_HOUR[RealmPalette.hour_key(at_hour)])
+	var key := RealmPalette.hour_key(at_hour)
+	var share: float = DAWN_LIFT if key == "dusk" and at_hour < 12 else float(LIFT_BY_HOUR[key])
+	return 1.0 + (float(LIFT.get(of_realm, 1.3)) - 1.0) * share
 
 
 ## Hands the toon light this look's sky fill while its world is drawn.

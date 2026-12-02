@@ -39,5 +39,14 @@ void vertex() {
 
 void fragment() {
 	ALBEDO = saturated(COLOR.rgb * tint.rgb) * mix(0.7, 1.0, contact) * under;
+	// The kit carries no ink (3D1-LL1-light), and without it its props sank
+	// into the ground round them (the blind pick, by day and by night): a
+	// face turned from the eye darkens, a soft painted edge at the
+	// silhouette, light by day and deeper at night.
+	float rim = 1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0);
+	float day_edge = smoothstep(0.35, 0.8, rim);
+	float night_edge = smoothstep(0.15, 0.65, rim);
+	float dark = smoothstep(0.6, 1.0, night);
+	ALBEDO *= 1.0 - mix(0.3 * day_edge, 0.55 * night_edge, dark);
 	EMISSION = COLOR.rgb * (1.0 - COLOR.a) * glow_from_alpha * breath * (1.0 + 1.6 * night);
 }

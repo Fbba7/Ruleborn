@@ -503,8 +503,11 @@ static func kind_of(mi: MeshInstance3D) -> String:
 
 ## A piece as it stands now: which node, which mesh, where, and how it reads
 ## (a hash, not a formatted string: it is read for every piece at each look).
+## Before the island joins the tree a piece's own transform stands in for its
+## global one (which would read as the identity, with an error).
 static func _key(mi: MeshInstance3D) -> int:
-	return hash([mi.get_instance_id(), mi.mesh.get_rid().get_id(), mi.global_transform, kind_of(mi)])
+	var at := mi.global_transform if mi.is_inside_tree() else mi.transform
+	return hash([mi.get_instance_id(), mi.mesh.get_rid().get_id(), at, kind_of(mi)])
 
 
 static func _signature(pieces: Array[MeshInstance3D]) -> int:
