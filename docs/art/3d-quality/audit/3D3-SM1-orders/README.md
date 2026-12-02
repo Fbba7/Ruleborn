@@ -2,7 +2,8 @@
 
 The order preview on the heist screen (Q8). While a player holds the ground
 with a crew member chosen, the screen draws where the order would take them:
-the path from `foresee()`, safe or seen (and by which guard) from its dry run,
+the path from `route()`, safe or seen (and by which guard) from `foresee()`'s
+dry run,
 the noise the gait makes from `noise()`, and which guards would hear it.
 The screen reads these and never works a state out.
 
@@ -10,10 +11,14 @@ The screen reads these and never works a state out.
 - A finger pressed on Crouch, Walk or Run, before it lets go and gives the
   order, shows that gait. A gait other than the member's own draws the path in
   an unsure tone and never marks it safe (SM1-R5).
-- While the menu stays open the heist runs on, and the preview reads again
-  each tick, so it always shows what the order would do now.
-- Holding a crew member opens its own menu (Stop, Drop) and aims nothing. Every picture comes from
-WorldTests' island after a real landing and 30 ticks; nothing is staged.
+- `foresee()` runs only when the aim moves to another crew member or tile (the
+  card's Cost line); a change of gait reads `noise()` alone. While the menu
+  stays open the heist runs on: the reading stays the one taken when the aim
+  last moved, and the marks are drawn again each tick from where the crew
+  member and the guards stand, the line starting at the crew member's feet.
+- Holding a crew member opens its own menu (Stop, Drop) and aims nothing.
+
+Every picture comes from WorldTests' island after a real landing and 30 ticks; nothing is staged.
 
 The pictures are 540 px wide JPEGs, scaled down from the 1080×2340 renders.
 `*_menu.jpg` keep the gait menu as the player sees it; the plain stills hide it
@@ -33,8 +38,10 @@ preview read:
 
 The safe path is a calm pale line; the seen path turns red from the tile the
 guard first sees it, with a ring there; the loud order lays a warm yellow
-noise stain strongest at its source, with yellow rings on the guards that
-would hear it.
+noise stain strongest at its source and still strong out to its reach
+(0.95 falling to 0.70 per tile), with yellow rings on the guards that would
+hear it. A stretch of path over a crystal wall (a drifting echo's
+`wall_pass`) is drawn in the wall's own lilac tone.
 
 ## Stealth zones before and after their new edges
 
@@ -46,7 +53,11 @@ would hear it.
 `bash tools/render/shoot.sh client/tests/stealth_shots_tests.gd OUT/x.png`
 with `SEE`. Before, each zone ends in hard tile outlines; after, its edge is a
 soft painted fall-off (`stealth_paint.gd`), so the zone reads as a pool of
-sight on the ground and not as a grid.
+sight on the ground and not as a grid. Since the verifier's send-back the mid
+and far zones are stronger (tone 0.8 and 0.62 under the overlay's 0.62, from
+0.66 and 0.44, and lightened 0.16 and 0.32 from 0.22 and 0.45), so the far
+zone keeps 0.38 of the overlay's strength, not 0.27, and still shows on the
+cobble path and on lit grass (look round 4).
 
 ## Clips
 
@@ -100,6 +111,10 @@ on whether its marks group with what they mean and leave the play area clear.
 | 1 | `round1_loud_faint.jpg` | Pale #F4D58A noise at alpha up to 0.5: on lit grass the loud order's field does not show at all, so a loud order reads like a quiet one. | 1 |
 | 2 | `round2_loud_amber_crop.jpg` (a crop) | Amber #F2AE3A at alpha 0.9 falling to 0.45: the field shows but reads as a muddy brown stain over the path and house. | 1 |
 | 3 | `round3_loud_final.jpg` | Warm yellow #FFD447, the same alpha, heard rings in its darker tone: the stain groups round the runner and the guards who hear, and the open grass stays clear. | 2 |
+| 4 | `round4_zone_tones_crop.jpg` (a crop of heist_dusk, old tones above, new below, same code and frame) | After the verifier's send-back: the mid and far zones step up (tone 0.8 and 0.62) and the noise field falls only to 0.70 at its reach (`order_loud.jpg`). The sight pool now carries past the guard's near band onto the dusk grass, and the loud order's stain shows on lit grass, still grouped round what it means. | 2 |
 
 Round 1 also gave the failing check that led to the fix ("a loud order's
 noise field is strong at its source, so it shows on lit ground (Q8)").
+Round 4 has its own failing checks first: "the far zone keeps at least a
+third of the overlay's strength" (0.27 before) and the noise field's middle
+corner at 0.5 or more (0.37 before).

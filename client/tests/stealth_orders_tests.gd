@@ -136,11 +136,20 @@ func _preview() -> void:
 	var sheet := StealthPaint.Sheet.new()
 	p._draw_noise(sheet)
 	var peak := 0.0
+	var alphas: Array[float] = []
 	for c: Color in sheet.cols:
 		if c.r == StealthPreview.NOISE.r and c.g == StealthPreview.NOISE.g and c.b == StealthPreview.NOISE.b:
 			peak = maxf(peak, c.a)
-	check.call("a loud order's noise field is strong at its source, so it shows on lit ground (Q8)",
-		peak >= 0.6, "peak %.2f" % peak)
+			if c.a > 0.0:
+				alphas.append(c.a)
+	alphas.sort()
+	var middle := alphas[alphas.size() / 2] if not alphas.is_empty() else 0.0
+	# And it stays strong out to its reach, not only at the runner's feet: half
+	# its painted corners keep 0.5 or more, though the rim's corners share the
+	# quiet ground beyond it (the verifier found it weak on lit grass, where
+	# the old fall to 0.45 left the middle corner at 0.37).
+	check.call("a loud order's noise field is strong at its source and through most of its reach, so it shows "
+			+ "on lit ground (Q8)", peak >= 0.6 and middle >= 0.5, "peak %.2f middle %.2f" % [peak, middle])
 	p.aim(0, SEEN_TO, 0)
 	var shown := p.last.duplicate()
 	var drawn := p.mesh.visible and p.mesh.mesh != null

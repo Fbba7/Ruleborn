@@ -19,9 +19,9 @@ extends RefCounted
 
 ## Each zone's strength (bits 0 and 1 of a `zones()` byte: 1 near, 2 mid, 3
 ## far), the vertex alpha the overlay's material multiplies.
-const TONE := [0.0, 1.0, 0.66, 0.44]
+const TONE := [0.0, 1.0, 0.8, 0.62]
 ## How much each zone lightens the alarm's red, so the zones step in gray.
-const LIGHTEN := [0.0, 0.0, 0.22, 0.45]
+const LIGHTEN := [0.0, 0.0, 0.16, 0.32]
 ## The corner of the eye (bit 2) draws its zone at this share of the tone.
 const CORNER := 0.45
 ## The overlay's own opacity, under the vertex alpha.

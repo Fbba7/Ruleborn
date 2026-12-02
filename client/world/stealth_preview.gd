@@ -287,7 +287,7 @@ func _draw_noise(g: Geo) -> void:
 	var strength := {}
 	for k in tiles.size():
 		var s := float(steps[k]) if k < steps.size() else 0.0
-		strength[tiles[k]] = 0.9 - 0.45 * s / float(reach)
+		strength[tiles[k]] = 0.95 - 0.25 * s / float(reach)
 	var near := {}
 	for t: int in strength:
 		for dy in range(-1, 2):
