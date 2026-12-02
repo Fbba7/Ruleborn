@@ -29,6 +29,7 @@ function bakeRows(mod, parts, owner, data, out, size, y0, y1) {
       const name = parts[pi];
       const f = mod.PARTS[name].sdf;
       let px = data[o * 6], py = data[o * 6 + 1], pz = data[o * 6 + 2];
+      const ox = px, oy = py, oz = pz;
       let nx = data[o * 6 + 3], ny = data[o * 6 + 4], nz = data[o * 6 + 5];
       const nl = Math.hypot(nx, ny, nz) || 1;
       nx /= nl; ny /= nl; nz /= nl;
@@ -60,7 +61,9 @@ function bakeRows(mod, parts, owner, data, out, size, y0, y1) {
       const k = 0.012;
       const din = f(px - hn[0] * k, py - hn[1] * k, pz - hn[2] * k);
       const cx = clamp((k + din) / k, 0, 1);
-      const c = mod.paint(m, px, py, pz, hn[0], hn[1], hn[2], ao, cx);
+      // The low mesh's own point goes last, for patterns that must line up
+      // with what is drawn rather than with the detailed surface.
+      const c = mod.paint(m, px, py, pz, hn[0], hn[1], hn[2], ao, cx, ox, oy, oz);
       out.paint[o * 3] = c[0];
       out.paint[o * 3 + 1] = c[1];
       out.paint[o * 3 + 2] = c[2];

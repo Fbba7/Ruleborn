@@ -526,11 +526,41 @@ const VX = 0, VY = 0.72, VZ = 0.69; // the play camera's view, from above and in
 //   cx: convexity in [0,1] (1 a sharp outer edge).
 // Returns [r, g, b] in 0..1, then the tint mask's four channels: wall
 // (stone and plinth), roof, trim (brass and gold) and glow (EMIT).
-export function paint(m, x, y, z, nx, ny, nz, ao, cx) {
+// On the dome the gold of the ribs is painted from their own lines, not from
+// which surface a texel was pulled onto: the low mesh cannot follow the
+// ribs' edges, and the pull would leave them ragged and fringed.
+// Returns the offset across the nearest rib's centre line, scaled to -1..1
+// over its band (with the rib's direction across), or null off the ribs.
+function onRib(x, z, band) {
+  for (const a of RIBS) {
+    const s = Math.sin(a), c = Math.cos(a);
+    if (x * s + z * c < 0) continue;
+    const across = x * c - z * s;
+    if (Math.abs(across) < band) return { u: across / band, c, s };
+  }
+  return null;
+}
+
+export function paint(m, x, y, z, nx, ny, nz, ao, cx, ox = x, oy = y, oz = z) {
+  const lx = x / KX_LID, ly = DOME_Y + (y - TOP) / KY_LID, lz = z / KX_LID;
+  if ((m === ROOF || m === GOLD) && ly > DOME_Y + 0.062 && !(ly > 1.15 && len2(lx, lz) < 0.16)) {
+    // Within a rib's band and a little beyond, the light follows a smooth
+    // rounded band on the dome, not the flanks the texel happened to land on.
+    const r = onRib(ox / KX_LID, oz / KX_LID, 0.05);
+    m = r && Math.abs(r.u) < 0.66 ? GOLD : ROOF;
+    if (r) {
+      let ex = lx / (DOME_RX * DOME_RX), ey = (ly - DOME_Y) / (DOME_RY * DOME_RY), ez = lz / (DOME_RX * DOME_RX);
+      ex /= KX_LID; ey /= KY_LID; ez /= KX_LID;
+      const el = len3(ex, ey, ez) || 1;
+      const tilt = m === GOLD ? 0.7 * (r.u / 0.66) : 0;
+      let qx = ex / el + r.c * tilt, qy = ey / el, qz = ez / el - r.s * tilt;
+      const ql = len3(qx, qy, qz) || 1;
+      nx = qx / ql; ny = qy / ql; nz = qz / ql;
+    }
+  }
   const pal = PAL[m] || PAL[STONE];
   // The grown parts' patterns follow their carving space (D20).
   const [dx, dy, dz] = drumSpace(x, y, z);
-  const lx = x / KX_LID, ly = DOME_Y + (y - TOP) / KY_LID, lz = z / KX_LID;
   const ndl = (nx * LX + ny * LY + nz * LZ) / LL;
   // A soft wrap light, never black: the painter's form shading.
   let t = clamp(0.5 + 0.5 * ndl, 0, 1);

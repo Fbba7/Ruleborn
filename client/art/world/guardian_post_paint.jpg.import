@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cwrbkk481eynk"
-path="res://.godot/imported/guardian_post_paint.jpg-85c312c38474d4f4fa4082fb8d6cfd89.ctex"
+path.bptc="res://.godot/imported/guardian_post_paint.jpg-85c312c38474d4f4fa4082fb8d6cfd89.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/world/guardian_post_paint.jpg"
-dest_files=["res://.godot/imported/guardian_post_paint.jpg-85c312c38474d4f4fa4082fb8d6cfd89.ctex"]
+dest_files=["res://.godot/imported/guardian_post_paint.jpg-85c312c38474d4f4fa4082fb8d6cfd89.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -37,4 +38,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0
