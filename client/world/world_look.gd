@@ -16,6 +16,22 @@ enum Detail { FULL, LIGHT }
 ## Seen from above, how far round to the left of the default camera's back
 ## the sun stands (set_hour).
 const SUN_ROUND := 70.0
+## How much each realm's light is lifted, sun and sky fill alike, so a top
+## lit full on at noon shows the colour the design shows it in (3D1-LL1-light,
+## the colour error). The colours were never read as linear on this renderer
+## (its light is summed in display space, and a white sun at 1 shows a vertex
+## colour as written); the realms' suns and fills were set low, and every lit
+## top stood at three quarters of the design's brightness, so the world read
+## dim and muddy. Measured by client/tests/look_light_colour_tests.gd.
+const HEMI_STRENGTH := 0.4
+const SUN_OWN := 1.0
+const LIFT := {"heart": 1.88, "skyfield": 1.87, "crystalline": 1.85, "tidehold": 1.61,
+	"emberreach": 2.11, "verdant": 1.43, "lanternvale": 2.39}
+const LIFT_BY_HOUR := {"day": 1.0, "dusk": 0.7, "night": 0.2}
+## Dawn's sky (top, middle, horizon, glow) and its light, blended over the
+## realm's dusk.
+const DAWN_SKY: Array[Color] = [Color("#86AEE6"), Color("#F4C6D8"), Color("#FFF0D6"), Color("#FFE6C4")]
+const DAWN_SUN := Color("#FFE0CE")
 
 static var _sky: Shader = load("res://world/sky.gdshader")
 static var _toon: Shader = load("res://world/toon.gdshader")
@@ -147,7 +163,18 @@ func _init(world: Node3D) -> void:
 ## (§21.4) are crossed with the hour's.
 func set_hour(new_hour: int) -> void:
 	hour = new_hour
-	var sky := RealmPalette.realm_sky_at(hour, realm)
+	var sky: Array[Color] = RealmPalette.realm_sky_at(hour, realm).duplicate()
+	var key := RealmPalette.hour_key(hour)
+	# Dawn is the morning's twilight, not dusk's again (3D1-LL1-light): the
+	# palette keys both as "dusk", so dawn is set apart here, fresher and
+	# paler, with a cool blue overhead and a pale rose-gold light, where dusk
+	# keeps its deep amber.
+	var dawn := key == "dusk" and hour < 12
+	if dawn:
+		sky[0] = sky[0].lerp(DAWN_SKY[0], 0.45)
+		sky[1] = sky[1].lerp(DAWN_SKY[1], 0.4)
+		sky[2] = sky[2].lerp(DAWN_SKY[2], 0.5)
+		sky[3] = sky[3].lerp(DAWN_SKY[3], 0.5)
 	var m := sky_material
 	m.set_shader_parameter("top", sky[0])
 	m.set_shader_parameter("middle", sky[1])
@@ -160,14 +187,28 @@ func set_hour(new_hour: int) -> void:
 	# A moon over the night realms (§21.2's night sky), low and soft.
 	m.set_shader_parameter("moon", 1.0 if RealmPalette.hour_key(hour) == "night" or realm == "lanternvale" else 0.0)
 	var light: Array = RealmPalette.light_at(hour, realm)
-	sun.light_color = light[0]
-	sun.light_energy = light[1]
+	# The lift is the noon light's; dusk keeps less of it and night little,
+	# so night still reads as night.
+	var lift: float = 1.0 + (float(LIFT.get(realm, 1.3)) - 1.0) * float(LIFT_BY_HOUR[key])
+	# By day the sun keeps the realm's own colour, as the design lights it
+	# (RealmPalette washes it toward white, and Emberreach's amber noon
+	# showed its meadow olive, not gold).
+	var own := Color(RealmPalette.TYPES.get(realm, RealmPalette.TYPES["heart"])["light"])
+	sun.light_color = (light[0] as Color).lerp(own, SUN_OWN if key == "day" else 0.0)
+	if dawn:
+		sun.light_color = sun.light_color.lerp(DAWN_SUN, 0.6)
+	sun.light_energy = light[1] * lift
 	environment.ambient_light_color = light[2]
 	environment.ambient_light_energy = light[3]
 	var hemi := RealmPalette.hemisphere_at(hour, realm)
+	if dawn:
+		hemi[0] = (hemi[0] as Color).lerp(DAWN_SKY[0].lightened(0.4), 0.3)
 	hemi_material.set_shader_parameter("above", hemi[0])
 	hemi_material.set_shader_parameter("below", hemi[1])
-	var above := (hemi[0] as Color).srgb_to_linear() * float(light[3])
+	# The sky's light is set by the hemisphere's own strength: once the sky
+	# is built, the environment's ambient energy no longer moves the render.
+	hemi_material.set_shader_parameter("strength", HEMI_STRENGTH * lift)
+	var above := (hemi[0] as Color).srgb_to_linear() * float(light[3]) * lift
 	fill = Vector3(above.r, above.g, above.b)
 	_hand_fill()
 	var at := RealmPalette.sun_from(hour, realm)
@@ -189,7 +230,9 @@ func set_hour(new_hour: int) -> void:
 	environment.fog_light_energy = 1.0
 	for mist: ShaderMaterial in _mists:
 		mist.set_shader_parameter("colour", sky[2].lerp(Color.WHITE, 0.55))
-	var after_dark: float = {"day": 0.0, "dusk": 0.6, "night": 1.0}[RealmPalette.hour_key(hour)]
+	var after_dark: float = {"day": 0.0, "dusk": 0.6, "night": 1.0}[key]
+	if dawn:
+		after_dark = 0.25
 	for n: ShaderMaterial in _night:
 		n.set_shader_parameter("appear", after_dark)
 	for n: ShaderMaterial in _night_glows:
