@@ -558,8 +558,11 @@ func _warm_hours(code: String, what: String) -> void:
 	var to := at.get_string(2).to_float()
 	# A bright warm sun is a day's: the shader may gate the ease on strength.
 	var gate := RegEx.create_from_string("warm\\) \\* \\(1\\.0 - smoothstep\\(([0-9.]+), ([0-9.]+), strength\\)\\)").search(code)
-	var g0 := gate.get_string(1).to_float() if gate != null else INF
-	var g1 := gate.get_string(2).to_float() if gate != null else INF
+	var g0: float = INF
+	var g1: float = INF
+	if gate != null:
+		g0 = gate.get_string(1).to_float()
+		g1 = gate.get_string(2).to_float()
 	var stage := Node3D.new()
 	var look := WorldLook.new(stage)
 	var wrong: Array[String] = []
