@@ -15,6 +15,40 @@ Hours, targets and dates are estimates and proposals, and are marked as such. Th
 
 ## What changed in this revision
 
+### Fifth adjustment, 7 December 2026: the video audit
+
+On 3 December 2026 the owner asked for a played video of every screen. The overseer recorded one: 7 min 13 s, 1080 × 2340 at 60 fps, real taps against a local server. The owner had it scored against Clash of Clans videos (100 = that game's level on the same screen) and shared the report on 7 December 2026: "This is an analysis on the video, it might help on the 3D world efforts plan. We need to return to it". The report is [`audit/video-audit-2026-12-03.md`](audit/video-audit-2026-12-03.md), unchanged. Overall **71.3 of 100**. Its own summary: the problems are structural. Text and touch targets match or beat the bar; the heist does not explain itself, there is no onboarding, the hub does not lead, and unfinished content shows.
+
+**Corrections first: what came from the recording, not the game.**
+
+| Finding | What really happened |
+|---|---|
+| D5-S06-08, the "Test realm loaded" toast | The tour's own caption. A new account's home is empty (no island, "–" counters; that part is real), so the tour loaded a level 3 test realm and said so. Not in the game |
+| D6-S06-01, the "debug" Every screen grid | The game's own menu, opened from the Keeper badge (`client/world/universe_menu.gd`). The finding's point stands: seven screens are reachable only through it |
+| D7-S04-05, a 250 ms delay after every tap | The tour drew its finger ring 250 ms before it pressed. Not the game's latency. Rejected |
+| The clock fast-forward 8× pill | The tour's own caption. What it covers is real: the heist runs to its clock after the whole crew is out or caught |
+| The jump at 5:05 | Two takes are joined there. The heist and result come from a second take on a fresh account. A change of Keeper name across the join (D5-S04-06's "Keeper 95OB") may come from the test realm, not the naming flow; check before fixing |
+| D5-S31-04, the first heist ends "Partial" | Real result of the tour's scripted orders, not of a tuned first heist. The finding's point stands: the first heist should be scripted to end well |
+| Taps on the open island before 5:05 | Movie mode renders slowly and the world times a hold by the wall clock, so those taps may have read as holds |
+| Sound and haptics | The video is silent. Not judged |
+
+**What the 3D plan takes from it.** The overseer decides (order 9) where each world finding goes. The UI, onboarding and shop findings are not 3D; the owner chose to return to the 3D plan, so they are recorded here and not opened (the list below the table).
+
+| Finding | Score now | Where it goes |
+|---|---|---|
+| L-D4-S31-05: the alarm climbs 1/6 to 5/6 with no guard, ward or source visible | heist HUD 73.4; D4 59 | Phase 3, **3D3-SM1-finish**: each alarm step plays a world ping at its source (the guard who saw, the ward that rang), readable at today's camera, and the alarm panel pulses with it |
+| D7-S31-08: a caught member vanishes, the camera jumps, only the portrait greys | D7 61.4 | Phase 3, **3D3-SM1-finish**: a world callout at the capture spot with a short burst, the member seen being caught, no camera jump |
+| D4-S23-02: world markers draw over the HUD panels (heist and replay) | replay 80.4 | Phase 3, **3D3-SM1-finish**: every world mark is clipped to the playfield the panels leave |
+| D7 feedback and juice, 61.4 (7.2 to 7.5 between 50 and 59) | D7 61.4 | Phase 1 task 8 (life) and phase 6: the effects pass is scored again on the same scale |
+| D8-S01-13: creature renders soft, photo-like fur, ragged cut-out edges | title 97.4 | Phase 5: the finish pass on every creature includes clean alpha edges and painted, not photographic, fur at every size the screens show |
+| S29 target wait 57.7, S30 landing picker 66.1: an empty box while the server answers; the island is hard to read | 57.7, 66.1 | Phase 4: the wait shows the island's silhouette, and the landing picker frames the island as the realm screens do |
+| S06 home 72.9, S20 universe 73.5, S21 terrain editor 69.9 | as listed | Phase 4: these scores are the before line; its exit adds that each is scored again on the same scale and rises |
+| The whole report | 71.3 | Phase 6: one of its two blind audits is this video audit run again (the same tour, the same scale), beside the 3 December scores |
+
+**Not opened (not 3D):** the heist HUD's ability pips and alarm emphasis (D4-S31-01, -02, -03), the result's crew row and "why" (D4-S32-01), onboarding and the 73 untaught terms (D5-S06-01, -02, -03), locked systems in the hub (D5-S06-03), the empty Shop and premium lane (D9, a blocker at 39), one Back component (D8-S07-01), back popping one level (D6-S17-04), the age and naming screens (D5-S02-05, D5-S04-07). They wait for the owner's word on the UI.
+
+Decision D32 (section 12) records this, and answers the lead's LEAD-OV13. Where the fifth adjustment adds to phases 1, 4, 5 and 6 below, it wins; their cards, when the overseer writes them (section 7), carry these items.
+
 ### Fourth adjustment, 1 December 2026: the gaps closed, and how the plan reaches the agents
 
 The owner asked, in the chat of the overseer session: "Are there any gaps in the plan, if there are fix them and then make sure the plan reaches the agents when needed". The overseer read the plan against its task cards and against the cards the lead seeded, and found eleven gaps. Each is fixed in the text below and in [`phase1-tasks.md`](phase1-tasks.md).
@@ -685,6 +719,7 @@ The new fields are additions to one dictionary in `client/ext/src/lib.rs`. They 
 | D29 | Two measures that did not fit (the lead's LEAD-OV11 and LEAD-OV12) | **Decided by the overseer, 2 December 2026, 08:15Z.** (1) **The vault's area.** The heist test's 3.0 m width stops the vault at 1.29 times the storehouse, which stands only at home, not in the heist. The vault covers at least 1.5 times the screen area of every building in the heist pictures, where it is the objective (the hearth, the garden); against the storehouse at home it is as wide as the 3.0 m test allows; the spires and the kit's kinds stay out of the comparison; every head beside it stays at least 80% seen (Q4). (2) **Figures against the ground (Q3).** The figures' thin outline fades through the ground's gray at its edge, which keeps the share near the ground's gray at 6 to 14%. That is a real loss of separation, not a fault of the measure, so Q3 stays as it is, on every pixel (under 5%). The outline's edge no longer fades through the ground's gray: a darker, tinted rim with no fade. 3D1-AC1-actors makes that change, on the outline's line in LL1's files, by an exception the lead grants once 3D1-LL1-light is on main; AC1 merges after it in any case | |
 | D30 | The stealth marks, after the owner's verdict on review R4 | **Decided by the owner's verdict on R4, 2 December 2026, 09:27Z** ("Better, but not enough"; the whole screen 4 of 20, the marks alone 12 of 20; no words; the areas shape, colour and materials, animation and effects, screen and UI). The overseer reads the areas as asks for the marks (ask A6), carried by 3D3-SM1-orders beside D27's finish: soft ground-following edges; the game's painted palette instead of a flat red wash; zones that ease in and out, a meter that fills smoothly and a state swell in real time; marks legible at the play camera. The owner's whole-screen score is 2 below the overseer's 6, under D22's 3 | |
 | D31 | A stated budget exception for the light task's dusk light cards | **Decided by the overseer, 2 December 2026, 10:10Z,** on the verifier's point 4 of 08:25Z ("win them back or ask the overseer for a stated exception"). 3D1-LL1-light's heist_dusk is 84,808 triangles and 90 draw calls against main's 84,742 and 89: the light cards that light windows and lamps at dusk. The overseer grants that much, at heist_dusk only (at most 100 more triangles and 1 more call than main there), since the frame stays far inside its 150 calls and a round costs hours. The verifier's points 1 (the kit's dark side), 2 (the haze), 3 (a clear gain on heist_play) and 5 (the colour tests must run headless, or the gap is said plainly) still block | |
+| D32 | The video audit, and the lead's LEAD-OV13 | **Decided by the overseer, 7 December 2026,** at the owner's restart ("Restart now, audit in plan"). (1) The audit's world findings go where the fifth adjustment's table puts them; its corrections stand before any fix. (2) **LEAD-OV13 (1): the rule binds.** "Clear or large on the main picture" holds for a marker task too, and a marker task's main picture must show its marks at work. 3D3-SM1-orders stays merged; **3D3-SM1-finish opens now**, and its heist_play shows an aimed order and an alarm step, so the gain can be seen. (3) LEAD-OV13 (2): one `foresee()` per tile crossed stands. (4) LEAD-OV13 (3): SM1's free seat takes 3D3-SM1-finish, with the audit's three world items added to its card. |
 
 ## 13. Risks
 

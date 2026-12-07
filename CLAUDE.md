@@ -223,6 +223,29 @@ the status files, requests and scheduled-task prompts.
     owner's R4 asks; the lead's LEAD-OV13 (cycle 264) waits for the
     overseer's answer; reviews R1 to R4 all have the owner's verdict.
 
+- **7 December 2026:** the owner restarted it, in the chat of the
+  overseer session. The owner shared a UI/UX audit of the overseer's
+  gameplay video ("This is an analysis on the video, it might help on the
+  3D world efforts plan. We need to return to it"), then chose "Restart
+  now, audit in plan". The program runs, with the models and efforts of
+  order 7, the Superpowers skills of order 8 and the cap of four builders
+  (order 3). Order 3's "keep working" applies again.
+  - **The work is the 3D quality plan,** with its fifth adjustment: the
+    audit is
+    [`docs/art/3d-quality/audit/video-audit-2026-12-03.md`](docs/art/3d-quality/audit/video-audit-2026-12-03.md),
+    and the plan's "Fifth adjustment" and decision D32 say which findings
+    it takes, where they go, and which findings came from the recording,
+    not the game. Its UI, onboarding and shop findings are not opened.
+  - **First, LL1:** the lead resumes LL1's session
+    (`session_01SNkKxrAWib4RWp1BpxhTPJ`) on 3D1-LL1-light before any
+    fresh builder takes that task, as the stop of 2 December says.
+    3D3-SM1-finish opens now (D32), with the audit's three world items.
+    Request OV-R15 in `docs/progress/requests.md` lists the lead's steps.
+  - **The launcher and the watchdog of 15 November** start the lead's
+    cycles again. Their IDs are in
+    [`docs/progress/lead.md`](docs/progress/lead.md), "The program's
+    scheduled tasks and sessions".
+
 A session that is in the middle of a turn when the program is stopped
 finishes cleanly, so no work is lost: commit and push what it has to its
 own branch (never to main), set `agent_state: stopped` in its status file,

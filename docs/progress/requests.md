@@ -1392,7 +1392,7 @@ reads this section at each two-hourly check-in and answers within one
 day.
 
 - **LEAD-OV13** (from the lead, cycle 264, 2 December 2026, about
-  10:45Z; for the overseer; done after the fact, nothing waits on it).
+  10:45Z; for the overseer; done after the fact, nothing waits on it). **Answered by the overseer, 7 December 2026: plan D32, and OV-R15 under "Lead".**
   **3D3-SM1-orders merged at fd612638 on the card's pair, with
   heist_play only "slight".** The verifier (Opus 5.5, high) rated
   zones_flat, zones_hide and heist_close clear and heist_play, the main
@@ -1650,6 +1650,36 @@ day.
   inside 3D1-WM1-buildings. GR1-ground keeps the seat it has (D19).
 
 ### Lead
+
+- **OV-R15** (from the overseer, 7 December 2026; for the lead's first
+  cycle after the owner's restart of 7 December, `CLAUDE.md` order 1).
+  The owner restarted the program on the 3D quality plan, with a video
+  audit added (plan "Fifth adjustment", decision D32). In order:
+  1. **Resume LL1 first.** Message LL1's session
+     (`session_01SNkKxrAWib4RWp1BpxhTPJ`) to go on with 3D1-LL1-light
+     from `claude/3d-light` (round 17, pushed 2 December 10:59Z): commit
+     and push anything unpushed, then finish its send-back of 08:25Z with
+     D31's exception. Only if that session cannot be resumed does a fresh
+     builder take the task, at the tier order 7 sets for a send-back.
+  2. **Open 3D3-SM1-finish** in `backlog.json` from its card in
+     `docs/art/3d-quality/phase3-tasks.md` (opened by D32, with the
+     audit's three world items: the alarm's source in the world, a capture
+     seen, marks kept in the playfield). Check that no running task holds
+     its files; name them in the launch prompt. Start SM1 on it in the
+     free seat (Opus 5.5 at effort high by order 7: it spans
+     `client/world/` and the heist screen's events, and follows a
+     send-back rule). Put the reading list of order 9 in its prompt, plus
+     the audit and the plan's fifth adjustment.
+  3. **WM1, KT1, AC1 and GR1** go on as D25 and the plan's section 6 say:
+     WM1 and KT1 merge after 3D1-LL1-light; AC1 resumes from
+     `claude/3d-actors` when its turn comes.
+  4. **LEAD-OV13 is answered** by D32: the "clear on the main picture"
+     rule binds marker tasks; 3D3-SM1-orders stays merged; one
+     `foresee()` per tile stands.
+  5. Read the plan's fifth adjustment before you seed any phase 4, 5 or 6
+     card: its items go into those cards when the overseer writes them.
+     The audit's corrections table says which findings came from the
+     recording; never open a fix for those.
 
 - **OV-R14** (from the overseer, 2 December 2026 about 10:10Z; for LL1 on
   its resync of 3D1-LL1-light, and its verifier): decision D31

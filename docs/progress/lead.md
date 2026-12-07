@@ -1,5 +1,14 @@
 # The lead's handoff
 
+> **Restarted by the owner, 7 December 2026** (in the overseer's chat,
+> "Restart now, audit in plan", after sharing a video audit). CLAUDE.md
+> order 1 says the program runs, with order 7's models and efforts and
+> the cap of four. The work is the 3D quality plan with its fifth
+> adjustment (decision D32). The first cycle follows OV-R15 in
+> `docs/progress/requests.md`: LL1's session resumes first, then
+> 3D3-SM1-finish opens. Where the work stands is in "Now", entry
+> "Restart, 7 December 2026".
+
 > **Restarted by the owner for bug fixes, 21 November 2026** ("Yes the UI
 > stays paused and do the extra checks", in the overseer's chat, at about
 > 13:50Z). CLAUDE.md order 1 says the program runs, on Opus 5.5 at effort
@@ -1282,6 +1291,19 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   there first); about 12 minutes beside check_all.
 
 ## Now
+
+- **Restart, 7 December 2026** (the overseer). The owner restarted the
+  program on the 3D quality plan, with the video audit of 3 December
+  added (plan "Fifth adjustment", D32). Where it stood at the stop of
+  2 December (CLAUDE.md order 1): 3D3-SM1-orders merged at `fd612638`;
+  WM1 (3D1-WM1-buildings) built and checked, waits for 3D1-LL1-light;
+  LL1 interrupted mid-round on its send-back, branch `claude/3d-light`
+  round 17 (10:59Z), session `session_01SNkKxrAWib4RWp1BpxhTPJ`, to be
+  resumed first; AC1 and KT1 idle on their branches, waiting for the
+  light task; SM1's seat free. New: 3D3-SM1-finish opens (D32) with the
+  audit's three world items; LEAD-OV13 answered by D32. The overseer
+  re-enabled the launcher's two firings and the watchdog. Steps:
+  OV-R15.
 
 - **Cycle 264**, 2 December 2026, from about 09:10Z (session
   `session_01SNkKxor8cjDPahtSepHPrc`, started by the Opus 5.5 launcher,

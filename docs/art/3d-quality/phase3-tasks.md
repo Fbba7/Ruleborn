@@ -86,9 +86,17 @@ The data tasks change `sim/` and `client/ext/`, so they run at effort high (orde
 
 **Opened only if** 3D3-SM1-orders merges before its card carried D30's "colour, motion and size" (it was under review when the owner's verdict on review R4 came in). Otherwise this task is closed unopened.
 
-**Files.** As 3D3-SM1-stealth.
+**Open, 7 December 2026** (plan D32): 3D3-SM1-orders merged first, so this task opens, with the video audit's three world items added ([`audit/video-audit-2026-12-03.md`](audit/video-audit-2026-12-03.md); the plan's fifth adjustment).
 
-**Done when:** the bullets "one finish for every mark on the ground" (D27) and "colour, motion and size" (D30) of 3D3-SM1-orders hold for every mark the two stealth tasks draw, with the pictures and the real-time clip that card names; Q1, Q4 and Q6 still pass; rules 4 and 5.
+**Files.** As 3D3-SM1-stealth, plus the world-event files the three audit items need. One holder per file (plan section 7): the lead checks that no running task holds them before it starts this one, and names them in the launch prompt.
+
+**Done when:**
+- the bullets "one finish for every mark on the ground" (D27) and "colour, motion and size" (D30) of 3D3-SM1-orders hold for every mark the two stealth tasks draw, with the pictures and the real-time clip that card names;
+- **the alarm has a visible cause** (audit L-D4-S31-05): each alarm step plays a ping in the world at its source (the guard who saw, the ward that rang), readable at today's camera in a real-time clip, and the alarm panel pulses with the step;
+- **a capture is seen** (audit D7-S31-08): a caught member is shown being caught at its spot, with a short burst and a callout there; it does not just vanish, and the camera does not jump;
+- **marks stay in the playfield** (audit D4-S23-02): no world mark draws over the HUD's panels, in the heist or the replay, shown in a picture of each;
+- heist_play, the main picture, shows an aimed order and an alarm step, and its blind before-and-after reads "clear" or "large" (plan D32);
+- Q1, Q4 and Q6 still pass; rules 4 and 5.
 
 ### 3D3-M1-findit
 
