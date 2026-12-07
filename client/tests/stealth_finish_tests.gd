@@ -16,6 +16,8 @@ func _init(t: SceneTree, c: Callable) -> void:
 
 func run() -> void:
 	await _capture()
+	await _playfield()
+	await _replay_playfield()
 
 
 ## A heist whose clock runs out at tick 200 with the crew landed and still
@@ -63,6 +65,21 @@ func _capture() -> void:
 	check.call("a member caught stays in the world and the camera does not jump (audit D7-S31-08)",
 		view._crew[0].visible and view._follow_point().distance_to(aim) < 0.05,
 		"visible %s, aim %s -> %s" % [view._crew[0].visible, aim, view._follow_point()])
+	# Under a HUD panel the burst and its callout step into the playfield
+	# (audit D4-S23-02); the spot itself is still where it was caught.
+	var panel := Rect2(spot - Vector2(120, 140), Vector2(240, 280))
+	a.keep_off = func() -> Array: return [panel]
+	var held := a.capture_marks(a._metre(), false).filter(func(k: Dictionary) -> bool: return int(k["i"]) == 0)
+	a.keep_off = Callable()
+	var ring_box := Rect2()
+	var clear := held.size() == 1
+	if clear:
+		var reach := float(held[0]["reach"])
+		ring_box = Rect2((held[0]["ring_at"] as Vector2) - Vector2(reach, reach), Vector2(reach, reach) * 2.0)
+		clear = not ring_box.intersects(panel) and not (held[0]["box"] as Rect2).intersects(panel) \
+			and (held[0]["at"] as Vector2).distance_to(spot) < 2.0 and Rect2(Vector2.ZERO, view.size).encloses(ring_box)
+	check.call("a capture under a HUD panel bursts and is named inside the playfield, never over the panel "
+			+ "(audit D4-S23-02)", clear, "%s, ring %s, panel %s" % [str(held), ring_box, panel])
 	# The burst is short; the callout stays a little, then both are gone.
 	a.tick(StealthEvents.BURST + 0.05)
 	var after := a.capture_marks(a._metre(), false).filter(func(k: Dictionary) -> bool: return int(k["i"]) == 0)
@@ -72,4 +89,104 @@ func _capture() -> void:
 	check.call("the capture's ring lasts about 300 ms and its callout about two seconds, then both are gone",
 		ring_done and gone and StealthEvents.BURST >= 0.25 and StealthEvents.BURST <= 0.35, str(after))
 	view.queue_free()
+	await tree.process_frame
+
+
+## No world mark draws over the HUD's panels (audit D4-S23-02): a guard's chip
+## and a crew member's chip under a panel step into the visible playfield,
+## none is lost (Q6: one marker per actor), and a guard's words stand clear
+## of every guard's chip.
+func _playfield() -> void:
+	var replay := RulebornReplay.new()
+	replay.start("7", 200, 3, WorldTests.island())
+	var s: Vector2i = replay.reaching()[0]
+	replay.give(0, HeistController.Kind.LAND, s.x * 256 + 128, s.y * 256 + 128)
+	for i in 40:
+		replay.step()
+	var view := WorldView.new()
+	view.size = Vector2(540, 1170)
+	tree.root.add_child(view)
+	view.show_replay(replay)
+	view.follow = [0]
+	view.describe()
+	await _drawn(view)
+	var a := view.anchors as StealthAnchors
+	var guards := a.guard_marks.size()
+	var crew := a.crew_marks.size()
+	var free := guards > 0 and crew > 0
+	var panels: Array = []
+	if free:
+		for mk: Dictionary in [a.guard_marks[0], a.crew_marks[0]]:
+			panels.append(Rect2((mk["bounds"] as Rect2).get_center() - Vector2(90, 40), Vector2(180, 80)))
+	a.keep_off = func() -> Array: return panels
+	a.speech[int(a.guard_marks[0]["i"]) if free else 0] = {"text": Strings.t("GUARD_SAY_ALERTED"), "t": 0.0}
+	await _drawn(view)
+	var over: Array[String] = []
+	for mk: Dictionary in a.guard_marks + a.crew_marks:
+		for r: Rect2 in panels:
+			if (mk["bounds"] as Rect2).intersects(r):
+				over.append("%s over %s" % [mk["bounds"], r])
+	check.call("a guard's and a crew member's chip under a HUD panel step into the playfield; none is lost "
+			+ "(audit D4-S23-02, Q6)",
+		free and over.is_empty() and a.guard_marks.size() == guards and a.crew_marks.size() == crew,
+		"guards %d -> %d, crew %d -> %d, %s" % [guards, a.guard_marks.size(), crew, a.crew_marks.size(), over])
+	# Under two stacked panels at the foot (the controls, the strip under
+	# them) a mark rises above both, never caught between them.
+	a.keep_off = func() -> Array: return [Rect2(0, 800, 540, 120), Rect2(0, 924, 540, 226)]
+	var lift := a.into_playfield(Rect2(200, 950, 80, 80))
+	check.call("a mark under two stacked panels rises above both into the playfield (audit D4-S23-02)",
+		lift == Vector2(0, 800 - 1030 - StealthAnchors.PAD), str(lift))
+	# A guard's words where another's chip stands: they step clear of it,
+	# their tail still reaching the head.
+	a.keep_off = Callable()
+	var g := int(a.guard_marks[0]["i"]) if free else 0
+	a.speech[g] = {"text": Strings.t("GUARD_SAY_ALERTED"), "t": 0.5}
+	var m := clampf(a._metre(), 18.0, 120.0)
+	var said := a._speech_items(replay, m, false)
+	var natural: Rect2 = said[0]["box"] if said.size() == 1 else Rect2()
+	a.guard_marks = [{"i": 9, "bounds": natural.grow(-4.0)}]
+	said = a._speech_items(replay, m, false)
+	var box: Rect2 = said[0]["box"] if said.size() == 1 else natural
+	var tail: PackedVector2Array = said[0]["tail"] if said.size() == 1 else PackedVector2Array()
+	var moved := box.position - natural.position
+	check.call("a guard's words stand clear of every guard's chip, on screen, their tail still at the head "
+			+ "(audit D4-S23-02)",
+		natural.has_area() and not box.intersects(natural.grow(-4.0)) and Rect2(Vector2.ZERO, view.size).encloses(box)
+			and a.speech_boxes == [box] and tail.size() == 3 and box.has_point(tail[0] - Vector2(0, 1)),
+		"%s -> %s (moved %s), tail %s, boxes %s" % [natural, box, moved, tail, a.speech_boxes])
+	view.queue_free()
+	await tree.process_frame
+
+
+## The replay keeps its marks inside the playfield too (audit D4-S23-02): the
+## anchors know the HUD's panels and the playback controls, and no guard's or
+## crew member's chip draws over one.
+func _replay_playfield() -> void:
+	var screen: ReplayScreen = load("res://scenes/replay_screen.tscn").instantiate()
+	tree.root.add_child(screen)
+	await tree.process_frame
+	screen.open_golden("planned-clean")
+	screen.advance(400)
+	screen.playing = false
+	await _drawn(screen.view)
+	var a := screen.view.anchors as StealthAnchors
+	var panels: Array = a.keep_off.call() if a.keep_off.is_valid() else []
+	var alarm := FxAnchors.rects_of([screen.hud.alarm_panel], a)
+	var over: Array[String] = []
+	for mk: Dictionary in a.guard_marks + a.crew_marks:
+		for r: Rect2 in panels:
+			if (mk["bounds"] as Rect2).intersects(r):
+				over.append("%s over %s" % [mk["bounds"], r])
+	check.call("the replay's marks keep off its HUD panels and playback controls (audit D4-S23-02)",
+		panels.size() >= 5 and alarm.size() == 1 and panels.has(alarm[0]) and over.is_empty()
+			and a.guard_marks.size() > 0 and a.crew_marks.size() > 0,
+		"%d panels, %d guard and %d crew marks, %s" % [panels.size(), a.guard_marks.size(), a.crew_marks.size(), over])
+	screen.queue_free()
+	await tree.process_frame
+
+
+## Two frames, the anchors drawn in the last.
+func _drawn(view: WorldView) -> void:
+	view.anchors.queue_redraw()
+	await tree.process_frame
 	await tree.process_frame

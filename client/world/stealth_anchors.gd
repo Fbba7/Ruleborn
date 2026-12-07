@@ -37,13 +37,22 @@ const SWELL := 0.22
 ## pixels at play zoom.
 const MARK := 0.7
 const MARK_MIN := 38.0
+## The gap a mark keeps from a panel it is pushed off.
+const PAD := 3.0
 
 ## The heist's moments shown where they happen: the captures (D7-S31-08).
 var events := StealthEvents.new()
+## Each mark drawn this frame and where it stands on screen, pushed into the
+## playfield (D4-S23-02): {i, bounds}, the guards' and the crew's.
+var guard_marks: Array[Dictionary] = []
+var crew_marks: Array[Dictionary] = []
 ## Each guard's last state and when it changed: index -> {state, t}.
 var _seen_state := {}
 ## The replay `_seen_state` belongs to.
 var _seen_for := 0
+## Whether `_on_screen` is placing a crew member's chip (FxAnchors' `_draw_crew`
+## asks it once a member, for the point over the head).
+var _crew_at := false
 
 
 ## Forgets the last states when the view shows another replay, so no guard
@@ -63,7 +72,8 @@ func tick(delta: float) -> void:
 
 ## Each capture still shown, worked out without drawing it: the member `i`,
 ## where it was caught on screen `at`, the red ring's radius `ring` (0 once
-## its burst is over), the callout's `words`, `box` and `alpha`. The camera
+## its burst is over), its centre `ring_at` and widest `reach` (kept off the
+## panels), the callout's `words`, `box` and `alpha`. The camera
 ## is never moved for it, and a capture off screen shows nothing.
 func capture_marks(m: float, calm: bool) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
@@ -84,9 +94,14 @@ func capture_marks(m: float, calm: bool) -> Array[Dictionary]:
 		var box := Rect2(at + Vector2(-w * 0.5, m * 0.45), Vector2(w, px * 1.35))
 		box.position = box.position.clamp(Vector2(8, 8), size - box.size - Vector2(8, 8))
 		box = _off_panels(box, px)
+		box.position += into_playfield(box)
+		# The ring at its widest, stepped clear of the panels (D4-S23-02).
+		var reach := m * (0.7 if calm else 1.15) + maxf(4.0, m * 0.09) * 0.8
+		var ring_at := at + into_playfield(Rect2(at - Vector2(reach, reach), Vector2(reach, reach) * 2.0))
 		var fade := StealthEvents.CALLOUT - age
-		out.append({"i": int(k["i"]), "at": at, "ring": ring, "words": words, "box": box, "px": px,
-			"alpha": clampf(fade / 0.4, 0.0, 1.0), "burst": 1.0 - clampf(age / StealthEvents.BURST, 0.0, 1.0)})
+		out.append({"i": int(k["i"]), "at": at, "ring_at": ring_at, "reach": reach, "ring": ring, "words": words,
+			"box": box, "px": px, "alpha": clampf(fade / 0.4, 0.0, 1.0),
+			"burst": 1.0 - clampf(age / StealthEvents.BURST, 0.0, 1.0)})
 	return out
 
 
@@ -167,6 +182,7 @@ func marker(g: Dictionary, at: Vector2, s: float, index: int, heard_at := FxAnch
 
 func _draw_guards(replay: RulebornReplay, m: float, calm: bool) -> void:
 	follow(replay)
+	guard_marks = []
 	var nodes: Array[Node3D] = view._guards
 	var guards := replay.guards()
 	for i in mini(guards.size(), nodes.size()):
@@ -181,6 +197,10 @@ func _draw_guards(replay: RulebornReplay, m: float, calm: bool) -> void:
 		at.y -= (s - clampf(m * 0.52, 28.0, 72.0)) * RING_OUT
 		if g["down"]:
 			_seen_state.erase(i)
+			var zz := Rect2(at + Vector2(-s * 0.6, -s * 0.9), Vector2(s * 1.5, s * 1.1))
+			var off := into_playfield(zz)
+			at += off
+			guard_marks.append({"i": i, "bounds": Rect2(zz.position + off, zz.size)})
 			_stars(at, s, calm)
 			FxIcons.bubble(self, at + Vector2(s * 0.5, -s * 0.5), s * 0.7, "z", Color("#DDE3F2"))
 			continue
@@ -190,7 +210,120 @@ func _draw_guards(replay: RulebornReplay, m: float, calm: bool) -> void:
 			g = g.duplicate()
 			g["heard"] = tile
 			heard_at = _cam().unproject_position(view.world_at(Vector2(tile) + Vector2(0.5, 0.5)))
-		_paint_marker(marker(g, at, s, i, heard_at), s)
+		var mk := marker(g, at, s, i, heard_at)
+		var push := into_playfield(mk["bounds"])
+		if push != Vector2.ZERO:
+			mk = marker(g, at + push, s, i, heard_at)
+		guard_marks.append({"i": i, "bounds": mk["bounds"]})
+		_paint_marker(mk, s)
+
+
+## FxAnchors' crew chips, each pushed into the playfield with its eye and
+## name tag (D4-S23-02): `_on_screen` moves the point over each head.
+func _draw_crew(replay: RulebornReplay, m: float, calm: bool) -> void:
+	crew_marks = []
+	_crew_at = true
+	super._draw_crew(replay, m, calm)
+	_crew_at = false
+
+
+## A point on screen; while the crew's chips are placed, the point over a
+## member's head, moved so its whole chip (FxAnchors' caret, bars, pip, eye,
+## name tag and its step aside from a guard on its spot) clears the panels.
+func _on_screen(at: Vector3) -> Vector2:
+	var p := super._on_screen(at)
+	if not _crew_at or p == OFF:
+		return p
+	var w := clampf(clampf(_metre(), 18.0, 120.0) * 0.8, 40.0, 110.0)
+	var step := Vector2.ZERO
+	for gn: Node3D in view._guards:
+		if Vector2(gn.position.x - at.x, gn.position.z - at.z).length() < 0.7:
+			step = Vector2(-w * 1.05, w * 0.3)
+	var top := -w * 0.3 - (w * 0.6 if names_for > 0.0 else 0.0)
+	var box := Rect2(p + step + Vector2(-w * 0.6, top), Vector2(w * 1.2, w * 0.45 - top))
+	var i := -1
+	for k in view._crew.size():
+		var n := view._crew[k].position
+		if Vector2(n.x - at.x, n.z - at.z).length() < 0.01:
+			i = k
+			break
+	if view.in_sight.has(i):
+		box = box.expand(p + step + Vector2(w * (-1.15 if step.x < 0.0 else 1.15), w * 0.15))
+	var push := into_playfield(box)
+	crew_marks.append({"i": i, "bounds": Rect2(box.position + push, box.size)})
+	return p + push
+
+
+## The least move that takes `box` inside the screen and off every panel
+## (keep_off, keep_soft): first onto the screen where it hangs past an edge,
+## then aside, up or down past one panel or two (stacked panels at once), the
+## shortest move that clears them all, toward the middle where it can. Zero where it needs none; where no move
+## clears them all, the one that leaves the least of it over a panel.
+func into_playfield(box: Rect2) -> Vector2:
+	var screen := Rect2(Vector2.ZERO, size)
+	var onto := Vector2.ZERO
+	if box.size.x <= size.x and box.size.y <= size.y:
+		onto = box.position.clamp(Vector2.ZERO, size - box.size) - box.position
+	var b := Rect2(box.position + onto, box.size)
+	var panels := _all_panels()
+	var xs: Array[float] = [0.0]
+	var ys: Array[float] = [0.0]
+	for r: Rect2 in panels:
+		xs.append_array([r.position.x - b.end.x - PAD, r.end.x + PAD - b.position.x])
+		ys.append_array([r.position.y - b.end.y - PAD, r.end.y + PAD - b.position.y])
+	var best := Vector2.ZERO
+	var least := INF
+	for x in xs:
+		for y in ys:
+			var mv := Vector2(x, y)
+			var c := Rect2(b.position + mv, b.size)
+			var over := 0.0
+			for r: Rect2 in panels:
+				if c.intersects(r):
+					over += c.intersection(r).get_area()
+			# On screen and clear first, then the least covered, then the
+			# shortest, a step toward the screen's edge counted twice: a mark
+			# under the bottom controls rises into the playfield, not below them.
+			var out := (c.get_center() - b.get_center()) * (b.get_center() - screen.get_center()).sign()
+			var cost := over * 1e6 + mv.length() + maxf(out.x, 0.0) + maxf(out.y, 0.0) \
+				+ (0.0 if screen.encloses(c) else 1e12)
+			if cost < least:
+				least = cost
+				best = mv
+	return onto + best
+
+
+## FxAnchors' bubbles, each stepped clear of every guard's chip drawn this
+## frame (D4-S23-02: the words never cover the pips): above the chip, or
+## below it where above leaves the screen or covers a panel; the tail's root
+## moves with the bubble, its point stays at the head.
+func _speech_items(replay: RulebornReplay, m: float, calm: bool) -> Array[Dictionary]:
+	var items := super._speech_items(replay, m, calm)
+	var placed: Array[Rect2] = []
+	for it in items:
+		var box: Rect2 = it["box"]
+		var px: float = it["px"]
+		var was := box.position
+		for mk: Dictionary in guard_marks:
+			var chip: Rect2 = mk["bounds"]
+			if not box.intersects(chip):
+				continue
+			var up := Rect2(Vector2(box.position.x, chip.position.y - box.size.y - px * 0.2), box.size)
+			var down := Rect2(Vector2(box.position.x, chip.end.y + px * 0.2), box.size)
+			var fits := func(b: Rect2) -> bool:
+				return b.position.y >= px * 0.2 and b.end.y <= size.y - px * 0.2 and not _covers_panel(b, px)
+			box = up if fits.call(up) or not fits.call(down) else down
+		if box.position != was:
+			var tail: PackedVector2Array = it["tail"]
+			if tail.size() == 3:
+				tail[0] += box.position - was
+				tail[1] += box.position - was
+			it["box"] = box
+			it["tail"] = tail
+			it["over"] = tail.is_empty() or _covers_panel(box, px)
+		placed.append(box)
+	speech_boxes = placed
+	return items
 
 
 ## One guard's chip: the meter's ring on its dark track, the disc in the
@@ -247,7 +380,7 @@ func _draw_pops(m: float, calm: bool) -> void:
 	super._draw_pops(m, calm)
 	var font := FxSkin.words()
 	for mk in capture_marks(m, calm):
-		var at: Vector2 = mk["at"]
+		var at: Vector2 = mk["ring_at"]
 		var r: float = mk["ring"]
 		if r > 0.0:
 			var a: float = 0.35 + 0.65 * float(mk["burst"])
