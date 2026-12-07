@@ -38,6 +38,8 @@ const SWELL := 0.22
 const MARK := 0.7
 const MARK_MIN := 38.0
 
+## The heist's moments shown where they happen: the captures (D7-S31-08).
+var events := StealthEvents.new()
 ## Each guard's last state and when it changed: index -> {state, t}.
 var _seen_state := {}
 ## The replay `_seen_state` belongs to.
@@ -51,6 +53,41 @@ func follow(replay: RulebornReplay) -> void:
 	if id != _seen_for:
 		_seen_state.clear()
 		_seen_for = id
+
+
+func tick(delta: float) -> void:
+	super.tick(delta)
+	if view != null:
+		events.read(view, view.replay, _time)
+
+
+## Each capture still shown, worked out without drawing it: the member `i`,
+## where it was caught on screen `at`, the red ring's radius `ring` (0 once
+## its burst is over), the callout's `words`, `box` and `alpha`. The camera
+## is never moved for it, and a capture off screen shows nothing.
+func capture_marks(m: float, calm: bool) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	var font := FxSkin.words()
+	var px := int(clampf(m * 0.3, 24.0, 36.0))
+	for k in events.captures:
+		var at := _on_screen(k["at"])
+		if at == OFF:
+			continue
+		var age := _time - float(k["t"])
+		var ring := 0.0
+		if age < StealthEvents.BURST:
+			ring = m * (0.7 if calm else lerpf(0.35, 1.15, age / StealthEvents.BURST))
+		var words := Strings.t("RESULT_MOMENT_CAUGHT", Strings.term("ROLE", str(k["role"])))
+		var w := font.get_string_size(words, HORIZONTAL_ALIGNMENT_CENTER, -1, px).x + px
+		# Below the feet, so the member's own chip above its head stays clear;
+		# kept on screen and off the panels.
+		var box := Rect2(at + Vector2(-w * 0.5, m * 0.45), Vector2(w, px * 1.35))
+		box.position = box.position.clamp(Vector2(8, 8), size - box.size - Vector2(8, 8))
+		box = _off_panels(box, px)
+		var fade := StealthEvents.CALLOUT - age
+		out.append({"i": int(k["i"]), "at": at, "ring": ring, "words": words, "box": box, "px": px,
+			"alpha": clampf(fade / 0.4, 0.0, 1.0), "burst": 1.0 - clampf(age / StealthEvents.BURST, 0.0, 1.0)})
+	return out
 
 
 ## The share of each of the meter's three steps that `suspicion` fills.
@@ -202,6 +239,32 @@ func _pointer(c: Vector2, a: float, k: float, by := 0.0) -> PackedVector2Array:
 	var base := c + d * k * (RING_OUT - 0.04)
 	var half := k * 0.13 + by
 	return PackedVector2Array([c + d * (k * POINT + by), base + side * half, base - side * half])
+
+
+## The pops, then each capture: a red ring bursting at the spot, and a
+## callout plate naming who was caught.
+func _draw_pops(m: float, calm: bool) -> void:
+	super._draw_pops(m, calm)
+	var font := FxSkin.words()
+	for mk in capture_marks(m, calm):
+		var at: Vector2 = mk["at"]
+		var r: float = mk["ring"]
+		if r > 0.0:
+			var a: float = 0.35 + 0.65 * float(mk["burst"])
+			var w := maxf(4.0, m * 0.09)
+			FxPen.polygon(self, _band(at, r, 0.0, 360.0, w * 1.6, true), Color(FxSkin.ALARM_DEEP, a * 0.6))
+			FxPen.polygon(self, _band(at, r, 0.0, 360.0, w, true), Color(FxSkin.ALARM, a))
+		var box: Rect2 = mk["box"]
+		var px: int = mk["px"]
+		var alpha: float = mk["alpha"]
+		var plate := StyleBoxFlat.new()
+		plate.bg_color = Color(FxSkin.ALARM_DEEP, 0.92 * alpha)
+		plate.border_color = Color(FxSkin.INK_LINE, alpha)
+		plate.set_border_width_all(2)
+		plate.set_corner_radius_all(int(px * 0.6))
+		FxPen.style_box(self, plate, box)
+		FxPen.string(self, font, Vector2(box.position.x, box.position.y + px * 1.0), str(mk["words"]),
+			HORIZONTAL_ALIGNMENT_CENTER, box.size.x, px, Color(Color.WHITE, alpha))
 
 
 ## A band along a circle's arc, from `from` to `to` degrees (y down,

@@ -35,6 +35,7 @@ func run() -> void:
 	_state_read()
 	await _on_the_heist()
 	await StealthOrdersTests.new(tree, check).run()
+	await StealthFinishTests.new(tree, check).run()
 
 
 ## Near reads strongest, then mid, then far; the corner of the eye is fainter
