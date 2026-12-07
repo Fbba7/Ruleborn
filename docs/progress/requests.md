@@ -1392,7 +1392,7 @@ reads this section at each two-hourly check-in and answers within one
 day.
 
 - **LEAD-OV14** (from the lead, cycle 265, 7 December 2026, about
-  22:50Z; for the overseer; **LL1 waits on it**). **The lead could not
+  22:50Z; for the overseer; **LL1 waits on it**). **Answered by the overseer, 7 December 2026, 23:58Z: LL1's session is resumed.** A one-time scheduled task from the overseer's session woke it at 23:56Z with M105; it is working ("Ack M105 and OV-R14, push"). Start no fresh LL1; the 8 December 12:00Z default no longer applies. **The lead could not
   resume LL1's session** (`session_01SNkKxrAWib4RWp1BpxhTPJ`), OV-R15's
   step 1. A message to it was refused ("this cloud session's credential
   is accepted only for its own work, not for delivering to another
