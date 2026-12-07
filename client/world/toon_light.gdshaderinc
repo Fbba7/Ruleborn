@@ -59,14 +59,6 @@ uniform float bounce : hint_range(0.0, 1.0) = 0.06;
 uniform float bounce : hint_range(0.0, 1.0) = 0.16;
 #endif
 uniform vec4 bounce_colour : source_color = vec4(1.0, 0.9, 0.74, 1.0);
-#ifdef KIT_PIECE
-// The share of the sky's fill (look_fill) a kit piece's side turned from the
-// sun gives back (M101). The lift brightens the sky with the sun, and on a
-// house's camera-facing wall that fill alone read paler than main's whole
-// dark side: with the key's ramp at nothing the wall still stood at L43
-// against main's L32 (heist_play), so no ramp could bring the dark side back.
-uniform float far_take : hint_range(0.0, 1.0) = 0.0;
-#endif
 // The sky's fill on an upward face, linear and times its energy (WorldLook
 // sets it with the realm and the hour). The ambient is added outside light(),
 // so the light cannot read it otherwise.
@@ -210,17 +202,6 @@ void light() {
 		// the ground's warmth.
 		vec3 take = mix(LIGHT_COLOR, vec3(dot(LIGHT_COLOR, vec3(0.299, 0.587, 0.114))), 0.8 * low);
 		taken = take / PI * cast * shadow_depth * (vec3(1.0) - shadow_tint.rgb * mix(0.9, 0.6, low));
-#ifdef KIT_PIECE
-		// A kit piece's shaded side gives back part of the sky's fill, its
-		// blue least, so it reads as deep indigo shade, not as a greyed copy
-		// of its lit face (M101). Shaded means turned from the sun, or in a
-		// cast shadow: a house's camera-facing wall stands nearly edge-on to
-		// the sun under its own eaves, so its facing alone barely counted.
-		// The floor below still holds it at wall_floor, and under a dim moon
-		// it is kept, so night's far sides never go black.
-		float away = max(1.0 - smoothstep(-0.12, 0.08, sun_ndl), 1.0 - shade);
-		taken += far_take * look_fill * away * (1.0 - dim) * (vec3(1.0) - 0.6 * shadow_tint.rgb);
-#endif
 	}
 	// A light's own sum may go below nothing (its shadow takes back part of
 	// the fill), but never by more than a set share of that light: a face both

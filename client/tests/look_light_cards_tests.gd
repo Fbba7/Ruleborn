@@ -81,26 +81,24 @@ func _soft() -> void:
 		"figures stepped %s, kit soft %s" % [stepped >= 0, kit_soft])
 
 
-## A kit piece's shaded side (turned from the sun, or in a cast shadow, as a
-## house's camera-facing wall under its own eaves) gives back part of the
-## sky's fill (M101): under the lift's brighter sky that fill greyed the
-## house's dark side. It is taken back with the cast shadow's take, its blue
-## least, so the side leans indigo and wall_floor still holds it; a lit top
-## and a cast shadow on the ground are as before.
+## A kit piece keeps only a share of the sky's ambient by day (M101): the
+## lift brightens the sky with the sun, and that ambient alone held the
+## house's camera-facing wall, turned from the sun, paler than main's whole
+## dark side, past anything the light pass could take back (the ambient is
+## added after it). The share falls on the ambient only, so a lit face keeps
+## all its sun (AO_LIGHT_AFFECT 0), and it eases to the whole sky at night,
+## so a far side never goes black. The render check is the colour test's
+## DARK_SIDE, under shoot.sh.
 func _far_side() -> void:
-	var code := FileAccess.get_file_as_string("res://world/toon_light.gdshaderinc")
-	var decl := RegEx.create_from_string(
-			"#ifdef KIT_PIECE\\s*\\n[^#]*uniform float far_take[^=]*= ([0-9.]+);").search(code)
-	var take := decl.get_string(1).to_float() if decl != null else -1.0
-	var use := RegEx.create_from_string(
-			"#ifdef KIT_PIECE[^#]*taken \\+= far_take \\* look_fill[^;]*;").search(code)
-	var line := use.get_string(0) if use != null else ""
-	var floor_after := use != null and code.find("least = max(least, keep *", use.get_end()) > 0
-	check.call("a kit piece's shaded side gives back a cool share of the sky's fill, above wall_floor",
-		take >= 0.2 and take <= 0.8 and line.contains("away") and line.contains("shadow_tint") \
-			and code.contains("float away = max(1.0 - smoothstep(") and code.contains("1.0 - shade);") \
-			and floor_after,
-		"far_take %.2f, take-back line %s, floor after it %s" % [take, line != "", floor_after])
+	var code := FileAccess.get_file_as_string("res://world/kit_toon.gdshader")
+	var decl := RegEx.create_from_string("uniform float side_sky[^=]*= ([0-9.]+);").search(code)
+	var share := decl.get_string(1).to_float() if decl != null else -1.0
+	var eased := code.contains("float dark = smoothstep(0.6, 1.0, night);") \
+		and code.contains("AO = mix(side_sky, 1.0, dark);")
+	var keeps_sun := code.contains("AO_LIGHT_AFFECT = 0.0;")
+	check.call("a kit piece keeps part of the sky's ambient by day, all of its sun, and the whole sky at night",
+		share >= 0.4 and share <= 0.75 and eased and keeps_sun,
+		"side_sky %.2f, eased by night %s, sun kept %s" % [share, eased, keeps_sun])
 
 
 ## Where nothing glows (a bare island), the cards make no MultiMesh at all,
