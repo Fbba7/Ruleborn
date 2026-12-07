@@ -33,6 +33,9 @@ const POINT := 0.7
 ## How long a change of state swells the chip, and by how much.
 const STATE_POP := 0.3
 const SWELL := 0.22
+## How fast the meter's shown suspicion closes on the read one, per second:
+## most of a rise shows in a quarter second (D30).
+const FILL_RATE := 12.0
 ## The marker's size, in shares of a metre on screen, and its least size in
 ## pixels at play zoom.
 const MARK := 0.7
@@ -42,6 +45,8 @@ const PAD := 3.0
 
 ## The heist's moments shown where they happen: the captures (D7-S31-08).
 var events := StealthEvents.new()
+## The zones' ease on a change of shown guard (D30).
+var zone_ease := StealthEase.new()
 ## Each mark drawn this frame and where it stands on screen, pushed into the
 ## playfield (D4-S23-02): {i, bounds}, the guards' and the crew's.
 var guard_marks: Array[Dictionary] = []
@@ -50,6 +55,8 @@ var crew_marks: Array[Dictionary] = []
 var _seen_state := {}
 ## The replay `_seen_state` belongs to.
 var _seen_for := 0
+## Each guard's meter as shown, easing toward its suspicion: {v, t}.
+var _filled := {}
 ## Whether `_on_screen` is placing a crew member's chip (FxAnchors' `_draw_crew`
 ## asks it once a member, for the point over the head).
 var _crew_at := false
@@ -61,6 +68,7 @@ func follow(replay: RulebornReplay) -> void:
 	var id := replay.get_instance_id() if replay != null else 0
 	if id != _seen_for:
 		_seen_state.clear()
+		_filled.clear()
 		_seen_for = id
 
 
@@ -68,6 +76,7 @@ func tick(delta: float) -> void:
 	super.tick(delta)
 	if view != null:
 		events.read(view, view.replay, _time)
+		zone_ease.tick(view, delta)
 
 
 ## Each capture still shown, worked out without drawing it: the member `i`,
@@ -106,7 +115,7 @@ func capture_marks(m: float, calm: bool) -> Array[Dictionary]:
 
 
 ## The share of each of the meter's three steps that `suspicion` fills.
-static func meter(suspicion: int) -> Array[float]:
+static func meter(suspicion: float) -> Array[float]:
 	var out: Array[float] = []
 	for k in 3:
 		out.append(clampf((float(suspicion) - STEPS[k]) / (STEPS[k + 1] - STEPS[k]), 0.0, 1.0))
@@ -169,7 +178,7 @@ func marker(g: Dictionary, at: Vector2, s: float, index: int, heard_at := FxAnch
 	var centre := at
 	var reach := s * RING_OUT * grow * (1.12 if Settings.high_contrast else 1.0)
 	var bounds := Rect2(centre - Vector2(reach, reach), Vector2(reach, reach) * 2.0)
-	var out := {"state": state, "meter": meter(int(g.get("suspicion", 0))), "grow": grow, "at": centre,
+	var out := {"state": state, "meter": meter(_fill(index, float(g.get("suspicion", 0)))), "grow": grow, "at": centre,
 		"radius": reach}
 	if g.has("heard") and heard_at != FxAnchors.OFF and heard_at.distance_to(centre) > 1.0:
 		var a := (heard_at - centre).angle()
@@ -178,6 +187,20 @@ func marker(g: Dictionary, at: Vector2, s: float, index: int, heard_at := FxAnch
 			bounds = bounds.expand(p)
 	out["bounds"] = bounds
 	return out
+
+
+## The suspicion guard `index`'s meter shows: it closes on `read` at
+## FILL_RATE on the anchors' clock, and is `read` itself on the first frame
+## and under reduced motion.
+func _fill(index: int, read: float) -> float:
+	var was: Dictionary = _filled.get(index, {})
+	var v := read
+	if not was.is_empty() and not Settings.reduced_motion:
+		v = lerpf(float(was["v"]), read, 1.0 - exp(-(_time - float(was["t"])) * FILL_RATE))
+		if absf(v - read) < 1.0:
+			v = read
+	_filled[index] = {"v": v, "t": _time}
+	return v
 
 
 func _draw_guards(replay: RulebornReplay, m: float, calm: bool) -> void:
@@ -197,6 +220,7 @@ func _draw_guards(replay: RulebornReplay, m: float, calm: bool) -> void:
 		at.y -= (s - clampf(m * 0.52, 28.0, 72.0)) * RING_OUT
 		if g["down"]:
 			_seen_state.erase(i)
+			_filled.erase(i)
 			var zz := Rect2(at + Vector2(-s * 0.6, -s * 0.9), Vector2(s * 1.5, s * 1.1))
 			var off := into_playfield(zz)
 			at += off

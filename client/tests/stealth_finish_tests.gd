@@ -18,6 +18,9 @@ func run() -> void:
 	await _capture()
 	await _playfield()
 	await _replay_playfield()
+	_painted()
+	await _zones_ease()
+	await _meter_fill()
 
 
 ## A heist whose clock runs out at tick 200 with the crew landed and still
@@ -182,6 +185,121 @@ func _replay_playfield() -> void:
 			and a.guard_marks.size() > 0 and a.crew_marks.size() > 0,
 		"%d panels, %d guard and %d crew marks, %s" % [panels.size(), a.guard_marks.size(), a.crew_marks.size(), over])
 	screen.queue_free()
+	await tree.process_frame
+
+
+## The zones are painted in the game's own warm tones (D30): near in the
+## alarm's red, mid in the energy orange, far in its light peach, so the
+## sight reads as paint on the ground, not one red wash; each a step lighter
+## in gray too (Q7).
+func _painted() -> void:
+	var c := [1, 2, 3].map(func(z: int) -> Color: return StealthZones.colour(z))
+	var tokens := [Palette.ALARM, Palette.ENERGY, Tokens.color("energy_light")]
+	var from_game := true
+	for k in 3:
+		from_game = from_game and Color(c[k], 1.0).is_equal_approx(Color(tokens[k], 1.0))
+	var spread := absf((c[2] as Color).h - (c[0] as Color).h)
+	spread = minf(spread, 1.0 - spread)
+	var gray := (c[0] as Color).get_luminance() < (c[1] as Color).get_luminance() \
+		and (c[1] as Color).get_luminance() < (c[2] as Color).get_luminance()
+	check.call("the zones are painted in the game's warm tones, alarm red to energy orange to peach, not one red "
+			+ "wash, and still step lighter in gray (D30, Q7)", from_game and spread > 0.04 and gray,
+		"%s, hue spread %.3f" % [c, spread])
+
+
+## Choosing another guard eases its zones in and the last guard's out over
+## StealthEase.ZONES (D30): the overlay starts clear, the last zones stay on
+## a ghost that fades, and both settle; under reduced motion it is at once.
+func _zones_ease() -> void:
+	var replay := RulebornReplay.new()
+	replay.start("7", 200, 3, WorldTests.island())
+	var s: Vector2i = replay.reaching()[0]
+	replay.give(0, HeistController.Kind.LAND, s.x * 256 + 128, s.y * 256 + 128)
+	for i in 40:
+		replay.step()
+	var view := WorldView.new()
+	view.size = Vector2(540, 1170)
+	tree.root.add_child(view)
+	view.show_replay(replay)
+	await _drawn(view)
+	var a := view.anchors as StealthAnchors
+	var up: Array[int] = []
+	for i in replay.guards().size():
+		if not replay.guards()[i]["down"]:
+			up.append(i)
+	var two := up.size() >= 2
+	var opacity := func(mi: MeshInstance3D) -> float:
+		var mat := mi.material_override as ShaderMaterial if mi != null else null
+		return float(mat.get_shader_parameter("opacity")) if mat != null and mi.visible else 0.0
+	view.selected_guard = up[0] if two else 0
+	view.describe()
+	a.tick(StealthEase.ZONES + 0.1)
+	var first: Mesh = view.overlay.mesh
+	view.selected_guard = up[1] if two else 0
+	view.describe()
+	a.tick(0.0)
+	var o0: float = opacity.call(view.overlay)
+	var g0: float = opacity.call(a.zone_ease.ghost)
+	var held := a.zone_ease.ghost != null and a.zone_ease.ghost.mesh == first and first != null
+	a.tick(StealthEase.ZONES * 0.5)
+	var o1: float = opacity.call(view.overlay)
+	var g1: float = opacity.call(a.zone_ease.ghost)
+	a.tick(StealthEase.ZONES)
+	var o2: float = opacity.call(view.overlay)
+	var g2: float = opacity.call(a.zone_ease.ghost)
+	var full := StealthZones.OPACITY
+	check.call("choosing another guard eases its zones in and the last guard's out over about a quarter second "
+			+ "(D30)", two and held and o0 < full * 0.1 and g0 > full * 0.9 and o1 > o0 and o1 < full and g1 < g0
+			and g1 > 0.0 and is_equal_approx(o2, full) and g2 == 0.0 and StealthEase.ZONES >= 0.2
+			and StealthEase.ZONES <= 0.4,
+		"%d up, held %s, overlay %.2f %.2f %.2f, ghost %.2f %.2f %.2f" % [up.size(), held, o0, o1, o2, g0, g1, g2])
+	Settings.reduced_motion = true
+	view.selected_guard = up[0] if two else 0
+	view.describe()
+	a.tick(0.0)
+	var calm_o: float = opacity.call(view.overlay)
+	var calm_g: float = opacity.call(a.zone_ease.ghost)
+	Settings.reduced_motion = false
+	check.call("under reduced motion another guard's zones show at once, with no fade (D30)",
+		is_equal_approx(calm_o, full) and calm_g == 0.0, "overlay %.2f, ghost %.2f" % [calm_o, calm_g])
+	view.queue_free()
+	await tree.process_frame
+
+
+## The meter fills smoothly toward the suspicion read (D30): a rise shows in
+## part after a frame and all of it within about half a second; under
+## reduced motion, and on a new replay, it shows at once.
+func _meter_fill() -> void:
+	var view := WorldView.new()
+	view.size = Vector2(540, 1170)
+	tree.root.add_child(view)
+	await tree.process_frame
+	var a := view.anchors as StealthAnchors
+	var g := {"state": "Unaware", "suspicion": 0, "down": false}
+	var at := Vector2(200, 300)
+	a.marker(g, at, 40.0, 7)
+	g["suspicion"] = 600
+	var sum := func(mk: Dictionary) -> float:
+		var t := 0.0
+		for v: float in mk["meter"]:
+			t += v
+		return t
+	var want: float = sum.call({"meter": StealthAnchors.meter(600)})
+	var now: float = sum.call(a.marker(g, at, 40.0, 7))
+	a.tick(0.05)
+	var part: float = sum.call(a.marker(g, at, 40.0, 7))
+	a.tick(0.5)
+	var all: float = sum.call(a.marker(g, at, 40.0, 7))
+	check.call("the meter fills smoothly toward a rise in suspicion: in part after a frame, all of it within half "
+			+ "a second (D30)", now == 0.0 and part > 0.0 and part < want and absf(all - want) < 0.02,
+		"%.2f -> %.2f -> %.2f of %.2f" % [now, part, all, want])
+	Settings.reduced_motion = true
+	g["suspicion"] = 1000
+	var calm: float = sum.call(a.marker(g, at, 40.0, 7))
+	Settings.reduced_motion = false
+	check.call("under reduced motion the meter shows the suspicion read at once (D30)",
+		is_equal_approx(calm, 3.0), "%.2f" % calm)
+	view.queue_free()
 	await tree.process_frame
 
 
