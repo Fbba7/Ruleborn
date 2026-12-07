@@ -1,13 +1,19 @@
 # SM1 stealth markers: progress
 
-- Status: ready. 3D3-SM1-orders (Q8), send-back M100 done; full checks PASS on 5ab900d2 (09:09:57Z), recorded; ready_sha 5ab900d2, waiting for the verifier.
-- Progress: M100 must-fix and cheap points in; base merged; the code review's two Important faults fixed after failing checks.
-- Done: foresee() only on a change of crew member, its tile, the target tile or the realm; wall-tone check; README path from route(); stronger far/mid zones and noise field.
-- Next: the verifier's review and the merge (hook lines SM1-R4 as exceptions). Follow-up for the lead: M96/SM1-R6, the gait menu clipping at TEXT=200.
-- Blocked by: none. SM1-R4 (hooks) granted in cycle 256; SM1-R5 is with the overseer (not blocking); SM1-R6 (gait menu at 200% text) not blocking.
+- Status: claimed. 3D3-SM1-finish (D27, D30, D32: the finish of every stealth mark, the alarm's cause, a capture seen, marks kept in the playfield), Opus 5.5 at effort high; started 7 December 2026, 22:50Z.
+- Progress: branch merged with main (184093e1); task claimed; M104 acked.
+- Done: nothing built yet.
+- Next: before pictures from main; TDD the capture burst and callout, the playfield clip, the zone ease, the meter and state swell; the alarm ping.
+- Blocked by: none. SM1-R7 (the alarm's cause is not in the frozen spec) is with the overseer, due 8 December 14:00Z, not blocking the rest.
 - Owner decision needed: none.
 
 ## Handoff
+
+### 3D3-SM1-finish, 7 December 2026
+
+- Claimed at 22:55Z. SM1-R7 to the overseer before any alarm code: the
+  simulation raises the alarm by the clock (every 30 s), a found body or a
+  bumped bell post; the spec gives the level only.
 
 ### Send-back M100 (verifier at 1c64928f), 2 December 2026, cycle 260
 
