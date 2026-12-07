@@ -89,7 +89,8 @@ func glow(anchors: StealthAnchors, calm: bool) -> Dictionary:
 	var rect := panel_rect(anchors)
 	if p <= 0.0 or rect.size.x <= 0.0:
 		return {}
-	var grow := 5.0 if calm else lerpf(14.0, 3.0, p)
+	var m := anchors._metre()
+	var grow := m * 0.2 if calm else lerpf(m * 0.55, m * 0.12, p)
 	return {"rect": rect, "grow": grow, "alpha": p}
 
 

@@ -59,6 +59,9 @@ func _go() -> void:
 	var from := int(OS.get_environment("FROM")) if OS.get_environment("FROM") != "" else 0
 	var to := int(OS.get_environment("TO")) if OS.get_environment("TO") != "" else LONG
 	var guard := int(OS.get_environment("GUARD")) if OS.get_environment("GUARD") != "" else -1
+	# A clip runs at the real rate: the view moves one tick's time a tick and
+	# not again on each frame the renderer takes to draw it.
+	view.set_process(not clip)
 	var see := OS.get_environment("SEE").split(",")
 	var spot := Vector2i(int(see[0]), int(see[1])) if see.size() == 2 else Vector2i(-1, -1)
 	var world := screen.controller.world

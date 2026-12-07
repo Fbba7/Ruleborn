@@ -439,10 +439,10 @@ func _draw_alarm(m: float, calm: bool) -> void:
 		var edge := StyleBoxFlat.new()
 		edge.draw_center = false
 		edge.border_color = Color(FxSkin.ALARM, a)
-		edge.set_border_width_all(maxi(3, int(m * 0.08)))
+		edge.set_border_width_all(maxi(4, int(m * 0.12)))
 		edge.set_corner_radius_all(int(m * 0.25))
 		edge.shadow_color = Color(FxSkin.ALARM_DEEP, a * 0.5)
-		edge.shadow_size = int(m * 0.2)
+		edge.shadow_size = int(m * 0.35)
 		FxPen.style_box(self, edge, box)
 	var w := maxf(4.0, m * 0.09)
 	for mk in alarm.marks(self, m, calm):
