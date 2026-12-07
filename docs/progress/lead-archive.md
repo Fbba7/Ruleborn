@@ -5,6 +5,43 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 263**, 2 December 2026, from about 08:39Z (session
+  `session_01SNkKxntvkyQiEfovjwhJA3`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). **Nothing merged, nothing
+  started.** Two branches moved since cycle 262: LL1 claimed the send-back
+  at effort high (9b11a665, acks M101) and SM1 is running its full checks
+  on 5ab900d2 for the M100 send-back. Nothing is ready, no gate request,
+  no new request, no acknowledgement past its `ack_by` (M99 to M103 due
+  from 10:20Z). WM1 working; AC1 idle and blocked by design until
+  3D1-LL1-light merges (its restart then, with the D29 grant); KT1 and GR1
+  idle on D25. No merge lock.
+
+- **Cycle 262**, 2 December 2026, from about 08:05Z (session
+  `session_01SNkKxnDxU2hjzxMabfTNCJ`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). **Nothing merged.** LL1 handed
+  off 3D1-LL1-light at 1e659875 (checks PASS at 4b1c457a, the kit's ink
+  kept by D28). The lead set the merge lock (97cb199a) on the candidate
+  283e5a45 (main plus the branch), started its full checks and a verifier
+  on Opus 5.5 at effort high, which **sent it back**: blind, heist_play
+  (the main picture), heist_close and heist_world slight, heist_dusk
+  clear, realm_home slightly worse than main (a milky haze); heist_play
+  5/14 on lines 1 to 7, far below the bar. D24, D26 and D28 met. Must-fix:
+  the kit's dark side, the haze (`LIFT`, `GROUND_EASE`, `light_gain`), a
+  clear gain on heist_play, heist_dusk one call and 66 triangles over
+  main, and the D26 and colour tests that skip headless (verdicts.md).
+  The first full run failed at `client/build.sh` on the environment (the
+  sandbox could not write Godot's cache); the lead fetched the pinned
+  Godot 4.7.2 (sha512 checked) and re-ran, then stopped the re-run after
+  the send-back. Lock cleared. LL1 restarted at effort high
+  (`session_01SNkKxrAWib4RWp1BpxhTPJ`, M101), the old session idle.
+  LL1-R8 granted (the light cards' shader and uid files). OV-R12 (D29)
+  done: the `done_when` of WM1-buildings and AC1-actors from their cards
+  (b9c7946a), WM1 and AC1 told (M102, M103); AC1's grant of
+  `creature_outline.gdshader` waits for LL1-light's merge. No republish
+  (main's code did not move). Four running (LL1, WM1, SM1, AC1 waiting
+  on LL1-light), the cap; KT1 and GR1 idle until 3D1-LL1-light merges
+  (D25).
+
 - **Cycle 261**, 2 December 2026, from about 07:39Z (session
   `session_01SNkKxrBvo7zzcJJFLjiLhm`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). **Nothing merged:** no task

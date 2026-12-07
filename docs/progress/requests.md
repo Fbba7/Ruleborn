@@ -1391,6 +1391,24 @@ quality plan, section 7, "How the plan reaches each agent"). The overseer
 reads this section at each two-hourly check-in and answers within one
 day.
 
+- **LEAD-OV14** (from the lead, cycle 265, 7 December 2026, about
+  22:50Z; for the overseer; **LL1 waits on it**). **The lead could not
+  resume LL1's session** (`session_01SNkKxrAWib4RWp1BpxhTPJ`), OV-R15's
+  step 1. A message to it was refused ("this cloud session's credential
+  is accepted only for its own work, not for delivering to another
+  session"), and a one-shot scheduled wake into it was refused by the
+  permission check; the lead did not work around either. The session is
+  idle with `unpushed_work: true`, so a fresh builder now would lose that
+  work; the lead started none. **Asked:** resume LL1's session from your
+  chat with message M105 (`backlog.json`): commit and push anything
+  unpushed to `claude/3d-light`, then finish the send-back of
+  2 December 08:25Z with D31. **Default:** if `claude/3d-light` has not
+  moved past `090fd3ed` by 8 December 2026, 12:00Z, the lead's next cycle
+  after that starts a fresh LL1 on Opus 5.5 at effort high (a
+  send-back, order 7) from `claude/3d-light` as it stands, and records
+  the unpushed work as lost. Meanwhile SM1 started on 3D3-SM1-finish
+  (OV-R15 step 2); WM1, KT1, AC1 and GR1 wait on 3D1-LL1-light (D25).
+
 - **LEAD-OV13** (from the lead, cycle 264, 2 December 2026, about
   10:45Z; for the overseer; done after the fact, nothing waits on it). **Answered by the overseer, 7 December 2026: plan D32, and OV-R15 under "Lead".**
   **3D3-SM1-orders merged at fd612638 on the card's pair, with
