@@ -1,0 +1,180 @@
+class_name StealthAlarmTests
+extends RefCounted
+## The alarm's visible cause (3D3-SM1-finish, audit L-D4-S31-05): each rise of
+## `alarm()` pings where it came from and the alarm panel pulses with it. The
+## level is read from the extension, never worked out; the cause and its place
+## come from `alarm_steps()` where the extension has it (request SM1-R7), and a
+## step with no place rings down from the alarm panel into the playfield.
+
+var tree: SceneTree
+var check: Callable
+
+
+func _init(t: SceneTree, c: Callable) -> void:
+	tree = t
+	check = c
+
+
+func run() -> void:
+	await _clock_step()
+	await _placed_step()
+	await _calm_and_restart()
+	await _panel_found()
+
+
+## A heist with its crew landed, stepped to the tick before the alarm's first
+## rise (the clock's, at 30 s).
+func _heist() -> RulebornReplay:
+	var replay := RulebornReplay.new()
+	replay.start("7", RulebornReplay.ticks_per_second() * 90, 3, WorldTests.island())
+	var s: Vector2i = replay.reaching()[0]
+	replay.give(0, HeistController.Kind.LAND, s.x * 256 + 128, s.y * 256 + 128)
+	while replay.alarm() == 0 and replay.tick() < RulebornReplay.ticks_per_second() * 30 - 2:
+		replay.step()
+	return replay
+
+
+func _view(replay: RulebornReplay) -> WorldView:
+	var view := WorldView.new()
+	view.size = Vector2(540, 1170)
+	tree.root.add_child(view)
+	view.show_replay(replay)
+	view.follow = [0]
+	return view
+
+
+## Steps the replay until `alarm()` rises, ticking the anchors with the view.
+func _to_step(view: WorldView, replay: RulebornReplay) -> void:
+	var was := replay.alarm()
+	while replay.alarm() == was and replay.tick() < RulebornReplay.ticks_per_second() * 40:
+		replay.step()
+		view.describe()
+		view.anchors.tick(1.0 / RulebornReplay.ticks_per_second())
+
+
+## A step of the clock has no place in the world: the alarm panel pulses and a
+## ring runs down from it into the playfield; both fade within the ping, and the
+## same reading again adds nothing.
+func _clock_step() -> void:
+	var replay := _heist()
+	var view := _view(replay)
+	await tree.process_frame
+	await tree.process_frame
+	var a := view.anchors as StealthAnchors
+	var panel := Rect2(200, 40, 140, 70)
+	a.alarm.panel = func() -> Rect2: return panel
+	a.tick(0.0)
+	var quiet := a.alarm.steps.is_empty() and a.alarm.pulse(a._time) == 0.0
+	await _to_step(view, replay)
+	var m := a._metre()
+	var marks := a.alarm.marks(a, m, false)
+	var one := a.alarm.steps.size() == 1 and marks.size() == 1
+	var down := one and bool(marks[0]["from_panel"]) and str(a.alarm.steps[0]["cause"]) == "Clock" \
+		and (marks[0]["at"] as Vector2).distance_to(Vector2(panel.get_center().x, panel.end.y)) < 1.0
+	var pulse := a.alarm.pulse(a._time)
+	var glow := a.alarm.glow(a, false)
+	check.call("an alarm step of the clock pulses the alarm panel and rings down from it into the playfield, "
+			+ "read from alarm() (audit L-D4-S31-05)",
+		quiet and down and pulse > 0.8 and glow.get("rect", Rect2()) == panel and replay.alarm() == 1,
+		"quiet %s, steps %s, marks %s, pulse %.2f, glow %s, alarm %d" % [quiet, a.alarm.steps, marks, pulse, glow,
+			replay.alarm()])
+	var r0 := float(marks[0]["r"]) if one else 0.0
+	a.tick(StealthAlarm.PING * 0.5)
+	var mid := a.alarm.marks(a, m, false)
+	var grows := mid.size() == 1 and float(mid[0]["r"]) > r0 + 4.0 and float(mid[0]["alpha"]) < 1.0
+	var calmer := a.alarm.pulse(a._time) < pulse
+	a.tick(StealthAlarm.PING)
+	var gone := a.alarm.marks(a, m, false).is_empty() and a.alarm.pulse(a._time) == 0.0
+	check.call("an alarm step's ring widens and fades as it runs, and the panel's pulse with it, in real time "
+			+ "(L-D4-S31-05)", grows and calmer and gone, "%s -> %s, gone %s" % [r0, mid, gone])
+	view.queue_free()
+	await tree.process_frame
+
+
+## A step the extension gives a place (a found body, a bumped bell post) pings
+## at that tile in the world, and the panel still pulses.
+func _placed_step() -> void:
+	var replay := _heist()
+	var view := _view(replay)
+	await tree.process_frame
+	await tree.process_frame
+	var a := view.anchors as StealthAnchors
+	a.alarm.panel = func() -> Rect2: return Rect2(200, 40, 140, 70)
+	var tile := Vector2i((replay.crew()[0]["at"] as Vector2).floor())
+	a.alarm.causes = func(_r: RulebornReplay) -> Array:
+		return [{"level": 1, "tick": replay.tick(), "cause": "Bell", "at": tile}]
+	a.tick(0.0)
+	await _to_step(view, replay)
+	var marks := a.alarm.marks(a, a._metre(), false)
+	var spot := a._on_screen(view.world_at(Vector2(tile) + Vector2(0.5, 0.5)))
+	var placed := marks.size() == 1 and not bool(marks[0]["from_panel"]) \
+		and (marks[0]["at"] as Vector2).distance_to(spot) < 2.0 and str(a.alarm.steps[0]["cause"]) == "Bell"
+	check.call("an alarm step with a place pings at its source in the world, the bell post or the found body "
+			+ "(alarm_steps(), SM1-R7)", placed and a.alarm.pulse(a._time) > 0.8,
+		"%s at %s" % [marks, spot])
+	view.queue_free()
+	await tree.process_frame
+
+
+## Under reduced motion a step still shows, without the ring growing; a new
+## replay or a tick going back forgets the steps and pings for nothing it
+## never saw rise.
+func _calm_and_restart() -> void:
+	var replay := _heist()
+	var view := _view(replay)
+	await tree.process_frame
+	await tree.process_frame
+	var a := view.anchors as StealthAnchors
+	a.alarm.panel = func() -> Rect2: return Rect2(200, 40, 140, 70)
+	a.tick(0.0)
+	await _to_step(view, replay)
+	var m := a._metre()
+	var was := Settings.reduced_motion
+	Settings.reduced_motion = true
+	var r0 := a.alarm.marks(a, m, true)
+	a.tick(StealthAlarm.PING * 0.5)
+	var r1 := a.alarm.marks(a, m, true)
+	Settings.reduced_motion = was
+	var still := r0.size() == 1 and r1.size() == 1 and is_equal_approx(float(r0[0]["r"]), float(r1[0]["r"]))
+	check.call("under reduced motion an alarm step still shows, its ring still (L-D4-S31-05)", still,
+		"%s -> %s" % [r0, r1])
+	var other := _heist()
+	while other.alarm() < 1:
+		other.step()
+	view.show_replay(other)
+	a.tick(0.0)
+	a.tick(0.01)
+	check.call("a new replay forgets the alarm's steps and pings for no rise it never saw", a.alarm.steps.is_empty(),
+		str(a.alarm.steps))
+	view.queue_free()
+	await tree.process_frame
+
+
+## The panel is the screen's own: the alarm panel of the HUD of the screen
+## holding the view, found without a hook in the screen.
+func _panel_found() -> void:
+	var replay := _heist()
+	var holder := GDScript.new()
+	holder.source_code = "extends Control\nvar hud: HeistHud\n"
+	holder.reload()
+	var screen := Control.new()
+	screen.set_script(holder)
+	screen.size = Vector2(540, 1170)
+	tree.root.add_child(screen)
+	var hud := HeistHud.new()
+	screen.add_child(hud)
+	hud.show_state(replay)
+	screen.set("hud", hud)
+	var view := WorldView.new()
+	view.size = Vector2(540, 1170)
+	screen.add_child(view)
+	view.show_replay(replay)
+	await tree.process_frame
+	await tree.process_frame
+	var a := view.anchors as StealthAnchors
+	var want: Array = FxAnchors.rects_of([hud.alarm_panel], a)
+	var got := a.alarm.panel_rect(a)
+	check.call("the alarm's pulse finds the HUD's alarm panel of the screen holding the view",
+		want.size() == 1 and got == want[0] and got.size.x > 0.0, "%s vs %s" % [got, want])
+	screen.queue_free()
+	await tree.process_frame

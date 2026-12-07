@@ -1,0 +1,147 @@
+class_name StealthAlarm
+extends RefCounted
+## Each rise of the alarm with a visible cause (3D3-SM1-finish, audit
+## L-D4-S31-05). Read from the extension, never worked out: a step is the
+## level `alarm()` rising since the last tick read. Where the extension says
+## why and where (`alarm_steps()`, request SM1-R7: a found body, a bumped bell
+## post) the step pings at that tile in the world, a ring on the ground and one
+## on screen. A step with no place (the clock's, or any step while the
+## extension has no `alarm_steps()`) rings down from the alarm panel into the
+## playfield. The panel pulses with every step. Under reduced motion the rings
+## stand still and fade.
+
+## How long a step's ping runs, and how long the panel pulses.
+const PING := 1.2
+const PULSE := 0.6
+
+## The steps still shown: {level, cause, t, at: Vector3 (only with a place)}.
+var steps: Array[Dictionary] = []
+## Where the alarm panel stands, in the anchors' pixels: a Callable returning
+## a Rect2, or none to find it from the screen holding the view (its
+## `hud.alarm_panel`).
+var panel := Callable()
+## The steps' causes: a Callable taking the replay and returning
+## `alarm_steps()`'s list, or none to call the extension's own when it has it.
+var causes := Callable()
+var _level := -1
+var _tick := -1
+var _for := 0
+
+
+## Reads the heist at `now` (the anchors' clock): forgets everything on a new
+## replay or a tick going back, drops steps past their ping, and adds one step
+## for each level reached since the last tick read.
+func read(view: WorldView, replay: RulebornReplay, now: float) -> void:
+	steps = steps.filter(func(k: Dictionary) -> bool: return now - float(k["t"]) < PING)
+	if replay == null:
+		return
+	var id := replay.get_instance_id()
+	var tick := replay.tick()
+	var level := replay.alarm()
+	if id != _for or tick < _tick:
+		_for = id
+		_tick = tick
+		_level = level
+		steps.clear()
+		return
+	if tick == _tick:
+		return
+	_tick = tick
+	if level > _level:
+		var why := _causes(replay)
+		for l in range(_level + 1, level + 1):
+			var k := {"level": l, "cause": "Clock", "t": now}
+			var c: Dictionary = why.get(l, {})
+			if not c.is_empty():
+				k["cause"] = str(c.get("cause", "Clock"))
+				if c.has("at"):
+					k["at"] = view.world_at(_tile_middle(c["at"]))
+					if view.events != null:
+						view.events.ring(k["at"], FxSkin.ALARM, 2.4)
+			steps.append(k)
+	_level = level
+
+
+## The panel's pulse now, 1 at a fresh step falling to 0 over PULSE seconds.
+func pulse(now: float) -> float:
+	var out := 0.0
+	for k in steps:
+		out = maxf(out, 1.0 - clampf((now - float(k["t"])) / PULSE, 0.0, 1.0))
+	return out
+
+
+## The alarm panel's rect in the anchors' pixels, or an empty Rect2.
+func panel_rect(anchors: StealthAnchors) -> Rect2:
+	if panel.is_valid():
+		return panel.call()
+	var host := anchors.view.get_parent() if anchors.view != null else null
+	var hud := host.get("hud") as HeistHud if host != null else null
+	if hud == null:
+		return Rect2()
+	var rects: Array = FxAnchors.rects_of([hud.alarm_panel], anchors)
+	return rects[0] if not rects.is_empty() else Rect2()
+
+
+## The panel's glow now: {rect, grow (pixels past its edge), alpha}, or {}
+## with no step on show or no panel. Under reduced motion it does not grow.
+func glow(anchors: StealthAnchors, calm: bool) -> Dictionary:
+	var p := pulse(anchors._time)
+	var rect := panel_rect(anchors)
+	if p <= 0.0 or rect.size.x <= 0.0:
+		return {}
+	var grow := 5.0 if calm else lerpf(14.0, 3.0, p)
+	return {"rect": rect, "grow": grow, "alpha": p}
+
+
+## Each step's ring now: {level, cause, at (its centre on screen), r, alpha,
+## from_panel}. A placed step rings at its source, stepped onto the playfield
+## when it is off the frame; a step with no place, or whose source is behind
+## the camera, rings down from the alarm panel's foot (the playfield's top
+## middle with no panel).
+func marks(anchors: StealthAnchors, m: float, calm: bool) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	var rect := panel_rect(anchors)
+	var foot := Vector2(rect.get_center().x, rect.end.y) if rect.size.x > 0.0 \
+		else Vector2(anchors.size.x * 0.5, anchors._room().position.y)
+	var cam := anchors._cam()
+	for k in steps:
+		var u := clampf((anchors._time - float(k["t"])) / PING, 0.0, 1.0)
+		var at := foot
+		var from_panel := true
+		if k.has("at") and cam != null and not cam.is_position_behind(k["at"]):
+			var p := cam.unproject_position(k["at"])
+			var r0 := m * 0.6
+			var room := anchors._room().grow(-r0)
+			at = p.clamp(room.position, room.end) if room.size.x > 0.0 and room.size.y > 0.0 else p
+			from_panel = false
+		var r := 0.0
+		if from_panel:
+			var half := maxf(rect.size.x * 0.5, m)
+			r = half * 1.4 if calm else lerpf(half, half + m * 2.5, u)
+		else:
+			r = m * 1.0 if calm else lerpf(m * 0.4, m * 1.8, u)
+		out.append({"level": int(k["level"]), "cause": str(k["cause"]), "at": at, "r": r,
+			"alpha": 1.0 - u, "from_panel": from_panel})
+	return out
+
+
+func _causes(replay: RulebornReplay) -> Dictionary:
+	var out := {}
+	var list: Array = []
+	if causes.is_valid():
+		list = causes.call(replay)
+	elif replay.has_method("alarm_steps"):
+		list = replay.call("alarm_steps")
+	for s: Variant in list:
+		var d := s as Dictionary
+		if d != null and d.has("level"):
+			out[int(d["level"])] = d
+	return out
+
+
+## A tile's middle, for a cause given as a tile (Vector2i); a point (Vector2)
+## stands as it is.
+static func _tile_middle(at: Variant) -> Vector2:
+	if at is Vector2i:
+		return Vector2(at) + Vector2(0.5, 0.5)
+	return at

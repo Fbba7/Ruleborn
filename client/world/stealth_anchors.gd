@@ -47,6 +47,8 @@ const PAD := 3.0
 var events := StealthEvents.new()
 ## The zones' ease on a change of shown guard (D30).
 var zone_ease := StealthEase.new()
+## Each rise of the alarm, pinged at its cause (L-D4-S31-05).
+var alarm := StealthAlarm.new()
 ## Each mark drawn this frame and where it stands on screen, pushed into the
 ## playfield (D4-S23-02): {i, bounds}, the guards' and the crew's.
 var guard_marks: Array[Dictionary] = []
@@ -76,6 +78,7 @@ func tick(delta: float) -> void:
 	super.tick(delta)
 	if view != null:
 		events.read(view, view.replay, _time)
+		alarm.read(view, view.replay, _time)
 		zone_ease.tick(view, delta)
 
 
@@ -422,6 +425,33 @@ func _draw_pops(m: float, calm: bool) -> void:
 		FxPen.style_box(self, plate, box)
 		FxPen.string(self, font, Vector2(box.position.x, box.position.y + px * 1.0), str(mk["words"]),
 			HORIZONTAL_ALIGNMENT_CENTER, box.size.x, px, Color(Color.WHITE, alpha))
+	_draw_alarm(m, calm)
+
+
+## Each alarm step (L-D4-S31-05): the alarm panel's glow, and a ring at the
+## step's cause, a full ring at a place in the world or a half ring hanging
+## from the panel's foot into the playfield.
+func _draw_alarm(m: float, calm: bool) -> void:
+	var g := alarm.glow(self, calm)
+	if not g.is_empty():
+		var a: float = g["alpha"]
+		var box: Rect2 = (g["rect"] as Rect2).grow(float(g["grow"]))
+		var edge := StyleBoxFlat.new()
+		edge.draw_center = false
+		edge.border_color = Color(FxSkin.ALARM, a)
+		edge.set_border_width_all(maxi(3, int(m * 0.08)))
+		edge.set_corner_radius_all(int(m * 0.25))
+		edge.shadow_color = Color(FxSkin.ALARM_DEEP, a * 0.5)
+		edge.shadow_size = int(m * 0.2)
+		FxPen.style_box(self, edge, box)
+	var w := maxf(4.0, m * 0.09)
+	for mk in alarm.marks(self, m, calm):
+		var at: Vector2 = mk["at"]
+		var r: float = mk["r"]
+		var a: float = mk["alpha"]
+		var to := 180.0 if bool(mk["from_panel"]) else 360.0
+		FxPen.polygon(self, _band(at, r, 0.0, to, w * 1.6, true), Color(FxSkin.ALARM_DEEP, a * 0.6))
+		FxPen.polygon(self, _band(at, r, 0.0, to, w, true), Color(FxSkin.ALARM, a))
 
 
 ## A band along a circle's arc, from `from` to `to` degrees (y down,

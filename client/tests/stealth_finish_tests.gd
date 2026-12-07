@@ -21,6 +21,7 @@ func run() -> void:
 	_painted()
 	await _zones_ease()
 	await _meter_fill()
+	await StealthAlarmTests.new(tree, check).run()
 
 
 ## A heist whose clock runs out at tick 200 with the crew landed and still

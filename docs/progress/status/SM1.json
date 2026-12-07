@@ -5,15 +5,15 @@
   "model": "Opus 5.5, effort high (order 7)",
   "agent_state": "working",
   "task_id": "3D3-SM1-finish",
-  "task_state": "claimed",
+  "task_state": "building",
   "claimed_at": "2026-12-07T22:55:00Z",
-  "lease_until": "2026-12-08T01:55:00Z",
-  "updated_at": "2026-12-07T22:55:00Z",
-  "expected_next_update_by": "2026-12-08T01:55:00Z",
+  "lease_until": "2026-12-08T02:46:00Z",
+  "updated_at": "2026-12-07T23:55:00Z",
+  "expected_next_update_by": "2026-12-08T02:46:00Z",
   "long_run": null,
   "progress_marker": {
-    "last_green_sha": null,
-    "next_step": "Before pictures from main; TDD the capture burst, playfield clip, zone ease and meter swell; alarm ping waits on SM1-R7."
+    "last_green_sha": "0f6de1f4",
+    "next_step": "Proofs (D4-S23-02 in heist and replay, order pictures, zones before/after, Unaware-to-Alerted clip, drag clip, alarm ping clip), look rounds, audit compare, full checks."
   },
   "precheck": null,
   "gate_request": null,
@@ -83,6 +83,19 @@
       "due": "2026-12-08T14:00:00Z",
       "default": "If unanswered by the due time, SM1 adds alarm_steps() to client/ext/src/lib.rs on claude/3d-stealth-markers (read-only, about 30 lines, golden replay and byte-for-byte tests unchanged) and its row in data-spec.md, both listed as lead exceptions at the merge. Until then SM1 builds every other part of the card, and the alarm ping component, fed by alarm_steps() once it exists; with no causes it pulses the panel and rings down from it.",
       "escalate_to": "lead"
+    },
+    {
+      "id": "SM1-R8",
+      "from": "SM1",
+      "to": "lead",
+      "ask": "3D3-SM1-finish hook lines outside SM1's files, applied on claude/3d-stealth-markers so the checks run: client/scripts/replay_screen.gd, 2 lines at the end of _build(): `view.anchors.keep_off = ...` lists the replay's HUD panels and its first three controls as the rects the marks keep off (D4-S23-02; the heist screen already gives its own). The alarm ping finds the alarm panel through the screen holding the view (its `hud.alarm_panel`, read with get), so heist_screen.gd, heist_hud.gd, overlay_hud.gd and world_view.gd are not touched for it. New files' .uid files are committed with them: client/world/stealth_ease.gd.uid, client/world/stealth_events.gd.uid, client/world/stealth_alarm.gd.uid, client/tests/stealth_finish_tests.gd.uid, client/tests/stealth_alarm_tests.gd.uid. If the heist_play shot needs an aimed order and an alarm step, any flag outside SM1's files will be added to this request before ready_sha.",
+      "files": [
+        "client/scripts/replay_screen.gd"
+      ],
+      "blocking": false,
+      "created_at": "2026-12-07T23:55:00Z",
+      "default": "The lead applies these lines at the merge as exceptions.",
+      "escalate_to": "lead"
     }
   ],
   "answers": [],
@@ -91,5 +104,5 @@
     "client/tests/stealth*_tests.gd",
     "docs/art/3d-quality/audit/3D3-SM1-finish/**"
   ],
-  "next_step": "Building 3D3-SM1-finish; SM1-R7 (alarm source) with the overseer, not blocking the rest."
+  "next_step": "Proofs (D4-S23-02 in heist and replay, order pictures, zones before/after, Unaware-to-Alerted clip, drag clip, alarm ping clip), look rounds, audit compare, full checks."
 }
