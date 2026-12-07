@@ -226,8 +226,10 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxo7SaueEmmejEUqTG9` (cycle 266,
-7 December 2026 from about 23:14Z, started by the launcher).
+Latest lead cycle session: `session_01SNkKxqjUp99Ewn4ZodJLhF` (cycle 267,
+7 December 2026 from about 23:39Z, started by the launcher).
+Cycle 266's was `session_01SNkKxo7SaueEmmejEUqTG9` (7 December 2026 from
+about 23:14Z).
 Cycle 265's was `session_01SNkKxqgPmziKbmevhCtDhJ` (7 December 2026 from
 about 22:30Z; it also ran cycle 264, 2 December 2026 from about 09:10Z).
 Cycle 263's was `session_01SNkKxntvkyQiEfovjwhJA3` (2 December, from
@@ -1294,6 +1296,19 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   there first); about 12 minutes beside check_all.
 
 ## Now
+
+- **Cycle 267**, 7 December 2026, from about 23:39Z (session
+  `session_01SNkKxqjUp99Ewn4ZodJLhF`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged, nothing started.** The
+  only change since cycle 266: SM1 pushed two commits on
+  3D3-SM1-finish (5517c75c, a capture seen at its spot; a3b7dab9, marks
+  stay in the playfield); still claimed, not ready. LL1's session is
+  still idle with unpushed work, `claude/3d-light` is still at 090fd3ed,
+  and the overseer has not answered LEAD-OV14; its default (a fresh LL1
+  at effort high from that branch at 8 December 12:00Z) stands. Seats:
+  SM1 working; LL1 idle (to be resumed); WM1 and AC1 waiting on
+  LL1-light; KT1 and GR1 idle (D25). Main's code did not move, so the
+  pages were not republished.
 
 - **Cycle 266**, 7 December 2026, from about 23:14Z (session
   `session_01SNkKxo7SaueEmmejEUqTG9`, started by the launcher; Opus 5.5
