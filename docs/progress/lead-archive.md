@@ -5,6 +5,26 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 264**, 2 December 2026, from about 09:10Z (session
+  `session_01SNkKxor8cjDPahtSepHPrc`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). **3D3-SM1-orders merged at
+  fd612638.** SM1 re-marked it ready at 5ab900d2 (the M100 send-back
+  done). Lock set (c8b959b5) on the candidate ec8e2934 with SM1-R4's uid
+  files granted; extended to 11:00Z (cab58881). The first full run failed
+  only at the world models' export test, because `tools/art/node_modules`
+  was missing from the lead's checkout; the lead ran `npm ci` in
+  `tools/art` and re-ran: PASS at 10:39Z. The verifier on Opus 5.5 at
+  effort high approved: M100 fixed (`foresee()` only on a change of key,
+  the 60-tick test fails on the old code), the non-blocking notes done,
+  scope clean; blind clear on heist_close and the zone pair, slight on
+  heist_play, no picture worse; heist_play 9/20 (verdicts.md). LEAD-OV13
+  asks the overseer whether "clear on the main picture" binds a marker
+  task, notes a walking member's per-tile `foresee()`, and says SM1's
+  seat is free with no task the lead may start. M104 tells SM1 to end;
+  M90, M96, M100 and M102 recorded as acked. Lock cleared; the audit and
+  roadmap pages republished. Three running (LL1 on the M101 send-back,
+  WM1, AC1 waiting on LL1-light); KT1 and GR1 idle on D25.
+
 - **Cycle 263**, 2 December 2026, from about 08:39Z (session
   `session_01SNkKxntvkyQiEfovjwhJA3`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). **Nothing merged, nothing
