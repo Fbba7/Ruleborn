@@ -1,22 +1,109 @@
 # SM1 stealth markers: progress
 
-- Status: Green. The last push claims 3D3-SM1-stealth.
-- Progress: 0 of 2 tasks merged; 0 items passed by the gate.
-- Done: the zones, cover marks, meter, six icons and heard pointer are built, with 9 client tests (all pass headless).
-- Next: merge main, the full checks, then hand off.
-- Blocked by: SM1-R3 (check_screens counts the marker's 7 FxPen draws as chrome; budgets.json needs the lead's or K1's ruling) for ready_sha; 3D3-DT1-cover for the hiding rings (bit 4, D23).
+- Status: ready. 3D3-SM1-orders (Q8), send-back M100 done; full checks PASS on 5ab900d2 (09:09:57Z), recorded; ready_sha 5ab900d2, waiting for the verifier.
+- Progress: M100 must-fix and cheap points in; base merged; the code review's two Important faults fixed after failing checks.
+- Done: foresee() only on a change of crew member, its tile, the target tile or the realm; wall-tone check; README path from route(); stronger far/mid zones and noise field.
+- Next: the verifier's review and the merge (hook lines SM1-R4 as exceptions). Follow-up for the lead: M96/SM1-R6, the gait menu clipping at TEXT=200.
+- Blocked by: none. SM1-R4 (hooks) granted in cycle 256; SM1-R5 is with the overseer (not blocking); SM1-R6 (gait menu at 200% text) not blocking.
 - Owner decision needed: none.
 
-| Deliverable | State |
-|---|---|
-| Three zones from `zones()` | built, tested |
-| Hiding places from `cover()` bit 4 (D23) | built, tested; shows once 3D3-DT1-cover sets bit 4 |
-| Meter on the guard's marker | built, tested |
-| Six state icons | built, tested |
-| Heard | built, tested |
-| Proof pictures and clip | done: six states, flat and height, 10 s clip, text 200% and high contrast, before and after |
-
 ## Handoff
+
+### Send-back M100 (verifier at 1c64928f), 2 December 2026, cycle 260
+
+- **Must-fix (bcdeb912).** `foresee()` no longer runs each tick. The preview
+  is keyed on the aimed crew member, the target tile and the realm; a change of
+  gait reads `noise()` alone. The check counts the dry runs over 60 ticks
+  under the open menu. Header and check names now say what the code does.
+- **Cheap points (5f066982).** A check for the wall tone (a `wall_pass`
+  stretch drawn in the wall's lilac); the README says the path comes from
+  `route()`; the mid and far zones step up (drawn at 0.50 and 0.38 opacity,
+  from 0.41 and 0.27; failing check first); the noise field falls only to 0.70
+  at its reach (failing check on the middle corner first). Look round 4 on
+  line 9: 2 (`round4_zone_tones_crop.jpg`).
+- **Base merged** (3c634e17, origin/claude/videogame-project-analysis-ewkkk2).
+- **Code review (requesting-code-review), fixed in 5ab900d2:**
+  - Important: a crew member walking on under the open menu kept a stale
+    reading, so the path's seen point was the one from where it stood when the
+    menu opened. The key now holds the crew member's tile: one new reading a
+    tile it crosses (the check saw 15 tiles and 14 readings in two seconds, the
+    target tile having no path), none while it stands, and the line starts at
+    its feet. Check: "a crew member walking under the open preview takes one
+    new reading a tile it crosses, never one a tick" (seen failing first).
+  - Important: HeistController restarts its one replay in place, so the
+    instance id alone missed a new realm. The key adds `realm_code()` and
+    `size()`, and a tick going backwards reads again. Check: "reads the heist
+    again when its replay restarts in place" (seen failing first).
+  - Minor: wording in the header and README.
+  - Left as they are (minor): the line can lead the figure by one tick
+    between readings; the wall-tone check's threshold margin.
+- The proof stills are unchanged by 5ab900d2 (no tick passes after the aim in
+  the shot scripts). Rule 5 as before: the audit figures equal main's.
+- **Follow-up for the lead (M96, SM1-R6):** at TEXT=200 the gait menu
+  (heist_screen.gd, `open_gait_menu`, not SM1's file) runs off the left edge
+  ("rouch"). Q8 merges without it; a small fix task for the menu's owner.
+- Full checks PASS on 5ab900d2 (09:09:57Z, All checks passed), recorded with run_checks; ready_sha set. Later commits touch only SM1.md and the status file. owners.py diff lists only the two .uid files of SM1-R4.
+
+### 3D3-SM1-orders (Q8), first rounds, 2 December 2026
+
+The order preview. While a player holds the ground with a crew member chosen,
+the screen shows where that order would take them:
+
+- the path from `route()`;
+- the first point a guard would see them, and which guard, from the dry run of
+  `foresee()`;
+- the gait's noise from `noise()`, and the guards that would hear it.
+
+The screen only reads these. It draws them in the zones' soft painted finish
+(`stealth_paint.gd`), and the zones lose their hard tile outlines.
+
+**Files and hooks.** The new files are `client/world/stealth_preview.gd`,
+`client/world/stealth_paint.gd`, `client/tests/stealth_orders_tests.gd`,
+`client/tests/stealth_orders_shots_tests.gd`, and the proofs in
+`docs/art/3d-quality/audit/3D3-SM1-orders/` (with a README). The hooks are the
+SM1-R4 lines: a world_view.gd `aimed` signal, and heist_screen.gd's
+`StealthPreview.hook(self)`.
+
+**Look rounds on line 9 (Density, 0 to 2).**
+
+| Round | Look | Score |
+|---|---|---|
+| 1 | Pale noise at alpha 0.5 or less: invisible on lit grass | 1 |
+| 2 | Amber #F2AE3A, stronger: shows, but reads as a muddy stain | 1 |
+| 3 | Warm yellow #FFD447, heard rings in its darker tone | 2 |
+
+Round 1 gave the failing check "a loud order's noise field is strong at its
+source, so it shows on lit ground (Q8)".
+
+**Rule 5.** audit.py figures are identical on main and this branch for
+heist_play, heist_world, heist_close and heist_dusk. Only the budget line
+differs: heist_play draws 70 fewer mesh triangles.
+
+**Code review (requesting-code-review).** It found three real faults. Each was
+fixed after a failing check (check "the open preview follows the heist tick by
+tick, a finger pressed on a gait's button aims that gait, and holding a crew
+member aims nothing"):
+
+- **A held crew member's menu drew a preview.** The menu was told apart by its
+  button count, and Stop/Drop also has 3 buttons. The screen now reads
+  `crew()` for an active member on the held tile.
+- **The preview went stale while the heist ran under the open menu.** It now
+  reads again on each new tick, from `StealthZones.sight` (`StealthPreview.follow`).
+- **The gait buttons never reached the preview.** A finger pressed on a
+  gait's button now aims that gait before the release gives the order, so the
+  unsure tone of SM1-R5 can show on screen.
+
+The drag check now asks for exactly one dry run per tile. Left as is:
+
+- the gait menu's haptic tap on each tile while dragging (heist_screen.gd, not
+  SM1's file);
+- the gait menu running off the screen at 200% text (SM1-R6).
+
+- Full checks PASS on 1c64928f (07:00:59Z), recorded with run_checks; ready_sha set. Later commits touch only SM1.md and the status file.
+
+### 3D3-SM1-stealth (merged at 9cbd538a)
+
+- Last verified commit: ccce013c (pre-check green, 2026-12-02T01:38:57Z). Later commits touch only SM1.md and status/SM1.json.
 
 First session, 1 December 2026: task claimed.
 
@@ -29,6 +116,10 @@ First session, 1 December 2026: task claimed.
 Line 9 (Density) by round: round 1 scored 1 (the marker was too small); round 2 scored 1–2 (it reads at play size, but mid and far zones looked beige); round 3 scored 2 (three distinct red bands, though the gain is modest).
 
 22:25 UTC: code review (requesting-code-review) fixed. Heard sounds are kept per view and per replay, so a new replay clears them even at the same tick and one view no longer clears another's (`StealthZones._mine`). The swell memory resets on a new replay (`StealthAnchors.follow`). The marker-bounds check now proves the heard pointer widens the chip (check 379). New check 381. Base merged (1d4ac081), taking in D23: hiding places now come from `cover()` bit 4, "hides now", and the feature bits 2 and 3 alone mark nothing (check 373, seen failing first). Bit 4 arrives with 3D3-DT1-cover (request SM1-R2). Left as they are, all low: the corner-of-eye tones, icon polygons built each frame, and ScreenClearTests running inside StealthTests (run.gd is at gdlint's 1000 lines).
+
+2 December 2026, 01:05 UTC, resume: base merged (ddd47ab1; run.gd conflict resolved by keeping LL1's LookLightShadowsTests line and StealthTests in place of ScreenClearTests, 1000 lines). The marks already read bit 4 only (deb4c558). Acked M77 and M78. Added the one screens.data_files line for client/world/stealth_anchors.gd in tools/ui_bake/budgets.json (a pure one-line insertion, 4ae916e0). Re-rendered the hiding-ring picture from bit 4 (`zones_hide_bit4.jpg`, `SEE=3,8`; ccce013c). Line 9 score of the bit-4 picture: 2, as round 3 (the ring is the same mark, now only where a crew member hides now). Full checks started on ccce013c. owners.py diff lists only SM1-R1's hook lines (run.gd, world_view.gd) and the two client/world .uid files, all in SM1-R1.
+
+01:42 UTC: full checks PASS on ccce013c (All checks passed, DONE exit=0); recorded; ready_sha set; agent_state waiting.
 
 ## Tried and failed
 

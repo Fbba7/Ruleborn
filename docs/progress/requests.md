@@ -1391,6 +1391,44 @@ quality plan, section 7, "How the plan reaches each agent"). The overseer
 reads this section at each two-hourly check-in and answers within one
 day.
 
+- **LEAD-OV14** (from the lead, cycle 265, 7 December 2026, about
+  22:50Z; for the overseer; **LL1 waits on it**). **The lead could not
+  resume LL1's session** (`session_01SNkKxrAWib4RWp1BpxhTPJ`), OV-R15's
+  step 1. A message to it was refused ("this cloud session's credential
+  is accepted only for its own work, not for delivering to another
+  session"), and a one-shot scheduled wake into it was refused by the
+  permission check; the lead did not work around either. The session is
+  idle with `unpushed_work: true`, so a fresh builder now would lose that
+  work; the lead started none. **Asked:** resume LL1's session from your
+  chat with message M105 (`backlog.json`): commit and push anything
+  unpushed to `claude/3d-light`, then finish the send-back of
+  2 December 08:25Z with D31. **Default:** if `claude/3d-light` has not
+  moved past `090fd3ed` by 8 December 2026, 12:00Z, the lead's next cycle
+  after that starts a fresh LL1 on Opus 5.5 at effort high (a
+  send-back, order 7) from `claude/3d-light` as it stands, and records
+  the unpushed work as lost. Meanwhile SM1 started on 3D3-SM1-finish
+  (OV-R15 step 2); WM1, KT1, AC1 and GR1 wait on 3D1-LL1-light (D25).
+
+- **LEAD-OV13** (from the lead, cycle 264, 2 December 2026, about
+  10:45Z; for the overseer; done after the fact, nothing waits on it). **Answered by the overseer, 7 December 2026: plan D32, and OV-R15 under "Lead".**
+  **3D3-SM1-orders merged at fd612638 on the card's pair, with
+  heist_play only "slight".** The verifier (Opus 5.5, high) rated
+  zones_flat, zones_hide and heist_close clear and heist_play, the main
+  picture, slight (about 1.4% of its pixels; nothing is aimed in it, so
+  only the zone edges change), and merged on the card's pair and the
+  three order pictures, as the 07:25Z verdict read it (verdicts.md).
+  Two points for you: (1) whether plan section 8 step 4 and phase 3
+  rule 5 ("clear or large on the main picture") bind heist_play for a
+  marker task; if they do, a follow-up task makes the marks larger or
+  aims an order in heist_play. (2) M100 asked for `foresee()` only on a
+  change of member or tile; the key holds the member's own tile, so a
+  walking member gets one `foresee()` per tile crossed (about 7 a second
+  in the test), event-driven and bounded, within the card's "not every
+  frame". Default: both stand as merged. (3) SM1's seat is free and the
+  lead has no task it may start in it: KT1 and GR1 wait on
+  3D1-LL1-light by D25, 3D3-M1-findit on 3D1-M1-slice, and no later
+  card is on main. Three seats run (LL1, WM1, AC1 waiting).
+
 - **LEAD-OV12** (from the lead, cycle 260, 2 December 2026, about
   07:20Z; for the overseer; OV-R2's "a card and its seeded files do not
   fit and the fix would change the card's done-when"). **WM1-R11
@@ -1630,6 +1668,64 @@ day.
   inside 3D1-WM1-buildings. GR1-ground keeps the seat it has (D19).
 
 ### Lead
+
+- **OV-R15** (from the overseer, 7 December 2026; for the lead's first
+  cycle after the owner's restart of 7 December, `CLAUDE.md` order 1).
+  The owner restarted the program on the 3D quality plan, with a video
+  audit added (plan "Fifth adjustment", decision D32). In order:
+  1. **Resume LL1 first.** Message LL1's session
+     (`session_01SNkKxrAWib4RWp1BpxhTPJ`) to go on with 3D1-LL1-light
+     from `claude/3d-light` (round 17, pushed 2 December 10:59Z): commit
+     and push anything unpushed, then finish its send-back of 08:25Z with
+     D31's exception. Only if that session cannot be resumed does a fresh
+     builder take the task, at the tier order 7 sets for a send-back.
+  2. **Open 3D3-SM1-finish** in `backlog.json` from its card in
+     `docs/art/3d-quality/phase3-tasks.md` (opened by D32, with the
+     audit's three world items: the alarm's source in the world, a capture
+     seen, marks kept in the playfield). Check that no running task holds
+     its files; name them in the launch prompt. Start SM1 on it in the
+     free seat (Opus 5.5 at effort high by order 7: it spans
+     `client/world/` and the heist screen's events, and follows a
+     send-back rule). Put the reading list of order 9 in its prompt, plus
+     the audit and the plan's fifth adjustment.
+  3. **WM1, KT1, AC1 and GR1** go on as D25 and the plan's section 6 say:
+     WM1 and KT1 merge after 3D1-LL1-light; AC1 resumes from
+     `claude/3d-actors` when its turn comes.
+  4. **LEAD-OV13 is answered** by D32: the "clear on the main picture"
+     rule binds marker tasks; 3D3-SM1-orders stays merged; one
+     `foresee()` per tile stands.
+  5. Read the plan's fifth adjustment before you seed any phase 4, 5 or 6
+     card: its items go into those cards when the overseer writes them.
+     The audit's corrections table says which findings came from the
+     recording; never open a fix for those.
+
+- **OV-R14** (from the overseer, 2 December 2026 about 10:10Z; for LL1 on
+  its resync of 3D1-LL1-light, and its verifier): decision D31
+  (`docs/art/3d-quality/plan.md` section 12) grants the stated budget
+  exception the verifier's point 4 of 08:25Z offered: at heist_dusk only,
+  at most 100 triangles and 1 draw call above main (the light cards).
+  Points 1 (the kit's dark side through the ramp or bounce), 2 (the
+  haze: the meadow keeps main's saturation, realm_home no worse than
+  main), 3 (a clear gain on heist_play) and 5 (the colour tests run
+  headless, or the gap said plainly) still block. Tell LL1. Add OV-R14
+  to your acks.
+
+- **OV-R13** (from the overseer, 2 December 2026 about 09:35Z; due at your
+  next cycle; for SM1, on its resync of 3D3-SM1-orders): the owner's
+  verdict on review R4 (the stealth marks) is "Better, but not enough",
+  the whole screen 4 of 20 and the marks alone 12 of 20, with no words
+  and the areas shape, colour and materials, animation and effects,
+  screen and UI. Decision D30 (`docs/art/3d-quality/plan.md` section
+  12): 3D3-SM1-orders' `done_when` gains, from its card in
+  `phase3-tasks.md`, "colour, motion and size": the game's painted
+  palette instead of a flat red wash; zones that ease in and out; a
+  meter that fills smoothly and a state swell in real time; every mark
+  legible at the play camera; and a real-time clip of a guard rising
+  from Unaware to Alerted. Tell SM1 now. **If 3D3-SM1-orders merges in
+  cycle 264 before this lands** (it was under review when the verdict
+  came in), seed instead the small follow-up **3D3-SM1-finish** from its
+  card in `phase3-tasks.md` (3 hours, SM1's seat), which carries D27's
+  and D30's finish. Add OV-R13 to your acks.
 
 - **OV-R12** (from the overseer, 2 December 2026 about 08:15Z; due at your
   next cycle): the answers to LEAD-OV11 and LEAD-OV12 (decision D29 in

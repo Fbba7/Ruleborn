@@ -5,6 +5,78 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 264**, 2 December 2026, from about 09:10Z (session
+  `session_01SNkKxor8cjDPahtSepHPrc`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). **3D3-SM1-orders merged at
+  fd612638.** SM1 re-marked it ready at 5ab900d2 (the M100 send-back
+  done). Lock set (c8b959b5) on the candidate ec8e2934 with SM1-R4's uid
+  files granted; extended to 11:00Z (cab58881). The first full run failed
+  only at the world models' export test, because `tools/art/node_modules`
+  was missing from the lead's checkout; the lead ran `npm ci` in
+  `tools/art` and re-ran: PASS at 10:39Z. The verifier on Opus 5.5 at
+  effort high approved: M100 fixed (`foresee()` only on a change of key,
+  the 60-tick test fails on the old code), the non-blocking notes done,
+  scope clean; blind clear on heist_close and the zone pair, slight on
+  heist_play, no picture worse; heist_play 9/20 (verdicts.md). LEAD-OV13
+  asks the overseer whether "clear on the main picture" binds a marker
+  task, notes a walking member's per-tile `foresee()`, and says SM1's
+  seat is free with no task the lead may start. M104 tells SM1 to end;
+  M90, M96, M100 and M102 recorded as acked. Lock cleared; the audit and
+  roadmap pages republished. Three running (LL1 on the M101 send-back,
+  WM1, AC1 waiting on LL1-light); KT1 and GR1 idle on D25.
+
+- **Cycle 263**, 2 December 2026, from about 08:39Z (session
+  `session_01SNkKxntvkyQiEfovjwhJA3`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). **Nothing merged, nothing
+  started.** Two branches moved since cycle 262: LL1 claimed the send-back
+  at effort high (9b11a665, acks M101) and SM1 is running its full checks
+  on 5ab900d2 for the M100 send-back. Nothing is ready, no gate request,
+  no new request, no acknowledgement past its `ack_by` (M99 to M103 due
+  from 10:20Z). WM1 working; AC1 idle and blocked by design until
+  3D1-LL1-light merges (its restart then, with the D29 grant); KT1 and GR1
+  idle on D25. No merge lock.
+
+- **Cycle 262**, 2 December 2026, from about 08:05Z (session
+  `session_01SNkKxnDxU2hjzxMabfTNCJ`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). **Nothing merged.** LL1 handed
+  off 3D1-LL1-light at 1e659875 (checks PASS at 4b1c457a, the kit's ink
+  kept by D28). The lead set the merge lock (97cb199a) on the candidate
+  283e5a45 (main plus the branch), started its full checks and a verifier
+  on Opus 5.5 at effort high, which **sent it back**: blind, heist_play
+  (the main picture), heist_close and heist_world slight, heist_dusk
+  clear, realm_home slightly worse than main (a milky haze); heist_play
+  5/14 on lines 1 to 7, far below the bar. D24, D26 and D28 met. Must-fix:
+  the kit's dark side, the haze (`LIFT`, `GROUND_EASE`, `light_gain`), a
+  clear gain on heist_play, heist_dusk one call and 66 triangles over
+  main, and the D26 and colour tests that skip headless (verdicts.md).
+  The first full run failed at `client/build.sh` on the environment (the
+  sandbox could not write Godot's cache); the lead fetched the pinned
+  Godot 4.7.2 (sha512 checked) and re-ran, then stopped the re-run after
+  the send-back. Lock cleared. LL1 restarted at effort high
+  (`session_01SNkKxrAWib4RWp1BpxhTPJ`, M101), the old session idle.
+  LL1-R8 granted (the light cards' shader and uid files). OV-R12 (D29)
+  done: the `done_when` of WM1-buildings and AC1-actors from their cards
+  (b9c7946a), WM1 and AC1 told (M102, M103); AC1's grant of
+  `creature_outline.gdshader` waits for LL1-light's merge. No republish
+  (main's code did not move). Four running (LL1, WM1, SM1, AC1 waiting
+  on LL1-light), the cap; KT1 and GR1 idle until 3D1-LL1-light merges
+  (D25).
+
+- **Cycle 261**, 2 December 2026, from about 07:39Z (session
+  `session_01SNkKxrBvo7zzcJJFLjiLhm`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). **Nothing merged:** no task
+  marked ready, so no gate run and no republish; no merge lock. The
+  change since cycle 260: SM1 resumed 3D3-SM1-orders on the send-back
+  (71069f17) and acked M90, M96 and M100. **Not restarted:** LL1
+  (`session_01SNkKxoyHEGc47HZxpDbgGA`) is 20 minutes past its
+  `expected_next_update_by` (07:21Z) but ended its turn at 07:07Z with its
+  full checks on 4b1c457a running in the background ("handoff after
+  PASS"), so a restart now would race its hand-off; the next cycle
+  restarts it if it has not pushed by then. The overseer has not yet
+  answered LEAD-OV11 or LEAD-OV12; the defaults apply. Four running (LL1,
+  WM1, SM1, AC1 waiting on LL1-light), the cap; KT1 and GR1 idle by
+  design until 3D1-LL1-light merges (D25).
+
 - **Cycle 260**, 2 December 2026, from about 07:14Z (session
   `session_01SNkKxqyviyCmBPyKeYpaGA`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). **Nothing merged:** SM1 marked

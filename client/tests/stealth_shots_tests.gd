@@ -120,7 +120,6 @@ func _go() -> void:
 	quit()
 
 
-
 ## WorldTests' island with the first guard's post on raised ground.
 func _raised() -> PackedByteArray:
 	var i := RulebornIsland.new()
