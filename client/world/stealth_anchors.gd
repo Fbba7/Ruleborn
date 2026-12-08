@@ -33,15 +33,40 @@ const POINT := 0.7
 ## How long a change of state swells the chip, and by how much.
 const STATE_POP := 0.3
 const SWELL := 0.22
+## How fast the meter's shown suspicion closes on the read one, per second:
+## most of a rise shows in a quarter second (D30).
+const FILL_RATE := 12.0
 ## The marker's size, in shares of a metre on screen, and its least size in
 ## pixels at play zoom.
 const MARK := 0.7
 const MARK_MIN := 38.0
+## The gap a mark keeps from a panel it is pushed off.
+const PAD := 3.0
 
+## The heist's moments shown where they happen: the captures (D7-S31-08).
+var events := StealthEvents.new()
+## The zones' ease on a change of shown guard (D30).
+var zone_ease := StealthEase.new()
+## Each rise of the alarm, pinged at its cause (L-D4-S31-05).
+var alarm := StealthAlarm.new()
+## Each mark drawn this frame and where it stands on screen, pushed into the
+## playfield (D4-S23-02): {i, bounds}, the guards' and the crew's.
+var guard_marks: Array[Dictionary] = []
+var crew_marks: Array[Dictionary] = []
+## How many times into_playfield searched for a move (the tests' measure of
+## its cost, §21.3).
+var searches := 0
 ## Each guard's last state and when it changed: index -> {state, t}.
 var _seen_state := {}
 ## The replay `_seen_state` belongs to.
 var _seen_for := 0
+## Each guard's meter as shown, easing toward its suspicion: {v, t}.
+var _filled := {}
+## Whether `_on_screen` is placing a crew member's chip (FxAnchors' `_draw_crew`
+## asks it once a member, for the point over the head).
+var _crew_at := false
+## The screen's panels while a paint runs, read once for all its marks.
+var _panels: Variant = null
 
 
 ## Forgets the last states when the view shows another replay, so no guard
@@ -50,11 +75,102 @@ func follow(replay: RulebornReplay) -> void:
 	var id := replay.get_instance_id() if replay != null else 0
 	if id != _seen_for:
 		_seen_state.clear()
+		_filled.clear()
 		_seen_for = id
 
 
+func tick(delta: float) -> void:
+	super.tick(delta)
+	if view != null:
+		events.read(view, view.replay, _time)
+		alarm.read(view, view.replay, _time)
+		zone_ease.tick(view, delta)
+
+
+## Each capture still shown, worked out without drawing it: the member `i`,
+## where it was caught on screen `at`, the red ring's radius `ring` (0 once
+## its burst is over), its centre `ring_at` and widest `reach` (kept off the
+## panels), the callout's `words`, `box` and `alpha`. The camera
+## is never moved for it, and a capture off screen shows nothing.
+func capture_marks(m: float, calm: bool) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	var font := FxSkin.words()
+	var px := int(clampf(m * 0.3, 24.0, 36.0))
+	for k in events.captures:
+		var at := _on_screen(k["at"])
+		if at == OFF:
+			continue
+		var age := _time - float(k["t"])
+		var ring := 0.0
+		if age < StealthEvents.BURST:
+			ring = m * (0.7 if calm else lerpf(0.35, 1.15, age / StealthEvents.BURST))
+		var words := Strings.t("RESULT_MOMENT_CAUGHT", Strings.term("ROLE", str(k["role"])))
+		var w := font.get_string_size(words, HORIZONTAL_ALIGNMENT_CENTER, -1, px).x + px
+		# Below the feet, so the member's own chip above its head stays clear;
+		# kept on screen and off the panels.
+		var box := Rect2(at + Vector2(-w * 0.5, m * 0.45), Vector2(w, px * 1.35))
+		box.position = box.position.clamp(Vector2(8, 8), size - box.size - Vector2(8, 8))
+		box = _clear_of_figures(box, px)
+		box = _off_panels(box, px)
+		box.position += into_playfield(box)
+		# The ring at its widest, stepped clear of the panels (D4-S23-02).
+		var reach := m * (0.7 if calm else 1.15) + maxf(4.0, m * 0.09) * 0.8
+		var ring_at := at + into_playfield(Rect2(at - Vector2(reach, reach), Vector2(reach, reach) * 2.0))
+		var fade := StealthEvents.CALLOUT - age
+		out.append({"i": int(k["i"]), "at": at, "ring_at": ring_at, "reach": reach, "ring": ring, "words": words,
+			"box": box, "px": px, "alpha": clampf(fade / 0.4, 0.0, 1.0),
+			"burst": 1.0 - clampf(age / StealthEvents.BURST, 0.0, 1.0)})
+	return out
+
+
+## `box` stepped clear of every figure standing on screen (feet to head) and
+## every chip drawn this frame, so the play area keeps its figures readable
+## (look round 3, scoring-sheet line 9): below all it covers, or above them
+## where below leaves the screen or covers a panel. A few steps at most.
+func _clear_of_figures(box: Rect2, px: float) -> Rect2:
+	var shapes := figure_bounds()
+	for mk: Dictionary in guard_marks + crew_marks:
+		shapes.append(mk["bounds"])
+	var gap := px * 0.25
+	var fits := func(b: Rect2) -> bool:
+		return b.position.y >= 8.0 and b.end.y <= size.y - 8.0 and not _covers_panel(b, px)
+	for step in 4:
+		var hit := Rect2()
+		for r in shapes:
+			if box.intersects(r):
+				hit = r if hit.size == Vector2.ZERO else hit.merge(r)
+		if hit.size == Vector2.ZERO:
+			break
+		var down := Rect2(Vector2(box.position.x, hit.end.y + gap), box.size)
+		var up := Rect2(Vector2(box.position.x, hit.position.y - gap - box.size.y), box.size)
+		box = down if fits.call(down) or not fits.call(up) else up
+	return box
+
+
+## Each figure shown, guard or crew, as its box on screen from its feet to its
+## head, a little wider than the body and a little below the feet.
+func figure_bounds() -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	var cam := _cam()
+	if view == null or cam == null:
+		return out
+	var nodes: Array[Node3D] = []
+	nodes.append_array(view._guards)
+	nodes.append_array(view._crew)
+	for n in nodes:
+		if not n.visible or cam.is_position_behind(n.position):
+			continue
+		var feet := cam.unproject_position(n.position)
+		var head := cam.unproject_position(n.position + Vector3(0, float(n.get_meta("head", 1.2)), 0))
+		var tall := feet.y - head.y
+		if tall <= 0.0:
+			continue
+		out.append(Rect2(Vector2(feet.x - tall * 0.35, head.y), Vector2(tall * 0.7, tall * 1.15)))
+	return out
+
+
 ## The share of each of the meter's three steps that `suspicion` fills.
-static func meter(suspicion: int) -> Array[float]:
+static func meter(suspicion: float) -> Array[float]:
 	var out: Array[float] = []
 	for k in 3:
 		out.append(clampf((float(suspicion) - STEPS[k]) / (STEPS[k + 1] - STEPS[k]), 0.0, 1.0))
@@ -117,7 +233,7 @@ func marker(g: Dictionary, at: Vector2, s: float, index: int, heard_at := FxAnch
 	var centre := at
 	var reach := s * RING_OUT * grow * (1.12 if Settings.high_contrast else 1.0)
 	var bounds := Rect2(centre - Vector2(reach, reach), Vector2(reach, reach) * 2.0)
-	var out := {"state": state, "meter": meter(int(g.get("suspicion", 0))), "grow": grow, "at": centre,
+	var out := {"state": state, "meter": meter(_fill(index, float(g.get("suspicion", 0)))), "grow": grow, "at": centre,
 		"radius": reach}
 	if g.has("heard") and heard_at != FxAnchors.OFF and heard_at.distance_to(centre) > 1.0:
 		var a := (heard_at - centre).angle()
@@ -128,8 +244,23 @@ func marker(g: Dictionary, at: Vector2, s: float, index: int, heard_at := FxAnch
 	return out
 
 
+## The suspicion guard `index`'s meter shows: it closes on `read` at
+## FILL_RATE on the anchors' clock, and is `read` itself on the first frame
+## and under reduced motion.
+func _fill(index: int, read: float) -> float:
+	var was: Dictionary = _filled.get(index, {})
+	var v := read
+	if not was.is_empty() and not Settings.reduced_motion:
+		v = lerpf(float(was["v"]), read, 1.0 - exp(-(_time - float(was["t"])) * FILL_RATE))
+		if absf(v - read) < 1.0:
+			v = read
+	_filled[index] = {"v": v, "t": _time}
+	return v
+
+
 func _draw_guards(replay: RulebornReplay, m: float, calm: bool) -> void:
 	follow(replay)
+	guard_marks = []
 	var nodes: Array[Node3D] = view._guards
 	var guards := replay.guards()
 	for i in mini(guards.size(), nodes.size()):
@@ -144,6 +275,11 @@ func _draw_guards(replay: RulebornReplay, m: float, calm: bool) -> void:
 		at.y -= (s - clampf(m * 0.52, 28.0, 72.0)) * RING_OUT
 		if g["down"]:
 			_seen_state.erase(i)
+			_filled.erase(i)
+			var zz := Rect2(at + Vector2(-s * 0.6, -s * 0.9), Vector2(s * 1.5, s * 1.1))
+			var off := into_playfield(zz)
+			at += off
+			guard_marks.append({"i": i, "bounds": Rect2(zz.position + off, zz.size)})
 			_stars(at, s, calm)
 			FxIcons.bubble(self, at + Vector2(s * 0.5, -s * 0.5), s * 0.7, "z", Color("#DDE3F2"))
 			continue
@@ -153,7 +289,146 @@ func _draw_guards(replay: RulebornReplay, m: float, calm: bool) -> void:
 			g = g.duplicate()
 			g["heard"] = tile
 			heard_at = _cam().unproject_position(view.world_at(Vector2(tile) + Vector2(0.5, 0.5)))
-		_paint_marker(marker(g, at, s, i, heard_at), s)
+		var mk := marker(g, at, s, i, heard_at)
+		var push := into_playfield(mk["bounds"])
+		if push != Vector2.ZERO:
+			mk = marker(g, at + push, s, i, heard_at)
+		guard_marks.append({"i": i, "bounds": mk["bounds"]})
+		_paint_marker(mk, s)
+
+
+## FxAnchors' crew chips, each pushed into the playfield with its eye and
+## name tag (D4-S23-02): `_on_screen` moves the point over each head.
+func _draw_crew(replay: RulebornReplay, m: float, calm: bool) -> void:
+	crew_marks = []
+	_crew_at = true
+	super._draw_crew(replay, m, calm)
+	_crew_at = false
+
+
+## A point on screen; while the crew's chips are placed, the point over a
+## member's head, moved so its whole chip (FxAnchors' caret, bars, pip, eye,
+## name tag and its step aside from a guard on its spot) clears the panels.
+func _on_screen(at: Vector3) -> Vector2:
+	var p := super._on_screen(at)
+	if not _crew_at or p == OFF:
+		return p
+	var w := clampf(clampf(_metre(), 18.0, 120.0) * 0.8, 40.0, 110.0)
+	var step := Vector2.ZERO
+	for gn: Node3D in view._guards:
+		if Vector2(gn.position.x - at.x, gn.position.z - at.z).length() < 0.7:
+			step = Vector2(-w * 1.05, w * 0.3)
+	var top := -w * 0.3 - (w * 0.6 if names_for > 0.0 else 0.0)
+	var box := Rect2(p + step + Vector2(-w * 0.6, top), Vector2(w * 1.2, w * 0.45 - top))
+	var i := -1
+	for k in view._crew.size():
+		var n := view._crew[k].position
+		if Vector2(n.x - at.x, n.z - at.z).length() < 0.01:
+			i = k
+			break
+	if view.in_sight.has(i):
+		box = box.expand(p + step + Vector2(w * (-1.15 if step.x < 0.0 else 1.15), w * 0.15))
+	var push := into_playfield(box)
+	crew_marks.append({"i": i, "bounds": Rect2(box.position + push, box.size)})
+	return p + push
+
+
+## A paint reads the screen's panels once, for every mark it keeps off them
+## (§21.3's frame budget on a phone).
+func _paint() -> void:
+	_panels = null
+	_panels = _all_panels()
+	super._paint()
+	_panels = null
+
+
+## The screen's panels (keep_off, keep_soft), each once: while a paint runs,
+## as read at its start.
+func _all_panels() -> Array:
+	if _panels != null:
+		return _panels
+	var out: Array = []
+	for r: Variant in super._all_panels():
+		if not out.has(r):
+			out.append(r)
+	return out
+
+
+## The least move that takes `box` inside the screen and off every panel
+## (keep_off, keep_soft): first onto the screen where it hangs past an edge,
+## then aside, up or down past one panel or two (stacked panels at once), the
+## shortest move that clears them all, toward the middle where it can. Zero where it needs none; where no move
+## clears them all, the one that leaves the least of it over a panel.
+func into_playfield(box: Rect2) -> Vector2:
+	var screen := Rect2(Vector2.ZERO, size)
+	var onto := Vector2.ZERO
+	if box.size.x <= size.x and box.size.y <= size.y:
+		onto = box.position.clamp(Vector2.ZERO, size - box.size) - box.position
+	var b := Rect2(box.position + onto, box.size)
+	var panels := _all_panels()
+	# A box on screen and clear of every panel needs no move: the search's
+	# first try, the zero move, costs nothing, and no other costs less.
+	if screen.encloses(b) and not panels.any(func(r: Rect2) -> bool: return b.intersects(r)):
+		return onto
+	searches += 1
+	var xs: Array[float] = [0.0]
+	var ys: Array[float] = [0.0]
+	for r: Rect2 in panels:
+		xs.append_array([r.position.x - b.end.x - PAD, r.end.x + PAD - b.position.x])
+		ys.append_array([r.position.y - b.end.y - PAD, r.end.y + PAD - b.position.y])
+	var best := Vector2.ZERO
+	var least := INF
+	for x in xs:
+		for y in ys:
+			var mv := Vector2(x, y)
+			var c := Rect2(b.position + mv, b.size)
+			var over := 0.0
+			for r: Rect2 in panels:
+				if c.intersects(r):
+					over += c.intersection(r).get_area()
+			# On screen and clear first, then the least covered, then the
+			# shortest, a step toward the screen's edge counted twice: a mark
+			# under the bottom controls rises into the playfield, not below them.
+			var out := (c.get_center() - b.get_center()) * (b.get_center() - screen.get_center()).sign()
+			var cost := over * 1e6 + mv.length() + maxf(out.x, 0.0) + maxf(out.y, 0.0) \
+				+ (0.0 if screen.encloses(c) else 1e12)
+			if cost < least:
+				least = cost
+				best = mv
+	return onto + best
+
+
+## FxAnchors' bubbles, each stepped clear of every guard's chip drawn this
+## frame (D4-S23-02: the words never cover the pips): above the chip, or
+## below it where above leaves the screen or covers a panel; the tail's root
+## moves with the bubble, its point stays at the head.
+func _speech_items(replay: RulebornReplay, m: float, calm: bool) -> Array[Dictionary]:
+	var items := super._speech_items(replay, m, calm)
+	var placed: Array[Rect2] = []
+	for it in items:
+		var box: Rect2 = it["box"]
+		var px: float = it["px"]
+		var was := box.position
+		for mk: Dictionary in guard_marks:
+			var chip: Rect2 = mk["bounds"]
+			if not box.intersects(chip):
+				continue
+			var up := Rect2(Vector2(box.position.x, chip.position.y - box.size.y - px * 0.2), box.size)
+			var down := Rect2(Vector2(box.position.x, chip.end.y + px * 0.2), box.size)
+			var fits := func(b: Rect2) -> bool:
+				return b.position.y >= px * 0.2 and b.end.y <= size.y - px * 0.2 and not _covers_panel(b, px)
+			box = up if fits.call(up) or not fits.call(down) else down
+		if box.position != was:
+			var tail: PackedVector2Array = it["tail"]
+			if tail.size() == 3:
+				tail[0] += box.position - was
+				tail[1] += box.position - was
+			it["box"] = box
+			it["tail"] = tail
+			it["over"] = tail.is_empty() or _covers_panel(box, px)
+		placed.append(box)
+	speech_boxes = placed
+	return items
 
 
 ## One guard's chip: the meter's ring on its dark track, the disc in the
@@ -202,6 +477,86 @@ func _pointer(c: Vector2, a: float, k: float, by := 0.0) -> PackedVector2Array:
 	var base := c + d * k * (RING_OUT - 0.04)
 	var half := k * 0.13 + by
 	return PackedVector2Array([c + d * (k * POINT + by), base + side * half, base - side * half])
+
+
+## The pops, then each capture: a red ring bursting at the spot, and a
+## callout plate naming who was caught.
+func _draw_pops(m: float, calm: bool) -> void:
+	super._draw_pops(m, calm)
+	var font := FxSkin.words()
+	for mk in capture_marks(m, calm):
+		var at: Vector2 = mk["ring_at"]
+		var r: float = mk["ring"]
+		if r > 0.0:
+			var a: float = 0.35 + 0.65 * float(mk["burst"])
+			var w := maxf(4.0, m * 0.09)
+			FxPen.polygon(self, _band(at, r, 0.0, 360.0, w * 1.6, true), Color(FxSkin.ALARM_DEEP, a * 0.6))
+			FxPen.polygon(self, _band(at, r, 0.0, 360.0, w, true), Color(FxSkin.ALARM, a))
+		var box: Rect2 = mk["box"]
+		var px: int = mk["px"]
+		var alpha: float = mk["alpha"]
+		var plate := StyleBoxFlat.new()
+		plate.bg_color = Color(FxSkin.ALARM_DEEP, 0.92 * alpha)
+		plate.border_color = Color(FxSkin.INK_LINE, alpha)
+		plate.set_border_width_all(2)
+		plate.set_corner_radius_all(int(px * 0.6))
+		FxPen.style_box(self, plate, box)
+		FxPen.string(self, font, Vector2(box.position.x, box.position.y + px * 1.0), str(mk["words"]),
+			HORIZONTAL_ALIGNMENT_CENTER, box.size.x, px, Color(Color.WHITE, alpha))
+	_draw_alarm(m, calm)
+	_draw_badges(m, calm)
+
+
+## Each alarm step (L-D4-S31-05): the alarm panel's glow, and a ring at the
+## step's cause, a full ring at a place in the world or a half ring hanging
+## from the panel's foot into the playfield.
+func _draw_alarm(m: float, calm: bool) -> void:
+	var g := alarm.glow(self, calm)
+	if not g.is_empty():
+		var a: float = g["alpha"]
+		var box: Rect2 = (g["rect"] as Rect2).grow(float(g["grow"]))
+		# Two closed strokes round the panel, its soft halo and its bright edge,
+		# so the middle stays hollow (a style box through FxPen fills it).
+		var ring := FxPen.rounded(box, m * 0.25)
+		ring.append(ring[0])
+		var bw := maxf(4.0, m * 0.12)
+		FxPen.polyline(self, ring, Color(FxSkin.ALARM_DEEP, a * 0.45), bw + m * 0.15)
+		FxPen.polyline(self, ring, Color(FxSkin.ALARM, a), bw)
+		# A hot core along the rim (M108), so the swell reads at play size.
+		FxPen.polyline(self, ring, Color(1.0, 0.9, 0.92, a), maxf(2.0, m * 0.05))
+	for mk in alarm.marks(self, m, calm):
+		var a: float = mk["alpha"]
+		FxPen.polygon(self, StealthAlarm.band_of(mk, true), Color(FxSkin.ALARM_DEEP, a * 0.6))
+		FxPen.polygon(self, StealthAlarm.band_of(mk, false), Color(FxSkin.ALARM, a))
+
+
+## Each step's cause badge (M108): a red pill with the cause's icon and the
+## levels it added, under the panel's ripple or above a placed ring.
+func _draw_badges(m: float, calm: bool) -> void:
+	var font := FxSkin.words()
+	for b in alarm.badges(self, m, calm):
+		var a: float = b["alpha"]
+		var box: Rect2 = b["box"]
+		var s: float = b["scale"]
+		box = Rect2(box.get_center() - box.size * s * 0.5, box.size * s)
+		var h := box.size.y
+		var pill := FxPen.rounded(box, h * 0.5)
+		# A soft red glow behind it, so it stands off the sky and the ground.
+		var halo := m * 0.22
+		FxPen.polygon(self, FxPen.rounded(box.grow(halo), h * 0.5 + halo), Color(FxSkin.ALARM, a * 0.35))
+		FxPen.polygon(self, FxPen.rounded(box.grow(maxf(2.0, m * 0.04)), h * 0.5 + m * 0.04),
+			Color(FxSkin.INK_LINE, a * 0.85))
+		FxPen.polygon(self, pill, Color(FxSkin.ALARM_DEEP, a))
+		var edge := pill.duplicate()
+		edge.append(edge[0])
+		FxPen.polyline(self, edge, Color(FxSkin.ALARM, a), maxf(2.0, m * 0.04))
+		var square := Rect2(box.position + Vector2(h * 0.12, h * 0.1), Vector2(h * 0.8, h * 0.8))
+		for poly in StealthAlarm.icon(str(b["cause"]), square):
+			FxPen.polygon(self, poly, Color(Color.WHITE, a))
+		var px := int(h * 0.62)
+		var left := square.end.x
+		FxPen.string(self, font, Vector2(left, box.position.y + h * 0.5 + px * 0.36), "+%d" % int(b["n"]),
+			HORIZONTAL_ALIGNMENT_CENTER, box.end.x - left - h * 0.15, px, Color(Color.WHITE, a))
 
 
 ## A band along a circle's arc, from `from` to `to` degrees (y down,

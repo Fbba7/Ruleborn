@@ -2,29 +2,29 @@
   "agent": "SM1",
   "role": "stealth markers",
   "branch": "claude/3d-stealth-markers",
-  "model": "Opus 5.5, effort high (send-back, order 7)",
-  "agent_state": "waiting",
-  "task_id": "3D3-SM1-orders",
-  "task_state": "ready",
-  "claimed_at": "2026-12-02T07:28:11Z",
-  "lease_until": "2026-12-02T10:28:11Z",
-  "updated_at": "2026-12-02T09:12:00Z",
-  "expected_next_update_by": null,
+  "model": "Opus 5.5, effort high (order 7)",
+  "agent_state": "working",
+  "task_id": "3D3-SM1-finish",
+  "task_state": "claimed",
+  "claimed_at": "2026-12-07T22:55:00Z",
+  "lease_until": "2026-12-08T17:10:00Z",
+  "updated_at": "2026-12-08T04:49:06Z",
+  "expected_next_update_by": "2026-12-08T05:34:06Z",
   "long_run": null,
   "progress_marker": {
-    "last_green_sha": "5ab900d2",
-    "next_step": "Ready: M100 fixed (bcdeb912, 5f066982), base merged (3c634e17), code review's faults fixed (5ab900d2); full checks PASS on 5ab900d2. Waiting for the verifier."
+    "last_green_sha": "c32f0989",
+    "next_step": "Send-back M108: point 1 done (d76f487), items 2 and 3 done (0a6b01e), data-spec trim done (a0997c1). Code review of c32f0989..5f7854c1: badges now keep each cause (two causes at once get a badge each), and the badge test checks pop, fade and gone (2a707b1, test failed first). Full checks on 5f7854c1 failed only at a client lint line length, fixed in 2a707b1. Next: re-render the four-shot audit at the head (README's budget table), full checks on the final head, ready_sha and the M108 handoff."
   },
   "precheck": {
-    "sha": "5ab900d2c000a81e461f3efd6e66137b75a41d2a",
+    "sha": "c32f09891ccf49f038b15d7db89083d8db13b94f",
     "state": "PASS",
     "exit": 0,
-    "finished_at": "2026-12-02T09:09:57Z",
+    "finished_at": "2026-12-08T03:27:38Z",
     "summary": "All checks passed."
   },
   "gate_request": null,
-  "ready_sha": "5ab900d2c000a81e461f3efd6e66137b75a41d2a",
-  "stop_at": "2026-12-08T21:00:00Z",
+  "ready_sha": null,
+  "stop_at": "2026-12-09T21:00:00Z",
   "acks": [
     "M77",
     "M78",
@@ -32,7 +32,10 @@
     "OV-R10",
     "M90",
     "M96",
-    "M100"
+    "M100",
+    "M104",
+    "M106",
+    "M108"
   ],
   "requests": [
     {
@@ -73,13 +76,46 @@
       "to": "lead",
       "what": "At TEXT=200 the heist screen's gait menu (client/scripts/heist_screen.gd, open_gait_menu, not SM1's file) runs off the screen's left edge: 'Crouch' shows as 'rouch' (docs/art/3d-quality/audit/3D3-SM1-orders/text_200_high_contrast.jpg). The menu's layout is not part of Q8 and SM1 has not changed it.",
       "default": "Q8 merges without it; the lead files a small fix task for the gait menu's owner (clamp the menu inside the safe area, or stack its buttons at large text)."
+    },
+    {
+      "id": "SM1-R7",
+      "from": "SM1",
+      "to": "overseer",
+      "ask": "3D3-SM1-finish, the alarm's visible cause (audit L-D4-S31-05): the frozen data spec gives the alarm's level only (alarm(), section 4), no cause and no place. In the simulation (sim/src/lib.rs, the realm alarm after phase_states) a level rises for one of three reasons: the clock (one level every 30 s from tick 0, guard::ALARM_STEP_TICKS, with no place in the world), a knocked-out guard found (a guard sees the body, phase_perception: Guard.found), or a bell post bumped by a crew member (World::ring, Event::Bell {crew, tile}). A guard seeing the crew does not itself raise the alarm, and wards do not either, so the card's 'the guard who saw, the ward that rang' matches only the found-body and bell cases. Most steps in a heist are the clock's. Asked: add to the spec (section 4 or 6) a read-only function, additive under section 9 with no sim change: alarm_steps() -> Array[Dictionary], one per level reached so far, keys level int, tick int, cause String (Clock, Found, Bell), at Vector2 (the found body's tile, the bell post's tile; absent for Clock), read in client/ext/src/lib.rs from World.log (Event::Alarm.found, Event::Bell.tile, already logged) and the guard whose found flag is set. The screen then pings at the body or the bell, and for a Clock step pulses the alarm panel with a ring that runs down from the panel into the playfield's top edge (the clock has no place in the world). Also: the audit's callout wording 'caught - seen by guard' is not what the rules say (a member is caught when down too long, or still inside at the clock: Event::Caught.clock); the screen's callout says '<role> caught' at the spot, from crew().standing, which the spec lists.",
+      "files": [
+        "client/ext/src/lib.rs",
+        "docs/art/3d-quality/data-spec.md"
+      ],
+      "blocking": false,
+      "created_at": "2026-12-07T22:55:00Z",
+      "due": "2026-12-08T14:00:00Z",
+      "default": "If unanswered by the due time, SM1 adds alarm_steps() to client/ext/src/lib.rs on claude/3d-stealth-markers (read-only, about 30 lines, golden replay and byte-for-byte tests unchanged) and its row in data-spec.md, both listed as lead exceptions at the merge. Until then SM1 builds every other part of the card, and the alarm ping component, fed by alarm_steps() once it exists; with no causes it pulses the panel and rings down from it.",
+      "escalate_to": "lead",
+      "answered": "D33 (plan section 12, 8 December 2026, 00:10Z), passed on as M106: read-only alarm_steps() built in d6d5f896"
+    },
+    {
+      "id": "SM1-R8",
+      "from": "SM1",
+      "to": "lead",
+      "ask": "3D3-SM1-finish hook lines outside SM1's files, applied on claude/3d-stealth-markers so the checks run: client/scripts/replay_screen.gd, 2 lines at the end of _build(): `view.anchors.keep_off = ...` lists the replay's HUD panels and its first three controls as the rects the marks keep off (D4-S23-02; the heist screen already gives its own). The alarm ping finds the alarm panel through the screen holding the view (its `hud.alarm_panel`, read with get), so heist_screen.gd, heist_hud.gd, overlay_hud.gd and world_view.gd are not touched for it. New files' .uid files are committed with them: client/world/stealth_ease.gd.uid, client/world/stealth_events.gd.uid, client/world/stealth_alarm.gd.uid, client/tests/stealth_finish_tests.gd.uid, client/tests/stealth_alarm_tests.gd.uid. If the heist_play shot needs an aimed order and an alarm step, any flag outside SM1's files will be added to this request before ready_sha. Added for D32 and D33: client/tests/shots/screen_heist.gd (STEP plays the heist to the alarm's next rise; ORDER aims crew member 0 at a tile with the gait menu hidden), tools/render/audit.py (heist_play gains STEP=1 ORDER=8,10), client/ext/src/lib.rs (read-only alarm_steps(), with cargo tests) and docs/art/3d-quality/data-spec.md (its row, D33). client/i18n/strings.csv is not touched.",
+      "files": [
+        "client/scripts/replay_screen.gd",
+        "client/tests/shots/screen_heist.gd",
+        "tools/render/audit.py",
+        "client/ext/src/lib.rs",
+        "docs/art/3d-quality/data-spec.md"
+      ],
+      "blocking": false,
+      "created_at": "2026-12-07T23:55:00Z",
+      "default": "The lead applies these lines at the merge as exceptions.",
+      "escalate_to": "lead"
     }
   ],
   "answers": [],
   "files": [
-    "client/world/stealth_*.gd (3D3-SM1-orders new: stealth_preview.gd, stealth_paint.gd)",
-    "client/tests/stealth*_tests.gd (3D3-SM1-orders new: stealth_orders_tests.gd, stealth_orders_shots_tests.gd)",
-    "docs/art/3d-quality/audit/3D3-SM1-orders/**"
+    "client/world/stealth_*.gd (3D3-SM1-finish: the alarm ping, the capture burst, the playfield clip, the finish)",
+    "client/tests/stealth*_tests.gd",
+    "docs/art/3d-quality/audit/3D3-SM1-finish/**"
   ],
-  "next_step": "The verifier's review and the merge (SM1-R4 hook lines as exceptions); M96/SM1-R6 gait menu at TEXT=200 is a follow-up for the lead."
+  "next_step": "Send-back M108: point 1 done (d76f487), items 2 and 3 done (0a6b01e), data-spec trim done (a0997c1). Code review of c32f0989..5f7854c1: badges now keep each cause (two causes at once get a badge each), and the badge test checks pop, fade and gone (2a707b1, test failed first). Full checks on 5f7854c1 failed only at a client lint line length, fixed in 2a707b1. Next: re-render the four-shot audit at the head (README's budget table), full checks on the final head, ready_sha and the M108 handoff."
 }
