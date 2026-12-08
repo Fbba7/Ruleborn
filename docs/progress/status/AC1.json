@@ -9,12 +9,12 @@
   "task_state": "working",
   "claimed_at": "2026-12-08T16:15:00Z",
   "lease_until": "2026-12-08T19:15:00Z",
-  "updated_at": "2026-12-08T16:59:18Z",
-  "expected_next_update_by": "2026-12-08T17:44:18Z",
+  "updated_at": "2026-12-08T17:55:00Z",
+  "expected_next_update_by": "2026-12-08T18:40:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "59eb6add6ef7babda190394aef5d248676f5124d",
-    "next_step": "M122 resync: failing tests first (scarf costs no net triangles: hidden chest triangles culled in merge_into_body; flat scarf band; saturated guard sash; wider spread at play), then round17+ renders"
+    "next_step": "full checks on bdb8cb0c, then ready"
   },
   "precheck": null,
   "gate_request": null,
@@ -231,7 +231,7 @@
       "answer": "default (a) (lead, cycle 283): AC1 stops Q3 tuning at round 15 and hands off with the per-figure tables against main; the verifier judges Q3 at review on those numbers (every figure at or under main's in every picture). Applied: round 16 (review fixes) re-rendered, tables in docs/progress/AC1.md and the actors README"
     }
   ],
-  "next_step": "Round 20 rendered (guard sash #A6008E, a step below the carpet's value so the heist's dimming does not land it on the carpet): g1 play 0.083->0.068, world 0.091->0.083, close 0.068->0.063, dusk 0.104->0.079; c2 at play 0.021; budget equal to round 19 (under main). Next: code review, merge main, re-render, full checks before 20:00Z, README rounds 17-20 and the handoff.",
-  "updated": "2026-12-08T16:59:18Z",
-  "last_commit": "8c114991"
+  "next_step": "Round 20 is the candidate (bdb8cb0c: main f376b4d5 merged, README and handoff for rounds 17-20, code review's comment fixes). Full checks running on bdb8cb0c (started 17:52Z). Next: record, owners diff, ready_sha, waiting.",
+  "updated": "2026-12-08T17:55:00Z",
+  "last_commit": "bdb8cb0c"
 }
