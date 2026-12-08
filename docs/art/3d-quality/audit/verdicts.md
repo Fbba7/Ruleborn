@@ -22,6 +22,25 @@ The scoring sheet and the ratings are in [`reference/README.md`](../reference/RE
 
 ## Entries
 
+### 3D3-SM1-finish, 2026-12-08 06:45Z: merged at 4d361793
+
+- **Main picture:** before and after `heist_play` (branch `claude/3d-stealth-markers` at 17a2ec83, in the lead's candidate 7a0e69e6); also heist_world and heist_close. The verifier's renders are in the cycle's scratch space, not committed.
+- **Blind comparison:** heist_play clear; heist_close slight; heist_world none. No picture worse.
+- **Score:** line 9 (density and marks) 1, line 10 (life and effects) 1; whole heist_play picture 9/20, below the bar. Scored without reading the builder's score.
+- **Met:** M108's three blocking points: the alarm step's cause reads at play size; item 2's clip of a ping at its world source with the panel pulsing; item 3's capture still and clip (the burst, the callout, the member still there, a steady camera). Items 1 and 4, D32 and D33 (the simulation's results and the goldens unchanged); Q1 0.5564. `data-spec.md` keeps only the `alarm_steps` row. Budget: the overlay from 7,932 to 10,114 triangles and from 50 to 53 calls; the whole frame from 155,798 to 157,980 triangles and from 140 to 143 calls, under 150; the 3D scene's budget unchanged.
+- **Still missing (not blocking):** "found" steps are placed at the knocked-out guard's tile; the capture burst is small at play size; the guard reshuffle after a capture is noted in the handoff. The owner's review R5 follows.
+- **Checks:** `cargo test` 17/17 with the byte-for-byte replay; `test_audit` 8/8; the lead's full checks on candidate 7a0e69e6 passed.
+
+### 3D1-LL1-light, 2026-12-08 06:45Z: sent back, and paused (D34, OV-R17 (2))
+
+- **Main picture:** before and after `heist_play` (branch `claude/3d-light` at b1db7d14, in the lead's batch 440583f5 with 3D3-SM1-finish); also heist_close, heist_world, heist_dusk and realm_home. The verifier's renders are in the cycle's scratch space, not committed.
+- **Blind comparison:** five pairs, shuffled and rated before the key was opened. heist_play slightly worse than main; heist_close worse (clear); heist_world worse (slight to clear); heist_dusk better (clear); realm_home better (slight). The plan needs clear or large on the main picture, and nothing worse (D24).
+- **Score:** heist_play whole picture 8/20; the lighting lines 10/20; below the bar. Scored without reading the builder's score.
+- **Met:** the D31 budget; the colour test 10 of 10 under xvfb; no test loosened; the `ease_ground` lines are right (`world_view.gd:229`, `:320`; `stage_town.gd:94`).
+- **Still missing (blocking):** (1) a halo at the house walls: `look_shadow_patches.gd` builds its shader in code (`:150`), so `ease_ground` (`world_look.gd:352-361`) skips it, and the full-shade ring (`TOON_FULL_SHADE`, `:565`; `a = max(a, ring)`, `:626`) draws at full alpha; ease the patches' material, or drop the full-alpha ring; the colour test's `_shade_at` (`look_light_colour_tests.gd:293-380`) should ease its ground too; (2) a white bloom on the figures in heist_close; (3) a pale diamond on the pond, probably a piece that takes no ease. LL1-R9 is granted at the merge; LL1-R10 goes to the overseer (fair, but heist_play must be no worse than main).
+- **Paused:** this is the slight-or-worse review OV-R17 (2) names, so the task is parked. It reopens once 3D1-WM1-buildings and 3D1-KT1-props are merged, rebased on that main.
+- **Checks:** the builder's precheck passed at b1db7d14. The lead's full checks on batch 440583f5 were stopped after the send-back; the send-back stands whatever their result.
+
 ### 3D1-LL1-light, 2026-12-08 04:05Z: sent back
 
 - **Main picture:** before and after `heist_play` (branch `claude/3d-light` at 52ea9929, in the lead's batch 33dbd7e8 with 3D3-SM1-finish); also heist_close, heist_world, heist_dusk and realm_home. The verifier's renders are in the cycle's scratch space, not committed.
