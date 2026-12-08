@@ -9,12 +9,12 @@
   "task_state": "working",
   "claimed_at": "2026-12-08T13:13:00Z",
   "lease_until": "2026-12-08T16:13:00Z",
-  "updated_at": "2026-12-08T13:13:00Z",
-  "expected_next_update_by": "2026-12-08T13:58:00Z",
+  "updated_at": "2026-12-08T13:22:00Z",
+  "expected_next_update_by": "2026-12-08T14:07:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "d3fcceab155e96d8868bc569526b6c27421b0aea",
-    "next_step": "Send-back M120 (candidate 4175080c): merging main, re-rendering the before set, then fixing items 1-6 (play-size tone, Q12 foot ratios, visible risers, g0 Q3, realm_home saturation, realm paths)."
+    "next_step": "Send-back M120: before set re-rendered on main 31c08ae5 (audit/ground/before). Writing failing ground test 13 (buildings sit on a darker worn ring), then darker apron earth + contact shade, patch contrast, visible risers; rounds 10+."
   },
   "precheck": {
     "sha": "d3fcceab155e96d8868bc569526b6c27421b0aea",
@@ -64,5 +64,5 @@
   ],
   "answers": [],
   "blocked_by": null,
-  "next_step": "Send-back M120 (candidate 4175080c): merging main, re-rendering the before set, then fixing items 1-6 (play-size tone, Q12 foot ratios, visible risers, g0 Q3, realm_home saturation, realm paths)."
+  "next_step": "Send-back M120: before set re-rendered on main 31c08ae5 (audit/ground/before). Writing failing ground test 13 (buildings sit on a darker worn ring), then darker apron earth + contact shade, patch contrast, visible risers; rounds 10+."
 }
