@@ -374,6 +374,7 @@
     },
     "data_files": {
       "client/scripts/realm_view.gd": "the realm drawn from the simulation state each tick (sim proof view), not chrome",
+      "client/world/stealth_anchors.gd": "each guard's suspicion meter, state icon and heard pointer drawn from guards() each tick (Q7), data that changes with the run",
       "client/world/overlay_route.gd": "a rehearsal route drawn from the simulation report (section 13), data that changes with the run"
     },
     "totals": {
