@@ -814,13 +814,15 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx, ox = x, oy = y, oz = z) {
     // drum's seen side is the one the game's sun leaves in shade, and the
     // game's light shades it again, so its stone keeps most of its value
     // here (a higher floor, less violet) and its blocks still read there.
-    const floor = m === ROOF ? 0.16 : m === STONE ? 0.9 : m === PLINTH ? 0.55 : 0.3;
+    // The skirt's battered face looks down and away from the sun: its floor
+    // is raised too, so it reads as the drum's lit stone, not its shadow (round 34).
+    const floor = m === ROOF ? 0.16 : m === STONE ? 0.9 : m === PLINTH ? 0.72 : 0.3;
     const lit = form ? floor + (1.16 - floor) * t * t * (3 - 2 * t) : 0.72 + 0.4 * t;
     col = [col[0] * lit, col[1] * lit, col[2] * lit];
     // The big forms' shade side turns cool, toward the toon ramp's violet,
     // so lit and shade part clearly at the play camera (scoring line 2).
     if (form) {
-      const away = (1 - smoothstep(0.25, 0.6, t)) * (m === ROOF ? 0.7 : m === STONE ? 0.25 : 0.5);
+      const away = (1 - smoothstep(0.25, 0.6, t)) * (m === ROOF ? 0.7 : m === STONE ? 0.25 : 0.32);
       col = lerp3(col, [col[0] * SHADE[0] * 1.5, col[1] * SHADE[1] * 1.5, col[2] * SHADE[2] * 1.5], away);
     }
     col = lerp3(col, m === ROOF ? PAL[ROOF][0] : [col[0] * 1.15, col[1] * 1.12, col[2] * 1.05], clamp(blot, 0, 1) * 0.35);
@@ -837,7 +839,7 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx, ox = x, oy = y, oz = z) {
     col = lerp3(col, [col[0] * 0.95 + 0.03, col[1] * 0.99 + 0.04, col[2] * 1.05 + 0.07], sky * 0.35);
     // Warm bounce from the sunlit ground on what faces out low down.
     const low = (1 - smoothstep(0.05, 0.42, y)) * clamp(1 - ny, 0, 1);
-    col = lerp3(col, [col[0] * 1.1 + 0.03, col[1] * 1.0 + 0.01, col[2] * 0.86], low * 0.45);
+    col = lerp3(col, [col[0] * 1.1 + 0.03, col[1] * 1.0 + 0.01, col[2] * 0.86], low * (m === PLINTH ? 0.65 : 0.45));
     // The sconces' fire throws a warm pool on the drum and the skirt below
     // it, so the drum's lower half, in the game's shade, still reads lit (M121).
     if (m === STONE || m === PLINTH) {
