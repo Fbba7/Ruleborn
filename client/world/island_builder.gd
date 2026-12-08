@@ -30,7 +30,7 @@ const SPOKES := 100
 ## ground's colour and brush to its own painted texture.
 const GRID_BLEND := 2.5
 ## One terrace's step, in metres.
-const TERRACE := 0.16
+const TERRACE := 0.24
 ## The low shore shelf's width round the rim, in metres.
 const SHORE := 0.7
 
@@ -230,10 +230,10 @@ func meadow() -> ArrayMesh:
 			# The shore shelf round the rim, worn pale with pebbles; the
 			# terraces' risers show their earth.
 			var shore := smoothstep(e - SHORE - 0.45, e - SHORE - 0.05, r)
-			c = c.lerp(hsl(rock, 0.0, -0.08, 0.16).lerp(gc, 0.35), shore * (0.4 + 0.2 * nn))
-			var steep := 1.0 - smoothstep(0.82, 0.97, nrow[j].y)
-			c = c.lerp(soil.lerp(dk, 0.3), steep * 0.2)
-			c = c.lerp(dk, smoothstep(e - 0.7, e, r) * 0.45)
+			c = c.lerp(hsl(rock, 0.0, -0.1, 0.2).lerp(gc, 0.25), shore * (0.6 + 0.2 * nn))
+			var steep := 1.0 - smoothstep(0.8, 0.97, nrow[j].y)
+			c = c.lerp(soil.lerp(dk, 0.2).darkened(0.12), steep * 0.5)
+			c = c.lerp(dk, smoothstep(e - 0.3, e, r) * 0.5)
 			# Next to the grid, the grid ground's own colour (KitGround paints
 			# the grass `grass`), so the meadow runs on under the tiles.
 			var beside := off_grid(x, z)

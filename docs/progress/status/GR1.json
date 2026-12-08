@@ -6,15 +6,15 @@
   "effort": "high",
   "agent_state": "active",
   "task_id": "3D1-GR1-ground",
-  "task_state": "claimed",
+  "task_state": "in_progress",
   "claimed_at": "2026-12-08T16:20:00Z",
   "lease_until": "2026-12-08T19:20:00Z",
-  "updated_at": "2026-12-08T16:20:00Z",
-  "expected_next_update_by": "2026-12-08T17:05:00Z",
+  "updated_at": "2026-12-08T16:19:17Z",
+  "expected_next_update_by": "2026-12-08T17:04:17Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "3792b147e7c811e8323d3563c1354d56a68fc8b5",
-    "next_step": "M123: resume from c3c6132d. (1) coarser, stronger patchwork and worn apron for heist_play; (2) realm_home Q12 under 0.85 with n>=1, test 6 bar to 0.85; (3) banks, terraces, shore that read."
+    "next_step": "M123 round 13 built (a36c436e + terraces): patchwork, apron, contact shade, test 6 at 0.85 with n>=1, taller terraces, darker risers, paler shore. Next: render round13, compare with main, rounds 14-15."
   },
   "precheck": {
     "sha": "3792b147e7c811e8323d3563c1354d56a68fc8b5",
@@ -73,5 +73,5 @@
   ],
   "answers": [],
   "blocked_by": null,
-  "next_step": "M123: resume from c3c6132d. (1) coarser, stronger patchwork and worn apron for heist_play; (2) realm_home Q12 under 0.85 with n>=1, test 6 bar to 0.85; (3) banks, terraces, shore that read."
+  "next_step": "M123 round 13 built (a36c436e + terraces): patchwork, apron, contact shade, test 6 at 0.85 with n>=1, taller terraces, darker risers, paler shore. Next: render round13, compare with main, rounds 14-15."
 }
