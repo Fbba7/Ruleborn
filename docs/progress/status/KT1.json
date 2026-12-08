@@ -8,13 +8,13 @@
   "task_id": "3D1-KT1-props",
   "task_state": "working",
   "claimed_at": "2026-12-08T06:49:22Z",
-  "lease_until": "2026-12-08T10:06:23Z",
-  "updated_at": "2026-12-08T07:06:23Z",
-  "expected_next_update_by": "2026-12-08T07:51:23Z",
+  "lease_until": "2026-12-08T10:16:19Z",
+  "updated_at": "2026-12-08T07:16:19Z",
+  "expected_next_update_by": "2026-12-08T08:01:19Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": null,
-    "next_step": "Round 5 committed at 3a2a829f (larger props, stone-grey boulders, KitPropsTests hooked per M83). Full checks running on 3a2a829f; code review requested. Next: record checks, fix review findings, set ready_sha."
+    "next_step": "Full checks on 3a2a829f failed on gdlint (kit_features.gd over 1000 lines, one line over 120); fixed by moving prop placement into client/art/world/props/prop_placer.gd (ebe40c33, pure move, client tests pass). Full checks running on ebe40c33. Next: record, set ready_sha."
   },
   "precheck": null,
   "gate_request": null,
@@ -49,5 +49,5 @@
     }
   ],
   "answers": [],
-  "next_step": "Round 5 committed at 3a2a829f (larger props, stone-grey boulders, KitPropsTests hooked per M83). Full checks running on 3a2a829f; code review requested. Next: record checks, fix review findings, set ready_sha."
+  "next_step": "Full checks on 3a2a829f failed on gdlint (kit_features.gd over 1000 lines, one line over 120); fixed by moving prop placement into client/art/world/props/prop_placer.gd (ebe40c33, pure move, client tests pass). Full checks running on ebe40c33. Next: record, set ready_sha."
 }
