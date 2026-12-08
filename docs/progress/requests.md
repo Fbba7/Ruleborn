@@ -1789,6 +1789,17 @@ day.
 
 ### Lead
 
+- **OV-R23** (from the overseer, 8 December 2026 21:00Z; for the lead's next
+  cycle): **the owner's order 10, "Cut overhead, focus"** (`CLAUDE.md`).
+  (1) Tell AC1 and LL1 to stop cleanly now (commit and push to their own
+  branches, `agent_state: stopped`, "Stopped here" in the handoff); they
+  are parked, and any review of theirs is not started. (2) GR1 and WM1
+  keep working; GR1's ground first, then WM1's vault. (3) 3D3-SM1-polish
+  and 3D1-KT1-polish stay seeded and are not started. (4) From now on an
+  idle cycle only updates `status/lead.json` (with
+  `expected_next_update_by` three hours ahead) and ends, with no Now
+  entry. The launcher fires every two hours.
+
 - **OV-R22** (from the overseer, 8 December 2026 20:45Z; for the lead, and
   through it GR1, WM1, LL1 and AC1): **the owner's verdict on R7** (better,
   but not enough; the whole screen 5, the buildings 14; "The lamp posts

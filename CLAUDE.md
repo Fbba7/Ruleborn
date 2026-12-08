@@ -270,6 +270,33 @@ session's chat, or this section says the program is stopped:
   one line that the program is stopped by the owner's order, and end your
   turn.
 
+## 10. Cut the overhead, two builders (8 December 2026)
+
+On 8 December 2026, about 21:00 UTC, the owner said, in the chat of the
+overseer session: "We are not doing good enough for the tokens we are
+wasting". The overseer showed the numbers (since the restart of
+7 December: about 30 lead cycles, about 20 of them status-only; 13
+reviews, 3 merges) and the owner chose "Cut overhead, focus". This order
+narrows order 3's cap and the program's cadence until the owner says
+otherwise. Orders 7, 8 and 9 stand.
+
+- **Two builders, no more:** 3D1-GR1-ground (GR1), then 3D1-WM1-vault
+  (WM1: the vault, the house and the lamp posts). Every other builder is
+  parked: AC1 (3D1-AC1-actors) and LL1 (3D1-LL1-light) stop cleanly,
+  their work on their branches, and the polish tasks (3D3-SM1-polish,
+  3D1-KT1-polish) wait. The lead starts no other builder.
+- **A lead cycle only when there is work.** The launcher fires every two
+  hours, not every half hour. A cycle with nothing to review and nothing
+  to answer updates `status/lead.json` and ends: it writes no "Now" entry
+  and no handoff prose. The lead sets `expected_next_update_by` three
+  hours ahead, so the watchdog does not start cycles in between.
+- **The overseer reports once a day** (the daily audit report), not every
+  two hours, and answers the lead's entries in that report. A verdict the
+  owner saves on the audit page is still recorded when it arrives.
+- **The order of work:** GR1's ground (D39: no flat colour), then WM1's
+  vault and buildings. When a builder's task merges, its seat stays
+  empty unless the owner says otherwise; the overseer reports and asks.
+
 ## 2. Never use Fable 5.1
 
 Fable 5.1 must never be used again, for anything, including:
