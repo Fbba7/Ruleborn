@@ -44,6 +44,8 @@
 
 **Kept:** D35's rim, D26's shade floor, D28's ink, D31's budget.
 
+**Checks:** `tools/run_checks.sh` on `f59c1a04`: PASS (all checks passed, finished 2026-12-08T21:05:44Z), recorded in `status/LL1.json` as `precheck`; `ready_sha` is `f59c1a04`. `owners.py diff` on it and on the branch head: only `client/project.godot` (LL1-R9).
+
 ### 3D1-LL1-light, M118: M109's three defects (8 December 2026)
 
 #### After the rebase on main `552905b2f`

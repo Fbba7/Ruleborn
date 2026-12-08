@@ -4,21 +4,27 @@
   "branch": "claude/3d-light",
   "model": "Opus 5.5",
   "effort": "high",
-  "agent_state": "active",
+  "agent_state": "waiting",
   "task_id": "3D1-LL1-light",
-  "task_state": "in_progress",
+  "task_state": "ready",
   "claimed_at": "2026-12-08T10:22:17Z",
   "lease_until": "2026-12-08T23:05:00Z",
-  "updated_at": "2026-12-08T21:05:00Z",
-  "expected_next_update_by": "2026-12-08T21:50:00Z",
+  "updated_at": "2026-12-08T21:10:00Z",
+  "expected_next_update_by": null,
   "long_run": null,
   "progress_marker": {
-    "last_green_sha": "b1db7d14",
-    "next_step": "Merged main d37a8067 (cycle 294) at f59c1a04; before (main d37a8067) and after (f59c1a04) re-rendered with tools/render/audit.py, pictures in docs/art/3d-quality/audit/light/restart/; full checks running on f59c1a04; then ready."
+    "last_green_sha": "f59c1a04",
+    "next_step": "Ready at f59c1a04 (main d37a8067 merged; full checks PASS, finished 2026-12-08T21:05:44Z). Later commits are docs and status only (code tree equals f59c1a04). owners.py diff: only client/project.godot (LL1-R9). Waiting for the verifier."
   },
-  "precheck": null,
+  "precheck": {
+    "sha": "f59c1a0466864d358b49f822c41b88016ca3ae05",
+    "state": "PASS",
+    "exit": 0,
+    "finished_at": "2026-12-08T21:05:44Z",
+    "summary": "All checks passed."
+  },
   "gate_request": null,
-  "ready_sha": null,
+  "ready_sha": "f59c1a0466864d358b49f822c41b88016ca3ae05",
   "stop_at": "2026-12-09T21:00:00Z",
   "acks": [
     {
@@ -367,5 +373,5 @@
   ],
   "answers": [],
   "notes": "3D1-LL1-light reopened by D35/M118 on M109's three defects only. Fresh session, Opus 5.5 at effort high. Superpowers skills read from docs/process/superpowers/.",
-  "next_step": "Merged main d37a8067 (cycle 294) at f59c1a04; before (main d37a8067) and after (f59c1a04) re-rendered with tools/render/audit.py, pictures in docs/art/3d-quality/audit/light/restart/; full checks running on f59c1a04; then ready."
+  "next_step": "Ready at f59c1a04 (main d37a8067 merged; full checks PASS, finished 2026-12-08T21:05:44Z). Later commits are docs and status only (code tree equals f59c1a04). owners.py diff: only client/project.godot (LL1-R9). Waiting for the verifier."
 }
