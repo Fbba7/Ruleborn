@@ -8,18 +8,18 @@
   "task_id": "3D1-LL1-light",
   "task_state": "in_progress",
   "claimed_at": "2026-12-08T10:22:17Z",
-  "lease_until": "2026-12-08T20:39:53Z",
-  "updated_at": "2026-12-08T19:39:53Z",
-  "expected_next_update_by": "2026-12-08T20:19:53Z",
+  "lease_until": "2026-12-08T23:05:00Z",
+  "updated_at": "2026-12-08T20:05:00Z",
+  "expected_next_update_by": "2026-12-08T20:50:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "b1db7d14",
-    "next_step": "M118's three defects and a fourth (world_model's sun) fixed, each with a test that failed first. My code review's two blocking points fixed too (the vault eased at build, shader colours read from the shader's code), with tests. Colour test exit 0, LookLightShadowsTests 0 failed. Next: wait for 3D1-WM1-buildings to merge, merge main, re-render, full checks, hand off."
+    "next_step": "Rebased on main 552905b2f (3D1-WM1-buildings merged at fb8e52d6): claude/3d-light is 9dbc27061, with the follow-up that eases WM1's models through their shared include and batch shader (test first: 3 checks failed without it, 0 with it) and the colour test's halo line wrapped to 120 columns. Full checks running on 2e33c1102, whose client, sim, server and tools trees are identical to 9dbc27061's (only main's docs differ). Renders of the branch and main for the blind pick are running; then the pictures and score, then record and ready. LL1-R12 stays out (LL1-R13): no look tuning this round."
   },
   "precheck": null,
   "gate_request": null,
   "ready_sha": null,
-  "stop_at": "2026-12-08T21:00:00Z",
+  "stop_at": "2026-12-09T21:00:00Z",
   "acks": [
     {
       "id": "LL1-R1",
@@ -348,5 +348,5 @@
   ],
   "answers": [],
   "notes": "3D1-LL1-light reopened by D35/M118 on M109's three defects only. Fresh session, Opus 5.5 at effort high. Superpowers skills read from docs/process/superpowers/.",
-  "next_step": "M118's three defects and a fourth (world_model's sun) fixed, each with a test that failed first; my code review's two blocking points fixed too. WM1 is ready at 0daf6869: a trial merge of it showed its code moves the models' tints into world_model.gdshaderinc and adds a batch shader, so my ease read white and missed the batch (5 tests failed on the trial merge). A follow-up (shader_colour follows #include; the batch is a model) passes all 63 shadow/card tests and the colour test on the trial merge; it lands once 3D1-WM1-buildings merges on main. The follow-up and R12 (left out, LL1-R13) are saved as patches in docs/art/3d-quality/audit/light/patches/. Next: merge main, apply the follow-up, re-render, full checks, hand off."
+  "next_step": "Rebased on main 552905b2f (3D1-WM1-buildings merged at fb8e52d6): claude/3d-light is 9dbc27061, with the follow-up that eases WM1's models through their shared include and batch shader (test first: 3 checks failed without it, 0 with it) and the colour test's halo line wrapped to 120 columns. Full checks running on 2e33c1102, whose client, sim, server and tools trees are identical to 9dbc27061's (only main's docs differ). Renders of the branch and main for the blind pick are running; then the pictures and score, then record and ready. LL1-R12 stays out (LL1-R13): no look tuning this round."
 }
