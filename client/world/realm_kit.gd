@@ -213,8 +213,8 @@ func build() -> void:
 	# The props round the island's edge first (the border must never read
 	# bare), then the groups beside the buildings, within the budget.
 	if island != null:
-		kf.place_edge(island)
-	kf.place_groups(footprints, blocked)
+		kf.props.place_edge(island)
+	kf.props.place_groups(footprints, blocked)
 	# The props take a mesh of their own; the tufts join the props' layer
 	# (the same toon look), so the realm still draws in seven (21.3).
 	if not props.is_empty() and scatter.triangles > 0:
