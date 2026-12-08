@@ -297,8 +297,7 @@ func world_at(at: Vector2) -> Vector3:
 	return Vector3(at.x - _size.x / 2.0, h, at.y - _size.y / 2.0)
 
 
-## The island, the realm's ground and features: built once a realm, merged
-## into a few meshes (§21.3: "under 150 draw calls").
+## The island, the realm's ground and features: built once a realm, merged into a few meshes (§21.3).
 func _build_statics() -> void:
 	for c in statics.get_children():
 		c.queue_free()
