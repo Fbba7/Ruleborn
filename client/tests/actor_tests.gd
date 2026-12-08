@@ -24,6 +24,7 @@ func run() -> void:
 	_spread_helper()
 	await _spread_in_scene()
 	_sneak_clip()
+	_guard_edge()
 
 
 # A model under a world-view actor's "Rig", the way world_view.gd's `_actor` holds it.
@@ -219,3 +220,30 @@ func _sneak_clip() -> void:
 	check.call("actors: a crouching actor plays the sneak, and a model without one walks rather than stands",
 		FxMotion.model_clip(false, true, "Crouch", false, false) == "sneak" and walks,
 		"crouch %s, bare plays %s" % [FxMotion.model_clip(false, true, "Crouch", false, false), walks])
+
+
+# D29: a figure's edge is a dark, tinted rim. The guard is the glass kind, whose
+# glass parts are drawn by their own material: each surface carries the ink
+# outline in its passes, not the paint alone, so a guard's crystal edge does not
+# fade into the ground. The lantern's halo is light on the ground round the
+# figure, a blob like its shadow, not part of its body.
+func _guard_edge() -> void:
+	var host := Node3D.new()
+	tree.root.add_child(host)
+	var guard := _actor(host, &"glassgolem", Vector3(0, 0, 0), true)
+	var mi := guard._mesh as MeshInstance3D
+	var glass := 0
+	for i in mi.mesh.get_surface_count():
+		var m: Material = mi.get_surface_override_material(i)
+		if m == guard._glass:
+			glass += 1
+		var inked := false
+		while m != null:
+			if m == guard._outline:
+				inked = true
+			m = m.next_pass
+		check.call("actors: guard surface %d carries the ink outline, so its glass edge is a dark rim (D29)" % i, inked)
+	check.call("actors: the guard has glass surfaces (the glass kind)", glass > 0)
+	var halos := guard.find_children("*Blob*", "MeshInstance3D", true, false)
+	check.call("actors: the lantern's halo is named as a blob, light on the ground, not body (found %d)" % halos.size(), halos.size() == 1)
+	host.queue_free()

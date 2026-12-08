@@ -278,6 +278,15 @@ func set_guard(on: bool) -> void:
 	# And its ink is a dark crimson: as dark a line, but the whole silhouette
 	# says "guard" at 40 px, on every kind, from any side.
 	_ink()
+	_ink_glass()
+
+
+## A guard's glass (the glass kind's whole crystal body) takes the ink too, so
+## its edge is a dark rim and does not fade into the ground (D29). Only a
+## guard's: each inked glass part is one more pass to draw.
+func _ink_glass() -> void:
+	if _glass != null:
+		_glass.next_pass = _outline if guard else null
 
 
 ## By night (§21.2: "lanterns and glows carry the realm") a stronger, warmer
@@ -496,6 +505,7 @@ func _chain_passes() -> void:
 		_outline = o
 	else:
 		last.next_pass = null
+	_ink_glass()
 
 
 # A uniform on the body's material and every fur shell after it.

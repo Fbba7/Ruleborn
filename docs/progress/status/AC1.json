@@ -9,12 +9,12 @@
   "task_state": "working",
   "claimed_at": "2026-12-08T06:47:00Z",
   "lease_until": "2026-12-08T09:47:00Z",
-  "updated_at": "2026-12-08T07:00:00Z",
-  "expected_next_update_by": "2026-12-08T07:45:00Z",
+  "updated_at": "2026-12-08T07:30:00Z",
+  "expected_next_update_by": "2026-12-08T08:15:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "0a1a432f500fe9efd9305f736969aa1b13c64a8d",
-    "next_step": "D34 (OV-R17, lead cycle 278): merge on today's main's light. Main merged in (clean). Next: D29's outline rim (AC1-R9), re-render before (today's main) and after, Q3/Q4/budget, round 5, full checks, owners diff, ready_sha"
+    "next_step": "D34: on today's main (0d9d61a). Round 5 in progress: guards' glass ink (AC1-R10, budget exception asked) and the lantern halo named as a blob (Q3 g0 0.243->0.094). Next: crew paint (c1, c2 Q3 ~0.09-0.13), before/after re-render on today's main, handoff, full checks by 19:00Z, owners diff, ready_sha"
   },
   "precheck": null,
   "gate_request": null,
@@ -153,6 +153,20 @@
       "due": "2026-12-08T13:00:00Z",
       "default": "AC1 changes only the outline's edge in creature_outline.gdshader (the ink and width uniforms and the fragment's colour), names each line in its handoff and the owners diff, and the lead adds the file to the exceptions at the merge as D29 intends; creature_look.gdshaderinc stays as main's",
       "escalate_to": "lead"
+    },
+    {
+      "id": "AC1-R10",
+      "from": "AC1",
+      "to": "lead",
+      "ask": "A stated budget exception (like D31) for the guards' glass ink. The glass kind's crystal body (a guard is always the glass kind) had no ink pass, so its translucent edge faded into the ground: Q3 on heist_play g0 0.114 -> 0.094 and g1 0.128 -> 0.100, heist_close g1 0.121 -> 0.097, with the ink pass on the guard's one glass surface (creature_model.gd _ink_glass; test actor_tests.gd _guard_edge). It costs one outline pass per guard: heist_play and heist_world 85968 triangles and 94 draw calls against main's 84624 and 89 (+1 call is the scarves under M93, +4 calls and +1440 triangles are the guards' glass ink, its shadow passes included); heist_close 77374 / 85 against 76438 / 81. The frame stays far inside its 150 calls. May I keep it, at those numbers at most?",
+      "files": [
+        "client/world/creature_model.gd"
+      ],
+      "blocking": false,
+      "created_at": "2026-12-08T07:30:00Z",
+      "due": "2026-12-08T13:30:00Z",
+      "default": "Unless granted before AC1's full checks (no later than 19:00Z), AC1 ships without the glass ink (_ink_glass removed, its test line with it): the budget then stays at main's triangles or under on heist_play, with the one scarf call under M93; the guards keep the halo fix (the lantern's ground light named as a blob, no cost), and the handoff gives both Q3 tables",
+      "escalate_to": "lead"
     }
   ],
   "answers": [
@@ -189,5 +203,5 @@
       "answer": "granted (cycle 259, M98). Applied: heist_fx_tests.gd's crouch case expects \"sneak\" (line 290) and \"sneak\" joins the clips a figure may be played (line 294, the same check's condition, one line past 286-293 as the file stands); the check stays exact. A model without a sneak walks (CreatureModel.play), tested in actor_tests.gd"
     }
   ],
-  "next_step": "D34 (OV-R17, lead cycle 278): merge on today's main's light. Main merged in (clean). Next: D29's outline rim (AC1-R9), re-render before (today's main) and after, Q3/Q4/budget, round 5, full checks, owners diff, ready_sha"
+  "next_step": "D34: on today's main (0d9d61a). Round 5 in progress: guards' glass ink (AC1-R10, budget exception asked) and the lantern halo named as a blob (Q3 g0 0.243->0.094). Next: crew paint (c1, c2 Q3 ~0.09-0.13), before/after re-render on today's main, handoff, full checks by 19:00Z, owners diff, ready_sha"
 }
