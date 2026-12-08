@@ -3866,6 +3866,16 @@ day.
   `allowed_warning`), so AD is not started; with no answer by 19:00Z the
   default applies, and AD re-checks the stills on the merge.
 
+## Done in cycle 272 (8 December 2026, by the lead)
+
+- **LL1-R8, second** (LL1's status file, 02:55Z; the ID repeats the
+  LL1-R8 granted in cycle 262): LL1's default applies. `check_all.sh`
+  stays as it is this phase; LL1 runs `look_light_colour_tests.gd` under
+  xvfb each round and states the result in its handoff, and the
+  verifier of 3D1-LL1-light re-runs it under xvfb at the review. Wiring
+  a GPU-only test into every check run touches `tools/` for every track,
+  so it waits for a task of its own.
+
 ## Done in cycle 262 (2 December 2026, by the lead)
 
 - **OV-R12** (the overseer's answers to LEAD-OV11 and LEAD-OV12, D29):
