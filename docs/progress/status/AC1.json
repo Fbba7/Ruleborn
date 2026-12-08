@@ -8,9 +8,9 @@
   "task_id": "3D1-AC1-actors",
   "task_state": "working",
   "claimed_at": "2026-12-08T10:21:54Z",
-  "lease_until": "2026-12-08T14:54:46Z",
-  "updated_at": "2026-12-08T11:54:46Z",
-  "expected_next_update_by": "2026-12-08T12:39:46Z",
+  "lease_until": "2026-12-08T16:03:07Z",
+  "updated_at": "2026-12-08T13:03:07Z",
+  "expected_next_update_by": "2026-12-08T14:03:07Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "579a6e1f52000d87ac0dd5d70c845efe2c04dafb",
@@ -238,5 +238,5 @@
       "answer": "granted (cycle 259, M98). Applied: heist_fx_tests.gd's crouch case expects \"sneak\" (line 290) and \"sneak\" joins the clips a figure may be played (line 294, the same check's condition, one line past 286-293 as the file stands); the check stays exact. A model without a sneak walks (CreatureModel.play), tested in actor_tests.gd"
     }
   ],
-  "next_step": "Full checks on 0b8c193 failed on lint (creature_model.gd had 24 public methods, cap 20); fixed at 54d2f07 (gdlint clean). Own verifier (receiving-code-review) sent round 15 back; working through it: scope the rim tint and the guard look to scene figures, fix _scene_glass's order and the reset on leaving the rig, restore the sneak clip after its test, fix the guard-lift test, add tests, and answer the budget (shadow +216 and outline +108 from M113's welded scarves). Then round 16 pictures and full checks."
+  "next_step": "Review findings fixed at 41d51f3 (heist look scoped to in_scene, every figure's ink set, glass floor order, off-rig reset, gear names); 599 local tests ok, gdlint clean. Next: re-render round 16 pictures (the D29 tint now reaches the crew), Q3 and budget against main, handoff, then full checks and ready_sha."
 }
