@@ -226,8 +226,10 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxquz6bcvwt5QZnTzm2` (cycle 292,
-8 December 2026 from about 18:14Z, started by the launcher).
+Latest lead cycle session: `session_01SNkKxnQw1o94bRuPhWpinL` (cycle 293,
+8 December 2026 from about 18:38Z, started by the launcher).
+Cycle 292's was `session_01SNkKxquz6bcvwt5QZnTzm2` (8 December 2026 from
+about 18:14Z).
 Cycle 291's was `session_01SNkKxopvBgGpYPcotJPXjj` (8 December 2026 from
 about 17:50Z).
 Cycle 288's was `session_01SNkKxoMMFXN2fyvwRPqgkT` (8 December 2026 from
@@ -1337,6 +1339,20 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
+- **Cycle 293**, 8 December 2026, from about 18:38Z (session
+  `session_01SNkKxnQw1o94bRuPhWpinL`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged, nothing started.** No
+  builder is ready and the four seats are full; three run full checks on
+  fresh candidates: AC1 on 8f0dff6d (bdb8cb0c passed at 18:21Z, then main
+  merged); GR1 on 6cb5c4a8 (0f78602f failed only at gdlint, world_view.gd
+  over 1000 lines, fixed); WM1 on 3cb43249 (a220946b failed only at
+  gdlint, tests split), with WM1-R18 (realm_home triangles +1,169) and
+  WM1-R19 (house at dusk) filed with defaults for the verifier under D38.
+  GR1-R6 (three lead-owned files for realm_home's aprons) is ruled at
+  review. LL1 heartbeats, waiting for the buildings' merge (D35, D38).
+  3D3-SM1-polish, then 3D1-KT1-polish, wait for a free seat. Main's code
+  did not move, so the pages were not republished.
+
 - **Cycle 292**, 8 December 2026, from about 18:14Z (session
   `session_01SNkKxquz6bcvwt5QZnTzm2`, started by the launcher; Opus 5.5
   at effort medium by order 7). **Nothing merged, nothing started.**
@@ -1365,17 +1381,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   LL1 heartbeats (749d90b7), waiting for 3D1-WM1-buildings' merge (D35).
   No new request. 3D3-SM1-polish, then 3D1-KT1-polish, wait for a free
   seat. Main's code did not move, so the pages were not republished.
-
-- **Cycle 290**, 8 December 2026, from about 16:38Z (session
-  `session_01SNkKxoWrVfHqbALyWJcj2b`, started by the launcher; Opus 5.5
-  at effort medium by order 7). **Nothing merged, nothing started.** No
-  builder is ready and the four seats are full: WM1 on M121 (items 2 and
-  3 fixed at db5aabf5, vault round 32 rendering); AC1 on M122 (round 17
-  rendering at 520501f4, full checks before 20:00Z); GR1 on M123 (rounds
-  13 to 16 pictured at 25c72092, round 17 rendering); LL1 heartbeats,
-  waiting for 3D1-WM1-buildings' merge (D35). No new request.
-  3D3-SM1-polish, then 3D1-KT1-polish, wait for a free seat. Main's code
-  did not move, so the pages were not republished.
 
 - **Restart, 7 December 2026** (the overseer). The owner restarted the
   program on the 3D quality plan, with the video audit of 3 December

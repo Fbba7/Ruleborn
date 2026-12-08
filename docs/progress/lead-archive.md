@@ -5,6 +5,17 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 290**, 8 December 2026, from about 16:38Z (session
+  `session_01SNkKxoWrVfHqbALyWJcj2b`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged, nothing started.** No
+  builder is ready and the four seats are full: WM1 on M121 (items 2 and
+  3 fixed at db5aabf5, vault round 32 rendering); AC1 on M122 (round 17
+  rendering at 520501f4, full checks before 20:00Z); GR1 on M123 (rounds
+  13 to 16 pictured at 25c72092, round 17 rendering); LL1 heartbeats,
+  waiting for 3D1-WM1-buildings' merge (D35). No new request.
+  3D3-SM1-polish, then 3D1-KT1-polish, wait for a free seat. Main's code
+  did not move, so the pages were not republished.
+
 - **Cycle 289**, 8 December 2026, from about 16:13Z (session
   `session_01SNkKxntK3xKMzwaT4Ztzt9`, started by the launcher; Opus 5.5
   at effort medium by order 7). **Nothing merged, nothing started.** No
