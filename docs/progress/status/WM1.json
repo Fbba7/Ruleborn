@@ -9,8 +9,8 @@
   "task_state": "working",
   "claimed_at": "2026-12-08T16:20:00Z",
   "lease_until": "2026-12-08T21:00:00Z",
-  "updated_at": "2026-12-08T18:02Z",
-  "expected_next_update_by": "2026-12-08T18:47Z",
+  "updated_at": "2026-12-08T18:10Z",
+  "expected_next_update_by": "2026-12-08T18:55Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "0daf68695605b1a4614c3d996dfa8d8d4fa6b2b3",
@@ -169,10 +169,24 @@
       "ask": "extend WM1-R14's world_view.gd exception in _build_statics: (a) the WM1-R5 stand line passes BuildingKit.MID instead of kit_detail, so the heist's sculpted buildings join its pieces' one batch (M119's triangles and draw calls; test _heist_buildings); (b) two lines: the rings' material keeps its show-through pass only when kit_detail is FULL (the heist) and drops it otherwise (the home screens), taking it back on a FULL rebuild (code review), since no crew stands behind a home building and the pass costs one draw call at realm_home and builder (test _rings_show_through). Two comments were folded to keep the file at 1,000 lines",
       "default": "granted at merge, as WM1-R14 was",
       "due": "2026-12-09T12:00:00Z"
+    },
+    {
+      "id": "WM1-R16",
+      "to": "lead",
+      "ask": "M121 item 4 (Q5 decoration_on_walkable). The branch reads heist_play 0.0658 (18,730 decoration pixels on open or cover tiles out of 265,817 walkable), heist_world 0.0564, heist_close 0.0783, heist_dusk 0.0564, realm_home 0.0325; main reads heist_play 0.051. The pixels on walkable tiles are mostly the island's grass tufts and bushes, the stairs, and the sculpted house's lamp and its warm pool by the door: the sculpted models carry their dressing (lamp, pool, flag) as part of the building, and mask_pass classes the scatter by ancestry. Main's audit could not be rendered in this container to compare class by class (its temporary mask_screen scripts fail to parse). Re-baseline Q5 to these figures for 3D1-WM1-buildings",
+      "default": "Q5's baseline moves to the branch's figures above at merge; if the verifier wants main's class, the lead sends back with the class it means and WM1 restores it",
+      "answer": null
+    },
+    {
+      "id": "WM1-R17",
+      "to": "lead",
+      "ask": "M121 item 2, realm_home only (the four heist pictures are now better than main: play 0.882, world 0.885, close 0.933, dusk 0.900 against 0.911, 0.906, 0.989, 0.942). realm_home has 0 of 4 buildings under 0.85 against main's 1: the star well reads 0.864 (band 16 rows under its box, (396,680,520,856)), the others 1.024, 1.002, 1.114. What darkens a model's foot in that render is LL1's look_shadow_patches (_model: a disc of the model's box width times MODEL_UNDER 1.05), which WM1 may not edit; the model's own Ground piece is blend_mul, and the patches' own note says multiplied blending draws nothing under the Compatibility renderer: measured, the star well's ground radius 1.0 -> 1.2 leaves every figure unchanged. Moving the lamp onto the well's pad (33a4ebf02, tested) also leaves it at 0.864. Accept realm_home's Q12 at the branch's figures, or route a MODEL_UNDER change to LL1",
+      "default": "accepted at the branch's figures (no building's foot lighter than 0.87 in the heist pictures; the well at 0.864 is 0.014 over the line); a follow-up to LL1 for the patches' disc if the verifier wants the well shadowed",
+      "answer": null
     }
   ],
   "answers": [],
   "notes": "Lead cycle 248 (OV-R8, D25): work now on the branch; merge only after 3D1-LL1-shadows and 3D1-LL1-light are on main; final pictures and the route's four conditions checked on that main. Hero piece requests WM1-R1 to WM1-R4 were resolved at its merge (cec2fbe6). Send-back M119 (cycle 281): draw calls and triangles back to no worse than main in the heist pictures (16af2dbe), the mask misclass fixed (fe142bc3), D29 at 1.516; the code review's four findings fixed with failing tests first (9f4f7e82); gdlint order fix (0daf6869). The vault's blind 20/20 is not reached and is stated as a known gap.",
   "merged_sha": null,
-  "next_step": "M121 item 1 met (vault round 34, 0dc3b982c). Item 2 (Q12): heist pictures fixed (r34 play 0.882, world 0.885, close 0.933, dusk 0.900 against main's 0.911, 0.906, 0.989, 0.942); realm_home open (0 shadowed against main's 1; the well's band 0.863 lies below the kit lamp post's foot): fixing or filing a request. Item 3 done. Item 4 (Q5 heist_play 0.066 against 0.051): locating what moved into the decoration class, else request WM1-R16. Then suites, review, full checks before 20:00Z."
+  "next_step": "M121 item 1 met (vault round 34, 0dc3b982c). Item 2 (Q12): heist fixed, all four better than main; realm_home filed as WM1-R17 (the well at 0.864; its foot's shade is LL1's patches). Item 3 done (mask_pass, 33a4ebf02 keeps main's layout). Item 4 (Q5) filed as WM1-R16 with figures and a default. Now: the world_model, world and look_light_shadows suites, code review, then full checks before 20:00Z, then ready."
 }
