@@ -9,8 +9,8 @@
   "task_state": "working",
   "claimed_at": "2026-12-08T16:15:00Z",
   "lease_until": "2026-12-08T19:15:00Z",
-  "updated_at": "2026-12-08T16:45:00Z",
-  "expected_next_update_by": "2026-12-08T17:30:00Z",
+  "updated_at": "2026-12-08T16:52:05Z",
+  "expected_next_update_by": "2026-12-08T17:37:05Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "59eb6add6ef7babda190394aef5d248676f5124d",
@@ -231,7 +231,7 @@
       "answer": "default (a) (lead, cycle 283): AC1 stops Q3 tuning at round 15 and hands off with the per-figure tables against main; the verifier judges Q3 at review on those numbers (every figure at or under main's in every picture). Applied: round 16 (review fixes) re-rendered, tables in docs/progress/AC1.md and the actors README"
     }
   ],
-  "next_step": "Round 18 rendering (halo as a disc, far floor 0.82, ember glass 0.95; round 17 found most guard losses are the halo quad's clear corners counted in the mask). Then round 19 if Q3 still fails, then review, merge main, full checks before 20:00Z.",
+  "next_step": "Round 19 rendered (halo disc cut where the glow lifts the ground, solid emberling glass, light kinds a step brighter): c1 at play 0.054 to 0.041, guards unchanged near 0.10. Diagnosis: about half of each guard's lost pixels are the anti-aliased pixels of its inner ink lines and part borders (bright body to dark ink crosses the ground's gray). Round 20 on the flat losses (flame tips, halo rim, shaded mid tones), then merge main, re-render, full checks before 20:00Z, and document what remains.",
   "updated": "2026-12-08T16:32:51Z",
   "last_commit": "8c114991"
 }

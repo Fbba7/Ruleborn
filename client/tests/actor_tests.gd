@@ -169,10 +169,12 @@ func _scene_look() -> void:
 	# kind is drawn darker still, and a guard's sash is a deep red under a gold
 	# trim, not a red of the grass's value nor of the vault's red carpet (round 5).
 	# Round 18: the shade is held higher still (0.8), so a light kind's shaded
-	# side clears the carpet's and the grass's value; the Emberling's glass is
-	# near solid, so its flames do not let the ground through (Q3).
+	# side clears the carpet's and the grass's value. Round 19: the Emberling's
+	# glass is solid, so its flames' rim does not let the ground through, and a
+	# light kind is a step brighter, its paint's mid tones above the ground (Q3).
 	var held := float(m.get_shader_parameter("far_floor")) >= 0.8 and ember_exp <= 0.5 \
-		and float(CreatureModel.SCENE_GLASS[&"emberling"]) >= 0.9
+		and float(CreatureModel.SCENE_GLASS[&"emberling"]) >= 0.99 \
+		and float(m.get_shader_parameter("exposure")) >= 1.1
 	# M122: the sash stays a saturated accent (a near-black one lost the guard's
 	# mark); it moves off the carpet's red-orange (hue about 20 degrees) by hue,
 	# not by saturation.
@@ -254,7 +256,9 @@ func _scene_scope() -> void:
 # Round 18 (M122's Q3): a guard's lantern halo is a disc no wider than its
 # light. A square quad's clear corners and faint rim showed the ground and
 # counted as the guard (the mask draws a figure's every surface), about half of
-# the guard's lost pixels; the glow's look inside the disc is kept.
+# the guard's lost pixels; the glow's look inside the disc is kept. Round 19:
+# the disc ends where the glow still lifts the ground clear of the figure's
+# gray band, so its rim no longer reads as lost (about two lantern radii).
 func _halo() -> void:
 	var host := Node3D.new()
 	tree.root.add_child(host)
@@ -276,9 +280,9 @@ func _halo() -> void:
 			reach = maxf(reach, Vector2(verts[k].x, verts[k].y).length())
 	var lr := 0.085 * guard.height() / CreatureGear._scale(guard)
 	check.call("actors: a guard's lantern halo is a disc no wider than its light, not a square with clear corners "
-		+ "(the mask's Q3)", halo != null and corners <= 0.9 and edge >= 0.8 and reach <= lr * 3.5,
+		+ "(the mask's Q3)", halo != null and corners <= 0.84 and edge >= 0.8 and reach <= lr * 2.2,
 		"halo %s, outer uv radius %.2f, inner rim %.2f, reach %.3f against %.3f" % [halo != null, corners, edge,
-			reach, lr * 3.5])
+			reach, lr * 2.2])
 	host.queue_free()
 	await tree.process_frame
 

@@ -17,9 +17,10 @@ const SASH_TRIM := Color("#F2C25C")
 const BRASS := Color("#C8963E")
 const LANTERN_GLOW := Color("#FFD68A")
 ## The lantern halo's width, in lantern radii, and its disc's cut and segments
-## (_halo_disc). Round 17's square quad was 9 radii wide.
-const HALO_SPAN := 7.0
-const HALO_CUT := 0.88
+## (_halo_disc). Round 17's square quad was 9 radii wide, round 18's disc 7 cut
+## at 0.88; round 19 ends it where the glow still lifts the ground (Q3).
+const HALO_SPAN := 5.0
+const HALO_CUT := 0.82
 const HALO_SEGMENTS := 20
 const MOON := Color("#DCE6FF")
 ## The notes' colours (8.1's wheel, as law_fx_links.gd draws them).
@@ -344,10 +345,10 @@ static func _rod(st: SurfaceTool, a: Vector3, b: Vector3, r: float, col: Color) 
 
 
 ## The lantern halo's disc: a fan whose UVs run as a quad's of side `span`
-## would, cut at HALO_CUT of its radius, where the blob shader's fall-off has
-## all but faded (alpha under 0.05). A square quad's clear corners and faint
-## rim counted as the guard in the mask and showed the ground there (M122's
-## Q3); the glow inside is the same.
+## would, cut at HALO_CUT of its radius, where the blob shader's glow still
+## lifts the ground clear of the figure's gray band. A square quad's clear
+## corners and faint rim counted as the guard in the mask and showed the ground
+## there (M122's Q3); the glow inside is the same.
 static func _halo_disc(span: float) -> ArrayMesh:
 	var verts := PackedVector3Array([Vector3.ZERO])
 	var uvs := PackedVector2Array([Vector2(0.5, 0.5)])
