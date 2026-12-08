@@ -44,11 +44,14 @@
   |---|---:|---:|---|
   | heist_play | 58,715 / 59,158 | 89 / 91 | 155,634 triangles, 142 calls / 163,174, 144 |
   | heist_close | 53,603 / 54,046 | 80 / 82 | |
-  WORLD_ROWS
+  | heist_world | 58,405 / 58,848 | 88 / 90 | 148,180 triangles, 97 calls / 155,720, 99 |
+  | heist_dusk | 58,501 / 58,896 | 88 / 90 | 148,276 triangles, 97 calls / 155,768, 99 |
+  | builder | 33,850 / 31,710 | 89 / 90 | 64,228 triangles, 166 calls / 62,169, 167 |
   | realm_home | 23,876 / 22,716 | 94 / 95 | 39,654 triangles, 165 calls / 37,817, 166 |
 
   - heist_play is 1,285 under the shared 60,000; its outline passes are 25,275 triangles (main 27,414).
-  - realm_home's draw calls are one fewer than main's. Its triangles are above main's: mesh +1,160; with the outline passes 25,630 against 25,409 (+221); the frame +1,837. M119 item 2 named only the heist's 60,000 for triangles; realm_home has no such cap, and I state the figures for the lead to judge.
+  - Measured at the final code (audit of 0daf6869's tree; 9f4f7e82's review fixes change none of these figures).
+  - realm_home's and builder's draw calls are one fewer than main's. Its triangles are above main's: mesh +1,160; with the outline passes 25,630 against 25,409 (+221); the frame +1,837. builder's mesh is +2,140 (with the outline passes 39,748 against 38,129). M119 item 2 named only the heist's 60,000 for triangles; the home screens have no such cap, and I state the figures for the lead to judge.
 - **Code review (requesting-code-review).** A reviewer read the send-back's diff against M119 and the plan. Fixed in 9f4f7e82, each with a test that failed first:
   - The batch held only the first 32 models it found, shown or not, so a hidden model could take a place and a 33rd shown model drew nothing. Now every model is watched, the first 32 shown ones are held and the rest draw on their own (`_batch_cap`).
   - `FxGround.pieces` asked for a rebatch every frame; now only when the pieces' key, the vault's place or its open state changes (`_sync_rebatch`).
