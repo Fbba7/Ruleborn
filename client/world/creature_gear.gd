@@ -158,6 +158,10 @@ static func guard_kit(c: CreatureModel) -> Node3D:
 	# by the staff in its silhouette, in black as in colour.
 	_crook_lantern(c, st)
 	var gear := _instance(st, "guard_gear")
+	# No small-size lift on the gear: the far value step would raise the dark
+	# sash and staff to the carpet's mid-tone (Q3), and the lantern and gold
+	# trim are light enough without it.
+	(gear.material_override as ShaderMaterial).set_shader_parameter("far_value", 0.0)
 	chest.add_child(gear)
 	var lr := 0.085 * c.height() / s
 	# A soft halo, so the lantern reads at the heist's scale (a guard is found by its light).
