@@ -1,6 +1,6 @@
 # AC1 actors track: progress
 
-- Status: Green. 3D1-AC1-actors merges on today's main's light (D34); main 698f0edb is merged in, the pictures are rendered on it, and the full checks run on the branch's head.
+- Status: Green. Ready at `579a6e1f` (D34): main 698f0edb merged in, pictures rendered on it, full checks PASS (07:57Z), owners diff clean. Waiting for the verifier.
 - Progress: 0 of 1 task merged.
 - Done:
   - each crew member wears a scarf that spreads into a collar, in its role's colour with an ink rim;
@@ -9,7 +9,7 @@
   - figures sharing a tile are drawn apart;
   - each of the slice's cast has a sneak clip, played for the crouch gait;
   - Q3 is lower than main's on every figure, in every picture.
-- Next: the full checks and the owners diff, then `ready_sha` for the lead's verifier.
+- Next: the lead's verifier (blind comparison on heist_play); AC1 answers a send-back if one comes.
 - Blocked by: nothing. AC1-R7 (LEAD-OV11, Q3 under 5%) is with the overseer, and the default applies.
 - Owner decision needed: none.
 
