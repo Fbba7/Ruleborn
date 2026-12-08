@@ -2,8 +2,8 @@
   "_comment": "The live backlog (docs/guides/agent-protocol.md, 'The task format'); the lead writes it on main. Since 25 November 2026 the product tasks are the 3D quality wave (docs/art/3d-quality/plan.md, section 6 'Phases' and section 7 'Tracks'), started by the owner (CLAUDE.md order 1). Models and efforts follow CLAUDE.md order 7: each task names its model and effort; every task is reviewed by a verifier on Opus 5.5 at effort high before it merges. Tasks of the UI wave are kept below as history. Owner tasks (assigned_to 'owner') are never claimed by an agent.",
   "wave": "3D quality wave",
   "phase": 1,
-  "updated_at": "2026-12-08T00:30:00Z",
-  "updated_by": "lead (cycle 268)",
+  "updated_at": "2026-12-08T04:05:00Z",
+  "updated_by": "lead (cycle 273)",
   "stop_at": "2026-12-08T21:00:00Z",
   "lease_hours": 3,
   "status_every_minutes": 45,
@@ -633,14 +633,14 @@
         "LL1-R8 (cycle 262): client/world/look_light_card.gdshader(.uid) and look_light_cards.gd.uid are the light cards' own shader and Godot uid files, part of the glow the card asks for; granted to this task at its merge"
       ],
       "gate_items": [],
-      "attempts": 1,
+      "attempts": 2,
       "estimate_h": 14,
       "tier": 2,
       "critical": false,
       "state": "open",
       "claim": null,
       "prior_branch": "claude/3d-light",
-      "prior_sha": "1e659875",
+      "prior_sha": "52ea99294aff20b44ab11c3fa4684a0a7c4bfb5c",
       "ready_sha": null,
       "merged_sha": null,
       "exceptions": [
@@ -651,8 +651,8 @@
         "client/world/look_light_card.gdshader*",
         "client/world/look_light_cards.gd.uid"
       ],
-      "updated_at": "2026-12-02T08:26:00Z",
-      "updated_by": "lead (cycle 262)"
+      "updated_at": "2026-12-08T04:05:00Z",
+      "updated_by": "lead (cycle 273)"
     },
     {
       "id": "3D1-GR1-ground",
@@ -1089,14 +1089,14 @@
         "The lead writes the verifier's result in docs/art/3d-quality/audit/verdicts.md in the cycle of the review"
       ],
       "gate_items": [],
-      "attempts": 0,
+      "attempts": 1,
       "estimate_h": 3,
       "tier": 2,
       "critical": false,
       "state": "open",
       "claim": null,
       "prior_branch": "claude/3d-stealth-markers",
-      "prior_sha": null,
+      "prior_sha": "c32f09891ccf49f038b15d7db89083d8db13b94f",
       "ready_sha": null,
       "merged_sha": null,
       "exceptions": [
@@ -1106,8 +1106,8 @@
         "client/scripts/heist_hud.gd",
         "client/scripts/replay_screen.gd"
       ],
-      "updated_at": "2026-12-07T22:45:00Z",
-      "updated_by": "lead"
+      "updated_at": "2026-12-08T04:05:00Z",
+      "updated_by": "lead (cycle 273)"
     },
     {
       "id": "3D3-M1-findit",
@@ -1989,6 +1989,22 @@
       "ack_by": "2026-12-08T03:30:00Z",
       "acked_at": null,
       "text": "From the lead, cycle 268, passing on OV-R16: the overseer answered SM1-R7 with D33 (plan section 12). Its default stands: a read-only alarm_steps() in the extension and its row in data-spec.md, both lead exceptions at the merge; no replay byte, checksum, step order or sim/ file changes. If the alarm's cause cannot be read without changing sim/, stop that one item and write under \"Overseer\" in requests.md; the rest of 3D3-SM1-finish goes on. 3D3-SM1-orders is shown to the owner together with 3D3-SM1-finish, as review R5."
+    },
+    {
+      "id": "M107",
+      "to": "LL1",
+      "sent_at": "2026-12-08T04:05:00Z",
+      "ack_by": "2026-12-08T07:05:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 273: the verifier sent 3D1-LL1-light back at 52ea9929 (verdicts.md, 2026-12-08 04:05Z). Met: M101's must-fixes 1, 2, 4 and 5 (the colour test passes 8 of 8 under xvfb; heist_dusk +66 triangles and +1 call, within D31). Blocking: (1) heist_play's blind gain is still slight, and what gain there is comes from the water, not the light on the land. Give the kit a stronger lit-against-shade split and a clearer accent on the vault and house at today's camera, and re-render against main. (2) heist_close is now slightly worse than main: building contact was cut from 0.22 to 0.06 (look_shadow_patches.gd:38, OCCLUSION); bring contact back under the buildings, darkest near the walls and fading outward; and fix the white bloom on the crew and guard and the pink roof sheen in heist_close (front_fill 0.35 with bounce 0.16, toon_light.gdshaderinc:35,59; the rim term with light_gain, :250). Done means heist_close blind-rated at least 'none' against main. Not blocking: kit_toon.gdshader's comment 'The kit carries no ink' contradicts D28; the _by_mesh cache's forget() in look_light_cards.gd:32; the ease_ground lines in world_view.gd and stage_town.gd go past LL1-R4/R5's narrow grants, so name each in your handoff; the realm_kit.gd exception is unused. Use systematic-debugging and receiving-code-review; re-run the full checks before setting ready_sha."
+    },
+    {
+      "id": "M108",
+      "to": "SM1",
+      "sent_at": "2026-12-08T04:05:00Z",
+      "ack_by": "2026-12-08T07:05:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 273: the verifier sent 3D3-SM1-finish back at c32f0989 (verdicts.md, 2026-12-08 04:05Z). The code is sound and D33 is respected (cargo test 17/17 with the byte-for-byte replay; stealth suites 76/76; goldens unchanged); items 1, 4 and 6 are met. Blocking: (1) heist_play's blind gain is slight, at the audit moments and at the same moment (tick 907): the alarm step's cause does not read at play size. Make it read (stealth_alarm.gd; stealth_anchors.gd _draw_alarm): a stronger ripple, a brighter rim or a held swell; re-shoot heist_play until the gain is clear. (2) Item 2: add a real-time clip or still of a bell or found ping at its world source, with the panel pulsing, to the task's audit folder. (3) Item 3: add a capture still or clip there: the burst, the callout, the member still there, a steady camera. Minor: data-spec.md has 3 additions; keep only the alarm_steps row unless the others are approved (name them in your handoff). SM1-R8's lead exceptions (screen_heist.gd, audit.py, replay_screen.gd, lib.rs, the data-spec row) stand. Not blocking: alarm_steps edge cases (the clock counted twice, Delay read at query time, a find placed only when one guard is found); a replay eye-marker tail touches a panel edge. Use systematic-debugging and receiving-code-review; re-run the full checks before setting ready_sha."
     }
   ],
   "phase_3_closed": {

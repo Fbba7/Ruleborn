@@ -226,8 +226,10 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxmd3zyheg8qMZDhofZ` (cycle 271,
-8 December 2026 from about 02:51Z, started by the launcher).
+Latest lead cycle session: `session_01SNkKxrEP8gsLzWND2tYpr7` (cycle 272,
+8 December 2026 from about 03:14Z, started by the launcher).
+Cycle 271's was `session_01SNkKxmd3zyheg8qMZDhofZ` (8 December 2026 from
+about 02:51Z).
 Cycle 270's was `session_01SNkKxqJXtcfiYE64wDJN9j` (8 December 2026 from
 about 01:14Z).
 Cycle 268's was `session_01SNkKxnH9x7TKShPwJd5qtH` (8 December 2026 from
@@ -1302,6 +1304,20 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
+- **Cycle 272**, 8 December 2026, from about 03:14Z (session
+  `session_01SNkKxrEP8gsLzWND2tYpr7`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged, nothing started.**
+  LL1 answered a review of its own on the M101 send-back (1f39af92, the
+  look's list of marks drops dead entries, with a test) and fixed lint
+  (52ea9929); its full checks run at that head, then it marks
+  3D1-LL1-light ready. It filed a second **LL1-R8** (the colour test
+  into `check_all.sh` under xvfb); the default applies (requests.md,
+  cycle 272). SM1 pushed its code review fixes on 3D3-SM1-finish
+  (c32f0989, main 80bf5e32 merged); its full checks run, then it marks
+  ready. Both sessions live. Seats: SM1 and LL1 working; WM1 and AC1
+  waiting on LL1-light; KT1 and GR1 idle (D25). Main's code did not
+  move, so the pages were not republished.
+
 - **Cycle 271**, 8 December 2026, from about 02:51Z (session
   `session_01SNkKxmd3zyheg8qMZDhofZ`, started by the launcher; Opus 5.5
   at effort medium by order 7). **Nothing merged, nothing started.**
@@ -1323,19 +1339,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   now lists every hook file, for the merge's lead exceptions) and pushed
   look rounds 3 to 5 on 3D3-SM1-finish (166f3e60, fea385f1, 6713aba0)
   after merging main; still building, not ready. Seats: SM1 and LL1
-  working; WM1 and AC1 waiting on LL1-light; KT1 and GR1 idle (D25).
-  Main's code did not move, so the pages were not republished.
-
-- **Cycle 269**, 8 December 2026, from about 00:39Z (session
-  `session_01SNkKxnzmjhzrzApVr1MZ6d`, started by the launcher; Opus 5.5
-  at effort medium by order 7). **Nothing merged, nothing started.**
-  LL1 pushed round 20 on the M101 send-back (2d8edb08, the kit's floor
-  under a thrown shadow keeps its colour); still `active`, not re-marked
-  ready. SM1 pushed two commits on 3D3-SM1-finish (d6d5f896,
-  `alarm_steps()` in the extension by D33; fab1467b, the alarm's ring
-  stays in the playfield) and filed **SM1-R8** (two hook lines in
-  `replay_screen.gd`; default: lead exceptions at the merge, noted for
-  the review); still building, M106 not yet acked. Seats: SM1 and LL1
   working; WM1 and AC1 waiting on LL1-light; KT1 and GR1 idle (D25).
   Main's code did not move, so the pages were not republished.
 
