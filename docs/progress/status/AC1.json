@@ -4,17 +4,17 @@
   "branch": "claude/3d-actors",
   "model": "Opus 5.5",
   "effort": "high",
-  "agent_state": "waiting",
+  "agent_state": "active",
   "task_id": "3D1-AC1-actors",
-  "task_state": "blocked",
-  "claimed_at": "2026-12-02T04:20:00Z",
-  "lease_until": "2026-12-02T09:53:00Z",
-  "updated_at": "2026-12-02T06:56:00Z",
-  "expected_next_update_by": "2026-12-02T07:41:00Z",
+  "task_state": "working",
+  "claimed_at": "2026-12-08T06:47:00Z",
+  "lease_until": "2026-12-08T09:47:00Z",
+  "updated_at": "2026-12-08T07:00:00Z",
+  "expected_next_update_by": "2026-12-08T07:45:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "0a1a432f500fe9efd9305f736969aa1b13c64a8d",
-    "next_step": "blocked on 3D1-LL1-light (the card's merge order): rounds 1 to 4, the outline picture and the sneak in the scene are on the branch, the full test run passes (563 ok, 0 not ok at 0a1a432f); handoff in docs/progress/AC1.md. Restart me when 3D1-LL1-light is on main: merge main in, re-render, full checks, owners diff, ready_sha"
+    "next_step": "D34 (OV-R17, lead cycle 278): merge on today's main's light. Main merged in (clean). Next: D29's outline rim (AC1-R9), re-render before (today's main) and after, Q3/Q4/budget, round 5, full checks, owners diff, ready_sha"
   },
   "precheck": null,
   "gate_request": null,
@@ -25,7 +25,8 @@
     "M89",
     "M93",
     "M97",
-    "M98"
+    "M98",
+    "M103"
   ],
   "requests": [
     {
@@ -137,6 +138,21 @@
       "due": "2026-12-02T12:45:00Z",
       "default": "fx_motion.gd stays as main's on the branch: the sneak clip is built and tested for each kind and shown in audit/actors/round3/gaits.jpg, and the world keeps playing the walk, slowed, when crouched until the lead grants the test lines",
       "escalate_to": "lead"
+    },
+    {
+      "id": "AC1-R9",
+      "from": "AC1",
+      "to": "lead",
+      "ask": "D29 (M103) grants client/world/creature_outline.gdshader to 3D1-AC1-actors once 3D1-LL1-light is on main; D34 now merges AC1 on today's main while LL1-light is paused. May I have creature_outline.gdshader (and, only if the rim needs it, creature_look.gdshaderinc's outline lines) as an exception now, for the outline's edge only: a darker rim tinted by the figure's own paint, with no fade through the ground's gray? Neutral to every other file; LL1 resolves against it when 3D1-LL1-light reopens on that main (D34 (2)).",
+      "files": [
+        "client/world/creature_outline.gdshader",
+        "client/world/creature_look.gdshaderinc"
+      ],
+      "blocking": false,
+      "created_at": "2026-12-08T07:00:00Z",
+      "due": "2026-12-08T13:00:00Z",
+      "default": "AC1 changes only the outline's edge in creature_outline.gdshader (the ink and width uniforms and the fragment's colour), names each line in its handoff and the owners diff, and the lead adds the file to the exceptions at the merge as D29 intends; creature_look.gdshaderinc stays as main's",
+      "escalate_to": "lead"
     }
   ],
   "answers": [
@@ -173,5 +189,5 @@
       "answer": "granted (cycle 259, M98). Applied: heist_fx_tests.gd's crouch case expects \"sneak\" (line 290) and \"sneak\" joins the clips a figure may be played (line 294, the same check's condition, one line past 286-293 as the file stands); the check stays exact. A model without a sneak walks (CreatureModel.play), tested in actor_tests.gd"
     }
   ],
-  "next_step": "Wait for 3D1-LL1-light on main (and LEAD-OV11, whose default applies); then merge main in, re-render all pictures and outline-d16.jpg on that main, check Q3/Q4/Q11/budget against it, pre-check, owners diff, ready_sha"
+  "next_step": "D34 (OV-R17, lead cycle 278): merge on today's main's light. Main merged in (clean). Next: D29's outline rim (AC1-R9), re-render before (today's main) and after, Q3/Q4/budget, round 5, full checks, owners diff, ready_sha"
 }
