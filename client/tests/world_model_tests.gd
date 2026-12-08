@@ -45,6 +45,7 @@ func run() -> void:
 	_pieces()
 	await _heist_pieces()
 	await _home_town()
+	await _sky_hour()
 
 
 ## The loaded model under a view's vault (or the vault itself), or null.
@@ -417,7 +418,7 @@ func _pieces() -> void:
 
 
 ## In the heist, each live ward and standing pylon of a kind with a sculpted
-## model is drawn as that model, standing at its tile at the view's detail and
+## model is drawn as that model, standing at its tile at MID (a piece is a tile wide) and
 ## glowing in its ward's or school's colour; the rest stay the kit's merged
 ## mesh, and a ward that goes down drops its model.
 func _heist_pieces() -> void:
@@ -449,9 +450,10 @@ func _heist_pieces() -> void:
 	var ok := want.size() > 0 and got.size() == want.size()
 	for at: Vector3 in want:
 		ok = ok and got.has(at) and got[at][0] == want[at][0] and Color(got[at][1]).is_equal_approx(want[at][1]) \
-			and got[at][2] == view.kit_detail
+			and got[at][2] == BuildingKit.MID
 	check.call("the heist draws each live ward and standing pylon of a sculpted kind as its model, at its tile, "
-			+ "at the view's detail, in its colour (3D1-WM1-buildings, WM1-R6)", ok,
+			+ "at MID (a piece stands a tile wide: the heist's triangles stay within §21.3), in its colour "
+			+ "(3D1-WM1-buildings, WM1-R6)", ok,
 			"want %s got %s" % [want, got])
 	view.queue_free()
 	await tree.process_frame
@@ -492,3 +494,38 @@ func _town_models(town: StageTown) -> Array[MeshInstance3D]:
 		if c.has_meta("model") and not c.is_queued_for_deletion():
 			out.append(c as MeshInstance3D)
 	return out
+
+
+## The sky's hour reaches the sculpted models (WM1 review, its first finding):
+## after set_sky_hour, every building, the vault and every piece in the heist
+## take that hour's glow and their ground pieces that hour's sun, whatever the
+## hour the view was built at.
+func _sky_hour() -> void:
+	var replay := RulebornReplay.new()
+	replay.start("7", 4500, 3, WorldTests.island())
+	var view := WorldView.new()
+	view.size = Vector2(540, 1170)
+	tree.root.add_child(view)
+	view.show_replay(replay)
+	await tree.process_frame
+	var bad: Array[String] = []
+	var seen := 0
+	for when: int in [19, 12]:
+		view.set_sky_hour(when)
+		var night: float = {"day": 0.0, "dusk": 0.5, "night": 1.0}[RealmPalette.hour_key(when)]
+		for n: Node in view.statics.find_children("*", "MeshInstance3D", true, false):
+			var b := n as MeshInstance3D
+			if str(b.get_meta("model", "")) == "":
+				continue
+			seen += 1
+			var m := WorldModel.surface_material(b)
+			var g := b.get_node_or_null("Ground") as MeshInstance3D
+			var sun: Variant = RealmPalette.sun_from(when, str(b.get_meta("realm", WorldModel.PAINTED_REALM)))
+			if m == null or not is_equal_approx(float(m.get_shader_parameter("night")), night) or g == null \
+					or (g.material_override as ShaderMaterial).get_shader_parameter("sun") != sun:
+				bad.append("%s at %d" % [b.name, when])
+	check.call("set_sky_hour lights the heist's sculpted buildings, vault and pieces for the hour asked, their glow "
+			+ "and their ground pieces' sun (3D1-WM1-buildings, its review's first finding)",
+			seen > 2 and bad.is_empty(), "seen %d, wrong %s" % [seen, bad])
+	view.queue_free()
+	await tree.process_frame
