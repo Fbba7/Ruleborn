@@ -166,8 +166,6 @@ static func guard_kit(c: CreatureModel) -> Node3D:
 	var lr := 0.085 * c.height() / s
 	# A soft halo, so the lantern reads at the heist's scale (a guard is found by its light).
 	var halo := MeshInstance3D.new()
-	# Named as a glow, so the figure mask counts it with the shadows, not the body.
-	halo.name = "LanternBlob"
 	var hq := QuadMesh.new()
 	hq.size = Vector2(lr * 9.0, lr * 9.0)
 	halo.mesh = hq
