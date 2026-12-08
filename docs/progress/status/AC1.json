@@ -9,12 +9,12 @@
   "task_state": "working",
   "claimed_at": "2026-12-08T16:15:00Z",
   "lease_until": "2026-12-08T19:15:00Z",
-  "updated_at": "2026-12-08T17:55:00Z",
-  "expected_next_update_by": "2026-12-08T18:40:00Z",
+  "updated_at": "2026-12-08T18:25:00Z",
+  "expected_next_update_by": "2026-12-08T19:10:00Z",
   "long_run": null,
   "progress_marker": {
-    "last_green_sha": "59eb6add6ef7babda190394aef5d248676f5124d",
-    "next_step": "full checks on bdb8cb0c, then ready"
+    "last_green_sha": "bdb8cb0cf711866ecf2db1290ff1db38868fc0fc",
+    "next_step": "full checks on 8f0dff6d, then ready"
   },
   "precheck": null,
   "gate_request": null,
@@ -231,7 +231,7 @@
       "answer": "default (a) (lead, cycle 283): AC1 stops Q3 tuning at round 15 and hands off with the per-figure tables against main; the verifier judges Q3 at review on those numbers (every figure at or under main's in every picture). Applied: round 16 (review fixes) re-rendered, tables in docs/progress/AC1.md and the actors README"
     }
   ],
-  "next_step": "Round 20 is the candidate (bdb8cb0c: main f376b4d5 merged, README and handoff for rounds 17-20, code review's comment fixes). Full checks running on bdb8cb0c (started 17:52Z). Next: record, owners diff, ready_sha, waiting.",
-  "updated": "2026-12-08T17:55:00Z",
-  "last_commit": "bdb8cb0c"
+  "next_step": "Full checks passed on bdb8cb0c (18:21Z); main moved to 5516c5a6 (docs only), merged at 8f0dff6d; full checks running on 8f0dff6d (started 18:24Z). Next: record, owners diff, ready_sha, waiting.",
+  "updated": "2026-12-08T18:25:00Z",
+  "last_commit": "8f0dff6d"
 }
