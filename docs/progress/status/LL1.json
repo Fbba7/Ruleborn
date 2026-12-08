@@ -9,12 +9,12 @@
   "task_state": "in_progress",
   "claimed_at": "2026-12-08T10:22:17Z",
   "lease_until": "2026-12-08T13:22:17Z",
-  "updated_at": "2026-12-08T10:31:00Z",
-  "expected_next_update_by": "2026-12-08T11:16:00Z",
+  "updated_at": "2026-12-08T10:47:24Z",
+  "expected_next_update_by": "2026-12-08T11:32:24Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "b1db7d14",
-    "next_step": "M118 (1) halo: patches now eased in ease_ground (WIP, uncommitted); the colour test eases its ground too and D26 then fails on the eased meadow (sky_up takes back more than the rendered ambient); root cause in progress. (2) bloom and (3) pond next"
+    "next_step": "M118 (1) halo: patches eased in ease_ground (WIP, uncommitted). The eased colour test fails D26 on main's eased meadow: the sky take-back (sky_up) misses the rendered ambient, amplified by 1/light_gain; trying an exact ease (ambient scaled through AO), which needs a one-line change in kit_ground and look_ground (not owned; a request follows if it holds). (2) bloom and (3) pond next"
   },
   "precheck": null,
   "gate_request": null,
