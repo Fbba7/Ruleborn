@@ -9,10 +9,10 @@
   "task_state": "working",
   "claimed_at": "2026-12-08T20:10:00Z",
   "lease_until": "2026-12-08T23:10:00Z",
-  "updated_at": "2026-12-08T20:43:07Z",
-  "expected_next_update_by": "2026-12-08T21:28:07Z",
+  "updated_at": "2026-12-08T20:58:17Z",
+  "expected_next_update_by": "2026-12-08T21:43:17Z",
   "long_run": null,
-  "progress_marker": "main 7322ba10 merged (3946961b), with D39/OV-R22 (A12): the ground's new bullet, no large flat-colour area at play camera. Reworking kit_ground.gdshader into a painted ground (hue zones and value steps, grass strokes, clumps of flowers and pebbles, wear at feet and paths); vertex-colour detail lowered so KitGround's L1 LOD matches main's budget again.",
+  "progress_marker": "D39 painted ground done in kit_ground.gdshader, three render-look-revise rounds (r1-r3): hue zones and value steps, grass strokes and blade tufts, creeping grass on wear, clumps of flowers and pebbles; no flat area inside the grid. Open: realm_home budget (+924 mesh triangles: StageLod keeps KitGround at L0 because its L1 error is 4.7 vs main's 2.0); fixing in my files.",
   "precheck": {
     "sha": "6cb5c4a8270253b554ef63f8311d3ff0e35332a0",
     "state": "PASS",
