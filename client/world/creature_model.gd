@@ -136,6 +136,9 @@ var _trail: Array = []
 var _clock := 0.0
 var _outline: ShaderMaterial
 var _gear: Dictionary = {}
+# The body mesh as exported, while gear is merged into it (put back when the
+# gear is dropped).
+var _bare_mesh: ArrayMesh = null
 var _fur := 0
 var _lift := 0.5
 ## The crew's role colour for the rim, when set_night gives one.
@@ -387,6 +390,120 @@ func skeleton() -> Skeleton3D:
 
 
 ## The body's material (forms, flashes and tints are its parameters).
+## The body's skinned mesh (the export's, or with gear merged into it).
+func body() -> MeshInstance3D:
+	return _mesh
+
+
+## Gear merged into the body's first surface, rigidly on the bone of a socket,
+## so it costs no draw of its own (a mesh of its own is one more draw at every
+## figure: M113's budget) and the body's ink outline edges it. `part` is a
+## SurfaceTool's arrays in the socket's frame, moved by `offset`; it takes the
+## atlas's white cell, so its colour is its vertex colour, and its UV2 flags
+## (an accessory's gloss and glow) as the export's gear does. One part at a
+## time: a second replaces the first. Returns where it went (`joint`, `from`,
+## `count`), or {} when the body has no skin or the socket no bone.
+func merge_into_body(part: Array, socket_name: StringName, offset := Vector3.ZERO) -> Dictionary:
+	var mark := socket(socket_name)
+	var att := mark.get_parent() as BoneAttachment3D if mark != null else null
+	var skin := _mesh.skin
+	if att == null or skin == null:
+		return {}
+	var bone := _skeleton.find_bone(att.bone_name)
+	var joint := -1
+	for j in skin.get_bind_count():
+		if skin.get_bind_bone(j) == bone or skin.get_bind_name(j) == att.bone_name:
+			joint = j
+			break
+	if joint < 0:
+		return {}
+	if _bare_mesh == null:
+		_bare_mesh = _mesh.mesh as ArrayMesh
+	var src := _bare_mesh
+	# Bone frame to mesh frame: skinning draws a vertex at bone × bind × v.
+	var to_mesh := skin.get_bind_pose(joint).affine_inverse() * Transform3D(Basis(), mark.position + offset)
+	var turn := to_mesh.basis.inverse().transposed()
+	var atlas := _material.get_shader_parameter("atlas") as Texture2D
+	var ts := float(atlas.get_width()) if atlas != null else 512.0
+	var white := Vector2(16.0 / ts, (ts - 32.0) / ts)
+	var arrays := src.surface_get_arrays(0)
+	var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var from := verts.size()
+	var p_verts: PackedVector3Array = part[Mesh.ARRAY_VERTEX]
+	var p_norms: PackedVector3Array = part[Mesh.ARRAY_NORMAL]
+	var p_cols: PackedColorArray = part[Mesh.ARRAY_COLOR]
+	var p_uv2: PackedVector2Array = part[Mesh.ARRAY_TEX_UV2]
+	var count := p_verts.size()
+	var norms: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
+	var has_tans := arrays[Mesh.ARRAY_TANGENT] != null
+	var has_uvs := arrays[Mesh.ARRAY_TEX_UV] != null
+	var tans: PackedFloat32Array = arrays[Mesh.ARRAY_TANGENT] if has_tans else PackedFloat32Array()
+	var uvs: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV] if has_uvs else PackedVector2Array()
+	var cols := PackedColorArray()
+	if arrays[Mesh.ARRAY_COLOR] != null:
+		cols = arrays[Mesh.ARRAY_COLOR]
+	else:
+		cols.resize(from)
+		cols.fill(Color.WHITE)
+	var uv2s := PackedVector2Array()
+	if arrays[Mesh.ARRAY_TEX_UV2] != null:
+		uv2s = arrays[Mesh.ARRAY_TEX_UV2]
+	else:
+		# No gear in the export: every vertex is body (UV2.x past one half).
+		uv2s.resize(from)
+		uv2s.fill(Vector2(1.0, 0.0))
+	var bones: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
+	var weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
+	var per := bones.size() / maxi(1, from)
+	for k in count:
+		verts.append(to_mesh * p_verts[k])
+		var n := (turn * p_norms[k]).normalized()
+		norms.append(n)
+		if has_tans:
+			var t := Vector3.UP.cross(n).normalized() if absf(n.y) < 0.9 else Vector3.RIGHT
+			tans.append_array(PackedFloat32Array([t.x, t.y, t.z, 1.0]))
+		cols.append(p_cols[k])
+		if has_uvs:
+			uvs.append(white)
+		uv2s.append(p_uv2[k])
+		for b in per:
+			bones.append(joint if b == 0 else 0)
+			weights.append(1.0 if b == 0 else 0.0)
+	arrays[Mesh.ARRAY_VERTEX] = verts
+	arrays[Mesh.ARRAY_NORMAL] = norms
+	if has_tans:
+		arrays[Mesh.ARRAY_TANGENT] = tans
+	arrays[Mesh.ARRAY_COLOR] = cols
+	if has_uvs:
+		arrays[Mesh.ARRAY_TEX_UV] = uvs
+	arrays[Mesh.ARRAY_TEX_UV2] = uv2s
+	arrays[Mesh.ARRAY_BONES] = bones
+	arrays[Mesh.ARRAY_WEIGHTS] = weights
+	if arrays[Mesh.ARRAY_INDEX] != null:
+		var idx: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+		for k in count:
+			idx.append(from + k)
+		arrays[Mesh.ARRAY_INDEX] = idx
+	var out := ArrayMesh.new()
+	for i in src.get_surface_count():
+		var flags := src.surface_get_format(i) & Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS
+		out.add_surface_from_arrays(src.surface_get_primitive_type(i), arrays if i == 0 else src.surface_get_arrays(i),
+			[], {}, flags)
+		out.surface_set_material(i, src.surface_get_material(i))
+		out.surface_set_name(i, src.surface_get_name(i))
+	_mesh.mesh = out
+	_surfaces()
+	return {"joint": joint, "from": from, "count": count}
+
+
+## The body as exported again, the merged gear gone.
+func unmerge_body() -> void:
+	if _bare_mesh != null:
+		_mesh.mesh = _bare_mesh
+		_bare_mesh = null
+		_surfaces()
+
+
 func material() -> ShaderMaterial:
 	return _material
 
@@ -458,6 +575,15 @@ func _materials() -> void:
 			_glass.shader = _glass_shader
 			_glass.set_shader_parameter("atlas", atlas)
 			_glass.set_shader_parameter("rim_colour", Color(str(info.get("rim", "#9FD4FF"))))
+	_surfaces()
+
+
+# Each surface's material: the glass one's glass, the rest the body's.
+func _surfaces() -> void:
+	var mesh := _mesh.mesh
+	for i in mesh.get_surface_count():
+		var src := mesh.surface_get_material(i)
+		if src != null and src.resource_name == "creature_glass" and _glass != null:
 			_mesh.set_surface_override_material(i, _glass)
 		else:
 			_mesh.set_surface_override_material(i, _material)
@@ -663,6 +789,8 @@ func _drop_gear(key: StringName) -> void:
 		for part: Node in holder.get_meta("parts", []):
 			if is_instance_valid(part):
 				part.queue_free()
+		if holder.has_meta("merged"):
+			unmerge_body()
 		holder.queue_free()
 		_gear.erase(key)
 

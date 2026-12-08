@@ -19,6 +19,9 @@ const NOTE_ECHO := Color("#3CC6D8")
 ## §21.3's ink.
 const INK := Color("#1A0C14")
 const EMBER := Color("#FF8A2A")
+# The crew scarf's segments round the neck: at the heist's 40 px a ring of
+# eight reads round, and each is drawn three times (body, ink, shadow).
+const SCARF_SEGMENTS := 8
 
 static var _blob_shader: Shader = load("res://world/creature_blob.gdshader")
 static var _shader: Shader = load("res://world/creature.gdshader")
@@ -178,75 +181,62 @@ static func guard_kit(c: CreatureModel) -> Node3D:
 
 
 ## The crew's mark (the heist's accent, scoring line 6): a scarf in the role's
-## colour round the neck, its ends hanging at the front, edged in ink so the
-## colour holds against grass and stone at the heist's 40 px. The paint takes
-## no lift toward white, so it stays saturated small on screen. A guard wears
+## colour round the neck, spreading into a collar over the shoulders, its ends
+## hanging at the front. It is part of the body's own mesh, on the chest bone
+## (M113: a mesh of its own was one more draw per crew member), so the body's
+## ink outline edges it on grass and stone at the heist's 40 px. A guard wears
 ## the sash instead; the two never meet on one figure.
 static func crew_kit(c: CreatureModel, colour: Color) -> Node3D:
 	var holder := Node3D.new()
 	holder.name = "crew_kit"
 	holder.set_meta("colour", colour)
 	var s := _scale(c)
-	var chest := _anchor(c, &"chest")
 	var rad := float(c.info.get("chest_radius", c.height() * 0.22 / s)) * 1.12
 	var st := _tool()
 	var w := maxf(rad * 0.55, 0.09 * c.height() / s)
-	# Round 4: dark, broad edges either side of the role's colour, so the band
-	# reads by value at 40 px on any body, a gold scarf on a gold kind too.
+	# Round 4: a dark edge under the role's colour, so the band reads by value
+	# at 40 px on any body, a gold scarf on a gold kind too: round 6 shades the
+	# one band down to it (two pixels tall on screen, a step and a shade read
+	# alike), and the body's outline inks its rim, for M113's triangles.
 	var deep := colour.darkened(0.6)
-	var n := 14
+	var n := SCARF_SEGMENTS
 	for i in n:
 		var a0 := TAU * float(i) / float(n)
 		var a1 := TAU * float(i + 1) / float(n)
-		for band: Array in [[-0.5, 0.5, colour, 0.15], [-0.78, -0.5, deep, 0.0], [0.5, 0.78, INK, 0.0]]:
-			var p00 := Vector3(cos(a0) * rad, float(band[0]) * w, sin(a0) * rad)
-			var p01 := Vector3(cos(a0) * rad * 0.96, float(band[1]) * w, sin(a0) * rad * 0.96)
-			var p10 := Vector3(cos(a1) * rad, float(band[0]) * w, sin(a1) * rad)
-			var p11 := Vector3(cos(a1) * rad * 0.96, float(band[1]) * w, sin(a1) * rad * 0.96)
-			var n0 := Vector3(cos(a0), 0.15, sin(a0)).normalized()
-			var n1 := Vector3(cos(a1), 0.15, sin(a1)).normalized()
-			_quad(st, [p00, p10, p11, p01], [n0, n1, n1, n0], band[2] as Color, float(band[3]), 0.0)
+		var p00 := Vector3(cos(a0) * rad, -0.85 * w, sin(a0) * rad)
+		var p01 := Vector3(cos(a0) * rad * 0.96, 0.5 * w, sin(a0) * rad * 0.96)
+		var p10 := Vector3(cos(a1) * rad, -0.85 * w, sin(a1) * rad)
+		var p11 := Vector3(cos(a1) * rad * 0.96, 0.5 * w, sin(a1) * rad * 0.96)
+		var n0 := Vector3(cos(a0), 0.15, sin(a0)).normalized()
+		var n1 := Vector3(cos(a1), 0.15, sin(a1)).normalized()
+		for k: int in [0, 1, 2, 0, 2, 3]:
+			var low := k < 2
+			_vertex(st, [p00, p10, p11, p01][k] as Vector3, [n0, n1, n1, n0][k] as Vector3, deep if low else colour,
+				0.0 if low else 0.15, 0.0)
 		# The collar: from the band's top it spreads over the shoulders, so the
 		# heist's high camera sees the role's colour round the neck from above,
-		# whichever way the figure faces; an ink rim edges it on the grass.
-		for ring: Array in [[0.96, 1.46, 0.78, 0.12, colour.lightened(0.4), 0.15], [1.46, 1.7, 0.12, -0.12, INK, 0.0]]:
-			var r_in := rad * float(ring[0])
-			var r_out := rad * float(ring[1])
-			var y_in := w * float(ring[2])
-			var y_out := w * float(ring[3])
-			var q00 := Vector3(cos(a0) * r_out, y_out, sin(a0) * r_out)
-			var q01 := Vector3(cos(a0) * r_in, y_in, sin(a0) * r_in)
-			var q10 := Vector3(cos(a1) * r_out, y_out, sin(a1) * r_out)
-			var q11 := Vector3(cos(a1) * r_in, y_in, sin(a1) * r_in)
-			var m0 := Vector3(cos(a0), 1.4, sin(a0)).normalized()
-			var m1 := Vector3(cos(a1), 1.4, sin(a1)).normalized()
-			_quad(st, [q00, q10, q11, q01], [m0, m1, m1, m0], ring[4] as Color, float(ring[5]), 0.0)
-	# The two ends, hanging at the front (−Z on this node, the model faces −Z
-	# after its turn; the chest socket follows the bone, so +Z is the front
-	# in the export's frame): broad, slightly apart, each with an ink hem.
+		# whichever way the figure faces.
+		var r_in := rad * 0.96
+		var r_out := rad * 1.6
+		var y_in := w * 0.5
+		var y_out := w * -0.05
+		var q00 := Vector3(cos(a0) * r_out, y_out, sin(a0) * r_out)
+		var q01 := Vector3(cos(a0) * r_in, y_in, sin(a0) * r_in)
+		var q10 := Vector3(cos(a1) * r_out, y_out, sin(a1) * r_out)
+		var q11 := Vector3(cos(a1) * r_in, y_in, sin(a1) * r_in)
+		var m0 := Vector3(cos(a0), 1.4, sin(a0)).normalized()
+		var m1 := Vector3(cos(a1), 1.4, sin(a1)).normalized()
+		_quad(st, [q00, q10, q11, q01], [m0, m1, m1, m0], colour.lightened(0.3), 0.15, 0.0)
+	# The two ends, hanging at the front (+Z in the export's frame, which the
+	# chest bone keeps): broad and slightly apart. Behind, the body hides them.
 	for side: float in [-1.0, 1.0]:
 		var top := Vector3(side * rad * 0.28, -w * 0.3, rad * 0.98)
-		var length := rad * 1.4
-		var half := w * 0.5
+		var tip := top + Vector3(side * rad * 0.12, -rad * 1.4, rad * 0.12)
+		var x := Vector3(w * 0.5, 0.0, 0.0)
 		var out := Vector3(0.0, 0.0, 1.0)
-		var tip := top + Vector3(side * rad * 0.12, -length, rad * 0.12)
-		var hem := top.lerp(tip, 0.84)
-		var x := Vector3(half, 0.0, 0.0)
-		_quad(st, [top - x, top + x, hem + x, hem - x], [out, out, out, out], colour, 0.15, 0.0)
-		_quad(st, [hem - x, hem + x, tip + x, tip - x], [out, out, out, out], INK, 0.0, 0.0)
-		# The back face, so the end is not see-through from behind.
-		var back := -out
-		_quad(st, [top + x, top - x, tip - x, tip + x], [back, back, back, back], deep, 0.0, 0.0)
-	# A knot where the ends leave the band.
-	_ball(st, Vector3(0.0, -w * 0.1, rad * 1.02), w * 0.38, deep, 0.1, 0.0, 3, 4)
-	var scarf := _instance(st, "scarf")
-	scarf.position.y = rad * 0.55
-	var m := scarf.material_override as ShaderMaterial
-	m.set_shader_parameter("tone", 0.0)
-	m.set_shader_parameter("far_value", 0.0)
-	m.set_shader_parameter("far_floor", 0.2)
-	chest.add_child(scarf)
-	holder.set_meta("parts", [scarf])
+		_quad(st, [top - x, top + x, tip + x, tip - x], [out, out, out, out], colour, 0.15, 0.0)
+	holder.set_meta("merged", c.merge_into_body(st.commit_to_arrays(), &"chest", Vector3(0.0, rad * 0.55, 0.0)))
+	holder.set_meta("parts", [])
 	c.add_child(holder)
 	return holder
 

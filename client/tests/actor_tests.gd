@@ -51,30 +51,60 @@ func _crew_kit() -> void:
 	crew.set_night(false, side)
 	await tree.process_frame
 	var kit := crew.get_node_or_null("crew_kit")
-	var parts: Array = kit.get_meta("parts", []) if kit != null else []
 	var coloured := kit != null and (kit.get_meta("colour", Color.BLACK) as Color).is_equal_approx(SCOUT)
-	check.call("actors: a crew member wears a scarf in its role's colour, on its own bones (the accent, line 6)",
-		coloured and not parts.is_empty() and (parts[0] as Node).get_parent() == crew.socket(&"chest"),
-		"kit %s, parts %d" % [kit != null, parts.size()])
+	# M113: the scarf is part of the body's own mesh, skinned to the chest bone
+	# alone, so it costs no draw of its own (a mesh of its own was one more draw
+	# per crew member) and the body's ink outline edges it.
+	var merged: Dictionary = kit.get_meta("merged", {}) if kit != null else {}
+	var body := crew.body()
+	var arrays := body.mesh.surface_get_arrays(0)
+	var skin := body.skin
+	var chest_bone := crew.skeleton().find_bone(str(crew.info["sockets"].filter(
+			func(d: Dictionary) -> bool: return str(d.get("name", "")) == "chest")[0].get("bone", "")))
+	var joint := int(merged.get("joint", -1))
+	var from := int(merged.get("from", 0))
+	var count := int(merged.get("count", 0))
+	var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var bones: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
+	var weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
+	var per := bones.size() / maxi(1, verts.size())
+	var rigid := joint >= 0 and count > 0 and from + count == verts.size() \
+		and (skin.get_bind_bone(joint) == chest_bone or crew.skeleton().find_bone(skin.get_bind_name(joint)) == chest_bone)
+	var span := AABB()
+	for k in range(from, from + count):
+		rigid = rigid and bones[k * per] == joint and is_equal_approx(weights[k * per], 1.0)
+		var b := skin.get_bind_pose(joint) * verts[k]
+		span = AABB(b, Vector3.ZERO) if k == from else span.expand(b)
+	var bare := _actor(host, &"featherkin", Vector3(3.0, 0, 3.0))
+	await tree.process_frame
+	var bare_verts: int = (bare.body().mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()
+	var draws := crew.find_children("*", "MeshInstance3D", true, false).size()
+	var bare_draws := bare.find_children("*", "MeshInstance3D", true, false).size()
+	check.call("actors: a crew member wears a scarf in its role's colour, on its own chest bone, in the body's own "
+		+ "mesh: no draw of its own (the accent, line 6; M113's budget)",
+		coloured and rigid and draws == bare_draws and count == verts.size() - bare_verts
+		and body.mesh.get_surface_count() == bare.body().mesh.get_surface_count(),
+		"kit %s, joint %d (chest %d), %d verts from %d of %d (bare %d), rigid %s, meshes %d against %d" % [kit != null,
+		joint, chest_bone, count, from, verts.size(), bare_verts, rigid, draws, bare_draws])
 	# Round 4: from the heist's high camera the chest band hides under the head,
 	# so the scarf spreads into a collar over the shoulders, wider than the
 	# chest, that the camera sees from above whichever way the figure faces.
-	var scarf := (parts[0] as MeshInstance3D) if not parts.is_empty() else null
 	var rad := float(crew.info.get("chest_radius", 0.0)) * 1.12
-	var wide := scarf != null and rad > 0.0 and scarf.get_aabb().size.x >= rad * 2.8 \
-		and scarf.get_aabb().size.z >= rad * 2.8
+	var wide := rad > 0.0 and span.size.x >= rad * 2.8 and span.size.z >= rad * 2.8
 	check.call("actors: the scarf spreads into a collar wider than the chest, seen from the heist's high camera",
-		wide, "aabb %s, chest %.2f" % [scarf.get_aabb() if scarf != null else AABB(), rad])
+		wide, "span %s, chest %.2f" % [span, rad])
 	crew.set_night(true, side)
 	await tree.process_frame
-	var once := crew.find_children("crew_kit", "", false, false).size() == 1
+	var once := crew.find_children("crew_kit", "", false, false).size() == 1 \
+		and (crew.body().mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX] as PackedVector3Array).size() == verts.size()
 	var guard := _actor(host, &"glassgolem", Vector3(4.5, 0, 1.5), true)
 	guard.set_night(false, side)
 	await tree.process_frame
 	var guard_bare := guard.get_node_or_null("crew_kit") == null
 	crew.set_guard(true)
 	await tree.process_frame
-	var dropped := crew.get_node_or_null("crew_kit") == null
+	var dropped := crew.get_node_or_null("crew_kit") == null \
+		and (crew.body().mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX] as PackedVector3Array).size() == bare_verts
 	check.call("actors: the scarf is made once, a guard never wears it, and turning guard takes it off",
 		once and guard_bare and dropped, "once %s, guard bare %s, dropped %s" % [once, guard_bare, dropped])
 	host.queue_free()
