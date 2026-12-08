@@ -226,8 +226,10 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxnzmjhzrzApVr1MZ6d` (cycle 269,
-8 December 2026 from about 00:39Z, started by the launcher).
+Latest lead cycle session: `session_01SNkKxqJXtcfiYE64wDJN9j` (cycle 270,
+8 December 2026 from about 01:14Z, started by the launcher).
+Cycle 269's was `session_01SNkKxnzmjhzrzApVr1MZ6d` (8 December 2026 from
+about 00:39Z).
 Cycle 268's was `session_01SNkKxnH9x7TKShPwJd5qtH` (8 December 2026 from
 about 00:14Z).
 Cycle 267's was `session_01SNkKxqjUp99Ewn4ZodJLhF` (7 December 2026 from
@@ -1300,6 +1302,18 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
+- **Cycle 270**, 8 December 2026, from about 01:14Z (session
+  `session_01SNkKxqJXtcfiYE64wDJN9j`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged, nothing started.**
+  LL1 pushed round 21 on the M101 send-back (0abd4c4f, the marks on the
+  ground take the ground's share of the lift); its session is working,
+  still `active`, not re-marked ready. SM1 acked M106 (52d76b1f; SM1-R8
+  now lists every hook file, for the merge's lead exceptions) and pushed
+  look rounds 3 to 5 on 3D3-SM1-finish (166f3e60, fea385f1, 6713aba0)
+  after merging main; still building, not ready. Seats: SM1 and LL1
+  working; WM1 and AC1 waiting on LL1-light; KT1 and GR1 idle (D25).
+  Main's code did not move, so the pages were not republished.
+
 - **Cycle 269**, 8 December 2026, from about 00:39Z (session
   `session_01SNkKxnzmjhzrzApVr1MZ6d`, started by the launcher; Opus 5.5
   at effort medium by order 7). **Nothing merged, nothing started.**
@@ -1326,19 +1340,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   M104 and M105 recorded as acked. Seats: SM1 and LL1 working; WM1 and
   AC1 waiting on LL1-light; KT1 and GR1 idle (D25). Main's code did not
   move, so the pages were not republished.
-
-- **Cycle 267**, 7 December 2026, from about 23:39Z (session
-  `session_01SNkKxqjUp99Ewn4ZodJLhF`, started by the launcher; Opus 5.5
-  at effort medium by order 7). **Nothing merged, nothing started.** The
-  only change since cycle 266: SM1 pushed two commits on
-  3D3-SM1-finish (5517c75c, a capture seen at its spot; a3b7dab9, marks
-  stay in the playfield); still claimed, not ready. LL1's session is
-  still idle with unpushed work, `claude/3d-light` is still at 090fd3ed,
-  and the overseer has not answered LEAD-OV14; its default (a fresh LL1
-  at effort high from that branch at 8 December 12:00Z) stands. Seats:
-  SM1 working; LL1 idle (to be resumed); WM1 and AC1 waiting on
-  LL1-light; KT1 and GR1 idle (D25). Main's code did not move, so the
-  pages were not republished.
 
 - **Restart, 7 December 2026** (the overseer). The owner restarted the
   program on the 3D quality plan, with the video audit of 3 December
