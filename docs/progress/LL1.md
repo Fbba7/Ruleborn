@@ -1,14 +1,13 @@
 # LL1 light and look track: progress
 
-- Status: Green. 3D1-LL1-light is handed off again with the kit's ink kept (plan D28, M94).
+- Status: Green. 3D1-LL1-light is handed off again after the M101 send-back (rounds 18 to 22).
 - Progress: 1 of 3 tasks merged (3D1-LL1-shadows at b4cdf494). 3D1-LL1-light is handed off at the `ready_sha` in `docs/progress/status/LL1.json`; 3D1-LL1-life is not started.
 - Done:
   - the colour fix, three soft tones, D26's shade floor, light cards, undersides and the ground ease;
   - the kit's ink kept (D28);
-  - the budgets: heist frame 152,818 triangles and 137 calls, against main's 155,856 and 139;
-  - Q1 and Q2 match main, and Q3 is at or under main.
+  - M101's five points: the kit's dark side, the meadows at main's colour, a blind win on heist_play, heist_dusk inside D31, and the colour test run under xvfb.
 - Next: the verifier's review.
-- Blocked by: none. LL1-R7 is answered by D28.
+- Blocked by: none. LL1-R8 (the colour test in CI) is not blocking.
 - Owner decision needed: none.
 
 | Deliverable | Weight (h) | Status | Evidence |
@@ -18,6 +17,36 @@
 | 3D1-LL1-life: glow and life | | not started | |
 
 ## Handoff
+
+### 3D1-LL1-light, the M101 send-back (8 December 2026, M105)
+
+Ready at `ready_sha` in `docs/progress/status/LL1.json`, where the full checks are recorded. The branch contains main `80bf5e32` (cycle 271). Round 22's pictures were rendered at `653a3ff9`, against main `c7aa80a9`. Rounds, tables, the blind pick and the pictures are in `docs/art/3d-quality/audit/light/README.md`, section "The M101 send-back".
+
+**M101, point by point:**
+1. **The kit's dark side is back.** Round 19 (`728c9e52`): a kit top keeps the whole sky, and only walls give part of it back. Round 20 (`2d8edb08`): the floor under a thrown shadow keeps the shade's violet. The colour test's dark side and thrown wall lines pass.
+2. **The meadows keep main's colour, and realm_home is no worse than main.** Grass reads 119 against main's 118 on realm_home, and 128 against 128 on heist_play. In the blind pick realm_home goes to round 22, clear from both judges. Round 22 also eases the realm view's town, which was never eased before (StageTown sits outside the statics).
+3. **heist_play wins the blind pick, but only slightly.** Both judges picked round 22, each with "slight". Both said main's contact shadows are firmer. A stronger kit ease (round 23, `KIT_EASE` 0.15) lost heist_play to main, so it was reverted. I have no change that makes the gain "clear" without losing the walls' tones. The verifier should judge whether "slight" is enough here.
+4. **heist_dusk's budget is inside D31:** 66 triangles and 1 draw call above main.
+5. **The colour test passes all 8 lines under `xvfb-run`**, exit 0, at round 22. Headless, it still SKIPs, and `check_all.sh` does not run it: LL1-R8 asks the lead to wire it in. Until then I run it by hand each round.
+
+**Also in this send-back:**
+- Round 21 (`0abd4c4f`): the see-through marks take the ground's share of the lift, so Heart's vault zone no longer glows pink.
+- D26/A5's well patches stay removed.
+
+**Score** (scoring sheet, LL1's lines; my own, the verifier scores without it):
+
+| Line | main | round 22 |
+|---|---:|---:|
+| 2. Three tones | 1 | 2 |
+| 3. Grounding | 1 | 1 |
+| 6. Accent | 1 | 1 |
+| Total, scaled to 20 | 10 | 13 |
+
+Three tones goes to 2: walls and roofs now show a lit, a shade and a dark tone at play size. Grounding stays at 1, because main's contact shadows are as firm or firmer. Accent stays at 1, because this task adds no new accent light.
+
+**New or changed tests, each failing first:** `_tinted_floor`, `_marks_eased`, `_ground_ease` (now also checks the kit's ease), and `town_eased` (run from the shadow suite).
+
+**Files:** all are in the task's list. Against main, the task changes `world_look.gd`, `world_view.gd`, `stage_town.gd`, `kit_toon.gdshader`, `toon.gdshader`, `toon_light.gdshaderinc`, `creature_look.gdshaderinc`, `look_light_card.gdshader`, `look_light_cards.gd`, `look_shadow_patches.gd` and the `look_light*` tests.
 
 ### 3D1-LL1-light, with the ink kept (2 December 2026, M94)
 

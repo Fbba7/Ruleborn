@@ -76,6 +76,59 @@ Every round below used the same 28 pairs (7 realms × 4 hours, crops of the real
   - **The answer, D28:** the ink is kept. c770d21d's two arguments are restored, and `world_tests` counts kit ink again (the D28 round above).
 - `ink-trial/realms-H-main-card-ink.jpg` shows main, the handed-off look and the ink trial side by side, at each hour.
 
+## The M101 send-back (rounds 18 to 23), against main `c7aa80a9`
+
+Main's pictures were rendered at `c7aa80a9`; round 22's at `653a3ff9`. The pictures are in `m101/`, main on the left.
+
+| Round | Commit | What changed | Result |
+|---|---|---|---|
+| 18 | `85d5e772` | The far-side take-back in `toon_light` removed (it cost the walls' saturation); Heart's lift back to 1.72 | work in progress, pushed at the stop |
+| 19 | `728c9e52` | A kit top keeps the whole sky; only walls give part of it back | the kit's dark side is back (item 1) |
+| 20 | `2d8edb08` | The kit's floor under a thrown shadow comes in the shade's own violet, not the sky's blue | heist_play's sunward wall no longer reads pale lavender |
+| 21 | `0abd4c4f` | The see-through marks (zones, rings, the sight, blobs) take the ground's share of the lift (`WorldLook.ease_mark`) | Heart's vault zone no longer glows pink |
+| 22 | `653a3ff9` | `KIT_EASE` 0.3: the kit's pieces take a little of the lift back; the realm view's town (StageTown) is eased too | kept |
+| 23 | not kept | `KIT_EASE` 0.15 | lost heist_play to main; reverted |
+
+**Boxes, main against round 22** (mean lightness, 0 to 255):
+
+| Scene | Box | main | round 22 |
+|---|---|---:|---:|
+| realm_home | lit wall | 170 | 202 |
+| realm_home | shade wall | 99 | 109 |
+| realm_home | roof | 74 | 100 |
+| realm_home | grass | 119 | 118 |
+| heist_play | roof | 83 | 105 |
+| heist_play | wall | 32 | 54 |
+| heist_play | grass | 128 | 128 |
+| heist_play | shadow | 86 | 102 |
+
+The meadows keep main's brightness (grass 119 against 118, 128 against 128). The kit's walls and roofs keep a lit, a shade and a dark tone.
+
+**Blind pick, round 22 against main** (two judges, fresh shuffle; key in the scratch run, not kept):
+
+| Scene | Judge A | Judge B |
+|---|---|---|
+| heist_play | round 22, slight | round 22, slight |
+| heist_dusk | round 22, clear | round 22, slight |
+| realm_home | round 22, clear | round 22, clear |
+
+Both judges said main's contact shadows on heist_play are firmer. Round 23 (`KIT_EASE` 0.15): heist_play went to main (slight, both judges), heist_dusk to round 23 (clear, both), and realm_home split.
+
+**Budget (D31):** heist_dusk is 66 triangles and 1 draw call above main, inside D31's 100 and 1.
+
+**New tests, each failing first:**
+- `_tinted_floor` (`look_light_cards_tests.gd`): the kit's floor under a thrown shadow keeps the shade's hue.
+- `_marks_eased`: the marks take the ground's ease, and follow the hour.
+- `_ground_ease` now checks `kit_toon`'s ease as well as the ground's.
+- `town_eased`, run from the shadow suite: the home's houses and trim take the kit's share at build, at 12 and at 19.
+
+**The colour test** (`look_light_colour_tests.gd`) needs a real GPU context and SKIPs when headless. Run under `xvfb-run` at round 22, it passes all 8 lines, exit 0. Among them are the shade, the patch, the night edge, the dark side and the thrown wall. `tools/check_all.sh` does not run it (LL1-R8).
+
+**Pictures in `m101/`:**
+- `main-vs-r22-heist_play.jpg`, `main-vs-r22-heist_dusk.jpg`, `main-vs-r22-realm_home.jpg`: half size.
+- `main-vs-r22-heist_play-crop.jpg`, `main-vs-r22-realm_home-crop.jpg`: the walls at full size.
+- `realms-r22.jpg`: every realm at round 22.
+
 ## Notes for the verifier and later tasks
 
 - The `toon_light` changes also reach the universe map and the water, which include it.
@@ -85,6 +138,7 @@ Every round below used the same 28 pairs (7 realms × 4 hours, crops of the real
 - D26's shade floor is in 1c77616a.
 - heist_play guard g1's Q3 was 0.186 against main's 0.138 in an early round; in round 4 it is 0.130.
 - The ground ease applies only to directional lights. Lamps and cards light the ground in full.
+- The kit's ease (`KIT_EASE` 0.3) also applies only to directional lights. `set_sky_hour` eases the whole world, StageTown eases itself when built, and the look's hour loop eases its islands. A new layer of kit pieces built outside these takes the whole lift until the next hour.
 - The "no black under the moon" test pins the line `DIFFUSE_LIGHT += max(given - taken, least)`. The ease is a separate subtraction after it, so the test is unchanged.
 - Rounds 1 to 3 in this folder are the earlier pictures of this task (light cards; undersides).
 
