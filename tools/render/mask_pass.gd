@@ -53,8 +53,8 @@ const COVER := [
 	RealmKit.F.STAIRS,
 ]
 
-## The kit's own materials: buildings and dressing.
-const KIT := ["kit_toon.gdshader", "kit_clear.gdshader"]
+## The kit's own materials: buildings and dressing (and WorldModel's; its ground patch is ground).
+const KIT := ["kit_toon.gdshader", "kit_clear.gdshader", "world_model.gdshader"]
 const TINTS := ["look_cloud.gdshader", "look_mist.gdshader", "law_fx_tint.gdshader"]
 
 const SHADER := """
@@ -264,8 +264,9 @@ func _marks_alone() -> void:
 	await _save("marks3d")
 	for g: GeometryInstance3D in _marks3d:
 		g.visible = false
-	for n: GeometryInstance3D in shown:
-		n.visible = true
+	for n: Variant in shown:
+		if is_instance_valid(n):
+			(n as GeometryInstance3D).visible = true
 
 
 ## Draw the frame and save it as `name`.png.
@@ -314,9 +315,12 @@ func _hide_3d() -> Array:
 	return was
 
 
+## Show again what _hide_3d hid. A node freed meanwhile (WorldModel's batch,
+## built again while its models were hidden) is passed over (M121).
 func _unhide(nodes: Array) -> void:
-	for n: Node3D in nodes:
-		n.visible = true
+	for n: Variant in nodes:
+		if is_instance_valid(n):
+			(n as Node3D).visible = true
 
 
 func _material(m: int, c: Vector3) -> ShaderMaterial:
@@ -381,8 +385,23 @@ func _flatten() -> void:
 			var count: Variant = m.get_shader_parameter("lane_count")
 			_lanes = lanes if lanes != null else _lanes
 			_lane_count = int(count) if count != null else 0
+	_unbatch()
 	for n in view.world.find_children("*", "GeometryInstance3D", true, false):
+		# The hidden batch (its models are classed one by one) and anything
+		# already freed are not classed.
+		if not is_instance_valid(n) or n.is_queued_for_deletion() or n.has_meta(WorldModel.BATCH):
+			continue
 		_classify(n as GeometryInstance3D)
+
+
+## WorldModel.batch's one draw hidden, each model in it drawn again, to be classed.
+func _unbatch() -> void:
+	view.world.set_meta(WorldModel.BATCH_DUE, true)  # and not built again while the pass draws
+	for n in view.world.find_children("*", "MeshInstance3D", true, false):
+		if n.has_meta(WorldModel.BATCH):
+			n.visible = false
+			for b: MeshInstance3D in n.get_meta(WorldModel.BATCH):
+				WorldModel._drawn(b, 1)
 
 
 ## A woven law's signature (LawFx), which a stage view hangs under its
@@ -410,11 +429,13 @@ func _classify(g: GeometryInstance3D) -> void:
 		var m := g.material_override as ShaderMaterial
 		if m != null and m.shader != null:
 			shader_path = m.shader.resource_path
-		if g == view._vault:
+		if _ground_piece(shader_path):
+			mode = 1
+		elif g == view._vault or (view._vault and view._vault.is_ancestor_of(g)):
 			cls = Vector3(VAULT, 0, 0)
 		elif g == view._skiff:
 			cls = Vector3(EXIT, 0, 0)
-		elif g == view._pieces or g == view._walls:
+		elif g in [view._pieces, view._walls] or (view._pieces and view._pieces.is_ancestor_of(g)):
 			cls = Vector3(PIECE, 0, 0)
 		elif (
 			g == view.overlay
@@ -429,9 +450,8 @@ func _classify(g: GeometryInstance3D) -> void:
 			_marks3d.append(g)
 			g.visible = false
 			return
-		elif _town_building(g):
-			# The town's houses (StageTown) stand on open tiles round the
-			# island: buildings by what they are, not by the tile below.
+		elif _town_building(g) or (WorldModel.is_model(g) and _in_layers(g)):
+			# The town's houses and sculpted buildings: by what they are, not the tile below.
 			cls = Vector3(BUILDING, 0, 0)
 		elif _town_figure(g):
 			# The town's residents and workers (StageTown): life in the
@@ -475,6 +495,14 @@ func _classify(g: GeometryInstance3D) -> void:
 		var mi := g as MeshInstance3D
 		for s in mi.get_surface_override_material_count():
 			mi.set_surface_override_material(s, null)
+
+
+## Whether a mesh drawn with the shader at `shader_path` is a sculpted
+## model's ground piece: its own (world_model_ground.gdshader), or its batch's
+## joined pieces (world_model_ground_batch.gdshader). Either is ground, not the
+## building on it (M121).
+func _ground_piece(shader_path: String) -> bool:
+	return shader_path.get_file() in ["world_model_ground.gdshader", "world_model_ground_batch.gdshader"]
 
 
 ## Whether `g` is under the screen's layers over the realm (StageView).

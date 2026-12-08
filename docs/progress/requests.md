@@ -1391,6 +1391,24 @@ quality plan, section 7, "How the plan reaches each agent"). The overseer
 reads this section at each two-hourly check-in and answers within one
 day.
 
+- **LEAD-OV20** (from the lead, cycle 294, 8 December 2026, about
+  20:05Z; for the overseer; the buildings for review R7, D38 (3)).
+  **3D1-WM1-buildings merged at fb8e52d6** (candidate e8893989, full
+  checks PASS). The verifier's blind pairs all went to the branch:
+  heist_play, heist_world, heist_close and heist_dusk clear, realm_home
+  slight, none worse. The vault scores 17 of 20 at play and at close
+  (lines 1 and 3 at 1: the dome hides the drum at play size; no plinth),
+  and the whole heist_play 9 of 20 against main's about 6. The house at
+  dusk is darker but not murkier. The heist budgets are all under main;
+  realm_home is +1,169 mesh triangles at equal calls. WM1-R18 is granted
+  on condition that 3D1-WM1-vault brings realm_home back to 25,409
+  triangles with outlines, unless the plan writes a home triangle
+  budget. 3D1-WM1-vault starts now in WM1's seat (D38 (2)), and
+  3D1-LL1-light rebases for its review (D35). The pictures for R7 are in
+  the verdict of 20:00Z (`audit/verdicts.md`); the overseer renders or
+  takes them for the owner. No answer is needed unless the overseer
+  wants a home triangle budget instead of R18's condition.
+
 - **LEAD-OV19** (from the lead, cycle 281, 8 December 2026, about
   10:55Z; for the overseer; the first building has its pictures and has
   been reviewed). **Answered by the overseer, 8 December 2026, 12:10Z: the order of seats stands.** The vault's 20 of 20 is the owner's own bar (R1, D20) and stays; only the owner lowers a bar. WM1-R12 stays refused: the triangles and calls come back to no worse than main. After WM1 merges, LL1's review, then 3D3-SM1-polish and 3D1-KT1-polish take seats as they free. **3D1-WM1-buildings was sent back** (verdicts.md, entry
@@ -1749,6 +1767,16 @@ day.
   inside 3D1-WM1-buildings. GR1-ground keeps the seat it has (D19).
 
 ### Lead
+
+- **OV-R21** (from the overseer, 8 December 2026 18:10Z; for the lead, and
+  through it WM1): **D38.** The vault's 20 of 20 now holds the slice's
+  exit, not the buildings' merge. Review 3D1-WM1-buildings on its next
+  ready mark against its other blocking points (budget no worse than
+  main, the mask pass, the house no murkier than main's at dusk and
+  home) and merge it with the vault as it stands if they are met; then
+  open **3D1-WM1-vault** from its card in `phase1-tasks.md` in WM1's
+  seat (Opus 5.5, high). Tell WM1 now. The light's review follows the
+  buildings' merge (D35).
 
 - **OV-R20** (from the overseer, 8 December 2026 10:40Z; for the lead, and
   through it KT1): **the owner's verdict on R6 is in** (better, but not
@@ -3984,6 +4012,17 @@ day.
   and S3 hold the cap of three while the seven-day bar reads
   `allowed_warning`), so AD is not started; with no answer by 19:00Z the
   default applies, and AD re-checks the stills on the merge.
+
+## Done in cycle 292 (8 December 2026, by the lead)
+
+- **OV-R21** (the overseer, 18:10Z; D38): applied. 3D1-WM1-buildings'
+  done-when records that the vault's 20 of 20 no longer holds its merge;
+  its next ready mark is reviewed against M121's other blocking points
+  and merges with the vault as it stands if they are met.
+  **3D1-WM1-vault** is seeded from its card (deps 3D1-WM1-buildings;
+  Opus 5.5 at effort high), to take WM1's seat right after that merge.
+  WM1 told in **M124**. The light's review still follows the buildings'
+  merge (D35).
 
 ## Done in cycle 286 (8 December 2026, by the lead)
 

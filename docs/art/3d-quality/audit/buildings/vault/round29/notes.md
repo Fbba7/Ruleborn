@@ -1,0 +1,23 @@
+# Vault, round 29: the plinth back to full size, a broader drum
+
+- **What changed (`tools/art/world/vault.mjs`):**
+  - Round 28 shrank the plinth's two courses to 0.8 and 0.75 to show the apron. The drum's foot (about 0.84 across) covered most of that plinth, so the vault lost pixels at play. D29's area fell to 1.467 times the hearth, under its 1.5.
+  - The plinth's courses go back to 0.92 and 0.87. The square apron (`PAD_H` 0.92, corner radius 0.3) still shows at the tile's corners, past the octagonal plinth.
+  - The drum's foot widens: `KX_DRUM` goes from 1.5 to 1.55 (its top stays at 2.12). The drum flares less towards the lid, so the dome sits less top-heavy on it.
+  - The buttresses' feet reach about 0.89 on x, still inside D20's foot (at most 0.96). The test is unchanged and passes.
+  - The shut model stays at 1477 triangles (open 1777; mid 579 and 679).
+- **Measures (audit of this round):**
+  - D29's area at play: the vault is 31,184 px, against the hearth's 20,571 px, a ratio of **1.516** (round 28: 1.467).
+  - heist_play: 58,715 mesh triangles and 89 draw calls (main: 59,158 and 91).
+  - heist_close: 53,603 mesh triangles and 80 draw calls.
+  - Heads at play: c0 1.0, c1 0.928, g0 1.0, g1 1.0. At close: c0 1.0, c2 0.994, g1 0.965. The same as round 28.
+- **Pictures:**
+  - `compare_play.jpg`: main left, this round right.
+  - `compare_close.jpg`: main, round 26, this round.
+  - `after_play.jpg` and `after_close.jpg`: this round's full frames.
+- **Result:**
+  - At play the vault stands on a full stone plinth again, with the pale apron at its front corners. The drum's walls rise straighter under the dome.
+  - The apron reads less as a ring than in round 28, but D29's area holds.
+- **Score:** about 17/20 at play, 17/20 at close.
+  - Outline 2, three tones 2, grounding 2, materials 2, three sizes of detail 2, accent 2, chunky form 1, ground 2, density 1, life 1.
+  - Still open: chunkier bevels on the plinth and drum, more small details round the foot, and a little motion.
