@@ -4,21 +4,27 @@
   "branch": "claude/3d-actors",
   "model": "Opus 5.5",
   "effort": "high",
-  "agent_state": "active",
+  "agent_state": "waiting",
   "task_id": "3D1-AC1-actors",
-  "task_state": "working",
+  "task_state": "ready",
   "claimed_at": "2026-12-08T10:21:54Z",
-  "lease_until": "2026-12-08T16:39:07Z",
-  "updated_at": "2026-12-08T13:39:07Z",
-  "expected_next_update_by": "2026-12-08T14:39:07Z",
+  "lease_until": "2026-12-08T17:09:00Z",
+  "updated_at": "2026-12-08T14:09:00Z",
+  "expected_next_update_by": "2026-12-08T15:09:00Z",
   "long_run": null,
   "progress_marker": {
-    "last_green_sha": "579a6e1f52000d87ac0dd5d70c845efe2c04dafb",
-    "next_step": "Code review of 41d51f3 (ready to merge, one Important): test 341's loose-crew ink check passed on an unset parameter. Fixed at 59eb6ad: the ink is set at build, the helper returns null when unset, and a guard taken off the rig is tested (343). Local tests 600 ok (server tests fail locally, as expected), gdlint clean. Full checks running on 59eb6ad."
+    "last_green_sha": "59eb6add6ef7babda190394aef5d248676f5124d",
+    "next_step": "Ready at 59eb6ad: round 16 (377c725) plus the code review's fix; full checks PASS (14:08Z), main 208ad51 contained. Waiting for the lead's verifier."
   },
-  "precheck": null,
+  "precheck": {
+    "sha": "59eb6add6ef7babda190394aef5d248676f5124d",
+    "state": "PASS",
+    "exit": 0,
+    "finished_at": "2026-12-08T14:08:23Z",
+    "summary": "All checks passed."
+  },
   "gate_request": null,
-  "ready_sha": null,
+  "ready_sha": "59eb6add6ef7babda190394aef5d248676f5124d",
   "stop_at": "2026-12-08T21:00:00Z",
   "acks": [
     "M88",
@@ -230,5 +236,5 @@
       "answer": "default (a) (lead, cycle 283): AC1 stops Q3 tuning at round 15 and hands off with the per-figure tables against main; the verifier judges Q3 at review on those numbers (every figure at or under main's in every picture). Applied: round 16 (review fixes) re-rendered, tables in docs/progress/AC1.md and the actors README"
     }
   ],
-  "next_step": "Full checks running on 59eb6ad (review fix on top of round 16; no render input changed, the heist figures already had their ink). Then record the precheck and set ready_sha."
+  "next_step": "Ready at 59eb6ad for the lead's verifier. Main picture for the blind comparison: before/heist_play.jpg against round16/heist_play.jpg. Q3 judged on the per-figure tables (AC1-R-q3, answer (a)). Draw calls and heist triangles under main's in every shot; outline +108 and shadows +216 explained in the handoff."
 }

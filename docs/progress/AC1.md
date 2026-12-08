@@ -1,6 +1,6 @@
 # AC1 actors track: progress
 
-- Status: Amber. A resync on M113 and M116, at round 16 (`377c725`, the review fixes of 41d51f3), main 208ad51 merged in. Draw calls won back (under main's in every shot); Q3 about halved against main but not under 5% on every figure (AC1-R-q3, answered: default (a)).
+- Status: Ready at `59eb6ad` (full checks passed, 14:08Z). A resync on M113 and M116, at round 16 (`377c725`, the review fixes of 41d51f3), main 208ad51 merged in. Draw calls won back (under main's in every shot); Q3 about halved against main but not under 5% on every figure (AC1-R-q3, answered: default (a)).
 - Progress: 0 of 1 task merged.
 - Done:
   - each crew member wears a scarf that spreads into a collar, in its role's colour, welded into its body mesh (no draw call of its own, M113);
@@ -10,7 +10,7 @@
   - figures sharing a tile are drawn apart;
   - each of the slice's cast has a sneak clip, played for the crouch gait;
   - Q3 is lower than main's on every figure, in every picture.
-- Next: full checks on 59eb6ad (the code review's one Important fix), then ready for the lead's verifier.
+- Next: the lead's verifier at `ready_sha` 59eb6ad (full checks passed at 14:08Z, main 208ad51 contained).
 - Blocked by: nothing. AC1-R-q3 (Q3 under 5% everywhere) is answered by the lead (cycle 283) with its default (a): AC1 stopped tuning at round 15; the verifier judges Q3 on the per-figure tables below (every figure at or under main's in every picture).
 - Owner decision needed: none.
 
