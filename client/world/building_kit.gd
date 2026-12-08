@@ -83,6 +83,11 @@ static func look(lvl: int, colours: Dictionary) -> Array[Color]:
 ## `detail` (`FULL`, or `MID` for the realm view and the home camera).
 static func build(geo: Geo, kind: String, mid: Vector3, side: int, lvl: int, colours: Dictionary,
 		details: Geo = null, panes: Geo = null, yaw := 0.0, detail := FULL) -> void:
+	# A sculpted kind (3D quality plan, task 5) is drawn by WorldModel when the
+	# view asked for it on this layer: the kit only records where it stands.
+	if WorldModel.take(geo, kind, mid, side, lvl, colours, yaw):
+		_dress_model(geo, kind, mid, side, lvl, colours, details, panes, yaw, detail)
+		return
 	if absf(yaw) > 0.01:
 		var tg := Geo.new()
 		var td := Geo.new()
@@ -144,6 +149,55 @@ static func build(geo: Geo, kind: String, mid: Vector3, side: int, lvl: int, col
 		_:
 			KitBuildings2.build(b, kind)
 	b._dress(kind)
+	for k in 3:
+		var layer: Geo = [b.g, b.d, b.glass][k]
+		layer.coarse = was[k]
+		layer.least = least[k]
+
+
+## The kit's dress round sculpted `kind`, which WorldModel draws (blind4's
+## "life"): the lamp post and the warm light at the door, the hearth's
+## chimney smoke, and from level 3 the flag, set on the model's roof. The
+## same layers, units and turn as `build`; no body, pad or topper.
+static func _dress_model(geo: Geo, kind: String, mid: Vector3, side: int, lvl: int, colours: Dictionary,
+		details: Geo, panes: Geo, yaw: float, detail: int) -> void:
+	if absf(yaw) > 0.01:
+		var tg := Geo.new()
+		var td := Geo.new()
+		var tp := Geo.new()
+		for t: Geo in [tg, td, tp]:
+			t.skip_down = geo.skip_down
+		_dress_model(tg, kind, Vector3.ZERO, side, lvl, colours, td, tp, 0.0, detail)
+		var xf := Transform3D(Basis(Vector3.UP, yaw), mid)
+		geo.absorb(tg, xf)
+		(details if details != null else geo).absorb(td, xf)
+		(panes if panes != null else (details if details != null else geo)).absorb(tp, xf)
+		return
+	var b := BuildingKit.new()
+	b.g = geo
+	b.d = details if details != null else geo
+	b.glass = panes if panes != null else b.d
+	b.lighter = detail == MID
+	var was: Array[bool] = [b.g.coarse, b.d.coarse, b.glass.coarse]
+	var least: Array[float] = [b.g.least, b.d.least, b.glass.least]
+	for layer: Geo in [b.g, b.d, b.glass]:
+		layer.standing(mid.y)
+		layer.coarse = layer.coarse or b.lighter
+		if b.lighter:
+			layer.least = maxf(layer.least, LEAST)
+	b.origin = mid
+	b.level = clampi(lvl, 1, 10)
+	b.palette = colours
+	b.style = KitStyle.of(KitStyle.realm_of(colours))
+	b.unit = side * 0.92
+	b._lamp()
+	if kind == "hearth":
+		# The smoke from the model's chimney, which stands where the kit's did.
+		b._smoke(0.27, WorldModel.height_at(kind, 0.27, -0.16, 0.05), -0.16)
+	if b.level >= 3:
+		var ridge := WorldModel.height_at(kind, -0.32, -0.22)
+		if ridge > 0.3:
+			b.flag(-0.32, ridge - 0.03, -0.22, 0.42)
 	for k in 3:
 		var layer: Geo = [b.g, b.d, b.glass][k]
 		layer.coarse = was[k]
@@ -385,15 +439,7 @@ func _dress(kind: String) -> void:
 		if level >= 10:
 			KitBuildings2.crown(self, kind)
 		return
-	# The lamp post at the footprint's front corner.
-	var lx := 0.48
-	var lz := 0.46
-	cyl(0.018, 0.014, 0.4, KitStyle.WOOD_DARK, lx, 0, lz, 5)
-	box(0.07, 0.08, 0.07, KitStyle.lit(Color("#FFD27A"), 0.75), lx, 0.44, lz)
-	cone(0.06, 0.05, KitStyle.WOOD_DARK, lx, 0.48, lz, 4)
-	# Warm light spilling onto the ground at the door and under the lamp.
-	glass.ring(place(0, 0.012, 0.5), 0.0, 0.2 * unit, Color(Color("#FFB860"), 0.35), 8)
-	glass.ring(place(lx, 0.014, lz), 0.0, 0.13 * unit, Color(Color("#FFB860"), 0.35), 6)
+	_lamp()
 	_topper()
 	if level >= 3:
 		flag(-0.32, top * 0.82, -0.22, 0.42)
@@ -422,6 +468,18 @@ func _dress(kind: String) -> void:
 		stop()
 	if level >= 10:
 		KitBuildings2.crown(self, kind)
+
+
+## The lamp post at the footprint's front corner, and the warm light it and
+## the door spill onto the ground.
+func _lamp() -> void:
+	var lx := 0.48
+	var lz := 0.46
+	cyl(0.018, 0.014, 0.4, KitStyle.WOOD_DARK, lx, 0, lz, 5)
+	box(0.07, 0.08, 0.07, KitStyle.lit(Color("#FFD27A"), 0.75), lx, 0.44, lz)
+	cone(0.06, 0.05, KitStyle.WOOD_DARK, lx, 0.48, lz, 4)
+	glass.ring(place(0, 0.012, 0.5), 0.0, 0.2 * unit, Color(Color("#FFB860"), 0.35), 8)
+	glass.ring(place(lx, 0.014, lz), 0.0, 0.13 * unit, Color(Color("#FFB860"), 0.35), 6)
 
 
 ## The realm's mark on every roof (the design's `topper`, :749–755): crystals

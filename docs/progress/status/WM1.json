@@ -4,23 +4,23 @@
   "branch": "claude/3d-world-models",
   "model": "Opus 5.5",
   "effort": "high",
-  "agent_state": "working",
-  "task_id": "3D1-WM1-hero-piece",
-  "task_state": "in_progress",
-  "claimed_at": "2026-12-01T02:25:00Z",
-  "lease_until": "2026-12-01T12:00:00Z",
-  "updated_at": "2026-12-01T09:21:00Z",
-  "expected_next_update_by": "2026-12-01T10:06:00Z",
+  "agent_state": "active",
+  "task_id": "3D1-WM1-buildings",
+  "task_state": "working",
+  "claimed_at": "2026-12-08T06:46:28Z",
+  "lease_until": "2026-12-08T11:42:08Z",
+  "updated_at": "2026-12-08T08:42:08Z",
+  "expected_next_update_by": "2026-12-08T09:42:08Z",
   "long_run": null,
   "progress_marker": {
-    "last_green_sha": "6dc0502f4961dc4b375e1f8dbbd17c68b166608a",
-    "next_step": "full checks green on 6dc0502f (main of cycle 229 merged since: docs only); owners diff names only client/tests/world_tests.gd, so ready once WM1-R4 is granted (then merge main, re-run the owners diff and the checks if code moved, set ready_sha)"
+    "last_green_sha": "eb7a68e0899f83774ec8fcfe29fd2b4887182ce6",
+    "next_step": "2362777e pushed (final audit set with the rings' show-through, WM1-R14). Full checks of 2362777e running; owners diff passes; blind comparison of the final set running; then the handoff and ready."
   },
   "precheck": {
-    "sha": "6dc0502f4961dc4b375e1f8dbbd17c68b166608a",
+    "sha": "89edfc6a0008a5d516a1fc118a61a77d8acbae44",
     "state": "PASS",
     "exit": 0,
-    "finished_at": "2026-12-01T08:11:31Z",
+    "finished_at": "2026-12-08T08:23:27Z",
     "summary": "All checks passed."
   },
   "gate_request": null,
@@ -36,41 +36,117 @@
       "id": "M70",
       "acked_at": "2026-12-01T06:00:00Z",
       "note": "props/ folders left to KT1; vault node lines in world_view.gd only; merge main first if second"
+    },
+    {
+      "id": "OV-R8",
+      "acked_at": "2026-12-02T00:25:00Z",
+      "note": "D25: start now, merge after LL1's two tasks; read reference, plan 4-8 and 12, the card"
+    },
+    {
+      "id": "M82",
+      "acked_at": "2026-12-02T02:58:54Z",
+      "note": "WM1-R5..R8 granted; merge main before hand-off, keep LL1-light's and SM1-stealth's lines; fx_ground.gd: pieces() loop only"
+    },
+    {
+      "id": "M87",
+      "acked_at": "2026-12-02T02:58:54Z",
+      "note": "shared 60,000-triangle budget with KT1-props (second to merge measures); world_tests.gd shared with LL1 (second merges main first, keeps both)"
+    },
+    {
+      "id": "M91",
+      "acked_at": "2026-12-02T05:21:19Z",
+      "note": "WM1-R9 granted (look_light_shadows_tests.gd, the 4-line _footprint change only); applied with WM1-R8 after merging main with LL1-light in, keeping LL1's changes. WM1-R10 to the overseer; default applies meanwhile"
+    },
+    {
+      "id": "M95",
+      "acked_at": "2026-12-02T06:34:38Z",
+      "note": "D28: WM1-R10's default stands; the vault leads by mass and footprint, at least 1.5x the play-camera screen area of any other building; spires may stand taller; ratio reported in the handoff"
+    },
+    {
+      "id": "M102",
+      "acked_at": "2026-12-02T08:44:00Z",
+      "note": "D29 (OV-R12): vault at least 1.5x the screen area of the hearth and garden (heist pictures), as wide as the 3.0 m test allows against the storehouse; spires and the kit's kinds out; heads at least 80% seen; round 14 meets it (1.50, 2.00, 1.29)"
+    },
+    {
+      "id": "OV-R17",
+      "acked_at": "2026-12-08T06:46:28Z",
+      "note": "D34: D25's hold lifted; merge on main's light on my own blind comparison and card; re-render on today's main and mark ready"
     }
   ],
   "requests": [
     {
-      "id": "WM1-R1",
+      "id": "WM1-R5",
       "to": "lead",
-      "ask": "owners exception for 3D1-WM1-hero-piece on client/world/world_view.gd (SC1's: the vault node becomes the loaded model, 3 small hunks) and client/tests/run.gd (one line, WorldModelTests)",
-      "default": "the lead adds the exception at merge"
+      "ask": "owners exception for 3D1-WM1-buildings on client/world/world_view.gd (lead's): in _build_statics, set an opt-in meta on kit.hero before kit.build() and add the sculpted buildings after it (about 4 lines, beside the WM1-R1 vault hunks)",
+      "default": "granted at merge, as WM1-R1 was",
+      "answer": "granted by the lead in cycle 250 (M82)"
     },
     {
-      "id": "WM1-R2",
+      "id": "WM1-R6",
       "to": "lead",
-      "ask": "add `node --test tools/art/world/test/export_world.test.mjs` to tools/check_all.sh beside the ui_bake test (about 15 s; needs tools/art/node_modules, i.e. `npm ci` in tools/art, and python3 with PIL)",
-      "default": "the lead adds the line at merge; until then I run the test in my own pre-check and record its output in the handoff"
+      "ask": "owners exception for 3D1-WM1-buildings on client/world/fx_ground.gd (lead's): in pieces(), live wards and standing pylons of the slice's kinds are drawn as sculpted models by WorldModel and skipped in the merged mesh (a few lines in the loop); broken and dead ones stay PieceKit's",
+      "default": "granted at merge, as WM1-R1 was",
+      "answer": "granted by the lead in cycle 250 (M82)"
     },
     {
-      "id": "WM1-R3",
+      "id": "WM1-R7",
       "to": "lead",
-      "ask": "client/tests/run.gd is at gdlint's 1000-line limit on main, so the branch swaps KitTests' line for WorldModelTests' line and WorldModelTests.run() runs KitTests first",
-      "default": "the lead keeps it so; or splits run.gd when another task needs a line"
+      "ask": "owners exception for 3D1-WM1-buildings on client/tests/world_tests.gd and client/tests/run.gd only if a new shader or test file must be listed (one line each)",
+      "default": "granted at merge if used; the handoff will say whether it was",
+      "answer": "granted by the lead in cycle 250 (M82)"
     },
     {
-      "id": "WM1-R4",
+      "id": "WM1-R8",
       "to": "lead",
-      "ask": "owners exception for 3D1-WM1-hero-piece on client/tests/world_tests.gd, _materials only: the kit list gains world_model.gdshader and world_model_ground.gdshader, and a mesh in world_model.gdshader counts toward the 8 figures and hero features only with no next pass (D16: soft, no ink); its count was 7 of 8 in the full run once the assembled vault's ink went. The 8, the ink width and the sky check are unchanged",
-      "default": "the lead adds the exception to the task in backlog.json; I mark ready (the full checks green) at the next status update after it is granted"
+      "ask": "owners exception for 3D1-WM1-buildings on client/world/stage_town.gd (home screen): the sculpted kinds are drawn through WorldModel instead of the merged kit mesh (a few lines in the building loop)",
+      "default": "granted at merge, as WM1-R1 was",
+      "answer": "granted by the lead in cycle 250 (M82)"
+    },
+    {
+      "id": "WM1-R9",
+      "to": "lead",
+      "ask": "owners exception for 3D1-WM1-buildings on client/tests/look_light_shadows_tests.gd (LL1's): with WM1-R8 the home's sculpted buildings stand as their own models beside StageTown.houses, so _footprint (the town's houses as drawn) also merges the AABBs of the town's children that have meta \"model\" (4 lines; the check and its assertion unchanged). Without it _follow reads only the doorstep and fails although the patches do follow the model (measured: one laid at each mid, moved and removed with the building). The patch is in docs/progress/WM1.md",
+      "default": "if granted, WM1-R8 and this 4-line change land together before ready; if not answered by ready, the home screen stays on the kit and the handoff says so",
+      "answer": "granted by the lead in cycle 256 (M91); lands with WM1-R8 after main (with LL1-light) is merged in"
+    },
+    {
+      "id": "WM1-R10",
+      "to": "lead",
+      "ask": "D20 says the vault is taller and wider than any other building of the realm. It is now wider than every sculpted kind and taller than every broad one (hearth 2.0, storehouse 1.86, garden 1.48; vault 3.03 m), but the two spire kinds, star_well (3.8 m) and guardian_post (4.3 m with its flag), stay taller: they are slim towers. Raising the vault above them would make it about 2.7x its old height, far past D20's 'about 1.6x'. For the overseer (D20)",
+      "default": "the vault leads in width and mass and is taller than every broad building; the spires keep their height. The handoff says so",
+      "answer": "sent to the overseer as LEAD-OV10 (cycle 256); answered by D28 (OV-R11, M95, cycle 258): the default stands, measured as screen area"
+    },
+    {
+      "id": "WM1-R11",
+      "to": "lead",
+      "ask": "For the overseer (D28). Measured at the play camera (WM1.md, Handoff): the vault covers 0.94x the guardian post, 0.97x the star well, 1.09x the storehouse, 1.26x the hearth and 1.68x the garden. 1.5x every sculpted kind needs the vault about 1.26x bigger; in the sneak still that hides crew c0's head (30% seen, Q4 needs 80%; it fails past about 1.17x), puts its foot past its tile and makes it about 2x the hero piece's size, against D28's 'about 1.6 times'. 1.5x the kit's keeper's spire (side 3) would need about 1.67x. Which should give way? Round 14 applied the default: 1.50x the hearth, 2.00x the garden, 1.29x the storehouse; the storehouse's 1.5x is stopped by the heist test's 3.0 m width, not by Q4 (c0 0.945).",
+      "default": "the spires (star well, guardian post) and the kit's kinds stay out of the area comparison, as they are out of the height one; the vault's upper part (drum top and dome, foot unchanged) grows until it covers 1.5x every broad building (storehouse, hearth, garden), as long as every head by it stays at least 80% seen; if Q4 stops it first, it stops there and the handoff gives the ratio reached",
+      "answer": "answered by D29 (LEAD-OV12, OV-R12, M102, cycle 262): the second reading; round 14 meets it"
+    },
+    {
+      "id": "WM1-R12",
+      "to": "lead (for the overseer, as D31 was)",
+      "ask": "a stated budget exception for 3D1-WM1-buildings' draw calls (plan section 8, rule 6): each sculpted model is two draws, its body and its 'Ground' contact patch, which LL1's shadow code reads, so they cannot be merged; the rings' show-through (WM1-R14) adds one more. Against main f5741a17 (final/*/audit.json): heist_play 95 calls (main 90, +5; frame 148 of 150), heist_world and heist_dusk 94 (89, +5), heist_close 82 (81, +1), realm_home 104 (93, +11), builder 101 (88, +13). Mesh triangles: heist_world 58,097 (56,820, +1,277; within section 21.3's 60,000 shared with KT1-props), heist_close 51,923 (52,018, -95), realm_home 25,513 (23,902, +1,611), builder 30,931 (28,089, +2,842). realm_home and builder are over 150 frame draws on main too (164, 165).",
+      "default": "granted as stated at merge, as D31 was for the light task; if refused, I merge each screen's ground patches into one draw per layer (about one round)",
+      "answer": null
+    },
+    {
+      "id": "WM1-R13",
+      "to": "lead",
+      "ask": "extend WM1-R5's world_view.gd exception by one line in set_sky_hour: RealmKit.by_hour(statics, look.hour) becomes WorldModel.relight(self, look.hour), the fix for the code review's finding that the sky hour did not relight the sculpted models (it relights the kit and every model under the view)",
+      "default": "granted at merge, as WM1-R5 was",
+      "answer": null
+    },
+    {
+      "id": "WM1-R14",
+      "to": "lead",
+      "ask": "extend WM1-R5's world_view.gd exception by one more line (216): the crew rings' material becomes WorldModel.show_through(clear_material(0.85)), a second pass that draws a ring where a sculpted building hides it, and only there (the bodies write the stencil, the pass reads it; a figure's own body still hides its ring). It keeps the card's 'markers by it at least 80% visible' at D29's size: c0's ring behind the vault goes from 0.55 to 0.97 seen. Cost: 1 draw per picture, +152 to +456 mesh triangles. The compare against main shows no Q3 regression (heist_dusk c2 better: 0.143 against 0.179). For the overseer as a note on D29: the fresh blind scorer flagged that at D29's size the vault hides about half the selected Scout's body in every heist picture (head and ring visible); I keep D29's size",
+      "due": "2026-12-09T12:00:00Z",
+      "default": "granted at merge, as WM1-R5 and WM1-R13 were; if refused, I revert that line and report the ring measure (0.55) as a known gap",
+      "answer": null
     }
   ],
-  "answers": [
-    {
-      "id": "WM1-R3",
-      "by": "lead",
-      "in": "cycle 229",
-      "answer": "the default: the swap stays; a split of run.gd becomes a lead task if a fourth suite needs a line"
-    }
-  ],
-  "notes": "The game places the vault through WorldView's vault piece (world_view.gd, the heist and StageView's home both), not through BuildingKit; the swap stays there (WM1-R1) with the kit's detail level choosing FULL or MID. BuildingKit's own 'vault' kind (universe islands, the builder's town) stays assembled."
+  "answers": [],
+  "notes": "Lead cycle 248 (OV-R8, D25): work now on the branch; merge only after 3D1-LL1-shadows and 3D1-LL1-light are on main; final pictures and the route's four conditions checked on that main. Hero piece requests WM1-R1 to WM1-R4 were resolved at its merge (cec2fbe6).",
+  "merged_sha": null
 }

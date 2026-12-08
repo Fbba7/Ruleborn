@@ -2,37 +2,277 @@
   "generator": "tools/art/world/export_world.mjs",
   "realm": "heart (tinted in the game)",
   "buildings": {
+    "garden": {
+      "levels": {
+        "full": {
+          "size": 512,
+          "tris": {
+            "body": 1770
+          },
+          "files": [
+            "garden.glb",
+            "garden_mask.png",
+            "garden_paint.jpg"
+          ],
+          "bytes": 259383
+        },
+        "mid": {
+          "size": 256,
+          "tris": {
+            "body": 680
+          },
+          "files": [
+            "garden_mid.glb",
+            "garden_mid_mask.png",
+            "garden_mid_paint.jpg"
+          ],
+          "bytes": 92754
+        }
+      },
+      "source": "tools/art/world/garden.mjs",
+      "source_sha1": "3764f646c4a17c5cbf6cb3deaa32d640b6a75c12"
+    },
+    "guardian_post": {
+      "levels": {
+        "full": {
+          "size": 512,
+          "tris": {
+            "body": 1778
+          },
+          "files": [
+            "guardian_post.glb",
+            "guardian_post_mask.png",
+            "guardian_post_paint.jpg"
+          ],
+          "bytes": 279053
+        },
+        "mid": {
+          "size": 256,
+          "tris": {
+            "body": 690
+          },
+          "files": [
+            "guardian_post_mid.glb",
+            "guardian_post_mid_mask.png",
+            "guardian_post_mid_paint.jpg"
+          ],
+          "bytes": 103292
+        }
+      },
+      "source": "tools/art/world/guardian_post.mjs",
+      "source_sha1": "aad5fa55d37da3ae16ff9f16893e45dde1ffd160"
+    },
+    "hearth": {
+      "levels": {
+        "full": {
+          "size": 512,
+          "tris": {
+            "body": 1774
+          },
+          "files": [
+            "hearth.glb",
+            "hearth_mask.png",
+            "hearth_paint.jpg"
+          ],
+          "bytes": 241350
+        },
+        "mid": {
+          "size": 256,
+          "tris": {
+            "body": 688
+          },
+          "files": [
+            "hearth_mid.glb",
+            "hearth_mid_mask.png",
+            "hearth_mid_paint.jpg"
+          ],
+          "bytes": 77710
+        }
+      },
+      "source": "tools/art/world/hearth.mjs",
+      "source_sha1": "d596f5200b19453a16984cb072a2f1823cecc774"
+    },
+    "pylon_life": {
+      "levels": {
+        "full": {
+          "size": 512,
+          "tris": {
+            "body": 1769
+          },
+          "files": [
+            "pylon_life.glb",
+            "pylon_life_mask.png",
+            "pylon_life_paint.jpg"
+          ],
+          "bytes": 289998
+        },
+        "mid": {
+          "size": 256,
+          "tris": {
+            "body": 680
+          },
+          "files": [
+            "pylon_life_mid.glb",
+            "pylon_life_mid_mask.png",
+            "pylon_life_mid_paint.jpg"
+          ],
+          "bytes": 114813
+        }
+      },
+      "source": "tools/art/world/pylon_life.mjs",
+      "source_sha1": "f245d279b3b41c587fef8d2ccbecd3c900bccdca"
+    },
+    "star_well": {
+      "levels": {
+        "full": {
+          "size": 512,
+          "tris": {
+            "body": 1772
+          },
+          "files": [
+            "star_well.glb",
+            "star_well_mask.png",
+            "star_well_paint.jpg"
+          ],
+          "bytes": 228239
+        },
+        "mid": {
+          "size": 256,
+          "tris": {
+            "body": 685
+          },
+          "files": [
+            "star_well_mid.glb",
+            "star_well_mid_mask.png",
+            "star_well_mid_paint.jpg"
+          ],
+          "bytes": 87729
+        }
+      },
+      "source": "tools/art/world/star_well.mjs",
+      "source_sha1": "95eb2d272b55379d7305001bf90b976a4d6a1634"
+    },
+    "storehouse": {
+      "levels": {
+        "full": {
+          "size": 512,
+          "tris": {
+            "body": 1773
+          },
+          "files": [
+            "storehouse.glb",
+            "storehouse_mask.png",
+            "storehouse_paint.jpg"
+          ],
+          "bytes": 248425
+        },
+        "mid": {
+          "size": 256,
+          "tris": {
+            "body": 690
+          },
+          "files": [
+            "storehouse_mid.glb",
+            "storehouse_mid_mask.png",
+            "storehouse_mid_paint.jpg"
+          ],
+          "bytes": 69248
+        }
+      },
+      "source": "tools/art/world/storehouse.mjs",
+      "source_sha1": "300bcfde7762773a179b49ceba33ea409c7de62b"
+    },
     "vault": {
       "levels": {
         "full": {
           "size": 512,
           "tris": {
-            "shut": 1478,
-            "open": 1778
+            "shut": 1475,
+            "open": 1773
           },
           "files": [
             "vault.glb",
-            "vault_paint.jpg",
-            "vault_mask.png"
+            "vault_mask.png",
+            "vault_paint.jpg"
           ],
-          "bytes": 325367
+          "bytes": 336569
         },
         "mid": {
           "size": 256,
           "tris": {
-            "shut": 575,
-            "open": 675
+            "shut": 577,
+            "open": 677
           },
           "files": [
             "vault_mid.glb",
-            "vault_mid_paint.jpg",
-            "vault_mid_mask.png"
+            "vault_mid_mask.png",
+            "vault_mid_paint.jpg"
           ],
-          "bytes": 122632
+          "bytes": 119894
         }
       },
       "source": "tools/art/world/vault.mjs",
-      "source_sha1": "99eece970dddc471097ab77620acbb3cb50a7ff1"
+      "source_sha1": "941ac0757469cfcf60802e6a1ca3e6f2572399d5"
+    },
+    "ward_lantern_glare": {
+      "levels": {
+        "full": {
+          "size": 512,
+          "tris": {
+            "body": 1779
+          },
+          "files": [
+            "ward_lantern_glare.glb",
+            "ward_lantern_glare_mask.png",
+            "ward_lantern_glare_paint.jpg"
+          ],
+          "bytes": 249451
+        },
+        "mid": {
+          "size": 256,
+          "tris": {
+            "body": 680
+          },
+          "files": [
+            "ward_lantern_glare_mid.glb",
+            "ward_lantern_glare_mid_mask.png",
+            "ward_lantern_glare_mid_paint.jpg"
+          ],
+          "bytes": 103278
+        }
+      },
+      "source": "tools/art/world/ward_lantern_glare.mjs",
+      "source_sha1": "4789c4d79b0d63491cc3b9844aa8766506e1645c"
+    },
+    "ward_static_coil": {
+      "levels": {
+        "full": {
+          "size": 512,
+          "tris": {
+            "body": 1778
+          },
+          "files": [
+            "ward_static_coil.glb",
+            "ward_static_coil_mask.png",
+            "ward_static_coil_paint.jpg"
+          ],
+          "bytes": 286356
+        },
+        "mid": {
+          "size": 256,
+          "tris": {
+            "body": 688
+          },
+          "files": [
+            "ward_static_coil_mid.glb",
+            "ward_static_coil_mid_mask.png",
+            "ward_static_coil_mid_paint.jpg"
+          ],
+          "bytes": 114582
+        }
+      },
+      "source": "tools/art/world/ward_static_coil.mjs",
+      "source_sha1": "521b36ccb13cd83adb521f7d095d6371462e35c1"
     }
   }
 }

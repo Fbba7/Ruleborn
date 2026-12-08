@@ -213,7 +213,7 @@ func _build_stage() -> void:
 	world.add_child(sight_edge)
 	_rings = MeshInstance3D.new()
 	_rings.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	_rings.material_override = clear_material(0.85)
+	_rings.material_override = WorldModel.show_through(clear_material(0.85))
 	world.add_child(_rings)
 	effects = Node3D.new()
 	effects.name = "Effects"
@@ -225,7 +225,7 @@ func _build_stage() -> void:
 func set_sky_hour(when: int) -> void:
 	hour = when
 	look.set_hour(when)
-	RealmKit.by_hour(statics, look.hour)
+	WorldModel.relight(self, look.hour)
 	_light_figures()
 
 
@@ -310,11 +310,12 @@ func _build_statics() -> void:
 	kit.buildings = buildings
 	kit.island_seed = seed_from
 	kit.detail = kit_detail
-	kit.build()
+	WorldModel.build(kit)
 	# The kit's layers with its own materials (T3: they carry its idle motion).
 	for mi: MeshInstance3D in kit.instances():
 		statics.add_child(mi)
 	RealmKit.by_hour(statics, look.hour)
+	WorldModel.stand(statics, kit, kit_detail, look.hour)
 	# The Vault, the pylons and the wards change as the heist goes, so each
 	# is its own piece.
 	# The vault is sculpted and painted in advance (3D quality plan, task H).
