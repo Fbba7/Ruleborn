@@ -1,23 +1,23 @@
 # WM1 world models: progress
 
-- Status: 3D1-WM1-buildings (task 5) was sent back on c37dbc48 (M119). Every item is answered below, and the task is ready again at READY_SHA (full checks PASS, owners diff passes). It waits for the lead's verifier.
+- Status: 3D1-WM1-buildings (task 5) was sent back on c37dbc48 (M119). Every item is answered below, and the task is ready again at 0daf6869 (full checks PASS, owners diff passes). It waits for the lead's verifier.
 - Earlier: 3D1-WM1-hero-piece: merged at cec2fbe6 (ready at 721a48de); four render-look-revise rounds, scored 13 of 14 (18.6 of 20) by my own reading; full checks green.
 - Progress: 1 of 2 tasks merged.
 - Done: M119's items 2, 3 and 4. The vault went through rounds 17 to 31 for item 1. It stands at 14 of 20 at play and 16 of 20 at close (blind), not 20 of 20.
-- Next: the lead's verifier reviews 3D1-WM1-buildings at READY_SHA.
+- Next: the lead's verifier reviews 3D1-WM1-buildings at 0daf6869.
 - Blocked by: none.
 - Owner decision needed: none.
 
 | Deliverable | Weight (h) | Status | Evidence |
 |---|---:|---|---|
 | 3D1-WM1-hero-piece | 16 | merged at cec2fbe6 | `docs/art/3d-quality/audit/hero/round1` to `round4`; handoff below |
-| 3D1-WM1-buildings | | ready again at READY_SHA (send-back of c37dbc48) | `docs/art/3d-quality/audit/buildings/` (final set in `final/`); handoff below |
+| 3D1-WM1-buildings | | ready again at 0daf6869 (send-back of c37dbc48) | `docs/art/3d-quality/audit/buildings/` (final set in `final/`); handoff below |
 
 ## Handoff
 
 ### 3D1-WM1-buildings (task 5): send-back of c37dbc48 (M119), ready again
 
-- **Ready (READY_TIME):** ready_sha `READY_SHA`. The integration branch (52f17197) is merged in (c0599bc0); it carries KT1-props, so this is the combined build M115 asks for.
+- **Ready (2026-12-08 15:02Z):** ready_sha `0daf68695605b1a4614c3d996dfa8d8d4fa6b2b3`. The integration branch (52f17197) is merged in (c0599bc0); it carries KT1-props, so this is the combined build M115 asks for.
 - **Item 1, the vault's score.** Rounds 17 to 31 (`audit/buildings/vault/round17` to `round30`), each rendered at play and close, looked at and scored. The rejected rounds are kept as `_rejected` folders, with notes saying why.
   - 17: a wider foot and a flatter dome (the "top-heavy mushroom").
   - 18 and 19: a brighter drum stone; a bronze rim band, drum blocks and buttresses (the gold ribs are no longer the only strong material).
@@ -60,8 +60,8 @@
   - Minors left open, stated for the lead: the batch key ignores a model's tint, motion and glow (glow and motion are set once from the model's spec when it is made); a moving model's pivot is not turned with the model when it is batched; the batch's layers keep their own mipmaps rather than the source textures'; `world_tests`' `_materials` counts shaders, not materials.
 - **Checks.**
   - Client tests: 629 tests on 9f4f7e82: 604 ok; the 25 not ok are the tests against the server, which this container does not run. The new tests (520, 521, 524, 525 and the mask pass's 518) are ok.
-  - Full checks of `READY_SHA`: PRECHECK_LINE
-  - Owners diff against the integration branch: `python3 tools/coord/owners.py diff 3D1-WM1-buildings origin/claude/videogame-project-analysis-ewkkk2 READY_SHA`: "every changed path is inside its files" (the integration branch at 58e068f6, which adds only the lead's status to 52f17197).
+  - Full checks of `0daf6869`: PASS, "All checks passed." (finished 15:02:12Z, exit 0); recorded in status/WM1.json. It adds only the gdlint order fix (two constants moved into their blocks) to 9f4f7e82.
+  - Owners diff against the integration branch: `python3 tools/coord/owners.py diff 3D1-WM1-buildings origin/claude/videogame-project-analysis-ewkkk2 0daf68695605b1a4614c3d996dfa8d8d4fa6b2b3`: "every changed path is inside its files" (the integration branch at 58e068f6, which adds only the lead's status to 52f17197).
 - **Known gaps.**
   - **The vault's 20 of 20 is not reached** (blind 14 at play, 16 at close). The weakest line is the drum's right third: under the game's own light, paint changes there barely show (rounds 27, 30, 31). A next try would change the drum's form, with deeper block joints on the right or a buttress throwing its shadow there.
   - Chunky form and density stay at 1 each: chunkier bevels on the plinth and drum, more small details round the foot.

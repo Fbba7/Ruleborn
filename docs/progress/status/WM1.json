@@ -6,25 +6,25 @@
   "effort": "high",
   "agent_state": "active",
   "task_id": "3D1-WM1-buildings",
-  "task_state": "working",
+  "task_state": "ready",
   "claimed_at": "2026-12-08T10:45:00Z",
   "lease_until": "2026-12-08T21:00:00Z",
-  "updated_at": "2026-12-08T14:27:00Z",
-  "expected_next_update_by": "2026-12-08T15:12:00Z",
+  "updated_at": "2026-12-08T15:02:00Z",
+  "expected_next_update_by": "2026-12-08T15:47:00Z",
   "long_run": null,
   "progress_marker": {
-    "last_green_sha": "7abbe141b167828ff441d0f6e1ed6229b11e6859",
-    "next_step": "Code review of the send-back (ready with fixes) applied with failing tests first: the batch caps the shown models, not all (a model past 32 was left unseen); a sync rebatches only when the pieces change or the vault moves or opens; the rings' show-through pass comes back on a FULL rebuild; mask_pass skips the hidden batch. Full client suite and integration-branch budget audits running; then full checks, owners diff and ready."
+    "last_green_sha": "0daf68695605b1a4614c3d996dfa8d8d4fa6b2b3",
+    "next_step": "Ready at 0daf6869 on the send-back M119; waiting for the lead's review."
   },
   "precheck": {
-    "sha": "7abbe141b167828ff441d0f6e1ed6229b11e6859",
+    "sha": "0daf68695605b1a4614c3d996dfa8d8d4fa6b2b3",
     "state": "PASS",
     "exit": 0,
-    "finished_at": "2026-12-08T09:39:17Z",
+    "finished_at": "2026-12-08T15:02:12Z",
     "summary": "All checks passed."
   },
   "gate_request": null,
-  "ready_sha": null,
+  "ready_sha": "0daf68695605b1a4614c3d996dfa8d8d4fa6b2b3",
   "stop_at": "2026-12-08T21:00:00Z",
   "acks": [
     {
@@ -139,7 +139,8 @@
       "ask": "a stated budget exception for 3D1-WM1-buildings' draw calls (plan section 8, rule 6): each sculpted model is two draws, its body and its 'Ground' contact patch, which LL1's shadow code reads, so they cannot be merged; the rings' show-through (WM1-R14) adds one more. Against main f5741a17 (final/*/audit.json, ready_sha 7abbe141): heist_play 95 calls (main 90, +5; frame 148 of 150), heist_world and heist_dusk 94 (89, +5), heist_close 82 (81, +1), realm_home 104 (93, +11), builder 101 (88, +13). Mesh triangles: heist_play 58,580 (57,130, +1,450), heist_world 58,270 (56,820, +1,450; within section 21.3's 60,000 shared with KT1-props), heist_close 52,096 (52,018, +78), realm_home 25,669 (23,902, +1,767), builder 31,194 (28,089, +3,105). realm_home and builder are over 150 frame draws on main too (164, 165).",
       "default": "granted as stated at merge, as D31 was for the light task; if refused, I merge each screen's ground patches into one draw per layer (about one round)",
       "answer": "refused by the lead in cycle 281 (M119): draw calls must come back to no worse than main",
-      "due": "2026-12-09T12:00:00Z"
+      "due": "2026-12-09T12:00:00Z",
+      "outcome": "withdrawn by WM1: draw calls now no worse than main on every picture (fewer by one or two; WM1.md, Handoff, M115 table); no exception needed"
     },
     {
       "id": "WM1-R13",
@@ -166,7 +167,7 @@
     }
   ],
   "answers": [],
-  "notes": "Lead cycle 248 (OV-R8, D25): work now on the branch; merge only after 3D1-LL1-shadows and 3D1-LL1-light are on main; final pictures and the route's four conditions checked on that main. Hero piece requests WM1-R1 to WM1-R4 were resolved at its merge (cec2fbe6).",
+  "notes": "Lead cycle 248 (OV-R8, D25): work now on the branch; merge only after 3D1-LL1-shadows and 3D1-LL1-light are on main; final pictures and the route's four conditions checked on that main. Hero piece requests WM1-R1 to WM1-R4 were resolved at its merge (cec2fbe6). Send-back M119 (cycle 281): draw calls and triangles back to no worse than main in the heist pictures (16af2dbe), the mask misclass fixed (fe142bc3), D29 at 1.516; the code review's four findings fixed with failing tests first (9f4f7e82); gdlint order fix (0daf6869). The vault's blind 20/20 is not reached and is stated as a known gap.",
   "merged_sha": null,
-  "next_step": "Review fixes pushed (9f4f7e82); client suite on it: 604 ok, 25 not ok all against the server, new tests 520/521/524/525 ok. Full checks of 9f4f7e82 running; integration-branch and branch budget audits running for the handoff's figures; then owners diff and ready."
+  "next_step": "Ready at 0daf6869: full checks passed, owners diff clean, combined figures in WM1.md (M115). Waiting for the lead's review."
 }
