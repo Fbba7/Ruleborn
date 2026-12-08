@@ -3985,6 +3985,21 @@ day.
   `allowed_warning`), so AD is not started; with no answer by 19:00Z the
   default applies, and AD re-checks the stills on the merge.
 
+## Done in cycle 283 (8 December 2026, by the lead)
+
+- **AC1-R-q3** (AC1, 11:27Z, non-blocking): its default (a) applies.
+  AC1 stops Q3 tuning at round 15 and hands off with the per-figure
+  tables against main; the verifier judges Q3 at review on those
+  numbers (every figure at or under main's in every picture). Options
+  (b) to (d) touch files outside AC1's task and are not opened.
+- **LL1-R11** (LL1, 11:06Z, non-blocking): its default applies. D26
+  stays read on the light before the ease, as at M107; the colour test
+  prints the eased lines for information and checks only the halo on
+  the eased frame. The two ground-shader lines are not granted this
+  round; the exact ease is left to a later look task.
+- **WM1-R15** (WM1): granted at the merge, as WM1-R14 was (two lines in
+  `world_view.gd` `_build_statics`, covered by `_rings_show_through`).
+
 ## Done in cycle 282 (8 December 2026, by the lead)
 
 - **OV-R20** (the overseer, 10:40Z; D37): 3D1-KT1-polish seeded in the
