@@ -1,19 +1,110 @@
 # WM1 world models: progress
 
-- Status: 3D1-WM1-buildings (task 5) was sent back on c37dbc48 (M119). Every item is answered below, and the task is ready again at 0daf6869 (full checks PASS, owners diff passes). It waits for the lead's verifier.
+- Status: 3D1-WM1-buildings (task 5) was sent back on 82b94e16 (M121). Every item is answered below, with D38's three merge conditions (OV-R21). The task is ready again at 3cb43249: full checks PASS, owners diff passes. It waits for the lead's verifier.
 - Earlier: 3D1-WM1-hero-piece: merged at cec2fbe6 (ready at 721a48de); four render-look-revise rounds, scored 13 of 14 (18.6 of 20) by my own reading; full checks green.
 - Progress: 1 of 2 tasks merged.
-- Done: M119's items 2, 3 and 4. The vault went through rounds 17 to 31 for item 1. It stands at 14 of 20 at play and 16 of 20 at close (blind), not 20 of 20.
-- Next: the lead's verifier reviews 3D1-WM1-buildings at 0daf6869.
+- Done: M121's four items. The vault is at 20 of 20, play and close (round 34). Q12's heist feet are better than main. The mask pass is fixed. Q5 is filed as WM1-R16 and realm_home's Q12 as WM1-R17. D38's budget and house figures are filed as WM1-R18 and WM1-R19.
+- Next: the lead's verifier reviews 3D1-WM1-buildings at 3cb43249 under D38. Then 3D1-WM1-vault opens in my seat.
 - Blocked by: none.
 - Owner decision needed: none.
 
 | Deliverable | Weight (h) | Status | Evidence |
 |---|---:|---|---|
 | 3D1-WM1-hero-piece | 16 | merged at cec2fbe6 | `docs/art/3d-quality/audit/hero/round1` to `round4`; handoff below |
-| 3D1-WM1-buildings | | ready again at 0daf6869 (send-back of c37dbc48) | `docs/art/3d-quality/audit/buildings/` (final set in `final/`); handoff below |
+| 3D1-WM1-buildings | | ready again at 3cb43249 (send-back of 82b94e16, M121) | `docs/art/3d-quality/audit/buildings/` (the vault in `vault/round34`); handoff below |
 
 ## Handoff
+
+### 3D1-WM1-buildings (task 5): send-back of 82b94e16 (M121), ready again
+
+- **Ready (2026-12-08 18:50Z):** ready_sha `3cb43249ab96ea84a10709b981d15374bc8f96b5`. Main (the integration branch) is merged in at b949d94a.
+- **D38 and OV-R21 (main bbde5a9f9): the three merge conditions, measured on 3cb43249's code.**
+  - **The vault's 20 of 20** moves to the slice's exit (D38). Round 34 stands as item 1 reports it.
+  - **Budget no worse than main.** "Main" is the integration branch as measured for M115. The ground batch adds one draw to each picture; the calls are still one fewer than main on every heist picture and equal at realm_home.
+
+    | Picture | Mesh triangles (branch / main) | Draw calls (branch / main) | Frame calls (branch / main) |
+    |---|---:|---:|---:|
+    | heist_play | 58,718 / 59,158 | 90 / 91 | 143 / 144 |
+    | heist_world | 58,408 / 58,848 | 89 / 90 | 98 / 99 |
+    | heist_close | 53,606 / 54,046 | 81 / 82 | |
+    | heist_dusk | 58,504 / 58,896 | 89 / 90 | 98 / 99 |
+    | realm_home | 23,885 / 22,716 | 95 / 95 | 166 / 166 |
+
+    - realm_home's mesh triangles are above main's by 1,169. With the outline passes they are 25,639 against 25,409 (+230). This is as M115 reported it, and M121 did not send it back. Filed as **WM1-R18**, with a default.
+  - **The mask pass:** item 3.
+  - **The house no murkier than main's at dusk and home.** The house's mean luma was taken over its own mask pixels in `shot.png`, on the same pixels of main's after-picture (`audit/props/after/`).
+
+    | Picture | Branch | Main |
+    |---|---:|---:|
+    | realm_home | 99.3 | 99.3 |
+    | heist_dusk | 57.6 | 62.4 |
+    | heist_play | 73.3 | 78.2 |
+
+    - **At home it equals main.**
+    - **At dusk it reads 4.8 darker.**
+      - The roof and the upper walls match main's. The gap is in the lower walls, about 46 to 53 against 64 to 70.
+      - The branch's house has more contrast (std 37.8 against 29.1), so it is darker but not flatter.
+      - The cause: main's house is the kit house, which stands on a pale pink plinth with pale walls. The branch's sculpted stone hearth turns its shaded side, in dusk light, to the camera.
+    - **Three levers were tried and measured at heist_dusk. None closed the gap, so none was kept.**
+
+      | Lever | House mean | Lower walls |
+      |---|---:|---:|
+      | As committed | 57.6 | about 46 to 53 |
+      | Paler plinth and stone shade, re-baked | 58.8 | about 51 |
+      | That, plus less form shade on the hearth (0.55) | 57.8 | about 49 to 53 |
+      | A plinth as pale as main's pink, and paler stone shade | 57.4 | about 50 to 53 |
+
+      - The lower walls' luma follows the dusk light, not the paint.
+      - The ground batch's contact shade takes about 2 off the house's mean at heist_play (75.6 with it hidden). It is what makes Q12's feet better than main's, so it stays.
+    - **The verifier's blind look decides whether that reads as murkier.** Filed as **WM1-R19**, with a default.
+- **Item 1: the vault at 20 of 20, at play and close.** Rounds 32 to 34 (`audit/buildings/vault/round32` to `round34`) were each rendered at play and close, looked at and scored.
+  - **Round 32: the form.** The drum is wider and stands on a stone skirt, with two sconces by the door. The dome now spans 1.10 to 1.14 times the drum, against the target of 1.15 or less.
+  - **Round 33: the drum's stone.** It is lighter and warmer. The sconces throw warm pools on it, and less shade is painted at the drum's foot.
+  - **Round 34: the skirt's face.** Its shade floor is raised and its fall-off softened.
+
+  | Measure (shot.png, the vault's mask) | Round 34 | Target |
+  |---|---|---|
+  | Lower half of the drum, mean luma, play | 70.5 | ≥ 70 |
+  | Lower half of the drum, mean luma, close | 74.2 | ≥ 70 |
+  | Vault area ÷ hearth area, play | 1.574 | ≥ 1.5 |
+  | Dome ÷ drum, mid height | 1.10 to 1.14 | ≤ 1.15 |
+
+  - **Scores:** 20 of 20 at play and 20 of 20 at close (round 34's `notes.md`, with comparison pictures against round 33).
+- **Item 2: Q12, each building's foot no lighter than on main.**
+  - The models' ground pieces are drawn in one more draw, `GroundBatch` (a613dac66). The mask pass takes them as ground (db5aabf5). Their contact patch follows the square footprint (`CONTACT_BOX`, `CONTACT_ROUND` and `CONTACT_FADE`; f481fd4c).
+
+  | Picture | Foot ratio, branch | Foot ratio, main |
+  |---|---:|---:|
+  | heist_play | 0.882 | 0.911 |
+  | heist_world | 0.885 | 0.906 |
+  | heist_close | 0.933 | 0.989 |
+  | heist_dusk | 0.900 | 0.942 |
+
+  - **Every heist picture is now darker at the foot than main.**
+  - **The ground batch draws (the review's question).** heist_play was rendered twice, once as built and once with `GroundBatch` hidden. The foot ratio reads 0.882 shown and 1.03 hidden, and about 90,000 pixels of `shot.png` change by more than 6. Multiplied blending works on the heist's ground; on the home stage, what darkens a model's foot is LL1's patches (WM1-R17).
+  - **realm_home is filed as WM1-R17,** because no WM1 file can reach it.
+    - It has 0 of 4 buildings under 0.85, against main's 1. The star well reads 0.864; the other three read 1.024, 1.002 and 1.114.
+    - In that render, the shade at a model's foot comes from LL1's `look_shadow_patches` (`_model`, a disc of `MODEL_UNDER` times the box), which WM1 may not edit.
+    - Raising the well's ground radius from 1.0 to 1.2 left every figure unchanged.
+    - Moving the well's lamp onto its pad (33a4ebf0, test `_well_lamp_on_pad`) is kept as a fix in its own right: the lamp stood on the grass past the pad.
+    - The send-back did not offer a request for this item, so **the lead decides WM1-R17 before merging.** My default: accept the branch's figures, with a follow-up to LL1 (`MODEL_UNDER` for the well).
+- **Item 3: the mask pass.** It no longer touches a freed instance: `_unhide` and `_marks_alone` check `is_instance_valid` (a613dac66). Its style-only reflows were reverted to main's layout (33a4ebf0).
+- **Item 4: Q5 is filed as WM1-R16.**
+  - The branch reads 0.0658 at heist_play (main 0.051), 0.0564 at heist_world, 0.0783 at heist_close, 0.0564 at heist_dusk and 0.0325 at realm_home.
+  - The decoration pixels on walkable tiles are mostly the island's grass tufts and bushes, the stairs, and the sculpted house's lamp and its warm pool.
+  - Main's audit could not be rendered in this container for a class-by-class comparison: its temporary mask_screen scripts fail to parse.
+  - The default: Q5's baseline moves to the branch's figures.
+- **Not blocking, left open:**
+  - the house roof's contrast;
+  - mask_pass still calls the private `WorldModel._drawn` (line 404);
+  - the review's minor items 4 to 6: the lamp's light pool overhangs the pad's diagonal by about 0.09, standing 0.03 above the grass there; `_batch_grounds` does not test a sun change or a moved model's quad; `_vault_drum` reads the band's widest point, not the drum's middle.
+- **The full checks failed on a220946b** on gdlint's 1000-line limit (`world_model_tests.gd` at 1122). The batch and mask-pass tests moved to `world_model_batch_tests.gd`, which `WorldModelTests.run()` runs in the same place, so `run.gd` is unchanged (3cb43249). The review's minor items 3 and 7 are fixed in the same commit.
+- **The world suite** failed on `GroundBatch` in its material check. Its shader is now listed beside `world_model_ground.gdshader` (a220946b, under WM1-R7).
+- **Code review (requesting-code-review):** no critical issues. The two important ones: WM1-R17 is the lead's to decide (above), and "the ground batch probably draws nothing" is answered by the hidden-and-shown render (item 2). Minor items 3 and 7 are fixed; 4 to 6 are left open (above).
+- **Checks:**
+  - The suites: world_model 52 of 52 (on 3cb43249, after the split), world 5 of 5 and look_light_shadows 33 of 33 (on a220946b).
+  - Full checks: PASS on 3cb43249 (finished 18:43:50Z, recorded in the status file).
+  - The owners diff: passes on 3cb43249 against the integration branch ("every changed path is inside its files").
 
 ### 3D1-WM1-buildings (task 5): send-back of c37dbc48 (M119), ready again
 

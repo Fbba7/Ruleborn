@@ -4,27 +4,27 @@
   "branch": "claude/3d-world-models",
   "model": "Opus 5.5",
   "effort": "high",
-  "agent_state": "active",
+  "agent_state": "waiting",
   "task_id": "3D1-WM1-buildings",
-  "task_state": "working",
+  "task_state": "ready",
   "claimed_at": "2026-12-08T16:20:00Z",
   "lease_until": "2026-12-08T21:00:00Z",
-  "updated_at": "2026-12-08T18:30Z",
-  "expected_next_update_by": "2026-12-08T19:15Z",
+  "updated_at": "2026-12-08T18:50Z",
+  "expected_next_update_by": "2026-12-08T19:35Z",
   "long_run": null,
   "progress_marker": {
-    "last_green_sha": "0daf68695605b1a4614c3d996dfa8d8d4fa6b2b3",
-    "next_step": "Candidate 3cb43249 (the test split for gdlint; the house-murk levers were tried and reverted, none closed the gap). Full checks on 3cb43249 are running; on PASS: record, owners diff (passes), handoff with D38's three conditions (WM1-R18, WM1-R19), status ready."
+    "last_green_sha": "3cb43249ab96ea84a10709b981d15374bc8f96b5",
+    "next_step": "Ready at 3cb43249 (full checks PASS 18:43:50Z, owners diff passes). M121's four items answered; D38's conditions measured and filed as WM1-R18 (realm_home triangles) and WM1-R19 (the house at dusk), each with a default. Waiting for the lead's verifier; then 3D1-WM1-vault (D38)."
   },
   "precheck": {
     "sha": "3cb43249ab96ea84a10709b981d15374bc8f96b5",
-    "state": "RUNNING",
-    "exit": null,
-    "finished_at": null,
-    "summary": "full checks started; the earlier run on a220946b failed on gdlint's 1000-line limit, fixed by the split"
+    "state": "PASS",
+    "exit": 0,
+    "finished_at": "2026-12-08T18:43:50Z",
+    "summary": "All checks passed."
   },
   "gate_request": null,
-  "ready_sha": null,
+  "ready_sha": "3cb43249ab96ea84a10709b981d15374bc8f96b5",
   "stop_at": "2026-12-08T21:00:00Z",
   "acks": [
     {
@@ -207,5 +207,5 @@
   "answers": [],
   "notes": "Lead cycle 248 (OV-R8, D25): work now on the branch; merge only after 3D1-LL1-shadows and 3D1-LL1-light are on main; final pictures and the route's four conditions checked on that main. Hero piece requests WM1-R1 to WM1-R4 were resolved at its merge (cec2fbe6). Send-back M119 (cycle 281): draw calls and triangles back to no worse than main in the heist pictures (16af2dbe), the mask misclass fixed (fe142bc3), D29 at 1.516; the code review's four findings fixed with failing tests first (9f4f7e82); gdlint order fix (0daf6869). The vault's blind 20/20 is not reached and is stated as a known gap.",
   "merged_sha": null,
-  "next_step": "Candidate 3cb43249 (the test split for gdlint; the house-murk levers were tried and reverted, none closed the gap). Full checks on 3cb43249 are running; on PASS: record, owners diff (passes), handoff with D38's three conditions (WM1-R18, WM1-R19), status ready."
+  "next_step": "Ready at 3cb43249 (full checks PASS 18:43:50Z, owners diff passes). M121's four items answered; D38's conditions measured and filed as WM1-R18 (realm_home triangles) and WM1-R19 (the house at dusk), each with a default. Waiting for the lead's verifier; then 3D1-WM1-vault (D38)."
 }
