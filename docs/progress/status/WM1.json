@@ -9,8 +9,8 @@
   "task_state": "working",
   "claimed_at": "2026-12-08T16:20:00Z",
   "lease_until": "2026-12-08T21:00:00Z",
-  "updated_at": "2026-12-08T17:02Z",
-  "expected_next_update_by": "2026-12-08T17:47Z",
+  "updated_at": "2026-12-08T18:02Z",
+  "expected_next_update_by": "2026-12-08T18:47Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "0daf68695605b1a4614c3d996dfa8d8d4fa6b2b3",
@@ -174,5 +174,5 @@
   "answers": [],
   "notes": "Lead cycle 248 (OV-R8, D25): work now on the branch; merge only after 3D1-LL1-shadows and 3D1-LL1-light are on main; final pictures and the route's four conditions checked on that main. Hero piece requests WM1-R1 to WM1-R4 were resolved at its merge (cec2fbe6). Send-back M119 (cycle 281): draw calls and triangles back to no worse than main in the heist pictures (16af2dbe), the mask misclass fixed (fe142bc3), D29 at 1.516; the code review's four findings fixed with failing tests first (9f4f7e82); gdlint order fix (0daf6869). The vault's blind 20/20 is not reached and is stated as a known gap.",
   "merged_sha": null,
-  "next_step": "M121 item 1 met: vault round 34 (0dc3b982c, round34/notes.md) has lower-half luma 70.5 at play and 74.2 at close, area 1.574 of the hearth, dome 1.10 to 1.14 of the drum; 20/20 both. Item 2 (Q12): the heist pictures are fixed by the square contact patch (r34: play 0.882, world 0.885, close 0.933, dusk 0.900; all buildings above 0.85, as on main). realm_home still shows 0 shadowed against main's 1 (the star well at 0.863): its foot band lies beyond the patch; trying a wider contact fade next, else a request with figures. Item 4 (Q5 0.066 against 0.051): checking which sculpted pieces turn DECORATION through mask_pass's KIT; fix the class or file WM1-R16. Then full checks before 20:00Z."
+  "next_step": "M121 item 1 met (vault round 34, 0dc3b982c). Item 2 (Q12): heist pictures fixed (r34 play 0.882, world 0.885, close 0.933, dusk 0.900 against main's 0.911, 0.906, 0.989, 0.942); realm_home open (0 shadowed against main's 1; the well's band 0.863 lies below the kit lamp post's foot): fixing or filing a request. Item 3 done. Item 4 (Q5 heist_play 0.066 against 0.051): locating what moved into the decoration class, else request WM1-R16. Then suites, review, full checks before 20:00Z."
 }
