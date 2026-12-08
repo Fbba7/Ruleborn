@@ -24,10 +24,9 @@ const PROP_REACH := {"tree": 0.45, "boulder": 0.36, "stones": 0.22, "bush": 0.3}
 ## (kit_ground.gdshader's `step(best, 0.42)`); props keep clear of them.
 const LANE_HALF := 0.42
 ## The props' triangle budget for a whole realm (21.3: the heist stays under
-## 60,000), shared out: the grid's own features first, then the edge, then
+## 60,000), one cap filled in turn: the grid's own features first, then the edge, then
 ## the groups by the buildings.
 const PROP_TRIS := 9000
-const EDGE_TRIS := 3400
 ## The island's edge, in sectors: each one gets a clump.
 const EDGE_SECTORS := 16
 

@@ -27,9 +27,9 @@ draw, determinism, budget) runs in the client suite through one line in
 edge trees 1.10–1.40, boulders 1.25–1.45) and boulders read as grey
 stone with moss kept to the crown.
 
-**Score: 6 / 20** on the scoring sheet (whole heist_play picture),
+**Score: 7 / 20** on the scoring sheet (whole heist_play picture),
 line by line in `docs/art/3d-quality/audit/props/round5/scores.md`. Far
-below the bar of 16: no ink line, no detail below clump size, nothing
+below the bar of 16: no detail below clump size, nothing
 moves, and the open field stays thin.
 
 **Heist triangles (M86).** heist_play is 58,848 mesh triangles against
@@ -39,7 +39,8 @@ left under 60,000. Draws +1 (one instanced props mesh).
 **Q3 and Q11.** Every Q3 share is within 0.03 of main's; Q11 stays
 "clear".
 
-**Still missing for the bar** (later tasks): an ink line on props (D16),
+**Still missing for the bar** (later tasks): a dark crease where parts meet
+(D16 soft shading),
 a finer bake or painted strokes for three sizes of detail, crown sway and
 falling petals (needs `world_model.gdshader`), props in the open field
 (no triangle room).

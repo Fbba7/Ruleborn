@@ -30,7 +30,7 @@ commit before round 5's edits. The full-size pair is `../before/` (main
 
 | Line | Score | Note |
 |---|---|---|
-| Outline | 0 | the props carry no ink line (D16) |
+| Outline | 1 | each prop is named from its gray shape at play size: tree crowns on a trunk, the blossom trees by colour, grey boulders, low bushes (the sheet's line 1; no ink line, by D16) |
 | Three tones | 1 | crowns read lit, shade and shadow; the tree crowns' lit side is about 60–80 gray levels above their shade side (box samples) |
 | Grounding | 1 | each prop has its shadow and a dark foot |
 | Materials | 1 | bark, leaf, blossom and stone are told apart, and the stone now reads grey |
@@ -40,7 +40,7 @@ commit before round 5's edits. The full-size pair is `../before/` (main
 | Ground | 0 | the ground is GR1's |
 | Density | 1 | clusters by the buildings and round the rim; the open field stays thin |
 | Life and effects | 0 | nothing moves on the props (sway needs `world_model.gdshader`, not this task's file) |
-| **Total** | **6 / 20** | the same lines as round 4, each read more clearly; far below the bar (16) |
+| **Total** | **7 / 20** | round 4's lines, each read more clearly, plus Outline re-read against the sheet's line 1 (gray shape, not ink); far below the bar (16) |
 
 ## Numbers against main (0d9d61a7)
 
@@ -67,7 +67,7 @@ commit before round 5's edits. The full-size pair is `../before/` (main
 
 ## Still missing for the bar
 
-- An ink line on the props (D16, the outline pass's budget).
+- Forms held apart by tone alone: a dark crease where crown meets trunk and where stones meet (the reference's soft shading, D16; no ink line).
 - Detail at three sizes: a finer bake (1024), or painted strokes larger
   than today's cells.
 - Motion: crowns that sway, and petals that fall from the blossom trees
