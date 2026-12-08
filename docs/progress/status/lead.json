@@ -1,7 +1,7 @@
 {
   "agent": "lead",
   "updated_at": "2026-12-08T20:55:00Z",
-  "expected_next_update_by": "2026-12-08T23:55:00Z",
+  "expected_next_update_by": null,
   "cycle": 295,
   "last_merged": "3D1-WM1-buildings at fb8e52d6 (cycle 294)",
   "acks": [
@@ -122,7 +122,7 @@
     "Owner's order of 10 November 2026, 08:28Z: \"Deploy and then stop cleanly\" (CLAUDE.md order 1). The launcher trig_01ChLd51gPMwzsKrXifYfkYj (08:30Z) and the watchdog trig_016aHfeAQkYXB6Z5X361irkE are disabled by the overseer and stay disabled; never re-enable them. One final lead cycle (cycle 50), started by the overseer by hand, merges what is ready; after it the program is stopped.",
     "Restarted by the owner on 9 November 2026, on Fable 5.2 only (CLAUDE.md orders 1 and 4). Launcher trig_01ChLd51gPMwzsKrXifYfkYj and watchdog trig_016aHfeAQkYXB6Z5X361irkE, created at 21:32Z after the restart was on main. The pair created at 20:55Z (trig_015MfKt65r6dHc7ozcWK9gRj, trig_01TrtGdoG6u7tDQe4Yn6BLpF) started no cycle and is disabled, like the older ones; never re-enable any of them (lead.md)."
   ],
-  "next_step": "Next cycle: review 3D1-LL1-light when it is ready (D19), then 3D1-GR1-ground, both against D39's new points; check acks of M126 to M129; watch LEAD-OV21 for 3D1-AC1-actors; 3D1-KT1-polish takes the next free seat.",
+  "next_step": "Stopped by the owner, 8 December 2026 about 21:17Z (CLAUDE.md order 1). At a restart: resume GR1 and WM1 sessions first (unpushed work), then order 10.",
   "seen": {
     "at": "2026-12-08T20:43:55Z",
     "heads": {

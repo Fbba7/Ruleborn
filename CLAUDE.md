@@ -246,6 +246,29 @@ the status files, requests and scheduled-task prompts.
     [`docs/progress/lead.md`](docs/progress/lead.md), "The program's
     scheduled tasks and sessions".
 
+- **8 December 2026, about 21:17 UTC: the program is stopped**, by the
+  owner's order in the chat of the overseer session. After order 10 was
+  written, the owner said: "After giving the order and improving the way
+  of working you can shut it", and chose "The whole program". The
+  overseer disabled every enabled scheduled task (the launcher, the
+  watchdog and its own daily report; the launcher's half-hour firing and
+  the two-hourly check-in were already off): none is enabled. It
+  interrupted the lead cycle of 21:13 (nothing merged, no merge lock
+  set), the builders GR1 (3D1-GR1-ground), WM1 (3D1-WM1-vault) and SM1
+  (3D3-SM1-polish), and the cycle of 14:13 that had waited on a
+  permission prompt since 14:43. AC1 and LL1 were already idle.
+  - **Unpushed work:** GR1's session (`session_01SNkKxnyUrA2k1R5uxAuJdA`,
+    `claude/3d-ground`) and WM1's session
+    (`session_01SNkKxp3zyycp9ZHNQkgX23`, `claude/3d-world-models`) hold
+    work they had not pushed. **At a restart, resume those two sessions
+    first** so they commit and push it, before any fresh builder takes
+    their tasks. SM1, the lead and the others had nothing unpushed.
+  - **Where the work stands:** phase 1 at about 78 of 150 hours merged
+    (props, buildings; the light, ground and actors on send-backs); the
+    owner's newest whole-screen score 5 of 20 (R7). Order 10 (two
+    builders, a cycle every two hours, one report a day) applies at any
+    restart unless the owner says otherwise.
+
 A session that is in the middle of a turn when the program is stopped
 finishes cleanly, so no work is lost: commit and push what it has to its
 own branch (never to main), set `agent_state: stopped` in its status file,
