@@ -111,6 +111,32 @@ static func take(layer: Geo, kind: String, mid: Vector3, side: int, lvl: int, co
 	return true
 
 
+## Builds `kit` with the slice's sculpted buildings left to WorldModel (the
+## 3D quality plan, task 5); `stand` then adds them.
+static func build(kit: RealmKit) -> void:
+	ask(kit.hero)
+	kit.build()
+
+
+## Adds under `root` the sculpted buildings `kit` left out (`build`), at
+## `detail`, lit for `hour`.
+static func stand(root: Node, kit: RealmKit, detail: int, hour: int) -> void:
+	for b: MeshInstance3D in placed(kit.hero, detail):
+		by_hour(b, hour)
+		root.add_child(b)
+
+
+## Gives `hour` to the kit's layers under `root` (RealmKit.by_hour) and to
+## every sculpted model under it (WorldView.set_sky_hour, §21.2).
+static func relight(root: Node, hour: int) -> void:
+	RealmKit.by_hour(root, hour)
+	if root == null:
+		return
+	for n: Node in root.find_children("*", "MeshInstance3D", true, false):
+		if str(n.get_meta("model", "")) != "":
+			by_hour(n as MeshInstance3D, hour)
+
+
 ## The sculpted buildings the kit handed over on `layer` (`ask`), placed, at
 ## `detail`.
 static func placed(layer: Geo, detail := BuildingKit.FULL) -> Array[MeshInstance3D]:
@@ -253,11 +279,15 @@ static func _body_material(src: String, realm_type: String) -> ShaderMaterial:
 ## One of a model's two meshes ("Shut" or "Open"), loaded once.
 static func _mesh(src: String, which: String) -> Mesh:
 	if not _meshes.has(src):
-		var scene := (load(src) as PackedScene).instantiate()
 		var found := {}
-		for n: Node in scene.find_children("*", "MeshInstance3D", true, false):
-			found[str(n.name)] = (n as MeshInstance3D).mesh
-		scene.free()
+		var packed := load(src) as PackedScene
+		if packed == null:
+			push_error("WorldModel: no model at %s" % src)
+		else:
+			var scene := packed.instantiate()
+			for n: Node in scene.find_children("*", "MeshInstance3D", true, false):
+				found[str(n.name)] = (n as MeshInstance3D).mesh
+			scene.free()
 		_meshes[src] = found
 	return (_meshes[src] as Dictionary).get(which)
 

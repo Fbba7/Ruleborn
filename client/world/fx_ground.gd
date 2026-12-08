@@ -212,7 +212,7 @@ static func pieces(view: WorldView) -> void:
 	var sculpted := func(model: String, colour: Color, at: Variant) -> bool:
 		if model == "":
 			return false
-		var b := WorldModel.piece(model, colour, view.kit_detail)
+		var b := WorldModel.piece(model, colour, BuildingKit.MID)
 		b.position = view.world_at(at)
 		WorldModel.by_hour(b, view.look.hour)
 		view._pieces.add_child(b)

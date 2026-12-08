@@ -491,7 +491,7 @@ func _home_town() -> void:
 func _town_models(town: StageTown) -> Array[MeshInstance3D]:
 	var out: Array[MeshInstance3D] = []
 	for c: Node in town.get_children():
-		if c.has_meta("model") and not c.is_queued_for_deletion():
+		if c is MeshInstance3D and c.has_meta("model") and not c.is_queued_for_deletion():
 			out.append(c as MeshInstance3D)
 	return out
 

@@ -225,7 +225,7 @@ func _build_stage() -> void:
 func set_sky_hour(when: int) -> void:
 	hour = when
 	look.set_hour(when)
-	RealmKit.by_hour(statics, look.hour)
+	WorldModel.relight(statics, look.hour)
 	_light_figures()
 
 
@@ -310,16 +310,12 @@ func _build_statics() -> void:
 	kit.buildings = buildings
 	kit.island_seed = seed_from
 	kit.detail = kit_detail
-	# The slice's sculpted buildings (3D quality plan, task 5) are WorldModel's.
-	WorldModel.ask(kit.hero)
-	kit.build()
+	WorldModel.build(kit)
 	# The kit's layers with its own materials (T3: they carry its idle motion).
 	for mi: MeshInstance3D in kit.instances():
 		statics.add_child(mi)
 	RealmKit.by_hour(statics, look.hour)
-	for b: MeshInstance3D in WorldModel.placed(kit.hero, kit_detail):
-		WorldModel.by_hour(b, look.hour)
-		statics.add_child(b)
+	WorldModel.stand(statics, kit, kit_detail, look.hour)
 	# The Vault, the pylons and the wards change as the heist goes, so each
 	# is its own piece.
 	# The vault is sculpted and painted in advance (3D quality plan, task H).
