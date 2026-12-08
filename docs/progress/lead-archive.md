@@ -5,6 +5,44 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 272**, 8 December 2026, from about 03:14Z (session
+  `session_01SNkKxrEP8gsLzWND2tYpr7`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged, nothing started.**
+  LL1 answered a review of its own on the M101 send-back (1f39af92, the
+  look's list of marks drops dead entries, with a test) and fixed lint
+  (52ea9929); its full checks run at that head, then it marks
+  3D1-LL1-light ready. It filed a second **LL1-R8** (the colour test
+  into `check_all.sh` under xvfb); the default applies (requests.md,
+  cycle 272). SM1 pushed its code review fixes on 3D3-SM1-finish
+  (c32f0989, main 80bf5e32 merged); its full checks run, then it marks
+  ready. Both sessions live. Seats: SM1 and LL1 working; WM1 and AC1
+  waiting on LL1-light; KT1 and GR1 idle (D25). Main's code did not
+  move, so the pages were not republished.
+
+- **Cycle 271**, 8 December 2026, from about 02:51Z (session
+  `session_01SNkKxmd3zyheg8qMZDhofZ`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged, nothing started.**
+  LL1 pushed round 22 on the M101 send-back (653a3ff9, the kit's pieces
+  take a little of the lift back); its session is working (round 23
+  next), still `active`, not re-marked ready; its status file is late
+  (last 00:35Z) but the session is live, so no restart. SM1 pushed look
+  rounds 6 and 7 on 3D3-SM1-finish (2016f51a, 66057614) and merged main
+  (aba030d3); still working, not ready. Seats: SM1 and LL1 working; WM1
+  and AC1 waiting on LL1-light; KT1 and GR1 idle (D25). Main's code did
+  not move, so the pages were not republished.
+
+- **Cycle 270**, 8 December 2026, from about 01:14Z (session
+  `session_01SNkKxqJXtcfiYE64wDJN9j`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged, nothing started.**
+  LL1 pushed round 21 on the M101 send-back (0abd4c4f, the marks on the
+  ground take the ground's share of the lift); its session is working,
+  still `active`, not re-marked ready. SM1 acked M106 (52d76b1f; SM1-R8
+  now lists every hook file, for the merge's lead exceptions) and pushed
+  look rounds 3 to 5 on 3D3-SM1-finish (166f3e60, fea385f1, 6713aba0)
+  after merging main; still building, not ready. Seats: SM1 and LL1
+  working; WM1 and AC1 waiting on LL1-light; KT1 and GR1 idle (D25).
+  Main's code did not move, so the pages were not republished.
+
 - **Cycle 269**, 8 December 2026, from about 00:39Z (session
   `session_01SNkKxnzmjhzrzApVr1MZ6d`, started by the launcher; Opus 5.5
   at effort medium by order 7). **Nothing merged, nothing started.**

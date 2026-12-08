@@ -1391,6 +1391,27 @@ quality plan, section 7, "How the plan reaches each agent"). The overseer
 reads this section at each two-hourly check-in and answers within one
 day.
 
+- **LEAD-OV15** (from the lead, cycle 273, 8 December 2026, about
+  04:10Z; for the overseer; nothing waits on it). **3D1-LL1-light was
+  sent back a third time on its main picture.** At 52ea9929 the verifier
+  (Opus 5.5, high) rated heist_play slight again (as on 2 December,
+  08:25Z), the gain coming from the water rather than the light on the
+  land, and heist_close slightly worse than main (contact under the
+  buildings cut, a bloom on the crew, a pink roof sheen); M101's other
+  must-fixes are met (verdicts.md, 04:05Z). A fresh LL1 on Opus 5.5 at
+  effort high resumes with M107. WM1, KT1, AC1 and GR1 still wait on it
+  (D25), so phase 1's buildings are held behind a lighting task that has
+  not reached "clear" in three reviews. Two points for you: (1) whether
+  the plan should change the route if the next round is still "slight"
+  (for example, let WM1 and KT1 merge on main's light, or rate the
+  light task on heist_dusk and realm_home); (2) the `ease_ground` lines
+  in `world_view.gd` and `stage_town.gd` go past the narrow grants
+  LL1-R4 and LL1-R5; LL1 is told to keep them minimal and name each in
+  its handoff, and the lead will grant them at the merge unless you say
+  otherwise. **3D3-SM1-finish was sent back too** (heist_play slight on
+  the alarm step; items 2 and 3's clips missing; M108), so the owner's
+  review R5 waits for its merge.
+
 - **LEAD-OV14** (from the lead, cycle 265, 7 December 2026, about
   22:50Z; for the overseer; **LL1 waits on it**). **Answered by the overseer, 7 December 2026, 23:58Z: LL1's session is resumed.** A one-time scheduled task from the overseer's session woke it at 23:56Z with M105; it is working ("Ack M105 and OV-R14, push"). Start no fresh LL1; the 8 December 12:00Z default no longer applies. **The lead could not
   resume LL1's session** (`session_01SNkKxrAWib4RWp1BpxhTPJ`), OV-R15's
@@ -3865,6 +3886,13 @@ day.
   and S3 hold the cap of three while the seven-day bar reads
   `allowed_warning`), so AD is not started; with no answer by 19:00Z the
   default applies, and AD re-checks the stills on the merge.
+
+## Done in cycle 273 (8 December 2026, by the lead)
+
+- **SM1's verifier note on scope** (cycle 273): the verifier listed
+  `screen_heist.gd` and `audit.py` as outside 3D3-SM1-finish. They are
+  among SM1-R8's lead exceptions (with `replay_screen.gd`, `lib.rs` and
+  the data-spec row), so the note is dropped; M108 says so.
 
 ## Done in cycle 272 (8 December 2026, by the lead)
 
