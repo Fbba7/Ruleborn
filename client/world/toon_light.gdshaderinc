@@ -207,6 +207,7 @@ void light() {
 	// the fill), but never by more than a set share of that light: a face both
 	// turned from it and in its cast lost both, and went black.
 	vec3 least = -0.35 * LIGHT_COLOR / PI;
+	vec3 lack = vec3(0.0);
 	// Nor does a sun's cast shadow leave a face less than `shade_floor` of what the
 	// sun and the sky give it: the take-back was set where the fill is about
 	// half the sun (Verdant at noon, whose shade keeps about that share),
@@ -219,9 +220,22 @@ void light() {
 		float upward = smoothstep(0.5, 0.9, dot(n, (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz));
 #endif
 		float keep = mix(wall_floor, shade_floor, upward);
+#ifdef KIT_PIECE
+		// A kit piece keeps the floor's brightness, not its colour: held
+		// channel by channel, it took back the sky's whole fill, bluer than a
+		// standing face's share of it, and a house's sunward wall under its
+		// roof's shadow read a pale gray-lavender (heist_play, saturation 88
+		// against main's 142; M101). The brightness the channel-by-channel
+		// floor would add is added in the shade's own violet instead.
+		vec3 luma = vec3(0.299, 0.587, 0.114);
+		vec3 floor_gray = keep * (look_fill + LIGHT_COLOR / PI * toon_ramp(ndl)) - look_fill;
+		vec3 violet = LIGHT_COLOR * tint;
+		lack = (dot(max(given - taken, floor_gray), luma) - dot(given - taken, luma)) * violet / max(dot(violet, luma), 1e-4);
+#else
 		least = max(least, keep * (look_fill + LIGHT_COLOR / PI * toon_ramp(ndl)) - look_fill);
+#endif
 	}
-	DIFFUSE_LIGHT += max(given - taken, least);
+	DIFFUSE_LIGHT += max(given - taken, least) + lack;
 	// An eased ground (light_gain under 1) gives back that share of the key
 	// light and of the sky's fill on its upward faces.
 	if (LIGHT_IS_DIRECTIONAL && light_gain != 1.0) {

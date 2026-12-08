@@ -19,6 +19,7 @@ func _init(t: SceneTree, c: Callable) -> void:
 func run(view: WorldView) -> void:
 	_soft()
 	_far_side()
+	_tinted_floor()
 	_cards(view)
 	_bare_cards()
 	_undersides()
@@ -103,6 +104,24 @@ func _far_side() -> void:
 	check.call("a kit wall keeps part of the sky's ambient by day, all of its sun, and the whole sky at night; a top keeps the whole sky",
 		share >= 0.4 and share <= 0.75 and eased and tops and keeps_sun,
 		"side_sky %.2f, eased by night %s, tops spared %s, sun kept %s" % [share, eased, tops, keeps_sun])
+
+
+## A kit piece's floor under a thrown shadow keeps the floor's brightness,
+## not its colour: held channel by channel it took back the sky's whole fill,
+## bluer than a standing face's share of it, and a house's sunward wall under
+## its roof's shadow read pale gray-lavender, its saturation down from main's
+## 142 to 88 (M101). The brightness the channel-by-channel floor would add is
+## added in the shade's own violet instead, and the floor's share stays a cliff's.
+func _tinted_floor() -> void:
+	var code := FileAccess.get_file_as_string("res://world/toon_light.gdshaderinc")
+	var kit := code.find("#ifdef KIT_PIECE\n\t\t// A kit piece keeps the floor's brightness")
+	var gray := code.find("dot(max(given - taken, floor_gray), luma) - dot(given - taken, luma)", kit)
+	var violet := code.find("vec3 violet = LIGHT_COLOR * tint;", kit)
+	var added := code.contains("DIFFUSE_LIGHT += max(given - taken, least) + lack;")
+	var floors := RegEx.create_from_string("uniform float wall_floor[^=]*= ([0-9.]+);").search_all(code)
+	check.call("a kit piece's floor under a thrown shadow keeps its gray and is made up in the shade's violet",
+		kit >= 0 and gray > kit and violet > kit and added and floors.size() == 1,
+		"kit block %s, gray %s, violet %s, added %s, wall_floor declared %d" % [kit >= 0, gray > kit, violet > kit, added, floors.size()])
 
 
 ## Where nothing glows (a bare island), the cards make no MultiMesh at all,
