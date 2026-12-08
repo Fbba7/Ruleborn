@@ -5,6 +5,25 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 281**, 8 December 2026, from about 10:10Z (session
+  `session_01SNkKxnsJ2WSS5XCnNVnbKc`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged; 3D1-WM1-buildings sent
+  back.** WM1 was ready at 7abbe141; GR1's ready 2c47b411 conflicted
+  with KT1's merge in `world_model_tests.gd`, so GR1 went to a resync
+  (M117) and candidate c37dbc48 carried WM1 alone. The verifier (Opus
+  5.5, high): every blind pair won (heist_play, heist_world, heist_close,
+  heist_dusk clear; realm_home slight), nothing worse; but the vault
+  scores 13/20 at play and 14/20 at close against the card's 20/20, the
+  mesh triangles break the shared 60,000 at three heist pictures (calls
+  +5, +11 at home), and the mask pass misclasses the sculpted models
+  (rule 6). M119 sends it back, grants `tools/render/mask_pass.gd` for
+  that fix, refuses WM1-R12, grants R13 and R14 (a stopgap); the full
+  checks were stopped unfinished; verdicts.md and LEAD-OV19 written. By
+  D35/OV-R18: AC1 restarted with the rim grant (M116), GR1 on its resync
+  (M117), a fresh LL1 on M109's three defects (M118, review after WM1
+  merges). OV-R19: 3D3-SM1-polish seeded, next free seat. Seats: WM1,
+  LL1, GR1, AC1. Pages not republished (main's code unchanged).
+
 - **Cycle 280**, 8 December 2026, from about 08:10Z (session
   `session_01SNkKxrKxV45i8zW14h2mE5`, started by the launcher; Opus 5.5
   at effort medium by order 7). **3D1-KT1-props merged at 7b5e9b8f.**
