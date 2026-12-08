@@ -687,6 +687,8 @@ func _chain_passes() -> void:
 		o.set_shader_parameter("smooth_push", 0.6 if float(info.get("relief", 1.0)) == 0.0 else 0.0)
 		last.next_pass = o
 		_outline = o
+		# Every figure carries its ink from the start, not only after a change of look.
+		_ink()
 	else:
 		last.next_pass = null
 

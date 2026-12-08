@@ -177,9 +177,10 @@ func _scene_scope() -> void:
 	var crew := _actor(host, &"featherkin", Vector3(1.5, 0, 1.5))
 	var guard := _actor(host, &"glassgolem", Vector3(3.5, 0, 1.5), true)
 	await tree.process_frame
-	var portrait := is_equal_approx(_ink_of(loose).a, 1.0) and _ink_of(loose_guard).is_equal_approx(Color("#4A0A14")) \
+	var portrait: bool = _ink_of(loose) is Color and (_ink_of(loose) as Color).is_equal_approx(CreatureGear.INK) \
+		and _ink_of(loose_guard) is Color and (_ink_of(loose_guard) as Color).is_equal_approx(Color("#4A0A14")) \
 		and _has_colour(loose_guard, CreatureGear.SASH) and _gear_far(loose_guard) == null
-	var scene := _ink_of(crew).a < 1.0 and _ink_of(guard).a < 1.0 and _has_colour(guard, CreatureGear.HEIST_SASH) \
+	var scene: bool = _ink_of(crew).a < 1.0 and _ink_of(guard).a < 1.0 and _has_colour(guard, CreatureGear.HEIST_SASH) \
 		and not _has_colour(guard, CreatureGear.SASH) and is_equal_approx(float(_gear_far(guard)), 0.0)
 	check.call("actors: off the rig a figure keeps main's pure ink and a guard main's red sash and far lift; under "
 		+ "the rig the tinted rim (D29) and the deep sash", portrait and scene,
@@ -201,19 +202,31 @@ func _scene_scope() -> void:
 	rig.remove_child(ember)
 	host.add_child(ember)
 	await tree.process_frame
-	var back := not ember.in_scene and _glass_alpha(ember) < floor_a - 0.01 and _scarfed(ember) \
+	var back: bool = not ember.in_scene and _glass_alpha(ember) < floor_a - 0.01 and _scarfed(ember) \
 		and is_equal_approx(_ink_of(ember).a, 1.0)
 	check.call("actors: a glass kind takes its floor whether the scarf or the rig comes first, and off the rig it "
 		+ "goes back to its portrait look with its scarf", floored and back,
 		"floored %s (alpha %.2f), back %s (alpha %.2f, in scene %s)" % [floored, _glass_alpha(ember), back,
 			_glass_alpha(ember), ember.in_scene])
+	# A guard taken off the rig goes back to main's red sash, crimson ink and far lift.
+	guard.get_parent().remove_child(guard)
+	host.add_child(guard)
+	await tree.process_frame
+	var guard_back: bool = not guard.in_scene and _ink_of(guard) is Color \
+		and (_ink_of(guard) as Color).is_equal_approx(Color("#4A0A14")) and _has_colour(guard, CreatureGear.SASH) \
+		and not _has_colour(guard, CreatureGear.HEIST_SASH) and _gear_far(guard) == null
+	check.call("actors: a guard taken off the rig goes back to main's red sash, crimson ink and far lift", guard_back,
+		"in scene %s, ink %s, red sash %s, deep sash %s, far %s" % [guard.in_scene, _ink_of(guard),
+			_has_colour(guard, CreatureGear.SASH), _has_colour(guard, CreatureGear.HEIST_SASH), _gear_far(guard)])
 	host.queue_free()
 	await tree.process_frame
 
 
-func _ink_of(c: CreatureModel) -> Color:
+# The outline's ink as set on the figure, or null when it was never set (the
+# shader's default would then hide a figure whose ink was never chosen).
+func _ink_of(c: CreatureModel) -> Variant:
 	var outline: ShaderMaterial = c.get("_outline")
-	return outline.get_shader_parameter("ink") if outline != null else Color(0, 0, 0, 0)
+	return outline.get_shader_parameter("ink") if outline != null else null
 
 
 func _gear_mesh(c: CreatureModel) -> MeshInstance3D:
