@@ -4,17 +4,17 @@
   "branch": "claude/3d-world-models",
   "model": "Opus 5.5",
   "effort": "high",
-  "agent_state": "stopped",
+  "agent_state": "active",
   "task_id": "3D1-WM1-buildings",
-  "task_state": "in_progress",
-  "claimed_at": "2026-12-02T00:25:00Z",
-  "lease_until": "2026-12-02T06:40:00Z",
-  "updated_at": "2026-12-02T11:05:01Z",
-  "expected_next_update_by": null,
+  "task_state": "working",
+  "claimed_at": "2026-12-08T06:46:28Z",
+  "lease_until": "2026-12-08T09:46:28Z",
+  "updated_at": "2026-12-08T06:46:28Z",
+  "expected_next_update_by": "2026-12-08T07:31:28Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "28fb14a9d7784f47946e955918d5d8e57ce0aed7",
-    "next_step": "Stopped by the owner's order of 2 December (order 1; clean point the end of the 3D3-SM1-orders review). Resume: wait for 3D1-LL1-light on main, then the 'Before ready' steps in WM1.md. Round 14 (28fb14a9, full checks PASS 08:01Z) meets D29: at FULL the vault covers 1.50x the hearth, 2.00x the garden and 1.29x the storehouse (as wide as the heist test's 3.0 m allows; 2.930 m), MID 1.54, 2.01, 1.30; spires and kit out of the comparison; Q4 heads c0 0.945, c2 0.974, g0 1.00, g1 0.964 (c1 0.08 unchanged by the vault). Waiting for 3D1-LL1-light on main (sent back in cycle 262, LL1 restarted; not on main at 10:45Z, cycle 264). Main with 3D3-SM1-orders merged in cleanly (f150af61); client tests running. When it lands: merge main (keep LL1-light's, SM1-stealth's, SM1-orders' lines and both sets of world_tests), apply WM1-R8 with WM1-R9, final pictures, blind re-score with grounding (D20 20/20, D21 16/20 not yet reached: vault round 7 6/14, heist_play round 4 10/20), route check, shared 60k triangles with KT1-props, full checks, ready."
+    "next_step": "Resumed by lead cycle 278 (D34, OV-R17): main merged in (docs only since f150af61); applying WM1-R8 with WM1-R9 and the _home_town test; then re-render before/after on today's main with the audit set, blind re-score, full checks, code review, ready."
   },
   "precheck": null,
   "gate_request": null,
@@ -60,6 +60,11 @@
       "id": "M102",
       "acked_at": "2026-12-02T08:44:00Z",
       "note": "D29 (OV-R12): vault at least 1.5x the screen area of the hearth and garden (heist pictures), as wide as the 3.0 m test allows against the storehouse; spires and the kit's kinds out; heads at least 80% seen; round 14 meets it (1.50, 2.00, 1.29)"
+    },
+    {
+      "id": "OV-R17",
+      "acked_at": "2026-12-08T06:46:28Z",
+      "note": "D34: D25's hold lifted; merge on main's light on my own blind comparison and card; re-render on today's main and mark ready"
     }
   ],
   "requests": [
