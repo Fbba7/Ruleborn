@@ -1,19 +1,78 @@
 # SM1 stealth markers: progress
 
-- Status: claimed. 3D3-SM1-finish (D27, D30, D32: the finish of every stealth mark, the alarm's cause, a capture seen, marks kept in the playfield), Opus 5.5 at effort high; started 7 December 2026, 22:50Z.
-- Progress: branch merged with main (184093e1); task claimed; M104 acked.
-- Done: nothing built yet.
-- Next: before pictures from main; TDD the capture burst and callout, the playfield clip, the zone ease, the meter and state swell; the alarm ping.
-- Blocked by: none. SM1-R7 (the alarm's cause is not in the frozen spec) is with the overseer, due 8 December 14:00Z, not blocking the rest.
+- Status: built; full checks and ready_sha next. 3D3-SM1-finish (D27, D30, D32, D33), Opus 5.5 at effort high; started 7 December 2026, 22:50Z.
+- Progress: seven look rounds; main merged (aba030d3, c7aa80a9); proofs in `docs/art/3d-quality/audit/3D3-SM1-finish/`.
+- Done: the alarm's cause (steps from `alarm_steps()`, a ping at the source, a crescent from the panel, the panel's rim pulse); a capture seen (burst and callout at the spot); marks kept in the playfield, heist and replay; the zones' ease; heist_play with an aimed order and an alarm step.
+- Next: the lead's verifier, then review R5 with 3D3-SM1-orders (D33).
+- Blocked by: none.
 - Owner decision needed: none.
 
 ## Handoff
 
-### 3D3-SM1-finish, 7 December 2026
+### 3D3-SM1-finish, 7 to 8 December 2026
 
 - Claimed at 22:55Z. SM1-R7 to the overseer before any alarm code: the
   simulation raises the alarm by the clock (every 30 s), a found body or a
-  bumped bell post; the spec gives the level only.
+  bumped bell post; the spec gives the level only. The overseer answered with
+  D33 (OV-R16, passed on as M106, acked).
+- **What was built** (new `client/world/stealth_alarm.gd`,
+  `stealth_events.gd`, `stealth_ease.gd`; changes to `stealth_anchors.gd`
+  and `stealth_zones.gd`):
+  - **The alarm has a visible cause** (L-D4-S31-05). Each rise of `alarm()`
+    since the last tick read is a step. Where `alarm_steps()` gives a place
+    (a found body, a bell post rung) the step pings at that tile: a ring on
+    the ground and one on screen, stepped onto the playfield when the source
+    is off the frame or under a panel. A step with no place (the clock's)
+    opens a flat, tapered crescent under the HUD's foot. The alarm panel's
+    rim pulses with every step. Under reduced motion the rings stand still
+    and fade. `alarm_ping_realtime.mp4` shows the clock's step at tick 900.
+  - **D33:** `alarm_steps()` in `client/ext/src/lib.rs` only reads. It shares
+    each alarm event's levels out from what the world already holds (its log,
+    its clock, its bells and its guards) and names each one's cause and place,
+    with no change to `sim/`, to replay bytes or to checksums. A cargo test
+    reads it every tick and finds the replay byte for byte the same. The golden tests and the
+    extension's byte-for-byte test are unchanged (GOLDEN_LEN 697). Its row in
+    `data-spec.md` is additive. Both are lead exceptions (SM1-R8).
+  - **A capture is seen** (D7-S31-08): a burst and a callout at the caught
+    member's spot. The callout steps clear of figures and chips. The camera
+    does not move.
+  - **Marks stay in the playfield** (D4-S23-02): the anchors layer draws under
+    the HUD, and every ring, chip and callout steps clear of the screen's
+    panels. The replay lists its panels through a two-line `keep_off` hook in
+    `replay_screen.gd` (exception SM1-R8). See `d4_heist.jpg` and
+    `d4_replay.jpg`.
+  - **D27 and D30 for every mark:** zones ease in and out when a guard is
+    chosen (`stealth_ease.gd`); the soft painted edges of 3D3-SM1-orders now
+    hold for the zones too. The three order pictures, the zones before and
+    after, the Unaware-to-Alerted clip and the drag clip are in the proofs.
+  - **heist_play** plays to the alarm's first rise (`STEP=1`) with crew 0
+    aimed at (8, 10) (`ORDER=8,10`), in `screen_heist.gd` and `audit.py`
+    (exceptions SM1-R8).
+- **Look rounds, line 9 (Density):** R1 1, R2 2, R3 2, R4 2 (scored by SM1);
+  R5 1, R6 1, R7 1 (the blind judges' score, the same for main's picture).
+  The line counts the world's made things, which this task does not add.
+- **Blind before-and-after (D32):** before against after read **clear** at
+  round 1 and at round 3. Against main's code at the same moment, judged twice
+  with the order swapped, rounds 4 to 7 read slight either way: R4 split, R5
+  split, R6 the branch both times, R7 split.
+- **For the lead (not SM1's files):**
+  - The round 7 judges' first minus is that the crescent sits under the
+    "Tap crew, then ground" hint, cut off from the alarm panel by it. The
+    crescent is in the playfield (the hint is in `keep_off`). A cleaner read
+    needs the hint off the alarm panel's column (`heist_hud.gd`
+    `slim_panels`), or the signal drawn on the HUD's layer. Default: left as
+    it is, for review R5.
+  - The vignette and the red edge in every heist picture are LL1's
+    (`look_vignette.gdshader`, `world_look.gd`).
+  - `FxPen.style_box` fills its centre grey even when `draw_center` is off;
+    SM1's chips avoid it. It is in `fx_pen.gd`, not SM1's file.
+  - The crew bar's portrait shows no caught state; that is the HUD's.
+  - Known order dependence: the foresee check of `StealthOrdersTests` fails
+    when that suite runs alone (the landing queued by `land_here` leaves the
+    first reading at crew position (0, 0)). It fails the same way on main and
+    passes in the full suite. It was not changed.
+- **Review R5:** 3D3-SM1-orders is shown to the owner with this task (D33).
+REVIEW_PLACEHOLDER
 
 ### Send-back M100 (verifier at 1c64928f), 2 December 2026, cycle 260
 
