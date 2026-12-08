@@ -119,12 +119,12 @@ func _scene_look() -> void:
 	# Round 3: at 40 px no part of a figure sits on the ground's mid gray (the
 	# mask's Q3 under 5%): a light kind's shaded side is held well up, a dark
 	# kind is drawn darker still, and a guard's sash is a deep red under a gold
-	# trim, not a red of the grass's value.
+	# trim, not a red of the grass's value nor of the vault's red carpet (round 5).
 	var held := float(m.get_shader_parameter("far_floor")) >= floor_default + 0.15 and ember_exp <= 0.5
 	var sash := _luma(CreatureGear.SASH)
 	check.call("actors: no part of a figure sits on the ground's mid gray at 40 px: a light kind's shade held up, "
 		+ "a dark kind darker, a guard's sash a deep red under its gold trim (the mask's Q3)",
-		held and sash < 0.33 and _luma(CreatureGear.SASH_TRIM) > 0.6,
+		held and sash < 0.22 and _luma(CreatureGear.SASH_TRIM) > 0.6,
 		"far_floor %s, ember exposure %.2f, sash luma %.2f" % [m.get_shader_parameter("far_floor"), ember_exp, sash])
 	host.queue_free()
 	await tree.process_frame

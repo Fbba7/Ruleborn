@@ -7,7 +7,7 @@ extends RefCounted
 ## so this is ours). Gear is coloured by vertex, drawn with the character's own
 ## toon material, and sized by the kind's height and chest from the manifest.
 
-const SASH := Color("#9C1B2C")
+const SASH := Color("#761222")
 const SASH_TRIM := Color("#F2C25C")
 const BRASS := Color("#C8963E")
 const LANTERN_GLOW := Color("#FFD68A")

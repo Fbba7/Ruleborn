@@ -82,7 +82,7 @@ const READABLE := Vector2(0.95, 1.4)
 ## paints it: no lift toward white, a low floor small on screen, so a gold
 ## kind reads gold and a dark kind dark against the ground (scoring lines 1
 ## and 6). Then per kind, over that. LOOK stays the portrait's look.
-const SCENE := {"tone": 0.04, "far_value": 0.26, "far_floor": 0.65, "exposure": 1.0, "flatten": 0.35}
+const SCENE := {"tone": 0.04, "far_value": 0.26, "far_floor": 0.72, "exposure": 1.0, "flatten": 0.35}
 const SCENE_KIND := {
 	"featherkin": {"paint_tint": Vector3(1.04, 0.98, 0.84)},
 	"emberling": {"far_value": 0.0, "far_floor": 0.0, "exposure": 0.45, "flatten": 0.0,
