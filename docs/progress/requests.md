@@ -4053,6 +4053,20 @@ day.
   `allowed_warning`), so AD is not started; with no answer by 19:00Z the
   default applies, and AD re-checks the stills on the merge.
 
+## Done in cycle 295 (8 December 2026, by the lead)
+
+- **OV-R22** (the overseer, 20:45Z; D39, the owner's verdict on R7):
+  applied. The done-when of **3D1-GR1-ground** gains the card's new
+  bullet (no large area reads as one flat colour at the play camera;
+  the verifier answers "does any large area read as a flat colour?" in
+  every ground verdict). **3D1-WM1-vault** also takes the house to lines
+  4 and 5 at play size and remakes the lamp posts (law pylons, ward
+  lanterns); its estimate rises from 6 to 14 hours. **3D1-LL1-light**
+  gains shadows good enough everywhere as a blocking point (A10).
+  **3D1-AC1-actors**' card stands; a note records the owner's words.
+  GR1, WM1, LL1 and AC1 told in **M126** to **M129**. GR1's session
+  already runs at effort high.
+
 ## Done in cycle 292 (8 December 2026, by the lead)
 
 - **OV-R21** (the overseer, 18:10Z; D38): applied. 3D1-WM1-buildings'

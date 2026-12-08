@@ -2,8 +2,8 @@
   "_comment": "The live backlog (docs/guides/agent-protocol.md, 'The task format'); the lead writes it on main. Since 25 November 2026 the product tasks are the 3D quality wave (docs/art/3d-quality/plan.md, section 6 'Phases' and section 7 'Tracks'), started by the owner (CLAUDE.md order 1). Models and efforts follow CLAUDE.md order 7: each task names its model and effort; every task is reviewed by a verifier on Opus 5.5 at effort high before it merges. Tasks of the UI wave are kept below as history. Owner tasks (assigned_to 'owner') are never claimed by an agent.",
   "wave": "3D quality wave",
   "phase": 1,
-  "updated_at": "2026-12-08T18:25:00Z",
-  "updated_by": "lead (cycle 292)",
+  "updated_at": "2026-12-08T20:50:00Z",
+  "updated_by": "lead (cycle 295)",
   "stop_at": "2026-12-09T21:00:00Z",
   "lease_hours": 3,
   "status_every_minutes": 45,
@@ -578,7 +578,8 @@
         "OV-R5 / D21 (owner's verdict on R2, 1 December 2026): the slice is judged on the whole heist_play picture (at least 16 of 20 with no line at 0, scored blind); this task's lines (three tones, materials, ground) are among the ones the owner named, and a slice that falls short on them sends this layer back",
         "OV-R7 (cycle 244, D24): carries the shadow pass's low-light points 1 and 2 of the 21:05Z send-back (emberreach at 19 by the vault, verdant at 23) and any other-realm low-light loss recorded at the shadow pass's merge; merges only when no realm at any hour is worse than main before the shadow pass, in a blind pick",
         "D26 (2): the verifier first looks at the calibration pictures in docs/art/3d-quality/reference/README.md before it scores a whole picture; the slice's exit counts the lower of the verifier's and the overseer's whole-picture scores",
-        "LL1-R8 (cycle 262): client/world/look_light_card.gdshader(.uid) and look_light_cards.gd.uid are the light cards' own shader and Godot uid files, part of the glow the card asks for; granted to this task at its merge"
+        "LL1-R8 (cycle 262): client/world/look_light_card.gdshader(.uid) and look_light_cards.gd.uid are the light cards' own shader and Godot uid files, part of the glow the card asks for; granted to this task at its merge",
+        "D39 (OV-R22, cycle 295; the owner on R7, \"some shadows are not good enough\", ask A10): shadows good enough everywhere joins the blocking points: the verifier checks every thrown shadow and patch in every audit picture against D24 and D26, and any shadow that reads as wrong (hard, near-black, detached or misshapen) blocks the merge."
       ],
       "gate_items": [],
       "attempts": 3,
@@ -601,8 +602,8 @@
         "client/world/world_model.gdshader",
         "client/world/world_model_batch.gdshader"
       ],
-      "updated_at": "2026-12-08T20:05:00Z",
-      "updated_by": "lead (cycle 294)"
+      "updated_at": "2026-12-08T20:50:00Z",
+      "updated_by": "lead (cycle 295)"
     },
     {
       "id": "3D1-GR1-ground",
@@ -631,7 +632,8 @@
         "Verifier (plan section 8): reads reference/README.md and plan sections 4 and 8, runs the blind before-and-after comparison, scores the task's lines with the scoring sheet without reading the builder's score; merges only on a gain of 'clear' or 'large' on its main picture, with no picture worse",
         "To start: no deps (D19, cycle 231). To merge: 3D1-LL1-shadows and 3D1-LL1-light are on main, and the pictures are rendered on that main",
         "Done-when from the overseer's card in docs/art/3d-quality/phase1-tasks.md (cycle 224, order 9); where this list and the card differ, the card wins",
-        "The lead writes the verifier's result in docs/art/3d-quality/audit/verdicts.md in the cycle of the review, and tells the overseer of hand-offs in docs/progress/requests.md"
+        "The lead writes the verifier's result in docs/art/3d-quality/audit/verdicts.md in the cycle of the review, and tells the overseer of hand-offs in docs/progress/requests.md",
+        "D39 (OV-R22, cycle 295, from the card; the owner on R7, \"the ground looks like a green screen\", ask A12): no large area of the ground reads as one flat colour at the play camera; the ground is painted with several hues and value steps, grass strokes and tufts that read at play size, dirt and wear on paths and at every building's foot, and small scattered detail (pebbles, flowers, petals) in clumps. The verifier's verdict answers \"does any large area read as a flat colour?\", and the answer must be no; it scores detail (line 5) and ground (line 8) strictly against the owner's R7 words. Opus 5.5 at effort high."
       ],
       "gate_items": [],
       "attempts": 2,
@@ -651,8 +653,8 @@
         "client/world/world_view.gd",
         "client/world/realm_kit.gd"
       ],
-      "updated_at": "2026-12-08T20:10:00Z",
-      "updated_by": "lead (cycle 294)"
+      "updated_at": "2026-12-08T20:50:00Z",
+      "updated_by": "lead (cycle 295)"
     },
     {
       "id": "3D1-WM1-buildings",
@@ -721,7 +723,7 @@
     },
     {
       "id": "3D1-WM1-vault",
-      "title": "The vault to 20 of 20 (D38): the vault's model, paint and loader brought to every scoring line at 2, at play and close up",
+      "title": "The vault to 20 of 20 (D38): the vault's model, paint and loader brought to every scoring line at 2, at play and close up; D39: the house to lines 4 and 5 and the lamp posts remade",
       "phase": 1,
       "role": "WM1",
       "model": "Opus 5.5",
@@ -743,11 +745,12 @@
         "3D1-WM1-buildings"
       ],
       "done_when": [
-        "the vault scores 20 of 20 on the scoring sheet at the play camera and close up, scored blind by the verifier (every line it is rated on at 2); it stays at least 1.5 times the hearth's area at play (D20, D29); the budget holds (rule 6); no picture worse than main (from its card in phase1-tasks.md, D38, OV-R21). Files as 3D1-WM1-buildings, for the vault's model, paint and loader only. Takes WM1's seat once 3D1-WM1-buildings has merged; must merge before 3D1-M1-slice exits. Rules 1 to 7 of phase1-tasks.md; the verifier (plan section 8) scores blind without reading the builder's score."
+        "the vault scores 20 of 20 on the scoring sheet at the play camera and close up, scored blind by the verifier (every line it is rated on at 2); it stays at least 1.5 times the hearth's area at play (D20, D29); the budget holds (rule 6); no picture worse than main (from its card in phase1-tasks.md, D38, OV-R21). Files as 3D1-WM1-buildings, for the vault's model, paint and loader only. Takes WM1's seat once 3D1-WM1-buildings has merged; must merge before 3D1-M1-slice exits. Rules 1 to 7 of phase1-tasks.md; the verifier (plan section 8) scores blind without reading the builder's score.",
+        "D39 (OV-R22, cycle 295, from the card; the owner on R7, asks A9 and A11): the house also reaches the bar's lines 4 (three materials with worn edges and dark joints) and 5 (three sizes of detail) at the play camera, as the vault does; the posts that carry a light (the law pylons and the ward lanterns) are remade as sculpted, painted pieces with a chunky base, a clear lamp head and one accent. Files are WM1's. The verifier scores detail (line 5) strictly against the owner's R7 words."
       ],
       "gate_items": [],
       "attempts": 0,
-      "estimate_h": 6,
+      "estimate_h": 14,
       "tier": 3,
       "critical": false,
       "state": "open",
@@ -757,8 +760,8 @@
       "ready_sha": null,
       "merged_sha": null,
       "exceptions": [],
-      "updated_at": "2026-12-08T20:05:00Z",
-      "updated_by": "lead (cycle 294)"
+      "updated_at": "2026-12-08T20:50:00Z",
+      "updated_by": "lead (cycle 295)"
     },
     {
       "id": "3D1-KT1-props",
@@ -846,7 +849,8 @@
         "Done-when from the overseer's card in docs/art/3d-quality/phase1-tasks.md (cycle 224, order 9); where this list and the card differ, the card wins",
         "The lead writes the verifier's result in docs/art/3d-quality/audit/verdicts.md in the cycle of the review, and tells the overseer of hand-offs in docs/progress/requests.md",
         "AC1-R6 (cycle 258): client/world/fx_motion.gd is lent for one line only, model_clip returning \"sneak\" for the 'Crouch' gait, and its doc comment; a model without a sneak clip falls back to walk",
-        "AC1-R8 (cycle 259): client/tests/heist_fx_tests.gd is lent for lines 286-293 only: the crouch case expects \"sneak\" and \"sneak\" joins the clips a figure may be played; the check stays exact"
+        "AC1-R8 (cycle 259): client/tests/heist_fx_tests.gd is lent for lines 286-293 only: the crouch case expects \"sneak\" and \"sneak\" joins the clips a figure may be played; the check stays exact",
+        "D39 (OV-R22, cycle 295): the owner named characters among R7's weak areas; the card stands as written (Q3 waits on LEAD-OV21)."
       ],
       "gate_items": [],
       "attempts": 1,
@@ -865,8 +869,8 @@
         "client/tests/heist_fx_tests.gd",
         "client/world/creature_outline.gdshader"
       ],
-      "updated_at": "2026-12-08T20:10:00Z",
-      "updated_by": "lead (cycle 294)"
+      "updated_at": "2026-12-08T20:50:00Z",
+      "updated_by": "lead (cycle 295)"
     },
     {
       "id": "3D1-LL1-life",
@@ -2160,6 +2164,38 @@
       "ack_by": "2026-12-08T23:40:00Z",
       "acked_at": null,
       "text": "From the lead, cycle 294: the verifier sent 3D1-AC1-actors back at 8f0dff6d on one item only (verdicts.md, 2026-12-08 20:10Z): Q3 under 5% on every figure (card, D29, D35/OV-R18) is met in 5 of 19 readings; every reading is under main's. Gain clear on all four blind pairs (heist_play at the low end of clear), no picture worse, budget and masks better than main, no code defect, every other done-when item met. AC1-R-q3's default (a) ('under main's on every figure') was the lead's, not the overseer's, so it cannot change the card: the lead asked the overseer in LEAD-OV21 (requests.md), with the ink-line anti-aliasing question. Do no tuning rounds until the answer. If the overseer accepts (a) or excludes the ink-line pixels, the task is re-checked on a fresh candidate and merges; otherwise it reopens on Q3, and also on the guards' sash (line 6: lift its saturation or value against the carpet, creature_gear.gd) and g1's shadow at play (48 shadow pixels against 922 in round 16)."
+    },
+    {
+      "id": "M126",
+      "to": "GR1",
+      "sent_at": "2026-12-08T20:50:00Z",
+      "ack_by": "2026-12-08T23:50:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 295 (OV-R22, D39 in plan.md section 12; the owner's verdict on R7: \"the ground looks like a green screen\"): your card (phase1-tasks.md, 3D1-GR1-ground) gains a bullet that is now a blocking done-when item: no large area of the ground reads as one flat colour at the play camera. Change approach rather than adding stamps on a flat base: paint the ground with several hues and value steps, grass strokes and tufts that read at play size, dirt and wear on paths and at every building's foot, and small scattered detail (pebbles, flowers, petals) in clumps. The verifier will answer \"does any large area read as a flat colour?\" (must be no) and score lines 5 and 8 strictly. Finish the resync's budget fix first, then this; keep the play grid's heights and Q5. Ack in your status file."
+    },
+    {
+      "id": "M127",
+      "to": "WM1",
+      "sent_at": "2026-12-08T20:50:00Z",
+      "ack_by": "2026-12-08T23:50:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 295 (OV-R22, D39; the owner on R7: \"The lamp posts are weird ... the buildings do not match the quality\"): 3D1-WM1-vault grows (card, phase1-tasks.md): besides the vault to 20/20 and R18's realm_home triangle condition, the house reaches lines 4 (three materials, worn edges, dark joints) and 5 (three sizes of detail) at the play camera, and the posts that carry a light (law pylons, ward lanterns) are remade as sculpted, painted pieces with a chunky base, a clear lamp head and one accent. If a post's files are outside your list, file a request naming them. Estimate raised to 14 h. Ack in your status file."
+    },
+    {
+      "id": "M128",
+      "to": "LL1",
+      "sent_at": "2026-12-08T20:50:00Z",
+      "ack_by": "2026-12-08T23:50:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 295 (OV-R22, D39; the owner on R7: \"some shadows are not good enough\"): shadows good enough everywhere is now a blocking point of 3D1-LL1-light. Before you mark ready, look at every thrown shadow and patch in every audit picture against D24 and D26 (tinted, soft at low sun, at least 60% of the lit ground in gray, bushes one soft shape, no detached or misshapen shadow) and fix any that reads wrong; list them in the handoff. Ack in your status file."
+    },
+    {
+      "id": "M129",
+      "to": "AC1",
+      "sent_at": "2026-12-08T20:50:00Z",
+      "ack_by": "2026-12-08T23:50:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 295 (OV-R22, D39): for information only. The owner named characters among the weak areas of review R7; your card stands as written. M125 stands: no tuning rounds until the overseer answers LEAD-OV21 (default (c) at 9 December 20:10Z)."
     }
   ],
   "phase_3_closed": {
