@@ -8,9 +8,9 @@
   "task_id": "3D1-LL1-light",
   "task_state": "in_progress",
   "claimed_at": "2026-12-08T10:22:17Z",
-  "lease_until": "2026-12-08T15:31:52Z",
-  "updated_at": "2026-12-08T14:01:52Z",
-  "expected_next_update_by": "2026-12-08T14:41:52Z",
+  "lease_until": "2026-12-08T16:07:11Z",
+  "updated_at": "2026-12-08T14:37:11Z",
+  "expected_next_update_by": "2026-12-08T15:17:11Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "b1db7d14",
