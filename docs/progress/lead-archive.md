@@ -5,6 +5,35 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 277**, 8 December 2026, from about 05:38Z (session
+  `session_01SNkKxpv6G8v84GTRjJcyaX`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged, nothing started.**
+  Neither builder is ready. LL1 handled its own review of the M107 work
+  on 3D1-LL1-light (585d8657, the figures' gain only on lifted figures;
+  handoff and README b1db7d14) and runs its full checks on 585d8657;
+  ready_sha next. SM1's first full checks on 17a2ec83 failed only at the
+  world models' export test, for want of `tools/art/node_modules` in its
+  fresh container; it ran `npm ci` and re-runs them; ready_sha next. No
+  new request; LL1-R8 is due at 08:55Z, its default then applies. Seats:
+  LL1 and SM1 working; WM1 and AC1 waiting on LL1-light; KT1 and GR1
+  idle (D25). Main's code did not move, so the pages were not
+  republished.
+
+- **Cycle 276**, 8 December 2026, from about 05:14Z (session
+  `session_01SNkKxrHmmiTwMEXzoAURwi`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged, nothing started.**
+  Neither builder is ready. LL1 pushed more M107 work on 3D1-LL1-light
+  (917bb50c rim gain eased by lift; 6e1fd9ae kit roofs back to main's,
+  no pink sheen, clearer sun/shade split; merged main at f3f5decd; lint
+  wrap ad00a141; README M107 section with main-vs-branch pictures
+  1a8d7da7); its session is working, no ready_sha. SM1 finished M108's
+  points and its review fixes on 3D3-SM1-finish (2a707b18 badges keep
+  each cause; bc8b9e0f bell shot guarded; 17a2ec83 four-shot audit at
+  the final code) and runs its full checks on 17a2ec83; ready_sha next.
+  No new request. Seats: LL1 and SM1 working; WM1 and AC1 waiting on
+  LL1-light; KT1 and GR1 idle (D25). Main's code did not move, so the
+  pages were not republished.
+
 - **Cycle 275**, 8 December 2026, from about 04:39Z (session
   `session_01SNkKxpaK8AtwQZSjYz9YtP`, started by the launcher; Opus 5.5
   at effort medium by order 7). **Nothing merged, nothing started.**
