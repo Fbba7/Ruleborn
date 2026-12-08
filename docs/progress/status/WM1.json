@@ -8,13 +8,13 @@
   "task_id": "3D1-WM1-buildings",
   "task_state": "working",
   "claimed_at": "2026-12-08T06:46:28Z",
-  "lease_until": "2026-12-08T11:13:19Z",
-  "updated_at": "2026-12-08T08:13:19Z",
-  "expected_next_update_by": "2026-12-08T09:13:19Z",
+  "lease_until": "2026-12-08T11:42:08Z",
+  "updated_at": "2026-12-08T08:42:08Z",
+  "expected_next_update_by": "2026-12-08T09:42:08Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "eb7a68e0899f83774ec8fcfe29fd2b4887182ce6",
-    "next_step": "89edfc6a pushed (review fixes). Adding the crew rings' show-through (world_model.gd + one line in world_view.gd, WM1-R14 to come) so the markers by the vault stay 80% seen at D29's size; tests and the full audit set re-running, then full checks on the new sha, blind comparison check, ready."
+    "next_step": "2362777e pushed (final audit set with the rings' show-through, WM1-R14). Full checks of 2362777e running; owners diff passes; blind comparison of the final set running; then the handoff and ready."
   },
   "precheck": {
     "sha": "89edfc6a0008a5d516a1fc118a61a77d8acbae44",
@@ -126,15 +126,23 @@
     {
       "id": "WM1-R12",
       "to": "lead (for the overseer, as D31 was)",
-      "ask": "a stated budget exception for 3D1-WM1-buildings' draw calls (plan section 8, rule 6): each sculpted model is two draws, its body and its 'Ground' contact patch, which LL1's shadow code reads, so they cannot be merged. Against main 0d9d61a7: heist_play and heist_dusk 93 calls (main 89, +4), heist_close 81 (=), realm_home 103 (93, +10), builder 100 (88, +12). Triangles: heist 83,260 in all (main 84,624, -1,364), its mesh 57,641 (56,820, +821; within section 21.3's 60,000 shared with KT1-props), realm_home 28,107 (27,587, +520), builder 37,669 (35,500, +2,169). Every frame stays far inside its 150 calls.",
+      "ask": "a stated budget exception for 3D1-WM1-buildings' draw calls (plan section 8, rule 6): each sculpted model is two draws, its body and its 'Ground' contact patch, which LL1's shadow code reads, so they cannot be merged; the rings' show-through (WM1-R14) adds one more. Against main f5741a17 (final/*/audit.json): heist_play 95 calls (main 90, +5; frame 148 of 150), heist_world and heist_dusk 94 (89, +5), heist_close 82 (81, +1), realm_home 104 (93, +11), builder 101 (88, +13). Mesh triangles: heist_world 58,097 (56,820, +1,277; within section 21.3's 60,000 shared with KT1-props), heist_close 51,923 (52,018, -95), realm_home 25,513 (23,902, +1,611), builder 30,931 (28,089, +2,842). realm_home and builder are over 150 frame draws on main too (164, 165).",
       "default": "granted as stated at merge, as D31 was for the light task; if refused, I merge each screen's ground patches into one draw per layer (about one round)",
       "answer": null
     },
     {
       "id": "WM1-R13",
       "to": "lead",
-      "ask": "extend WM1-R5's world_view.gd exception by one line in set_sky_hour: RealmKit.by_hour(statics, look.hour) becomes WorldModel.relight(statics, look.hour), the fix for the code review's finding that the sky hour did not relight the sculpted models. world_view.gd's diff against main is now three one-line hooks (build, stand, relight) and the file stays at 1000 lines",
+      "ask": "extend WM1-R5's world_view.gd exception by one line in set_sky_hour: RealmKit.by_hour(statics, look.hour) becomes WorldModel.relight(self, look.hour), the fix for the code review's finding that the sky hour did not relight the sculpted models (it relights the kit and every model under the view)",
       "default": "granted at merge, as WM1-R5 was",
+      "answer": null
+    },
+    {
+      "id": "WM1-R14",
+      "to": "lead",
+      "ask": "extend WM1-R5's world_view.gd exception by one more line (216): the crew rings' material becomes WorldModel.show_through(clear_material(0.85)), a second pass that draws a ring where a sculpted building hides it, and only there (the bodies write the stencil, the pass reads it; a figure's own body still hides its ring). It keeps the card's 'markers by it at least 80% visible' at D29's size: c0's ring behind the vault goes from 0.55 to 0.97 seen. Cost: 1 draw per picture, +152 to +456 mesh triangles. The compare against main shows no Q3 regression (heist_dusk c2 better: 0.143 against 0.179). For the overseer as a note on D29: the fresh blind scorer flagged that at D29's size the vault hides about half the selected Scout's body in every heist picture (head and ring visible); I keep D29's size",
+      "due": "2026-12-09T12:00:00Z",
+      "default": "granted at merge, as WM1-R5 and WM1-R13 were; if refused, I revert that line and report the ring measure (0.55) as a known gap",
       "answer": null
     }
   ],
