@@ -4,28 +4,22 @@
   "branch": "claude/3d-world-models",
   "model": "Opus 5.5",
   "effort": "high",
-  "agent_state": "waiting",
-  "task_id": "3D1-WM1-buildings",
-  "task_state": "ready",
-  "claimed_at": "2026-12-08T16:20:00Z",
-  "lease_until": "2026-12-08T21:00:00Z",
-  "updated_at": "2026-12-08T18:50Z",
-  "expected_next_update_by": "2026-12-08T19:35Z",
+  "agent_state": "active",
+  "task_id": "3D1-WM1-vault",
+  "task_state": "claimed",
+  "claimed_at": "2026-12-08T20:08:31Z",
+  "lease_until": "2026-12-09T00:30:00Z",
+  "updated_at": "2026-12-08T20:08:31Z",
+  "expected_next_update_by": "2026-12-08T23:00:00Z",
   "long_run": null,
   "progress_marker": {
-    "last_green_sha": "3cb43249ab96ea84a10709b981d15374bc8f96b5",
-    "next_step": "Ready at 3cb43249 (full checks PASS 18:43:50Z, owners diff passes). M121's four items answered; D38's conditions measured and filed as WM1-R18 (realm_home triangles) and WM1-R19 (the house at dusk), each with a default. Waiting for the lead's verifier; then 3D1-WM1-vault (D38)."
+    "last_green_sha": null,
+    "next_step": "Claimed 3D1-WM1-vault (D38): render before pictures from main, then rounds on line 3 (plinth/footing) and line 1 (more drum, dome <=1.15x visible drum), keep >=1.5x hearth, realm_home <=25,409 triangles with outlines (R18)."
   },
-  "precheck": {
-    "sha": "3cb43249ab96ea84a10709b981d15374bc8f96b5",
-    "state": "PASS",
-    "exit": 0,
-    "finished_at": "2026-12-08T18:43:50Z",
-    "summary": "All checks passed."
-  },
+  "precheck": null,
   "gate_request": null,
-  "ready_sha": "3cb43249ab96ea84a10709b981d15374bc8f96b5",
-  "stop_at": "2026-12-08T21:00:00Z",
+  "ready_sha": null,
+  "stop_at": "2026-12-09T21:00:00Z",
   "acks": [
     {
       "id": "M67",
@@ -91,6 +85,11 @@
       "id": "OV-R21",
       "acked_at": "2026-12-08T18:30:00Z",
       "note": "D38: the vault's 20/20 moves to the slice's exit; the buildings merge on the next review if the budget is no worse than main, the mask pass works and the house is no murkier than main's at dusk and home; then 3D1-WM1-vault opens in my seat"
+    },
+    {
+      "id": "M124",
+      "acked_at": "2026-12-08T20:08:31Z",
+      "note": "buildings merged (fb8e52d6); vault 20/20 moves to 3D1-WM1-vault, which I now take; verdict of 2026-12-08 20:00Z and LEAD-OV20 read (R18's condition stands)"
     }
   ],
   "requests": [
@@ -205,7 +204,7 @@
     }
   ],
   "answers": [],
-  "notes": "Lead cycle 248 (OV-R8, D25): work now on the branch; merge only after 3D1-LL1-shadows and 3D1-LL1-light are on main; final pictures and the route's four conditions checked on that main. Hero piece requests WM1-R1 to WM1-R4 were resolved at its merge (cec2fbe6). Send-back M119 (cycle 281): draw calls and triangles back to no worse than main in the heist pictures (16af2dbe), the mask misclass fixed (fe142bc3), D29 at 1.516; the code review's four findings fixed with failing tests first (9f4f7e82); gdlint order fix (0daf6869). The vault's blind 20/20 is not reached and is stated as a known gap.",
+  "notes": "3D1-WM1-buildings merged at fb8e52d6 (lead cycle 294). Now on 3D1-WM1-vault.",
   "merged_sha": null,
-  "next_step": "Ready at 3cb43249 (full checks PASS 18:43:50Z, owners diff passes). M121's four items answered; D38's conditions measured and filed as WM1-R18 (realm_home triangles) and WM1-R19 (the house at dusk), each with a default. Waiting for the lead's verifier; then 3D1-WM1-vault (D38)."
+  "next_step": "Claimed 3D1-WM1-vault (D38): render before pictures from main, then rounds on line 3 (plinth/footing) and line 1 (more drum, dome <=1.15x visible drum), keep >=1.5x hearth, realm_home <=25,409 triangles with outlines (R18)."
 }

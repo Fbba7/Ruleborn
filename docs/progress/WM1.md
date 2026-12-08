@@ -1,17 +1,18 @@
 # WM1 world models: progress
 
-- Status: 3D1-WM1-buildings (task 5) was sent back on 82b94e16 (M121). Every item is answered below, with D38's three merge conditions (OV-R21). The task is ready again at 3cb43249: full checks PASS, owners diff passes. It waits for the lead's verifier.
-- Earlier: 3D1-WM1-hero-piece: merged at cec2fbe6 (ready at 721a48de); four render-look-revise rounds, scored 13 of 14 (18.6 of 20) by my own reading; full checks green.
-- Progress: 1 of 2 tasks merged.
-- Done: M121's four items. The vault is at 20 of 20, play and close (round 34). Q12's heist feet are better than main. The mask pass is fixed. Q5 is filed as WM1-R16 and realm_home's Q12 as WM1-R17. D38's budget and house figures are filed as WM1-R18 and WM1-R19.
-- Next: the lead's verifier reviews 3D1-WM1-buildings at 3cb43249 under D38. Then 3D1-WM1-vault opens in my seat.
+- Status: working on 3D1-WM1-vault (D38), claimed 2026-12-08 20:08Z. 3D1-WM1-buildings merged at fb8e52d6 (lead cycle 294).
+- Earlier: 3D1-WM1-hero-piece merged at cec2fbe6; 3D1-WM1-buildings merged at fb8e52d6.
+- Progress: 2 of 3 tasks merged.
+- Done: claimed; read the buildings verdict (2026-12-08 20:00Z) and LEAD-OV20.
+- Next: before pictures from main; rounds on line 3 (a footing the vault sits on) and line 1 (more drum, dome at most about 1.15x the drum seen at play); keep 1.5x the hearth's area; realm_home back to at most 25,409 triangles with outlines (R18's condition).
 - Blocked by: none.
 - Owner decision needed: none.
 
 | Deliverable | Weight (h) | Status | Evidence |
 |---|---:|---|---|
 | 3D1-WM1-hero-piece | 16 | merged at cec2fbe6 | `docs/art/3d-quality/audit/hero/round1` to `round4`; handoff below |
-| 3D1-WM1-buildings | | ready again at 3cb43249 (send-back of 82b94e16, M121) | `docs/art/3d-quality/audit/buildings/` (the vault in `vault/round34`); handoff below |
+| 3D1-WM1-buildings | | merged at fb8e52d6 | `docs/art/3d-quality/audit/buildings/` (the vault in `vault/round34`); handoff below |
+| 3D1-WM1-vault | | claimed | `docs/art/3d-quality/audit/3D1-WM1-vault/` |
 
 ## Handoff
 
