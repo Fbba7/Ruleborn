@@ -375,8 +375,9 @@ func _sky_up(view: WorldView) -> void:
 		and code.find("(max(given - taken, least) + sky * up)") >= 0
 	# The rim takes the lesser of the piece's share and the look's rim share
 	# (M107): the ground's own share is the lesser, so it keeps it.
-	var eases_rim := RegEx.create_from_string("SPECULAR_LIGHT \\+= [^;]*rim_strength \\* min\\(light_gain, look_rim_gain\\);") \
-		.search(code) != null and WorldLook.RIM_EASE <= WorldLook.GROUND_EASE
+	var rim_rule := "SPECULAR_LIGHT \\+= [^;]*rim_strength \\* min\\(light_gain, look_rim_gain\\);"
+	var eases_rim := RegEx.create_from_string(rim_rule).search(code) != null \
+		and WorldLook.RIM_EASE <= WorldLook.GROUND_EASE
 	check.call("an eased ground takes back the sky's own upward light (its hemisphere, at its strength and "
 			+ "the lift) and the same share of the rim, its tufts and flowers too (M101)",
 		wrong.is_empty() and multi > 0 and eases_sky and eases_rim,
@@ -456,7 +457,8 @@ func _rim_ease(view: WorldView) -> void:
 	var declared := ProjectSettings.has_setting("shader_globals/look_rim_gain")
 	var inc := FileAccess.get_file_as_string("res://world/toon_light.gdshaderinc")
 	var uses := inc.find("global uniform float look_rim_gain;") >= 0 \
-		and RegEx.create_from_string("SPECULAR_LIGHT \\+= [^;]*rim_strength \\* min\\(light_gain, look_rim_gain\\);").search(inc) != null
+		and RegEx.create_from_string(
+			"SPECULAR_LIGHT \\+= [^;]*rim_strength \\* min\\(light_gain, look_rim_gain\\);").search(inc) != null
 	var wrong := []
 	var was := view.hour
 	for at: int in [12, 19]:

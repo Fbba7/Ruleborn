@@ -263,7 +263,8 @@ func _shade() -> void:
 			wall_low = minf(wall_low, got.z)
 			wall_high = maxf(wall_high, got.z)
 			fade = minf(fade, got.w - got.z)
-			lines.append("%s at %d: a thrown shadow %.2f, a patch %.2f, at the wall %.2f, beyond it %.2f of the lit ground's gray"
+			lines.append(("%s at %d: a thrown shadow %.2f, a patch %.2f, at the wall %.2f, "
+					+ "beyond it %.2f of the lit ground's gray")
 				% [realm, hour, got.x, got.y, got.z, got.w])
 	for line in lines:
 		print("  ", line)
@@ -272,7 +273,8 @@ func _shade() -> void:
 	print("%s patch: every grounding patch at least %.2f of the lit ground's gray (worst %.2f)"
 		% ["PASS" if worst_patch >= SHADE_SHARE else "FAIL", SHADE_SHARE, worst_patch])
 	var held := wall_low >= SHADE_SHARE and wall_high <= CONTACT_MOST and fade >= CONTACT_FADE
-	print("%s contact: a building's patch at its wall %.2f to %.2f of the lit ground's gray (%.2f to %.2f), and %.2f lighter %.2f m beyond it (at least %.2f)"
+	print(("%s contact: a building's patch at its wall %.2f to %.2f of the lit ground's gray (%.2f to %.2f), "
+			+ "and %.2f lighter %.2f m beyond it (at least %.2f)")
 		% ["PASS" if held else "FAIL", SHADE_SHARE, CONTACT_MOST, wall_low, wall_high, fade, CONTACT_BEYOND, CONTACT_FADE])
 
 
