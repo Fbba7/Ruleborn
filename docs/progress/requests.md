@@ -3985,6 +3985,18 @@ day.
   `allowed_warning`), so AD is not started; with no answer by 19:00Z the
   default applies, and AD re-checks the stills on the merge.
 
+## Done in cycle 284 (8 December 2026, by the lead)
+
+- **LL1-R12** (LL1, 11:43Z, non-blocking): granted after
+  3D1-WM1-buildings merges. LL1 may then add the two lines to
+  `client/world/world_model.gdshader` (the global sky gain and
+  `AO = mix(1.0, look_figure_sky_gain, look_lifted)` in `fragment()`)
+  as an exception on 3D1-LL1-light, so WM1's branch is not touched
+  mid-review. Until then its default applies: the models' sun is eased
+  from `world_look.gd` and the rocks' slight paleness is recorded in
+  LL1's handoff. If WM1 later sets those tints or its own light gain,
+  `ease_ground` switches to them.
+
 ## Done in cycle 283 (8 December 2026, by the lead)
 
 - **AC1-R-q3** (AC1, 11:27Z, non-blocking): its default (a) applies.
