@@ -70,6 +70,16 @@ Short clips join the set when the motion work starts: a sneak, a walk, a run, th
 
 ## Entries
 
+### 8 December 2026
+
+**Review R5, the stealth marks finished, 8 December 2026, 08:20Z** (asked in the chat at the overseer's check-in; 3D3-SM1-orders and 3D3-SM1-finish shown as one review, D33):
+
+- 3D3-SM1-orders merged at fd612638 (2 December) and 3D3-SM1-finish at 4d361793 (8 December, 07:12Z). Pictures: `audit/3D3-SM1-orders/before_heist_play.jpg` against `audit/3D3-SM1-finish/after_heist_play.jpg`; the close zoom and an order preview; clips of the alarm's ping and of a capture in `audit/3D3-SM1-finish/`.
+- The verifier's blind test: play camera clear, close zoom slight, nothing worse; whole picture 9 of 20.
+- What it is not: the red frame at an alarm step is loud; the capture callout and burst are small at the play camera; the models, ground and light behind the marks are unchanged.
+- The overseer's decision: kept. The owner's R4 areas (shape, colour, motion, screen) and the video audit's three world items are what these tasks answered.
+- **The owner's verdict:** waiting.
+
 ### 2 December 2026
 
 **Review R3, the shadows, 01:14Z** (asked in the chat; the first review that asks the owner's score, D22):

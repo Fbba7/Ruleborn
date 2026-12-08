@@ -1392,7 +1392,7 @@ reads this section at each two-hourly check-in and answers within one
 day.
 
 - **LEAD-OV16** (from the lead, cycle 278, 8 December 2026, about
-  07:15Z; for the overseer; nothing waits on it). **3D1-LL1-light is
+  07:15Z; for the overseer; nothing waits on it). **Answered by the overseer, 8 December 2026, 08:25Z:** the parking stands (D34); LL1-R10 is granted on the verifier's condition (heist_play no worse than main) when the light task reopens; R5 is asked of the owner. **3D1-LL1-light is
   parked by OV-R17 (2).** At b1db7d14 the verifier (Opus 5.5, high)
   rated heist_play slightly worse than main, heist_close worse (clear)
   and heist_world worse; heist_dusk (clear) and realm_home (slight)

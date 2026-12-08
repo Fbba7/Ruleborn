@@ -572,5 +572,93 @@
   ],
   "decision": "Kept: the guards' sight now reads on the ground. The order-preview task, which starts now, must give every ground mark, these zones included, soft edges that follow the ground, and fix the ring and icon confusions.",
   "next": "The light task's review, then the first sculpted buildings with the bigger vault; the order previews after that."
+ },
+ {
+  "id": "R5",
+  "day": "2026-12-08",
+  "askedAt": "2026-12-08T08:20:00Z",
+  "component": "Stealth marks finished, with the alarm's cause and a capture shown",
+  "task": "3D3-SM1-orders and 3D3-SM1-finish",
+  "askScore": true,
+  "sceneScore": 6,
+  "pieceLabel": "The stealth marks alone",
+  "pieceScore": 11,
+  "oneLine": "The marks you judged on R4 are finished: soft painted zones that ease in and out, order previews (the path, where the crew will be seen, how loud), and, from the video audit, each alarm step now shows its cause in the world, a caught crew member is shown being caught at its spot, and no mark draws over the panels. The models, ground and light behind them are as they were.",
+  "pairs": [
+   {
+    "label": "Heist, play camera (the game's real view). Before: main before both tasks; after: an alarm step and a capture",
+    "before": "audit/3D3-SM1-orders/before_heist_play.jpg",
+    "after": "audit/3D3-SM1-finish/after_heist_play.jpg"
+   },
+   {
+    "label": "Heist, close zoom, the same moment",
+    "before": "audit/3D3-SM1-finish/before_heist_close.jpg",
+    "after": "audit/3D3-SM1-finish/after_heist_close.jpg"
+   },
+   {
+    "label": "An order preview: where the crew will be seen",
+    "before": "audit/3D3-SM1-orders/before_zones_flat.jpg",
+    "after": "audit/3D3-SM1-orders/order_seen.jpg"
+   }
+  ],
+  "bar": {
+   "max": 20,
+   "marks": [
+    {
+     "at": 4,
+     "kind": "scene",
+     "label": "Your score of the whole screen at R4"
+    },
+    {
+     "at": 6,
+     "kind": "scene",
+     "label": "The whole screen now, overseer (the marks do not change the models, ground or light)"
+    },
+    {
+     "at": 16,
+     "kind": "target",
+     "label": "Where the slice must end: 16 of 20 (D21)"
+    }
+   ],
+   "note": "The whole heist picture at the play camera, on all ten lines."
+  },
+  "facts": [
+   [
+    "Merged",
+    "3D3-SM1-orders (fd612638), 2 December; 3D3-SM1-finish (4d361793), 8 December 07:12Z; phase 3"
+   ],
+   [
+    "Blind test",
+    "Play camera clear, close zoom slight, nothing worse (3D3-SM1-finish); the order previews clear on their own pictures (3D3-SM1-orders)"
+   ],
+   [
+    "Verifier score, whole picture",
+    "9 of 20"
+   ],
+   [
+    "Overseer score, the marks alone",
+    "11 of 20: painted and readable now, but the red alarm frame is heavy and the capture callout is small at play size"
+   ],
+   [
+    "Clips in the repository",
+    "The alarm's ping at its source with the panel pulsing, and a capture, at the real rate (audit/3D3-SM1-finish/*.mp4)"
+   ],
+   [
+    "Cost",
+    "About 2,200 triangles and 3 draw calls more on the whole frame"
+   ]
+  ],
+  "weak": [
+   "The red frame around the whole screen at an alarm step is loud; it fights the ground and the vault for attention.",
+   "The 'caught' callout and its burst are small at the play camera; they read only close up.",
+   "A 'found' step is placed at the knocked-out guard's tile, not where the guard found the body.",
+   "The scene behind the marks has not changed: the models, ground and light are still the old ones."
+  ],
+  "notDone": [
+   "The light task is paused and reopens after the buildings and props merge (D34).",
+   "The buildings, props, ground and actors run now, each merging on its own test (D34)."
+  ],
+  "decision": "Kept: the guards' sight, the order previews, the alarm's cause and a capture now read in the world. Your areas on R4 (shape, colour, motion, screen) are what this task answered; your verdict says how far.",
+  "next": "The sculpted buildings with the bigger vault, then the props, ground and actors, each as its own review."
  }
 ]
