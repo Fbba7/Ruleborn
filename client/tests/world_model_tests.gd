@@ -40,6 +40,7 @@ func run() -> void:
 	_realm_tint()
 	_sculpted_kinds()
 	_hand_over()
+	_dress_kept()
 	_form_shade()
 	_shadow_turns_not()
 	_pieces()
@@ -347,6 +348,51 @@ func _hand_over() -> void:
 			"taken %s later %s other %s unasked %s placed %d" % [taken, later, other, unasked, placed.size()])
 	for b: MeshInstance3D in placed:
 		b.free()
+
+
+## The kit's dress stays round a sculpted building (blind4's "life"): the
+## lamp post by the door and its warm light, the hearth's chimney smoke, and
+## from level 3 the flag on the roof, drawn on the kit's layers where the kit
+## drew them (turned with the building), while the model draws the body.
+func _dress_kept() -> void:
+	var colours := RealmPalette.of("heart")
+	var unit := 2 * 0.92
+	var r: Dictionary = {}
+	for yaw: float in [0.0, PI / 2.0]:
+		for lvl: int in [1, 3]:
+			var g := Geo.new()
+			var d := Geo.new()
+			var p := Geo.new()
+			WorldModel.ask(g)
+			var mid := Vector3(3, 0, 5)
+			BuildingKit.build(g, "hearth", mid, 2, lvl, colours, d, p, yaw)
+			var pts := PackedVector3Array()
+			for layer: Geo in [g, d, p]:
+				var m := layer.mesh()
+				if m != null:
+					pts.append_array(m.surface_get_arrays(0)[Mesh.ARRAY_VERTEX])
+			var turn := Basis(Vector3.UP, yaw)
+			var lamp := mid + turn * (Vector3(0.48, 0.44, 0.46) * unit)
+			var near_lamp := false
+			var top := -INF
+			var flag_pole := false
+			var pole := mid + turn * (Vector3(-0.32, 0.0, -0.22) * unit)
+			for v: Vector3 in pts:
+				near_lamp = near_lamp or v.distance_to(lamp) < 0.08
+				top = maxf(top, v.y)
+				flag_pole = flag_pole or (Vector2(v.x - pole.x, v.z - pole.z).length() < 0.05 and v.y > 1.2)
+			var models := WorldModel.placed(g)
+			r["%d/%d" % [int(yaw > 0.1), lvl]] = [near_lamp, top, flag_pole, models.size()]
+			for b: MeshInstance3D in models:
+				b.free()
+	var ok := true
+	for k: String in r:
+		var e: Array = r[k]
+		# The model's chimney cap tops out at 1.08 units; the smoke rises above it.
+		ok = ok and e[0] and float(e[1]) > 1.12 * unit and e[3] == 1
+		ok = ok and (e[2] if k.ends_with("/3") else not e[2])
+	check.call("a sculpted hearth keeps the kit's lamp post and warm light by its door, its chimney's smoke and, "
+			+ "from level 3, its roof flag, turned with it (3D1-WM1-buildings)", ok, str(r))
 
 
 ## The route's first condition: a main form's side turned from the sun reads

@@ -64,6 +64,7 @@ const PIECE_SCALE := 2.0
 
 static var _meshes: Dictionary = {}
 static var _maps: Dictionary = {}
+static var _tops: Dictionary = {}
 
 
 ## The model's files at a level: "vault" -> res://art/world/vault.glb (FULL)
@@ -140,6 +141,53 @@ static func take(layer: Geo, kind: String, mid: Vector3, side: int, lvl: int, co
 	(layer.get_meta(SCULPT) as Array).append({"kind": kind, "mid": mid, "side": side, "level": lvl,
 		"realm": KitStyle.realm_of(colours), "yaw": yaw})
 	return true
+
+
+## How high sculpted `kind` (one of KINDS) stands over (x, z), in the
+## building kit's units at the origin, door toward +Z: the top of its FULL
+## body's surface there (the highest of its faces over that point, and of
+## those `reach` round it), or 0 where nothing of it stands. The kit's dress
+## (BuildingKit) sets its chimney smoke and roof flag on it.
+static func height_at(kind: String, x: float, z: float, reach := 0.0) -> float:
+	if not _tops.has(kind):
+		var body := _mesh(source(kind, BuildingKit.FULL), "Body")
+		var tris := PackedVector3Array()
+		if body != null:
+			var arrays := body.surface_get_arrays(0)
+			var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+			var index: Variant = arrays[Mesh.ARRAY_INDEX]
+			if index is PackedInt32Array and not (index as PackedInt32Array).is_empty():
+				for i: int in index as PackedInt32Array:
+					tris.append(verts[i])
+			else:
+				tris = verts
+		_tops[kind] = tris
+	# The models are built at side 2, so a kit unit is 2 * 0.92 of their metres.
+	var unit := 2 * 0.92
+	var top := 0.0
+	var spots: Array[Vector2] = [Vector2(x, z)]
+	if reach > 0.0:
+		for k in 8:
+			spots.append(Vector2(x, z) + Vector2.from_angle(TAU * k / 8.0) * reach)
+	var faces: PackedVector3Array = _tops[kind]
+	for spot: Vector2 in spots:
+		var p := spot * unit
+		for i in range(0, faces.size() - 2, 3):
+			var a := faces[i]
+			var b := faces[i + 1]
+			var c := faces[i + 2]
+			var v0 := Vector2(b.x - a.x, b.z - a.z)
+			var v1 := Vector2(c.x - a.x, c.z - a.z)
+			var v2 := Vector2(p.x - a.x, p.y - a.z)
+			var den := v0.x * v1.y - v1.x * v0.y
+			if absf(den) < 1e-9:
+				continue
+			var u := (v2.x * v1.y - v1.x * v2.y) / den
+			var w := (v0.x * v2.y - v2.x * v0.y) / den
+			if u < 0.0 or w < 0.0 or u + w > 1.0:
+				continue
+			top = maxf(top, (a.y + u * (b.y - a.y) + w * (c.y - a.y)) / unit)
+	return top
 
 
 ## Builds `kit` with the slice's sculpted buildings left to WorldModel (the
