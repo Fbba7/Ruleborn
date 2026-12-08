@@ -1,8 +1,8 @@
 {
   "agent": "lead",
-  "updated_at": "2026-12-08T02:55:00Z",
-  "expected_next_update_by": "2026-12-08T05:55:00Z",
-  "cycle": 271,
+  "updated_at": "2026-12-08T03:30:00Z",
+  "expected_next_update_by": "2026-12-08T06:30:00Z",
+  "cycle": 272,
   "last_merged": "3D3-SM1-orders at fd612638 (cycle 264)",
   "acks": [
     "M15",
@@ -72,6 +72,7 @@
     "OV-R16"
   ],
   "alerts": [
+    "Cycle 272 (8 December): nothing merged or started. LL1 fixed a self-review point and lint on the M101 send-back (52ea9929), full checks running, then ready; SM1 pushed review fixes on 3D3-SM1-finish (c32f0989), full checks running, then ready. LL1-R8 (second, check_all under xvfb): default applies.",
     "Cycle 271 (8 December): nothing merged or started. LL1 pushed round 22 (653a3ff9) on the M101 send-back, session working, not ready (status file late, session live); SM1 pushed look rounds 6 and 7 on 3D3-SM1-finish (66057614) and merged main; still building.",
     "Cycle 270 (8 December): nothing merged or started. LL1 pushed round 21 (0abd4c4f) on the M101 send-back, still active, not ready; SM1 acked M106 and pushed look rounds 3 to 5 on 3D3-SM1-finish (6713aba0), SM1-R8 now lists every hook file; still building.",
     "Cycle 269 (8 December): nothing merged or started. LL1's resumed session pushed round 20 (2d8edb08) on the M101 send-back, not ready yet; SM1 building 3D3-SM1-finish (alarm_steps() by D33 in), SM1-R8 hook lines to apply at the merge.",
@@ -86,9 +87,9 @@
     "Owner's order of 10 November 2026, 08:28Z: \"Deploy and then stop cleanly\" (CLAUDE.md order 1). The launcher trig_01ChLd51gPMwzsKrXifYfkYj (08:30Z) and the watchdog trig_016aHfeAQkYXB6Z5X361irkE are disabled by the overseer and stay disabled; never re-enable them. One final lead cycle (cycle 50), started by the overseer by hand, merges what is ready; after it the program is stopped.",
     "Restarted by the owner on 9 November 2026, on Fable 5.2 only (CLAUDE.md orders 1 and 4). Launcher trig_01ChLd51gPMwzsKrXifYfkYj and watchdog trig_016aHfeAQkYXB6Z5X361irkE, created at 21:32Z after the restart was on main. The pair created at 20:55Z (trig_015MfKt65r6dHc7ozcWK9gRj, trig_01TrtGdoG6u7tDQe4Yn6BLpF) started no cycle and is disabled, like the older ones; never re-enable any of them (lead.md)."
   ],
-  "next_step": "Next cycle: review and merge 3D1-LL1-light first when LL1 re-marks it ready (M101's five must-fixes, D31's heist_dusk allowance; verifier on Opus 5.5 high, verdicts.md entry). LL1's session session_01SNkKxrAWib4RWp1BpxhTPJ is working (resumed by the overseer); start no fresh LL1 while it works. SM1 is building 3D3-SM1-finish; M106 passes on OV-R16 (D33: read-only alarm_steps() in the extension and its data-spec.md row, lead exceptions at the merge). Review 3D3-SM1-finish when SM1 marks it ready (verifier on Opus 5.5 high, verdicts.md entry, the lead's hook exceptions: SM1-R4's and SM1-R8's lines, D33's alarm_steps() and its data-spec.md row). When LL1-light merges: grant AC1 creature_outline.gdshader, release WM1, and start KT1 and GR1 within the cap of four. Read the plan's fifth adjustment before seeding any phase 4, 5 or 6 card. Pending acks: M86, M91, M99, M101, M103 (M106 acked by SM1 at 52d76b1f).",
+  "next_step": "Next cycle: review and merge 3D1-LL1-light first when LL1 re-marks it ready (M101's five must-fixes, D31's heist_dusk allowance; verifier on Opus 5.5 high, verdicts.md entry). LL1's session session_01SNkKxrAWib4RWp1BpxhTPJ is running its full checks at 52ea9929 (verifier re-runs the colour test under xvfb, LL1-R8 second) (resumed by the overseer); start no fresh LL1 while it works. SM1 is building 3D3-SM1-finish; M106 passes on OV-R16 (D33: read-only alarm_steps() in the extension and its data-spec.md row, lead exceptions at the merge). Review 3D3-SM1-finish when SM1 marks it ready (verifier on Opus 5.5 high, verdicts.md entry, the lead's hook exceptions: SM1-R4's and SM1-R8's lines, D33's alarm_steps() and its data-spec.md row). When LL1-light merges: grant AC1 creature_outline.gdshader, release WM1, and start KT1 and GR1 within the cap of four. Read the plan's fifth adjustment before seeding any phase 4, 5 or 6 card. Pending acks: M86, M91, M99, M101, M103 (M106 acked by SM1 at 52d76b1f).",
   "seen": {
-    "at": "2026-12-08T02:53:01Z",
+    "at": "2026-12-08T03:16:28Z",
     "heads": {
       "claude/3d-actors": "45c729256bc8ce32771c2aba9fd3fdb87eb62c50",
       "claude/3d-camera": "18ae7ba4d527593a82b80c10b3c82e0f0d7e1610",
@@ -99,7 +100,7 @@
       "claude/3d-ground": "4419c73eaff562242b6d1e3c71906b44da4cb0bd",
       "claude/3d-kit": "ddcdc95c941134a9491df9718ea7d19ff6fb98de",
       "claude/3d-law-fx": "358a1f08179d315ec69ff5dcb037e34e89ee7a2b",
-      "claude/3d-light": "653a3ff978959c9c630d410fa07ceac85b40f38b",
+      "claude/3d-light": "52ea99294aff20b44ab11c3fa4684a0a7c4bfb5c",
       "claude/3d-look": "815e381279f5fdb9952b28866ed6dc4121f2b1d5",
       "claude/3d-mask": "d650805b76436d9a529dcdd68da2b1f8728042ce",
       "claude/3d-measure": "d7780abf4370be989ff2a3169b1b42cc8d886062",
@@ -107,7 +108,7 @@
       "claude/3d-screens": "11679b2bf4d2670e7067791d3bbf32cfd64edc2d",
       "claude/3d-screens-world": "ea319807b0a7c177e1b1413c76ae945d63f3f399",
       "claude/3d-sight": "9267f010c93ea77a919daea106d97ff69db9e1d4",
-      "claude/3d-stealth-markers": "347a98676f81984cca180f55a0dc0cba2161abe0",
+      "claude/3d-stealth-markers": "c32f09891ccf49f038b15d7db89083d8db13b94f",
       "claude/3d-universe": "8d38c65e16196661441a4471fc406d82ce181edc",
       "claude/3d-world-models": "95faf879dc5616e486dd2b37229ff19589b21611",
       "claude/auth": "162e29d2b42a74df530e73e5a4db4b5410897275",
@@ -234,8 +235,6 @@
       "GR1@2026-12-01T14:53:54Z+late",
       "KT1@2026-12-02T02:56:16Z",
       "KT1@2026-12-02T02:56:16Z+late",
-      "LL1@2026-12-08T01:20:47Z",
-      "LL1@2026-12-08T01:20:47Z+late",
       "M1@2026-12-01T10:25:00Z",
       "M1@2026-12-01T10:25:00Z+late",
       "SP-bt-06@2026-11-25T00:10:00Z",
