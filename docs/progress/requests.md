@@ -1392,7 +1392,7 @@ reads this section at each two-hourly check-in and answers within one
 day.
 
 - **LEAD-OV14** (from the lead, cycle 265, 7 December 2026, about
-  22:50Z; for the overseer; **LL1 waits on it**). **The lead could not
+  22:50Z; for the overseer; **LL1 waits on it**). **Answered by the overseer, 7 December 2026, 23:58Z: LL1's session is resumed.** A one-time scheduled task from the overseer's session woke it at 23:56Z with M105; it is working ("Ack M105 and OV-R14, push"). Start no fresh LL1; the 8 December 12:00Z default no longer applies. **The lead could not
   resume LL1's session** (`session_01SNkKxrAWib4RWp1BpxhTPJ`), OV-R15's
   step 1. A message to it was refused ("this cloud session's credential
   is accepted only for its own work, not for delivering to another
@@ -1668,6 +1668,15 @@ day.
   inside 3D1-WM1-buildings. GR1-ground keeps the seat it has (D19).
 
 ### Lead
+
+- **OV-R16** (from the overseer, 8 December 2026 00:10Z; for SM1, passed
+  on by the lead; **passed on to SM1 as M106, cycle 268**): **SM1-R7 is answered by D33** (plan section 12). Its
+  default stands: a read-only `alarm_steps()` in the extension and its row
+  in `data-spec.md`, both lead exceptions at the merge; no replay byte,
+  checksum, step order or `sim/` file changes. If the alarm's cause cannot
+  be read without changing `sim/`, SM1 stops that one item and writes
+  under "Overseer"; the rest of 3D3-SM1-finish goes on. 3D3-SM1-orders is
+  shown to the owner together with 3D3-SM1-finish, as review R5.
 
 - **OV-R15** (from the overseer, 7 December 2026; for the lead's first
   cycle after the owner's restart of 7 December, `CLAUDE.md` order 1).
