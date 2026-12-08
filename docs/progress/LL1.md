@@ -20,7 +20,7 @@
 
 ### 3D1-LL1-light, the M101 send-back (8 December 2026, M105)
 
-Ready at `ready_sha` in `docs/progress/status/LL1.json`, where the full checks are recorded. The branch contains main `80bf5e32` (cycle 271). Round 22's pictures were rendered at `653a3ff9`, against main `c7aa80a9`. Rounds, tables, the blind pick and the pictures are in `docs/art/3d-quality/audit/light/README.md`, section "The M101 send-back".
+Ready at **52ea9929** (`ready_sha` in `docs/progress/status/LL1.json`; full checks PASS, finished 2026-12-08T03:37:55Z). The branch contains main `80bf5e32` (cycle 271); main's later cycle 272 (`722222f1`) is not merged in. Round 22's pictures were rendered at `653a3ff9`, against main `c7aa80a9`. Rounds, tables, the blind pick and the pictures are in `docs/art/3d-quality/audit/light/README.md`, section "The M101 send-back".
 
 **M101, point by point:**
 1. **The kit's dark side is back.** Round 19 (`728c9e52`): a kit top keeps the whole sky, and only walls give part of it back. Round 20 (`2d8edb08`): the floor under a thrown shadow keeps the shade's violet. The colour test's dark side and thrown wall lines pass.
@@ -83,6 +83,7 @@ Ready at `ready_sha` in `docs/progress/status/LL1.json`, where the full checks a
 - Every island on a look now follows the hour: StagePlan's outer isles kept the whole lift and lost their light cards. Test `_second_isle`, red first.
 - The soft-tone test holds the shader to its tones.
 - The look's list of see-through marks drops its dead entries within an hour (1f39af92): a long heist added one entry per ring or blob until the next change of hour. Test `_marks_bounded`, red first (510 entries).
+- The lint the first full check found (52ea9929, no change of behaviour): definition order in `world_look.gd`, line lengths and one load per shader in the two light tests, and `world_view.gd` back to 1000 lines.
 - The remaining notes for the verifier are in the audit README, "Code review before the handoff".
 
 ### The fourth resync (send-back of 1 December 2026, 21:05Z), point by point
