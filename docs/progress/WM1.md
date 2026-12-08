@@ -58,7 +58,7 @@
 - **Checks.**
   - Client tests: 629 tests on 9f4f7e82: 604 ok; the 25 not ok are the tests against the server, which this container does not run. The new tests (520, 521, 524, 525 and the mask pass's 518) are ok.
   - Full checks of `READY_SHA`: PRECHECK_LINE
-  - Owners diff against the integration branch: OWNERS_LINE
+  - Owners diff against the integration branch: `python3 tools/coord/owners.py diff 3D1-WM1-buildings origin/claude/videogame-project-analysis-ewkkk2 READY_SHA`: "every changed path is inside its files" (the integration branch at 58e068f6, which adds only the lead's status to 52f17197).
 - **Known gaps.**
   - **The vault's 20 of 20 is not reached** (blind 14 at play, 16 at close). The weakest line is the drum's right third: under the game's own light, paint changes there barely show (rounds 27, 30, 31). A next try would change the drum's form, with deeper block joints on the right or a buttress throwing its shadow there.
   - Chunky form and density stay at 1 each: chunkier bevels on the plinth and drum, more small details round the foot.
