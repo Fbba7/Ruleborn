@@ -150,8 +150,8 @@ function rockShape(x, y, z, sx, sy, sz, seed) {
 
 function boulder(x, y, z) {
   D = 1e9;
-  U(rockShape(x, y, z, 0.3, 0.17, 0.25, 2), ROCK);
-  U(rockShape(x - 0.3, y, z - 0.16, 0.12, 0.07, 0.11, 5), ROCK);
+  U(rockShape(x, y, z, 0.3, 0.24, 0.26, 2), ROCK);
+  U(rockShape(x - 0.3, y, z - 0.16, 0.13, 0.1, 0.12, 5), ROCK);
   U(rockShape(x + 0.22, y, z + 0.22, 0.09, 0.05, 0.08, 7), ROCK);
   return done();
 }
@@ -300,7 +300,7 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx) {
     const blot = fbm3(x * 8, y * 8, z * 8, 3);
     col = mul3(col, 0.93 + 0.14 * blot);
     if (noise3(x * 60, y * 60, z * 60) > 0.5) col = mul3(col, 0.9);
-    const moss = smoothstep(0.62, 0.9, ny + 0.25 * fbm3(x * 7, y * 7, z * 7, 3)) * smoothstep(0.05, 0.12, y);
+    const moss = smoothstep(0.78, 0.98, ny + 0.2 * fbm3(x * 7, y * 7, z * 7, 3)) * smoothstep(0.05, 0.12, y);
     if (moss > 0) {
       const mc = lerp3(MOSS[2], lerp3(MOSS[1], MOSS[0], smoothstep(0.3, 0.9, ndl)), smoothstep(-0.2, 0.6, ndl));
       col = lerp3(col, mc, moss);

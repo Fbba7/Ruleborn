@@ -995,7 +995,7 @@ func _add(part: String, pos: Vector3, yaw: float, scale: float, kind: String) ->
 func _model_tree(t: Vector2i, c: Vector3, j: float) -> void:
 	var shape := "a" if RealmKit.jitter(t, 22) < 0.55 else "b"
 	var bloom := kit.realm == "heart" and RealmKit.jitter(t, 23) > 0.25
-	var tall := (0.92 + 0.22 * RealmKit.jitter(t, 21)) * (1.25 if kit.realm == "verdant" else 1.0)
+	var tall := (1.18 + 0.22 * RealmKit.jitter(t, 21)) * (1.25 if kit.realm == "verdant" else 1.0)
 	_add(("tree_blossom_" if bloom else "tree_") + shape, c, j * TAU, tall, "feature")
 	# The footing: the trunk's flare, inside the model's trunk, inked.
 	kit.hero.cyl(Geo.place(c), 0.085, 0.07, 0.07, KitStyle.WOOD.darkened(0.1), 6)
@@ -1006,7 +1006,7 @@ func _model_tree(t: Vector2i, c: Vector3, j: float) -> void:
 ## A boulder as a model, with its moss in the realms green grows in (the
 ## rock tints by realm through the bake's mask).
 func _model_boulder(t: Vector2i, c: Vector3, j: float, rock: Color) -> void:
-	_add("boulder", c, j * TAU, 1.05 + 0.2 * RealmKit.jitter(t, 21), "feature")
+	_add("boulder", c, j * TAU, 1.25 + 0.2 * RealmKit.jitter(t, 21), "feature")
 	# The footing: a stone at its foot, inked; and loose stones beside it.
 	kit.hero.rock(Geo.place(c + Vector3(0.0, 0.02, 0.0), j * 3.0, Vector3(1.0, 0.6, 1.0)), 0.12, rock, t.x + 5)
 	var a := j * TAU + 2.2
@@ -1018,7 +1018,7 @@ func _model_boulder(t: Vector2i, c: Vector3, j: float, rock: Color) -> void:
 ## A bush as a model; in the Heart most are in bloom.
 func _model_bush(t: Vector2i, c: Vector3, j: float) -> void:
 	var bloom := kit.realm == "heart" and RealmKit.jitter(t, 24) > 0.3
-	_add("bush_bloom" if bloom else "bush", c, j * TAU, 1.0 + 0.2 * RealmKit.jitter(t, 21), "feature")
+	_add("bush_bloom" if bloom else "bush", c, j * TAU, 1.2 + 0.2 * RealmKit.jitter(t, 21), "feature")
 	if bloom:
 		_petals(t, c, 4, 0.45)
 	else:
@@ -1108,7 +1108,7 @@ func place_groups(footprints: Array, blocked: Dictionary) -> void:
 					part = "bush_bloom"
 				if part == "bush_bloom":
 					bloomed = true
-				var scale := (0.7 if part.begins_with("tree") else 0.85) + 0.25 * RealmKit.jitter(Vector2i(hs, k), 10 + m)
+				var scale := (0.95 if part.begins_with("tree") else 1.0) + 0.25 * RealmKit.jitter(Vector2i(hs, k), 10 + m)
 				var r := reach_of(part, scale)
 				var q := p
 				if m > 0:
@@ -1188,7 +1188,7 @@ func place_edge(isl: IslandBuilder) -> void:
 			if tryk >= 7 and want == "tree":
 				want = "bush"
 			var part := _variant(want, Vector2i(s * 7 + isl.island_seed, tryk))
-			var scale := (0.85 if part.begins_with("tree") else 0.9) + 0.3 * RealmKit.jitter(h, 1)
+			var scale := (1.1 if part.begins_with("tree") else 1.05) + 0.3 * RealmKit.jitter(h, 1)
 			var r := reach_of(part, scale)
 			var a := -PI + (s + 0.06 + 0.88 * RealmKit.jitter(h, 2)) * TAU / EDGE_SECTORS
 			var rim := isl.edge(a)
