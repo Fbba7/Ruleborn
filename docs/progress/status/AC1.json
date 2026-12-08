@@ -8,13 +8,13 @@
   "task_id": "3D1-AC1-actors",
   "task_state": "working",
   "claimed_at": "2026-12-08T10:21:54Z",
-  "lease_until": "2026-12-08T16:08:51Z",
-  "updated_at": "2026-12-08T13:08:51Z",
-  "expected_next_update_by": "2026-12-08T14:08:51Z",
+  "lease_until": "2026-12-08T16:39:07Z",
+  "updated_at": "2026-12-08T13:39:07Z",
+  "expected_next_update_by": "2026-12-08T14:39:07Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "579a6e1f52000d87ac0dd5d70c845efe2c04dafb",
-    "next_step": "Full checks on 0b8c193 failed on lint (creature_model.gd had 24 public methods, cap 20); fixed at 54d2f07 (gdlint clean). Own verifier (receiving-code-review) sent round 15 back; working through it: scope the rim tint and the guard look to scene figures, fix _scene_glass's order and the reset on leaving the rig, restore the sneak clip after its test, fix the guard-lift test, add tests, and answer the budget (shadow +216 and outline +108 from M113's welded scarves). Then round 16 pictures and full checks."
+    "next_step": "Code review of 41d51f3 (ready to merge, one Important): test 341's loose-crew ink check passed on an unset parameter. Fixed at 59eb6ad: the ink is set at build, the helper returns null when unset, and a guard taken off the rig is tested (343). Local tests 600 ok (server tests fail locally, as expected), gdlint clean. Full checks running on 59eb6ad."
   },
   "precheck": null,
   "gate_request": null,
@@ -230,5 +230,5 @@
       "answer": "default (a) (lead, cycle 283): AC1 stops Q3 tuning at round 15 and hands off with the per-figure tables against main; the verifier judges Q3 at review on those numbers (every figure at or under main's in every picture). Applied: round 16 (review fixes) re-rendered, tables in docs/progress/AC1.md and the actors README"
     }
   ],
-  "next_step": "Round 16 rendered at 377c725 (review fixes 41d51f3; Q3 every figure under main's, heist triangles and calls under main's; outline +108 and shadows +216 from the welded scarves, not counted / no cap); handoff and README written; AC1-R-q3 answered (a). Next: full checks on the pushed head, then ready_sha."
+  "next_step": "Full checks running on 59eb6ad (review fix on top of round 16; no render input changed, the heist figures already had their ink). Then record the precheck and set ready_sha."
 }

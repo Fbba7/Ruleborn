@@ -10,7 +10,7 @@
   - figures sharing a tile are drawn apart;
   - each of the slice's cast has a sneak clip, played for the crouch gait;
   - Q3 is lower than main's on every figure, in every picture.
-- Next: full checks, review, then ready for the lead's verifier.
+- Next: full checks on 59eb6ad (the code review's one Important fix), then ready for the lead's verifier.
 - Blocked by: nothing. AC1-R-q3 (Q3 under 5% everywhere) is answered by the lead (cycle 283) with its default (a): AC1 stopped tuning at round 15; the verifier judges Q3 on the per-figure tables below (every figure at or under main's in every picture).
 - Owner decision needed: none.
 
@@ -164,6 +164,17 @@ to 0.085; g1's lantern sits behind c2's snout there).
 - The heist look applies only to a figure under a rig (`Rig` node); the
   portraits and the loose figures in `creature_tests.gd` keep main's
   colours, as test 324 there expects.
+- AC1's own code review of the round 16 fixes (41d51f3, requesting-code-review): ready to merge;
+  every fix is caught by a test (341 and 342 fail when any one is undone).
+  Its one Important finding: 341's loose-crew ink check passed on an unset
+  parameter. Fixed at 59eb6ad: the ink is set when the outline is built
+  (#1A0C14 at alpha 1, the shader's own default, so no picture changes),
+  the test reads an unset ink as a failure, and 343 checks a guard taken
+  off the rig (main's red sash, crimson ink, no far lift).
+- Its Minor findings, left as they are: the portrait guard's sash, knot
+  and lantern are coarser than main's (fewer segments, one `guard_gear`
+  mesh, chosen for the heist's draw calls; the portraits show it at a
+  larger size), and `cast.gd` (not AC1's) builds the guard kit twice.
 - Tried and reverted in the resync: a crimson sash #900C1E (its value
   matches the red carpet's), a wider ink (world rule), the halo named as
   a glow (Q2 heights).
