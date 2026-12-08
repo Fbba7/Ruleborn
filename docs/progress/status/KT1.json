@@ -1,0 +1,53 @@
+{
+  "agent": "KT1",
+  "role": "kit props track",
+  "branch": "claude/3d-kit",
+  "model": "Opus 5.5",
+  "effort": "medium",
+  "agent_state": "active",
+  "task_id": "3D1-KT1-props",
+  "task_state": "working",
+  "claimed_at": "2026-12-08T06:49:22Z",
+  "lease_until": "2026-12-08T10:06:23Z",
+  "updated_at": "2026-12-08T07:06:23Z",
+  "expected_next_update_by": "2026-12-08T07:51:23Z",
+  "long_run": null,
+  "progress_marker": {
+    "last_green_sha": null,
+    "next_step": "Round 5 committed at 3a2a829f (larger props, stone-grey boulders, KitPropsTests hooked per M83). Full checks running on 3a2a829f; code review requested. Next: record checks, fix review findings, set ready_sha."
+  },
+  "precheck": null,
+  "gate_request": null,
+  "ready_sha": null,
+  "stop_at": "2026-12-08T21:00:00Z",
+  "acks": [
+    "M80",
+    "M83",
+    "M86"
+  ],
+  "requests": [
+    {
+      "id": "KT1-R1",
+      "to": "lead",
+      "at": "2026-12-02T01:27:30Z",
+      "ask": "At merge, hook KitPropsTests.new(check).run() into the client tests (e.g. world_model_tests.gd, which is yours; run.gd is at its line limit).",
+      "default": "Until hooked, I run it by hand in my own checks and say so in the handoff."
+    },
+    {
+      "id": "KT1-R2",
+      "to": "lead",
+      "at": "2026-12-02T01:27:30Z",
+      "ask": "KitTests requires kit.hero.triangles > 0 for TREE and BOULDER tiles; sculpted props now draw in their own mesh. May KitTests also count the props mesh?",
+      "default": "A small inked footing stays in the hero layer on those tiles, so KitTests passes unchanged."
+    },
+    {
+      "id": "KT1-R3",
+      "to": "lead",
+      "at": "2026-12-02T01:46:06Z",
+      "ask": "The props add about 2,050 mesh triangles to heist_play (58,895 against main's 56,842), under section 21.3's 60,000; the edge cannot be dressed for less (32 props). Plan rule 5 says the budget line must not get worse; D13 says the room comes from simpler far figures (task 7). May the props keep this room under 60,000?",
+      "default": "I keep the props at this cost, under 60,000, and record the rise in the handoff for task 7 / 3D1-M1-slice to absorb; if you say no, I cut the edge to one prop per sector."
+    }
+  ],
+  "answers": [],
+  "next_step": "Round 5 committed at 3a2a829f (larger props, stone-grey boulders, KitPropsTests hooked per M83). Full checks running on 3a2a829f; code review requested. Next: record checks, fix review findings, set ready_sha."
+}
