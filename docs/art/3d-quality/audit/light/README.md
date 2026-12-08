@@ -276,6 +276,21 @@ PASS figures: only a flagged figure takes the gain, on its sun before the dusk b
 - `pond-main-before-after-heist_world.jpg`: the pond, shown as main, the branch before `d664ad54` and the branch after it (M109 point 3).
   - After the fix, a faint square still shows round the pond's bank, as it does on main. That square is the ground under the bank, not the water.
 
+## Code review of the M118 answer (before the handoff)
+
+A review of `git diff 585d8657..1ce5e9b3 -- client/` (requesting-code-review) returned "with fixes": two blocking points and three minor ones. Both blocking points are fixed in the commit after `1ce5e9b3`, each with a test that failed first.
+
+- **Fixed: the vault took no ease when the heist built its realm (I1).** `_build_statics` eased its pieces before it added the vault, the ground's pieces and the skiff. `show_replay` does not change the hour, so the live heist's vault kept the whole lift until the next change of hour. The renders and the earlier tests called `set_sky_hour` after the build, which hid it. Two changes:
+  - `_build_statics` now eases once every piece is in.
+  - WorldLook eases a sculpted model that joins its world later (`node_added`, as `_mark_figure` does for figures). This also covers the town's placed buildings and the ground's pieces, without editing WM1's files.
+  - **Test:** `_models_eased_at_build` moves the look's hour without the easing pass, rebuilds the realm from the same replay, and reads the vault's tints with no `set_sky_hour`. On `1ce5e9b3` they were unset.
+- **Fixed: the test read its expected colours through the code it tests (I2), and that hid a fault.** `shader_colour` asked the rendering server for the shader's defaults. The headless tests' renderer gives none, so it read white, and the ease wrote grey tints there. The old test computed white × gain on both sides and passed. Now:
+  - `shader_colour` reads the default from the shader's code, once per shader and uniform. It takes `vec3` or `vec4` and warns when the uniform is missing (minor point M1).
+  - The cards tests hard-code `world_model.gdshader`'s three tints, and check that WorldLook reads the same three.
+  - **Test:** on `1ce5e9b3`, headless, the reader returned white and the tints came back 0.787 grey. FAIL.
+- **Not done: base tints stored on each material (M2).** No code sets these tints on a world model's material, so the shader's own colours are the base. A later task that sets them per material should store its base first.
+- **Left as LL1-R12: the models' sky share (M3).** It needs two lines in WM1's shader.
+
 ## Notes for the verifier and later tasks
 
 - The `toon_light` changes also reach the universe map and the water, which include it.

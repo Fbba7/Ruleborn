@@ -8,6 +8,14 @@ const TOON: Shader = preload("res://world/toon.gdshader")
 const KIT_TOON: Shader = preload("res://world/kit_toon.gdshader")
 const KIT_GROUND: Shader = preload("res://world/kit_ground.gdshader")
 const LOOK_GROUND: Shader = preload("res://world/look_ground.gdshader")
+const WORLD_MODEL: Shader = preload("res://world/world_model.gdshader")
+## world_model.gdshader's sun tints as written in the file, so the ease is
+## measured against fixed colours, not read back through the code it tests.
+const MODEL_TINTS := {
+	"shadow_tint": Color(0.66, 0.6, 0.9),
+	"lit_tint": Color(1.0, 0.96, 0.88),
+	"rim_colour": Color(1.0, 0.86, 0.96),
+}
 
 var tree: SceneTree
 var check: Callable
@@ -30,6 +38,7 @@ func run(view: WorldView) -> void:
 	_patches_eased(view)
 	_water_eased(view)
 	_models_eased(view)
+	_models_eased_at_build(view)
 	_marks_eased(view)
 	_sky_up(view)
 	_second_isle(view)
@@ -361,6 +370,12 @@ func _water_eased(view: WorldView) -> void:
 ## main's (the M118 blind pick of heist_play). Each takes the models' share
 ## of the lift through its sun tints, at each hour, from its own colours.
 func _models_eased(view: WorldView) -> void:
+	var own := []
+	for tint: String in MODEL_TINTS:
+		own.append(WorldLook.shader_colour(WORLD_MODEL, tint))
+	check.call("WorldLook reads world_model.gdshader's own sun tints, the colours it eases from",
+		own[0].is_equal_approx(MODEL_TINTS["shadow_tint"]) and own[1].is_equal_approx(MODEL_TINTS["lit_tint"])
+				and own[2].is_equal_approx(MODEL_TINTS["rim_colour"]), str(own))
 	var wrong := []
 	var seen := 0
 	var was := view.hour
@@ -372,8 +387,8 @@ func _models_eased(view: WorldView) -> void:
 			if m == null or m.shader == null or not m.shader.resource_path.ends_with("world_model.gdshader"):
 				continue
 			seen += 1
-			for tint: String in ["shadow_tint", "lit_tint", "rim_colour"]:
-				var base := WorldLook.shader_colour(m.shader, tint).srgb_to_linear()
+			for tint: String in MODEL_TINTS:
+				var base := (MODEL_TINTS[tint] as Color).srgb_to_linear()
 				var got: Variant = m.get_shader_parameter(tint)
 				var lin := (got as Color).srgb_to_linear() if got is Color else Color(-1, -1, -1)
 				if absf(lin.r - base.r * want) > 0.004 or absf(lin.g - base.g * want) > 0.004 \
@@ -383,6 +398,43 @@ func _models_eased(view: WorldView) -> void:
 	check.call("the sculpted world models take the models' share of the lift through their sun "
 			+ "tints at each hour, so no canopy or rock washes out beside main's (M118)",
 		seen >= 4 and wrong.is_empty(), "seen %d, %s" % [seen, wrong.slice(0, 4)])
+
+
+## A sculpted model built after the realm's pieces were eased, as the vault
+## is when a heist's replay builds its realm, takes the models' share of the
+## lift at once, not only at the next change of hour: eased before the vault
+## was added, the live heist's vault kept the whole lift (M118, review I1).
+func _models_eased_at_build(view: WorldView) -> void:
+	var was := view.hour
+	var other := 19 if view.look.hour != 19 else 12
+	# The look moves to another hour without the view's easing pass, then the
+	# realm is built again from the same replay.
+	view.look.set_hour(other)
+	view._static_key = ""
+	view.show_replay(view.replay)
+	var want := pow(WorldLook.lift_at(view.look.hour, view.look.realm), -WorldLook.MODEL_EASE)
+	var wrong := []
+	var seen := 0
+	var vault: Node = view._vault
+	var found: Array = vault.find_children("*", "GeometryInstance3D", true, false) if vault != null else []
+	if vault is GeometryInstance3D:
+		found.append(vault)
+	for n: Node in found:
+		var m := (n as GeometryInstance3D).material_override as ShaderMaterial
+		if m == null or m.shader == null or not m.shader.resource_path.ends_with("world_model.gdshader"):
+			continue
+		seen += 1
+		for tint: String in MODEL_TINTS:
+			var base := (MODEL_TINTS[tint] as Color).srgb_to_linear()
+			var got: Variant = m.get_shader_parameter(tint)
+			var lin := (got as Color).srgb_to_linear() if got is Color else Color(-1, -1, -1)
+			if absf(lin.r - base.r * want) > 0.004 or absf(lin.g - base.g * want) > 0.004 \
+					or absf(lin.b - base.b * want) > 0.004:
+				wrong.append([n.name, tint, got, want])
+	view.set_sky_hour(was)
+	check.call("the vault, built after the realm's pieces were eased, takes the models' share "
+			+ "of the lift at once, with no change of hour (M118, review I1)",
+		seen >= 1 and wrong.is_empty(), "seen %d, %s" % [seen, wrong.slice(0, 4)])
 
 
 ## The see-through marks on the ground (the realm view's zones, rings,

@@ -31,6 +31,10 @@
 
 Not yet handed off: the review waits until 3D1-WM1-buildings merges, and then I merge that main, re-render and run the full checks. Pictures, the blind picks and the measures are in `docs/art/3d-quality/audit/light/README.md`, section "M118". Main's pictures were rendered at `2ca4e6d3` (cycle 281), the branch's at `4e1e6d68`.
 
+**My own code review of the M118 answer** (requesting-code-review; the full list is in the README's section "Code review of the M118 answer"). It found two blocking points, both fixed, each with a test that failed first:
+- **The vault took no ease when the heist built its realm:** the pieces were eased before the vault was added. Now `_build_statics` eases once every piece is in, and WorldLook eases a sculpted model that joins its world later. Test: `_models_eased_at_build`.
+- **`shader_colour` read white under the headless renderer,** so the ease wrote grey tints there and the old test passed on both sides. It now reads the shader's code, and the test hard-codes the tints.
+
 **M109, point by point (each with a test that fails before the fix):**
 1. **The halo at the house walls** (`bb1cf4a0`). `look_shadow_patches.gd` builds its shader in code, so `ease_ground` skipped it, and the full-shade ring at a wall kept the whole lift while the meadow round it was eased. `ease_ground` now gives the patches the ground's `light_gain` and `sky_up`. The full-alpha ring stays: once eased, it is darker than the meadow, as it should be.
    - Tests: the cards test's patches check (it failed with the patches uneased), and the colour test's new `halo` line on the eased frame (the worst wall was 2.00 of the lit ground before and 0.96 after, at most 1.00).

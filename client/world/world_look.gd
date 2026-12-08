@@ -109,6 +109,8 @@ static var _spark: Shader = load("res://world/look_spark.gdshader")
 ## one (no floor) when that world leaves, so a stand-in look (UniverseClose's)
 ## or a closed screen's never floors the map's shadows with its realm's sky.
 static var published_fill := Vector3.ONE
+## The shaders' own colours, read once from their code (shader_colour).
+static var _shader_colours := {}
 static var _fill_from := 0
 ## The ground's share of the lift and the sky on an upward face, as the drawn
 ## look last handed them, for the see-through marks on the ground (ease_mark).
@@ -411,25 +413,51 @@ func ease_ground(root: Node) -> void:
 			sm.set_shader_parameter("sky_up", sky_on_ground)
 		elif path.ends_with("kit_toon.gdshader"):
 			sm.set_shader_parameter("light_gain", kit_g)
-		elif path.ends_with("world_model.gdshader"):
+		elif _is_model(sm):
 			# The sculpted models light their paint by the sun through their
 			# tints, with no share of their own: left at the whole lift, the
 			# Heart's canopies blew to white and its rocks and bushes glowed
-			# pale beside main's (M118). Their tints carry the ease, scaled in
-			# linear light from the shader's own colours.
-			for tint: String in MODEL_TINTS:
-				var c := shader_colour(sm.shader, tint).srgb_to_linear() * model_g
-				c.a = 1.0
-				sm.set_shader_parameter(tint, c.linear_to_srgb())
+			# pale beside main's (M118). Their tints carry the ease.
+			ease_model(sm, model_g)
 
 
-## A shader's own colour for a uniform (its default, as written in the file).
+## A shader's own colour for a uniform (its default, as written in the file),
+## read from its code: the rendering server gives no defaults when it draws
+## nothing (the headless tests), and read from it there the models' tints
+## came back white and were eased to grey (M118, review I2).
 static func shader_colour(shader: Shader, uniform: String) -> Color:
-	var v: Variant = RenderingServer.shader_get_parameter_default(shader.get_rid(), uniform)
-	if v is Vector4:
-		var q := v as Vector4
-		return Color(q.x, q.y, q.z, q.w)
-	return v as Color if v is Color else Color.WHITE
+	var key := "%d|%s" % [shader.get_instance_id(), uniform]
+	if _shader_colours.has(key):
+		return _shader_colours[key]
+	var found := RegEx.create_from_string(
+			"uniform\\s+vec[34]\\s+" + uniform + "\\b[^=;]*=\\s*vec[34]\\(([^)]*)\\)").search(shader.code)
+	var c := Color.WHITE
+	if found == null:
+		push_warning("WorldLook: no colour for %s in %s" % [uniform, shader.resource_path])
+	else:
+		var parts := found.get_string(1).split(",")
+		var v: Array[float] = []
+		for part: String in parts:
+			v.append(part.strip_edges().to_float())
+		if v.size() == 1:
+			c = Color(v[0], v[0], v[0])
+		elif v.size() >= 3:
+			c = Color(v[0], v[1], v[2], v[3] if v.size() > 3 else 1.0)
+	_shader_colours[key] = c
+	return c
+
+
+## Eases a sculpted model's sun tints by the models' share of the lift
+## (MODEL_EASE), scaled in linear light from the shader's own colours.
+static func ease_model(sm: ShaderMaterial, gain: float) -> void:
+	for tint: String in MODEL_TINTS:
+		var c := shader_colour(sm.shader, tint).srgb_to_linear() * gain
+		c.a = 1.0
+		sm.set_shader_parameter(tint, c.linear_to_srgb())
+
+
+static func _is_model(sm: ShaderMaterial) -> bool:
+	return sm != null and sm.shader != null and sm.shader.resource_path.ends_with("world_model.gdshader")
 
 
 ## Hands the toon light this look's sky fill while its world is drawn.
@@ -450,6 +478,8 @@ func _hand_fill() -> void:
 		_mark_figure(n)
 	if not _world.get_tree().node_added.is_connected(_mark_figure):
 		_world.get_tree().node_added.connect(_mark_figure)
+	if not _world.get_tree().node_added.is_connected(_ease_added_model):
+		_world.get_tree().node_added.connect(_ease_added_model)
 
 
 ## Marks a figure's drawn piece that stands in this look's world, in its own
@@ -468,11 +498,33 @@ func _mark_figure(node: Node) -> void:
 		(node as GeometryInstance3D).set_instance_shader_parameter("look_lifted", 1.0)
 
 
+## Eases a sculpted model that joins this look's world after the hour's easing
+## pass, in its own viewport (not a portrait's): the heist's vault, the town's
+## placed buildings and the ground's pieces are built after the realm's pieces
+## were eased, and kept the whole lift until the next change of hour
+## (M118, review I1).
+func _ease_added_model(node: Node) -> void:
+	if not node is GeometryInstance3D:
+		return
+	var sm := (node as GeometryInstance3D).material_override as ShaderMaterial
+	if not _is_model(sm):
+		return
+	var up := node
+	while up != null and up != _world:
+		if up is Viewport:
+			return
+		up = up.get_parent()
+	if up == _world:
+		ease_model(sm, pow(lift_at(hour, realm), -MODEL_EASE))
+
+
 ## Hands back the declared fill when this look's world leaves, unless another
 ## drawn look has handed its own since.
 func _take_back_fill() -> void:
 	if is_instance_valid(_world) and _world.get_tree().node_added.is_connected(_mark_figure):
 		_world.get_tree().node_added.disconnect(_mark_figure)
+	if is_instance_valid(_world) and _world.get_tree().node_added.is_connected(_ease_added_model):
+		_world.get_tree().node_added.disconnect(_ease_added_model)
 	if _fill_from != get_instance_id():
 		return
 	_fill_from = 0

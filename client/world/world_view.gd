@@ -317,7 +317,6 @@ func _build_statics() -> void:
 	for mi: MeshInstance3D in kit.instances():
 		statics.add_child(mi)
 	RealmKit.by_hour(statics, look.hour)
-	look.ease_ground(statics)
 	# The Vault, the pylons and the wards change as the heist goes, so each
 	# is its own piece.
 	# The vault is sculpted and painted in advance (3D quality plan, task H).
@@ -333,6 +332,7 @@ func _build_statics() -> void:
 	_skiff.scale = Vector3.ONE * 1.4
 	_skiff.visible = false
 	statics.add_child(_skiff)
+	look.ease_ground(statics)  # once every piece is in (M118, review I1)
 	woven.clear()
 	for p: Dictionary in replay.pylons():
 		if not woven.has(str(p.get("law", ""))):
