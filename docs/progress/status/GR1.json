@@ -9,12 +9,12 @@
   "task_state": "in_progress",
   "claimed_at": "2026-12-08T16:20:00Z",
   "lease_until": "2026-12-08T19:20:00Z",
-  "updated_at": "2026-12-08T16:19:17Z",
-  "expected_next_update_by": "2026-12-08T17:04:17Z",
+  "updated_at": "2026-12-08T16:39:56Z",
+  "expected_next_update_by": "2026-12-08T17:24:56Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "3792b147e7c811e8323d3563c1354d56a68fc8b5",
-    "next_step": "M123 round 13 built (a36c436e + terraces): patchwork, apron, contact shade, test 6 at 0.85 with n>=1, taller terraces, darker risers, paler shore. Next: render round13, compare with main, rounds 14-15."
+    "next_step": "M123 rounds 13-16 rendered (pictures in audit/ground/round13..16). Round 16's patch phase broke realm_home Q12 (a bug in my phase search: its second noise term did not match the code). Search fixed and checked against round 14; round 17 renders phase (21,2), |patch|<=0.12 under every figure. Next: score round 17, fix the remaining dQ3 and realm budget, full checks before 20:00Z."
   },
   "precheck": {
     "sha": "3792b147e7c811e8323d3563c1354d56a68fc8b5",
@@ -73,5 +73,5 @@
   ],
   "answers": [],
   "blocked_by": null,
-  "next_step": "M123 round 13 built (a36c436e + terraces): patchwork, apron, contact shade, test 6 at 0.85 with n>=1, taller terraces, darker risers, paler shore. Next: render round13, compare with main, rounds 14-15."
+  "next_step": "M123 rounds 13-16 rendered (pictures in audit/ground/round13..16). Round 16's patch phase broke realm_home Q12 (a bug in my phase search: its second noise term did not match the code). Search fixed and checked against round 14; round 17 renders phase (21,2), |patch|<=0.12 under every figure. Next: score round 17, fix the remaining dQ3 and realm budget, full checks before 20:00Z."
 }
