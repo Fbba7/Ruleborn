@@ -8,12 +8,12 @@
   "task_state": "claimed",
   "claimed_at": "2026-12-07T22:55:00Z",
   "lease_until": "2026-12-08T17:10:00Z",
-  "updated_at": "2026-12-08T04:51:43Z",
-  "expected_next_update_by": "2026-12-08T05:36:43Z",
+  "updated_at": "2026-12-08T05:19:34Z",
+  "expected_next_update_by": "2026-12-08T06:04:34Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "c32f0989",
-    "next_step": "Send-back M108: point 1 done (d76f487), items 2 and 3 done (0a6b01e), data-spec trim done (a0997c1). Code review handled: badges keep each cause and the badge test checks pop, fade and gone (2a707b1, test failed first); bell shot guarded (bc8b9e0); four-shot audit rendered again at the final code and README budgets fixed (17a2ec83). Full checks running on 17a2ec83; next: ready_sha and the M108 handoff."
+    "next_step": "Send-back M108: all three blocking items done (d76f487, 0a6b01e), data-spec trim (a0997c1), code review handled (2a707b1, bc8b9e0, 17a2ec83: four-shot audit at the final code). First full checks on 17a2ec83 failed only at the world models' export test because this fresh container had no tools/art/node_modules (run_checks copies it into the sandbox); npm ci run in tools/art, the test passes locally, full checks re-running on 17a2ec83. Next: ready_sha and the M108 handoff."
   },
   "precheck": {
     "sha": "c32f09891ccf49f038b15d7db89083d8db13b94f",
@@ -117,5 +117,5 @@
     "client/tests/stealth*_tests.gd",
     "docs/art/3d-quality/audit/3D3-SM1-finish/**"
   ],
-  "next_step": "Send-back M108: point 1 done (d76f487), items 2 and 3 done (0a6b01e), data-spec trim done (a0997c1). Code review handled: badges keep each cause and the badge test checks pop, fade and gone (2a707b1, test failed first); bell shot guarded (bc8b9e0); four-shot audit rendered again at the final code and README budgets fixed (17a2ec83). Full checks running on 17a2ec83; next: ready_sha and the M108 handoff."
+  "next_step": "Send-back M108: all three blocking items done (d76f487, 0a6b01e), data-spec trim (a0997c1), code review handled (2a707b1, bc8b9e0, 17a2ec83: four-shot audit at the final code). First full checks on 17a2ec83 failed only at the world models' export test because this fresh container had no tools/art/node_modules (run_checks copies it into the sandbox); npm ci run in tools/art, the test passes locally, full checks re-running on 17a2ec83. Next: ready_sha and the M108 handoff."
 }
