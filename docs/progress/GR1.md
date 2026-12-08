@@ -2,7 +2,7 @@
 
 - Status: Working, finishing. 3D1-GR1-ground (phase 1, task 4, layer L2), Opus 5.5 at effort medium.
 - Progress: rebuilt on today's main (698f0edb, merged as 349483c5) under D34 (OV-R17): the task merges on today's light, with 3D1-LL1-light paused. Eight render rounds. 11 of 11 ground tests pass. Every budget line is at or under main's, and every mask figure is inside its tolerance.
-- Checks: the full checks run next on round 8's commit.
+- Checks: 2d826f4f failed the linter (island_builder.gd at 1007 lines); fixed in 3ca3b900. 3ca3b900: 613 of 614 pass; kit_tests.gd:165 hard-codes the palette grass the skirt used to end in. Request GR1-R4 is with the lead.
 - Next: the full checks, a review, then ready.
 - Blocked by: nothing. D34 lifts D25's wait on 3D1-LL1-light.
 - Owner decision needed: none.
@@ -101,3 +101,5 @@ Nothing critical or important. Minor points, left for the verifier to weigh, not
 - GR1-R2 (lead): new file `client/world/look_shore.gd` (with its `.uid`), the rim boulders and the falls' foam split out of `island_builder.gd`, which had passed the linter's 1000-line limit. It is ground work in the pattern of `look_flora.gd`; default: it is mine, and the lead adds it to GR1's owned files at review.
 
 - GR1-R1 (lead): one line `GroundTests.new(check).run()` in `client/tests/world_model_tests.gd`, since `run.gd` is at its 1000-line limit. No answer in 45 minutes, so its default is applied on this branch; the lead grants or refuses it at review.
+
+- GR1-R4 (lead): kit_tests.gd:165 (21.1) expects the skirt to end in `colours["grass"]`. This branch's meadow turns to `KitGround.grid_grass(grass)` beside the grid, and the skirt ends in that colour. Ask: the expected colour becomes `KitGround.grid_grass(colours["grass"])`. Default, if there is no answer in 45 minutes: the skirt ends in the raw palette grass, as the test reads.
