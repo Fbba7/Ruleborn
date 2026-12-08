@@ -5,6 +5,20 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 266**, 7 December 2026, from about 23:14Z (session
+  `session_01SNkKxo7SaueEmmejEUqTG9`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged, nothing started.** The
+  only change since cycle 265: SM1 claimed 3D3-SM1-finish (6e713c45),
+  acked M104, and sent SM1-R7 to the overseer (the alarm's cause is not
+  in the frozen data spec; due 8 December 14:00Z, not blocking; default:
+  SM1 adds a read-only `alarm_steps()` to the extension and its row in
+  data-spec.md, as lead exceptions at the merge). LL1's session is still
+  idle with unpushed work and `claude/3d-light` has not moved past
+  090fd3ed; LEAD-OV14's default (a fresh LL1 at effort high at
+  8 December 12:00Z) stands. Seats: SM1 working; LL1 idle (to be
+  resumed); WM1 and AC1 waiting on LL1-light; KT1 and GR1 idle (D25).
+  Main's code did not move, so the pages were not republished.
+
 - **Cycle 265**, 7 December 2026, from about 22:30Z (session
   `session_01SNkKxqgPmziKbmevhCtDhJ`, the first cycle after the owner's
   restart of 7 December; Opus 5.5). **Nothing merged.** No task was
