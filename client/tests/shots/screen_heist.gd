@@ -16,6 +16,8 @@ extends SceneTree
 ## (the plan's first CREW members), LONG the longest names the word list
 ## gives in the locale (server/src/words.json, adjective and noun, the widest
 ## five by letters), END the clock played on to its last seconds (red).
+## STEP the heist played on to the alarm's next rise, its ping running; ORDER
+## "x,y" crew member 0 chosen and the ground held there, its order previewed.
 
 const LawShot := preload("res://tests/shots/law_heist.gd")
 const TO := {"hold": [[4, 9], [3, 10], [4, 11]], "entry": [], "escape": [[2, 10], [3, 10], [2, 11]],
@@ -181,8 +183,45 @@ func _go() -> void:
 		view.swoop()
 		view._process(0.45)
 		view.set_process(false)
+	if OS.get_environment("STEP") != "":
+		# STEP: the heist played on a tick at a time to the alarm's next rise
+		# and a fifth of a second past it, so its ping runs and the alarm panel
+		# pulses (3D3-SM1-finish, plan D32).
+		var w := screen.controller.world
+		var was := w.alarm()
+		var past := -1
+		for k in 2400:
+			screen.controller.advance(1)
+			screen._refresh()
+			view._process(1.0 / 30.0)
+			if past < 0 and w.alarm() > was:
+				past = 0
+			if past >= 0:
+				past += 1
+				if past > 6:
+					break
+		print("alarm step ", w.alarm(), " tick ", w.tick())
 	# The landing's drop from the whole realm is long over by the moment shot.
 	view.set_zoom(int(OS.get_environment("ZOOM")) if OS.get_environment("ZOOM") != "" else 1)
+	if OS.get_environment("ORDER") != "":
+		# ORDER="x,y": crew member 0 chosen and the ground held at tile (x, y),
+		# so the order's preview is drawn (plan D32).
+		var xy := OS.get_environment("ORDER").split(",")
+		screen.controller.selected = 0
+		screen._refresh()
+		view.held.emit(view.screen_at(Vector2i(int(xy[0]), int(xy[1]))))
+		# The gait menu is hidden so the order's marks under it show and the
+		# playfield's clear band stays whole (Q1); the menu is the orders
+		# proof's (3D3-SM1-orders).
+		if screen.gait_menu != null:
+			screen.gait_menu.modulate.a = 0.0
+		var l: Dictionary = StealthPreview.of(view).last
+		print("order ", l.get("tile"), " safe ", l.get("safe"), " seen_at ", l.get("seen_at"), " heard_by ",
+			l.get("heard_by"))
+	if OS.get_environment("STEP") != "":
+		# The still is the step's moment: the view's clock stands while the
+		# portraits fill in, so the ping is not run out by those frames.
+		view.set_process(false)
 	if OS.get_environment("NAMES") != "":
 		# A long press: every crew member's name over its head.
 		view.anchors.names_for = 60.0
@@ -212,6 +251,10 @@ func _go() -> void:
 	elif OS.get_environment("WHEEL") == "aim":
 		# A cast chosen and waiting for its place on the world.
 		screen._aim(HeistController.Kind.CAST, 0, "Glowing dark")
+	if OS.get_environment("STEP") != "":
+		# With its clock standing the view draws its marks again only when
+		# asked: once more now the HUD has laid out its new alarm panel.
+		view.anchors.queue_redraw()
 	await process_frame
 	# HIDE: parts of the screen left out, to weigh each one's draw calls.
 	for part: String in OS.get_environment("HIDE").split(",", false):

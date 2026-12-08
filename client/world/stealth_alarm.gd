@@ -3,12 +3,12 @@ extends RefCounted
 ## Each rise of the alarm with a visible cause (3D3-SM1-finish, audit
 ## L-D4-S31-05). Read from the extension, never worked out: a step is the
 ## level `alarm()` rising since the last tick read. Where the extension says
-## why and where (`alarm_steps()`, request SM1-R7: a found body, a bumped bell
-## post) the step pings at that tile in the world, a ring on the ground and one
-## on screen. A step with no place (the clock's, or any step while the
-## extension has no `alarm_steps()`) rings down from the alarm panel into the
-## playfield. The panel pulses with every step. Under reduced motion the rings
-## stand still and fade.
+## why and where (`alarm_steps()`, plan D33: a found body, a bell post rung)
+## the step pings at that tile in the world, a ring on the ground and one on
+## screen. A step with no place (the clock's, or any step while the extension
+## has no `alarm_steps()`) rings down from the alarm panel into the playfield.
+## The panel pulses with every step. Under reduced motion the rings stand still
+## and fade.
 
 ## How long a step's ping runs, and how long the panel pulses.
 const PING := 1.2

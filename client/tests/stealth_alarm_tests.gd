@@ -3,7 +3,7 @@ extends RefCounted
 ## The alarm's visible cause (3D3-SM1-finish, audit L-D4-S31-05): each rise of
 ## `alarm()` pings where it came from and the alarm panel pulses with it. The
 ## level is read from the extension, never worked out; the cause and its place
-## come from `alarm_steps()` where the extension has it (request SM1-R7), and a
+## come from the extension's `alarm_steps()` (plan D33), and a
 ## step with no place rings down from the alarm panel into the playfield.
 
 var tree: SceneTree
@@ -16,6 +16,7 @@ func _init(t: SceneTree, c: Callable) -> void:
 
 
 func run() -> void:
+	_real_steps()
 	await _clock_step()
 	await _placed_step()
 	await _calm_and_restart()
@@ -50,6 +51,28 @@ func _to_step(view: WorldView, replay: RulebornReplay) -> void:
 		replay.step()
 		view.describe()
 		view.anchors.tick(1.0 / RulebornReplay.ticks_per_second())
+
+
+## The extension's own `alarm_steps()` (plan D33) names each level's cause:
+## this heist's first rise is the clock's, at the tick that raised it (the one
+## just stepped), with no place; reading
+## it every tick changes nothing the heist does.
+func _real_steps() -> void:
+	var replay := _heist()
+	var none: Array = replay.alarm_steps()
+	while replay.alarm() == 0 and replay.tick() < RulebornReplay.ticks_per_second() * 40:
+		replay.step()
+		replay.alarm_steps()
+	var steps: Array = replay.alarm_steps()
+	var first: Dictionary = steps[0] if steps.size() == 1 else {}
+	check.call("the extension's alarm_steps() gives each alarm level its tick and cause, the clock's with no "
+			+ "place (plan D33)",
+		none.is_empty() and replay.alarm() == 1 and int(first.get("level", 0)) == 1
+			and str(first.get("cause", "")) == "Clock" and int(first.get("tick", -1)) == replay.tick() - 1
+			and not first.has("at") and not first.has("guard"),
+		"before %s, after %s at tick %d, alarm %d" % [none, steps, replay.tick(), replay.alarm()])
+	var empty := RulebornReplay.new()
+	check.call("alarm_steps() is empty with no heist loaded (plan D33)", empty.alarm_steps().is_empty(), "")
 
 
 ## A step of the clock has no place in the world: the alarm panel pulses and a
@@ -110,7 +133,7 @@ func _placed_step() -> void:
 	var placed := marks.size() == 1 and not bool(marks[0]["from_panel"]) \
 		and (marks[0]["at"] as Vector2).distance_to(spot) < 2.0 and str(a.alarm.steps[0]["cause"]) == "Bell"
 	check.call("an alarm step with a place pings at its source in the world, the bell post or the found body "
-			+ "(alarm_steps(), SM1-R7)", placed and a.alarm.pulse(a._time) > 0.8,
+			+ "(alarm_steps(), plan D33)", placed and a.alarm.pulse(a._time) > 0.8,
 		"%s at %s" % [marks, spot])
 	view.queue_free()
 	await tree.process_frame

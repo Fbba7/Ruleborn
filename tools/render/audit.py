@@ -34,7 +34,8 @@ PANELS = "pause_button,hud,actions_band,hand,crew_node"
 # screen_heist moment "sneak" at 15 tiles (ZOOM=1); the close zoom is 7 tiles
 # (ZOOM=2); dusk is 19:00 (RealmPalette.hour_key). Every other hour is noon.
 PICTURES = {
-    "heist_play": ("screen_heist.gd", {"MOMENT": "sneak", "ZOOM": "1", "HOUR": "12"},
+    "heist_play": ("screen_heist.gd", {"MOMENT": "sneak", "ZOOM": "1", "HOUR": "12",
+                                     "STEP": "1", "ORDER": "8,10"},
                    "the picture the player sees"),
     "heist_world": ("screen_heist.gd", {"MOMENT": "sneak", "ZOOM": "1", "HOUR": "12", "HIDE": PANELS},
                     "the world alone"),

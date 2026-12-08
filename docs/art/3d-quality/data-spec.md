@@ -226,6 +226,7 @@ noted):
 | `pylons()` | Array[Dictionary] | `at`, `standing`, `law`, `school` | `World.laws` | O(laws) |
 | `vault()` | Dictionary | `at`, `health`, `exposed`, `open` | `World.vault` | O(1) |
 | `alarm()` | int | Alarm level, 0 to 6 | `World.alarm` | O(1) |
+| `alarm_steps()` | Array[Dictionary] | One entry per alarm level reached so far, in order: `level` int (1 to 6), `tick` int (the tick it rose), `cause` String (`Clock`: the time step; `Found`: a knocked-out guard was found; `Bell`: a bell post rang), `at` Vector2i (the bell's tile, or the found guard's tile; absent when not known, as when two bodies are found), `guard` int (the found guard's index; absent when not known). Only reads; added on 8 December 2026 (plan section 12, D33, an addition under section 9). It steps nothing and changes no replay byte | `World.log` (`Event::Alarm`, `Event::Bell`), `World.alarm_from`, `Guard.knocked_out`, `Guard.found`, `Guard.at` | O(events) |
 
 **Sight and noise today:**
 
@@ -603,6 +604,9 @@ From the end of phase 0:
   - `World::silent()` and `Gait::from_command`, moved from existing code by 3D3-DT1-orders (listed on 1 December 2026, the overseer's answer to LEAD-OV6);
   - `World::hides_still`, the tall grass and bush check moved out of `noticed()` by 3D3-DT1-cover for `cover()`'s bit 4 (plan section 12, D23).
 
+  `alarm_steps()` (plan section 12, D33) needs no sim change: it reads the
+  event log and fields that are already pub.
+
   The simulation's golden replay tests and the extension's byte-for-byte
   test must pass unchanged on each.
 - **A new need is a request.** A track that needs a field not listed sends
@@ -621,4 +625,5 @@ From the end of phase 0:
 | `noise(x, y, gait)` | Markers and stealth (`fx_*.gd`) | How far an order's noise carries |
 | `route(actor, x, y)` | Markers and stealth (`fx_*.gd`), with `world_view.gd` for input | The order's path |
 | `foresee(actor, x, y, ticks)` | Markers and stealth (`fx_*.gd`) | Where on the path the crew is seen |
+| `alarm_steps()` | Markers and stealth (`stealth_alarm.gd`) | Each alarm rise's cause, pinged at its place in the world or from the alarm panel |
 | `seen(index)` | Kept for current users; `zones()` replaces it for drawing | — |
