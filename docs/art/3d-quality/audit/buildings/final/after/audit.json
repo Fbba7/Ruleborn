@@ -1,6 +1,6 @@
 {
  "main": "f5741a177fc6612114efcf6ba8f395ac98e340e2",
- "head": "6d874a995931f37598e647ddc286cb75567503da",
+ "head": "04663d8b53556525dae2a9bd5c3db08e9d3f1d03",
  "size": [
   1080,
   2340
@@ -18,7 +18,7 @@
    },
    "for": "the picture the player sees",
    "still": "heist_play.png",
-   "budget": "budget: heist: 84026 triangles (58407 mesh + 25619 outline passes); 57771 triangles in shadows; 95 draw calls, shadow passes included; 10114 triangles and 53 draw calls in other views; frame 151911 triangles, 148 draw calls",
+   "budget": "budget: heist: 84245 triangles (58580 mesh + 25665 outline passes); 57974 triangles in shadows; 95 draw calls, shadow passes included; 10114 triangles and 53 draw calls in other views; frame 152333 triangles, 148 draw calls",
    "measure": {
     "band": 0.5564,
     "panels": 0.2645,
@@ -30,11 +30,11 @@
      "g1": 40.0
     },
     "q3": {
-     "c0": 0.1209,
+     "c0": 0.122,
      "c1": 0.1525,
-     "c2": 0.1487,
-     "g0": 0.2447,
-     "g1": 0.1872
+     "c2": 0.1483,
+     "g0": 0.2443,
+     "g1": 0.1866
     },
     "q11": {
      "chosen": "clear",
@@ -56,7 +56,7 @@
    },
    "for": "the world alone",
    "still": "heist_world.png",
-   "budget": "budget: heist: 83716 triangles (58097 mesh + 25619 outline passes); 57771 triangles in shadows; 94 draw calls, shadow passes included; 2970 triangles and 9 draw calls in other views; frame 144457 triangles, 103 draw calls",
+   "budget": "budget: heist: 83935 triangles (58270 mesh + 25665 outline passes); 57974 triangles in shadows; 94 draw calls, shadow passes included; 2970 triangles and 9 draw calls in other views; frame 144879 triangles, 103 draw calls",
    "measure": {
     "band": 1.0,
     "panels": 0.0121,
@@ -68,11 +68,11 @@
      "g1": 39.6
     },
     "q3": {
-     "c0": 0.1102,
-     "c1": 0.1768,
-     "c2": 0.1286,
-     "g0": 0.2433,
-     "g1": 0.136
+     "c0": 0.1125,
+     "c1": 0.1771,
+     "c2": 0.1358,
+     "g0": 0.2434,
+     "g1": 0.1342
     },
     "q11": {
      "chosen": "clear",
@@ -94,7 +94,7 @@
    },
    "for": "finish up close",
    "still": "heist_close.png",
-   "budget": "budget: heist: 74158 triangles (51923 mesh + 22235 outline passes); 53065 triangles in shadows; 82 draw calls, shadow passes included; 2866 triangles and 9 draw calls in other views; frame 130089 triangles, 91 draw calls",
+   "budget": "budget: heist: 74377 triangles (52096 mesh + 22281 outline passes); 53268 triangles in shadows; 82 draw calls, shadow passes included; 2866 triangles and 9 draw calls in other views; frame 130511 triangles, 91 draw calls",
    "measure": {
     "band": 1.0,
     "panels": 0.0121,
@@ -105,10 +105,10 @@
      "g1": 84.5
     },
     "q3": {
-     "c0": 0.1285,
-     "c1": 0.1785,
-     "c2": 0.0942,
-     "g1": 0.1572
+     "c0": 0.1283,
+     "c1": 0.179,
+     "c2": 0.1638,
+     "g1": 0.1574
     },
     "q11": {
      "chosen": "clear",
@@ -130,7 +130,7 @@
    },
    "for": "light, windows, lamps",
    "still": "heist_dusk.png",
-   "budget": "budget: heist: 83812 triangles (58193 mesh + 25619 outline passes); 57771 triangles in shadows; 94 draw calls, shadow passes included; 2970 triangles and 9 draw calls in other views; frame 144553 triangles, 103 draw calls",
+   "budget": "budget: heist: 84031 triangles (58366 mesh + 25665 outline passes); 57974 triangles in shadows; 94 draw calls, shadow passes included; 2970 triangles and 9 draw calls in other views; frame 144975 triangles, 103 draw calls",
    "measure": {
     "band": 1.0,
     "panels": 0.0121,
@@ -142,11 +142,11 @@
      "g1": 39.6
     },
     "q3": {
-     "c0": 0.0431,
-     "c1": 0.1304,
-     "c2": 0.1426,
-     "g0": 0.2986,
-     "g1": 0.1467
+     "c0": 0.043,
+     "c1": 0.1276,
+     "c2": 0.1709,
+     "g0": 0.3031,
+     "g1": 0.1445
     },
     "q11": {
      "chosen": "clear",
@@ -163,7 +163,7 @@
    "env": {},
    "for": "composition and density",
    "still": "realm_home.png",
-   "budget": "budget: RealmScreen: 28259 triangles (25513 mesh + 2746 outline passes); 8838 triangles in shadows; 104 draw calls, shadow passes included; 2404 triangles and 71 draw calls in other views; frame 39501 triangles, 175 draw calls",
+   "budget": "budget: RealmScreen: 28415 triangles (25669 mesh + 2746 outline passes); 8838 triangles in shadows; 104 draw calls, shadow passes included; 2404 triangles and 71 draw calls in other views; frame 39657 triangles, 175 draw calls",
    "measure": {
     "band": 0.4573,
     "panels": 0.1613,
@@ -223,7 +223,7 @@
    "env": {},
    "for": "framing on a realm screen",
    "still": "builder.png",
-   "budget": "budget: BuilderScreen: 37821 triangles (30931 mesh + 6890 outline passes); 19742 triangles in shadows; 101 draw calls, shadow passes included; 2780 triangles and 77 draw calls in other views; frame 60343 triangles, 178 draw calls",
+   "budget": "budget: BuilderScreen: 38084 triangles (31194 mesh + 6890 outline passes); 19880 triangles in shadows; 101 draw calls, shadow passes included; 2780 triangles and 77 draw calls in other views; frame 60744 triangles, 178 draw calls",
    "measure": {
     "band": 0.3615,
     "panels": 0.3645,
@@ -232,8 +232,8 @@
      "g1": 40.0
     },
     "q3": {
-     "g0": 0.172,
-     "g1": 0.1842
+     "g0": 0.1602,
+     "g1": 0.1968
     },
     "q11": {
      "island": "cut"
