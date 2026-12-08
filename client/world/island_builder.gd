@@ -137,14 +137,6 @@ func height(x: float, z: float) -> float:
 	return TOP - 0.02 + (up * TERRACE + minf(up, 1.0) * 0.02 * n2(x * 0.9, z * 0.9)) * (1.0 - down)
 
 
-## The play grid's grass: the palette's grass a little softer, so the
-## buildings stand off it (the reference's middle-tone ground). The meadow
-## turns to it over GRID_BLEND metres next to the grid, so the two meet with
-## no line.
-static func grid_grass(grass: Color) -> Color:
-	return Color.from_hsv(grass.h, grass.s * 0.9, grass.v, grass.a)
-
-
 ## A colour darkened by multiplying, as three.js's `multiplyScalar`, still
 ## opaque.
 static func _dim(c: Color, f: float) -> Color:
@@ -245,7 +237,7 @@ func meadow() -> ArrayMesh:
 			# Next to the grid, the grid ground's own colour (KitGround paints
 			# the grass `grass`), so the meadow runs on under the tiles.
 			var beside := off_grid(x, z)
-			c = c.lerp(grid_grass(grass), 1.0 - smoothstep(0.0, GRID_BLEND, beside))
+			c = c.lerp(KitGround.grid_grass(grass), 1.0 - smoothstep(0.0, GRID_BLEND, beside))
 			# KitGround darkens the grid's outer tiles toward its edge; the
 			# same shade runs on past the edge and lifts again, so the grid
 			# has no frame.

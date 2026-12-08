@@ -113,6 +113,14 @@ func build(open: Callable) -> void:
 				_tufts(t)
 
 
+## The play grid's grass: the palette's grass a little softer, so the
+## buildings stand off it (the reference's middle-tone ground). The island's
+## meadow turns to it over IslandBuilder.GRID_BLEND metres next to the grid,
+## so the two meet with no line.
+static func grid_grass(grass: Color) -> Color:
+	return Color.from_hsv(grass.h, grass.s * 0.9, grass.v, grass.a)
+
+
 func index(t: Vector2i) -> int:
 	return t.y * size.x + t.x
 
@@ -238,7 +246,7 @@ static func noise(u: float, v: float, scale: float) -> float:
 ## The paint at (u, v) on a tile of level `lvl`: the colour, and the
 ## shader's channels (path, lush, cliff, stone).
 func paint(u: float, v: float, lvl: int, on_wet: bool) -> Array:
-	var grass := IslandBuilder.grid_grass(palette["grass"])
+	var grass := grid_grass(palette["grass"])
 	var soil: Color = palette["soil"]
 	var dirt := earth(palette)
 	var n1 := noise(u, v, 0.55)
@@ -312,7 +320,7 @@ func paint(u: float, v: float, lvl: int, on_wet: bool) -> Array:
 ## (and lays the same brush), so the grid paints that `grass`. The meadow's
 ## own noise fields are kept for a pass that wants them (`far`).
 func meadow(x: float, z: float, far := false) -> Color:
-	var grass := IslandBuilder.grid_grass(palette["grass"])
+	var grass := grid_grass(palette["grass"])
 	if not far:
 		return grass
 	var gc := IslandBuilder.hsl(grass, 0.0, -0.08, -0.03)
