@@ -87,10 +87,21 @@ function padTop(x, z) {
   return top - DET * (0.012 * (1 - smoothstep(0.0, 0.028, e)) + 0.006 * (1 - smoothstep(0.0, 0.01, e)));
 }
 
-function padSdf(x, y, z) {
+// The pad is a flagstone apron that fills the vault's own tile: a rounded
+// square no wider than the tile (D20's foot), so it shows past the plinth at
+// the tile's corners and the vault stands on its own worn ground, not on grass.
+const PAD_H = 0.92, PAD_K = 0.3;
+
+// Signed distance, in the ground plane, to the apron's edge (negative inside).
+function padEdge(x, z) {
   const a = Math.atan2(z, x);
-  const R = 0.93 + 0.028 * noise3(Math.cos(a) * 2.2, Math.sin(a) * 2.2, 7.1) + 0.012 * noise3(Math.cos(a) * 7, Math.sin(a) * 7, 2.3);
-  const r = len2(x, z) - R;
+  const h = PAD_H - 0.02 + 0.02 * noise3(Math.cos(a) * 2.2, Math.sin(a) * 2.2, 7.1) + 0.008 * noise3(Math.cos(a) * 7, Math.sin(a) * 7, 2.3);
+  const qx = Math.abs(x) - (h - PAD_K), qz = Math.abs(z) - (h - PAD_K);
+  return len2(Math.max(qx, 0), Math.max(qz, 0)) + Math.min(Math.max(qx, qz), 0) - PAD_K;
+}
+
+function padSdf(x, y, z) {
+  const r = padEdge(x, z);
   if (r > 0.05 || y > 0.08) return Math.max(r, y - 0.05, -y);
   const top = padTop(x, z) - smoothstep(-0.05, 0.0, r) * 0.012;
   const dy = y - top;
@@ -110,10 +121,10 @@ function radialJoint(x, z, step, start) {
 }
 
 function plinthSdf(x, y, z) {
-  const low = octPrism(x, y, z, 0.92, 0.0, 0.1, 0.02);
+  const low = octPrism(x, y, z, 0.8, 0.0, 0.1, 0.02);
   // The upper course reaches down into the lower one, so their seam leaves
   // no hidden sliver of air inside the plinth.
-  const up = octPrism(x, y, z, 0.87, 0.05, 0.185, 0.018);
+  const up = octPrism(x, y, z, 0.75, 0.05, 0.185, 0.018);
   let d = Math.min(low, up);
   if (d > 0.03) return d;
   // Dressed blocks: joints at each corner and at each face's middle,
@@ -592,6 +603,9 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx, ox = x, oy = y, oz = z) {
       nx = qx / ql; ny = qy / ql; nz = qz / ql;
     }
   }
+  // The pad's top is below 0.06: a texel tagged pad above that is the foot
+  // of a buttress or of the plinth, nearest to the pad, and takes their stone.
+  if (m === PAD && y > 0.07) m = PLINTH;
   const pal = PAL[m] || PAL[STONE];
   // The grown parts' patterns follow their carving space (D20).
   const [dx, dy, dz] = drumSpace(x, y, z);
@@ -615,11 +629,13 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx, ox = x, oy = y, oz = z) {
       if (noise3(x * 90, 0, z * 90) > 0.55) base = lerp3(base, pal[2], 0.25);
       // Towards the rim moss creeps out of the joints, then over the stones,
       // and the rim sinks into the grass.
-      const r = len2(x, z);
+      const r = padEdge(x, z);
       const moss = hex('#5E7E36');
-      const creep = smoothstep(0.5, 0.9, r + fbm3(x * 9, 0, z * 9, 2) * 0.18);
+      const creep = smoothstep(-0.2, -0.06, r + fbm3(x * 9, 0, z * 9, 2) * 0.18);
       base = lerp3(base, moss, (1 - smoothstep(0.0, 0.05, e)) * creep * 0.8);
-      base = lerp3(base, lerp3(moss, pal[2], 0.35), smoothstep(0.8, 0.98, r) * 0.75);
+      base = lerp3(base, lerp3(moss, pal[2], 0.35), smoothstep(-0.1, 0.02, r) * 0.75);
+      // Quieter than the drum: the apron frames the vault, it does not lead.
+      base = lerp3(base, hex('#A89078'), 0.3);
       break;
     }
     case PLINTH:

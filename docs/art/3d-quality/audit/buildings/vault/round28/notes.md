@@ -1,0 +1,21 @@
+# Vault, round 28: a flagstone apron round the foot
+
+- **What changed (`tools/art/world/vault.mjs`):**
+  - Before, the pad (radius 0.93) sat hidden under the plinth (0.92). Now it is a flagstone apron that fills the vault's own tile: a rounded square (`PAD_H` 0.92, corner radius 0.3), with moss in its joints and its rim sinking into the grass.
+  - The plinth's two courses shrink from 0.92 and 0.87 to 0.8 and 0.75, so the apron shows as a ring on every side and as broad corners towards the tile's corners. The drum (0.56) and the buttresses' feet (about 0.74) still stand on the plinth.
+  - A round apron of radius 1.12 was tried first. It read better at play, but its foot (1.13) left the tile, and the test of D20 (foot at most 0.96) failed. The test stays as it is; the apron now stays inside the tile.
+  - The apron's tone is pulled 30% towards a warm grey, so it frames the vault and does not outshine the drum.
+  - A texel tagged pad above the pad's top (y > 0.07) is the foot of a buttress or of the plinth, and now takes the plinth's stone, not a pale smear of flagstone.
+  - The mesh stays inside the part's bounds (1.4). The shut model goes from 1480 to 1477 triangles.
+- **Tried and dropped (round 27):** warm sandstone tones per drum block and moss climbing the drum's foot. Under the game's light the drum barely changed, so the paint was reverted.
+- **Pictures:**
+  - `compare_play.jpg`: main left, this round right.
+  - `compare_close.jpg`: main, round 26, this round.
+  - `after_play.jpg` and `after_close.jpg`: this round's full frames.
+- **Result:**
+  - The vault now stands on its own ground. A pale, mossy apron separates its dark contact shadow from the grass, and its foot reads at play as a lighter base, clearest at the front corners.
+  - This is the sheet's grounding and ground lines, and it adds a third, lighter tone below the drum.
+- **Score:** about 17/20 at play, 17/20 at close.
+  - Outline 2, three tones 2, grounding 2, materials 2, three sizes of detail 2, accent 2, chunky form 1, ground 2, density 1, life 1.
+  - Life is 1 for want of motion beyond the torch flame and the star's glow.
+  - Still open: chunkier bevels on the plinth and drum, more small details round the foot, and a little motion.
