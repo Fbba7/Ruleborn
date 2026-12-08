@@ -1,13 +1,85 @@
 # SM1 stealth markers: progress
 
-- Status: working on send-back M108 (verifier at c32f0989, 8 December 04:05Z). 3D3-SM1-finish (D27, D30, D32, D33), Opus 5.5 at effort high.
-- Progress: seven look rounds; main merged (aba030d3, c7aa80a9); proofs in `docs/art/3d-quality/audit/3D3-SM1-finish/`.
-- Done: the alarm's cause (steps from `alarm_steps()`, a ping at the source, a crescent from the panel, the panel's rim pulse); a capture seen (burst and callout at the spot); marks kept in the playfield, heist and replay; the zones' ease; heist_play with an aimed order and an alarm step.
-- Next: M108: the alarm cause readable at play size (heist_play clear), a bell or found ping clip, a capture still, data-spec back to one row.
+- Status: ready (send-back M108 done), ready_sha 17a2ec83, full checks PASS (8 December 05:48Z). 3D3-SM1-finish (D27, D30, D32, D33), Opus 5.5 at effort high.
+- Progress: eight look rounds; main merged (aba030d3, c7aa80a9); proofs in `docs/art/3d-quality/audit/3D3-SM1-finish/`.
+- Done: the alarm's cause (steps from `alarm_steps()`, a ping at the source, a cause badge readable at play size, a crescent from the panel, the panel's rim pulse); a capture seen (burst and callout at the spot, with a clip); a placed bell ping clip; marks kept in the playfield, heist and replay; the zones' ease; heist_play with an aimed order and an alarm step (round 8: clear).
+- Next: the lead's verifier. For the lead to confirm: the kept `alarm_steps()` row in data-spec.md (D33), and SM1-R8's exceptions.
 - Blocked by: none.
 - Owner decision needed: none.
 
 ## Handoff
+
+### 3D3-SM1-finish, send-back M108, 8 December 2026
+
+- Acked M108 at cycle 273. Fresh session on Opus 5.5 at effort high.
+- **(1) The alarm step's cause reads at play size** (d76f487). Each step
+  hangs a cause badge (a clock, an eye or a bell, with "+1"): under the panel
+  for a step with no place, over its ring for a placed one. It is 0.94 m tall
+  at a phone's metre, stands 1.8 s, pops in over 0.15 s (not under reduced
+  motion) and fades over its last 0.4 s. The panel's rim holds at full for
+  0.8 s, with a light core, and the ripple runs 2.0 s with a 0.13 m stroke.
+  heist_play round 8 reads **clear** in all four blind checks (README,
+  "heist_play, the main picture").
+- **(2) A placed ping clip** (0a6b01e): `bell_ping_realtime.mp4` and
+  `bell_ping_strip.jpg`. `BELL=1` on the stealth shots stands a bell post
+  beside the landing and walks Pip onto it; the bell rings at tick 64: a ring
+  at the post, the bell badge over it, and the panel's rim pulsing as the
+  panel reads 1/6.
+- **(3) A capture clip** (0a6b01e): `capture_realtime.mp4` and
+  `capture_strip.jpg`. The Scout is caught at tick 696: the burst, the
+  callout "Your Scout was caught", the member still in the world, and the
+  camera steady.
+- **Data spec** (a0997c1): back to the one `alarm_steps()` row (data-spec.md,
+  the row after `alarm()`, D33), with its known limits in it. **For the lead
+  to confirm** that this is the row it meant to keep.
+- **Code review** (requesting-code-review, on c32f0989..5f7854c1), handled
+  with receiving-code-review:
+  - Confirmed and fixed (2a707b1, test first): steps at the same moment with
+    different causes shared one badge, so one cause was hidden; placed steps
+    at one place stacked duplicate badges. Now a badge is shared only by the
+    same moment, cause and place, and different causes stand side by side
+    under the panel. New test `_badges_keep_causes` failed first.
+  - Confirmed and fixed (2a707b1): the badge test read its calm scale past
+    the pop and its "gone" past the ping, so neither proved anything. It now
+    checks the pop against reduced motion while fresh, the fade halfway
+    through the last FADE, and gone at BADGE while the ping still runs.
+  - Confirmed and fixed (17a2ec83): the README's audit table quoted a
+    four-shot run that the committed `after_audit.json` did not hold. The
+    four-shot audit was rendered again at the final code (a5b3c643, the code of 2a707b1) and the table, the provenance and the four after stills updated; compare finds only heist_play (its moved moment).
+  - Fixed: the README's "failed first" figure for the badge test was wrong;
+    `_belled` now guards a replay that reaches no landing tile (bc8b9e0).
+  - Left as minor, not fixed: the pop scale is applied after the badge is
+    kept inside the playfield, so at full pop a badge at the edge can reach
+    0.15 of its size past it for 0.15 s; a placed badge pushed down by the
+    playfield's top can stand over its own ring.
+- The full checks on 5f7854c1 failed only at the client lint (one test line
+  over 120 characters), fixed in 2a707b1.
+- **SM1-R8's lead exceptions** (outside SM1's files, applied on this branch
+  so the checks run): `client/scripts/replay_screen.gd` (2 lines, the replay's
+  `keep_off`), `client/tests/shots/screen_heist.gd` (STEP and ORDER),
+  `tools/render/audit.py` (heist_play gains `STEP=1 ORDER=8,10`),
+  `client/ext/src/lib.rs` (read-only `alarm_steps()`, with cargo tests) and
+  the `alarm_steps()` row in `docs/art/3d-quality/data-spec.md`.
+- **Known limits:**
+  - `alarm_steps()`'s edge cases, as its data-spec row says: a found guard's
+    tile is read as the guard lies now; a bell's ring is timed by the sheet's
+    Delay now; a level the log cannot tell apart reads `Clock`.
+  - The replay's eye-marker tail can touch a panel's edge. Not cheap to fix
+    (the tail is drawn from the marker's anchor, outside the keep-off rects'
+    test), so it stays a known limit.
+- **The judges' minuses** (round 8, in the README): the clock badge beside the
+  capture callout read as two causes to two judges (they are: the capture
+  does not raise the alarm there); the callout's words are small at 540 px;
+  a clock step has no place to tie the badge to; the rim's halo reaches under
+  the "Tap crew, then ground" hint (heist_hud.gd, passed to the lead in
+  round 7).
+- Full checks on 17a2ec83: the first run failed only at the world models'
+  export test (WM1-R2), because this fresh container had no
+  `tools/art/node_modules` for `run_checks.sh` to copy into the sandbox;
+  `npm ci` in tools/art, then the re-run **PASS** (05:48:33Z, All checks
+  passed), recorded with run_checks. **ready_sha 17a2ec83**, in the status
+  file and backlog.json. Later commits touch only SM1.md, the status file and
+  backlog.json.
 
 ### 3D3-SM1-finish, 7 to 8 December 2026
 

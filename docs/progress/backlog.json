@@ -1097,7 +1097,7 @@
       "claim": null,
       "prior_branch": "claude/3d-stealth-markers",
       "prior_sha": "c32f09891ccf49f038b15d7db89083d8db13b94f",
-      "ready_sha": null,
+      "ready_sha": "17a2ec834327671fd4d45b360abcb7467fa56c35",
       "merged_sha": null,
       "exceptions": [
         "client/world/world_view.gd",
@@ -1106,8 +1106,8 @@
         "client/scripts/heist_hud.gd",
         "client/scripts/replay_screen.gd"
       ],
-      "updated_at": "2026-12-08T04:05:00Z",
-      "updated_by": "lead (cycle 273)"
+      "updated_at": "2026-12-08T05:49:12Z",
+      "updated_by": "SM1 (ready_sha, M108)"
     },
     {
       "id": "3D3-M1-findit",

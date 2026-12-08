@@ -3,27 +3,27 @@
   "role": "stealth markers",
   "branch": "claude/3d-stealth-markers",
   "model": "Opus 5.5, effort high (order 7)",
-  "agent_state": "working",
+  "agent_state": "waiting",
   "task_id": "3D3-SM1-finish",
-  "task_state": "claimed",
+  "task_state": "ready",
   "claimed_at": "2026-12-07T22:55:00Z",
   "lease_until": "2026-12-08T17:10:00Z",
-  "updated_at": "2026-12-08T05:19:34Z",
-  "expected_next_update_by": "2026-12-08T06:04:34Z",
+  "updated_at": "2026-12-08T05:49:12Z",
+  "expected_next_update_by": "2026-12-08T06:34:12Z",
   "long_run": null,
   "progress_marker": {
-    "last_green_sha": "c32f0989",
-    "next_step": "Send-back M108: all three blocking items done (d76f487, 0a6b01e), data-spec trim (a0997c1), code review handled (2a707b1, bc8b9e0, 17a2ec83: four-shot audit at the final code). First full checks on 17a2ec83 failed only at the world models' export test because this fresh container had no tools/art/node_modules (run_checks copies it into the sandbox); npm ci run in tools/art, the test passes locally, full checks re-running on 17a2ec83. Next: ready_sha and the M108 handoff."
+    "last_green_sha": "17a2ec83",
+    "next_step": "Send-back M108 done: the alarm cause readable at play size (d76f487), the bell ping and capture clips (0a6b01e), data-spec back to one row (a0997c1), code review handled (2a707b1, bc8b9e0, 17a2ec83). Full checks PASS on 17a2ec83 (All checks passed), recorded; ready_sha set. Later commits touch only SM1.md, the status file and backlog.json. Waiting for the lead's verifier."
   },
   "precheck": {
-    "sha": "c32f09891ccf49f038b15d7db89083d8db13b94f",
+    "sha": "17a2ec834327671fd4d45b360abcb7467fa56c35",
     "state": "PASS",
     "exit": 0,
-    "finished_at": "2026-12-08T03:27:38Z",
+    "finished_at": "2026-12-08T05:48:33Z",
     "summary": "All checks passed."
   },
   "gate_request": null,
-  "ready_sha": null,
+  "ready_sha": "17a2ec834327671fd4d45b360abcb7467fa56c35",
   "stop_at": "2026-12-09T21:00:00Z",
   "acks": [
     "M77",
@@ -117,5 +117,5 @@
     "client/tests/stealth*_tests.gd",
     "docs/art/3d-quality/audit/3D3-SM1-finish/**"
   ],
-  "next_step": "Send-back M108: all three blocking items done (d76f487, 0a6b01e), data-spec trim (a0997c1), code review handled (2a707b1, bc8b9e0, 17a2ec83: four-shot audit at the final code). First full checks on 17a2ec83 failed only at the world models' export test because this fresh container had no tools/art/node_modules (run_checks copies it into the sandbox); npm ci run in tools/art, the test passes locally, full checks re-running on 17a2ec83. Next: ready_sha and the M108 handoff."
+  "next_step": "Send-back M108 done: the alarm cause readable at play size (d76f487), the bell ping and capture clips (0a6b01e), data-spec back to one row (a0997c1), code review handled (2a707b1, bc8b9e0, 17a2ec83). Full checks PASS on 17a2ec83 (All checks passed), recorded; ready_sha set. Later commits touch only SM1.md, the status file and backlog.json. Waiting for the lead's verifier."
 }
