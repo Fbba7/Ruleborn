@@ -71,6 +71,11 @@ static var _spark: Shader = load("res://world/look_spark.gdshader")
 ## or a closed screen's never floors the map's shadows with its realm's sky.
 static var published_fill := Vector3.ONE
 static var _fill_from := 0
+## The ground's share of the lift and the sky on an upward face, as the drawn
+## look last handed them, for the see-through marks on the ground (ease_mark).
+static var published_gain := 1.0
+static var published_sky_up := Vector3(-1.0, -1.0, -1.0)
+static var _marks: Array[WeakRef] = []
 
 var environment: Environment
 var sun: DirectionalLight3D
@@ -331,6 +336,7 @@ func _hand_fill() -> void:
 	_fill_from = get_instance_id()
 	published_fill = fill
 	RenderingServer.global_shader_parameter_set("look_fill", fill)
+	_publish_ease(pow(lift_at(hour, realm), -GROUND_EASE), sky_on_ground)
 
 
 ## Hands back the declared fill when this look's world leaves, unless another
@@ -341,6 +347,30 @@ func _take_back_fill() -> void:
 	_fill_from = 0
 	published_fill = Vector3.ONE
 	RenderingServer.global_shader_parameter_set("look_fill", published_fill)
+	_publish_ease(1.0, Vector3(-1.0, -1.0, -1.0))
+
+
+## A see-through mark on the ground (a zone, a ring, the sight, a figure's
+## blob) takes the ground's share of the lift, as the meadow under it does,
+## now and at each change of hour: at the whole lift the Heart's vault zone
+## and fallow plot glowed pink and the blobs paled (M101).
+static func ease_mark(m: ShaderMaterial) -> void:
+	m.set_shader_parameter("light_gain", published_gain)
+	m.set_shader_parameter("sky_up", published_sky_up)
+	_marks.append(weakref(m))
+
+
+static func _publish_ease(gain: float, sky_up: Vector3) -> void:
+	published_gain = gain
+	published_sky_up = sky_up
+	var live: Array[WeakRef] = []
+	for w: WeakRef in _marks:
+		var m := w.get_ref() as ShaderMaterial
+		if m != null:
+			m.set_shader_parameter("light_gain", gain)
+			m.set_shader_parameter("sky_up", sky_up)
+			live.append(w)
+	_marks = live
 
 
 ## A haze over the lower part of the world (look_vignette.gdshader), from

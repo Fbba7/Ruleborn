@@ -255,10 +255,12 @@ static func material(shader: Shader, outlined := false) -> ShaderMaterial:
 	return m
 
 
-## The see-through material at `opacity`: rings, sight, marks on the ground.
+## The see-through material at `opacity`: rings, sight, marks on the ground,
+## which take the ground's share of the lift (WorldLook.ease_mark).
 static func clear_material(opacity: float) -> ShaderMaterial:
 	var m := material(_clear)
 	m.set_shader_parameter("opacity", opacity)
+	WorldLook.ease_mark(m)
 	return m
 
 
@@ -460,8 +462,7 @@ static func _blob() -> MeshInstance3D:
 		var g := Geo.new()
 		g.ring(Geo.place(Vector3(0, 0.02, 0)), 0.0, 0.3, Palette.INK, 16)
 		_cache["blob"] = g.mesh()
-	var m := material(_clear)
-	m.set_shader_parameter("opacity", 0.28)
+	var m := clear_material(0.28)
 	var mi := _instance(_cache["blob"], m, false)
 	mi.name = "Blob"
 	return mi

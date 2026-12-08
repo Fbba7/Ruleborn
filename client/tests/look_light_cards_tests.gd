@@ -25,6 +25,7 @@ func run(view: WorldView) -> void:
 	_undersides()
 	_ink(view)
 	_ground_ease(view)
+	_marks_eased(view)
 	_sky_up(view)
 	_second_isle(view)
 
@@ -278,6 +279,34 @@ func _ground_ease(view: WorldView) -> void:
 			+ "GROUND_EASE power), at each hour, and the kit's pieces keep it (3D1-LL1-light, D24)",
 		wrong.is_empty() and int(day[0]) >= 2 and float(day[1]) < 0.9,
 		"%s %s" % [wrong.slice(0, 6), by_hour])
+
+
+## The see-through marks on the ground (the realm view's zones, rings,
+## sight, a figure's shadow blob) take the ground's share of the lift, as the
+## meadow under them does: left at the whole lift, the Heart's vault zone and
+## fallow plot glowed pink and the blobs paled, and realm_home read hazier
+## than main (M101, the blind pick). A mark made before a change of hour
+## follows the hour as the ground does; the see-through walls keep the lift,
+## as the kit's pieces do.
+func _marks_eased(view: WorldView) -> void:
+	var wrong := []
+	var was := view.hour
+	var before := WorldView.clear_material(0.4)
+	for at: int in [12, 19]:
+		view.set_sky_hour(at)
+		var want := pow(WorldLook.lift_at(view.look.hour, view.look.realm), -WorldLook.GROUND_EASE)
+		var made := WorldView.clear_material(0.4)
+		for m: ShaderMaterial in [before, made]:
+			var gain: Variant = m.get_shader_parameter("light_gain")
+			var up: Variant = m.get_shader_parameter("sky_up")
+			if gain == null or absf(float(gain) - want) > 0.001 \
+					or not (up is Vector3 and (up as Vector3).is_equal_approx(view.look.sky_on_ground)):
+				wrong.append([at, m == made, gain, want, up])
+	view.set_sky_hour(was)
+	check.call("the see-through marks on the ground take the ground's share of the lift at "
+			+ "each hour, made before or after it changes (3D1-LL1-light, M101)",
+		wrong.is_empty() and pow(WorldLook.lift_at(12, view.look.realm), -WorldLook.GROUND_EASE) < 0.9,
+		str(wrong.slice(0, 4)))
 
 
 ## The eased ground takes back the sky's own upward light, not the fill the
