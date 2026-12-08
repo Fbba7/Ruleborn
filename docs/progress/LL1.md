@@ -1,7 +1,7 @@
 # LL1 light and look track: progress
 
-- Status: Amber. 3D1-LL1-light is reopened for M118, which covers M109's three defects. All three are fixed, each with a test that fails before the fix. A fourth piece that took no ease is also fixed: the sculpted world models. The task is not yet handed off, because its review waits until 3D1-WM1-buildings merges.
-- Progress: 1 of 3 tasks merged (3D1-LL1-shadows, at b4cdf494). 3D1-LL1-light is in progress: M118's fixes are pushed, and the merge of main and the full checks are still to do. 3D1-LL1-life is not started.
+- Status: Green. 3D1-LL1-light is reopened for M118, which covers M109's three defects. All three are fixed, each with a test that fails before the fix, and so is a fourth piece that took no ease (the sculpted world models). The light is rebased on main `552905b2f`, with 3D1-WM1-buildings merged, and handed off for review.
+- Progress: 1 of 3 tasks merged (3D1-LL1-shadows, at b4cdf494). 3D1-LL1-light is ready (see `ready_sha` in `status/LL1.json`). 3D1-LL1-life is not started.
 - Done:
   - the colour fix, three soft tones, D26's shade floor, light cards, undersides and the ground ease;
   - the kit's ink, kept (D28);
@@ -10,26 +10,56 @@
     - the grounding patches eased, so the house walls have no halo;
     - the figures' sky share, so the figures have no white bloom;
     - the water eased, so the pond has no pale diamond;
-    - the world models' sun tints eased.
-- Next:
-  1. When 3D1-WM1-buildings merges, merge main.
-  2. Re-render the pictures and re-run the blind pick.
-  3. Run the full checks.
-  4. Hand off.
-- Blocked by: 3D1-WM1-buildings, which must merge before the review. LL1-R9 (`client/project.godot` as an exception) must be granted at the merge. LL1-R12 asks for two lines in WM1's `world_model.gdshader`; it does not block. LL1-R13: R12's patch is ready but left out (default: leave it out).
+    - the world models' sun tints eased;
+    - the rebase on main with WM1 merged, including `wm1-followup.patch`.
+- Next: the lead's review of 3D1-LL1-light. After it, 3D1-LL1-life.
+- Blocked by: nothing. LL1-R9 (`client/project.godot` as an exception) is granted at the merge. LL1-R12 is granted as file exceptions (cycle 294), but its patch stays out under LL1-R13 (default: leave it out), because it is look tuning and darkens WM1's houses.
 - Owner decision needed: none.
 
 | Deliverable | Weight (h) | Status | Evidence |
 |---|---:|---|---|
 | 3D1-LL1-shadows: shadows and grounding (F1) | | merged (b4cdf494) | docs/art/3d-quality/audit/shadows/README.md |
-| 3D1-LL1-light: three tones, key light | | in progress: M118 fixed, waiting for WM1 to merge | docs/art/3d-quality/audit/light/README.md |
+| 3D1-LL1-light: three tones, key light | | ready: M118 fixed, rebased on main with WM1 merged | docs/art/3d-quality/audit/light/README.md |
 | 3D1-LL1-life: glow and life | | not started | |
 
 ## Handoff
 
 ### 3D1-LL1-light, M118: M109's three defects (8 December 2026)
 
-Not yet handed off: the review waits until 3D1-WM1-buildings merges, and then I merge that main, re-render and run the full checks. Pictures, the blind picks and the measures are in `docs/art/3d-quality/audit/light/README.md`, section "M118". Main's pictures were rendered at `2ca4e6d3` (cycle 281), the branch's at `4e1e6d68`.
+#### After the rebase on main `552905b2f` (handed off)
+
+- **Rebased.** 3D1-WM1-buildings merged at `fb8e52d6b` (the candidate `e8893989` plus docs). I merged main `552905b2f` into the light (`bc4836179`, then `9dbc27061`). The merge kept these:
+  - `wm1-followup.patch` (`e16e1626d`);
+  - the stage_town.gd resolution, which eases the town's ground and then rebatches;
+  - a one-line gdlint wrap in the colour test (`2e33c1102`).
+- **Left out:** LL1-R12's patch, under LL1-R13. The full checks ran on `2e33c1102`, whose code tree equals the ready sha's; see the precheck in `status/LL1.json`.
+- **Pictures, measures and budgets:** `docs/art/3d-quality/audit/light/README.md`, section "M118 after the rebase", and `m118-rebased/`. Main was rendered at `e8893989` (the same code as `552905b2f`), the branch at `e16e1626d`.
+- **Blind picks against main.** Two judges ran, each on a fresh shuffle:
+
+  | Shot | First pick | Second pick |
+  |---|---|---|
+  | heist_play | main, slight | branch, slight |
+  | heist_close | main, slight | main, slight |
+  | heist_world | even | — |
+  | heist_dusk | main, slight | branch, slight |
+  | realm_home | branch, slight | — |
+
+- **heist_play is no worse than main:** the picks split one each way at "slight", and the mean gray is 89.2 on main and 89.4 on the branch. Its budget is 83987 triangles and 90 draw calls, against main's 83993 and 90.
+- **heist_close** leans to main, at "slight", on the branch's paler ponds and tree crown. That is the light task's colour fix and ease, not one of M109's defects, and M118 rules out tuning it.
+- **No defect of M109's kinds** was seen on the branch: no halo at a wall, no bloom on a figure, no diamond on the pond. The pale disc at the house's front corner in heist_close is the door lamp's pool, and it is on main too.
+- **Budgets:** inside D31 everywhere. heist_dusk is 1 draw call above main.
+- **Score after the rebase** (LL1's lines; the verifier scores without it):
+
+  | Line | main `552905b2f` | branch |
+  |---|---:|---:|
+  | 2. Three tones | 1 | 1 |
+  | 3. Grounding | 1 | 1 |
+  | 6. Accent | 1 | 1 |
+  | Total, scaled to 20 | 10 | 10 |
+
+The sections below record M118's work before the rebase.
+
+Before the rebase: pictures, the blind picks and the measures are in `docs/art/3d-quality/audit/light/README.md`, section "M118". Main's pictures were rendered at `2ca4e6d3` (cycle 281), the branch's at `4e1e6d68`.
 
 **My own code review of the M118 answer** (requesting-code-review; the full list is in the README's section "Code review of the M118 answer"). It found two blocking points, both fixed, each with a test that failed first:
 - **The vault took no ease when the heist built its realm:** the pieces were eased before the vault was added. Now `_build_statics` eases once every piece is in, and WorldLook eases a sculpted model that joins its world later. Test: `_models_eased_at_build`.
