@@ -8,12 +8,12 @@
   "task_state": "claimed",
   "claimed_at": "2026-12-07T22:55:00Z",
   "lease_until": "2026-12-08T17:10:00Z",
-  "updated_at": "2026-12-08T04:32:00Z",
-  "expected_next_update_by": "2026-12-08T05:30:00Z",
+  "updated_at": "2026-12-08T04:45:00Z",
+  "expected_next_update_by": "2026-12-08T05:40:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "c32f0989",
-    "next_step": "Send-back M108: point 1 done (d76f487): the alarm step's cause badge, the held rim and the thicker ripple; heist_play round 8 rates clear in four blind checks of four (against main's own moment and main's code at the same moment, both orders). Stealth suites 79/0. Next: item 2 (a bell ping clip at its source, the panel pulsing), item 3 (a capture still), then the full checks and ready_sha."
+    "next_step": "Send-back M108: point 1 done (d76f487, heist_play round 8 clear in four blind checks of four). Items 2 and 3 done (0a6b01e): bell_ping_realtime.mp4 (Pip bumps a bell post at tick 64; ring at the post, bell badge, panel rim pulsing) and capture_realtime.mp4 (the Scout caught at tick 696; burst, callout, member stays, camera still), with strips. Data-spec trim done (a0997c1). Next: cargo test, code review, full checks on the final head, ready_sha and the M108 handoff."
   },
   "precheck": {
     "sha": "c32f09891ccf49f038b15d7db89083d8db13b94f",
@@ -117,5 +117,5 @@
     "client/tests/stealth*_tests.gd",
     "docs/art/3d-quality/audit/3D3-SM1-finish/**"
   ],
-  "next_step": "Send-back M108: point 1 done (d76f487): the alarm step's cause badge, the held rim and the thicker ripple; heist_play round 8 rates clear in four blind checks of four (against main's own moment and main's code at the same moment, both orders). Stealth suites 79/0. Next: item 2 (a bell ping clip at its source, the panel pulsing), item 3 (a capture still), then the full checks and ready_sha."
+  "next_step": "Send-back M108: point 1 done (d76f487, heist_play round 8 clear in four blind checks of four). Items 2 and 3 done (0a6b01e): bell_ping_realtime.mp4 (Pip bumps a bell post at tick 64; ring at the post, bell badge, panel rim pulsing) and capture_realtime.mp4 (the Scout caught at tick 696; burst, callout, member stays, camera still), with strips. Data-spec trim done (a0997c1). Next: cargo test, code review, full checks on the final head, ready_sha and the M108 handoff."
 }
