@@ -1,7 +1,7 @@
 # LL1 light and look track: progress
 
-- Status: Green. 3D1-LL1-light is reopened for M118, which covers M109's three defects. All three are fixed, each with a test that fails before the fix, and so is a fourth piece that took no ease (the sculpted world models). The light is rebased on main `552905b2f`, with 3D1-WM1-buildings merged, and handed off for review.
-- Progress: 1 of 3 tasks merged (3D1-LL1-shadows, at b4cdf494). 3D1-LL1-light is ready (see `ready_sha` in `status/LL1.json`). 3D1-LL1-life is not started.
+- Status: Green. 3D1-LL1-light is reopened for M118, which covers M109's three defects. All three are fixed, each with a test that fails before the fix, and so is a fourth piece that took no ease (the sculpted world models). The light is rebased on main `552905b2f`, with 3D1-WM1-buildings merged. Cycle 294's new LL1 session marks it ready after R17's MODEL_UNDER follow-up.
+- Progress: 1 of 3 tasks merged (3D1-LL1-shadows, at b4cdf494). 3D1-LL1-light is rebased, rendered and blind-picked; its full checks and ready mark are next. 3D1-LL1-life is not started.
 - Done:
   - the colour fix, three soft tones, D26's shade floor, light cards, undersides and the ground ease;
   - the kit's ink, kept (D28);
@@ -12,21 +12,26 @@
     - the water eased, so the pond has no pale diamond;
     - the world models' sun tints eased;
     - the rebase on main with WM1 merged, including `wm1-followup.patch`.
-- Next: the lead's review of 3D1-LL1-light. After it, 3D1-LL1-life.
+- Next: R17's MODEL_UNDER follow-up (cycle 294), the full checks on the final sha, then ready and the lead's review. After it, 3D1-LL1-life.
 - Blocked by: nothing. LL1-R9 (`client/project.godot` as an exception) is granted at the merge. LL1-R12 is granted as file exceptions (cycle 294), but its patch stays out under LL1-R13 (default: leave it out), because it is look tuning and darkens WM1's houses.
 - Owner decision needed: none.
 
 | Deliverable | Weight (h) | Status | Evidence |
 |---|---:|---|---|
 | 3D1-LL1-shadows: shadows and grounding (F1) | | merged (b4cdf494) | docs/art/3d-quality/audit/shadows/README.md |
-| 3D1-LL1-light: three tones, key light | | ready: M118 fixed, rebased on main with WM1 merged | docs/art/3d-quality/audit/light/README.md |
+| 3D1-LL1-light: three tones, key light | | in progress: M118 fixed, rebased on main with WM1 merged | docs/art/3d-quality/audit/light/README.md |
 | 3D1-LL1-life: glow and life | | not started | |
 
 ## Handoff
 
 ### 3D1-LL1-light, M118: M109's three defects (8 December 2026)
 
-#### After the rebase on main `552905b2f` (handed off)
+#### After the rebase on main `552905b2f`
+
+**Handover (20:20Z):** lead cycle 294 replaced this session (`session_01SNkKxo8bHkhFJL2UH8UR6U`) with `session_01SNkKxqsM5zViyW7wKcNDR2`. This session therefore does not mark the task ready; the new session owns the seat and R17's MODEL_UNDER follow-up. Here is what this session leaves on the branch:
+- **The rebase:** main `552905b2f` merged, with `wm1-followup.patch` and the gdlint wrap. The new session's merge of main `d37a8067` adds docs only.
+- **The renders and the two blind picks,** below and in the README's section "M118 after the rebase".
+- **The full checks on `2e33c1102`,** whose code tree equals the branch's: started at about 19:55Z in this session's container, and still running at 20:20Z. Their result follows in the next line once known. If MODEL_UNDER changes any code, run them again.
 
 - **Rebased.** 3D1-WM1-buildings merged at `fb8e52d6b` (the candidate `e8893989` plus docs). I merged main `552905b2f` into the light (`bc4836179`, then `9dbc27061`). The merge kept these:
   - `wm1-followup.patch` (`e16e1626d`);
