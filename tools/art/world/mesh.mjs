@@ -220,6 +220,59 @@ export function meshNormals(pos, idx) {
   return out;
 }
 
+// Normals that keep a sharp edge sharp: a vertex is split where faces meeting
+// at it turn more than `deg` degrees from each other, and each copy averages
+// only the faces on its side (by angle, as meshNormals). A decimated roof's
+// eave or knee otherwise bends the slope's normals toward the eave's
+// underside, and a long triangle carries that dark band far up the slope.
+// Returns { pos, nrm, idx } with the copies added.
+export function creaseNormals(pos, idx, deg) {
+  const nt = idx.length / 3, cosT = Math.cos((deg * Math.PI) / 180);
+  const fn = new Float32Array(nt * 3), fa = new Float32Array(idx.length);
+  for (let t = 0; t < nt; t++) {
+    const v = [idx[3 * t] * 3, idx[3 * t + 1] * 3, idx[3 * t + 2] * 3];
+    const ux = pos[v[1]] - pos[v[0]], uy = pos[v[1] + 1] - pos[v[0] + 1], uz = pos[v[1] + 2] - pos[v[0] + 2];
+    const wx = pos[v[2]] - pos[v[0]], wy = pos[v[2] + 1] - pos[v[0] + 1], wz = pos[v[2] + 2] - pos[v[0] + 2];
+    let fx = uy * wz - uz * wy, fy = uz * wx - ux * wz, fz = ux * wy - uy * wx;
+    const fl = Math.hypot(fx, fy, fz) || 1;
+    fn[3 * t] = fx / fl; fn[3 * t + 1] = fy / fl; fn[3 * t + 2] = fz / fl;
+    for (let k = 0; k < 3; k++) {
+      const p = v[k], q = v[(k + 1) % 3], r = v[(k + 2) % 3];
+      const ax = pos[q] - pos[p], ay = pos[q + 1] - pos[p + 1], az = pos[q + 2] - pos[p + 2];
+      const bx = pos[r] - pos[p], by = pos[r + 1] - pos[p + 1], bz = pos[r + 2] - pos[p + 2];
+      const d = (ax * bx + ay * by + az * bz) / (Math.hypot(ax, ay, az) * Math.hypot(bx, by, bz) || 1);
+      fa[3 * t + k] = Math.acos(Math.max(-1, Math.min(1, d)));
+    }
+  }
+  const nv = pos.length / 3, around = Array.from({ length: nv }, () => []);
+  for (let i = 0; i < idx.length; i++) around[idx[i]].push(i);
+  const P = [], N = [], out = new Uint32Array(idx.length);
+  for (let v = 0; v < nv; v++) {
+    const corners = around[v];
+    const copies = []; // { n: [x, y, z], at: index }
+    for (const c of corners) {
+      const t = (c / 3) | 0;
+      let x = 0, y = 0, z = 0;
+      for (const o of corners) {
+        const u = (o / 3) | 0;
+        if (fn[3 * t] * fn[3 * u] + fn[3 * t + 1] * fn[3 * u + 1] + fn[3 * t + 2] * fn[3 * u + 2] < cosT) continue;
+        x += fn[3 * u] * fa[o]; y += fn[3 * u + 1] * fa[o]; z += fn[3 * u + 2] * fa[o];
+      }
+      const l = Math.hypot(x, y, z) || 1;
+      x /= l; y /= l; z /= l;
+      let hit = copies.find((k) => k.n[0] * x + k.n[1] * y + k.n[2] * z > 0.999);
+      if (!hit) {
+        hit = { n: [x, y, z], at: P.length / 3 };
+        copies.push(hit);
+        P.push(pos[3 * v], pos[3 * v + 1], pos[3 * v + 2]);
+        N.push(x, y, z);
+      }
+      out[c] = hit.at;
+    }
+  }
+  return { pos: new Float32Array(P), nrm: new Float32Array(N), idx: out };
+}
+
 // Keeps only the vertices the index buffer uses.
 export function compact(pos, idx, extra = []) {
   const map = new Int32Array(pos.length / 3).fill(-1);

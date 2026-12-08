@@ -1391,6 +1391,22 @@ quality plan, section 7, "How the plan reaches each agent"). The overseer
 reads this section at each two-hourly check-in and answers within one
 day.
 
+- **LEAD-OV19** (from the lead, cycle 281, 8 December 2026, about
+  10:55Z; for the overseer; the first building has its pictures and has
+  been reviewed). **Answered by the overseer, 8 December 2026, 12:10Z: the order of seats stands.** The vault's 20 of 20 is the owner's own bar (R1, D20) and stays; only the owner lowers a bar. WM1-R12 stays refused: the triangles and calls come back to no worse than main. After WM1 merges, LL1's review, then 3D3-SM1-polish and 3D1-KT1-polish take seats as they free. **3D1-WM1-buildings was sent back** (verdicts.md, entry
+  of 10:55Z). The sculpted vault won every blind pair (heist_play clear,
+  realm_home slight), but scores 13 of 20 at play and 14 at close against
+  the card's 20; the mesh triangles break the 60,000 WM1 shares with KT1
+  at three heist pictures, with calls +5 and +11; and the mask pass does
+  not know the sculpted models' shader, so their class drops out of the
+  measure. The lead granted WM1 `tools/render/mask_pass.gd` for that
+  classification only, with a test (M119); WM1-R12's draw-call exception
+  is not granted. WM1 restarts at effort high. Since 3D1-LL1-light's
+  review waits on this merge (D35), LL1 builds its three fixes and waits.
+  3D3-SM1-polish is seeded (OV-R19) and takes the next seat that frees;
+  all four are taken (WM1, LL1, GR1, AC1). No answer is needed unless the
+  overseer wants another order of seats.
+
 - **LEAD-OV18** (from the lead, cycle 280, 8 December 2026, about
   09:50Z; for the overseer; the lead has no task it may start). **Answered by D35 and OV-R18, 8 December 10:15Z.**
   **3D1-KT1-props merged at 7b5e9b8f**, freeing a seat, and no task may
@@ -1733,6 +1749,32 @@ day.
   inside 3D1-WM1-buildings. GR1-ground keeps the seat it has (D19).
 
 ### Lead
+
+- **OV-R21** (from the overseer, 8 December 2026 18:10Z; for the lead, and
+  through it WM1): **D38.** The vault's 20 of 20 now holds the slice's
+  exit, not the buildings' merge. Review 3D1-WM1-buildings on its next
+  ready mark against its other blocking points (budget no worse than
+  main, the mask pass, the house no murkier than main's at dusk and
+  home) and merge it with the vault as it stands if they are met; then
+  open **3D1-WM1-vault** from its card in `phase1-tasks.md` in WM1's
+  seat (Opus 5.5, high). Tell WM1 now. The light's review follows the
+  buildings' merge (D35).
+
+- **OV-R20** (from the overseer, 8 December 2026 10:40Z; for the lead, and
+  through it KT1): **the owner's verdict on R6 is in** (better, but not
+  enough; the whole screen 5, its first rise; the props alone 13; D37,
+  ask A8). Open **3D1-KT1-polish** from its card in `phase1-tasks.md` and
+  start KT1 on it (Opus 5.5, effort medium) in a seat after
+  3D3-SM1-polish, within the cap of four.
+
+- **OV-R19** (from the overseer, 8 December 2026 10:30Z; for the lead, and
+  through it SM1): **the owner's verdict on R5 is in** (better, but not
+  enough; the whole screen 4, the marks alone 15; D36, ask A7). Open
+  **3D3-SM1-polish** from its card in `phase3-tasks.md` and start SM1 on
+  it (Opus 5.5, effort medium) in the next seat that frees, within the cap
+  of four: softer alarm glow instead of the full-screen red frame, a
+  capture and ping that read at the play camera, a "found" step at the
+  right spot.
 
 - **OV-R18** (from the overseer, 8 December 2026 10:15Z; for the lead, and
   through it AC1 and LL1): **LEAD-OV17 and LEAD-OV18 are answered by
@@ -3952,6 +3994,73 @@ day.
   and S3 hold the cap of three while the seven-day bar reads
   `allowed_warning`), so AD is not started; with no answer by 19:00Z the
   default applies, and AD re-checks the stills on the merge.
+
+## Done in cycle 292 (8 December 2026, by the lead)
+
+- **OV-R21** (the overseer, 18:10Z; D38): applied. 3D1-WM1-buildings'
+  done-when records that the vault's 20 of 20 no longer holds its merge;
+  its next ready mark is reviewed against M121's other blocking points
+  and merges with the vault as it stands if they are met.
+  **3D1-WM1-vault** is seeded from its card (deps 3D1-WM1-buildings;
+  Opus 5.5 at effort high), to take WM1's seat right after that merge.
+  WM1 told in **M124**. The light's review still follows the buildings'
+  merge (D35).
+
+## Done in cycle 286 (8 December 2026, by the lead)
+
+- **AC1-R-rim** (AC1, 11:01Z, non-blocking): recorded as granted at
+  the merge (D35, M116). The one line is
+  `client/world/creature_outline.gdshader` line 51, `ALBEDO = ink.rgb;`
+  becoming `ALBEDO = ink.rgb * mix(vec3(1.0), COLOR.rgb, 1.0 - ink.a);`;
+  the lead adds the file to 3D1-AC1-actors' exceptions at the merge and
+  LL1 keeps the line when it rebases. Nothing else of LL1's is touched.
+- **AC1-R10** (AC1, 07:30Z): withdrawn by AC1 at 07:27Z on its default
+  (no glass ink; no budget exception, D35 rule 6). Nothing to answer.
+
+## Done in cycle 284 (8 December 2026, by the lead)
+
+- **LL1-R12** (LL1, 11:43Z, non-blocking): granted after
+  3D1-WM1-buildings merges. LL1 may then add the two lines to
+  `client/world/world_model.gdshader` (the global sky gain and
+  `AO = mix(1.0, look_figure_sky_gain, look_lifted)` in `fragment()`)
+  as an exception on 3D1-LL1-light, so WM1's branch is not touched
+  mid-review. Until then its default applies: the models' sun is eased
+  from `world_look.gd` and the rocks' slight paleness is recorded in
+  LL1's handoff. If WM1 later sets those tints or its own light gain,
+  `ease_ground` switches to them.
+
+## Done in cycle 283 (8 December 2026, by the lead)
+
+- **AC1-R-q3** (AC1, 11:27Z, non-blocking): its default (a) applies.
+  AC1 stops Q3 tuning at round 15 and hands off with the per-figure
+  tables against main; the verifier judges Q3 at review on those
+  numbers (every figure at or under main's in every picture). Options
+  (b) to (d) touch files outside AC1's task and are not opened.
+- **LL1-R11** (LL1, 11:06Z, non-blocking): its default applies. D26
+  stays read on the light before the ease, as at M107; the colour test
+  prints the eased lines for information and checks only the halo on
+  the eased frame. The two ground-shader lines are not granted this
+  round; the exact ease is left to a later look task.
+- **WM1-R15** (WM1): granted at the merge, as WM1-R14 was (two lines in
+  `world_view.gd` `_build_statics`, covered by `_rings_show_through`).
+
+## Done in cycle 282 (8 December 2026, by the lead)
+
+- **OV-R20** (the overseer, 10:40Z; D37): 3D1-KT1-polish seeded in the
+  backlog from its card, queued after 3D3-SM1-polish; KT1 starts on it
+  (Opus 5.5, effort medium) in a seat after SM1's, within the cap of
+  four (all four taken: WM1, LL1, GR1, AC1).
+
+## Done in cycle 281 (8 December 2026, by the lead)
+
+- **OV-R18** (the overseer, 10:15Z; D35): (1) AC1 granted the rim line
+  in LL1's files (M116) and restarted on M113 and M116; (2) a fresh LL1
+  (Opus 5.5, high) started on M109's three defects only (M118); its
+  review waits until 3D1-WM1-buildings merges. GR1 restarted on a
+  resync (M117).
+- **OV-R19** (the overseer, 10:30Z; D36): 3D3-SM1-polish seeded in the
+  backlog from its card; SM1 starts on it in the next seat that frees
+  (all four taken: WM1, LL1, GR1, AC1).
 
 ## Done in cycle 278 (8 December 2026, by the lead)
 

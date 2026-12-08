@@ -906,6 +906,9 @@ func _footprint(town: StageTown) -> Rect2:
 	if town.houses.mesh == null:
 		return Rect2()
 	var box := town.houses.global_transform * town.houses.mesh.get_aabb()
+	for c: Node in town.get_children():
+		if c.has_meta("model") and not c.is_queued_for_deletion():
+			box = box.merge((c as MeshInstance3D).global_transform * (c as MeshInstance3D).get_aabb())
 	return Rect2(box.position.x, box.position.z, box.size.x, box.size.z).grow(-0.1)
 
 

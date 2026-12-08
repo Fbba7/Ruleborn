@@ -151,6 +151,22 @@ The realm is the one `screen_heist` shows ([`baseline.md`](baseline.md)). Task 1
 
 **Files.** KT1 holds the `props/` folders under `tools/art/world/` and `client/art/world/`. WM1 holds the rest of those two folders: the shared sculpting and export code, and the loader. KT1 uses them as they are and asks for any change in its hand-off.
 
+### 3D1-WM1-vault (after 3D1-WM1-buildings; D38)
+
+**Opened by D38.** The vault's 20 of 20 (D20, the owner's verdict on R1), moved from the buildings' merge to the slice's exit. Takes WM1's seat once 3D1-WM1-buildings has merged; Opus 5.5 at effort high (a send-back route, order 7).
+
+**Files.** As 3D1-WM1-buildings, for the vault's model, paint and loader only.
+
+**Done when:** the vault scores 20 of 20 on the scoring sheet at the play camera and close up, scored blind by the verifier (every line it is rated on at 2); it stays at least 1.5 times the hearth's area at play (D20, D29); the budget holds (rule 6); no picture worse than main.
+
+### 3D1-KT1-polish (after task 6; D37)
+
+**Opened by D37** (the owner's verdict on review R6, 8 December 2026: "Better, but not enough", the props alone 13 of 20; ask A8). Takes a seat after 3D3-SM1-polish; Opus 5.5 at effort medium (a look task in one track's files, order 7).
+
+**Files.** As 3D1-KT1-props: the `props/` folders under `tools/art/world/` and `client/art/world/`.
+
+**Done when:** the boulder's paint reads as stone at the play camera and close up; the blossom-tree canopies read as painted leaves, not a smear; no dark inked shard shows at the foot of any tree; the blind before-and-after on heist_close reads "clear" or "large" and heist_play is no worse (plan section 8); the budget holds (rule 6); the props' tests pass.
+
 ### 3D1-AC1-actors (task 7)
 
 | Field | Value |

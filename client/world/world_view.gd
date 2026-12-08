@@ -213,7 +213,7 @@ func _build_stage() -> void:
 	world.add_child(sight_edge)
 	_rings = MeshInstance3D.new()
 	_rings.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	_rings.material_override = clear_material(0.85)
+	_rings.material_override = WorldModel.show_through(clear_material(0.85))
 	world.add_child(_rings)
 	effects = Node3D.new()
 	effects.name = "Effects"
@@ -225,7 +225,7 @@ func _build_stage() -> void:
 func set_sky_hour(when: int) -> void:
 	hour = when
 	look.set_hour(when)
-	RealmKit.by_hour(statics, look.hour)
+	WorldModel.relight(self, look.hour)
 	look.ease_ground(world)  # the whole world: StageTown's houses too
 	_light_figures()
 
@@ -312,14 +312,16 @@ func _build_statics() -> void:
 	kit.buildings = buildings
 	kit.island_seed = seed_from
 	kit.detail = kit_detail
-	kit.build()
+	WorldModel.build(kit)
 	# The kit's layers with its own materials (T3: they carry its idle motion).
 	for mi: MeshInstance3D in kit.instances():
 		statics.add_child(mi)
 	RealmKit.by_hour(statics, look.hour)
-	# The Vault, the pylons and the wards change as the heist goes, so each
-	# is its own piece.
-	# The vault is sculpted and painted in advance (3D quality plan, task H).
+	# Sculpted buildings at MID on every screen, in the pieces' one batch; the rings show through only at the heist.
+	WorldModel.stand(statics, kit, BuildingKit.MID, look.hour)
+	var rings := _rings.material_override as Material
+	rings.next_pass = rings.get_meta(WorldModel.THROUGH) if kit_detail == BuildingKit.FULL else null
+	# The Vault, pylons and wards change as the heist goes, each its own piece; the vault is sculpted (task H).
 	_vault = WorldModel.vault(false, realm_type, kit_detail)
 	WorldModel.by_hour(_vault, look.hour)
 	statics.add_child(_vault)
@@ -338,8 +340,7 @@ func _build_statics() -> void:
 		if not woven.has(str(p.get("law", ""))):
 			woven.append(str(p.get("law", "")))
 	gait = LawFxGait.blend(woven)
-	# The laws' world signatures are T8's `LawFx`, one system for every
-	# screen, under `effects`; drawn where a 3D renderer is.
+	# The laws' world signatures are T8's `LawFx`, one system for every screen, under `effects` (3D only).
 	if law_fx != null:
 		law_fx.queue_free()
 		law_fx = null

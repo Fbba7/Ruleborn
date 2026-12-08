@@ -1,314 +1,413 @@
 {
-  "schema": 2,
-  "about": "The record of every verdict the owner gave in the audit, word for word, and of what each one asked for. The owner judges each component as its own review (page/reviews.json); each verdict names its review. Kept by the overseer. Checked and rendered by page/ledger.py; the readable digest is ../owner-feedback.md.",
-  "verdicts": [
+ "schema": 2,
+ "about": "The record of every verdict the owner gave in the audit, word for word, and of what each one asked for. The owner judges each component as its own review (page/reviews.json); each verdict names its review. Kept by the overseer. Checked and rendered by page/ledger.py; the readable digest is ../owner-feedback.md.",
+ "verdicts": [
+  {
+   "id": "V1",
+   "review": "R1",
+   "day": "2026-12-01",
+   "at": "2026-12-01T13:07:00Z",
+   "approx": true,
+   "kind": "first",
+   "verdict": "notenough",
+   "areas": [],
+   "feedback": "The objective needs to be bigger. Since the vault is the objective it seems too small",
+   "source": "page",
+   "recordedAt": "2026-12-01T13:10:00Z",
+   "note": "The owner then asked for this saved choice to be cleared from the page, so that the day's first verdict could be given once on the improved page. The words stay here as the record."
+  },
+  {
+   "id": "V2",
+   "review": "R1",
+   "day": "2026-12-01",
+   "at": "2026-12-01T13:21:12Z",
+   "kind": "first",
+   "verdict": "notenough",
+   "areas": [],
+   "feedback": "The vault is too small, hierarchically meaning that it is the objective, it should be bigger. Also it can look better like a 20/20 in your evaluation",
+   "source": "page",
+   "recordedAt": "2026-12-01T13:30:00Z",
+   "note": "The first verdict on the page that keeps one verdict and its edits per review (then per day)."
+  },
+  {
+   "id": "V3",
+   "review": "R2",
+   "day": "2026-12-01",
+   "at": "2026-12-01T16:09:55Z",
+   "kind": "first",
+   "verdict": "notenough",
+   "areas": [
+    "size",
+    "shape",
+    "colour",
+    "detail",
+    "ground",
+    "screen"
+   ],
+   "feedback": "I think it was improved, now the screen is not with too much information, but we can do way way better. Still not even close to a 12/20 for me",
+   "source": "page",
+   "recordedAt": "2026-12-01T16:11:38Z"
+  },
+  {
+   "id": "V4",
+   "review": "R3",
+   "day": "2026-12-02",
+   "at": "2026-12-02T01:18:05Z",
+   "kind": "first",
+   "verdict": "notenough",
+   "areas": [],
+   "scene": 5,
+   "piece": 14,
+   "feedback": "It is way better but:\n- General: some shadows are too dark\n- there are places where there are random shadows that should not exist like close to the bushes\n- the shadows in big buildings are okay but in bushes are weird",
+   "source": "page",
+   "recordedAt": "2026-12-02T01:19:23Z"
+  },
+  {
+   "id": "V5",
+   "review": "R4",
+   "day": "2026-12-02",
+   "at": "2026-12-02T09:27:36Z",
+   "kind": "first",
+   "verdict": "notenough",
+   "areas": [
+    "shape",
+    "colour",
+    "motion",
+    "screen"
+   ],
+   "scene": 4,
+   "piece": 12,
+   "feedback": "",
+   "source": "page",
+   "recordedAt": "2026-12-02T09:28:46Z",
+   "note": "No words; the owner chose the areas shape, colour and materials, animation and effects, screen and UI. The overseer read them as asks for the marks themselves (A6) and said so in its reply."
+  },
+  {
+   "id": "V6",
+   "review": "R5",
+   "day": "2026-12-08",
+   "at": "2026-12-08T10:20:48Z",
+   "kind": "first",
+   "verdict": "notenough",
+   "areas": [
+    "light",
+    "motion",
+    "screen"
+   ],
+   "scene": 4,
+   "piece": 15,
+   "feedback": "",
+   "source": "page",
+   "recordedAt": "2026-12-08T10:30:00Z",
+   "note": "No words; the owner chose the areas light and shadow, animation and effects, screen and UI. The overseer read them as asks for the marks' effects (A7), and light and shadow as the scene's light, already the light task's (A4, A5)."
+  },
+  {
+   "id": "V7",
+   "review": "R6",
+   "day": "2026-12-08",
+   "at": "2026-12-08T10:22:30Z",
+   "kind": "first",
+   "verdict": "notenough",
+   "areas": [],
+   "scene": 5,
+   "piece": 13,
+   "feedback": "",
+   "source": "page",
+   "recordedAt": "2026-12-08T10:40:00Z",
+   "note": "No words and no areas. The whole screen rose from 4 to 5, the first rise since R2. The overseer read the verdict as the weak points it named on R6 (A8)."
+  }
+ ],
+ "asks": [
+  {
+   "id": "A1",
+   "day": "2026-12-01",
+   "title": "The vault is the largest building",
+   "from": [
+    "V1",
+    "V2"
+   ],
+   "means": "The vault is the objective, so it must read as the most important building. It becomes the largest building by mass and footprint: about 1.6 times its present height and width, covering at the play camera at least 1.5 times the screen area of every building in the heist pictures, and as wide as the heist test allows against the storehouse at home; slim spires and the kit's kinds may stand taller (D28, D29). Its base stays on its own tile, the crew's lanes stay open, and heads and markers beside it stay at least 80% visible.",
+   "decision": "D20",
+   "request": "OV-R3",
+   "task": "3D1-WM1-buildings",
+   "status": "building",
+   "steps": [
     {
-      "id": "V1",
-      "review": "R1",
-      "day": "2026-12-01",
-      "at": "2026-12-01T13:07:00Z",
-      "approx": true,
-      "kind": "first",
-      "verdict": "notenough",
-      "areas": [],
-      "feedback": "The objective needs to be bigger. Since the vault is the objective it seems too small",
-      "source": "page",
-      "recordedAt": "2026-12-01T13:10:00Z",
-      "note": "The owner then asked for this saved choice to be cleared from the page, so that the day's first verdict could be given once on the improved page. The words stay here as the record."
+     "status": "recorded",
+     "at": "2026-12-01T13:10:00Z",
+     "note": "Written under the day's entry in owner-audit.md, word for word."
     },
     {
-      "id": "V2",
-      "review": "R1",
-      "day": "2026-12-01",
-      "at": "2026-12-01T13:21:12Z",
-      "kind": "first",
-      "verdict": "notenough",
-      "areas": [],
-      "feedback": "The vault is too small, hierarchically meaning that it is the objective, it should be bigger. Also it can look better like a 20/20 in your evaluation",
-      "source": "page",
-      "recordedAt": "2026-12-01T13:30:00Z",
-      "note": "The first verdict on the page that keeps one verdict and its edits per review (then per day)."
+     "status": "planned",
+     "at": "2026-12-01T13:12:00Z",
+     "note": "Plan section 12, decision D20. The card of 3D1-WM1-buildings in phase1-tasks.md now carries the size."
     },
     {
-      "id": "V3",
-      "review": "R2",
-      "day": "2026-12-01",
-      "at": "2026-12-01T16:09:55Z",
-      "kind": "first",
-      "verdict": "notenough",
-      "areas": [
-        "size",
-        "shape",
-        "colour",
-        "detail",
-        "ground",
-        "screen"
-      ],
-      "feedback": "I think it was improved, now the screen is not with too much information, but we can do way way better. Still not even close to a 12/20 for me",
-      "source": "page",
-      "recordedAt": "2026-12-01T16:11:38Z"
+     "status": "lead",
+     "at": "2026-12-01T13:15:00Z",
+     "note": "Request OV-R3 to the lead."
     },
     {
-      "id": "V4",
-      "review": "R3",
-      "day": "2026-12-02",
-      "at": "2026-12-02T01:18:05Z",
-      "kind": "first",
-      "verdict": "notenough",
-      "areas": [],
-      "scene": 5,
-      "piece": 14,
-      "feedback": "It is way better but:\n- General: some shadows are too dark\n- there are places where there are random shadows that should not exist like close to the bushes\n- the shadows in big buildings are okay but in bushes are weird",
-      "source": "page",
-      "recordedAt": "2026-12-02T01:19:23Z"
+     "status": "task",
+     "at": "2026-12-01T13:22:22Z",
+     "note": "The lead added it to the done-when of 3D1-WM1-buildings (its commit ba69a53b). The task has not started yet."
     },
     {
-      "id": "V5",
-      "review": "R4",
-      "day": "2026-12-02",
-      "at": "2026-12-02T09:27:36Z",
-      "kind": "first",
-      "verdict": "notenough",
-      "areas": [
-        "shape",
-        "colour",
-        "motion",
-        "screen"
-      ],
-      "scene": 4,
-      "piece": 12,
-      "feedback": "",
-      "source": "page",
-      "recordedAt": "2026-12-02T09:28:46Z",
-      "note": "No words; the owner chose the areas shape, colour and materials, animation and effects, screen and UI. The overseer read them as asks for the marks themselves (A6) and said so in its reply."
+     "status": "building",
+     "at": "2026-12-02T01:13:14Z",
+     "note": "3D1-WM1-buildings started at 00:23Z (lead cycle 248, D25): WM1 builds the slice's buildings and the bigger vault; it merges after the shadow and light tasks."
     }
-  ],
-  "asks": [
+   ]
+  },
+  {
+   "id": "A2",
+   "day": "2026-12-01",
+   "title": "The vault scores 20 of 20",
+   "from": [
+    "V2"
+   ],
+   "means": "The vault is not done at 'near the bar'. Each of the scoring sheet's lines that judge one building (lines 1 to 7) must score 2, at the play camera and at the close zoom, scored blind by the verifier. A vault under that goes back to its builder.",
+   "decision": "D20",
+   "request": "OV-R4",
+   "task": "3D1-WM1-buildings",
+   "status": "building",
+   "steps": [
     {
-      "id": "A1",
-      "day": "2026-12-01",
-      "title": "The vault is the largest building",
-      "from": [
-        "V1",
-        "V2"
-      ],
-      "means": "The vault is the objective, so it must read as the most important building. It becomes the largest building by mass and footprint: about 1.6 times its present height and width, covering at the play camera at least 1.5 times the screen area of every building in the heist pictures, and as wide as the heist test allows against the storehouse at home; slim spires and the kit's kinds may stand taller (D28, D29). Its base stays on its own tile, the crew's lanes stay open, and heads and markers beside it stay at least 80% visible.",
-      "decision": "D20",
-      "request": "OV-R3",
-      "task": "3D1-WM1-buildings",
-      "status": "building",
-      "steps": [
-        {
-          "status": "recorded",
-          "at": "2026-12-01T13:10:00Z",
-          "note": "Written under the day's entry in owner-audit.md, word for word."
-        },
-        {
-          "status": "planned",
-          "at": "2026-12-01T13:12:00Z",
-          "note": "Plan section 12, decision D20. The card of 3D1-WM1-buildings in phase1-tasks.md now carries the size."
-        },
-        {
-          "status": "lead",
-          "at": "2026-12-01T13:15:00Z",
-          "note": "Request OV-R3 to the lead."
-        },
-        {
-          "status": "task",
-          "at": "2026-12-01T13:22:22Z",
-          "note": "The lead added it to the done-when of 3D1-WM1-buildings (its commit ba69a53b). The task has not started yet."
-        },
-        {
-          "status": "building",
-          "at": "2026-12-02T01:13:14Z",
-          "note": "3D1-WM1-buildings started at 00:23Z (lead cycle 248, D25): WM1 builds the slice's buildings and the bigger vault; it merges after the shadow and light tasks."
-        }
-      ]
+     "status": "recorded",
+     "at": "2026-12-01T13:30:00Z",
+     "note": "Written under the day's entry in owner-audit.md, word for word."
     },
     {
-      "id": "A2",
-      "day": "2026-12-01",
-      "title": "The vault scores 20 of 20",
-      "from": [
-        "V2"
-      ],
-      "means": "The vault is not done at 'near the bar'. Each of the scoring sheet's lines that judge one building (lines 1 to 7) must score 2, at the play camera and at the close zoom, scored blind by the verifier. A vault under that goes back to its builder.",
-      "decision": "D20",
-      "request": "OV-R4",
-      "task": "3D1-WM1-buildings",
-      "status": "building",
-      "steps": [
-        {
-          "status": "recorded",
-          "at": "2026-12-01T13:30:00Z",
-          "note": "Written under the day's entry in owner-audit.md, word for word."
-        },
-        {
-          "status": "planned",
-          "at": "2026-12-01T13:30:00Z",
-          "note": "Plan section 12, decision D20, raised. The card of 3D1-WM1-buildings now says 20 of 20."
-        },
-        {
-          "status": "lead",
-          "at": "2026-12-01T13:30:00Z",
-          "note": "Request OV-R4 to the lead. Not yet in the task's done-when."
-        },
-        {
-          "status": "task",
-          "at": "2026-12-01T18:04:57Z",
-          "note": "The lead put it in the done-when of 3D1-WM1-buildings (cycle 235, its commit c415d832). The task has not started yet: it waits for the shadow and light tasks."
-        },
-        {
-          "status": "building",
-          "at": "2026-12-02T01:13:14Z",
-          "note": "3D1-WM1-buildings started at 00:23Z (lead cycle 248, D25), with 20 of 20 in its done-when."
-        }
-      ]
+     "status": "planned",
+     "at": "2026-12-01T13:30:00Z",
+     "note": "Plan section 12, decision D20, raised. The card of 3D1-WM1-buildings now says 20 of 20."
     },
     {
-      "id": "A3",
-      "day": "2026-12-01",
-      "title": "The whole screen reaches 16 of 20 before the slice ends",
-      "from": [
-        "V3"
-      ],
-      "means": "The owner judges the whole heist screen, not one piece, and it is far from 12 of 20 (the overseer scores it 4 of 20 now; day 0 was 3). Every review now shows the whole scene's score on all ten lines beside the task's own. The slice ends only when the whole heist picture at the play camera scores at least 16 of 20 with no line at 0, scored blind by the verifier; the layers of the lines that fall short go back to their tasks. The owner's areas (size, shape, colour and materials, detail, ground) are lines 1, 2, 4, 5, 7 and 8, carried by tasks 2 to 6.",
-      "decision": "D21",
-      "request": "OV-R5",
-      "task": "3D1-M1-slice",
-      "status": "task",
-      "steps": [
-        {
-          "status": "recorded",
-          "at": "2026-12-01T16:11:38Z",
-          "note": "Written under review R2 in owner-audit.md, word for word."
-        },
-        {
-          "status": "planned",
-          "at": "2026-12-01T16:11:38Z",
-          "note": "Plan section 12, decision D21; the slice's exit in plan section 8; the card of 3D1-M1-slice in phase1-tasks.md."
-        },
-        {
-          "status": "lead",
-          "at": "2026-12-01T16:11:38Z",
-          "note": "Request OV-R5 to the lead."
-        },
-        {
-          "status": "task",
-          "at": "2026-12-01T18:04:57Z",
-          "note": "The lead put it in the done-when of 3D1-M1-slice, and told the shadow, ground and light builders and the next buildings and props builders (cycle 235, its commit c415d832)."
-        }
-      ]
+     "status": "lead",
+     "at": "2026-12-01T13:30:00Z",
+     "note": "Request OV-R4 to the lead. Not yet in the task's done-when."
     },
     {
-      "id": "A4",
-      "day": "2026-12-02",
-      "title": "Shadows are lighter, never too dark",
-      "from": [
-        "V4"
-      ],
-      "means": "Thrown shadows and patches keep the ground's colour readable under them: in gray, a thrown shadow stays at least 60% as bright as the lit ground beside it, takes the hour's tint, and is never near-black. Faces turned from the sun get bounced light, so no side of a building goes black.",
-      "decision": "D26",
-      "request": "OV-R9",
-      "task": "3D1-LL1-light",
-      "status": "building",
-      "steps": [
-        {
-          "status": "recorded",
-          "at": "2026-12-02T01:19:23Z",
-          "note": "Written under review R3 in owner-audit.md, word for word, with the owner's scores (5 and 14)."
-        },
-        {
-          "status": "planned",
-          "at": "2026-12-02T01:19:23Z",
-          "note": "Plan section 12, decision D26; the card of 3D1-LL1-light in phase1-tasks.md."
-        },
-        {
-          "status": "lead",
-          "at": "2026-12-02T01:19:23Z",
-          "note": "Request OV-R9 to the lead, for LL1, already on the light task."
-        },
-        {
-          "status": "task",
-          "at": "2026-12-02T04:05:23Z",
-          "note": "The lead put it in the done-when of 3D1-LL1-light and told LL1 (cycle 250, OV-R9)."
-        },
-        {
-          "status": "building",
-          "at": "2026-12-02T04:05:23Z",
-          "note": "LL1 is building the light task with it."
-        }
-      ]
+     "status": "task",
+     "at": "2026-12-01T18:04:57Z",
+     "note": "The lead put it in the done-when of 3D1-WM1-buildings (cycle 235, its commit c415d832). The task has not started yet: it waits for the shadow and light tasks."
     },
     {
-      "id": "A5",
-      "day": "2026-12-02",
-      "title": "No stray shadows; bushes' shadows look right",
-      "from": [
-        "V4"
-      ],
-      "means": "A shadow appears only where something stands that the eye reads at play size: grass clumps, flowers and petals cast no patch and no shadow. Bushes and hedges throw one soft shadow shaped like the bush, with no ragged or scattered pieces beside them. Big buildings keep the shadows they have now.",
-      "decision": "D26",
-      "request": "OV-R9",
-      "task": "3D1-LL1-light",
-      "status": "building",
-      "steps": [
-        {
-          "status": "recorded",
-          "at": "2026-12-02T01:19:23Z",
-          "note": "Written under review R3 in owner-audit.md, word for word, with the owner's scores (5 and 14)."
-        },
-        {
-          "status": "planned",
-          "at": "2026-12-02T01:19:23Z",
-          "note": "Plan section 12, decision D26; the card of 3D1-LL1-light in phase1-tasks.md."
-        },
-        {
-          "status": "lead",
-          "at": "2026-12-02T01:19:23Z",
-          "note": "Request OV-R9 to the lead, for LL1, already on the light task."
-        },
-        {
-          "status": "task",
-          "at": "2026-12-02T04:05:23Z",
-          "note": "The lead put it in the done-when of 3D1-LL1-light and told LL1 (cycle 250, OV-R9)."
-        },
-        {
-          "status": "building",
-          "at": "2026-12-02T04:05:23Z",
-          "note": "LL1 is building the light task with it."
-        }
-      ]
-    },
-    {
-      "id": "A6",
-      "day": "2026-12-02",
-      "title": "Stealth marks with a finished shape, colour and motion",
-      "from": [
-        "V5"
-      ],
-      "means": "Read from the areas the owner chose (no words): every mark on the ground has soft edges that follow the ground (shape); the marks use the game's painted palette, not a flat red wash (colour); zones ease in and out when a guard is chosen, the meter fills smoothly and a state change swells in real time, not as a time-lapse (motion); and the marks stay legible at the play camera, not only close up (screen).",
-      "decision": "D30",
-      "request": "OV-R13",
-      "task": "3D3-SM1-orders",
-      "status": "lead",
-      "steps": [
-        {
-          "status": "recorded",
-          "at": "2026-12-02T09:28:46Z",
-          "note": "Written under review R4 in owner-audit.md, with the owner's scores (4 and 12) and areas; no words."
-        },
-        {
-          "status": "planned",
-          "at": "2026-12-02T09:28:46Z",
-          "note": "Plan section 12, decision D30; the card of 3D3-SM1-orders in phase3-tasks.md."
-        },
-        {
-          "status": "lead",
-          "at": "2026-12-02T09:28:46Z",
-          "note": "Request OV-R13 to the lead, for SM1."
-        }
-      ]
+     "status": "building",
+     "at": "2026-12-02T01:13:14Z",
+     "note": "3D1-WM1-buildings started at 00:23Z (lead cycle 248, D25), with 20 of 20 in its done-when."
     }
-  ]
+   ]
+  },
+  {
+   "id": "A3",
+   "day": "2026-12-01",
+   "title": "The whole screen reaches 16 of 20 before the slice ends",
+   "from": [
+    "V3"
+   ],
+   "means": "The owner judges the whole heist screen, not one piece, and it is far from 12 of 20 (the overseer scores it 4 of 20 now; day 0 was 3). Every review now shows the whole scene's score on all ten lines beside the task's own. The slice ends only when the whole heist picture at the play camera scores at least 16 of 20 with no line at 0, scored blind by the verifier; the layers of the lines that fall short go back to their tasks. The owner's areas (size, shape, colour and materials, detail, ground) are lines 1, 2, 4, 5, 7 and 8, carried by tasks 2 to 6.",
+   "decision": "D21",
+   "request": "OV-R5",
+   "task": "3D1-M1-slice",
+   "status": "task",
+   "steps": [
+    {
+     "status": "recorded",
+     "at": "2026-12-01T16:11:38Z",
+     "note": "Written under review R2 in owner-audit.md, word for word."
+    },
+    {
+     "status": "planned",
+     "at": "2026-12-01T16:11:38Z",
+     "note": "Plan section 12, decision D21; the slice's exit in plan section 8; the card of 3D1-M1-slice in phase1-tasks.md."
+    },
+    {
+     "status": "lead",
+     "at": "2026-12-01T16:11:38Z",
+     "note": "Request OV-R5 to the lead."
+    },
+    {
+     "status": "task",
+     "at": "2026-12-01T18:04:57Z",
+     "note": "The lead put it in the done-when of 3D1-M1-slice, and told the shadow, ground and light builders and the next buildings and props builders (cycle 235, its commit c415d832)."
+    }
+   ]
+  },
+  {
+   "id": "A4",
+   "day": "2026-12-02",
+   "title": "Shadows are lighter, never too dark",
+   "from": [
+    "V4"
+   ],
+   "means": "Thrown shadows and patches keep the ground's colour readable under them: in gray, a thrown shadow stays at least 60% as bright as the lit ground beside it, takes the hour's tint, and is never near-black. Faces turned from the sun get bounced light, so no side of a building goes black.",
+   "decision": "D26",
+   "request": "OV-R9",
+   "task": "3D1-LL1-light",
+   "status": "building",
+   "steps": [
+    {
+     "status": "recorded",
+     "at": "2026-12-02T01:19:23Z",
+     "note": "Written under review R3 in owner-audit.md, word for word, with the owner's scores (5 and 14)."
+    },
+    {
+     "status": "planned",
+     "at": "2026-12-02T01:19:23Z",
+     "note": "Plan section 12, decision D26; the card of 3D1-LL1-light in phase1-tasks.md."
+    },
+    {
+     "status": "lead",
+     "at": "2026-12-02T01:19:23Z",
+     "note": "Request OV-R9 to the lead, for LL1, already on the light task."
+    },
+    {
+     "status": "task",
+     "at": "2026-12-02T04:05:23Z",
+     "note": "The lead put it in the done-when of 3D1-LL1-light and told LL1 (cycle 250, OV-R9)."
+    },
+    {
+     "status": "building",
+     "at": "2026-12-02T04:05:23Z",
+     "note": "LL1 is building the light task with it."
+    }
+   ]
+  },
+  {
+   "id": "A5",
+   "day": "2026-12-02",
+   "title": "No stray shadows; bushes' shadows look right",
+   "from": [
+    "V4"
+   ],
+   "means": "A shadow appears only where something stands that the eye reads at play size: grass clumps, flowers and petals cast no patch and no shadow. Bushes and hedges throw one soft shadow shaped like the bush, with no ragged or scattered pieces beside them. Big buildings keep the shadows they have now.",
+   "decision": "D26",
+   "request": "OV-R9",
+   "task": "3D1-LL1-light",
+   "status": "building",
+   "steps": [
+    {
+     "status": "recorded",
+     "at": "2026-12-02T01:19:23Z",
+     "note": "Written under review R3 in owner-audit.md, word for word, with the owner's scores (5 and 14)."
+    },
+    {
+     "status": "planned",
+     "at": "2026-12-02T01:19:23Z",
+     "note": "Plan section 12, decision D26; the card of 3D1-LL1-light in phase1-tasks.md."
+    },
+    {
+     "status": "lead",
+     "at": "2026-12-02T01:19:23Z",
+     "note": "Request OV-R9 to the lead, for LL1, already on the light task."
+    },
+    {
+     "status": "task",
+     "at": "2026-12-02T04:05:23Z",
+     "note": "The lead put it in the done-when of 3D1-LL1-light and told LL1 (cycle 250, OV-R9)."
+    },
+    {
+     "status": "building",
+     "at": "2026-12-02T04:05:23Z",
+     "note": "LL1 is building the light task with it."
+    }
+   ]
+  },
+  {
+   "id": "A6",
+   "day": "2026-12-02",
+   "title": "Stealth marks with a finished shape, colour and motion",
+   "from": [
+    "V5"
+   ],
+   "means": "Read from the areas the owner chose (no words): every mark on the ground has soft edges that follow the ground (shape); the marks use the game's painted palette, not a flat red wash (colour); zones ease in and out when a guard is chosen, the meter fills smoothly and a state change swells in real time, not as a time-lapse (motion); and the marks stay legible at the play camera, not only close up (screen).",
+   "decision": "D30",
+   "request": "OV-R13",
+   "task": "3D3-SM1-orders",
+   "status": "shown",
+   "steps": [
+    {
+     "status": "recorded",
+     "at": "2026-12-02T09:28:46Z",
+     "note": "Written under review R4 in owner-audit.md, with the owner's scores (4 and 12) and areas; no words."
+    },
+    {
+     "status": "planned",
+     "at": "2026-12-02T09:28:46Z",
+     "note": "Plan section 12, decision D30; the card of 3D3-SM1-orders in phase3-tasks.md."
+    },
+    {
+     "status": "lead",
+     "at": "2026-12-02T09:28:46Z",
+     "note": "Request OV-R13 to the lead, for SM1."
+    },
+    {
+     "status": "shown",
+     "at": "2026-12-08T10:30:00Z",
+     "note": "Shown in review R5 (3D3-SM1-orders and 3D3-SM1-finish merged); the owner's verdict V6: better, but not enough; the marks alone 15 of 20."
+    }
+   ]
+  },
+  {
+   "id": "A7",
+   "day": "2026-12-08",
+   "title": "The stealth marks' effects read at play size, without a loud frame",
+   "from": [
+    "V6"
+   ],
+   "means": "Read from the areas the owner chose (no words): the red frame around the whole screen at an alarm step is replaced by a softer glow kept to the alarm panel and the cause's spot (light and screen); the capture's burst and callout and the alarm step's ping read at the play camera, not only close up, and move smoothly in real time (motion and effects); a 'found' step sits where the guard found the body (screen). Light and shadow in the scene behind the marks is the light task's work (A4, A5).",
+   "decision": "D36",
+   "request": "OV-R19",
+   "task": "3D3-SM1-polish",
+   "status": "lead",
+   "steps": [
+    {
+     "status": "recorded",
+     "at": "2026-12-08T10:30:00Z",
+     "note": "Written under review R5 in owner-audit.md, with the owner's scores (4 and 15) and areas; no words."
+    },
+    {
+     "status": "planned",
+     "at": "2026-12-08T10:30:00Z",
+     "note": "Plan section 12, decision D36; the card of 3D3-SM1-polish in phase3-tasks.md."
+    },
+    {
+     "status": "lead",
+     "at": "2026-12-08T10:30:00Z",
+     "note": "Request OV-R19 to the lead, for SM1 when a seat frees."
+    }
+   ]
+  },
+  {
+   "id": "A8",
+   "day": "2026-12-08",
+   "title": "The props' finish, closer up",
+   "from": [
+    "V7"
+   ],
+   "means": "Read from a verdict with no words and no areas, as the weak points the overseer named on R6: the boulder's paint must read as stone, not a turtle shell; the blossom-tree canopies painted, not smeared; no dark inked shard at the foot of a tree; and the props must gain close up, not only at the play camera (the props alone 13 of 20 on the owner's score).",
+   "decision": "D37",
+   "request": "OV-R20",
+   "task": "3D1-KT1-polish",
+   "status": "lead",
+   "steps": [
+    {
+     "status": "recorded",
+     "at": "2026-12-08T10:40:00Z",
+     "note": "Written under review R6 in owner-audit.md, with the owner's scores (5 and 13); no words, no areas."
+    },
+    {
+     "status": "planned",
+     "at": "2026-12-08T10:40:00Z",
+     "note": "Plan section 12, decision D37; the card of 3D1-KT1-polish in phase1-tasks.md."
+    },
+    {
+     "status": "lead",
+     "at": "2026-12-08T10:40:00Z",
+     "note": "Request OV-R20 to the lead, for KT1 when a seat frees."
+    }
+   ]
+  }
+ ]
 }
