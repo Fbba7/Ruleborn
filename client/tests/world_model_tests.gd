@@ -29,6 +29,7 @@ func _init(t: SceneTree, c: Callable) -> void:
 func run() -> void:
 	KitTests.new(check).run()
 	KitPropsTests.new(check).run()
+	GroundTests.new(check).run()
 	await _heist()
 	await _home()
 	_open_and_levels()

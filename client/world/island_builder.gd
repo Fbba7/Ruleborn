@@ -29,6 +29,10 @@ const SPOKES := 100
 ## Metres from the grid's edge over which the meadow turns from the grid
 ## ground's colour and brush to its own painted texture.
 const GRID_BLEND := 2.5
+## One terrace's step, in metres.
+const TERRACE := 0.16
+## The low shore shelf's width round the rim, in metres.
+const SHORE := 0.7
 
 var size := Vector2i(12, 12)
 var island_seed := 1
@@ -122,8 +126,15 @@ func off_grid(x: float, z: float) -> float:
 func height(x: float, z: float) -> float:
 	var r := Vector2(x, z).length()
 	var e := edge(atan2(z, x))
-	var bank := smoothstep(0.5, 2.2, off_grid(x, z)) * (1.0 - smoothstep(e - 0.75, e - 0.1, r))
-	return TOP - 0.02 + bank * (0.12 + 0.45 * n2(x * 0.66, z * 0.66))
+	var off := off_grid(x, z)
+	# Two terraces up from the grid's level, their risers wandering...
+	var b1 := 1.4 + 1.5 * (n2(x * 0.3 + 4.0, z * 0.3) - 0.5)
+	var b2 := 2.3 + 0.9 * (n2(x * 0.4, z * 0.4 - 6.0) - 0.5)
+	var up := smoothstep(b1 - 0.14, b1 + 0.14, off) + smoothstep(b2 - 0.16, b2 + 0.16, off)
+	# ...each shelf with a faint swell, then a bank down to the low shore
+	# shelf round the rim.
+	var down := smoothstep(e - SHORE - 0.4, e - SHORE, r)
+	return TOP - 0.02 + (up * TERRACE + minf(up, 1.0) * 0.02 * n2(x * 0.9, z * 0.9)) * (1.0 - down)
 
 
 ## A colour darkened by multiplying, as three.js's `multiplyScalar`, still
@@ -178,8 +189,15 @@ func meadow() -> ArrayMesh:
 	var off: Array[PackedFloat32Array] = []
 	var rings := RINGS if not light else 8
 	var spokes := _spokes()
+	var half := Vector2(size) / 2.0
+	var rock: Color = palette.get("rock", dk)
+	var soil: Color = palette.get("soil", dk)
 	for i in rings + 1:
-		var f := 1.0 - pow(1.0 - float(i) / rings, 1.7)
+		# The centre, one ring just inside the grid's edge (the grid's own
+		# ground hides the rest), then the rings spread over the band past
+		# the grid, closer toward the rim, so the terraces have form.
+		var t := clampf(float(i - 1) / (rings - 1), 0.0, 1.0)
+		var f := 1.0 - pow(1.0 - t, 1.35)
 		var row := PackedVector3Array()
 		var nrow := PackedVector3Array()
 		var crow := PackedColorArray()
@@ -187,7 +205,9 @@ func meadow() -> ArrayMesh:
 		for j in spokes:
 			var a := TAU * j / spokes
 			var e := edge(a)
-			var r := f * e
+			var g := minf(half.x / maxf(absf(cos(a)), 0.001), half.y / maxf(absf(sin(a)), 0.001))
+			g = minf(g - 0.3, e - 1.0)
+			var r := 0.0 if i == 0 else g + f * (e - g)
 			var x := cos(a) * r
 			var z := sin(a) * r
 			var h := height(x, z)
@@ -207,11 +227,21 @@ func meadow() -> ArrayMesh:
 			if kind == "tidehold":
 				# A beach of sand round the rim (:889).
 				c = c.lerp(Color("#E8D9B0"), smoothstep(e - 1.9, e - 1.2, r) * 0.85)
+			# The shore shelf round the rim, worn pale with pebbles; the
+			# terraces' risers show their earth.
+			var shore := smoothstep(e - SHORE - 0.45, e - SHORE - 0.05, r)
+			c = c.lerp(hsl(rock, 0.0, -0.08, 0.16).lerp(gc, 0.35), shore * (0.4 + 0.2 * nn))
+			var steep := 1.0 - smoothstep(0.82, 0.97, nrow[j].y)
+			c = c.lerp(soil.lerp(dk, 0.3), steep * 0.2)
 			c = c.lerp(dk, smoothstep(e - 0.7, e, r) * 0.45)
 			# Next to the grid, the grid ground's own colour (KitGround paints
 			# the grass `grass`), so the meadow runs on under the tiles.
 			var beside := off_grid(x, z)
-			c = c.lerp(grass, 1.0 - smoothstep(0.0, GRID_BLEND, beside))
+			c = c.lerp(KitGround.grid_grass(grass), 1.0 - smoothstep(0.0, GRID_BLEND, beside))
+			# KitGround darkens the grid's outer tiles toward its edge; the
+			# same shade runs on past the edge and lifts again, so the grid
+			# has no frame.
+			c = c.darkened(0.1 * (1.0 - smoothstep(0.0, 2.0, beside)))
 			crow.append(c)
 			orow.append(beside)
 		pts.append(row)
@@ -475,23 +505,8 @@ func scatter() -> Array:
 		var hang: Color = _dim(grass, 0.85) if kind != "emberreach" else palette["dirt"]
 		cone_cols.append(hang.lerp(grass, _rng.randf() * 0.3))
 	out.append([_hang_mesh(), cones, cone_cols, 0.0, 0.0])
-	# Rocks on the rim, in small clusters.
-	var rocks: Array[Transform3D] = []
-	var rock_cols: Array[Color] = []
-	rock = rock.lerp(palette["dirt"], 0.3)
-	var mixed := rock.lerp(palette["dirt"], 0.5)
-	for i in _few(14, 0.5):
-		var q := _rng.randf() * TAU
-		var e := edge(q) - 0.1
-		var n := 2 + _rng.randi() % 3
-		for kk in n:
-			var sz := 0.18 + _rng.randf() * 0.26
-			var p := Vector3(cos(q) * e + (_rng.randf() - 0.5) * 0.5, -0.06 + _rng.randf() * 0.16,
-				sin(q) * e + (_rng.randf() - 0.5) * 0.5)
-			rocks.append(Transform3D(Basis(Vector3(_rng.randf(), 1, _rng.randf()).normalized(), _rng.randf() * TAU)
-				.scaled(Vector3(1.0, 0.75, 1.0) * sz), p))
-			rock_cols.append(rock if kk % 2 == 1 else mixed)
-	out.append([ico_mesh(), rocks, rock_cols, 0.0, 0.0])
+	var rim := rim_rocks()
+	out.append([ico_mesh(), rim[0], rim[1], 0.0, 0.0])
 	out.append_array(LookFlora.parts(self))
 	out.append_array(signature())
 	if kind != "emberreach" and kind != "lanternvale":
@@ -517,6 +532,11 @@ func scatter() -> Array:
 				Vector3(cos(a) * d, 1.6 + _rng.randf() * 2.4, sin(a) * d)))
 		out.append([_bird_mesh(), birds, _pick(birds.size(), [Color.WHITE]), 0.0, 0.0, "bird"])
 	return out
+
+
+## Rocks on the rim, each cluster led by a boulder: [transforms, colours].
+func rim_rocks() -> Array:
+	return LookShore.rim_rocks(self, _rng, _few(14, 0.5))
 
 
 ## A bird: a V of two wings, 0.36 m across, flying along -Z.
@@ -825,10 +845,9 @@ func fall_angles() -> PackedFloat32Array:
 	return PackedFloat32Array([0.2 + _rng.randf() * 0.2, PI / 2.0 - 0.1 - _rng.randf() * 0.2])
 
 
-## The waterfalls (`islandFX`, :1004): a pool on the meadow, a ribbon over
-## the lip and down past the rock, widening as it falls. Returns [ribbons,
-## pools, feet, stones]: the feet are where the mist gathers, the stones
-## ring the pools.
+## The waterfalls (`islandFX`, :1004): a pool on the meadow, a ribbon over the lip and down past
+## the rock, widening as it falls. Returns [ribbons, pools, feet, stones]: the feet are where the
+## mist gathers, the stones ring the pools but leave the outflow open.
 func waterfalls() -> Array:
 	var ribbons := LookMesh.new()
 	var pools := LookMesh.new()
@@ -841,17 +860,20 @@ func waterfalls() -> Array:
 		var sa := sin(a)
 		var pool_r := e - 1.2
 		var pool_c := Vector3(ca * pool_r, height(ca * pool_r, sa * pool_r) + 0.03, sa * pool_r)
-		for i in 20:
-			var a0 := TAU * i / 20.0
-			var a1 := TAU * (i + 1) / 20.0
+		for i in 16:
+			var a0 := TAU * i / 16.0
+			var a1 := TAU * (i + 1) / 16.0
 			# UV.x is how far from the shore, as the water shader reads it.
 			pools.tri(pool_c, pool_c + Vector3(cos(a0), 0, sin(a0)) * 0.8, pool_c + Vector3(cos(a1), 0, sin(a1)) * 0.8,
 				Color.WHITE, Vector3.UP, Vector2(1, 0), Vector2.ZERO, Vector2.ZERO)
+		LookShore.churn(self, pools, pool_c, Vector3(ca, 0, sa), Vector3(-sa, 0, ca))
 		for st in 9:
 			var sa2 := TAU * (st + _rng.randf() * 0.4) / 9.0
 			var sp := pool_c + Vector3(cos(sa2), -0.02, sin(sa2)) * (0.8 + _rng.randf() * 0.1)
 			var sz := 0.09 + _rng.randf() * 0.07
-			stones.append(Transform3D(Basis(Vector3.UP, _rng.randf() * TAU).scaled(Vector3(1.0, 0.6, 1.0) * sz), sp))
+			var turn := _rng.randf() * TAU  # drawn in the outflow's gap too, so later seeds hold
+			if absf(angle_difference(sa2, a)) >= 0.4:  # no stone dams the water leaving the pool
+				stones.append(Transform3D(Basis(Vector3.UP, turn).scaled(Vector3(1.0, 0.6, 1.0) * sz), sp))
 		var lip_y := height(ca * (e - 0.3), sa * (e - 0.3)) + 0.03
 		var prof: Array[Vector2] = [Vector2(e - 1.2, pool_c.y), Vector2(e - 0.2, lip_y),
 			Vector2(e + 0.15, -0.25), Vector2(e + 0.35, -1.4), Vector2(e + 0.5, -3.2), Vector2(e + 0.5, -5.4 * s),
