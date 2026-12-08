@@ -255,12 +255,12 @@ func paint(u: float, v: float, lvl: int, on_wet: bool) -> Array:
 	var c := meadow(w.x, w.z)
 	# A patchwork of zones: broad sunlit and deep patches of grass, several
 	# tiles across, so the field reads as meadow and lawn, never one sheet.
-	var pw := noise(u + 5.0, v + 3.0, 0.13) * 0.7 + noise(u - 11.0, v + 7.0, 0.34) * 0.3
+	var pw := noise(u + 21.0, v + 2.0, 0.13) * 0.7 + noise(u + 5.0, v + 6.0, 0.34) * 0.3
 	var patch := clampf((pw - 0.5) * 3.2, -1.0, 1.0)
 	if patch > 0.0:
-		c = c.lerp(IslandBuilder.hsl(grass, -0.03, 0.04, 0.17), patch)
+		c = c.lerp(IslandBuilder.hsl(grass, -0.05, 0.02, 0.18), patch)
 	else:
-		c = c.lerp(IslandBuilder.hsl(grass, 0.025, 0.0, -0.16), -patch)
+		c = c.lerp(IslandBuilder.hsl(grass, 0.06, -0.02, -0.02), -patch)
 	# The play area's middle catches the light: the grass darkens gently
 	# over the outer tiles toward the grid's edge, a broad fall with no
 	# line. The island's meadow (IslandBuilder.meadow) carries the same
