@@ -5,6 +5,40 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 288**, 8 December 2026, from about 15:14Z (session
+  `session_01SNkKxoMMFXN2fyvwRPqgkT`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged.** Cycle 287
+  (`session_01SNkKxqq6urpwUqkK6qhGX7`) set a merge lock on candidate
+  f79d343a (3D1-AC1-actors) and died, disconnected while waiting on a
+  command's approval; its lock expired at 15:25Z and this cycle cleared
+  it. Its session could not be interrupted (the interrupt was refused):
+  if someone approves its pending command it may resume, and it must
+  then find this cycle's write-up and stop. The three ready tasks were
+  each reviewed by a verifier on Opus 5.5 at effort high, and all three
+  went back (verdicts.md, 15:50Z to 16:10Z):
+  - 3D1-WM1-buildings at 0daf6869 (candidate 82b94e16; M121): the
+    budget, the mask pass and the vault's size are met, the blind pairs
+    clear or slight, none worse; but the vault scores 17 of 20 at play
+    and close against the card's 20 (the dome overhangs a dark drum with
+    no plinth), and Q12 got worse.
+  - 3D1-AC1-actors at 59eb6add (M122, state resync): heist_play went to
+    main in the blind pair (clear) and heist_world (slight), because the
+    guards lost their saturated sash; Q3 under 5% holds in only 5 of 19
+    figure readings.
+  - 3D1-GR1-ground at 3792b147 (M123): heist_play gains nothing in the
+    blind pair (the drift reads as faint flat stamps), realm_home's Q12
+    is worse than main, and island_builder items remain. GR1-R5 (loosen
+    ground_tests.gd:264) is refused: no test is loosened.
+  The three builders' sessions were idle with nothing unpushed, so each
+  got a fresh session on its send-back at Opus 5.5 effort high (order 7):
+  WM1 `session_01SNkKxom2XxKGrMduwe6caF`, AC1
+  `session_01SNkKxmvWEcie7rN8W5FNBc`, GR1
+  `session_01SNkKxpC2wKV2hMcvncBpqt`. The send-backs were pushed to main
+  (7e72ff03) before the sessions were created. LL1 waits for WM1's merge
+  (D35). The four seats are full; 3D3-SM1-polish and 3D1-KT1-polish
+  (OV-R20) wait for the next free seat. Main's code did not move, so the
+  audit and roadmap pages were not republished.
+
 - **Cycle 286**, 8 December 2026, from about 13:39Z (session
   `session_01SNkKxqpnoX4UUaAXV5tftT`, started by the launcher; Opus 5.5
   at effort medium by order 7). **Nothing merged, nothing started.** No
