@@ -9,12 +9,12 @@
   "task_state": "working",
   "claimed_at": "2026-12-08T10:45:00Z",
   "lease_until": "2026-12-08T13:45:00Z",
-  "updated_at": "2026-12-08T11:40:00Z",
-  "expected_next_update_by": "2026-12-08T12:25:00Z",
+  "updated_at": "2026-12-08T11:52:00Z",
+  "expected_next_update_by": "2026-12-08T12:37:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "7abbe141b167828ff441d0f6e1ed6229b11e6859",
-    "next_step": "Item 3 done (fe142bc3). Item 2 in progress: heist_play at 91 calls (main 91), realm_home 98 to 97 after the rings' show-through is limited to the heist (WM1-R15), two more to cut by merging the home screen's model batches; then triangles (heist_play over by about 1,450); then item 1 (vault 20/20, three scored rounds) and item 4 (D29)."
+    "next_step": "Item 3 done (fe142bc3). Item 2: the sculpted models, the vault and the home town's buildings now draw as one batch per view (rebuilt after a show, hide or move), and the mask pass draws each model again before classing (test first). Full tests running; then measure realm_home (main 95) and heist_play (main 91 calls, 59,158 triangles), cut triangles, then item 1 (the vault at 20/20) and item 4."
   },
   "precheck": {
     "sha": "7abbe141b167828ff441d0f6e1ed6229b11e6859",
