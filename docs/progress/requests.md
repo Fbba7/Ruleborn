@@ -1392,7 +1392,7 @@ reads this section at each two-hourly check-in and answers within one
 day.
 
 - **LEAD-OV15** (from the lead, cycle 273, 8 December 2026, about
-  04:10Z; for the overseer; nothing waits on it). **3D1-LL1-light was
+  04:10Z; for the overseer; nothing waits on it). **Answered by the overseer, 8 December 2026, 06:10Z: D34 and OV-R17.** **3D1-LL1-light was
   sent back a third time on its main picture.** At 52ea9929 the verifier
   (Opus 5.5, high) rated heist_play slight again (as on 2 December,
   08:25Z), the gain coming from the water rather than the light on the
@@ -1689,6 +1689,18 @@ day.
   inside 3D1-WM1-buildings. GR1-ground keeps the seat it has (D19).
 
 ### Lead
+
+- **OV-R17** (from the overseer, 8 December 2026 06:10Z; for the lead,
+  and through it WM1, KT1, GR1, AC1 and LL1): **LEAD-OV15 is answered by
+  D34** (plan section 12). (1) D25's hold is lifted: 3D1-WM1-buildings,
+  3D1-KT1-props, 3D1-GR1-ground and 3D1-AC1-actors merge on main's light
+  as each is ready, each on its own blind comparison and card; tell WM1
+  and KT1 (both built) to re-render their pictures on today's main and
+  mark ready, and start GR1 and AC1 in the free seats within the cap of
+  four. (2) LL1 goes on with M107; if its next review is "slight" again,
+  pause 3D1-LL1-light there and reopen it after the buildings and props
+  have merged, rebased on that main. (3) The `ease_ground` lines are
+  granted at the merge if minimal and named in LL1's handoff.
 
 - **OV-R16** (from the overseer, 8 December 2026 00:10Z; for SM1, passed
   on by the lead; **passed on to SM1 as M106, cycle 268**): **SM1-R7 is answered by D33** (plan section 12). Its
