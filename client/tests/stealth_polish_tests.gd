@@ -17,6 +17,7 @@ func _init(t: SceneTree, c: Callable) -> void:
 func run() -> void:
 	await _capture_at_play_size()
 	await _ping_at_play_size()
+	await _glow_on_panel()
 
 
 ## A heist whose clock runs out at tick 200 with the crew landed: every
@@ -126,5 +127,50 @@ func _ping_at_play_size() -> void:
 			and echo > m * 0.5,
 		"metre %.1f, widest %.1f, stroke %.1f, radii %s, flash %.2f, echo %.1f"
 			% [m, widest, width, radii, float(first.get("flash", 0.0)), echo])
+	view.queue_free()
+	await tree.process_frame
+
+
+## D36: an alarm step glows at the alarm panel. The HUD panel stands over the
+## marks, so the glow is its rim: at a fresh step a bright red band runs from
+## close against the panel's edge to a fifth of a metre out, on all four sides,
+## wide enough to read at the play camera, and still within the 0.3 m the
+## alarm suite's look round 6 allows.
+func _glow_on_panel() -> void:
+	var alarm_tests := StealthAlarmTests.new(tree, check)
+	var replay := alarm_tests._heist()
+	var view := alarm_tests._view(replay)
+	await tree.process_frame
+	await tree.process_frame
+	var a := view.anchors as StealthAnchors
+	var panel := Rect2(200, 40, 140, 70)
+	a.alarm.panel = func() -> Rect2: return panel
+	a.tick(0.0)
+	await alarm_tests._to_step(view, replay)
+	var m := a._metre()
+	var c := panel.get_center()
+	var spots: Array[Vector2] = []
+	for out: float in [m * 0.05, m * 0.21]:
+		spots.append_array([Vector2(panel.position.x - out, c.y), Vector2(panel.end.x + out, c.y),
+			Vector2(c.x, panel.position.y - out), Vector2(c.x, panel.end.y + out)])
+	var lit: Array[bool] = []
+	lit.resize(spots.size())
+	FxPen.begin(a)
+	a._draw_alarm(m, false)
+	var pen := FxPen._pen(a)
+	for t in range(0, pen.indices.size(), 3):
+		var i := pen.indices[t]
+		var j := pen.indices[t + 1]
+		var k := pen.indices[t + 2]
+		var col := pen.colours[i]
+		if col.a < 0.8:
+			continue
+		for n in spots.size():
+			if Geometry2D.point_is_inside_triangle(spots[n], pen.points[i], pen.points[j], pen.points[k]):
+				lit[n] = true
+	pen.indices = PackedInt32Array()
+	FxPen.end(a)
+	check.call("an alarm step glows at the alarm panel: a bright rim from close against its edge to a fifth of "
+			+ "a metre out, on all four sides (D36)", not lit.has(false), "metre %.1f, lit %s" % [m, lit])
 	view.queue_free()
 	await tree.process_frame

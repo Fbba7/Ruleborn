@@ -109,7 +109,7 @@ func glow(anchors: StealthAnchors, calm: bool) -> Dictionary:
 	var m := anchors._metre()
 	# A rim that hugs the panel (look round 6): it swells a little as it
 	# fades, never into a frame standing off the panel.
-	var grow := m * 0.12 if calm else lerpf(m * 0.14, m * 0.06, p)
+	var grow := m * 0.12 if calm else lerpf(m * 0.15, m * 0.12, p)
 	return {"rect": rect, "grow": grow, "alpha": p}
 
 

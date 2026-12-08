@@ -574,8 +574,11 @@ func _draw_alarm(m: float, calm: bool) -> void:
 		# so the middle stays hollow (a style box through FxPen fills it).
 		var ring := FxPen.rounded(box, m * 0.25)
 		ring.append(ring[0])
-		var bw := maxf(4.0, m * 0.12)
-		FxPen.polyline(self, ring, Color(FxSkin.ALARM_DEEP, a * 0.45), bw + m * 0.15)
+		# The bright band runs from close against the panel to a fifth of a
+		# metre out (D36: the HUD panel stands over the marks, so the glow at
+		# the panel is its rim, and it must be wide enough to read at play size).
+		var bw := maxf(6.0, m * 0.2)
+		FxPen.polyline(self, ring, Color(FxSkin.ALARM_DEEP, a * 0.55), bw + m * 0.08)
 		FxPen.polyline(self, ring, Color(FxSkin.ALARM, a), bw)
 		# A hot core along the rim (M108), so the swell reads at play size.
 		FxPen.polyline(self, ring, Color(1.0, 0.9, 0.92, a), maxf(2.0, m * 0.05))
