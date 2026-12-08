@@ -50,6 +50,9 @@ const RING_WIDE := 2.2
 const ECHO := 0.25
 const POP_IN := 0.25
 const FLASH := 0.35
+## The callout's plate at its pop's peak, and its halo, in metres (D36).
+const POP_PEAK := 1.1
+const HALO := 0.22
 
 ## The heist's moments shown where they happen: the captures (D7-S31-08).
 var events := StealthEvents.new()
@@ -104,7 +107,8 @@ func _draw_edge(_calm: bool) -> void:
 ## Each capture still shown, worked out without drawing it: the member `i`,
 ## where it was caught on screen `at`, the red ring's radius `ring` (0 once
 ## its burst is over), its centre `ring_at` and widest `reach` (kept off the
-## panels), the callout's `words`, `box` and `alpha`. The camera
+## panels), the callout's `words`, `box` (at rest), `drawn` (its pop's peak and halo, which
+## is what is placed) and `alpha`. The camera
 ## is never moved for it, and a capture off screen shows nothing.
 func capture_marks(m: float, calm: bool) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
@@ -132,11 +136,18 @@ func capture_marks(m: float, calm: bool) -> Array[Dictionary]:
 		var w := font.get_string_size(words, HORIZONTAL_ALIGNMENT_CENTER, -1, px).x + px
 		# Below the feet, so the member's own chip above its head stays clear;
 		# kept on screen and off the panels.
-		var box := Rect2(at + Vector2(-w * 0.5, m * 0.45), Vector2(w, px * 1.35))
-		box.position = box.position.clamp(Vector2(8, 8), size - box.size - Vector2(8, 8))
-		box = _clear_of_figures(box, px)
-		box = _off_panels(box, px)
-		box.position += into_playfield(box)
+		# Placed by what it draws at its largest, the plate at its pop's peak
+		# and its halo round that (D36), so neither spills over a figure, a chip
+		# or a panel as it pops in.
+		var rest := Vector2(w, px * 1.35)
+		var pad := rest * (POP_PEAK - 1.0) * 0.5 + Vector2.ONE * m * HALO * POP_PEAK
+		var drawn := Rect2(at + Vector2(-w * 0.5, m * 0.45) - pad, rest + pad * 2.0)
+		drawn.position = drawn.position.clamp(Vector2(8, 8), size - drawn.size - Vector2(8, 8))
+		# Its halo is the gap the plate keeps from what it clears.
+		drawn = _clear_of_figures(drawn, px, 2.0)
+		drawn = _off_panels(drawn, px)
+		drawn.position += into_playfield(drawn)
+		var box := Rect2(drawn.position + pad, rest)
 		# The ring at its widest, stepped clear of the panels (D4-S23-02).
 		var reach := m * (RING_CALM if calm else RING_WIDE) + maxf(5.0, m * 0.16)
 		var ring_at := at + into_playfield(Rect2(at - Vector2(reach, reach), Vector2(reach, reach) * 2.0))
@@ -146,7 +157,7 @@ func capture_marks(m: float, calm: bool) -> Array[Dictionary]:
 		var pop := 1.0 if calm else _pop_in(clampf(age / POP_IN, 0.0, 1.0))
 		var flash := 0.0 if calm else clampf(1.0 - age / FLASH, 0.0, 1.0)
 		out.append({"i": int(k["i"]), "at": at, "ring_at": ring_at, "reach": reach, "ring": ring, "echo": echo,
-			"width": width, "flash": flash, "pop": pop, "words": words, "box": box, "px": px,
+			"width": width, "flash": flash, "pop": pop, "words": words, "box": box, "drawn": drawn, "px": px,
 			"alpha": clampf(fade / 0.4, 0.0, 1.0), "burst": 1.0 - u})
 	return out
 
@@ -158,19 +169,21 @@ static func _ease_out(u: float) -> float:
 ## 0.6 to 1.1 and back to 1 over `u` 0 to 1.
 static func _pop_in(u: float) -> float:
 	if u < 0.6:
-		return lerpf(0.6, 1.1, _ease_out(u / 0.6))
-	return lerpf(1.1, 1.0, (u - 0.6) / 0.4)
+		return lerpf(0.6, POP_PEAK, _ease_out(u / 0.6))
+	return lerpf(POP_PEAK, 1.0, (u - 0.6) / 0.4)
 
 
 ## `box` stepped clear of every figure standing on screen (feet to head) and
 ## every chip drawn this frame, so the play area keeps its figures readable
 ## (look round 3, scoring-sheet line 9): below all it covers, or above them
-## where below leaves the screen or covers a panel. A few steps at most.
-func _clear_of_figures(box: Rect2, px: float) -> Rect2:
+## where below leaves the screen or covers a panel, `gap` pixels from what it
+## clears (a quarter of `px` when not given). A few steps at most.
+func _clear_of_figures(box: Rect2, px: float, gap := -1.0) -> Rect2:
 	var shapes := figure_bounds()
 	for mk: Dictionary in guard_marks + crew_marks:
 		shapes.append(mk["bounds"])
-	var gap := px * 0.25
+	if gap < 0.0:
+		gap = px * 0.25
 	var fits := func(b: Rect2) -> bool:
 		return b.position.y >= 8.0 and b.end.y <= size.y - 8.0 and not _covers_panel(b, px)
 	for step in 4:
@@ -547,7 +560,7 @@ func _draw_pops(m: float, calm: bool) -> void:
 		box = Rect2(box.get_center() - box.size * s * 0.5, box.size * s)
 		# A soft red halo behind it, as the alarm's badges have, so it stands off
 		# the ground at the play camera (D36).
-		var halo := m * 0.22 * s
+		var halo := m * HALO * s
 		FxPen.polygon(self, FxPen.rounded(box.grow(halo), px * 0.6 * s + halo), Color(FxSkin.ALARM, 0.35 * alpha))
 		var plate := StyleBoxFlat.new()
 		plate.bg_color = Color(FxSkin.ALARM_DEEP, 0.92 * alpha)
@@ -593,6 +606,15 @@ func _draw_alarm(m: float, calm: bool) -> void:
 		var echo: float = mk["echo"]
 		if echo > 0.0:
 			FxPen.polygon(self, _band(at, echo, 0.0, 360.0, float(mk["w"]) * 0.6, true), Color(FxSkin.ALARM, a * 0.5))
+		if mk.has("body"):
+			# From the finder's ring to the body it found, with a dot there.
+			var to: Vector2 = mk["body"]
+			var off := at.direction_to(to) * float(mk["r"])
+			var line := PackedVector2Array([at + off, to])
+			var lw := maxf(3.0, m * 0.07)
+			FxPen.polyline(self, line, Color(FxSkin.ALARM_DEEP, a * 0.6), lw + m * 0.05)
+			FxPen.polyline(self, line, Color(FxSkin.ALARM, a), lw)
+			FxPen.polygon(self, _disc(to, m * 0.12), Color(FxSkin.ALARM, a))
 		FxPen.polygon(self, StealthAlarm.band_of(mk, true), Color(FxSkin.ALARM_DEEP, a * 0.6))
 		FxPen.polygon(self, StealthAlarm.band_of(mk, false), Color(FxSkin.ALARM, a))
 

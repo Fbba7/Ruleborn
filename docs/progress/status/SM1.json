@@ -56,5 +56,7 @@
     "docs/progress/SM1.md",
     "docs/progress/status/SM1.json"
   ],
-  "next_step": "Before pictures rendering from a clean worktree of 94ab13f3; then the ping and the capture at play size, the steady panel glow, look rounds."
+  "next_step": "Before pictures rendering from a clean worktree of 94ab13f3; then the ping and the capture at play size, the steady panel glow, look rounds.",
+  "updated": "2026-12-08T20:53:28Z",
+  "note": "3D3-SM1-polish: code-review fixes in (finder-to-body line, callout clear with pop and halo, red-frame test made able to fail, doc comment); re-rendering the after set and clips next."
 }

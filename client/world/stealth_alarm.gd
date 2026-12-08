@@ -180,8 +180,12 @@ func marks(anchors: StealthAnchors, m: float, calm: bool) -> Array[Dictionary]:
 			var side := minf(at.x - room.position.x, room.end.x - at.x)
 			from = rad_to_deg(acos(clampf(side / (r + w * 1.6), 0.0, 1.0)))
 			to = 180.0 - from
-		out.append({"level": int(k["level"]), "cause": str(k["cause"]), "at": at, "r": r, "ry": ry, "w": w,
-			"from": from, "to": to, "alpha": 1.0 - u, "from_panel": from_panel, "echo": echo, "flash": flash})
+		var mk := {"level": int(k["level"]), "cause": str(k["cause"]), "at": at, "r": r, "ry": ry, "w": w,
+			"from": from, "to": to, "alpha": 1.0 - u, "from_panel": from_panel, "echo": echo, "flash": flash}
+		# A found step pinged at its finder also points at the body it found.
+		if not from_panel and k.has("body") and not cam.is_position_behind(k["body"]):
+			mk["body"] = cam.unproject_position(k["body"])
+		out.append(mk)
 	return out
 
 
@@ -341,8 +345,6 @@ func _causes(replay: RulebornReplay) -> Dictionary:
 	return out
 
 
-## A tile's middle, for a cause given as a tile (Vector2i); a point (Vector2)
-## stands as it is.
 ## Where a found body was found from: the extension does not name the finder
 ## (alarm_steps() gives the body's tile), so the step stands at the guard
 ## nearest the body, awake, when the level rises (SM1-R10's default), or at
@@ -354,12 +356,14 @@ static func _finder(replay: RulebornReplay, body: Vector2, found: int) -> Vector
 	for i in guards.size():
 		var g: Dictionary = guards[i]
 		var d := (g["at"] as Vector2).distance_to(body)
-		if i != found and not g["down"] and d < near:
+		if not g["down"] and d < near:
 			near = d
 			best = g["at"]
 	return best
 
 
+## A tile's middle, for a cause given as a tile (Vector2i); a point (Vector2)
+## stands as it is.
 static func _tile_middle(at: Variant) -> Vector2:
 	if at is Vector2i:
 		return Vector2(at) + Vector2(0.5, 0.5)

@@ -79,13 +79,17 @@ func _no_red_frame() -> void:
 	await _to_step(view, replay)
 	a.flash = 1.0
 	a.alarm_share = 0.5
+	# The old frame would draw here: the crew is followed and the edge's
+	# strength is past its floor, so an empty edge is the change, not the set-up.
+	var would := not a.view.follow.is_empty() and a.edge_alpha(false) > 0.01
 	FxPen.begin(a)
 	a._draw_edge(false)
 	var edge := FxPen.gathered(a)
 	FxPen._pen(a).indices = PackedInt32Array()
 	FxPen.end(a)
 	check.call("an alarm step draws no red frame round the screen's edge; it shows at the panel and the cause "
-			+ "(D36)", edge == 0 and a.alarm.glow(a, false).size() > 0, "edge triangles %d" % edge)
+			+ "(D36)", would and edge == 0 and a.alarm.glow(a, false).size() > 0,
+			"frame due %s, edge triangles %d" % [would, edge])
 	view.queue_free()
 	await tree.process_frame
 

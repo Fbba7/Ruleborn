@@ -18,6 +18,7 @@ func run() -> void:
 	await _capture_at_play_size()
 	await _ping_at_play_size()
 	await _glow_on_panel()
+	await _found_line()
 
 
 ## A heist whose clock runs out at tick 200 with the crew landed: every
@@ -172,5 +173,58 @@ func _glow_on_panel() -> void:
 	FxPen.end(a)
 	check.call("an alarm step glows at the alarm panel: a bright rim from close against its edge to a fifth of "
 			+ "a metre out, on all four sides (D36)", not lit.has(false), "metre %.1f, lit %s" % [m, lit])
+	view.queue_free()
+	await tree.process_frame
+
+
+## The code review's ask (SM1-R10's default): a Found step pings at its
+## finder and draws a short line from there to the body it found, so the
+## step reads as "this guard found that body", not a ping on a guard alone.
+func _found_line() -> void:
+	var alarm_tests := StealthAlarmTests.new(tree, check)
+	var replay := alarm_tests._heist()
+	var view := alarm_tests._view(replay)
+	await tree.process_frame
+	await tree.process_frame
+	var a := view.anchors as StealthAnchors
+	a.alarm.panel = func() -> Rect2: return Rect2(200, 40, 140, 70)
+	var g0: Vector2 = replay.guards()[0]["at"]
+	var body := Vector2i(g0.floor()) + Vector2i(2, 0)
+	a.alarm.causes = func(_r: RulebornReplay) -> Array:
+		return [{"level": 1, "tick": replay.tick(), "cause": "Found", "at": body, "guard": 99}]
+	a.tick(0.0)
+	await alarm_tests._to_step(view, replay)
+	var m := a._metre()
+	var marks := a.alarm.marks(a, m, false)
+	var mk: Dictionary = marks[0] if marks.size() == 1 else {}
+	var lying := a._cam().unproject_position(view.world_at(Vector2(body) + Vector2(0.5, 0.5)))
+	var ends := mk.has("body") and (mk["body"] as Vector2).distance_to(lying) < 1.0
+	# Spots along the line, past the ring and its edge at the finder.
+	var spots: Array[Vector2] = []
+	if ends:
+		var from: Vector2 = mk["at"]
+		var clear := float(mk["r"]) + float(mk["w"]) * 2.0
+		for f: float in [0.5, 0.65, 0.8, 0.95]:
+			var p := from.lerp(mk["body"], f)
+			if p.distance_to(from) > clear:
+				spots.append(p)
+	var lit: Array[bool] = []
+	lit.resize(spots.size())
+	FxPen.begin(a)
+	a._draw_alarm(m, false)
+	var pen := FxPen._pen(a)
+	for t in range(0, pen.indices.size(), 3):
+		var i := pen.indices[t]
+		if pen.colours[i].a < 0.5:
+			continue
+		for n in spots.size():
+			if Geometry2D.point_is_inside_triangle(spots[n], pen.points[i], pen.points[pen.indices[t + 1]],
+					pen.points[pen.indices[t + 2]]):
+				lit[n] = true
+	pen.indices = PackedInt32Array()
+	FxPen.end(a)
+	check.call("a found step draws a short line from its finder to the body it found (SM1-R10, code review)",
+		ends and spots.size() >= 2 and not lit.has(false),
+		"mark %s, body on screen %s, spots %s, lit %s" % [mk, lying, spots, lit])
 	view.queue_free()
 	await tree.process_frame

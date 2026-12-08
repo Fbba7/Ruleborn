@@ -128,14 +128,19 @@ func _callout_clear(view: WorldView, a: StealthAnchors, mine: Array, spot: Vecto
 	for mk: Dictionary in a.guard_marks + a.crew_marks:
 		shapes.append(mk["bounds"])
 	var box: Rect2 = moved[0]["box"] if moved.size() == 1 else Rect2()
-	var free := moved.size() == 1 and first.intersects(body)
+	# What it draws at its largest: the plate popped past full, and its halo
+	# round that (D36), not only the plate at rest.
+	var drawn: Rect2 = moved[0].get("drawn", box) if moved.size() == 1 else Rect2()
+	var whole := drawn.encloses(box) and drawn.size.x >= box.size.x * StealthAnchors.POP_PEAK \
+		+ a._metre() * StealthAnchors.HALO * 2.0
+	var free := moved.size() == 1 and first.intersects(body) and whole
 	for r in shapes:
-		free = free and not box.intersects(r)
+		free = free and not drawn.intersects(r)
 	var near := box.get_center().distance_to(spot) < a._metre() * 3.0
 	check.call("the capture's callout steps clear of a guard standing where it would hang, and of every chip, "
-			+ "still beside the spot and on screen (look round 3)",
-		free and near and Rect2(Vector2.ZERO, view.size).encloses(box),
-		"was %s, now %s, body %s, chips %s, spot %s" % [first, box, body, shapes.slice(1), spot])
+			+ "with its pop and halo, still beside the spot and on screen (look round 3, D36)",
+		free and near and Rect2(Vector2.ZERO, view.size).encloses(drawn),
+		"was %s, now %s, drawn %s, body %s, chips %s, spot %s" % [first, box, drawn, body, shapes.slice(1), spot])
 
 
 ## No world mark draws over the HUD's panels (audit D4-S23-02): a guard's chip
