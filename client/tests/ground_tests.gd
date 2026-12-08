@@ -233,8 +233,9 @@ func _worn(kit: RealmKit) -> void:
 ## palette's lived-in realm, as tests 3 and 5 do. The band d < 0.35 holds
 ## the first ring of vertices past the footprint (KitGround.SUB = 3, so
 ## d = 1/3); if SUB changes the band empties and the test fails (k == 0).
-## The bar, 0.88 of the open grass, is the darkness the audit's foot band
-## (Q12) needs; before this test the feet read 1.01 to 1.08.
+## The bar, 0.85 of the open grass, is the audit's own shadowed-building
+## bar (Q12, M120 and M123), and at least one building must meet it; before
+## this test the feet read 1.01 to 1.08.
 func _grounded(kit: RealmKit) -> void:
 	var a := _arrays(kit)
 	var verts: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
@@ -246,6 +247,7 @@ func _grounded(kit: RealmKit) -> void:
 		grass += (e[1] as Color).get_luminance()
 	grass /= maxf(1.0, g.size())
 	var light := []
+	var shaded := 0
 	for b: Array in kit.buildings:
 		var side := 3 if str(b[0]) == "keeper_s_spire" else int(b[3])
 		var o := Vector2(int(b[1]), int(b[2]))
@@ -261,10 +263,13 @@ func _grounded(kit: RealmKit) -> void:
 				lum += cols[i].get_luminance()
 				k += 1
 		var ratio := lum / maxf(1, k) / maxf(0.001, grass)
-		if k == 0 or ratio > 0.88:
+		if k == 0 or ratio > 0.85:
 			light.append("%s %.2f" % [b[0], ratio])
+		else:
+			shaded += 1
 	check.call("every building stands in a soft dark patch: its foot is darker than the open grass (3D1-GR1-ground)",
-		kit.buildings.size() > 3 and light.is_empty(), "%d buildings; too light: %s" % [kit.buildings.size(), light])
+		kit.buildings.size() > 3 and shaded >= 1 and light.is_empty(),
+		"%d buildings, %d shaded; too light: %s" % [kit.buildings.size(), shaded, light])
 
 
 ## How far toward bare earth a set of colours leans: red over green, and

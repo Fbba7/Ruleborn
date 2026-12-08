@@ -253,14 +253,14 @@ func paint(u: float, v: float, lvl: int, on_wet: bool) -> Array:
 	var n2 := noise(u + 17.0, v - 9.0, 1.7)
 	var w := world(u, v, 0.0)
 	var c := meadow(w.x, w.z)
-	# A faint patchwork: broad warm-light and cool-dark patches of grass,
-	# a few tiles across, so the field never reads as one flat sheet.
-	var pw := noise(u + 5.0, v + 3.0, 0.22) * 0.65 + noise(u - 11.0, v + 7.0, 0.5) * 0.35
-	var patch := clampf((pw - 0.5) * 2.4, -1.0, 1.0) * 0.6
+	# A patchwork of zones: broad sunlit and deep patches of grass, several
+	# tiles across, so the field reads as meadow and lawn, never one sheet.
+	var pw := noise(u + 5.0, v + 3.0, 0.13) * 0.7 + noise(u - 11.0, v + 7.0, 0.34) * 0.3
+	var patch := clampf((pw - 0.5) * 3.2, -1.0, 1.0)
 	if patch > 0.0:
-		c = c.lerp(IslandBuilder.hsl(grass, -0.025, 0.05, 0.1), patch)
+		c = c.lerp(IslandBuilder.hsl(grass, -0.03, 0.04, 0.17), patch)
 	else:
-		c = c.lerp(IslandBuilder.hsl(grass, 0.03, -0.02, -0.08), -patch)
+		c = c.lerp(IslandBuilder.hsl(grass, 0.025, 0.0, -0.16), -patch)
 	# The play area's middle catches the light: the grass darkens gently
 	# over the outer tiles toward the grid's edge, a broad fall with no
 	# line. The island's meadow (IslandBuilder.meadow) carries the same
@@ -277,9 +277,9 @@ func paint(u: float, v: float, lvl: int, on_wet: bool) -> Array:
 	# ragged edge fading into the grass about half a tile out.
 	var ragged := (n2 - 0.5) * 0.2 + (noise(u * 2.3, v * 2.3, 1.9) - 0.5) * 0.1
 	var da := near_box("apron", u, v)
-	var apron := 1.0 - smoothstep(0.3, 0.75, da + ragged)
+	var apron := 1.0 - smoothstep(0.35, 0.95, da + ragged)
 	# Trodden earth, darker than the grass, so the patch reads as a foot.
-	c = c.lerp(dirt.lerp(soil, 0.65), apron * 0.85)
+	c = c.lerp(dirt.lerp(soil, 0.65), apron * 0.95)
 	# A smaller worn patch under each standing prop (trees, statues, posts).
 	var df := near_box("foot", u, v, 1)
 	var foot := 1.0 - smoothstep(0.2, 0.6, df + ragged)
@@ -312,8 +312,8 @@ func paint(u: float, v: float, lvl: int, on_wet: bool) -> Array:
 	# A soft dark ring where each object meets the ground, paths included:
 	# deep at a building's wall and gone most of a tile out, lighter round
 	# a prop.
-	var contact := maxf(1.0 - smoothstep(0.0, 0.75, da), (1.0 - smoothstep(0.0, 0.3, df)) * 0.5)
-	c = c.darkened(0.2 * contact)
+	var contact := maxf(1.0 - smoothstep(0.0, 1.0, da), (1.0 - smoothstep(0.0, 0.3, df)) * 0.5)
+	c = c.darkened(0.3 * contact)
 	return [c, Vector4(path, lush, 0.0, stone)]
 
 
