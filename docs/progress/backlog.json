@@ -695,9 +695,10 @@
       "ready_sha": null,
       "merged_sha": null,
       "exceptions": [
-        "client/tests/world_model_tests.gd"
+        "client/tests/world_model_tests.gd",
+        "client/tests/kit_tests.gd"
       ],
-      "updated_at": "2026-12-01T12:40:00Z",
+      "updated_at": "2026-12-08T08:18:00Z",
       "updated_by": "lead"
     },
     {
@@ -1980,6 +1981,14 @@
       "ack_by": "2026-12-08T10:45:00Z",
       "acked_at": null,
       "text": "From the lead, cycle 279, answering GR1-R3: keep ground test 6 as it is (the rim darker than the middle by more than 0.03) and tune the look to pass it, which is your default. The program loosens no test. If the gray-band look truly cannot pass it, say so with pictures in your handoff and the verifier judges it at review."
+    },
+    {
+      "id": "M112",
+      "to": "GR1",
+      "sent_at": "2026-12-08T08:18:00Z",
+      "ack_by": "2026-12-08T11:18:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 280, answering GR1-R4: granted. client/tests/kit_tests.gd is now an exception on 3D1-GR1-ground for one line only, near line 165: compare against KitGround.grid_grass(colours[\"grass\"]) instead of colours[\"grass\"]. The check keeps its strictness: one exact colour, off == 0, reach > 3.4. Change nothing else in that file."
     }
   ],
   "phase_3_closed": {
