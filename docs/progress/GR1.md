@@ -1,10 +1,10 @@
 # GR1 ground: progress
 
-- Status: Working. 3D1-GR1-ground (phase 1, task 4, layer L2), Opus 5.5 at effort medium.
-- Progress: ground with form in place (terraces, shore, worn patches, patches of tone, clumped grass, darker rim); 11 of 11 ground tests green; six render rounds.
-- Checks: full checks pass on fb141aa8 (before main is merged in).
-- Next: the far terraces' read; then wait for 3D1-LL1-shadows and 3D1-LL1-light on main, merge main, retune, re-render.
-- Blocked by: merge waits on 3D1-LL1-shadows and 3D1-LL1-light (the card's rule).
+- Status: Working, finishing. 3D1-GR1-ground (phase 1, task 4, layer L2), Opus 5.5 at effort medium.
+- Progress: rebuilt on today's main (698f0edb, merged as 349483c5) under D34 (OV-R17): the task merges on today's light, with 3D1-LL1-light paused. Eight render rounds. 11 of 11 ground tests pass. Every budget line is at or under main's, and every mask figure is inside its tolerance.
+- Checks: the full checks run next on round 8's commit.
+- Next: the full checks, a review, then ready.
+- Blocked by: nothing. D34 lifts D25's wait on 3D1-LL1-light.
 - Owner decision needed: none.
 
 | Deliverable | Status | Evidence |
@@ -24,25 +24,51 @@
 
 ## Rounds
 
-Pictures in `docs/art/3d-quality/audit/ground/roundN/`, same settings as the before set (main 7e24cd6):
-`audit.py <out> --only heist_play,heist_world,heist_close,heist_dusk,realm_home`.
+Pictures are in `docs/art/3d-quality/audit/ground/roundN/`, at the same settings as the before set.
+- Rounds 1 to 6: rendered against old main (7e24cd6). Their before set is replaced.
+- Rounds 7 and 8: on today's main.
+- `before/`: rendered at today's main (698f0edb), with `audit.py <out>` (the full set). It holds the six pictures this task touches: heist_play, heist_world, heist_close, heist_dusk, realm_home and builder.
 
-- Round 1: lighter, softer grass (#94AE78), patches, worn patches, terraces. Read gray-olive; terraces barely visible.
-- Round 2: lighter still (#96B47A) with a lighter middle. Q3 rose (see "Tried and failed").
-- Round 3: grass back near main's luma (#8AA272), only the grid's outer row darkened. heist_play Q3 back within tolerance; heist_dusk better than main.
-- Round 4: a little more green at the same luma (#86A46C), less gray-olive.
-- Round 5 (not kept): flowering bushes in drifts at the edges; a boulder leading each rim cluster. The boulders read as flat reddish plates in the dirt colour.
-- Round 6: the boulders grayer stone, a little smaller and sunk deeper; white water churning where each fall leaves its pool (blobs in the water shader's foam band: at UV.x 0 it paints the bank's wall, sandy, as a first try showed).
+- Round 1: lighter, softer grass (#94AE78), patches of tone, worn patches, terraces. It read gray-olive, and the terraces barely showed.
+- Round 2: lighter still (#96B47A), with a lighter middle. Q3 rose (see "Tried and failed").
+- Round 3: the grass back near main's luma (#8AA272), with only the grid's outer row darkened. heist_play's Q3 came back within tolerance.
+- Round 4: a little more green at the same luma (#86A46C).
+- Round 5 (not kept): flowering bushes in drifts at the edges, and a boulder leading each rim cluster. The boulders read as flat reddish plates.
+- Round 6: grayer, sunk boulders, and white water where each fall leaves its pool.
+- Round 7 (today's main): main brought in and retuned.
+  - Changes: the heart's grass is #7FA462; the grid's grass is 10% less saturated than the meadow's (`IslandBuilder.grid_grass`); a broad shade over the grid's outer tiles (test 6); steeper terraces.
+  - Flaw: a dark diamond frame showed where the grid meets the meadow. The grid's edge was darkened, and the meadow just past it was not.
+- Round 8: the diamond is gone and the foam is within budget.
+  - The frame: the meadow carries the grid's edge shade on for 2 m past the edge and lifts it again (`IslandBuilder.meadow`).
+  - The foam: on the builder screen it cost 288 triangles (three falls), and put that frame 218 triangles over main's. It is now two broad blobs a side, 20 triangles a fall (`LookShore.churn`).
+  - Side-by-side pictures: `round8/compare_heist_play.png` and `round8/compare_realm_home.png` (main on the left).
 
-Mask figures against main (`audit.py compare before round6`; the first number is main's):
-heist_play, heist_world, heist_dusk and realm_home have no Q3 regression. **heist_close c2 (the fox) is 0.153 on main and 0.185 to 0.197 on mine (two renders of the same code differ by 0.012, so this figure's Q3 is noisy run to run), over the 0.03 tolerance.** The cause is local: a light grass patch lands behind the fox's head where main had darker grass. It moves with patch placement and with light; the retune after LL1's light is on main must close it before ready.
+Mask figures, round 8 against today's main (`audit.py compare before round8`). The tolerance is 3 points.
+- Q3: every figure is within the tolerance. The largest rises are heist_play g0 (+2.2 points, 0.245 to 0.268), heist_world g0 (+1.6), heist_dusk g0 (+1.4) and builder g1 (+1.6). The largest falls are heist_play c2 (−1.5) and heist_close c2, the fox (−1.7). Round 6's fox regression is gone.
+- Q11: unchanged everywhere. realm_home's island reads "clear".
+- band and panels: unchanged.
 
-Budget, all no worse than main (round 6): heist 84427 triangles at 70 draw calls (main 84602, 70); heist_close 76241 at 71 (main 76416, 71); heist_dusk 84475 (main 84650); realm_home 28171 at 74 (main 29207, 74).
+Budget, round 8 against today's main. Every frame is at or under main's, with the same draw calls:
 
-## Score (scoring sheet, my own reading; the verifier scores blind)
+| Picture | Round 8 | Today's main |
+|---|---|---|
+| heist_play | 157551 triangles, 143 draw calls | 157980 |
+| heist_world | 150097 | 150526 |
+| heist_close | 137101 | 137530 |
+| heist_dusk | 150145 | 150574 |
+| realm_home | 36771 | 37213 |
+| builder | 59410 | 59420 |
+| universe_map, character | unchanged | |
 
-- Line 3, grounding: 2 of 5. Worn patches and contact rings ground buildings and props; figures still rely on their rings.
-- Line 8, ground: 2 of 5. Tone patches and terraces give form; boulders break the rim and foam marks the falls; trails and the Keeper's courtyard come from main; the far terraces read faintly at today's camera.
+## Score (scoring sheet, lines 3 and 8; my own reading, and the verifier scores blind)
+
+- Line 3, grounding: 1 of 2.
+  - What it has: a worn patch of earth under every building and standing prop (test 5), and a soft dark contact ring where objects meet the grass.
+  - What's missing for 2: soft thrown shadows. Those are LL1's (3D1-LL1-light, paused). The figures still lean on their rings.
+- Line 8, ground: 1 of 2.
+  - What it has: broad patches of tone, worn patches, the trails and the Keeper's courtyard (from main), terraces and banks past the grid, boulders breaking the rim, flowers in drifts, and foam where the falls leave their pools.
+  - What's missing for 2: at play size, the patches and terraces read softly, not boldly. The outer meadow reads a little hazier and grayer than main's richer green; that is a risk in the blind comparison.
+  - My honest guess at the blind comparison: "slight" to "clear". The gain is in form, not in colour.
 
 ## Tried and failed
 
@@ -50,9 +76,13 @@ Budget, all no worse than main (round 6): heist 84427 triangles at 70 draw calls
 - A lighter middle instead of a darker rim: same Q3 problem.
 - A darker grass (#82A068): the open grass's value fell to 0.599, under test 3's floor. The test was not loosened.
 - Softer light patches to help the fox's Q3: made it worse (0.188), undone.
+- A desaturated palette for the whole island (round 7). It grayed the meadow. It was reverted in favour of grayer grass on the grid only (`grid_grass`).
+- Deleting or relaxing test 6, to get rid of round 7's frame. It was refused, and GR1-R3 was settled on its default: the test is kept. The frame came from the shade stopping at the grid's edge, not from the test.
 - `_banks` in test 8 first assumed the island's rim sits at the grid's edge; the island floats, so the test was rewritten to read the terrace steps past the grid.
 
 ## Requests
+
+- GR1-R3 (lead): settled on its default (test 6 unchanged). Nothing to answer.
 
 - GR1-R2 (lead): new file `client/world/look_shore.gd` (with its `.uid`), the rim boulders and the falls' foam split out of `island_builder.gd`, which had passed the linter's 1000-line limit. It is ground work in the pattern of `look_flora.gd`; default: it is mine, and the lead adds it to GR1's owned files at review.
 
