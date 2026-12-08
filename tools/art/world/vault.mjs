@@ -31,7 +31,7 @@ export const PAD = 0, PLINTH = 1, STONE = 2, BRASS = 3, GOLD = 4, IRON = 5, ROOF
 
 // The growth above the plinth (D20): the carving space's DRUM_Y1 is drawn
 // at TOP, the lid's foot.
-export const KX_DRUM = 1.5, KX_DRUM_TOP = 2.12, KY_DRUM = 2.72, KX_LID = 2.06, KY_LID = 1.92;
+export const KX_DRUM = 1.55, KX_DRUM_TOP = 2.12, KY_DRUM = 2.72, KX_LID = 2.06, KY_LID = 1.92;
 const Y0 = 0.185;
 export const TOP = Y0 + (0.75 - Y0) * KY_DRUM;
 export const PIVOT = [0, TOP, -0.6 * KX_LID];
@@ -121,10 +121,10 @@ function radialJoint(x, z, step, start) {
 }
 
 function plinthSdf(x, y, z) {
-  const low = octPrism(x, y, z, 0.8, 0.0, 0.1, 0.02);
+  const low = octPrism(x, y, z, 0.92, 0.0, 0.1, 0.02);
   // The upper course reaches down into the lower one, so their seam leaves
   // no hidden sliver of air inside the plinth.
-  const up = octPrism(x, y, z, 0.75, 0.05, 0.185, 0.018);
+  const up = octPrism(x, y, z, 0.87, 0.05, 0.185, 0.018);
   let d = Math.min(low, up);
   if (d > 0.03) return d;
   // Dressed blocks: joints at each corner and at each face's middle,
