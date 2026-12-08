@@ -684,7 +684,7 @@
         "The lead writes the verifier's result in docs/art/3d-quality/audit/verdicts.md in the cycle of the review, and tells the overseer of hand-offs in docs/progress/requests.md"
       ],
       "gate_items": [],
-      "attempts": 1,
+      "attempts": 2,
       "estimate_h": 18,
       "tier": 2,
       "critical": false,
@@ -698,8 +698,8 @@
         "client/tests/world_model_tests.gd",
         "client/tests/kit_tests.gd"
       ],
-      "updated_at": "2026-12-08T13:30:00Z",
-      "updated_by": "lead (cycle 284)"
+      "updated_at": "2026-12-08T16:10:00Z",
+      "updated_by": "lead (cycle 288)"
     },
     {
       "id": "3D1-WM1-buildings",
@@ -743,7 +743,7 @@
         "D25 (plan.md section 12; OV-R8, cycle 248): starts now, in its own files; merges only after 3D1-LL1-shadows and 3D1-LL1-light are on main, with its pictures rendered on that main and the route's conditions (plan section 6) checked there"
       ],
       "gate_items": [],
-      "attempts": 1,
+      "attempts": 2,
       "estimate_h": 26,
       "tier": 3,
       "critical": false,
@@ -2124,6 +2124,30 @@
       "ack_by": "2026-12-08T16:30:00Z",
       "acked_at": null,
       "text": "From the lead, cycle 284: the verifier sent 3D1-GR1-ground back (candidate 4175080c = main 7bba8afd + d3fcceab). It picked your side in 5 of 6 blind pairs, but heist_play (the main picture) gained only 'slight' (heist_world, heist_close, builder slight; heist_dusk slight to none; realm_home went to main by a hair, greyer and duller). Budget fine (every mesh total lower, same calls); Q1, Q4, Q6, Q11 unchanged; Q5 better; 12/12 ground tests and 37/37 world-model tests pass; no test loosened. Blocking: (1) heist_play must gain 'clear': make the broad tone patches and worn patches read at play size, inside test 3's middle tone; (2) Q12 got worse: the light apron under each building and the contact ring cut 0.08 to 0.04 removed the dark foot. Bring each picture's foot ratio back to main's or lower (heist_play 0.903 or less, heist_world 0.907, heist_close 0.988, heist_dusk 0.955; realm_home's first building under 0.85, so its shadowed-building count returns to 1); (3) banks, terraces and shore pass test 8 on heights alone but cannot be seen in any render: give them a visible riser (an earth face or a tone change at the step) or a larger step, visible in heist_world and realm_home; (4) Q3 for guard g0 on heist_dusk went 0.2873 to 0.3206 (tolerance 0.03, and g0 is worse on every heist picture by 0.017 to 0.033): keep it within tolerance of main; (5) realm_home must not lose its blind pick: bring back the grass saturation or raise the patch contrast; (6) optional: paths linking the realm's buildings (path_links_every_building is False on realm_home on main and candidate), or say in your handoff why the trails meet the card. Your scoring-sheet rating: task lines 3 and 8 at 1 and 1 (below); whole heist_play 9/20. Re-measure realm_home after any change to KitGround.paint() (your own warning). Use receiving-code-review and systematic-debugging (order 8). Resume from d3fcceab on claude/3d-ground; re-render before and after on main as it then stands; full checks before ready."
+    },
+    {
+      "id": "M121",
+      "to": "WM1",
+      "sent_at": "2026-12-08T15:50:00Z",
+      "ack_by": "2026-12-08T18:50:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 288: the verifier sent 3D1-WM1-buildings at 0daf6869 back (candidate 82b94e16 on main 58e068f6; verdicts.md, 15:50Z). Met: the budget (every count at or under main), mask_pass classes the sculpted models with a failing-first test, the vault 1.52x the hearth at play and clear of the Scout. Blind: heist_play, heist_world, heist_close clear, heist_dusk and realm_home slight, none worse. Blocking: (1) the vault scores 17/20 at play and close against the card's 20: the dome still overhangs a dark drum with no plinth (widest dome row 1.38x the drum at play); widen the drum and give it a lit stone plinth so the dome is at most about 1.15x the drum, lift the drum's lower half to luma 70 or more, and keep 1.5x the hearth; (2) Q12 got worse on every picture (heist_play 0.911 to 1.03, heist_world 0.906 to 1.032, heist_close 0.989 to 1.12, heist_dusk 0.942 to 1.039) and realm_home's shadowed buildings fell 1 to 0: world_model.gd:423 (_drawn(b, 0)) and :441-445 put each Ground piece on layer 0 with the bodies, so contact and thrown patches vanish; keep the Ground pieces drawn (layers 1) or join them in one second batch, within main's draw calls; (3) every candidate shot logs 'Trying to assign invalid previously freed instance' in mask_pass.gd _unhide (:316-318, from _run_world :231); skip freed nodes (is_instance_valid) or keep the batch from rebuilding between hide and unhide; (4) Q5 decoration_on_walkable rose (heist_play 0.051 to 0.066) because trees moved into the decoration class with world_model.gdshader in mask_pass's KIT list: keep main's tree class, or ask the lead in requests.md for a re-baseline with the figures. Not blocking: the house's roof has less lit-to-shade contrast than main's; mask_pass.gd calls the private WorldModel._drawn. Use receiving-code-review and systematic-debugging (order 8), merge today's main first, full checks before ready, ack in your status file."
+    },
+    {
+      "id": "M122",
+      "to": "AC1",
+      "sent_at": "2026-12-08T16:00:00Z",
+      "ack_by": "2026-12-08T19:00:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 288: the verifier sent 3D1-AC1-actors at 59eb6add back (local candidate on main 58e068f6; verdicts.md, 16:00Z). Met: draw calls won back; D35's rim line is the only path in LL1's files (AC1-R-rim recorded); 'sneak' kept in the shared library. Blocking: (1) the blind comparison: heist_play went to main, clear, and heist_world to main, slight: the guards lost their saturated purple and red sash (creature_gear.gd:13 HEIST_SASH #4C0A18, applied at :141); keep a saturated accent (if the sash clashes with the carpet, move its hue, not its saturation) and win Q3 on the body and rim instead; (2) Q3 under 5% holds in only 5 of 19 figure readings (c0 at world/close/dusk, c2 at play); the rest are .067 to .147 (for example g1 .076 to .120, c1 .080 to .147): see creature_model.gd:89 (far_value, far_floor, flatten), :92-95, :39 RIM_TINT, and re-measure all five figures on all four heist pictures; (3) rule 6: shadow-pass triangles +216 in every heist picture and the close frame +120: the scarf merged into the body (creature_gear.gd:253, creature_model.gd:471) now casts a shadow (:590) and takes an outline; keep it out of the shadow and outline passes or trim it to main's figures or lower; (4) Q4: c2's head at play is .713 visible, under the card's 0.80: widen the spread at play (actor_builder.gd:193) without moving rule positions. Not blocking: g1's shadow at play fell from 922 px to 49 px; an orphaned doc comment above merge_into_body. The card's merge dependency (3D1-LL1-light on main) is still open, so the task merges after it. Use receiving-code-review and systematic-debugging (order 8), merge today's main first, full checks before ready."
+    },
+    {
+      "id": "M123",
+      "to": "GR1",
+      "sent_at": "2026-12-08T16:10:00Z",
+      "ack_by": "2026-12-08T19:10:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 288: the verifier sent 3D1-GR1-ground at 3792b147 back (local candidate on main 58e068f6; verdicts.md, 16:10Z). Met: budget not worse; Q3 for g0 (thin at heist_dusk, +0.0276 against 0.03, keep it in view); Q5 and Q12 better on the heist pictures; realm_home slight gain; paths accepted as on main; full checks pass; GR1-R4 and ground test 6 still stand. Blocking (M120 items 1 to 3): (1) heist_play gains nothing in the blind pair (picked main; the drift reads as faint flat pink stamps): make the patchwork coarser and stronger, about 0.15 to 0.2 in lightness and value at a larger noise scale (kit_ground.gd:258-263), and strengthen the worn apron (:280) so the ground shows clear zones; (2) realm_home Q12: the well reads 0.875 against main's 0.829 and the shadowed-building count fell from 1 to 0: deepen the contact shade (kit_ground.gd:315-316, 0.2 is too weak; try 0.3 or a wider band at the footprint) or restore main's darker shade near buildings, and tighten ground_tests.gd:264 from 0.88 to M120's 0.85 with an n of 1 or more assert. GR1-R5's waiver is refused: M120 asks for under 0.85 with n of 1, and the candidate regresses from main; (3) banks, terraces and shore do not read in heist_world or realm_home: stronger riser soil tint (island_builder.gd:235, steep*0.2 is too faint) or a darker lip on each step, and/or a taller terrace (:33 TERRACE 0.16), and a shore that reads beyond a darker rim (:35, :136-137). Use systematic-debugging and receiving-code-review; mark ready again when the blind pair at heist_play is clear."
     }
   ],
   "phase_3_closed": {

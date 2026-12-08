@@ -5,6 +5,48 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 284**, 8 December 2026, from about 12:50Z (session
+  `session_01SNkKxoDWD9zEzBKF7mJe5z`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged.** GR1 marked
+  3D1-GR1-ground ready; its candidate 4175080c built and passed the
+  ownership checks, and the verifier (Opus 5.5, effort high) sent it
+  back: heist_play's gain is not clear (whole picture 9/20), the Q12
+  foot ratio is worse than main's, the banks, terraces and shore do not
+  read, and Q3 at heist_dusk is borderline (verdicts.md, M120). GR1 was
+  restarted on the send-back (`session_01SNkKxqEexw3SZhhTfcfs9r`, Opus 5.5
+  high), resuming from d3fcceab; the full-checks run on the candidate
+  was stopped unfinished after the send-back. LL1-R12 is granted after
+  3D1-WM1-buildings merges (requests.md, cycle 284). The merge lock is
+  cleared. AC1 and WM1 keep working; LL1's review waits for WM1's merge
+  (D35). 3D3-SM1-polish, then 3D1-KT1-polish, wait for a free seat.
+
+- **Cycle 283**, 8 December 2026, from about 11:38Z (session
+  `session_01SNkKxn1dK9UixEyip8w7wb`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged, nothing started.** No
+  builder is ready and the four seats are full: AC1 reached round 15
+  (budget under main on all four heist pictures, Q3 at or under main's
+  on every figure), pictures and handoff in, full checks next; WM1 cut
+  draw calls on M119 item 2 (WM1-R15), triangles and the vault score
+  next; LL1 fixed M118's three defects and now eases the sculpted props
+  and the vault, which a blind pick showed blowing out; GR1 on its M117
+  resync, full checks next. Requests AC1-R-q3 and LL1-R11 take their
+  defaults, WM1-R15 is granted at the merge (requests.md, cycle 283).
+  3D3-SM1-polish, then 3D1-KT1-polish, wait for a free seat. Main's
+  code did not move, so the pages were not republished.
+
+- **Cycle 282**, 8 December 2026, from about 11:14Z (session
+  `session_01SNkKxn54vicjcHXCdmrn7A`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged, nothing started.** No
+  builder is ready and the four seats are full, every session working
+  on its cycle-281 restart: WM1 fixed M119 item 3 (mask pass classes the
+  sculpted models, fe142bc3), budget and vault score next; LL1 fixed
+  M118 (1), the halo at the walls (bb1cf4a0), bloom and pond next; GR1
+  brought realm_home back under main's budget on its M117 resync
+  (d3fcceab), full checks next; AC1 rendered round 9 with D35's tinted
+  rim (84f751f1), Q3 next. OV-R20 (D37): 3D1-KT1-polish seeded from its
+  card, after 3D3-SM1-polish in the queue; both wait for a free seat.
+  Main's code did not move, so the pages were not republished.
+
 - **Cycle 281**, 8 December 2026, from about 10:10Z (session
   `session_01SNkKxnsJ2WSS5XCnNVnbKc`, started by the launcher; Opus 5.5
   at effort medium by order 7). **Nothing merged; 3D1-WM1-buildings sent
