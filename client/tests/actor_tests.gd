@@ -24,6 +24,7 @@ func run() -> void:
 	_spread_helper()
 	await _spread_in_scene()
 	_sneak_clip()
+	await _halo_is_glow()
 
 
 # A model under a world-view actor's "Rig", the way world_view.gd's `_actor` holds it.
@@ -219,3 +220,36 @@ func _sneak_clip() -> void:
 	check.call("actors: a crouching actor plays the sneak, and a model without one walks rather than stands",
 		FxMotion.model_clip(false, true, "Crouch", false, false) == "sneak" and walks,
 		"crouch %s, bare plays %s" % [FxMotion.model_clip(false, true, "Crouch", false, false), walks])
+
+
+# Round 6: a guard's lantern halo is a glow, not the guard's body. The figure
+# mask (tools/render/mask_pass.gd) leaves out a part whose name says "blob" or
+# "shadow"; a halo without one is counted as body, and in the id pass the quad
+# loses its facing and lies on the ground as a long strip, so the guard's Q3
+# measured the grass under its light.
+func _halo_is_glow() -> void:
+	var host := Node3D.new()
+	tree.root.add_child(host)
+	var bad: PackedStringArray = []
+	for kind: StringName in [&"glassgolem", &"featherkin"]:
+		var g := _actor(host, kind, Vector3(1.5, 0, 1.5), true)
+		g.set_night(true, SCOUT)
+		await tree.process_frame
+		var gear := g.find_child("guard_gear", true, false)
+		var quads := 0
+		if gear == null:
+			bad.append("%s: no guard_gear" % kind)
+		else:
+			for n: Node in gear.find_children("*", "MeshInstance3D", true, false):
+				if (n as MeshInstance3D).mesh is QuadMesh:
+					quads += 1
+					var nm := String(n.name).to_lower()
+					if not (nm.contains("blob") or nm.contains("shadow")):
+						bad.append("%s: halo named %s" % [kind, n.name])
+			if quads == 0:
+				bad.append("%s: no halo" % kind)
+		g.get_parent().get_parent().free()
+	check.call("actors: a guard's lantern halo is named as a glow, so the figure mask leaves it out of the body (Q3)",
+		bad.is_empty(), ", ".join(bad))
+	host.queue_free()
+	await tree.process_frame
