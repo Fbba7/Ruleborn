@@ -487,58 +487,6 @@
       "exceptions": []
     },
     {
-      "id": "3D1-WM1-hero-piece",
-      "title": "The hero piece (L3): the vault and its ground, sculpted, painted and lit in code, exported and loaded into the game; toon against soft shading (D16)",
-      "phase": 1,
-      "role": "WM1",
-      "model": "Opus 5.5",
-      "effort": "high",
-      "assigned_to": "WM1",
-      "files": [
-        "tools/art/world/**",
-        "!tools/art/world/props/**",
-        "client/art/world/**",
-        "!client/art/world/props/**",
-        "client/world/world_model*.gd*",
-        "client/world/building_kit.gd",
-        "client/world/kit_buildings2.gd",
-        "client/tests/world_model*_tests.gd*",
-        "docs/art/3d-quality/audit/hero/**"
-      ],
-      "deps": [],
-      "done_when": [
-        "as [`hero-piece.md`](hero-piece.md) says. The seeded card's \"toon shading and soft shading side by side\" no longer applies.",
-        "Kept from the seeded card: The vault is sculpted in code (new modules under tools/art/world/, never art/design/), painted per material with hand-painted textures and baked soft light, exported to client/art/world/, and the game loads the finished model in place of the assembled vault; other kinds keep their assembled versions",
-        "Kept from the seeded card: A test fails before the change and passes after: the vault in the heist and home scenes is the loaded model, with its foot on the ground",
-        "Kept from the seeded card: The handoff records the hours one sculpted building took (phase 2's hours are corrected from it)",
-        "Kept from the seeded card: export.mjs and harness.js are the actors track's: any change to them is asked for in the handoff, new files sit beside them",
-        "Its builder also reads docs/art/3d-quality/hero-piece.md; nothing is shown both ways (D16 decided: soft painted shading, no ink outline)",
-        "Rules 1 to 7 of docs/art/3d-quality/phase1-tasks.md: read reference/README.md (the bar and the scoring sheet), plan.md sections 4 to 8 and the card first; at least three look-and-revise rounds scored with the scoring sheet on the task's lines, each round's pictures kept in the task's audit folder; before (from the main it started on) and after pictures of every audit picture it touches, same settings; the score on the task's lines in the handoff, with what is still missing; nothing of another game copied; mask figures and the budget: line no worse than main; bash tools/run_checks.sh passes",
-        "Verifier (plan section 8): reads reference/README.md and plan sections 4 and 8, runs the blind before-and-after comparison, scores the task's lines with the scoring sheet without reading the builder's score; merges only on a gain of 'clear' or 'large' on its main picture, with no picture worse",
-        "Merges only after 3D1-M1-audit-set has merged and day 0 is stored",
-        "Done-when from the overseer's card in docs/art/3d-quality/phase1-tasks.md (cycle 224, order 9); where this list and the card differ, the card wins",
-        "The lead writes the verifier's result in docs/art/3d-quality/audit/verdicts.md in the cycle of the review, and tells the overseer of hand-offs in docs/progress/requests.md"
-      ],
-      "gate_items": [],
-      "attempts": 0,
-      "estimate_h": 16,
-      "tier": 3,
-      "critical": true,
-      "state": "merged",
-      "claim": null,
-      "prior_branch": null,
-      "prior_sha": null,
-      "ready_sha": "721a48de80117d7954f40b6f940140037e6afad5",
-      "merged_sha": "cec2fbe6",
-      "exceptions": [
-        "client/world/world_view.gd",
-        "client/tests/run.gd",
-        "client/tests/world_tests.gd"
-      ],
-      "updated_at": "2026-12-01T12:05:00Z",
-      "updated_by": "lead"
-    },
-    {
       "id": "3D1-LL1-shadows",
       "title": "Shadows that show (L1): find why the sun's shadows do not show, fix it or draw them another way (F1)",
       "phase": 1,
@@ -690,18 +638,21 @@
       "estimate_h": 18,
       "tier": 2,
       "critical": false,
-      "state": "open",
+      "state": "resync",
       "claim": null,
       "prior_branch": "claude/3d-ground",
-      "prior_sha": "d3fcceab155e96d8868bc569526b6c27421b0aea",
+      "prior_sha": "6cb5c4a8270253b554ef63f8311d3ff0e35332a0",
       "ready_sha": null,
       "merged_sha": null,
       "exceptions": [
         "client/tests/world_model_tests.gd",
-        "client/tests/kit_tests.gd"
+        "client/tests/kit_tests.gd",
+        "client/scripts/realm_screen.gd",
+        "client/world/world_view.gd",
+        "client/world/realm_kit.gd"
       ],
-      "updated_at": "2026-12-08T16:10:00Z",
-      "updated_by": "lead (cycle 288)"
+      "updated_at": "2026-12-08T20:10:00Z",
+      "updated_by": "lead (cycle 294)"
     },
     {
       "id": "3D1-WM1-buildings",
@@ -898,23 +849,24 @@
         "AC1-R8 (cycle 259): client/tests/heist_fx_tests.gd is lent for lines 286-293 only: the crouch case expects \"sneak\" and \"sneak\" joins the clips a figure may be played; the check stays exact"
       ],
       "gate_items": [],
-      "attempts": 0,
+      "attempts": 1,
       "estimate_h": 16,
       "tier": 3,
       "critical": false,
-      "state": "resync",
+      "state": "open",
       "claim": null,
-      "prior_branch": null,
-      "prior_sha": null,
+      "prior_branch": "claude/3d-actors",
+      "prior_sha": "8f0dff6dc958a9b4f67260778262c3ef8176472a",
       "ready_sha": null,
       "merged_sha": null,
       "exceptions": [
         "client/tests/creature_tests.gd",
         "client/world/fx_motion.gd",
-        "client/tests/heist_fx_tests.gd"
+        "client/tests/heist_fx_tests.gd",
+        "client/world/creature_outline.gdshader"
       ],
-      "updated_at": "2026-12-02T07:00:00Z",
-      "updated_by": "lead (cycle 259)"
+      "updated_at": "2026-12-08T20:10:00Z",
+      "updated_by": "lead (cycle 294)"
     },
     {
       "id": "3D1-LL1-life",
@@ -1176,8 +1128,8 @@
       "ready_sha": null,
       "merged_sha": null,
       "exceptions": [],
-      "updated_at": "2026-12-08T10:55:00Z",
-      "updated_by": "lead (cycle 281)"
+      "updated_at": "2026-12-08T20:10:00Z",
+      "updated_by": "lead (cycle 294)"
     },
     {
       "id": "3D1-KT1-polish",
@@ -2200,6 +2152,14 @@
       "sent_at": "2026-12-08T18:25:00Z",
       "to": "WM1",
       "text": "From the lead, cycle 292 (OV-R21, D38 in plan.md section 12): the vault's 20 of 20 no longer holds 3D1-WM1-buildings' merge; it moves to a new task, 3D1-WM1-vault (card in phase1-tasks.md), which takes your seat right after the buildings merge and must land before the slice exits. Your next ready mark is reviewed against M121's other blocking points: the budget no worse than main, Q12 no worse (realm_home's shadowed-building count back to main's 1, or a request with figures), mask_pass's freed-node fix, Q5 decoration (main's tree class or WM1-R16 with figures), and the house no murkier than main's at dusk and home. If they are met it merges with the vault as it stands (your round 34 is welcome; do not spend more rounds on the vault in this task). Finish items 2 to 4, full checks, mark ready, ack in your status file."
+    },
+    {
+      "id": "M125",
+      "to": "AC1",
+      "sent_at": "2026-12-08T20:10:00Z",
+      "ack_by": "2026-12-08T23:40:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 294: the verifier sent 3D1-AC1-actors back at 8f0dff6d on one item only (verdicts.md, 2026-12-08 20:10Z): Q3 under 5% on every figure (card, D29, D35/OV-R18) is met in 5 of 19 readings; every reading is under main's. Gain clear on all four blind pairs (heist_play at the low end of clear), no picture worse, budget and masks better than main, no code defect, every other done-when item met. AC1-R-q3's default (a) ('under main's on every figure') was the lead's, not the overseer's, so it cannot change the card: the lead asked the overseer in LEAD-OV21 (requests.md), with the ink-line anti-aliasing question. Do no tuning rounds until the answer. If the overseer accepts (a) or excludes the ink-line pixels, the task is re-checked on a fresh candidate and merges; otherwise it reopens on Q3, and also on the guards' sash (line 6: lift its saturation or value against the carpet, creature_gear.gd) and g1's shadow at play (48 shadow pixels against 922 in round 16)."
     }
   ],
   "phase_3_closed": {

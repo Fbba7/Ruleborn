@@ -85,6 +85,17 @@ Short clips join the set when the motion work starts: a sneak, a walk, a run, th
 
 ### 8 December 2026
 
+**Review R7, the buildings, 8 December 2026, 20:15Z** (asked in the chat at the overseer's check-in):
+
+- 3D1-WM1-buildings merged at fb8e52d6 (20:00Z), on its third review. Pictures: `audit/buildings/final/before/` against `audit/buildings/final/after/` (heist_play, heist_close, heist_dusk, realm_home).
+- The verifier's blind test: clear at the play camera, wide, close and dusk; slight at home; nothing worse. Whole picture 9 of 20; the vault 17 of 20 at play and close.
+- What it is not: the dome hides the drum at play size, no plinth, the house darker at dusk; at home only the vault and hearth change much.
+- The overseer's decision: kept. The vault's 20 of 20 moves to 3D1-WM1-vault, before the slice ends (D38); the owner may overrule.
+- **The owner's verdict** (saved on the page at 20:31:33Z): **Better, but not enough.** About: size and hierarchy, shape, light and shadow, detail, ground, characters, screen and UI. Score, the whole screen: 5 of 20. Score, the buildings alone: 14 of 20. "The lamp posts are weird, some shadows are not good enough, the buildings do not match the quality of Clash Of Clans. There is lack of detail on everything: for example, the ground looks like a green screen"
+- Scores side by side: whole screen, the owner 5 and the overseer 8; the buildings, the owner 14 and the overseer 13. The gap of 3 on the whole screen brings D22: the overseer re-scores lines 5 (three sizes of detail) and 8 (ground) to 0, 6 of 20.
+
+**What changes in the plan after the owner's verdict on review R7** (D39): the ground changes approach (no flat colour at the play camera, painted hues, tufts, wear, scattered detail; A12; GR1 at effort high); 3D1-WM1-vault also takes the house to the bar's materials and detail and remakes the lamp posts (A9, A11); shadows good enough everywhere join the light task (A10). The owner did not overrule D38. Request OV-R22 to the lead.
+
 **Review R6, the props, 8 December 2026, 10:15Z** (asked in the chat at the overseer's check-in):
 
 - 3D1-KT1-props merged at 7b5e9b8f (09:45Z). Pictures: `audit/props/before/` against `audit/props/after/` (heist_play, heist_close, realm_home).
