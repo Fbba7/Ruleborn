@@ -87,6 +87,12 @@ func tick(delta: float) -> void:
 		zone_ease.tick(view, delta)
 
 
+## The alarm shows at its panel and at its cause's spot, never as a red frame
+## round the whole screen (3D3-SM1-polish, D36).
+func _draw_edge(_calm: bool) -> void:
+	pass
+
+
 ## Each capture still shown, worked out without drawing it: the member `i`,
 ## where it was caught on screen `at`, the red ring's radius `ring` (0 once
 ## its burst is over), its centre `ring_at` and widest `reach` (kept off the

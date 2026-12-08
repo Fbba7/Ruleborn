@@ -21,7 +21,8 @@ const BADGE := 1.8
 const POP := 0.15
 const FADE := 0.4
 
-## The steps still shown: {level, cause, t, at: Vector3 (only with a place)}.
+## The steps still shown: {level, cause, t, at: Vector3 (only with a place),
+## body: Vector3 (a found step's body, where `at` is its finder)}.
 var steps: Array[Dictionary] = []
 ## Where the alarm panel stands, in the anchors' pixels: a Callable returning
 ## a Rect2, or none to find it from the screen holding the view (its
@@ -63,6 +64,9 @@ func read(view: WorldView, replay: RulebornReplay, now: float) -> void:
 				k["cause"] = str(c.get("cause", "Clock"))
 				if c.has("at"):
 					k["at"] = view.world_at(_tile_middle(c["at"]))
+					if k["cause"] == "Found":
+						k["body"] = k["at"]
+						k["at"] = view.world_at(_finder(replay, _tile_middle(c["at"]), int(c.get("guard", -1))))
 					if view.events != null:
 						view.events.ring(k["at"], FxSkin.ALARM, 2.4)
 			steps.append(k)
@@ -321,6 +325,23 @@ func _causes(replay: RulebornReplay) -> Dictionary:
 
 ## A tile's middle, for a cause given as a tile (Vector2i); a point (Vector2)
 ## stands as it is.
+## Where a found body was found from: the extension does not name the finder
+## (alarm_steps() gives the body's tile), so the step stands at the guard
+## nearest the body, awake, when the level rises (SM1-R10's default), or at
+## the body when none stands.
+static func _finder(replay: RulebornReplay, body: Vector2, found: int) -> Vector2:
+	var best := body
+	var near := INF
+	var guards := replay.guards()
+	for i in guards.size():
+		var g: Dictionary = guards[i]
+		var d := (g["at"] as Vector2).distance_to(body)
+		if i != found and not g["down"] and d < near:
+			near = d
+			best = g["at"]
+	return best
+
+
 static func _tile_middle(at: Variant) -> Vector2:
 	if at is Vector2i:
 		return Vector2(at) + Vector2(0.5, 0.5)

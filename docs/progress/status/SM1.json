@@ -6,14 +6,14 @@
   "agent_state": "working",
   "task_id": "3D3-SM1-polish",
   "task_state": "claimed",
-  "claimed_at": "2026-12-08T21:05:00Z",
-  "lease_until": "2026-12-09T00:05:00Z",
-  "updated_at": "2026-12-08T21:05:00Z",
-  "expected_next_update_by": "2026-12-08T21:50:00Z",
+  "claimed_at": "2026-12-08T20:10:00Z",
+  "lease_until": "2026-12-08T23:10:00Z",
+  "updated_at": "2026-12-08T20:23:00Z",
+  "expected_next_update_by": "2026-12-08T21:08:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": null,
-    "next_step": "Before pictures from main 94ab13f3 (audit set), then test-first: alarm glow at the panel, ping and capture at play size, found step at the finder."
+    "next_step": "Before pictures rendering from a clean worktree of 94ab13f3; then the ping and the capture at play size, the steady panel glow, look rounds."
   },
   "precheck": null,
   "gate_request": null,
@@ -38,7 +38,7 @@
       "to": "lead",
       "what": "The full-screen red frame is FxAnchors._draw_edge in client/world/fx_anchors.gd (driven by flash and alarm_share from fx_events.gd), not an SM1 file. 3D1-LL1-life's files exclude fx_anchors.gd, so no running task holds it. SM1 asks to remove only the _draw_edge call in _draw() and the _draw_edge function, and to update the header lines that describe the red edge. edge_alpha, flash and alarm_share stay (a11y_motion_tests and heist_fx_tests read them, unchanged); StealthAlarm's panel glow takes its strength from edge_alpha, so the motion setting still calms it.",
       "default": "SM1 makes that change on claude/3d-stealth-markers and the lead takes it as an exception at the merge, as with SM1-R8.",
-      "answered": null
+      "answered": "Withdrawn by SM1 (20:23Z): StealthAnchors overrides _draw_edge with no drawing, in its own file, so fx_anchors.gd is not edited."
     },
     {
       "id": "SM1-R10",
@@ -50,9 +50,11 @@
   ],
   "answers": [],
   "files": [
-    "client/world/stealth_*.gd (3D3-SM1-finish: the alarm ping, the capture burst, the playfield clip, the finish)",
-    "client/tests/stealth*_tests.gd",
-    "docs/art/3d-quality/audit/3D3-SM1-finish/**"
+    "client/world/stealth_*.gd and their .uid files",
+    "client/tests/stealth*_tests.gd and .uid",
+    "docs/art/3d-quality/audit/3D3-SM1-polish/**",
+    "docs/progress/SM1.md",
+    "docs/progress/status/SM1.json"
   ],
-  "next_step": "Render the before pictures from main 94ab13f3 with the audit set."
+  "next_step": "Before pictures rendering from a clean worktree of 94ab13f3; then the ping and the capture at play size, the steady panel glow, look rounds."
 }

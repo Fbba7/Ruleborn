@@ -17,6 +17,7 @@ func _init(t: SceneTree, c: Callable) -> void:
 
 func run() -> void:
 	_real_steps()
+	await _no_red_frame()
 	await _clock_step()
 	await _ring_in_playfield()
 	await _ring_flat_under_panel()
@@ -24,6 +25,7 @@ func run() -> void:
 	await _glow_hugs_panel()
 	await _ripple_tapers()
 	await _placed_step()
+	await _found_at_finder()
 	await _bell_rung()
 	await _placed_in_playfield()
 	await _calm_and_restart()
@@ -62,6 +64,30 @@ func _to_step(view: WorldView, replay: RulebornReplay) -> void:
 		replay.step()
 		view.describe()
 		view.anchors.tick(1.0 / RulebornReplay.ticks_per_second())
+
+
+## 3D3-SM1-polish (D36): an alarm step no longer tints the whole screen's edge
+## red; the step shows at the alarm panel and at its cause's spot.
+func _no_red_frame() -> void:
+	var replay := _heist()
+	var view := _view(replay)
+	await tree.process_frame
+	await tree.process_frame
+	var a := view.anchors as StealthAnchors
+	a.alarm.panel = func() -> Rect2: return Rect2(200, 40, 140, 70)
+	a.tick(0.0)
+	await _to_step(view, replay)
+	a.flash = 1.0
+	a.alarm_share = 0.5
+	FxPen.begin(a)
+	a._draw_edge(false)
+	var edge := FxPen.gathered(a)
+	FxPen._pen(a).indices = PackedInt32Array()
+	FxPen.end(a)
+	check.call("an alarm step draws no red frame round the screen's edge; it shows at the panel and the cause "
+			+ "(D36)", edge == 0 and a.alarm.glow(a, false).size() > 0, "edge triangles %d" % edge)
+	view.queue_free()
+	await tree.process_frame
 
 
 ## The extension's own `alarm_steps()` (plan D33) names each level's cause:
@@ -342,6 +368,39 @@ func _placed_step() -> void:
 	check.call("an alarm step with a place pings at its source in the world, the bell post or the found body "
 			+ "(alarm_steps(), plan D33)", placed and a.alarm.pulse(a._time) > 0.8,
 		"%s at %s" % [marks, spot])
+	view.queue_free()
+	await tree.process_frame
+
+
+## 3D3-SM1-polish (card: a "found" step is placed where the guard found the
+## body): a Found step pings at the guard standing nearest the body when the
+## level rises (SM1-R10's default), not at the knocked-out guard's own tile.
+func _found_at_finder() -> void:
+	var replay := _heist()
+	var view := _view(replay)
+	await tree.process_frame
+	await tree.process_frame
+	var a := view.anchors as StealthAnchors
+	a.alarm.panel = func() -> Rect2: return Rect2(200, 40, 140, 70)
+	var g0: Vector2 = replay.guards()[0]["at"]
+	var body := Vector2i(g0.floor()) + Vector2i(2, 0)
+	a.alarm.causes = func(_r: RulebornReplay) -> Array:
+		return [{"level": 1, "tick": replay.tick(), "cause": "Found", "at": body, "guard": 99}]
+	a.tick(0.0)
+	await _to_step(view, replay)
+	var mid := Vector2(body) + Vector2(0.5, 0.5)
+	var best := Vector2.INF
+	for g: Dictionary in replay.guards():
+		if not g["down"] and (g["at"] as Vector2).distance_to(mid) < best.distance_to(mid):
+			best = g["at"]
+	var step: Dictionary = a.alarm.steps[0] if a.alarm.steps.size() == 1 else {}
+	var at: Vector3 = step.get("at", Vector3.INF)
+	var finder := view.world_at(best)
+	var lying := view.world_at(mid)
+	check.call("a found step pings where the guard found the body (the guard standing nearest it), not at the "
+			+ "knocked-out guard's tile (3D3-SM1-polish, SM1-R10)",
+		at.distance_to(finder) < 0.05 and at.distance_to(lying) > 0.5 and step.get("body", Vector3.INF) == lying,
+		"step %s, finder %s, body %s" % [step, finder, lying])
 	view.queue_free()
 	await tree.process_frame
 
