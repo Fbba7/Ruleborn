@@ -740,5 +740,94 @@
   ],
   "decision": "Kept: the props now read as painted objects with a lit and a shaded side, and the island looks fuller from the play camera. The boulder and the smeared canopies go to the props' polish with the buildings.",
   "next": "The sculpted buildings with the bigger vault, then the ground and the characters."
+ },
+ {
+  "id": "R7",
+  "day": "2026-12-08",
+  "askedAt": "2026-12-08T20:15:00Z",
+  "component": "Buildings: the sculpted vault and house",
+  "task": "3D1-WM1-buildings",
+  "askScore": true,
+  "sceneScore": 8,
+  "pieceLabel": "The buildings alone",
+  "pieceScore": 13,
+  "oneLine": "The buildings are now sculpted and painted in advance instead of assembled from plain shapes: the vault is the largest building in the realm, with a ribbed dome, gold bands and a lit doorway, and the house has a shingled roof, brick walls and warm windows. The ground, light and characters are as they were.",
+  "pairs": [
+   {
+    "label": "Heist, play camera (the game's real view)",
+    "before": "audit/buildings/final/before/heist_play.jpg",
+    "after": "audit/buildings/final/after/heist_play.jpg"
+   },
+   {
+    "label": "Heist, close zoom",
+    "before": "audit/buildings/final/before/heist_close.jpg",
+    "after": "audit/buildings/final/after/heist_close.jpg"
+   },
+   {
+    "label": "Heist at dusk",
+    "before": "audit/buildings/final/before/heist_dusk.jpg",
+    "after": "audit/buildings/final/after/heist_dusk.jpg"
+   },
+   {
+    "label": "The realm at home",
+    "before": "audit/buildings/final/before/realm_home.jpg",
+    "after": "audit/buildings/final/after/realm_home.jpg"
+   }
+  ],
+  "bar": {
+   "max": 20,
+   "marks": [
+    {
+     "at": 5,
+     "kind": "scene",
+     "label": "Your score of the whole screen at R6"
+    },
+    {
+     "at": 8,
+     "kind": "scene",
+     "label": "The whole screen now, overseer"
+    },
+    {
+     "at": 16,
+     "kind": "target",
+     "label": "Where the slice must end: 16 of 20 (D21)"
+    }
+   ],
+   "note": "The whole heist picture at the play camera, on all ten lines."
+  },
+  "facts": [
+   [
+    "Merged",
+    "3D1-WM1-buildings (fb8e52d6), 8 December 20:00Z, phase 1, on its third review"
+   ],
+   [
+    "Blind test",
+    "Clear at the play camera, wide, close and dusk; slight at home; nothing worse"
+   ],
+   [
+    "Verifier score, whole picture",
+    "9 of 20"
+   ],
+   [
+    "Verifier score, the vault",
+    "17 of 20 at play and close; your 20 of 20 now holds the slice's end (D38)"
+   ],
+   [
+    "Cost",
+    "Fewer triangles and one call less in every heist picture; home about 1,200 triangles more, to be won back"
+   ]
+  ],
+  "weak": [
+   "At play size the vault's dome hides its drum, so it reads top-heavy.",
+   "The vault has no plinth or footing; it sits on the grass.",
+   "The house is darker than before; at dusk its front wall and door are hard to read.",
+   "At home only the vault and the hearth change much; the other buildings there are little changed."
+  ],
+  "notDone": [
+   "3D1-WM1-vault starts now: the vault from 17 to your 20 of 20 (a plinth, more of the drum showing), before the slice ends (D38).",
+   "The light is now judged on these buildings (D35)."
+  ],
+  "decision": "Kept: the buildings are the biggest single change so far, and every heist picture is clearly better. The vault's last points go to its own task, and you can overrule that here: if you want the vault at 20 of 20 before anything else merges, say so.",
+  "next": "The light's review on the new buildings, then the ground and the characters; the vault's finish beside them."
  }
 ]

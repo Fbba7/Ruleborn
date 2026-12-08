@@ -22,6 +22,18 @@ The scoring sheet and the ratings are in [`reference/README.md`](../reference/RE
 
 ## Entries
 
+### 3D1-WM1-buildings, 2026-12-08 20:00Z: merged at fb8e52d6
+
+- **Main picture:** before and after `heist_play` (branch `claude/3d-world-models` at 3cb43249, on candidate e8893989 = main 0c6d1101 + 3cb43249); also heist_world, heist_close, heist_dusk, realm_home. The verifier rendered both sides itself; the renders are in the cycle's scratch space, not committed.
+- **Blind comparison:** five pairs, all to the branch: heist_play, heist_world, heist_close and heist_dusk clear (the vault much better; the house darker with more detail); realm_home slight (the vault better, the rest little changed). No picture worse.
+- **Score:** the vault 17/20 at play and at close (lines 1 to 7: 1, 2, 1, 2, 2, 2, 2; the dome hides the drum at play size, and the foot has no plinth). Whole heist_play 9/20 (main about 6). Scored without reading the builder's score. By D38 the vault's 20/20 moves to 3D1-WM1-vault, before the slice's exit.
+- **Budget:** heist_play 59,158 to 58,718 triangles and 91 to 90 calls; heist_world 58,848 to 58,408, 90 to 89; heist_close 54,046 to 53,606, 82 to 81; heist_dusk 58,896 to 58,504, 90 to 89; realm_home 22,716 to 23,885 triangles (25,409 to 25,639 with outlines), 95 to 95 calls. WM1-R18 granted with a condition (below).
+- **Masks:** all five renders complete, no "previously freed instance" and no script error in any render log; `_unbatch` holds the world's rebuild during the pass (tools/render/mask_pass.gd:398-404) and `_unhide` guards (:320-323). Q3, Q4, Q6, Q11 within noise. The Ground pieces now draw as one GroundBatch (client/world/world_model.gd:433, :446-496) and the feet patches show.
+- **House at dusk (D38):** darker but not murkier at heist_dusk by the blind look (roof ramp, brick, shingles and warm windows read better than main's flat box); equal at realm_home.
+- **Rulings:** WM1-R16 granted (Q5's rise is decoration classed by ancestry; Q5 re-baselined to the branch's figures). WM1-R17 granted with a condition (heist foot ratios all better; realm_home's lighter feet come from LL1's MODEL_UNDER, a follow-up for LL1). WM1-R18 granted with a condition (3D1-WM1-vault brings realm_home back to 25,409 triangles with outlines or fewer, or the plan writes a home triangle budget). WM1-R19 granted.
+- **Still missing (into 3D1-WM1-vault):** the vault to 20/20 (a plinth or footing, line 3; more of the drum showing at play size, line 1); R18's condition; optionally the house's front wall and door at dusk. Pre-existing, not this task: a null access in client/tests/shots/stage_fixtures.gd:60 on the first `_home` call.
+- **Checks:** full checks PASS on e8893989 (tools/run_checks.sh); the verifier's own run: WorldTests, LookLightShadowsTests, WorldModelTests 90/90, export_world 5/5, gdlint clean on the 10 changed client files.
+
 ### 3D1-GR1-ground, 2026-12-08 16:10Z: sent back
 
 - **Main picture:** before and after `heist_play` (branch `claude/3d-ground` at 3792b147, on a local candidate onto main 58e068f6, cf4f6399); also heist_world, heist_close, heist_dusk, realm_home. The verifier rendered both sides itself; the renders are in the cycle's scratch space, not committed.

@@ -2,9 +2,9 @@
   "_comment": "The live backlog (docs/guides/agent-protocol.md, 'The task format'); the lead writes it on main. Since 25 November 2026 the product tasks are the 3D quality wave (docs/art/3d-quality/plan.md, section 6 'Phases' and section 7 'Tracks'), started by the owner (CLAUDE.md order 1). Models and efforts follow CLAUDE.md order 7: each task names its model and effort; every task is reviewed by a verifier on Opus 5.5 at effort high before it merges. Tasks of the UI wave are kept below as history. Owner tasks (assigned_to 'owner') are never claimed by an agent.",
   "wave": "3D quality wave",
   "phase": 1,
-  "updated_at": "2026-12-08T11:20:00Z",
-  "updated_by": "lead (cycle 282)",
-  "stop_at": "2026-12-08T21:00:00Z",
+  "updated_at": "2026-12-08T18:25:00Z",
+  "updated_by": "lead (cycle 292)",
+  "stop_at": "2026-12-09T21:00:00Z",
   "lease_hours": 3,
   "status_every_minutes": 45,
   "check_minutes": 25,
@@ -649,10 +649,12 @@
         "client/world/stage_town.gd",
         "client/tests/world_tests.gd",
         "client/world/look_light_card.gdshader*",
-        "client/world/look_light_cards.gd.uid"
+        "client/world/look_light_cards.gd.uid",
+        "client/world/world_model.gdshader",
+        "client/world/world_model_batch.gdshader"
       ],
-      "updated_at": "2026-12-08T04:05:00Z",
-      "updated_by": "lead (cycle 278)"
+      "updated_at": "2026-12-08T20:05:00Z",
+      "updated_by": "lead (cycle 294)"
     },
     {
       "id": "3D1-GR1-ground",
@@ -740,19 +742,20 @@
         "OV-R3 / D20 (owner's verdict, 1 December 2026; card in docs/art/3d-quality/phase1-tasks.md wins): the vault becomes the largest building of the realm, about 1.6 times its present height and width at the play camera, taller and wider than any other building; its base stays on its own tile, the crew's lanes stay open, and heads and markers by it stay at least 80% visible. The verifier checks the vault's size on the play-camera picture.",
         "OV-R4 / D20 (owner's verdict of 13:21Z, 1 December 2026; card wins): the vault scores 20 of 20 on the scoring sheet, lines 1 to 7 each at 2, at the play camera and at the close zoom, scored blind by the verifier (the dome's shade side clearly darker than its lit side; its tiles reading at play size); a vault under 20 of 20 goes back to WM1",
         "OV-R5 / D21: the slice is judged on the whole heist_play picture (at least 16 of 20, no line at 0); this task's lines (outline, three tones, materials, detail, form) are the ones the owner named",
-        "D25 (plan.md section 12; OV-R8, cycle 248): starts now, in its own files; merges only after 3D1-LL1-shadows and 3D1-LL1-light are on main, with its pictures rendered on that main and the route's conditions (plan section 6) checked there"
+        "D25 (plan.md section 12; OV-R8, cycle 248): starts now, in its own files; merges only after 3D1-LL1-shadows and 3D1-LL1-light are on main, with its pictures rendered on that main and the route's conditions (plan section 6) checked there",
+        "D38 (OV-R21, cycle 292; plan.md section 12, card wins): the vault's 20 of 20 (D20, OV-R4) no longer holds this task's merge; it moves to 3D1-WM1-vault, before the slice exits (3D1-M1-slice). This task merges on its next review if its other blocking points are met (the budget no worse than main, the mask pass, the house no murkier than main's at dusk and home), with the vault as it stands. The owner sees the buildings as review R7 and may restore D20's old timing."
       ],
       "gate_items": [],
-      "attempts": 2,
+      "attempts": 3,
       "estimate_h": 26,
       "tier": 3,
       "critical": false,
-      "state": "open",
+      "state": "merged",
       "claim": null,
       "prior_branch": "claude/3d-world-models",
-      "prior_sha": "9de69141e09fb7bc7fd194a9ec6c2a731efe62aa",
-      "ready_sha": null,
-      "merged_sha": null,
+      "prior_sha": "3cb43249",
+      "ready_sha": "3cb43249",
+      "merged_sha": "fb8e52d6",
       "exceptions": [
         "client/world/world_view.gd",
         "client/world/fx_ground.gd",
@@ -762,8 +765,49 @@
         "client/tests/look_light_shadows_tests.gd",
         "tools/render/mask_pass.gd"
       ],
-      "updated_at": "2026-12-08T10:55:00Z",
-      "updated_by": "lead (cycle 281)"
+      "updated_at": "2026-12-08T20:05:00Z",
+      "updated_by": "lead (cycle 294)"
+    },
+    {
+      "id": "3D1-WM1-vault",
+      "title": "The vault to 20 of 20 (D38): the vault's model, paint and loader brought to every scoring line at 2, at play and close up",
+      "phase": 1,
+      "role": "WM1",
+      "model": "Opus 5.5",
+      "effort": "high",
+      "assigned_to": "WM1",
+      "files": [
+        "tools/art/world/**",
+        "!tools/art/world/props/**",
+        "client/art/world/**",
+        "!client/art/world/props/**",
+        "client/world/world_model*.gd*",
+        "client/world/building_kit.gd",
+        "client/world/kit_buildings2.gd",
+        "client/tests/world_model*_tests.gd*",
+        "docs/art/3d-quality/audit/3D1-WM1-vault/**",
+        "docs/art/3d-quality/audit/buildings/**"
+      ],
+      "deps": [
+        "3D1-WM1-buildings"
+      ],
+      "done_when": [
+        "the vault scores 20 of 20 on the scoring sheet at the play camera and close up, scored blind by the verifier (every line it is rated on at 2); it stays at least 1.5 times the hearth's area at play (D20, D29); the budget holds (rule 6); no picture worse than main (from its card in phase1-tasks.md, D38, OV-R21). Files as 3D1-WM1-buildings, for the vault's model, paint and loader only. Takes WM1's seat once 3D1-WM1-buildings has merged; must merge before 3D1-M1-slice exits. Rules 1 to 7 of phase1-tasks.md; the verifier (plan section 8) scores blind without reading the builder's score."
+      ],
+      "gate_items": [],
+      "attempts": 0,
+      "estimate_h": 6,
+      "tier": 3,
+      "critical": false,
+      "state": "open",
+      "claim": null,
+      "prior_branch": "claude/3d-world-models",
+      "prior_sha": "3cb43249",
+      "ready_sha": null,
+      "merged_sha": null,
+      "exceptions": [],
+      "updated_at": "2026-12-08T20:05:00Z",
+      "updated_by": "lead (cycle 294)"
     },
     {
       "id": "3D1-KT1-props",
@@ -2148,6 +2192,14 @@
       "ack_by": "2026-12-08T19:10:00Z",
       "acked_at": null,
       "text": "From the lead, cycle 288: the verifier sent 3D1-GR1-ground at 3792b147 back (local candidate on main 58e068f6; verdicts.md, 16:10Z). Met: budget not worse; Q3 for g0 (thin at heist_dusk, +0.0276 against 0.03, keep it in view); Q5 and Q12 better on the heist pictures; realm_home slight gain; paths accepted as on main; full checks pass; GR1-R4 and ground test 6 still stand. Blocking (M120 items 1 to 3): (1) heist_play gains nothing in the blind pair (picked main; the drift reads as faint flat pink stamps): make the patchwork coarser and stronger, about 0.15 to 0.2 in lightness and value at a larger noise scale (kit_ground.gd:258-263), and strengthen the worn apron (:280) so the ground shows clear zones; (2) realm_home Q12: the well reads 0.875 against main's 0.829 and the shadowed-building count fell from 1 to 0: deepen the contact shade (kit_ground.gd:315-316, 0.2 is too weak; try 0.3 or a wider band at the footprint) or restore main's darker shade near buildings, and tighten ground_tests.gd:264 from 0.88 to M120's 0.85 with an n of 1 or more assert. GR1-R5's waiver is refused: M120 asks for under 0.85 with n of 1, and the candidate regresses from main; (3) banks, terraces and shore do not read in heist_world or realm_home: stronger riser soil tint (island_builder.gd:235, steep*0.2 is too faint) or a darker lip on each step, and/or a taller terrace (:33 TERRACE 0.16), and a shore that reads beyond a darker rim (:35, :136-137). Use systematic-debugging and receiving-code-review; mark ready again when the blind pair at heist_play is clear."
+    },
+    {
+      "ack_by": "2026-12-08T21:25:00Z",
+      "acked_at": null,
+      "id": "M124",
+      "sent_at": "2026-12-08T18:25:00Z",
+      "to": "WM1",
+      "text": "From the lead, cycle 292 (OV-R21, D38 in plan.md section 12): the vault's 20 of 20 no longer holds 3D1-WM1-buildings' merge; it moves to a new task, 3D1-WM1-vault (card in phase1-tasks.md), which takes your seat right after the buildings merge and must land before the slice exits. Your next ready mark is reviewed against M121's other blocking points: the budget no worse than main, Q12 no worse (realm_home's shadowed-building count back to main's 1, or a request with figures), mask_pass's freed-node fix, Q5 decoration (main's tree class or WM1-R16 with figures), and the house no murkier than main's at dusk and home. If they are met it merges with the vault as it stands (your round 34 is welcome; do not spend more rounds on the vault in this task). Finish items 2 to 4, full checks, mark ready, ack in your status file."
     }
   ],
   "phase_3_closed": {
