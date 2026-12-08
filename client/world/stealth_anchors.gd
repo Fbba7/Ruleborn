@@ -53,6 +53,9 @@ var alarm := StealthAlarm.new()
 ## playfield (D4-S23-02): {i, bounds}, the guards' and the crew's.
 var guard_marks: Array[Dictionary] = []
 var crew_marks: Array[Dictionary] = []
+## How many times into_playfield searched for a move (the tests' measure of
+## its cost, §21.3).
+var searches := 0
 ## Each guard's last state and when it changed: index -> {state, t}.
 var _seen_state := {}
 ## The replay `_seen_state` belongs to.
@@ -62,6 +65,8 @@ var _filled := {}
 ## Whether `_on_screen` is placing a crew member's chip (FxAnchors' `_draw_crew`
 ## asks it once a member, for the point over the head).
 var _crew_at := false
+## The screen's panels while a paint runs, read once for all its marks.
+var _panels: Variant = null
 
 
 ## Forgets the last states when the view shows another replay, so no guard
@@ -328,6 +333,27 @@ func _on_screen(at: Vector3) -> Vector2:
 	return p + push
 
 
+## A paint reads the screen's panels once, for every mark it keeps off them
+## (§21.3's frame budget on a phone).
+func _paint() -> void:
+	_panels = null
+	_panels = _all_panels()
+	super._paint()
+	_panels = null
+
+
+## The screen's panels (keep_off, keep_soft), each once: while a paint runs,
+## as read at its start.
+func _all_panels() -> Array:
+	if _panels != null:
+		return _panels
+	var out: Array = []
+	for r: Variant in super._all_panels():
+		if not out.has(r):
+			out.append(r)
+	return out
+
+
 ## The least move that takes `box` inside the screen and off every panel
 ## (keep_off, keep_soft): first onto the screen where it hangs past an edge,
 ## then aside, up or down past one panel or two (stacked panels at once), the
@@ -340,6 +366,11 @@ func into_playfield(box: Rect2) -> Vector2:
 		onto = box.position.clamp(Vector2.ZERO, size - box.size) - box.position
 	var b := Rect2(box.position + onto, box.size)
 	var panels := _all_panels()
+	# A box on screen and clear of every panel needs no move: the search's
+	# first try, the zero move, costs nothing, and no other costs less.
+	if screen.encloses(b) and not panels.any(func(r: Rect2) -> bool: return b.intersects(r)):
+		return onto
+	searches += 1
 	var xs: Array[float] = [0.0]
 	var ys: Array[float] = [0.0]
 	for r: Rect2 in panels:

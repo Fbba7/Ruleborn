@@ -72,7 +72,29 @@
     first reading at crew position (0, 0)). It fails the same way on main and
     passes in the full suite. It was not changed.
 - **Review R5:** 3D3-SM1-orders is shown to the owner with this task (D33).
-REVIEW_PLACEHOLDER
+- **Code review** (requesting-code-review, a reviewer on the diff from main
+  to 90b888f4; receiving-code-review on its report). Two important findings,
+  both fixed test first:
+  - **The cost of keeping marks off the panels** (§21.3). Each mark's
+    `into_playfield` read the screen's panels again and searched even when
+    the mark was clear of them. Now a paint reads the panels once
+    (`_paint` caches `_all_panels`, deduped), and a mark on screen and clear
+    of every panel returns at once, with no search. The results are the
+    same: the zero move was the search's first try and cost nothing. Test:
+    `_panels_once` (stealth_finish_tests.gd) failed with 10 panel reads in a
+    paint and a search for a clear mark, and now passes.
+  - **No end-to-end test of a placed cause.** Every placed-step test stubbed
+    `causes`. `_bell_rung` (stealth_alarm_tests.gd) lands a crew member next
+    to a real bell post and walks onto it. The extension's own
+    `alarm_steps()` names the bell at its tile (tick 63, before the clock),
+    and the ping stands on that tile. A mutation of the expected cause makes
+    it fail.
+  - **Minor findings left for the lead** (default: follow-ups after R5):
+    callouts can overlap one another when the clock catches the whole crew at
+    once; `_on_screen` matches a crew member to its chip by position; the
+    replay's `keep_off` depends on the order of the screen's children; a
+    "Found" step pings at the body, not at the guard who found it; each
+    placed step draws two rings (ground and screen), for R5 to judge.
 
 ### Send-back M100 (verifier at 1c64928f), 2 December 2026, cycle 260
 

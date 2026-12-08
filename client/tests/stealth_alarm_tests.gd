@@ -24,6 +24,7 @@ func run() -> void:
 	await _glow_hugs_panel()
 	await _ripple_tapers()
 	await _placed_step()
+	await _bell_rung()
 	await _placed_in_playfield()
 	await _calm_and_restart()
 	await _panel_found()
@@ -337,6 +338,52 @@ func _placed_step() -> void:
 	check.call("an alarm step with a place pings at its source in the world, the bell post or the found body "
 			+ "(alarm_steps(), plan D33)", placed and a.alarm.pulse(a._time) > 0.8,
 		"%s at %s" % [marks, spot])
+	view.queue_free()
+	await tree.process_frame
+
+
+## End to end, with the extension's own causes (code review of
+## 3D3-SM1-finish): a crew member walks onto a real bell post before the
+## clock's first rise; alarm_steps() names the bell at its tile, and the step
+## pings there, not from the panel.
+func _bell_rung() -> void:
+	var base := RulebornReplay.new()
+	base.start("7", RulebornReplay.ticks_per_second() * 90, 3, WorldTests.island())
+	var s: Vector2i = base.reaching()[0]
+	var isle := RulebornIsland.new()
+	isle.read(WorldTests.island())
+	var bell := Vector2i(-1, -1)
+	for d: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+		var t := s + d
+		if t.x >= 0 and t.y >= 0 and t.x < isle.side() and t.y < isle.side() and isle.ground(t.x, t.y) == "":
+			bell = t
+			break
+	isle.set_ground(bell.x, bell.y, "bell_post")
+	var replay := RulebornReplay.new()
+	replay.start("7", RulebornReplay.ticks_per_second() * 90, 3, isle.bytes())
+	replay.give(0, HeistController.Kind.LAND, s.x * 256 + 128, s.y * 256 + 128)
+	for i in RulebornReplay.ticks_per_second() * 2:
+		replay.step()
+	replay.give(0, HeistController.Kind.MOVE_TO, bell.x * 256 + 128, bell.y * 256 + 128)
+	var view := _view(replay)
+	await tree.process_frame
+	await tree.process_frame
+	var a := view.anchors as StealthAnchors
+	a.alarm.panel = func() -> Rect2: return Rect2(200, 40, 140, 70)
+	a.tick(0.0)
+	await _to_step(view, replay)
+	var steps: Array = replay.alarm_steps()
+	var first: Dictionary = steps[0] if not steps.is_empty() else {}
+	var marks := a.alarm.marks(a, a._metre(), false)
+	var spot := a._on_screen(view.world_at(Vector2(bell) + Vector2(0.5, 0.5)))
+	var rung: bool = bell.x >= 0 and replay.tick() < RulebornReplay.ticks_per_second() * 30 \
+		and str(first.get("cause", "")) == "Bell" and first.get("at") == bell \
+		and not a.alarm.steps.is_empty() and str(a.alarm.steps[0]["cause"]) == "Bell" \
+		and marks.size() == 1 and not bool(marks[0]["from_panel"]) \
+		and (marks[0]["at"] as Vector2).distance_to(spot) < 2.0
+	check.call("a crew member bumping a real bell post raises the alarm with the bell's cause at its tile, and "
+			+ "the step pings there (alarm_steps(), plan D33, code review)", rung,
+		"bell %s, tick %d, steps %s, marks %s at %s" % [bell, replay.tick(), steps, marks, spot])
 	view.queue_free()
 	await tree.process_frame
 

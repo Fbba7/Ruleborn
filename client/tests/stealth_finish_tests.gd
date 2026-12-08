@@ -18,6 +18,7 @@ func run() -> void:
 	await _capture()
 	await _playfield()
 	await _replay_playfield()
+	await _panels_once()
 	_painted()
 	await _zones_ease()
 	await _meter_fill()
@@ -342,6 +343,59 @@ func _meter_fill() -> void:
 
 
 ## Two frames, the anchors drawn in the last.
+## Keeping the marks off the panels stays cheap on a phone (§21.3's frame
+## budget, code review of 3D3-SM1-finish): a paint with no guard's words reads
+## the screen's panels once, however many marks it places, and a mark already clear of them, on
+## screen, is not searched for a move; one under a panel still is, to the
+## same place, a panel listed twice or not.
+func _panels_once() -> void:
+	var replay := RulebornReplay.new()
+	replay.start("7", 200, 3, WorldTests.island())
+	var s: Vector2i = replay.reaching()[0]
+	replay.give(0, HeistController.Kind.LAND, s.x * 256 + 128, s.y * 256 + 128)
+	for i in 40:
+		replay.step()
+	var view := WorldView.new()
+	view.size = Vector2(540, 1170)
+	tree.root.add_child(view)
+	view.show_replay(replay)
+	view.follow = [0]
+	view.describe()
+	await _drawn(view)
+	var a := view.anchors as StealthAnchors
+	var calls := [0]
+	var strip: Array = []
+	for k in 30:
+		strip.append(Rect2(500, 20 + k * 30, 36, 24))
+	a.keep_off = func() -> Array:
+		calls[0] += 1
+		return strip + strip.slice(0, 10)
+	a.queue_redraw()
+	await tree.process_frame
+	calls[0] = 0
+	await tree.process_frame
+	var marks := a.guard_marks.size() + a.crew_marks.size()
+	var per_paint := int(calls[0])
+	a.searches = 0
+	var clear := a.into_playfield(Rect2(100, 400, 80, 80))
+	var clear_searches := a.searches
+	var under := a.into_playfield(Rect2(470, 100, 60, 60))
+	a.keep_off = func() -> Array: return strip
+	var once := a.into_playfield(Rect2(470, 100, 60, 60))
+	var moved := Rect2(Vector2(470, 100) + under, Vector2(60, 60))
+	var off := true
+	for r: Rect2 in strip:
+		off = off and not moved.intersects(r)
+	check.call("a paint reads the panels once for all its marks, a mark clear of them is not searched, one "
+			+ "under them moves off them, a panel listed twice or not (§21.3, code review)",
+		marks >= 2 and per_paint == 1 and clear == Vector2.ZERO and clear_searches == 0 and a.searches == 2
+			and off and under == once,
+		"marks %d, panel reads in a paint %d, clear %s (%d searches), under %s, once %s, searches %d"
+			% [marks, per_paint, clear, clear_searches, under, once, a.searches])
+	view.queue_free()
+	await tree.process_frame
+
+
 func _drawn(view: WorldView) -> void:
 	view.anchors.queue_redraw()
 	await tree.process_frame
