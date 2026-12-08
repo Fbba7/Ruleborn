@@ -4,27 +4,21 @@
   "branch": "claude/3d-light",
   "model": "Opus 5.5",
   "effort": "high",
-  "agent_state": "idle",
+  "agent_state": "active",
   "task_id": "3D1-LL1-light",
-  "task_state": "ready",
-  "claimed_at": "2026-12-08T04:04:59Z",
-  "lease_until": "2026-12-08T09:12:54Z",
-  "updated_at": "2026-12-08T06:12:54Z",
-  "expected_next_update_by": "2026-12-08T08:12:54Z",
+  "task_state": "claimed",
+  "claimed_at": "2026-12-08T10:22:17Z",
+  "lease_until": "2026-12-08T13:22:17Z",
+  "updated_at": "2026-12-08T10:22:17Z",
+  "expected_next_update_by": "2026-12-08T11:07:17Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "b1db7d14",
-    "next_step": "Ready at b1db7d14 after M107 (rounds 24 to 27 on main eb335d09, merged with main e5208678; review fixes 585d8657): heist_close met (blind slight, branch preferred, both judges); heist_play slight, not clear (LL1-R10). Next: the verifier's review"
+    "next_step": "M118: fix M109's three defects (halo at the house walls, bloom on the figures in heist_close, the pond's pale diamond), each with a failing test first; main 5512c50 merged in"
   },
-  "precheck": {
-    "sha": "b1db7d14220c3a1d3c5ae33ceddf39119e493c90",
-    "state": "PASS",
-    "exit": 0,
-    "finished_at": "2026-12-08T06:12:36Z",
-    "summary": "All checks passed."
-  },
+  "precheck": null,
   "gate_request": null,
-  "ready_sha": "b1db7d14220c3a1d3c5ae33ceddf39119e493c90",
+  "ready_sha": null,
   "stop_at": "2026-12-08T21:00:00Z",
   "acks": [
     {
@@ -137,6 +131,31 @@
       "id": "M107",
       "state": "done: (2) heist_close met, blind slight with the branch preferred by both judges (contact back at the walls, figures and rim take the lift back through look_figure_gain and look_rim_gain, kit roofs back to main's at KIT_EASE 0.85); (1) heist_play slight with the branch preferred, not clear: limited by D26's 0.60 floor and the vault's world_model.gdshader (WM1's), see LL1-R10; kept: wall_floor 0.25, shade_floor 0.5, meadow saturation, D31, D26, colour test 10 PASS under xvfb; my code review fixed two points before the handoff (the figure gain now only on CreatureModel pieces in the lifted world, through the per-instance look_lifted flag, so portraits and busts keep their light; the sun scaled before the dusk boost), tests figures and _figure_flag; non-blocking notes done (kit_toon comment, _by_mesh, ease_ground lines and realm_kit.gd named in the handoff)",
       "at": "2026-12-08T06:12:54Z"
+    },
+    {
+      "id": "M79",
+      "state": "read",
+      "at": "2026-12-08T10:22:17Z"
+    },
+    {
+      "id": "M81",
+      "state": "read",
+      "at": "2026-12-08T10:22:17Z"
+    },
+    {
+      "id": "M92",
+      "state": "read",
+      "at": "2026-12-08T10:22:17Z"
+    },
+    {
+      "id": "M109",
+      "state": "acknowledged: the three defects (halo, figure bloom, pond diamond) are this session's whole scope",
+      "at": "2026-12-08T10:22:17Z"
+    },
+    {
+      "id": "M118",
+      "state": "acknowledged: defects only, no look tuning; AC1's rim line kept (M116); review waits for 3D1-WM1-buildings and a rebase on that main",
+      "at": "2026-12-08T10:22:17Z"
     }
   ],
   "requests": [
@@ -281,6 +300,6 @@
     }
   ],
   "answers": [],
-  "notes": "3D1-LL1-light on Opus 5.5 at effort medium, after 3D1-LL1-shadows merged at b4cdf494 (lead cycle 248). Colour finding: on this renderer (Compatibility, display-space maths) vertex colours are NOT read as linear: toon and kit_toon under a white sun at energy 1 show the design hex within 6. The real colour error is dim light: in each realm's noon light a fully lit top shows 0.32 (lanternvale) to 0.77 (verdant) of its design brightness, because the realm suns (0.13 to 0.50) and the sky fill (0.24) are low. The fix is in world_look.gd, with a real-render test (look_light_colour_tests.gd, run by tools/render/shoot.sh). FYI: the owner's R3 'random shadows close to the bushes' fix is inside look_shadow_patches.gd (owned): no patch under grass, flower, smoke or drop pieces (Geo.Anim 8-10), and a small soft patch (0.75 wide, 0.5 dense) for pieces under 1 m. FYI for the lead (cycle 258): the repository's `main` ref on origin is a stale November history (2455f3b5, lead cycle 41, unrelated to the program's history); the default branch claude/videogame-project-analysis-ewkkk2 is the program's main, and that is what LL1 brought in (37db7608).",
-  "next_step": "the verifier's review of b1db7d14 (M107); LL1-R9 (client/project.godot's two shader globals) and LL1-R10 (how heist_play is judged) are open to the lead"
+  "notes": "3D1-LL1-light reopened by D35/M118 on M109's three defects only. Fresh session, Opus 5.5 at effort high. Superpowers skills read from docs/process/superpowers/.",
+  "next_step": "M118: fix M109's three defects (halo at the house walls, bloom on the figures in heist_close, the pond's pale diamond), each with a failing test first; main 5512c50 merged in"
 }
