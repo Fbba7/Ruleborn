@@ -316,6 +316,18 @@ func _marks_eased(view: WorldView) -> void:
 			+ "each hour, made before or after it changes (3D1-LL1-light, M101)",
 		wrong.is_empty() and pow(WorldLook.lift_at(12, view.look.realm), -WorldLook.GROUND_EASE) < 0.9,
 		str(wrong.slice(0, 4)))
+	_marks_bounded()
+
+
+## A mark made and dropped (a shock's ring, a figure's blob) leaves no entry
+## behind in the look's list of marks: within one hour a long heist makes
+## hundreds, and the list was pruned only at a change of hour (review, M101).
+func _marks_bounded() -> void:
+	for i in 500:
+		WorldView.clear_material(0.8)
+	var kept := WorldLook._marks.size()
+	check.call("the look's list of see-through marks keeps no dropped mark beyond a small "
+			+ "slack, within one hour (3D1-LL1-light, M101)", kept < 100, str(kept))
 
 
 ## The eased ground takes back the sky's own upward light, not the fill the

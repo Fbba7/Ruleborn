@@ -83,6 +83,8 @@ static var _fill_from := 0
 static var published_gain := 1.0
 static var published_sky_up := Vector3(-1.0, -1.0, -1.0)
 static var _marks: Array[WeakRef] = []
+## How many entries the list of marks holds before it drops its dead ones.
+const MARKS_SLACK := 64
 
 var environment: Environment
 var sun: DirectionalLight3D
@@ -367,6 +369,10 @@ func _take_back_fill() -> void:
 static func ease_mark(m: ShaderMaterial) -> void:
 	m.set_shader_parameter("light_gain", published_gain)
 	m.set_shader_parameter("sky_up", published_sky_up)
+	# A dropped mark (a shock's ring, a blob) leaves a dead entry: drop them
+	# here too, not only at a change of hour, so a long heist keeps none.
+	if _marks.size() >= MARKS_SLACK:
+		_marks = _marks.filter(func(w: WeakRef) -> bool: return w.get_ref() != null)
 	_marks.append(weakref(m))
 
 
