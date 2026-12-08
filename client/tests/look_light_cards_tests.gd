@@ -250,7 +250,10 @@ func _ink(view: WorldView) -> void:
 ## The realm's light is lifted so the kit's tops read at their design
 ## colours, but the open ground under that lift washed out to a pale, flat
 ## sheet and lost the props on it (the round 5 blind pick, Skyfield at noon):
-## the meadow and the kit's ground take back most of the lift, and only they.
+## the meadow and the kit's ground take back most of the lift. The kit's
+## pieces give back a little of it on their sunlit faces (KIT_EASE): at the
+## whole lift the realm view's pale barn and house read pastel and washed out
+## beside main's (M101, the blind pick of realm_home).
 func _ground_ease(view: WorldView) -> void:
 	var grounds := [load("res://world/kit_ground.gdshader"), load("res://world/look_ground.gdshader")]
 	var kit := KIT_TOON
@@ -260,7 +263,9 @@ func _ground_ease(view: WorldView) -> void:
 	for at: int in [12, 19]:
 		view.set_sky_hour(at)
 		var want := pow(WorldLook.lift_at(view.look.hour, view.look.realm), -WorldLook.GROUND_EASE)
+		var kit_want := pow(WorldLook.lift_at(view.look.hour, view.look.realm), -WorldLook.KIT_EASE)
 		var eased := 0
+		var kit_eased := 0
 		for mi: MeshInstance3D in view.statics.find_children("*", "MeshInstance3D", true, false):
 			var m := mi.material_override as ShaderMaterial
 			if m == null:
@@ -270,14 +275,18 @@ func _ground_ease(view: WorldView) -> void:
 				eased += 1
 				if gain == null or absf(float(gain) - want) > 0.001:
 					wrong.append([at, mi.name, gain, want])
-			elif m.shader == kit and gain != null and absf(float(gain) - 1.0) > 0.001:
-				wrong.append([at, mi.name, gain, 1.0])
-		by_hour[at] = [eased, want]
+			elif m.shader == kit:
+				kit_eased += 1
+				if gain == null or absf(float(gain) - kit_want) > 0.001:
+					wrong.append([at, mi.name, gain, kit_want])
+		by_hour[at] = [eased, want, kit_eased, kit_want]
 	view.set_sky_hour(was)
 	var day: Array = by_hour[12]
 	check.call("under the lifted light the meadow and the kit's ground take back the lift (its "
-			+ "GROUND_EASE power), at each hour, and the kit's pieces keep it (3D1-LL1-light, D24)",
-		wrong.is_empty() and int(day[0]) >= 2 and float(day[1]) < 0.9,
+			+ "GROUND_EASE power), at each hour, and the kit's pieces a little of it (KIT_EASE, "
+			+ "3D1-LL1-light, D24, M101)",
+		wrong.is_empty() and int(day[0]) >= 2 and float(day[1]) < 0.9 and int(day[2]) >= 1
+			and float(day[3]) < 0.95 and float(day[3]) > float(day[1]),
 		"%s %s" % [wrong.slice(0, 6), by_hour])
 
 
@@ -379,3 +388,24 @@ func _second_isle(view: WorldView) -> void:
 			str(second.strength) if second else "none"])
 	view.set_sky_hour(was)
 	isle.free()
+
+
+## The home's buildings (StageTown, under the view's layers, not its
+## statics) take the kit's share of the lift too, when built and at each
+## change of hour: missed, the realm view's pale barn and house kept the
+## whole lift and read washed out beside main's (M101).
+func town_eased(view: StageView, town: StageTown) -> void:
+	var wrong := []
+	var was := view.hour
+	for at: int in [-1, 12, 19]:
+		if at >= 0:
+			view.set_sky_hour(at)
+		var want := pow(WorldLook.lift_at(view.look.hour, view.look.realm), -WorldLook.KIT_EASE)
+		for mi: MeshInstance3D in [town.houses, town.trim]:
+			var m := mi.material_override as ShaderMaterial
+			var gain: Variant = m.get_shader_parameter("light_gain") if m != null else null
+			if gain == null or absf(float(gain) - want) > 0.001:
+				wrong.append([at, mi.name, gain, want])
+	view.set_sky_hour(was)
+	check.call("the home's buildings take the kit's share of the lift when built and at each hour "
+			+ "(KIT_EASE, 3D1-LL1-light, M101)", wrong.is_empty(), "wrong %s" % [wrong])

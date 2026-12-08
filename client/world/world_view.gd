@@ -226,7 +226,9 @@ func set_sky_hour(when: int) -> void:
 	hour = when
 	look.set_hour(when)
 	RealmKit.by_hour(statics, look.hour)
-	look.ease_ground(statics)
+	# The whole world, not only its statics: the realm view's buildings sit
+	# under its layers (StageTown) and take the kit's share of the lift too.
+	look.ease_ground(world)
 	_light_figures()
 
 

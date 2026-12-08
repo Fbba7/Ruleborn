@@ -89,6 +89,9 @@ func build(buildings: Array[Dictionary], colours: Dictionary, producers: Array, 
 			_puffs.append(mid + Vector3(w * 0.25, 1.75, 0))
 	houses.mesh = g.mesh()
 	trim.mesh = fine.mesh()
+	# The kit's share of the lift (WorldLook.KIT_EASE): the town sits under the
+	# view's layers, outside the statics the look eases at each hour (M101).
+	view.look.ease_ground(self)
 	for p: Dictionary in producers:
 		var home := _find(str(p["kind"]))
 		if home.is_empty():

@@ -29,8 +29,9 @@ const HEMI_STRENGTH := 0.4
 ## the Heart keeps RealmPalette's sun.
 const SUN_OWN := {"heart": 0.0}
 ## Each realm's lift brings its noon to the design's (the colour test's NOON,
-## within a tenth). The kit's walls give part of it back (kit_toon's
-## side_sky), not the lift, so the meadows keep main's colour.
+## within a tenth). The ground takes it back (GROUND_EASE) and the kit's
+## pieces a little of it (KIT_EASE), so the meadows keep main's colour and
+## the walls do not wash out.
 const LIFT := {"heart": 1.72, "skyfield": 1.72, "crystalline": 1.85, "tidehold": 1.61,
 	"emberreach": 2.11, "verdant": 1.43, "lanternvale": 2.39}
 ## How much of the lift the meadow and the kit's ground give back: their
@@ -41,6 +42,12 @@ const LIFT := {"heart": 1.72, "skyfield": 1.72, "crystalline": 1.85, "tidehold":
 ## too (M101), 1.5 matches main's meadow in saturation and brightness in
 ## heist_play and realm_home; 1.7 grayed it, 1.4 paled it.
 const GROUND_EASE := 1.5
+## How much of the lift the kit's pieces give back on their sunlit faces
+## (their light_gain is lift^-KIT_EASE; a face turned from the sun keeps its
+## fill and bounce, so the dark side stays as M101 asked). At the whole lift
+## the realm view's pale barn and house went near white and read pastel and
+## washed out beside main's (M101, the blind pick of realm_home).
+const KIT_EASE := 0.3
 const LIFT_BY_HOUR := {"day": 1.0, "dusk": 0.7, "night": 0.2}
 ## Dawn keeps less of the lift than dusk: lifted as dusk is, its pale sun
 ## greyed Verdant, Crystalline and Tidehold at 7 in the blind pick.
@@ -310,12 +317,13 @@ static func lift_at(at_hour: int, of_realm: String) -> float:
 
 
 ## Sets the ground's share of the lifted light (GROUND_EASE) on every meadow
-## and kit-ground material under `root`; the kit's pieces keep the whole lift.
-## Called once the kit is built and again at each change of hour.
+## and kit-ground material under `root`, and the kit's pieces' smaller share
+## (KIT_EASE). Called once the kit is built and again at each change of hour.
 func ease_ground(root: Node) -> void:
 	if root == null:
 		return
 	var g := pow(lift_at(hour, realm), -GROUND_EASE)
+	var kit_g := pow(lift_at(hour, realm), -KIT_EASE)
 	# GeometryInstance3D, not MeshInstance3D: the meadow's tufts, flowers and
 	# pebbles are MultiMeshes, and left out they kept the whole lift and
 	# speckled the realm view's meadow pale (M101).
@@ -327,6 +335,8 @@ func ease_ground(root: Node) -> void:
 		if path.ends_with("kit_ground.gdshader") or path.ends_with("look_ground.gdshader"):
 			sm.set_shader_parameter("light_gain", g)
 			sm.set_shader_parameter("sky_up", sky_on_ground)
+		elif path.ends_with("kit_toon.gdshader"):
+			sm.set_shader_parameter("light_gain", kit_g)
 
 
 ## Hands the toon light this look's sky fill while its world is drawn.

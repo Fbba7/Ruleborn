@@ -818,6 +818,7 @@ func _follow() -> void:
 	var bare := _patch_count(view)
 	var one: Array[Dictionary] = [{"kind": "hearth", "at": Vector2i(3, 3), "side": 2, "level": 2}]
 	town.build(one, colours, [], {})
+	LookLightCardsTests.new(tree, check).town_eased(view, town)
 	await _settle()
 	var first := _footprint(town)
 	var placed := _patched(view, first)
