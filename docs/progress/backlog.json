@@ -2,8 +2,8 @@
   "_comment": "The live backlog (docs/guides/agent-protocol.md, 'The task format'); the lead writes it on main. Since 25 November 2026 the product tasks are the 3D quality wave (docs/art/3d-quality/plan.md, section 6 'Phases' and section 7 'Tracks'), started by the owner (CLAUDE.md order 1). Models and efforts follow CLAUDE.md order 7: each task names its model and effort; every task is reviewed by a verifier on Opus 5.5 at effort high before it merges. Tasks of the UI wave are kept below as history. Owner tasks (assigned_to 'owner') are never claimed by an agent.",
   "wave": "3D quality wave",
   "phase": 1,
-  "updated_at": "2026-12-08T04:05:00Z",
-  "updated_by": "lead (cycle 273)",
+  "updated_at": "2026-12-08T07:45:00Z",
+  "updated_by": "lead (cycle 279)",
   "stop_at": "2026-12-08T21:00:00Z",
   "lease_hours": 3,
   "status_every_minutes": 45,
@@ -1972,6 +1972,14 @@
       "ack_by": "2026-12-08T09:50:00Z",
       "acked_at": null,
       "text": "From the lead, cycle 278: 3D3-SM1-finish merged at 4d361793 after the verifier (heist_play clear, nothing worse) and the full checks. SM1-R8's lead exceptions are taken at the merge. Not blocking, for a later task: found steps sit at the knocked-out guard's tile; the capture burst is small at play size. Set agent_state done and end the session; the owner's review R5 follows."
+    },
+    {
+      "id": "M111",
+      "to": "GR1",
+      "sent_at": "2026-12-08T07:45:00Z",
+      "ack_by": "2026-12-08T10:45:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 279, answering GR1-R3: keep ground test 6 as it is (the rim darker than the middle by more than 0.03) and tune the look to pass it, which is your default. The program loosens no test. If the gray-band look truly cannot pass it, say so with pictures in your handoff and the verifier judges it at review."
     }
   ],
   "phase_3_closed": {

@@ -1,8 +1,8 @@
 {
   "agent": "lead",
-  "updated_at": "2026-12-08T07:20:00Z",
-  "expected_next_update_by": "2026-12-08T10:20:00Z",
-  "cycle": 278,
+  "updated_at": "2026-12-08T07:45:00Z",
+  "expected_next_update_by": "2026-12-08T10:45:00Z",
+  "cycle": 279,
   "last_merged": "3D3-SM1-finish at 4d361793 (cycle 278)",
   "acks": [
     "M15",
@@ -73,6 +73,7 @@
     "OV-R17"
   ],
   "alerts": [
+    "Cycle 279 (8 December): nothing merged or started. WM1, KT1, GR1 and AC1 working, none ready (WM1 review and comparison on be79e57d; KT1 full checks on ebe40c33; GR1 round 7; AC1 round 5, full checks next). M111 answers GR1-R3 (test 6 stays). WM1-R12 and WM1-R13 judged at review.",
     "Cycle 278 (8 December): 3D3-SM1-finish merged at 4d361793 (verifier clear on heist_play, nothing worse; full checks PASS on candidate 7a0e69e6). 3D1-LL1-light sent back at b1db7d14 (heist_play slightly worse, heist_close worse) and parked by OV-R17 (2) until WM1-buildings and KT1-props merge; M109, M110, LEAD-OV16. WM1, KT1, GR1 and AC1 started by D34 (1).",
     "Cycle 277 (8 December): nothing merged or started. LL1 pushed its M107 review fix (585d8657 figures' gain only on lifted figures; docs b1db7d14), full checks running on 585d8657, not ready; SM1 re-runs full checks on 17a2ec83 after npm ci in tools/art, not ready. LL1-R8 (check_all under xvfb) due 08:55Z, default then applies.",
     "Cycle 276 (8 December): nothing merged or started. LL1 pushed more M107 work (917bb50c, 6e1fd9ae, README pictures 1a8d7da7), session working, not ready; SM1 finished M108 and review fixes (17a2ec83), full checks running, ready_sha next.",
@@ -94,18 +95,18 @@
     "Owner's order of 10 November 2026, 08:28Z: \"Deploy and then stop cleanly\" (CLAUDE.md order 1). The launcher trig_01ChLd51gPMwzsKrXifYfkYj (08:30Z) and the watchdog trig_016aHfeAQkYXB6Z5X361irkE are disabled by the overseer and stay disabled; never re-enable them. One final lead cycle (cycle 50), started by the overseer by hand, merges what is ready; after it the program is stopped.",
     "Restarted by the owner on 9 November 2026, on Fable 5.2 only (CLAUDE.md orders 1 and 4). Launcher trig_01ChLd51gPMwzsKrXifYfkYj and watchdog trig_016aHfeAQkYXB6Z5X361irkE, created at 21:32Z after the restart was on main. The pair created at 20:55Z (trig_015MfKt65r6dHc7ozcWK9gRj, trig_01TrtGdoG6u7tDQe4Yn6BLpF) started no cycle and is disabled, like the older ones; never re-enable any of them (lead.md)."
   ],
-  "next_step": "Review WM1 (3D1-WM1-buildings) and KT1 (3D1-KT1-props) as each sets ready_sha, each with a verifier on Opus 5.5 at effort high and the full checks, merging on main's light (D34). GR1 and AC1 build. 3D1-LL1-light stays parked until WM1-buildings and KT1-props merge, then reopens rebased on that main (M109). Check acks of M109 and M110 by 09:50Z.",
+  "next_step": "Review WM1 (3D1-WM1-buildings), KT1 (3D1-KT1-props), AC1 (3D1-AC1-actors) and GR1 (3D1-GR1-ground) as each sets ready_sha, each with a verifier on Opus 5.5 at effort high and the full checks, merging on main's light (D34); take WM1-R12/R13, KT1-R1..R3, GR1-R1/R2 at review. 3D1-LL1-light stays parked until WM1-buildings and KT1-props merge (M109). Check acks of M109 and M110 by 09:50Z, M111 by 10:45Z.",
   "seen": {
-    "at": "2026-12-08T07:13:18Z",
+    "at": "2026-12-08T07:41:14Z",
     "heads": {
-      "claude/3d-actors": "45c729256bc8ce32771c2aba9fd3fdb87eb62c50",
+      "claude/3d-actors": "579a6e1f52000d87ac0dd5d70c845efe2c04dafb",
       "claude/3d-camera": "18ae7ba4d527593a82b80c10b3c82e0f0d7e1610",
       "claude/3d-character-screens": "6053b249bee313648da3509142eeb2ba738bb62f",
       "claude/3d-characters": "35d6ae8f5b84a4d75636f68270848b0949c111f3",
       "claude/3d-characters-2": "933123b54b85f8cddc66b1131f65cb357c63f4ab",
       "claude/3d-data": "f97f6737d84dc9e31fea85984ea44de76555dff0",
-      "claude/3d-ground": "4419c73eaff562242b6d1e3c71906b44da4cb0bd",
-      "claude/3d-kit": "ddcdc95c941134a9491df9718ea7d19ff6fb98de",
+      "claude/3d-ground": "9238a12261b7f508a56deec7d675137e45e92908",
+      "claude/3d-kit": "6db5a35aa0f79c1341c8573dd8434303bf96f0a7",
       "claude/3d-law-fx": "358a1f08179d315ec69ff5dcb037e34e89ee7a2b",
       "claude/3d-light": "fedc7564e8db1fbf2ed23ea6a1b3686a53e8bf67",
       "claude/3d-look": "815e381279f5fdb9952b28866ed6dc4121f2b1d5",
@@ -117,7 +118,7 @@
       "claude/3d-sight": "9267f010c93ea77a919daea106d97ff69db9e1d4",
       "claude/3d-stealth-markers": "e26f06bf90e63e0ec16bed8376ad72b4657467b5",
       "claude/3d-universe": "8d38c65e16196661441a4471fc406d82ce181edc",
-      "claude/3d-world-models": "95faf879dc5616e486dd2b37229ff19589b21611",
+      "claude/3d-world-models": "be79e57db17b61f9bbff418646a2741974a20cfe",
       "claude/auth": "162e29d2b42a74df530e73e5a4db4b5410897275",
       "claude/db-cost": "1a033fe3d77dd294c53ef27cb1553bc5c754b4c2",
       "claude/docs": "2e0eededbbc1e3c53ba9a4dea3647de87b7ef11b",
