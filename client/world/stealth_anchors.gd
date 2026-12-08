@@ -599,6 +599,11 @@ func _draw_alarm(m: float, calm: bool) -> void:
 		# A hot, saturated core along the rim (M108; D36 round 4: a pale core
 		# read as a thin pink line), so the swell reads at play size.
 		FxPen.polyline(self, ring, Color(1.0, 0.32, 0.22, a), maxf(2.0, m * 0.06))
+		# A fine light filament just inside it, on the panel's side (M108's
+		# light core), so the rim keeps its heat without turning pink.
+		var inner := FxPen.rounded(box.grow(-m * 0.06), maxf(1.0, m * 0.25 - m * 0.06))
+		inner.append(inner[0])
+		FxPen.polyline(self, inner, Color(1.0, 0.9, 0.85, a), maxf(1.5, m * 0.025))
 	for mk in alarm.marks(self, m, calm):
 		var a: float = mk["alpha"]
 		var at: Vector2 = mk["at"]
