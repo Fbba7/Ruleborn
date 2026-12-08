@@ -1,6 +1,6 @@
 {
   "agent": "lead",
-  "updated_at": "2026-12-08T09:55:00Z",
+  "updated_at": "2026-12-08T10:18:19Z",
   "expected_next_update_by": "2026-12-08T12:55:00Z",
   "cycle": 280,
   "last_merged": "3D1-KT1-props at 7b5e9b8f (cycle 280)",
@@ -250,5 +250,12 @@
       "SP-bt-06@2026-11-25T00:10:00Z+late"
     ]
   },
-  "merging": null
+  "merging": {
+    "candidate_sha": "c37dbc4810e11c784969fc8d51dc978999dd129b",
+    "task_ids": [
+      "3D1-WM1-buildings"
+    ],
+    "started_at": "2026-12-08T10:18:19Z",
+    "expires_at": "2026-12-08T12:18:19Z"
+  }
 }
