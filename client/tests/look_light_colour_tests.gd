@@ -96,6 +96,16 @@ const DARK_SIDE := 0.70
 ## least THROWN_LEAST, so the step does not fall back to main's indigo hole.
 const THROWN_WALL := 0.5
 const THROWN_LEAST := 0.25
+## The M107 review: the figures' share of the lift (look_figure_gain) dimmed
+## every creature drawn while a world was up, a studio portrait or a bust
+## too, and it scaled their sun after a dim sun's eye boost had read the
+## lifted value, so a dusk figure got less boost than main's. A figure with
+## no look_lifted flag, under the gain, reads within FIGURE_MATCH of the same
+## figure with no gain; a flagged figure under its world's lift L (the sun
+## L times brighter, the gain 1/L) reads within FIGURE_MATCH of main's
+## figure in the unlifted sun, at noon and at a dusk-dim sun alike.
+const FIGURE_MATCH := 0.03
+const FIGURE_LIFT := 1.72
 
 
 func _initialize() -> void:
@@ -176,6 +186,7 @@ func _go() -> void:
 	await _shade()
 	await _night_edge()
 	await _dark_side()
+	await _figures()
 	quit()
 
 
@@ -664,3 +675,79 @@ func _patch(colour: Color, at: Vector3) -> ArrayMesh:
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a, [], {},
 		Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT)
 	return mesh
+
+
+## M107's review: see FIGURE_MATCH.
+func _figures() -> void:
+	var worst := 0.0
+	var lines: Array[String] = []
+	for sun: float in [1.0, 0.15]:
+		var main_fig: Image = await _figure_shot(sun, 1.0, false)
+		var studio: Image = await _figure_shot(sun, 0.5, false)
+		var lifted: Image = await _figure_shot(sun * FIGURE_LIFT, 1.0 / FIGURE_LIFT, true)
+		var base := _figure_gray(main_fig, main_fig)
+		var off_studio := absf(_figure_gray(studio, main_fig) - base) / base
+		var off_lifted := absf(_figure_gray(lifted, main_fig) - base) / base
+		worst = maxf(worst, maxf(off_studio, off_lifted))
+		lines.append("sun %.2f: main %.3f, a studio figure under the gain off by %.3f, a lifted figure off by %.3f"
+			% [sun, base, off_studio, off_lifted])
+	RenderingServer.global_shader_parameter_set("look_figure_gain", 1.0)
+	for line in lines:
+		print("  ", line)
+	print("%s figures: only a flagged figure takes the gain, on its sun before the dusk boost" %
+		("PASS" if worst <= FIGURE_MATCH else "FAIL"),
+		" (worst off %.3f, at most %.2f)" % [worst, FIGURE_MATCH])
+
+
+## A creature under a white sun of `sun` strength, seen from the heist
+## camera with no sky light, the figures' gain at `gain`, flagged or not.
+func _figure_shot(sun: float, gain: float, flagged: bool) -> Image:
+	RenderingServer.global_shader_parameter_set("look_figure_gain", gain)
+	var view := SubViewport.new()
+	view.size = Vector2i(CELL * 4, CELL * 4)
+	view.own_world_3d = true
+	view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	root.add_child(view)
+	var world := Node3D.new()
+	view.add_child(world)
+	var env := WorldEnvironment.new()
+	env.environment = Environment.new()
+	env.environment.background_mode = Environment.BG_COLOR
+	env.environment.background_color = Color.BLACK
+	env.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.environment.ambient_light_color = Color.BLACK
+	env.environment.tonemap_mode = Environment.TONE_MAPPER_LINEAR
+	world.add_child(env)
+	var light := DirectionalLight3D.new()
+	light.light_energy = sun
+	light.shadow_enabled = false
+	light.rotation_degrees = Vector3(-58, 30, 0)
+	world.add_child(light)
+	var cam := _heist_cam()
+	cam.size = 2.0
+	cam.position = Vector3(0, 0.6, 0) + cam.transform.basis.z * 20.0
+	world.add_child(cam)
+	cam.make_current()
+	var fig := CreatureModel.make(&"archivist")
+	world.add_child(fig)
+	if flagged:
+		for n: Node in fig.find_children("*", "GeometryInstance3D", true, false):
+			(n as GeometryInstance3D).set_instance_shader_parameter("look_lifted", 1.0)
+	for i in 8:
+		await process_frame
+	var image := view.get_texture().get_image()
+	view.queue_free()
+	await process_frame
+	return image
+
+
+## The mean gray of `image` over the pixels where `mask` shows the figure.
+static func _figure_gray(image: Image, mask: Image) -> float:
+	var total := 0.0
+	var count := 0
+	for y in mask.get_height():
+		for x in mask.get_width():
+			if mask.get_pixel(x, y).get_luminance() > 0.02:
+				total += image.get_pixel(x, y).get_luminance()
+				count += 1
+	return total / maxf(1.0, count)

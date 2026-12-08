@@ -53,6 +53,9 @@ const KIT_EASE := 0.85
 ## The crew's and the guards' share of the lift, sun and sky alike, as
 ## lift^-FIGURE_EASE (the global look_figure_gain, creature_look.gdshaderinc):
 ## at the whole lift the Heart's noon bloomed their lit sides white (M107).
+## Only a figure standing in this look's world takes it: the look marks each
+## of its drawn pieces (the instance flag look_lifted), so a portrait or a
+## bust drawn in its own viewport keeps its full light (the M107 review).
 const FIGURE_EASE := 1.0
 ## The toon light's rim takes lift^-RIM_EASE (the global look_rim_gain,
 ## toon_light.gdshaderinc), or the piece's own light_gain where that is
@@ -370,11 +373,33 @@ func _hand_fill() -> void:
 	RenderingServer.global_shader_parameter_set("look_figure_gain", published_figure_gain)
 	published_rim_gain = pow(lift_at(hour, realm), -RIM_EASE)
 	RenderingServer.global_shader_parameter_set("look_rim_gain", published_rim_gain)
+	for n: Node in _world.find_children("*", "GeometryInstance3D", true, false):
+		_mark_figure(n)
+	if not _world.get_tree().node_added.is_connected(_mark_figure):
+		_world.get_tree().node_added.connect(_mark_figure)
+
+
+## Marks a figure's drawn piece that stands in this look's world, in its own
+## viewport (not a portrait's), to take the figures' share of the lift.
+func _mark_figure(node: Node) -> void:
+	if not node is GeometryInstance3D:
+		return
+	var figure := false
+	var up := node
+	while up != null and up != _world:
+		figure = figure or up is CreatureModel
+		if up is Viewport:
+			return
+		up = up.get_parent()
+	if up == _world and figure:
+		(node as GeometryInstance3D).set_instance_shader_parameter("look_lifted", 1.0)
 
 
 ## Hands back the declared fill when this look's world leaves, unless another
 ## drawn look has handed its own since.
 func _take_back_fill() -> void:
+	if is_instance_valid(_world) and _world.get_tree().node_added.is_connected(_mark_figure):
+		_world.get_tree().node_added.disconnect(_mark_figure)
 	if _fill_from != get_instance_id():
 		return
 	_fill_from = 0

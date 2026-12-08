@@ -415,19 +415,26 @@ func _second_isle(view: WorldView) -> void:
 ## a share of the realm's lift too, sun and sky alike: at its whole lift the
 ## Heart's noon bloomed their lit sides white in heist_close (M107). The look
 ## publishes the share while its world is drawn (lift^-FIGURE_EASE) and hands
-## back 1 when it leaves; the figures' light scales its key light and sheen
-## by it, and their ambient through AO.
+## back 1 when it leaves. The share scales the sun itself, before a dim sun's
+## eye boost reads its value, so a dusk figure gets main's boost and not the
+## lifted sun's smaller one (the M107 review); the sky's share goes through AO.
+## Only a figure standing in the lifted world takes it (the instance flag
+## look_lifted, set by the look): a portrait or a bust drawn in its own
+## viewport while a world is up keeps its full light.
 func _figure_ease(view: WorldView) -> void:
 	var declared := ProjectSettings.has_setting("shader_globals/look_figure_gain")
 	var inc := FileAccess.get_file_as_string("res://world/creature_look.gdshaderinc")
 	var start := inc.find("void light()")
 	var body := inc.substr(start) if start >= 0 else ""
+	var sun_at := body.find("float sun_l")
+	var scaled := RegEx.create_from_string("vec3 sun = mix\\(LIGHT_COLOR[^;]*\\) \\* figure_gain\\(\\);").search(body)
 	var uses := inc.find("global uniform float look_figure_gain;") >= 0 \
-		and RegEx.create_from_string("DIFFUSE_LIGHT \\+= [^;]*look_figure_gain;").search(body) != null \
-		and RegEx.create_from_string("SPECULAR_LIGHT \\+= [^;]*look_figure_gain[^;]*;").search_all(body).size() == 2
+		and inc.find("instance uniform float look_lifted = 0.0;") >= 0 \
+		and inc.find("return mix(1.0, look_figure_gain, look_lifted);") >= 0 \
+		and scaled != null and sun_at > scaled.get_start() and body.find("look_figure_gain") < 0
 	var sky := []
 	for f: String in ["creature", "creature_fur", "creature_glass"]:
-		if FileAccess.get_file_as_string("res://world/%s.gdshader" % f).find("AO = look_figure_gain;") < 0:
+		if FileAccess.get_file_as_string("res://world/%s.gdshader" % f).find("AO = figure_gain();") < 0:
 			sky.append(f)
 	var wrong := []
 	var was := view.hour
@@ -441,9 +448,50 @@ func _figure_ease(view: WorldView) -> void:
 	# The headless renderer reads no global back: the look's own code sets it.
 	var look_code := FileAccess.get_file_as_string("res://world/world_look.gd")
 	uses = uses and look_code.count("RenderingServer.global_shader_parameter_set(\"look_figure_gain\"") == 2
-	check.call("the crew and the guards take a share of the realm's lift, sun, sheen and sky alike (M107's "
-			+ "white bloom in heist_close)", declared and uses and sky.is_empty() and wrong.is_empty(),
+	check.call("the crew and the guards take a share of the realm's lift, sun, sheen and sky alike, the "
+			+ "share on the sun before its dusk boost (M107's white bloom in heist_close)",
+		declared and uses and sky.is_empty() and wrong.is_empty(),
 		"declared %s light %s unlit sky %s wrong %s" % [declared, uses, sky, wrong])
+	_figure_flag(view)
+
+
+## Who takes the figures' share: a figure added to the lifted world, one
+## already in it, but not a portrait's figure in its own viewport inside it,
+## nor a figure outside the world (the M107 review: the global dimmed the
+## studio's portraits and busts while a world was up, and their caches kept
+## them dim).
+func _figure_flag(view: WorldView) -> void:
+	var walker := CreatureModel.make(&"archivist")
+	view.world.add_child(walker)
+	var portrait := SubViewport.new()
+	portrait.own_world_3d = true
+	view.world.add_child(portrait)
+	var sitter := CreatureModel.make(&"archivist")
+	portrait.add_child(sitter)
+	var outside := CreatureModel.make(&"archivist")
+	tree.root.add_child(outside)
+	var late := CreatureModel.make(&"archivist")
+	walker.add_child(late)
+	var got := {"walker": _flags(walker), "sitter": _flags(sitter), "outside": _flags(outside)}
+	var all_lit: bool = not got.walker.is_empty() and got.walker.all(func(v: float) -> bool: return v == 1.0)
+	var none_lit := true
+	for k: String in ["sitter", "outside"]:
+		none_lit = none_lit and not got[k].is_empty() and got[k].all(func(v: float) -> bool: return v == 0.0)
+	check.call("only the figures standing in a lifted world take its share of the lift; a portrait's "
+			+ "figure in its own viewport and a figure outside keep their full light (the M107 review)",
+		all_lit and none_lit, "flags %s" % [got])
+	walker.free()
+	portrait.free()
+	outside.free()
+
+
+## Each drawn piece's look_lifted flag under a figure (0 when unset).
+static func _flags(of: Node) -> Array[float]:
+	var out: Array[float] = []
+	for n: Node in of.find_children("*", "GeometryInstance3D", true, false):
+		var v: Variant = (n as GeometryInstance3D).get_instance_shader_parameter("look_lifted")
+		out.append(0.0 if v == null else float(v))
+	return out
 
 
 ## The toon light's rim (the pink edge light on the kit's sunlit sides and
