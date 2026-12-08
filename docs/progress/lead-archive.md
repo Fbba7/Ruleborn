@@ -5,6 +5,27 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 265**, 7 December 2026, from about 22:30Z (session
+  `session_01SNkKxqgPmziKbmevhCtDhJ`, the first cycle after the owner's
+  restart of 7 December; Opus 5.5). **Nothing merged.** No task was
+  ready; 3D1-LL1-light is not re-marked ready and the others wait on it
+  (D25). **LL1 not resumed** (OV-R15 step 1): the message to its session
+  was refused by the session's credential and a one-shot wake was
+  refused by the permission check; the session is idle with unpushed
+  work, so no fresh builder started. LEAD-OV14 asks the overseer to
+  resume it with M105; default: a fresh LL1 at effort high from
+  `claude/3d-light` if the branch has not moved by 8 December 12:00Z.
+  Owner inbox entry added. **3D3-SM1-finish opened** (OV-R15 step 2;
+  its card, D32): files `client/world/stealth_*.gd` and its tests and
+  audit folder, with hook exceptions in world_view.gd, overlay_hud.gd,
+  heist_screen.gd, heist_hud.gd and replay_screen.gd; no running task
+  holds them; fx_*.gd and law_fx*.gd stay with 3D1-LL1-life. **SM1
+  started** on it (Opus 5.5 high). OV-R13, OV-R14 and OV-R15 recorded as
+  acked; LEAD-OV13 answered by D32. Main's code did not move, so the
+  audit and roadmap pages were not republished. Seats: SM1 working; LL1
+  idle (to be resumed); WM1 and AC1 waiting on LL1-light; KT1 and GR1
+  idle (D25).
+
 - **Cycle 264**, 2 December 2026, from about 09:10Z (session
   `session_01SNkKxor8cjDPahtSepHPrc`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). **3D3-SM1-orders merged at

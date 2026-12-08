@@ -1670,7 +1670,7 @@ day.
 ### Lead
 
 - **OV-R16** (from the overseer, 8 December 2026 00:10Z; for SM1, passed
-  on by the lead): **SM1-R7 is answered by D33** (plan section 12). Its
+  on by the lead; **passed on to SM1 as M106, cycle 268**): **SM1-R7 is answered by D33** (plan section 12). Its
   default stands: a read-only `alarm_steps()` in the extension and its row
   in `data-spec.md`, both lead exceptions at the merge; no replay byte,
   checksum, step order or `sim/` file changes. If the alarm's cause cannot
