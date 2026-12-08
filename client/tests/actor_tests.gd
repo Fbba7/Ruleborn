@@ -55,7 +55,7 @@ func _crew_kit() -> void:
 	# alone, so it costs no draw of its own (a mesh of its own was one more draw
 	# per crew member) and the body's ink outline edges it.
 	var merged: Dictionary = kit.get_meta("merged", {}) if kit != null else {}
-	var body := crew.body()
+	var body := crew.body
 	var arrays := body.mesh.surface_get_arrays(0)
 	var skin := body.skin
 	var chest_bone := crew.skeleton().find_bone(str(crew.info["sockets"].filter(
@@ -76,13 +76,13 @@ func _crew_kit() -> void:
 		span = AABB(b, Vector3.ZERO) if k == from else span.expand(b)
 	var bare := _actor(host, &"featherkin", Vector3(3.0, 0, 3.0))
 	await tree.process_frame
-	var bare_verts: int = (bare.body().mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()
+	var bare_verts: int = (bare.body.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()
 	var draws := crew.find_children("*", "MeshInstance3D", true, false).size()
 	var bare_draws := bare.find_children("*", "MeshInstance3D", true, false).size()
 	check.call("actors: a crew member wears a scarf in its role's colour, on its own chest bone, in the body's own "
 		+ "mesh: no draw of its own (the accent, line 6; M113's budget)",
 		coloured and rigid and draws == bare_draws and count == verts.size() - bare_verts
-		and body.mesh.get_surface_count() == bare.body().mesh.get_surface_count(),
+		and body.mesh.get_surface_count() == bare.body.mesh.get_surface_count(),
 		"kit %s, joint %d (chest %d), %d verts from %d of %d (bare %d), rigid %s, meshes %d against %d" % [kit != null,
 		joint, chest_bone, count, from, verts.size(), bare_verts, rigid, draws, bare_draws])
 	# Round 4: from the heist's high camera the chest band hides under the head,
@@ -95,7 +95,7 @@ func _crew_kit() -> void:
 	crew.set_night(true, side)
 	await tree.process_frame
 	var once := crew.find_children("crew_kit", "", false, false).size() == 1 \
-		and (crew.body().mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX] as PackedVector3Array).size() == verts.size()
+		and (crew.body.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX] as PackedVector3Array).size() == verts.size()
 	var guard := _actor(host, &"glassgolem", Vector3(4.5, 0, 1.5), true)
 	guard.set_night(false, side)
 	await tree.process_frame
@@ -103,7 +103,7 @@ func _crew_kit() -> void:
 	crew.set_guard(true)
 	await tree.process_frame
 	var dropped := crew.get_node_or_null("crew_kit") == null \
-		and (crew.body().mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX] as PackedVector3Array).size() == bare_verts
+		and (crew.body.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX] as PackedVector3Array).size() == bare_verts
 	check.call("actors: the scarf is made once, a guard never wears it, and turning guard takes it off",
 		once and guard_bare and dropped, "once %s, guard bare %s, dropped %s" % [once, guard_bare, dropped])
 	host.queue_free()

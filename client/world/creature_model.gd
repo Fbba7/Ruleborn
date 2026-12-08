@@ -131,6 +131,10 @@ var clip: StringName = &""
 var expression: StringName = &""
 ## Whether the body wears the scene's look (`SCENE`): under an actor's rig.
 var in_scene := false
+## The body's skinned mesh (the export's, or with gear merged into it).
+var body: MeshInstance3D:
+	get:
+		return _mesh
 
 var _model: Node3D
 var _skeleton: Skeleton3D
@@ -320,7 +324,7 @@ func set_night(on: bool, side := Color(0, 0, 0, 0)) -> void:
 
 ## The scene's look on or off (on by itself under an actor's "Rig"): the
 ## kind's paint unwashed, for the heist's play camera; off, the portrait's.
-func set_scene(on: bool) -> void:
+func _set_scene(on: bool) -> void:
 	in_scene = on
 	var look: Dictionary = LOOK.get(String(kind), {})
 	var scene := SCENE.duplicate()
@@ -393,7 +397,7 @@ func clip_names() -> PackedStringArray:
 
 ## Fur shells over the body: the manifest's count is the design's; the phone's
 ## world keeps 0 and the Character screen asks for more.
-func set_fur(shells: int) -> void:
+func _set_fur(shells: int) -> void:
 	_fur = clampi(shells, 0, int((info.get("fur", {}) as Dictionary).get("shells", 0)))
 	_chain_passes()
 
@@ -404,7 +408,7 @@ func set_fur(shells: int) -> void:
 ## fur shells the design gives the kind come too (each one more draw).
 func set_hero(on: bool) -> void:
 	_material.set_shader_parameter("hero", 1.0 if on else 0.0)
-	set_fur(int((info.get("fur", {}) as Dictionary).get("shells", 0)) if on else 0)
+	_set_fur(int((info.get("fur", {}) as Dictionary).get("shells", 0)) if on else 0)
 
 
 ## A light readability scale on top of §21.6's height (1 is true size): the
@@ -436,9 +440,6 @@ func skeleton() -> Skeleton3D:
 
 
 ## The body's material (forms, flashes and tints are its parameters).
-## The body's skinned mesh (the export's, or with gear merged into it).
-func body() -> MeshInstance3D:
-	return _mesh
 
 
 ## Gear merged into the body's first surface, rigidly on the bone of a socket,
@@ -543,7 +544,7 @@ func merge_into_body(part: Array, socket_name: StringName, offset := Vector3.ZER
 
 
 ## The body as exported again, the merged gear gone.
-func unmerge_body() -> void:
+func _unmerge_body() -> void:
 	if _bare_mesh != null:
 		_mesh.mesh = _bare_mesh
 		_bare_mesh = null
@@ -840,7 +841,7 @@ func _drop_gear(key: StringName) -> void:
 			if is_instance_valid(part):
 				part.queue_free()
 		if holder.has_meta("merged"):
-			unmerge_body()
+			_unmerge_body()
 		holder.queue_free()
 		_gear.erase(key)
 
@@ -869,7 +870,7 @@ func _enter_tree() -> void:
 		if not _staged.has(self):
 			_staged.append(self)
 		if not in_scene:
-			set_scene(true)
+			_set_scene(true)
 
 
 func _exit_tree() -> void:
