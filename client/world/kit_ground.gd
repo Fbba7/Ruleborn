@@ -258,16 +258,16 @@ func paint(u: float, v: float, lvl: int, on_wet: bool) -> Array:
 	var pw := noise(u + 5.0, v + 3.0, 0.22) * 0.65 + noise(u - 11.0, v + 7.0, 0.5) * 0.35
 	var patch := clampf((pw - 0.5) * 2.4, -1.0, 1.0) * 0.6
 	if patch > 0.0:
-		c = c.lerp(IslandBuilder.hsl(grass, -0.025, 0.02, 0.06), patch)
+		c = c.lerp(IslandBuilder.hsl(grass, -0.025, 0.05, 0.1), patch)
 	else:
-		c = c.lerp(IslandBuilder.hsl(grass, 0.03, 0.02, -0.05), -patch)
+		c = c.lerp(IslandBuilder.hsl(grass, 0.03, -0.02, -0.08), -patch)
 	# The play area's middle catches the light: the grass darkens gently
 	# over the outer tiles toward the grid's edge, a broad fall with no
 	# line. The island's meadow (IslandBuilder.meadow) carries the same
 	# shade on past the edge and lifts it again, so the grid has no frame.
 	var edge := minf(minf(u, v), minf(size.x - u, size.y - v))
 	var fall := 1.0 - smoothstep(0.3, 2.5, edge)
-	c = c.darkened(0.1 * fall)
+	c = c.darkened(0.11 * fall)
 	# Lush ground (moss, tall grass, thickets) is deeper and cooler.
 	var lush := maxf(blob("lush", u, v, 0.8), field("lush", u, v) * 0.5)
 	c = c.lerp(grass.darkened(0.2).lerp(Color("#3E8A5A"), 0.15), clampf(lush * 1.2, 0.0, 1.0) * 0.8)
@@ -278,7 +278,8 @@ func paint(u: float, v: float, lvl: int, on_wet: bool) -> Array:
 	var ragged := (n2 - 0.5) * 0.2 + (noise(u * 2.3, v * 2.3, 1.9) - 0.5) * 0.1
 	var da := near_box("apron", u, v)
 	var apron := 1.0 - smoothstep(0.3, 0.75, da + ragged)
-	c = c.lerp(dirt.lerp(soil, 0.25), apron * 0.85)
+	# Trodden earth, darker than the grass, so the patch reads as a foot.
+	c = c.lerp(dirt.lerp(soil, 0.65), apron * 0.85)
 	# A smaller worn patch under each standing prop (trees, statues, posts).
 	var df := near_box("foot", u, v, 1)
 	var foot := 1.0 - smoothstep(0.2, 0.6, df + ragged)
@@ -290,10 +291,6 @@ func paint(u: float, v: float, lvl: int, on_wet: bool) -> Array:
 	c = c.lerp(palette["rock"].darkened(0.35), scorch * 0.75)
 	var shade := field("shade", u, v)
 	c = c.darkened(0.1 * shade)
-	# A soft contact shade round whatever stands up from the ground.
-	# A soft dark ring where each object meets the ground.
-	var contact := 1.0 - smoothstep(0.0, 0.3, minf(da, df))
-	c = c.darkened(0.04 * contact)
 	# A sandy bank where the grass meets water.
 	var bank := smoothstep(0.25, 0.5, field("wet", u, v) + (n1 - 0.5) * 0.2)
 	c = c.lerp(c.lerp(dirt, 0.5).darkened(0.05), bank * 0.5)
@@ -312,6 +309,11 @@ func paint(u: float, v: float, lvl: int, on_wet: bool) -> Array:
 		path = maxf(path, clampf(0.45 - dr / 0.62, 0.0, 1.0))
 	# Worn earth round a path, before its cobbles start.
 	c = c.lerp(dirt.lerp(soil, 0.3), smoothstep(0.25, 0.5, path) * 0.5)
+	# A soft dark ring where each object meets the ground, paths included:
+	# deep at a building's wall and gone most of a tile out, lighter round
+	# a prop.
+	var contact := maxf(1.0 - smoothstep(0.0, 0.75, da), (1.0 - smoothstep(0.0, 0.3, df)) * 0.5)
+	c = c.darkened(0.22 * contact)
 	return [c, Vector4(path, lush, 0.0, stone)]
 
 
