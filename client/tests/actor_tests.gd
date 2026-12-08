@@ -177,14 +177,20 @@ func _scene_look() -> void:
 		and float(m.get_shader_parameter("exposure")) >= 1.1
 	# M122: the sash stays a saturated accent (a near-black one lost the guard's
 	# mark); it moves off the carpet's red-orange (hue about 20 degrees) by hue,
-	# not by saturation.
+	# not by saturation. Round 20: the heist draws it at about half its value,
+	# and round 19's magenta (luma 0.34) came out at 43 to 50 on a carpet of 57
+	# to 107, so its value sits a step lower (luma 0.22 to 0.27): it clears the
+	# carpet by more than the gray band and stays above near black.
 	var sash := CreatureGear.HEIST_SASH
 	var off_carpet := absf(wrapf(sash.h * 360.0 - 20.0, -180.0, 180.0))
+	var sash_luma := _luma(sash)
 	check.call("actors: no part of a figure sits on the ground's mid gray at 40 px: a light kind's shade held up, "
-		+ "a dark kind darker, a guard's sash saturated, off the carpet's hue, under its gold trim (the mask's Q3)",
-		held and sash.s >= 0.75 and sash.v >= 0.6 and off_carpet >= 40.0 and _luma(CreatureGear.SASH_TRIM) > 0.6,
-		"far_floor %s, ember exposure %.2f, sash s %.2f v %.2f, %.0f degrees off the carpet" % [
-			m.get_shader_parameter("far_floor"), ember_exp, sash.s, sash.v, off_carpet])
+		+ "a dark kind darker, a guard's sash saturated, off the carpet's hue and below its value, under its gold "
+		+ "trim (the mask's Q3)",
+		held and sash.s >= 0.75 and sash.v >= 0.6 and off_carpet >= 40.0 and _luma(CreatureGear.SASH_TRIM) > 0.6 \
+			and sash_luma >= 0.22 and sash_luma <= 0.27,
+		"far_floor %s, ember exposure %.2f, sash s %.2f v %.2f luma %.3f, %.0f degrees off the carpet" % [
+			m.get_shader_parameter("far_floor"), ember_exp, sash.s, sash.v, sash_luma, off_carpet])
 	host.queue_free()
 	await tree.process_frame
 

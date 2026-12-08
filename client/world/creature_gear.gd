@@ -9,10 +9,11 @@ extends RefCounted
 
 ## The guard's sash off the rig (the scout's and hero's stages, the portraits).
 const SASH := Color("#D63A40")
-## The guard's sash in the heist: a saturated magenta-crimson, its hue far from
-## the carpet's orange-brown so it reads apart by colour, and light enough
-## that the heist's dimming does not draw it to near black (M122).
-const HEIST_SASH := Color("#C8187A")
+## The guard's sash in the heist: a saturated magenta, its hue far from the
+## carpet's orange-brown so it reads apart by colour, and light enough that the
+## heist's dimming does not draw it to near black (M122). Round 20 sets its
+## value a step below the carpet's, so the dimmed sash does not land on it (Q3).
+const HEIST_SASH := Color("#A6008E")
 const SASH_TRIM := Color("#F2C25C")
 const BRASS := Color("#C8963E")
 const LANTERN_GLOW := Color("#FFD68A")
