@@ -4,21 +4,27 @@
   "branch": "claude/3d-kit",
   "model": "Opus 5.5",
   "effort": "medium",
-  "agent_state": "active",
+  "agent_state": "waiting",
   "task_id": "3D1-KT1-props",
-  "task_state": "working",
+  "task_state": "ready",
   "claimed_at": "2026-12-08T06:49:22Z",
   "lease_until": "2026-12-08T10:16:19Z",
-  "updated_at": "2026-12-08T07:16:19Z",
-  "expected_next_update_by": "2026-12-08T08:01:19Z",
+  "updated_at": "2026-12-08T07:45:33Z",
+  "expected_next_update_by": "2026-12-08T08:30:33Z",
   "long_run": null,
   "progress_marker": {
-    "last_green_sha": null,
-    "next_step": "Full checks on 3a2a829f failed on gdlint (kit_features.gd over 1000 lines, one line over 120); fixed by moving prop placement into client/art/world/props/prop_placer.gd (ebe40c33, pure move, client tests pass). Full checks running on ebe40c33. Next: record, set ready_sha."
+    "last_green_sha": "ebe40c33eb0b1f19a80fb7a4108d22847f88c40e",
+    "next_step": "Ready at ebe40c33: full checks PASS (07:45Z), code review done (KT1.md), before/after on main 0d9d61a7's light in docs/art/3d-quality/audit/props/. KT1-R1 is answered by M83 (hooked) and KT1-R3 by M86 (60,000 ceiling); the lead may close both. Waiting for the verifier and merge."
   },
-  "precheck": null,
+  "precheck": {
+    "sha": "ebe40c33eb0b1f19a80fb7a4108d22847f88c40e",
+    "state": "PASS",
+    "exit": 0,
+    "finished_at": "2026-12-08T07:45:10Z",
+    "summary": "All checks passed."
+  },
   "gate_request": null,
-  "ready_sha": null,
+  "ready_sha": "ebe40c33eb0b1f19a80fb7a4108d22847f88c40e",
   "stop_at": "2026-12-08T21:00:00Z",
   "acks": [
     "M80",
@@ -49,5 +55,5 @@
     }
   ],
   "answers": [],
-  "next_step": "Full checks on 3a2a829f failed on gdlint (kit_features.gd over 1000 lines, one line over 120); fixed by moving prop placement into client/art/world/props/prop_placer.gd (ebe40c33, pure move, client tests pass). Full checks running on ebe40c33. Next: record, set ready_sha."
+  "next_step": "Ready at ebe40c33: full checks PASS (07:45Z), code review done (KT1.md), before/after on main 0d9d61a7's light in docs/art/3d-quality/audit/props/. KT1-R1 is answered by M83 (hooked) and KT1-R3 by M86 (60,000 ceiling); the lead may close both. Waiting for the verifier and merge."
 }

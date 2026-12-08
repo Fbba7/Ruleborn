@@ -1,15 +1,15 @@
 # KT1 kit props track: progress
 
-- Status: Green. Round 5 of 3D1-KT1-props built on today's main (0d9d61a7, D34); full checks and code review in progress.
+- Status: Green. 3D1-KT1-props ready at ebe40c33 (round 5, on main 0d9d61a7, D34); full checks passed 07:45Z.
 - Progress: 0 of 1 tasks merged; the task is built.
 - Done: sculpted props (trees, blossom trees, bushes, boulders, flowers) placed by the kit; KitPropsTests hooked (M83); before and after on the audit set.
-- Next: record the full checks, fix review findings, set ready_sha.
+- Next: the lead's verifier and merge.
 - Blocked by: none. Merges on main's light (D34).
 - Owner decision needed: none.
 
 | Deliverable | Weight (h) | Status | Evidence |
 |---|---:|---|---|
-| 3D1-KT1-props | 16 | built | `docs/art/3d-quality/audit/props/` (before/, after/, round5/scores.md) |
+| 3D1-KT1-props | 16 | ready (ebe40c33) | `docs/art/3d-quality/audit/props/` (before/, after/, round5/scores.md) |
 
 ## Handoff
 
@@ -58,6 +58,7 @@ needs Pillow.
 **Full checks.** The first run, on 3a2a829f, failed on gdlint:
 `kit_features.gd` had grown past 1,000 lines with one line over 120. The
 prop placement moved, unchanged, into `prop_placer.gd` (ebe40c33).
+The second run, on ebe40c33, passed (07:45Z, recorded in the status file).
 
 ## Tried and failed
 
