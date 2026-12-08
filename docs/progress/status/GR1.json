@@ -8,13 +8,13 @@
   "task_id": "3D1-GR1-ground",
   "task_state": "working",
   "claimed_at": "2026-12-01T12:08:00Z",
-  "lease_until": "2026-12-08T11:01:14Z",
-  "updated_at": "2026-12-08T07:01:14Z",
-  "expected_next_update_by": "2026-12-08T07:46:14Z",
+  "lease_until": "2026-12-08T11:21:00Z",
+  "updated_at": "2026-12-08T07:21:00Z",
+  "expected_next_update_by": "2026-12-08T08:06:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": null,
-    "next_step": "Round 7-14 (on today's main's light): realm_home Q11 back to 'clear' (drifts keep the shared rng sequence; rim boulders smaller, flatter and inside the lip); ground tests 11/11 green. Rendering the after set and comparing to main; then the handoff, full checks, review, ready."
+    "next_step": "Rounds 7+ on today's main (698f0edb, merged as 349483c5): removing the diamond frame between the grid and the meadow; re-rendering main's before set at today's main; then the after set, comparison, handoff, full checks, review, ready."
   },
   "precheck": null,
   "gate_request": null,
@@ -36,6 +36,13 @@
       "to": "lead",
       "ask": "Add client/world/look_shore.gd (+ .uid) to GR1's owned files: rim boulders and falls' foam split out of island_builder.gd for the 1000-line lint limit.",
       "default": "Treated as mine; the lead grants or refuses at review."
+    },
+    {
+      "id": "GR1-R3",
+      "to": "lead",
+      "at": "2026-12-08T07:21:00Z",
+      "ask": "Ground test 6 (the rim is darker than the middle by more than 0.03) is my own addition, not from the card. It pushes a vignette that the gray-band look fights against. May I drop it or relax it to 0.02?",
+      "default": "Keep test 6 as it is and tune the look to pass it."
     }
   ],
   "answers": [],

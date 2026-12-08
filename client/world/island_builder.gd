@@ -128,13 +128,21 @@ func height(x: float, z: float) -> float:
 	var e := edge(atan2(z, x))
 	var off := off_grid(x, z)
 	# Two terraces up from the grid's level, their risers wandering...
-	var b1 := 0.9 + 0.6 * (n2(x * 0.5 + 4.0, z * 0.5) - 0.5)
+	var b1 := 1.4 + 1.5 * (n2(x * 0.3 + 4.0, z * 0.3) - 0.5)
 	var b2 := 2.3 + 0.9 * (n2(x * 0.4, z * 0.4 - 6.0) - 0.5)
 	var up := smoothstep(b1 - 0.14, b1 + 0.14, off) + smoothstep(b2 - 0.16, b2 + 0.16, off)
 	# ...each shelf with a faint swell, then a bank down to the low shore
 	# shelf round the rim.
 	var down := smoothstep(e - SHORE - 0.4, e - SHORE, r)
 	return TOP - 0.02 + (up * TERRACE + minf(up, 1.0) * 0.02 * n2(x * 0.9, z * 0.9)) * (1.0 - down)
+
+
+## The play grid's grass: the palette's grass a little softer, so the
+## buildings stand off it (the reference's middle-tone ground). The meadow
+## turns to it over GRID_BLEND metres next to the grid, so the two meet with
+## no line.
+static func grid_grass(grass: Color) -> Color:
+	return Color.from_hsv(grass.h, grass.s * 0.9, grass.v, grass.a)
 
 
 ## A colour darkened by multiplying, as three.js's `multiplyScalar`, still
@@ -230,14 +238,14 @@ func meadow() -> ArrayMesh:
 			# The shore shelf round the rim, worn pale with pebbles; the
 			# terraces' risers show their earth.
 			var shore := smoothstep(e - SHORE - 0.45, e - SHORE - 0.05, r)
-			c = c.lerp(hsl(rock, 0.0, -0.08, 0.16).lerp(gc, 0.35), shore * (0.55 + 0.25 * nn))
+			c = c.lerp(hsl(rock, 0.0, -0.08, 0.16).lerp(gc, 0.35), shore * (0.4 + 0.2 * nn))
 			var steep := 1.0 - smoothstep(0.82, 0.97, nrow[j].y)
-			c = c.lerp(soil.lerp(dk, 0.3), steep * 0.7)
+			c = c.lerp(soil.lerp(dk, 0.3), steep * 0.2)
 			c = c.lerp(dk, smoothstep(e - 0.7, e, r) * 0.45)
 			# Next to the grid, the grid ground's own colour (KitGround paints
 			# the grass `grass`), so the meadow runs on under the tiles.
 			var beside := off_grid(x, z)
-			c = c.lerp(grass, 1.0 - smoothstep(0.0, GRID_BLEND, beside))
+			c = c.lerp(grid_grass(grass), 1.0 - smoothstep(0.0, GRID_BLEND, beside))
 			crow.append(c)
 			orow.append(beside)
 		pts.append(row)

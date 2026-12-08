@@ -238,7 +238,7 @@ static func noise(u: float, v: float, scale: float) -> float:
 ## The paint at (u, v) on a tile of level `lvl`: the colour, and the
 ## shader's channels (path, lush, cliff, stone).
 func paint(u: float, v: float, lvl: int, on_wet: bool) -> Array:
-	var grass: Color = palette["grass"]
+	var grass := IslandBuilder.grid_grass(palette["grass"])
 	var soil: Color = palette["soil"]
 	var dirt := earth(palette)
 	var n1 := noise(u, v, 0.55)
@@ -248,15 +248,18 @@ func paint(u: float, v: float, lvl: int, on_wet: bool) -> Array:
 	# A faint patchwork: broad warm-light and cool-dark patches of grass,
 	# a few tiles across, so the field never reads as one flat sheet.
 	var pw := noise(u + 5.0, v + 3.0, 0.22) * 0.65 + noise(u - 11.0, v + 7.0, 0.5) * 0.35
-	var patch := clampf((pw - 0.5) * 2.4, -1.0, 1.0)
+	var patch := clampf((pw - 0.5) * 2.4, -1.0, 1.0) * 0.6
 	if patch > 0.0:
 		c = c.lerp(IslandBuilder.hsl(grass, -0.025, 0.02, 0.06), patch)
 	else:
 		c = c.lerp(IslandBuilder.hsl(grass, 0.03, 0.02, -0.05), -patch)
-	# The play area's middle catches the light; the grass darkens toward the
-	# grid's edge, and meets the island's at the palette's own grass.
+	# The play area's middle catches the light: the grass darkens gently
+	# over the outer tiles toward the grid's edge, a broad fall with no
+	# line, and eases back over the last few tenths so the grid meets the
+	# island's grass with no dark frame.
 	var edge := minf(minf(u, v), minf(size.x - u, size.y - v))
-	c = c.darkened(0.14 * (1.0 - smoothstep(0.4, 1.4, edge)))
+	var fall := 1.0 - smoothstep(0.3, 2.5, edge)
+	c = c.darkened(0.1 * fall)
 	# Lush ground (moss, tall grass, thickets) is deeper and cooler.
 	var lush := maxf(blob("lush", u, v, 0.8), field("lush", u, v) * 0.5)
 	c = c.lerp(grass.darkened(0.2).lerp(Color("#3E8A5A"), 0.15), clampf(lush * 1.2, 0.0, 1.0) * 0.8)
@@ -270,8 +273,8 @@ func paint(u: float, v: float, lvl: int, on_wet: bool) -> Array:
 	c = c.lerp(dirt.lerp(soil, 0.25), apron * 0.85)
 	# A smaller worn patch under each standing prop (trees, statues, posts).
 	var df := near_box("foot", u, v, 1)
-	var foot := 1.0 - smoothstep(0.25, 0.65, df + ragged)
-	c = c.lerp(soil.lerp(dirt, 0.45).lerp(grass, 0.1), foot * 0.85)
+	var foot := 1.0 - smoothstep(0.2, 0.6, df + ragged)
+	c = c.lerp(soil.lerp(dirt, 0.45).lerp(grass, 0.2), foot * 0.65)
 	apron = maxf(apron, foot)
 	var stone := smoothstep(0.2, 0.7, blob("stone", u, v, 0.7) + (n1 - 0.5) * 0.3)
 	c = c.lerp(palette["rock"].lightened(0.25), stone * 0.6)
@@ -282,7 +285,7 @@ func paint(u: float, v: float, lvl: int, on_wet: bool) -> Array:
 	# A soft contact shade round whatever stands up from the ground.
 	# A soft dark ring where each object meets the ground.
 	var contact := 1.0 - smoothstep(0.0, 0.3, minf(da, df))
-	c = c.darkened(0.12 * contact)
+	c = c.darkened(0.08 * contact)
 	# A sandy bank where the grass meets water.
 	var bank := smoothstep(0.25, 0.5, field("wet", u, v) + (n1 - 0.5) * 0.2)
 	c = c.lerp(c.lerp(dirt, 0.5).darkened(0.05), bank * 0.5)
@@ -309,7 +312,7 @@ func paint(u: float, v: float, lvl: int, on_wet: bool) -> Array:
 ## (and lays the same brush), so the grid paints that `grass`. The meadow's
 ## own noise fields are kept for a pass that wants them (`far`).
 func meadow(x: float, z: float, far := false) -> Color:
-	var grass: Color = palette["grass"]
+	var grass := IslandBuilder.grid_grass(palette["grass"])
 	if not far:
 		return grass
 	var gc := IslandBuilder.hsl(grass, 0.0, -0.08, -0.03)
