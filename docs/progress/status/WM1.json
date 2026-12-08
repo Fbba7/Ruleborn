@@ -4,27 +4,27 @@
   "branch": "claude/3d-world-models",
   "model": "Opus 5.5",
   "effort": "high",
-  "agent_state": "active",
+  "agent_state": "waiting",
   "task_id": "3D1-WM1-buildings",
-  "task_state": "working",
+  "task_state": "ready",
   "claimed_at": "2026-12-08T06:46:28Z",
   "lease_until": "2026-12-08T11:42:08Z",
-  "updated_at": "2026-12-08T08:42:08Z",
-  "expected_next_update_by": "2026-12-08T09:42:08Z",
+  "updated_at": "2026-12-08T09:45:00Z",
+  "expected_next_update_by": "2026-12-08T12:45:00Z",
   "long_run": null,
   "progress_marker": {
-    "last_green_sha": "eb7a68e0899f83774ec8fcfe29fd2b4887182ce6",
-    "next_step": "2362777e pushed (final audit set with the rings' show-through, WM1-R14). Full checks of 2362777e running; owners diff passes; blind comparison of the final set running; then the handoff and ready."
+    "last_green_sha": "7abbe141b167828ff441d0f6e1ed6229b11e6859",
+    "next_step": "Ready at 7abbe141 (main f5741a17 merged in; full checks PASS; owners diff passes; blind comparison against main: branch better in all six pictures that differ, none worse). Waits for the lead's verifier and merge (D34)."
   },
   "precheck": {
-    "sha": "89edfc6a0008a5d516a1fc118a61a77d8acbae44",
+    "sha": "7abbe141b167828ff441d0f6e1ed6229b11e6859",
     "state": "PASS",
     "exit": 0,
-    "finished_at": "2026-12-08T08:23:27Z",
+    "finished_at": "2026-12-08T09:39:17Z",
     "summary": "All checks passed."
   },
   "gate_request": null,
-  "ready_sha": null,
+  "ready_sha": "7abbe141b167828ff441d0f6e1ed6229b11e6859",
   "stop_at": "2026-12-08T21:00:00Z",
   "acks": [
     {
@@ -126,16 +126,18 @@
     {
       "id": "WM1-R12",
       "to": "lead (for the overseer, as D31 was)",
-      "ask": "a stated budget exception for 3D1-WM1-buildings' draw calls (plan section 8, rule 6): each sculpted model is two draws, its body and its 'Ground' contact patch, which LL1's shadow code reads, so they cannot be merged; the rings' show-through (WM1-R14) adds one more. Against main f5741a17 (final/*/audit.json): heist_play 95 calls (main 90, +5; frame 148 of 150), heist_world and heist_dusk 94 (89, +5), heist_close 82 (81, +1), realm_home 104 (93, +11), builder 101 (88, +13). Mesh triangles: heist_world 58,097 (56,820, +1,277; within section 21.3's 60,000 shared with KT1-props), heist_close 51,923 (52,018, -95), realm_home 25,513 (23,902, +1,611), builder 30,931 (28,089, +2,842). realm_home and builder are over 150 frame draws on main too (164, 165).",
+      "ask": "a stated budget exception for 3D1-WM1-buildings' draw calls (plan section 8, rule 6): each sculpted model is two draws, its body and its 'Ground' contact patch, which LL1's shadow code reads, so they cannot be merged; the rings' show-through (WM1-R14) adds one more. Against main f5741a17 (final/*/audit.json, ready_sha 7abbe141): heist_play 95 calls (main 90, +5; frame 148 of 150), heist_world and heist_dusk 94 (89, +5), heist_close 82 (81, +1), realm_home 104 (93, +11), builder 101 (88, +13). Mesh triangles: heist_play 58,580 (57,130, +1,450), heist_world 58,270 (56,820, +1,450; within section 21.3's 60,000 shared with KT1-props), heist_close 52,096 (52,018, +78), realm_home 25,669 (23,902, +1,767), builder 31,194 (28,089, +3,105). realm_home and builder are over 150 frame draws on main too (164, 165).",
       "default": "granted as stated at merge, as D31 was for the light task; if refused, I merge each screen's ground patches into one draw per layer (about one round)",
-      "answer": null
+      "answer": null,
+      "due": "2026-12-09T12:00:00Z"
     },
     {
       "id": "WM1-R13",
       "to": "lead",
       "ask": "extend WM1-R5's world_view.gd exception by one line in set_sky_hour: RealmKit.by_hour(statics, look.hour) becomes WorldModel.relight(self, look.hour), the fix for the code review's finding that the sky hour did not relight the sculpted models (it relights the kit and every model under the view)",
       "default": "granted at merge, as WM1-R5 was",
-      "answer": null
+      "answer": null,
+      "due": "2026-12-09T12:00:00Z"
     },
     {
       "id": "WM1-R14",
