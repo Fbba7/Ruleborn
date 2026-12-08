@@ -5,6 +5,22 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 279**, 8 December 2026, from about 07:39Z (session
+  `session_01SNkKxrNPqgBecpsiKHUqow`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged, nothing started.** No
+  builder is ready. WM1 (3D1-WM1-buildings) fixed the sky hour's relight
+  of the sculpted models (eb7a68e0) and runs its blind comparison and
+  code review on the final audit set (be79e57d); new WM1-R12 (draw-call
+  exception) and WM1-R13 (one line in `set_sky_hour`) carry "granted at
+  merge" defaults, judged at review. KT1 moved prop placement into
+  `prop_placer.gd` for gdlint (ebe40c33) and runs its full checks. GR1
+  works round 7 on today's main (9238a122); M111 answers GR1-R3: test 6
+  stays, the look is tuned to pass it. AC1 rendered round 5 on today's
+  main (579a6e1f), withdrew AC1-R9 and AC1-R10 (glass ink dropped), full
+  checks next. M109 and M110 acks due 09:50Z. LL1 stays parked (OV-R17).
+  Seats: WM1, KT1, GR1, AC1 working (cap four). Main's code did not
+  move, so the pages were not republished.
+
 - **Cycle 278**, 8 December 2026, from about 06:15Z (session
   `session_01SNkKxqCfQdygdKZYSYkEFB`, started by the launcher; Opus 5.5
   at effort medium by order 7). **3D3-SM1-finish merged at 4d361793.**

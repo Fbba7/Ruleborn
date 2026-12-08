@@ -2,8 +2,8 @@
   "_comment": "The live backlog (docs/guides/agent-protocol.md, 'The task format'); the lead writes it on main. Since 25 November 2026 the product tasks are the 3D quality wave (docs/art/3d-quality/plan.md, section 6 'Phases' and section 7 'Tracks'), started by the owner (CLAUDE.md order 1). Models and efforts follow CLAUDE.md order 7: each task names its model and effort; every task is reviewed by a verifier on Opus 5.5 at effort high before it merges. Tasks of the UI wave are kept below as history. Owner tasks (assigned_to 'owner') are never claimed by an agent.",
   "wave": "3D quality wave",
   "phase": 1,
-  "updated_at": "2026-12-08T10:55:00Z",
-  "updated_by": "lead (cycle 281)",
+  "updated_at": "2026-12-08T11:20:00Z",
+  "updated_by": "lead (cycle 282)",
   "stop_at": "2026-12-08T21:00:00Z",
   "lease_hours": 3,
   "status_every_minutes": 45,
@@ -1134,6 +1134,41 @@
       "exceptions": [],
       "updated_at": "2026-12-08T10:55:00Z",
       "updated_by": "lead (cycle 281)"
+    },
+    {
+      "id": "3D1-KT1-polish",
+      "title": "Props polished (D37, the owner's verdict on R6): the boulder reads as stone, the canopies as painted leaves, no dark shard at tree feet, a gain close up",
+      "phase": 1,
+      "role": "KT1",
+      "model": "Opus 5.5",
+      "effort": "medium",
+      "assigned_to": "KT1",
+      "files": [
+        "tools/art/world/props/**",
+        "client/art/world/props/**",
+        "client/tests/kit_props*_tests.gd*",
+        "docs/art/3d-quality/audit/3D1-KT1-polish/**"
+      ],
+      "deps": [
+        "3D1-KT1-props"
+      ],
+      "done_when": [
+        "the boulder's paint reads as stone at the play camera and close up; the blossom-tree canopies read as painted leaves, not a smear; no dark inked shard shows at the foot of any tree; the blind before-and-after on heist_close reads \"clear\" or \"large\" and heist_play is no worse (plan section 8); the budget holds (rule 6); the props' tests pass (from its card in phase1-tasks.md, D37, OV-R20). Takes a seat after 3D3-SM1-polish, within the cap of four. Any other file only by the lead's grant, named in the launch prompt."
+      ],
+      "gate_items": [],
+      "attempts": 0,
+      "estimate_h": 4,
+      "tier": 2,
+      "critical": false,
+      "state": "open",
+      "claim": null,
+      "prior_branch": "claude/3d-kit",
+      "prior_sha": "7b5e9b8f",
+      "ready_sha": null,
+      "merged_sha": null,
+      "exceptions": [],
+      "updated_at": "2026-12-08T11:20:00Z",
+      "updated_by": "lead (cycle 282)"
     }
   ],
   "idle_queue": [],
