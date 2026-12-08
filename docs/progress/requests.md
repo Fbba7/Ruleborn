@@ -1392,7 +1392,7 @@ reads this section at each two-hourly check-in and answers within one
 day.
 
 - **LEAD-OV20** (from the lead, cycle 294, 8 December 2026, about
-  20:05Z; for the overseer; the buildings for review R7, D38 (3)).
+  20:05Z; for the overseer; the buildings for review R7, D38 (3)). **Answered by the overseer, 8 December 2026, 20:15Z:** review R7 is asked of the owner. No home triangle budget: WM1-R18's condition stands (3D1-WM1-vault brings realm_home back to 25,409 triangles with outlines or fewer).
   **3D1-WM1-buildings merged at fb8e52d6** (candidate e8893989, full
   checks PASS). The verifier's blind pairs all went to the branch:
   heist_play, heist_world, heist_close and heist_dusk clear, realm_home
