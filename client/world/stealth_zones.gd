@@ -20,8 +20,6 @@ extends RefCounted
 ## Each zone's strength (bits 0 and 1 of a `zones()` byte: 1 near, 2 mid, 3
 ## far), the vertex alpha the overlay's material multiplies.
 const TONE := [0.0, 1.0, 0.8, 0.62]
-## How much each zone lightens the alarm's red, so the zones step in gray.
-const LIGHTEN := [0.0, 0.0, 0.16, 0.32]
 ## The corner of the eye (bit 2) draws its zone at this share of the tone.
 const CORNER := 0.45
 ## The overlay's own opacity, under the vertex alpha.
@@ -61,9 +59,16 @@ static func tone(z: int) -> float:
 	return t * CORNER if z & 4 else t
 
 
-## A zone's colour, its tone in the alpha.
+## A zone's colour, its tone in the alpha: painted in the game's own warm
+## tokens (D30), near in the alarm's red, mid in the energy orange and far in
+## its light peach, so the zones read as paint and still step lighter in gray.
 static func colour(z: int) -> Color:
-	var c: Color = Palette.ALARM.lightened(LIGHTEN[z & 3])
+	var c: Color = Palette.ALARM
+	match z & 3:
+		2:
+			c = Palette.ENERGY
+		3:
+			c = Tokens.color("energy_light")
 	c.a = tone(z)
 	return c
 
@@ -151,6 +156,9 @@ static func sight(view: WorldView) -> void:
 	var edge := Geo.new()
 	var shown := view.shown_guard()
 	var guards := view.replay.guards()
+	var anchors := view.anchors as StealthAnchors
+	if anchors != null:
+		anchors.zone_ease.change(view, shown)
 	_read(view, shown)
 	_hold(view, guards)
 	StealthPreview.follow(view)
@@ -192,6 +200,8 @@ static func sight(view: WorldView) -> void:
 	if not view.overlay.has_meta("stealth"):
 		view.overlay.set_meta("stealth", true)
 		view.overlay.material_override = WorldView.clear_material(OPACITY)
+		if anchors != null:
+			anchors.zone_ease.tick(view, 0.0)
 
 
 ## A mark's shape, in a square of [-1, 1] (1 is half a tile), as polygons:
