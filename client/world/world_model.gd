@@ -485,7 +485,7 @@ static func _grounds(models: Array[MeshInstance3D], root: Node3D) -> MeshInstanc
 	mat.shader = GROUND_BATCH_SHADER
 	mat.set_shader_parameter("sun", first.get_shader_parameter("sun"))
 	_contact_shape(mat)
-	var out: MeshInstance3D = GROUND_BATCH.new()
+	var out := GROUND_BATCH.new()
 	out.name = "GroundBatch"
 	out.mesh = mesh
 	out.material_override = mat

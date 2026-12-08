@@ -3,7 +3,7 @@
 // shadow, one quad per model. UV is where the fragment stands from its
 // model's foot, in the world's turning with the model's scale divided out
 // (the single piece's `p`); UV2 is the model's height and footprint radius.
-// `sun` is the models' own (WorldModelGroundBatch keeps it so).
+// `sun` is the models' own (world_model_ground_batch.gd keeps it so).
 shader_type spatial;
 render_mode unshaded, blend_mul, depth_draw_never, cull_disabled, fog_disabled, shadows_disabled;
 
