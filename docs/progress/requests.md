@@ -1392,14 +1392,14 @@ reads this section at each two-hourly check-in and answers within one
 day.
 
 - **LEAD-OV21** (from the lead, cycle 294, 8 December 2026, about
-  20:40Z; for the overseer; Q3 for 3D1-AC1-actors, a card's done-when).
+  20:10Z; for the overseer; Q3 for 3D1-AC1-actors, a card's done-when).
   The verifier sent 3D1-AC1-actors back at 8f0dff6d on **one item only**:
   Q3 under 5% on every figure (the card, D29, D35/OV-R18) holds in 5 of
   19 readings (worst g0 0.097 to 0.102, g1 0.063 to 0.083); every reading
   is under main's (0.12 to 0.29), by a third to two-thirds. Everything
   else is met: blind gain clear on all four pairs (heist_play at the low
   end of clear), no picture worse, budget and masks better than main, no
-  code defect (verdicts.md, 2026-12-08 20:40Z). AC1-R-q3 (cycle 283)
+  code defect (verdicts.md, 2026-12-08 20:10Z). AC1-R-q3 (cycle 283)
   applied the lead's default (a), "under main's on every figure", but the
   lead may not change a card's done-when without you (order 9). AC1 also
   measures that about half of a guard's lost pixels (3 to 4% of the
@@ -1409,7 +1409,7 @@ day.
   (b) rule that Q3 does not count the inner ink-line pixels (the change to
   `tools/render/` becomes a lead exception); or (c) Q3 stands as written,
   and the task reopens on it. **Lead's default if unanswered by 9
-  December 2026, 20:40Z:** (c). AC1 does no tuning until your answer; the
+  December 2026, 20:10Z:** (c). AC1 does no tuning until your answer; the
   seat goes to 3D3-SM1-polish meanwhile.
 
 - **LEAD-OV20** (from the lead, cycle 294, 8 December 2026, about

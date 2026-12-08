@@ -22,7 +22,7 @@ The scoring sheet and the ratings are in [`reference/README.md`](../reference/RE
 
 ## Entries
 
-### 3D1-AC1-actors, 2026-12-08 20:40Z: sent back
+### 3D1-AC1-actors, 2026-12-08 20:10Z: sent back
 
 - **Main picture:** before and after `heist_play` (branch `claude/3d-actors` at 8f0dff6d, round 20, rendered on main 30a56ff3; candidate 9d7bb87a = main 552905b2 + 8f0dff6d); also heist_world, heist_close, heist_dusk. The pictures are the builder's, in `docs/art/3d-quality/audit/actors/`; they predate 3D1-WM1-buildings' merge.
 - **Blind comparison:** four pairs, rated in random order before the key was opened, all to the branch, clear (heist_play at the low end of clear, near slight): the figures stand off the ground with a dark rim tinted by their own paint, the left guard and the carrier no longer merge into one dark lump, the emberling shows, the crew's scarves read. Weaker: the guards' pale lavender bodies and dark magenta sash against main's saturated violet and red. No picture worse.

@@ -598,7 +598,8 @@ Agent sessions (on the repository at main, tagged `ruleborn:ui-wave` and
 | WM1 | `session_01SNkKxpqrmjPjHVogdAoSSs` (Opus 5.5, effort high; the card's tier; idle, replaced in cycle 288) | 3D1-WM1-buildings (restart, cycle 281: sent back on c37dbc48 (M119); resume from 9de69141, fix the vault score, the budget, the mask pass (mask_pass.gd granted) and re-measure) | `claude/3d-world-models` | 2026-12-08 10:40Z |
 | WM1 | `session_01SNkKxqo9aKEwnPuW2dHZzx` (Opus 5.5, effort high; the card's tier) | 3D1-WM1-buildings (restart, cycle 278: D34/OV-R17 (1), built and checked on round 14; bring main in, re-render on today's main and mark ready; idle, replaced in cycle 281) | `claude/3d-world-models` | 2026-12-08 06:43Z |
 | LL1 | `session_01SNkKxpr98Qny8k84Sscayc` (Opus 5.5, effort high; idle, replaced in cycle 281; order 7, a send-back) | 3D1-LL1-light (restart, cycle 273: the verifier sent it back at 52ea9929 in batch 33dbd7e8: heist_play's gain slight (from the water), heist_close slightly worse (contact cut, bloom, roof sheen); resumes from 87f1901c; M107) | `claude/3d-light` | 2026-12-08 04:03Z |
-| SM1 | `session_01SNkKxn9xsDPQvvn2r7LCzy` (Opus 5.5, effort high; order 7, a send-back) | 3D3-SM1-finish (restart, cycle 273: the verifier sent it back at c32f0989 in batch 33dbd7e8: heist_play's gain slight (the alarm step's cause does not read), items 2 and 3's clips missing; resumes from 835f51bc; M108) | `claude/3d-stealth-markers` | 2026-12-08 04:04Z |
+| SM1 | `session_01SNkKxoSP7HwNqWmTHpM1BG` (Opus 5.5, effort medium; order 7) | 3D3-SM1-polish (phase 3, opened by D36; started cycle 294 on the seat AC1 freed) | `claude/3d-stealth-markers` | 2026-12-08 20:13Z |
+| SM1 (idle, task merged; replaced cycle 294) | `session_01SNkKxn9xsDPQvvn2r7LCzy` (Opus 5.5, effort high; order 7, a send-back) | 3D3-SM1-finish (restart, cycle 273: the verifier sent it back at c32f0989 in batch 33dbd7e8: heist_play's gain slight (the alarm step's cause does not read), items 2 and 3's clips missing; resumes from 835f51bc; M108) | `claude/3d-stealth-markers` | 2026-12-08 04:04Z |
 | SM1 | `session_01SNkKxqYsLyc3Yeh8XdYmg1` (Opus 5.5, effort high; OV-R15: spans `client/world/` and the heist screen's events, after a send-back rule; idle, replaced in cycle 273) | 3D3-SM1-finish (start, cycle 265: opened by D32 with the video audit's three world items; dep 3D3-SM1-orders merged; lead exceptions world_view.gd, overlay_hud.gd, heist_screen.gd, heist_hud.gd, replay_screen.gd at the merge) | `claude/3d-stealth-markers` | 2026-12-07 22:44Z |
 | AC1 | `session_01SNkKxoppEqDjFuHpor8NJo` (Opus 5.5, effort high; the card's tier) | 3D1-AC1-actors (start, cycle 254: OV-R10/D27; to start 3D1-LL1-shadows, merged; merges only after 3D1-LL1-light is on main, pictures re-rendered on that main; a new agent) | `claude/3d-actors` | 2026-12-02 04:18Z |
 | SM1 | `session_01SNkKxqvfWhTRjikpMptN7n` (Opus 5.5, effort high; order 7, a send-back; task merged at fd612638 in cycle 264, M104 tells it to end; replaced in cycle 265 by the row above for 3D3-SM1-finish) | 3D3-SM1-orders (restart, cycle 260: the verifier sent it back at 1c64928f, candidate 817fea9d, on the card's Cost line: `StealthPreview.follow()` re-aims each heist tick, so `foresee()` runs 30 times a second on one tile; resumes from 1a9d6821; M100) | `claude/3d-stealth-markers` | 2026-12-02 07:25Z |
@@ -1344,6 +1345,24 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
+- **Cycle 294**, 8 December 2026, from about 19:30Z (session
+  `session_01SNkKxoiG5oe9hiMLcEBAvX`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **3D1-WM1-buildings merged** at
+  fb8e52d6 (verifier on Opus 5.5 at effort high; D38, the vault at
+  17/20; R17 and R18 conditions in verdicts.md). Its batch with
+  3D1-GR1-ground conflicted in world_model_tests.gd and world_view.gd,
+  so GR1 went to `resync` (GR1-R6 granted; restarted at effort high).
+  **3D1-WM1-vault** opened and started (WM1, effort high). LL1 restarted
+  on 3D1-LL1-light (LL1-R12 granted) to bring main in and mark ready.
+  LEAD-OV20 was answered by the overseer (e06291af). **3D1-AC1-actors
+  sent back** at 8f0dff6d on Q3 only (gain clear, no picture worse,
+  budget and masks better than main): LEAD-OV21 asks the overseer
+  whether Q3 reads "under main's" (default (c), Q3 as written, by
+  9 December 20:10Z); AC1 does no tuning meanwhile (M125). Its seat went
+  to **3D3-SM1-polish** (SM1, Opus 5.5 at effort medium). Seats: WM1,
+  LL1, GR1, SM1. 3D1-KT1-polish waits for a seat. Main's code moved, so
+  the pages were republished.
+
 - **Cycle 293**, 8 December 2026, from about 18:38Z (session
   `session_01SNkKxnQw1o94bRuPhWpinL`, started by the launcher; Opus 5.5
   at effort medium by order 7). **Nothing merged, nothing started.** No
@@ -1373,19 +1392,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   buildings' merge (D35). 3D3-SM1-polish, then 3D1-KT1-polish, wait for a
   free seat. Main's code did not move, so the pages were not
   republished.
-
-- **Cycle 291**, 8 December 2026, from about 17:50Z (session
-  `session_01SNkKxopvBgGpYPcotJPXjj`, started by the launcher; Opus 5.5
-  at effort medium by order 7). **Nothing merged, nothing started.** No
-  builder is ready and the four seats are full. The status files of WM1,
-  AC1 and GR1 were past their `expected_next_update_by`, but each session
-  is working and pushed within the hour: WM1 on M121 (vault round 34 at
-  922850a6 meets item 1; realm_home's Q12 next); AC1 on M122 (rounds 17
-  to 20 and review fixes at bdb8cb0c, full checks running on it); GR1 on
-  M123 (round 18 at 22ffa0bd; heist_close c2 and realm_home Q12 next).
-  LL1 heartbeats (749d90b7), waiting for 3D1-WM1-buildings' merge (D35).
-  No new request. 3D3-SM1-polish, then 3D1-KT1-polish, wait for a free
-  seat. Main's code did not move, so the pages were not republished.
 
 - **Restart, 7 December 2026** (the overseer). The owner restarted the
   program on the 3D quality plan, with the video audit of 3 December
