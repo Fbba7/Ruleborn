@@ -8,13 +8,13 @@
   "task_id": "3D1-LL1-light",
   "task_state": "in_progress",
   "claimed_at": "2026-12-08T10:22:17Z",
-  "lease_until": "2026-12-08T13:13:26Z",
-  "updated_at": "2026-12-08T11:43:26Z",
-  "expected_next_update_by": "2026-12-08T12:23:26Z",
+  "lease_until": "2026-12-08T13:16:19Z",
+  "updated_at": "2026-12-08T11:46:19Z",
+  "expected_next_update_by": "2026-12-08T12:26:19Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "b1db7d14",
-    "next_step": "M118's three defects and a fourth (world_model's sun took no ease) fixed and pushed (4e1e6d68), each with a test that failed first. Blind pick against main: slight either way (it had been main, clear, in all three). LL1-R12 filed (the models' sky share needs two lines in WM1's shader). Next: audit pictures and handoff, wait for 3D1-WM1-buildings to merge, merge main, re-render, full checks."
+    "next_step": "M118's three defects and a fourth (world_model's sun) fixed and pushed (4e1e6d68), each with a test that failed first. Audit pictures and the M118 section are in docs/art/3d-quality/audit/light/ (m118/, README). Blind pick: slight either way. heist_dusk +66 triangles and +1 call against main (D31). Next: wait for 3D1-WM1-buildings to merge, merge main, re-render, full checks, hand off."
   },
   "precheck": null,
   "gate_request": null,
@@ -330,5 +330,5 @@
   ],
   "answers": [],
   "notes": "3D1-LL1-light reopened by D35/M118 on M109's three defects only. Fresh session, Opus 5.5 at effort high. Superpowers skills read from docs/process/superpowers/.",
-  "next_step": "M118's three defects and a fourth (world_model's sun took no ease) fixed and pushed (4e1e6d68), each with a test that failed first. Blind pick against main: slight either way (it had been main, clear, in all three). LL1-R12 filed (the models' sky share needs two lines in WM1's shader). Next: audit pictures and handoff, wait for 3D1-WM1-buildings to merge, merge main, re-render, full checks."
+  "next_step": "M118's three defects and a fourth (world_model's sun) fixed and pushed (4e1e6d68), each with a test that failed first. Audit pictures and the M118 section are in docs/art/3d-quality/audit/light/ (m118/, README). Blind pick: slight either way. heist_dusk +66 triangles and +1 call against main (D31). Next: wait for 3D1-WM1-buildings to merge, merge main, re-render, full checks, hand off."
 }

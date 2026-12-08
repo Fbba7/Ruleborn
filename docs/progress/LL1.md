@@ -1,23 +1,84 @@
 # LL1 light and look track: progress
 
-- Status: Amber. 3D1-LL1-light is handed off again after the M107 send-back (rounds 24 to 27, and my review's two fixes). heist_close is met; heist_play is rated "slight", not the "clear" M107 asks.
-- Progress: 1 of 3 tasks merged (3D1-LL1-shadows at b4cdf494). 3D1-LL1-light is handed off at the `ready_sha` in `docs/progress/status/LL1.json`; 3D1-LL1-life is not started.
+- Status: Amber. 3D1-LL1-light is reopened for M118, which covers M109's three defects. All three are fixed, each with a test that fails before the fix. A fourth piece that took no ease is also fixed: the sculpted world models. The task is not yet handed off, because its review waits until 3D1-WM1-buildings merges.
+- Progress: 1 of 3 tasks merged (3D1-LL1-shadows, at b4cdf494). 3D1-LL1-light is in progress: M118's fixes are pushed, and the merge of main and the full checks are still to do. 3D1-LL1-life is not started.
 - Done:
   - the colour fix, three soft tones, D26's shade floor, light cards, undersides and the ground ease;
-  - the kit's ink kept (D28);
-  - M101's five points;
-  - M107: heist_close (contact ring, no bloom on the figures, no pink roof sheen), a stronger split on the kit, the review notes, and the figures' gain kept to the lifted world's figures.
-- Next: the verifier's review.
-- Blocked by: none. LL1-R9 (`client/project.godot` as an exception) must be granted at the merge; LL1-R10 asks how heist_play is judged.
+  - the kit's ink, kept (D28);
+  - M101's five points and M107;
+  - M118:
+    - the grounding patches eased, so the house walls have no halo;
+    - the figures' sky share, so the figures have no white bloom;
+    - the water eased, so the pond has no pale diamond;
+    - the world models' sun tints eased.
+- Next:
+  1. When 3D1-WM1-buildings merges, merge main.
+  2. Re-render the pictures and re-run the blind pick.
+  3. Run the full checks.
+  4. Hand off.
+- Blocked by: 3D1-WM1-buildings, which must merge before the review. LL1-R9 (`client/project.godot` as an exception) must be granted at the merge. LL1-R12 asks for two lines in WM1's `world_model.gdshader`; it does not block.
 - Owner decision needed: none.
 
 | Deliverable | Weight (h) | Status | Evidence |
 |---|---:|---|---|
 | 3D1-LL1-shadows: shadows and grounding (F1) | | merged (b4cdf494) | docs/art/3d-quality/audit/shadows/README.md |
-| 3D1-LL1-light: three tones, key light | | ready again after M107 (see LL1.json `ready_sha`) | docs/art/3d-quality/audit/light/README.md |
+| 3D1-LL1-light: three tones, key light | | in progress: M118 fixed, waiting for WM1 to merge | docs/art/3d-quality/audit/light/README.md |
 | 3D1-LL1-life: glow and life | | not started | |
 
 ## Handoff
+
+### 3D1-LL1-light, M118: M109's three defects (8 December 2026)
+
+Not yet handed off: the review waits until 3D1-WM1-buildings merges, and then I merge that main, re-render and run the full checks. Pictures, the blind picks and the measures are in `docs/art/3d-quality/audit/light/README.md`, section "M118". Main's pictures were rendered at `2ca4e6d3` (cycle 281), the branch's at `4e1e6d68`.
+
+**M109, point by point (each with a test that fails before the fix):**
+1. **The halo at the house walls** (`bb1cf4a0`). `look_shadow_patches.gd` builds its shader in code, so `ease_ground` skipped it, and the full-shade ring at a wall kept the whole lift while the meadow round it was eased. `ease_ground` now gives the patches the ground's `light_gain` and `sky_up`. The full-alpha ring stays: once eased, it is darker than the meadow, as it should be.
+   - Tests: the cards test's patches check (it failed with the patches uneased), and the colour test's new `halo` line on the eased frame (the worst wall was 2.00 of the lit ground before and 0.96 after, at most 1.00).
+   - The colour test's `_shade_at` now eases its ground as the game does, as M109 asked.
+2. **The white bloom on the figures in heist_close** (`e2e521a4`). The renderer reads the sky's colour as sRGB and clips it at 1, so the lift raised the figures' sky light about threefold, while their sun gain of 1/lift gave back only part of it. Their shade side came out about 1.8 times main's.
+   - `WorldLook.figure_sky_gain()` works out the true ratio from that clip and publishes it as `look_figure_sky_gain`. The figures' shaders take it through `AO`, only on figures in the lifted world (`look_lifted`).
+   - Tests: the colour test's new shade case (sun off, sky on) was off by 0.141 before and 0.011 after. The cards test checks the global, the include and the published value.
+3. **The pale diamond on the pond** (`d664ad54`). The pond, the streams and the falls' pools draw with `water.gdshader`, which takes the toon light, but `ease_ground` did not count water as ground. The water kept the whole lift, and the pond's bank corners drew lighter than the eased grass round them.
+   - `ease_ground` now gives the water the ground's share of the lift and its sky, as material parameters. The lead's shader is not edited.
+   - Test: `_water_eased` failed before the fix (`light_gain` unset on the six water pieces).
+
+**A fourth piece that took no ease: the sculpted world models** (`4e1e6d68`). A blind pick of the first three fixes against main went to main in all three heist shots, each rated "clear": the Heart's canopies blew to white, and its rocks and bushes glowed pale.
+- **The cause:** KT1's sculpted props, merged on main after M107, and the vault draw with `world_model.gdshader`, which took no share of the lift. On main they stand under main's sun; on the branch they took the whole lift. The pre-M118 branch shows the same fault.
+- **The fix:** it is M109 (3)'s class of defect, so I fixed it here and changed no look. `ease_ground` scales the shader's three sun tints (`shadow_tint`, `lit_tint`, `rim_colour`) in linear light by `lift^-MODEL_EASE` (1.0), from the shader's own defaults, as material parameters. WM1's file is not edited.
+- **Not like M107's attempt:** M107 had tried a tint ease on these models and removed it ("little effect"). At that time main had no sculpted props: only the vault drew with this shader.
+- **Test:** `_models_eased` failed before the fix (the tints were unset on the props and the vault) and passes after, at 12, 19 and 12.
+- **What is left:** the renderer's ambient still reaches these models at the whole lift, so the rocks stay a touch pale. The exact fix is two lines in `world_model.gdshader` (`AO` from `look_figure_sky_gain`, as the figures do). That file is WM1's, so **LL1-R12** asks for it. Its default: the shader is left alone this round.
+- **Second blind pick, against main** (a fresh shuffle):
+
+  | Shot | Before the model fix | After it |
+  |---|---|---|
+  | heist_play | main, clear | main, slight |
+  | heist_close | main, clear | branch, slight |
+  | heist_world | main, clear | main, slight |
+
+  The judge still preferred main's rocks and its deeper cast shadows (D26's floor), and the branch's water ("deeper blue with ripple lines").
+
+**heist_play against main:** "slight" to main, with low confidence; the judge called the two stills very close. The gap is the rocks' sky share (LL1-R12) and D26's 0.60 floor on the cast shadows (LL1-R11), both outside this task's files. I have no change left in my files that closes it without tuning the look, which M118 rules out.
+
+**Kept:** AC1's rim line on the figures' outline colour (D35, M116); M107's contact ring, figure gain and rim gain; D26 (read before the ease, LL1-R11's default); D31.
+
+**Score** (scoring sheet, LL1's lines; my own, the verifier scores without it):
+
+| Line | main `2ca4e6d3` | branch `4e1e6d68` |
+|---|---:|---:|
+| 2. Three tones | 1 | 1 |
+| 3. Grounding | 1 | 1 |
+| 6. Accent | 1 | 1 |
+| Total, scaled to 20 | 10 | 10 |
+
+Main gained KT1's sculpted props after M107, so its 10 is a stronger 10 than M107's. The branch's house split is better, but its paler rocks cost that gain. Accent waits for WM1's shader.
+
+**New tests, each failing first:** `halo` and the shade case of `figures` (colour test); the patches check, `look_figure_sky_gain`'s checks, `_water_eased` and `_models_eased` (cards test). The colour test passes under `xvfb-run`, exit 0, and `LookLightShadowsTests` passes with 0 failed, at `4e1e6d68`.
+
+**Files changed since the M107 handoff:**
+- `world_look.gd`, `look_shadow_patches.gd`, `creature_look.gdshaderinc`, `creature.gdshader`, `creature_fur.gdshader` and `creature_glass.gdshader`;
+- `look_light_cards_tests.gd` and `look_light_colour_tests.gd`;
+- `client/project.godot`: one more shader global, `look_figure_sky_gain` (LL1-R9).
 
 ### 3D1-LL1-light, the M107 send-back (8 December 2026)
 

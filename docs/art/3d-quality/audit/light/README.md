@@ -207,6 +207,75 @@ The headless suites (`LookLightShadowsTests`, which runs `LookLightCardsTests`):
 - `main-vs-m107-heist_play-crop.jpg`: the house and the vault at full size.
 - `main-vs-m107-house-crop.jpg`: the house's foot, for the contact ring.
 
+## M118: M109's three defects, against main `2ca4e6d3`
+
+Main's pictures were rendered at `2ca4e6d3` (cycle 281). The branch's final pictures were rendered at `4e1e6d68`. The pictures are in `m118/`, with main on the left, or on top. No look was tuned: each change makes a piece that took no share of the lift take the share that its kind already takes.
+
+| Commit | What changed | For M109 |
+|---|---|---|
+| `bb1cf4a0` | `ease_ground` gives the grounding patches (`look_shadow_patches.gd`, a shader built in code) the ground's `light_gain` and `sky_up`. The colour test's `_shade_at` eases its ground too | (1) no halo at the house walls |
+| `e2e521a4` | The figures take back the clipped sky through `AO = figure_sky_gain()` (global `look_figure_sky_gain`), only in the lifted world | (2) no white bloom on the figures in heist_close |
+| `d664ad54` | `ease_ground` treats `water.gdshader` as ground (material parameters only; the shader is not edited) | (3) no pale diamond on the pond |
+| `4e1e6d68` | `ease_ground` scales `world_model.gdshader`'s three sun tints by `lift^-MODEL_EASE` (1.0), in linear light, from the shader's own defaults | the sculpted props and the vault, a fourth piece that took no ease |
+
+**Blind pick against main** (one judge per round, fresh shuffle, the pair's sides shuffled):
+
+| Shot | Before `4e1e6d68` | After it |
+|---|---|---|
+| heist_play | main, clear | main, slight |
+| heist_close | main, clear | branch, slight |
+| heist_world | main, clear | main, slight |
+
+Before `4e1e6d68`, the Heart's canopies blew to white and its rocks glowed pale. After it, the judge still preferred main's rocks and its deeper cast shadows, and preferred the branch's water. Two things are left, and neither is in this task's files:
+- **The models' sky share.** The renderer's ambient still reaches `world_model.gdshader` at the whole lift, because the shader writes no `AO`. LL1-R12 asks for two lines in WM1's file.
+- **D26's floor.** It holds the cast shadows at 0.60 or more of the lit ground's gray (LL1-R11).
+
+**Budgets** (triangles / draw calls):
+
+| Scene | main `2ca4e6d3` | branch `4e1e6d68` |
+|---|---:|---:|
+| heist_close | 78076 / 82 | 78072 / 82 |
+| heist_play | 86572 / 91 | 86568 / 91 |
+| heist_world | 86262 / 90 | 86258 / 90 |
+| heist_dusk | 86310 / 90 | 86376 / 91 |
+| realm_home | 25409 / 95 | 25405 / 95 |
+
+heist_dusk is 66 triangles and 1 draw call above main. That is inside D31's limit of 100 triangles and 1 draw call.
+
+**The colour test under `xvfb-run`, at `4e1e6d68`** (exit 0, 11 lines):
+
+```
+PASS colour: every patch within 16 of its design colour (worst 6)
+PASS noon: every realm's lit top within 0.12 of its design brightness (worst 0.05)
+PASS noon hue: every lit top's channels within 16 of the design's (worst 13)
+PASS shade: every thrown shadow at least 0.60 of the lit ground's gray (worst 0.62)
+PASS patch: every grounding patch at least 0.60 of the lit ground's gray (worst 0.72)
+PASS contact: a building's patch at its wall 0.60 to 0.80 of the lit ground's gray (0.62 to 0.73), and 0.13 lighter 0.35 m beyond it (at least 0.08)
+PASS halo: with the ground eased, every building's patch at its wall at most 1.00 of the lit ground's gray (worst 0.96)
+PASS night edge: the kit's props darken their silhouette, by day to at most 0.85 of the middle and at night by at least 0.15 more (day 0.74, drop 0.20)
+PASS dark side: every realm's wall turned from the sun at most 0.70 of its lit top (worst 0.53)
+PASS thrown wall: every realm's sunward wall in a thrown shadow 0.25 to 0.50 of its gray in sun (0.29 to 0.48)
+PASS figures: only a flagged figure takes the gain, on its sun before the dusk boost (worst off 0.019, at most 0.03)
+```
+
+`halo` failed before `bb1cf4a0`: the worst wall was 2.00. The `figures` shade case (sun 0, sky 0.40) was off by 0.141 before `e2e521a4`, and is off by 0.019 now.
+
+**New tests, each failing first:**
+- In the colour test: `halo`, and the shade case of `figures`.
+- In `look_light_cards_tests.gd`:
+  - the patches check;
+  - `look_figure_sky_gain`'s checks;
+  - `_water_eased`;
+  - `_models_eased`.
+
+**Pictures in `m118/`:**
+- `main-vs-m118-heist_play.jpg`, `-heist_close.jpg`, `-heist_world.jpg`, `-heist_dusk.jpg` and `-realm_home.jpg`: half size.
+- `main-vs-m118-house-vault-crop.jpg`: the house and the vault in heist_play, at full size (M109 point 1).
+- `main-over-m118-rocks-heist_play.jpg`: the Heart's rocks and canopies, with main on top.
+- `figures-main-before-after-heist_close.jpg`: the crew and the guard, shown as main, the branch before `e2e521a4` and the branch after it (M109 point 2).
+- `pond-main-before-after-heist_world.jpg`: the pond, shown as main, the branch before `d664ad54` and the branch after it (M109 point 3).
+  - After the fix, a faint square still shows round the pond's bank, as it does on main. That square is the ground under the bank, not the water.
+
 ## Notes for the verifier and later tasks
 
 - The `toon_light` changes also reach the universe map and the water, which include it.
