@@ -1,6 +1,6 @@
 {
- "main": "698f0edbd41ddbce94eb0ae0602ed04b55c0a54a",
- "head": "698f0edbd41ddbce94eb0ae0602ed04b55c0a54a",
+ "main": "2ca4e6d31c93f04cdfbeb0c832c41220a7e88ba5",
+ "head": "2ca4e6d31c93f04cdfbeb0c832c41220a7e88ba5",
  "size": [
   1080,
   2340
@@ -18,7 +18,7 @@
    },
    "for": "the picture the player sees",
    "still": "heist_play.png",
-   "budget": "budget: heist: 84934 triangles (57130 mesh + 27804 outline passes); 62932 triangles in shadows; 90 draw calls, shadow passes included; 10114 triangles and 53 draw calls in other views; frame 157980 triangles, 143 draw calls",
+   "budget": "budget: heist: 86572 triangles (59158 mesh + 27414 outline passes); 66488 triangles in shadows; 91 draw calls, shadow passes included; 10114 triangles and 53 draw calls in other views; frame 163174 triangles, 144 draw calls",
    "measure": {
     "band": 0.5564,
     "panels": 0.2645,
@@ -30,11 +30,11 @@
      "g1": 40.0
     },
     "q3": {
-     "c0": 0.1374,
-     "c1": 0.152,
-     "c2": 0.1488,
-     "g0": 0.2452,
-     "g1": 0.2007
+     "c0": 0.1381,
+     "c1": 0.1514,
+     "c2": 0.1487,
+     "g0": 0.2449,
+     "g1": 0.1985
     },
     "q11": {
      "chosen": "clear",
@@ -56,7 +56,7 @@
    },
    "for": "the world alone",
    "still": "heist_world.png",
-   "budget": "budget: heist: 84624 triangles (56820 mesh + 27804 outline passes); 62932 triangles in shadows; 89 draw calls, shadow passes included; 2970 triangles and 9 draw calls in other views; frame 150526 triangles, 98 draw calls",
+   "budget": "budget: heist: 86262 triangles (58848 mesh + 27414 outline passes); 66488 triangles in shadows; 90 draw calls, shadow passes included; 2970 triangles and 9 draw calls in other views; frame 155720 triangles, 99 draw calls",
    "measure": {
     "band": 1.0,
     "panels": 0.0121,
@@ -68,11 +68,11 @@
      "g1": 39.6
     },
     "q3": {
-     "c0": 0.1229,
-     "c1": 0.1747,
-     "c2": 0.1234,
-     "g0": 0.2431,
-     "g1": 0.1362
+     "c0": 0.1316,
+     "c1": 0.1736,
+     "c2": 0.1316,
+     "g0": 0.2438,
+     "g1": 0.1357
     },
     "q11": {
      "chosen": "clear",
@@ -94,7 +94,7 @@
    },
    "for": "finish up close",
    "still": "heist_close.png",
-   "budget": "budget: heist: 76438 triangles (52018 mesh + 24420 outline passes); 58226 triangles in shadows; 81 draw calls, shadow passes included; 2866 triangles and 9 draw calls in other views; frame 137530 triangles, 90 draw calls",
+   "budget": "budget: heist: 78076 triangles (54046 mesh + 24030 outline passes); 61782 triangles in shadows; 82 draw calls, shadow passes included; 2866 triangles and 9 draw calls in other views; frame 142724 triangles, 91 draw calls",
    "measure": {
     "band": 1.0,
     "panels": 0.0121,
@@ -105,10 +105,10 @@
      "g1": 84.5
     },
     "q3": {
-     "c0": 0.1421,
-     "c1": 0.1789,
-     "c2": 0.1452,
-     "g1": 0.1575
+     "c0": 0.1415,
+     "c1": 0.1896,
+     "c2": 0.1507,
+     "g1": 0.1553
     },
     "q11": {
      "chosen": "clear",
@@ -130,7 +130,7 @@
    },
    "for": "light, windows, lamps",
    "still": "heist_dusk.png",
-   "budget": "budget: heist: 84672 triangles (56868 mesh + 27804 outline passes); 62932 triangles in shadows; 89 draw calls, shadow passes included; 2970 triangles and 9 draw calls in other views; frame 150574 triangles, 98 draw calls",
+   "budget": "budget: heist: 86310 triangles (58896 mesh + 27414 outline passes); 66488 triangles in shadows; 90 draw calls, shadow passes included; 2970 triangles and 9 draw calls in other views; frame 155768 triangles, 99 draw calls",
    "measure": {
     "band": 1.0,
     "panels": 0.0121,
@@ -143,10 +143,10 @@
     },
     "q3": {
      "c0": 0.0497,
-     "c1": 0.1258,
-     "c2": 0.168,
-     "g0": 0.3019,
-     "g1": 0.144
+     "c1": 0.1323,
+     "c2": 0.1757,
+     "g0": 0.2934,
+     "g1": 0.1423
     },
     "q11": {
      "chosen": "clear",
@@ -163,7 +163,7 @@
    "env": {},
    "for": "composition and density",
    "still": "realm_home.png",
-   "budget": "budget: RealmScreen: 27587 triangles (23902 mesh + 3685 outline passes); 7222 triangles in shadows; 93 draw calls, shadow passes included; 2404 triangles and 71 draw calls in other views; frame 37213 triangles, 164 draw calls",
+   "budget": "budget: RealmScreen: 25409 triangles (22716 mesh + 2693 outline passes); 10004 triangles in shadows; 95 draw calls, shadow passes included; 2404 triangles and 71 draw calls in other views; frame 37817 triangles, 166 draw calls",
    "measure": {
     "band": 0.4573,
     "panels": 0.1613,
@@ -175,55 +175,12 @@
    }
   },
   {
-   "name": "universe_map",
-   "shot": "universe_screens.gd",
-   "env": {
-    "SCREEN": "map"
-   },
-   "for": "F12",
-   "still": "universe_map.png",
-   "budget": "draw calls 79, primitives 56073",
-   "measure": {
-    "band": 0.1282,
-    "panels": 0.4169,
-    "heights": {},
-    "q3": {},
-    "q11": {
-     "island": "under panel"
-    }
-   }
-  },
-  {
-   "name": "character",
-   "shot": "screen_character.gd",
-   "env": {
-    "ID": "5",
-    "TAB": "0"
-   },
-   "for": "F8",
-   "still": "character.png",
-   "budget": "draw calls 95, primitives 24954",
-   "measure": {
-    "band": 0.0658,
-    "panels": 0.7867,
-    "heights": {
-     "h0": 124.9
-    },
-    "q3": {
-     "h0": 0.0519
-    },
-    "q11": {
-     "character": "clear"
-    }
-   }
-  },
-  {
    "name": "builder",
    "shot": "screen_builder.gd",
    "env": {},
    "for": "framing on a realm screen",
    "still": "builder.png",
-   "budget": "budget: BuilderScreen: 35500 triangles (28089 mesh + 7411 outline passes); 21140 triangles in shadows; 88 draw calls, shadow passes included; 2780 triangles and 77 draw calls in other views; frame 59420 triangles, 165 draw calls",
+   "budget": "budget: BuilderScreen: 38129 triangles (31710 mesh + 6419 outline passes); 21260 triangles in shadows; 90 draw calls, shadow passes included; 2780 triangles and 77 draw calls in other views; frame 62169 triangles, 167 draw calls",
    "measure": {
     "band": 0.3615,
     "panels": 0.3645,
@@ -233,7 +190,7 @@
     },
     "q3": {
      "g0": 0.1736,
-     "g1": 0.1932
+     "g1": 0.1898
     },
     "q11": {
      "island": "cut"
