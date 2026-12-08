@@ -85,6 +85,14 @@ Short clips join the set when the motion work starts: a sneak, a walk, a run, th
 
 ### 8 December 2026
 
+**Review R7, the buildings, 8 December 2026, 20:15Z** (asked in the chat at the overseer's check-in):
+
+- 3D1-WM1-buildings merged at fb8e52d6 (20:00Z), on its third review. Pictures: `audit/buildings/final/before/` against `audit/buildings/final/after/` (heist_play, heist_close, heist_dusk, realm_home).
+- The verifier's blind test: clear at the play camera, wide, close and dusk; slight at home; nothing worse. Whole picture 9 of 20; the vault 17 of 20 at play and close.
+- What it is not: the dome hides the drum at play size, no plinth, the house darker at dusk; at home only the vault and hearth change much.
+- The overseer's decision: kept. The vault's 20 of 20 moves to 3D1-WM1-vault, before the slice ends (D38); the owner may overrule.
+- **The owner's verdict:** waiting.
+
 **Review R6, the props, 8 December 2026, 10:15Z** (asked in the chat at the overseer's check-in):
 
 - 3D1-KT1-props merged at 7b5e9b8f (09:45Z). Pictures: `audit/props/before/` against `audit/props/after/` (heist_play, heist_close, realm_home).
