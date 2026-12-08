@@ -9,19 +9,19 @@
   "task_state": "working",
   "claimed_at": "2026-12-08T16:20:00Z",
   "lease_until": "2026-12-08T21:00:00Z",
-  "updated_at": "2026-12-08T18:10Z",
-  "expected_next_update_by": "2026-12-08T18:55Z",
+  "updated_at": "2026-12-08T18:30Z",
+  "expected_next_update_by": "2026-12-08T19:15Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "0daf68695605b1a4614c3d996dfa8d8d4fa6b2b3",
-    "next_step": "M121 item 1 met: vault round 34 (0dc3b982c, round34/notes.md) has lower-half luma 70.5 at play and 74.2 at close, area 1.574 of the hearth, dome 1.10 to 1.14 of the drum; 20/20 both. Item 2 (Q12): the heist pictures are fixed by the square contact patch (r34: play 0.882, world 0.885, close 0.933, dusk 0.900; all buildings above 0.85, as on main). realm_home still shows 0 shadowed against main's 1 (the star well at 0.863): its foot band lies beyond the patch; trying a wider contact fade next, else a request with figures. Item 4 (Q5 0.066 against 0.051): checking which sculpted pieces turn DECORATION through mask_pass's KIT; fix the class or file WM1-R16. Then full checks before 20:00Z."
+    "next_step": "Candidate 3cb43249 (the test split for gdlint; the house-murk levers were tried and reverted, none closed the gap). Full checks on 3cb43249 are running; on PASS: record, owners diff (passes), handoff with D38's three conditions (WM1-R18, WM1-R19), status ready."
   },
   "precheck": {
-    "sha": "0daf68695605b1a4614c3d996dfa8d8d4fa6b2b3",
-    "state": "PASS",
-    "exit": 0,
-    "finished_at": "2026-12-08T15:02:12Z",
-    "summary": "All checks passed."
+    "sha": "3cb43249ab96ea84a10709b981d15374bc8f96b5",
+    "state": "RUNNING",
+    "exit": null,
+    "finished_at": null,
+    "summary": "full checks started; the earlier run on a220946b failed on gdlint's 1000-line limit, fixed by the split"
   },
   "gate_request": null,
   "ready_sha": null,
@@ -86,6 +86,11 @@
       "id": "M121",
       "acked_at": "2026-12-08T16:20:00Z",
       "note": "send-back of 0daf6869: (1) vault drum wider, lit stone plinth, dome <=~1.15x drum, lower drum luma>=70, keep 1.5x hearth; (2) Q12 no worse: Ground pieces drawn on layer 1 / own batch; (3) mask_pass _unhide skips freed nodes; (4) Q5 decoration: keep main's tree class or ask for re-baseline"
+    },
+    {
+      "id": "OV-R21",
+      "acked_at": "2026-12-08T18:30:00Z",
+      "note": "D38: the vault's 20/20 moves to the slice's exit; the buildings merge on the next review if the budget is no worse than main, the mask pass works and the house is no murkier than main's at dusk and home; then 3D1-WM1-vault opens in my seat"
     }
   ],
   "requests": [
@@ -183,10 +188,24 @@
       "ask": "M121 item 2, realm_home only (the four heist pictures are now better than main: play 0.882, world 0.885, close 0.933, dusk 0.900 against 0.911, 0.906, 0.989, 0.942). realm_home has 0 of 4 buildings under 0.85 against main's 1: the star well reads 0.864 (band 16 rows under its box, (396,680,520,856)), the others 1.024, 1.002, 1.114. What darkens a model's foot in that render is LL1's look_shadow_patches (_model: a disc of the model's box width times MODEL_UNDER 1.05), which WM1 may not edit; the model's own Ground piece is blend_mul, and the patches' own note says multiplied blending draws nothing under the Compatibility renderer: measured, the star well's ground radius 1.0 -> 1.2 leaves every figure unchanged. Moving the lamp onto the well's pad (33a4ebf02, tested) also leaves it at 0.864. Accept realm_home's Q12 at the branch's figures, or route a MODEL_UNDER change to LL1",
       "default": "accepted at the branch's figures (no building's foot lighter than 0.87 in the heist pictures; the well at 0.864 is 0.014 over the line); a follow-up to LL1 for the patches' disc if the verifier wants the well shadowed",
       "answer": null
+    },
+    {
+      "id": "WM1-R18",
+      "to": "lead",
+      "ask": "D38's 'budget no worse than main', realm_home only: draw calls are equal (95 / 95, frame 166 / 166) and every heist picture is one call fewer and some 440 mesh triangles fewer than main, but realm_home's mesh triangles are 23,885 against 22,716 (+1,169; with the outline passes 25,639 against 25,409, +230), as M115 reported and M121 did not send back. The home screens have no triangle cap (M119 item 2 named the heist's 60,000)",
+      "default": "accepted at the branch's figures, since draw calls and the heist's triangles are no worse; if refused, the home's sculpted buildings drop to their MID level (about one round, in 3D1-WM1-vault)",
+      "answer": null
+    },
+    {
+      "id": "WM1-R19",
+      "to": "lead",
+      "ask": "D38's 'house no murkier than main's at dusk and home'. The house's mean luma over its own mask pixels: realm_home 99.3 against main 99.3 (equal); heist_dusk 57.6 against 62.4; heist_play 73.3 against 78.2. At dusk the roof and the upper walls match main's; the lower walls read about 46 to 53 against 64 to 70, because main's house is the pale pink kit house and the sculpted stone hearth turns its dusk-shaded side to the camera; the branch's house has more contrast (std 37.8 against 29.1). Three paint and shading levers were tried and measured (WM1.md, Handoff) and none moved the mean by more than 1.2, so none was kept",
+      "default": "the verifier's blind look at heist_dusk decides; if it reads the house as murkier than main's, the house's dusk lighting goes into 3D1-WM1-vault's first round as a stated item rather than a send-back of this task",
+      "answer": null
     }
   ],
   "answers": [],
   "notes": "Lead cycle 248 (OV-R8, D25): work now on the branch; merge only after 3D1-LL1-shadows and 3D1-LL1-light are on main; final pictures and the route's four conditions checked on that main. Hero piece requests WM1-R1 to WM1-R4 were resolved at its merge (cec2fbe6). Send-back M119 (cycle 281): draw calls and triangles back to no worse than main in the heist pictures (16af2dbe), the mask misclass fixed (fe142bc3), D29 at 1.516; the code review's four findings fixed with failing tests first (9f4f7e82); gdlint order fix (0daf6869). The vault's blind 20/20 is not reached and is stated as a known gap.",
   "merged_sha": null,
-  "next_step": "M121 item 1 met (vault round 34, 0dc3b982c). Item 2 (Q12): heist fixed, all four better than main; realm_home filed as WM1-R17 (the well at 0.864; its foot's shade is LL1's patches). Item 3 done (mask_pass, 33a4ebf02 keeps main's layout). Item 4 (Q5) filed as WM1-R16 with figures and a default. Now: the world_model, world and look_light_shadows suites, code review, then full checks before 20:00Z, then ready."
+  "next_step": "Candidate 3cb43249 (the test split for gdlint; the house-murk levers were tried and reverted, none closed the gap). Full checks on 3cb43249 are running; on PASS: record, owners diff (passes), handoff with D38's three conditions (WM1-R18, WM1-R19), status ready."
 }
