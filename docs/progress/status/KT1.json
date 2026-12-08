@@ -6,21 +6,25 @@
   "effort": "medium",
   "agent_state": "active",
   "task_id": "3D1-KT1-props",
-  "task_state": "in_progress",
-  "claimed_at": "2026-12-02T01:06:59Z",
-  "lease_until": "2026-12-02T04:58:55Z",
-  "updated_at": "2026-12-02T02:11:16Z",
-  "expected_next_update_by": "2026-12-02T02:56:16Z",
+  "task_state": "working",
+  "claimed_at": "2026-12-08T06:49:22Z",
+  "lease_until": "2026-12-08T09:49:22Z",
+  "updated_at": "2026-12-08T06:49:22Z",
+  "expected_next_update_by": "2026-12-08T07:34:22Z",
   "long_run": null,
   "progress_marker": {
-    "last_green_sha": "f959feba",
-    "next_step": "Rounds 1 and 2 saved (audit/props/round1 12/20, round2 13/20; crowns now lit top 151 against underside 52 in gray, route 40). Q3 inside 0.03 of main; heist_play mesh 59,082 (KT1-R3). Round 3: an accent (flowering bushes, small lanterns or mushrooms at cluster feet), stones with a lit top and moss cap, small open-field clusters off the lanes. Merge waits for 3D1-LL1-light on main."
+    "last_green_sha": null,
+    "next_step": "Merged today's main (0d9d61a7) cleanly (D34: merges on main's light). Before set rendered from 0d9d61a7. Next: after set on the merge, round 5 (larger, bolder crowns), checks, review, ready."
   },
   "precheck": null,
   "gate_request": null,
   "ready_sha": null,
   "stop_at": "2026-12-08T21:00:00Z",
-  "acks": [],
+  "acks": [
+    "M80",
+    "M83",
+    "M86"
+  ],
   "requests": [
     {
       "id": "KT1-R1",
@@ -45,5 +49,5 @@
     }
   ],
   "answers": [],
-  "next_step": "Round 4 scored 6/20 on the owner's scale (round4/scores.md). Waiting for 3D1-LL1-light on main to merge main in, re-render, run the checks and hand off; meanwhile try bolder, larger crowns within the triangle room."
+  "next_step": "Merged today's main (0d9d61a7) cleanly (D34: merges on main's light). Before set rendered from 0d9d61a7. Next: after set on the merge, round 5 (larger, bolder crowns), checks, review, ready."
 }
