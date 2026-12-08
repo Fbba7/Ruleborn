@@ -9,10 +9,10 @@
   "task_state": "in_progress",
   "claimed_at": "2026-12-08T16:20:00Z",
   "lease_until": "2026-12-08T20:30:00Z",
-  "updated_at": "2026-12-08T18:25:00Z",
-  "expected_next_update_by": "2026-12-08T19:10:00Z",
+  "updated_at": "2026-12-08T18:53:00Z",
+  "expected_next_update_by": "2026-12-08T19:38:00Z",
   "long_run": null,
-  "progress_marker": "full checks on 0f78602f failed only at gdlint (world_view.gd 1003 lines > 1000); fixed at 6cb5c4a8 (comments rewrapped, 999 lines, no code change); full checks running on 6cb5c4a8 since 18:22Z; handoff and round 19 pictures pushed",
+  "progress_marker": "full checks on 6cb5c4a8 still running at 18:52Z: past the client section (624 of 624 Godot tests passed, gdlint clean), now on the UI gate sheets; earlier run on 0f78602f failed only at gdlint (world_view.gd 1003 lines), fixed by rewrapping comments",
   "precheck": {
     "sha": "0f78602f1981a0397259578568b09f52abae8e60",
     "state": "FAIL",
