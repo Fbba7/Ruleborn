@@ -8,9 +8,9 @@
   "task_id": "3D1-LL1-light",
   "task_state": "in_progress",
   "claimed_at": "2026-12-08T10:22:17Z",
-  "lease_until": "2026-12-08T16:07:11Z",
-  "updated_at": "2026-12-08T14:37:11Z",
-  "expected_next_update_by": "2026-12-08T15:17:11Z",
+  "lease_until": "2026-12-08T16:45:54Z",
+  "updated_at": "2026-12-08T15:15:54Z",
+  "expected_next_update_by": "2026-12-08T15:55:54Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "b1db7d14",
@@ -330,5 +330,5 @@
   ],
   "answers": [],
   "notes": "3D1-LL1-light reopened by D35/M118 on M109's three defects only. Fresh session, Opus 5.5 at effort high. Superpowers skills read from docs/process/superpowers/.",
-  "next_step": "M118's three defects and a fourth (world_model's sun) fixed and pushed (4e1e6d68), each with a test that failed first. Audit pictures and the M118 section are in docs/art/3d-quality/audit/light/ (m118/, README). Blind pick: slight either way. heist_dusk +66 triangles and +1 call against main (D31). Next: wait for 3D1-WM1-buildings to merge, merge main, re-render, full checks, hand off."
+  "next_step": "M118's three defects and a fourth (world_model's sun) fixed, each with a test that failed first; my code review's two blocking points fixed too. WM1 is ready at 0daf6869: a trial merge of it showed its code moves the models' tints into world_model.gdshaderinc and adds a batch shader, so my ease read white and missed the batch (5 tests failed on the trial merge). A follow-up (shader_colour follows #include; the batch is a model) passes all 63 shadow/card tests and the colour test on the trial merge; it lands once 3D1-WM1-buildings merges on main. Next: merge main, apply it, re-render, full checks, hand off."
 }
