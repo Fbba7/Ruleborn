@@ -233,3 +233,29 @@ A review of `git diff 92601443..HEAD -- client/` found these. What was fixed has
   - The light cards poll every 0.25 s while it is night, to catch new buildings. A bare island at night polls with nothing to draw. The static mesh cache is cleared at each island.
   - `kit_toon`'s underside uses `MODEL_MATRIX * NORMAL`, which is right under the kit's uniform scale. Its rim darkening reads the up-normal that grass and reeds are given, so tufts darken a little toward the far edge at night. Neither showed in the rounds' pictures.
   - `world_tests` is main's again (D28): the kit carries ink, and the LL1-R6 carve-out is gone.
+
+## Code review of the M107 answer (before the handoff)
+
+A review of `git diff 52ea9929..6e1fd9ae -- client/` (requesting-code-review) found two blocking points and five minor ones. Both blocking points are fixed in `585d8657`, and the colour test's new `figures` line failed on `1a8d7da7` before the fix.
+
+- **Fixed: the figures' gain reached studio portraits and busts.** `look_figure_gain` is a global, so it also dimmed creatures drawn in their own SubViewport with their own lights (Portrait, StageHero, CreatureBust), and `Portrait._cache` kept a dim portrait for the rest of the session. The creature include now has `instance uniform float look_lifted = 0.0`, and `figure_gain()` returns `mix(1.0, look_figure_gain, look_lifted)`. WorldLook sets `look_lifted` to 1 on each drawn piece of a `CreatureModel` that stands in its own world's viewport, and on pieces added later (`node_added`), and stops listening when it takes its fill back. A figure inside a SubViewport under the world, or outside the world, keeps 0.
+- **Fixed: the dusk eye boost read the lifted sun.** The boost `clamp(pow(day_sun / sun_l, 0.5), 1, 1.7)` was worked out before the gain, so a lifted figure at dusk landed at `lift^-0.5` of main. The sun is now scaled by `figure_gain()` before `sun_l` is read, and the later gain factors on the diffuse and the two speculars are gone.
+- **Rejected: "the live crew and guards are toon actors".** In the game the heist's figures come from `Cast.figure`, which builds `CreatureModel`s (`app.gd`), as the screenshot scripts do. The gain reaches the figures players see.
+- **Left for the verifier (minor):**
+  - The kit ease subtracts `(1 - g) × max(given - taken, least)`; under a thrown shadow only the `least` share is taken back, so a lit face loses more than a shaded one. At `KIT_EASE` 0.85 the colour test's `dark side` (worst 0.53) and `thrown wall` (0.29 to 0.48) lines still hold the split.
+  - `min(light_gain, look_rim_gain)` reaches every `toon_light` includer (water, toon props, law effects, the universe map), not only the kit. The gain is 1 whenever no lifted look is in the tree.
+  - The contact ring takes the building tile's ground colour out to about 1.1 m, so where the next tile's ground differs a faint halo of the building tile's colour can show; the ring is round, so tile corners get a little less contact.
+  - `OCCLUSION` went from 0.06 to 0.03, which halves the contact under the sculpted models' footprints (the ring under the assembled buildings is the new contact).
+  - The `_figure_ease` and `_rim_ease` cards tests read source text and published values. The colour test's new `figures` line renders the figure and checks the light it takes; `_figure_flag` checks which figures are flagged.
+
+**The figures check, colour test under `xvfb-run` at `585d8657`** (all 10 lines PASS, exit 0):
+
+```
+  sun 1.00: main 0.390, a studio figure under the gain off by 0.012, a lifted figure off by 0.011
+  sun 0.15: main 0.229, a studio figure under the gain off by 0.001, a lifted figure off by 0.002
+PASS figures: only a flagged figure takes the gain, on its sun before the dusk boost (worst off 0.012, at most 0.03)
+```
+
+Before the fix (`1a8d7da7`): at sun 1.00 the studio figure was off by 0.240 and the lifted one by 0.012; at sun 0.15, 0.187 and 0.080. FAIL.
+
+The pictures of round 27 stand: a lifted figure at noon moves by about 1% (the check above), and the studio figures are not in the audit set.

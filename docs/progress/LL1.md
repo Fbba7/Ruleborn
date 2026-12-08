@@ -1,12 +1,12 @@
 # LL1 light and look track: progress
 
-- Status: Amber. 3D1-LL1-light is handed off again after the M107 send-back (rounds 24 to 27). heist_close is met; heist_play is rated "slight", not the "clear" M107 asks.
+- Status: Amber. 3D1-LL1-light is handed off again after the M107 send-back (rounds 24 to 27, and my review's two fixes). heist_close is met; heist_play is rated "slight", not the "clear" M107 asks.
 - Progress: 1 of 3 tasks merged (3D1-LL1-shadows at b4cdf494). 3D1-LL1-light is handed off at the `ready_sha` in `docs/progress/status/LL1.json`; 3D1-LL1-life is not started.
 - Done:
   - the colour fix, three soft tones, D26's shade floor, light cards, undersides and the ground ease;
   - the kit's ink kept (D28);
   - M101's five points;
-  - M107: heist_close (contact ring, no bloom on the figures, no pink roof sheen), a stronger split on the kit, and the review notes.
+  - M107: heist_close (contact ring, no bloom on the figures, no pink roof sheen), a stronger split on the kit, the review notes, and the figures' gain kept to the lifted world's figures.
 - Next: the verifier's review.
 - Blocked by: none. LL1-R9 (`client/project.godot` as an exception) must be granted at the merge; LL1-R10 asks how heist_play is judged.
 - Owner decision needed: none.
@@ -34,7 +34,14 @@ Ready at the `ready_sha` in `docs/progress/status/LL1.json`, where the full chec
    - **No white bloom on the crew and the guard** (`43a9c838`): the figures take `lift^-FIGURE_EASE` through the global `look_figure_gain`.
    - **No pink roof sheen** (`917bb50c` and `6e1fd9ae`): the rim takes `lift^-RIM_EASE` through `look_rim_gain`, and `KIT_EASE` 0.85 brings the roofs to main's brightness.
 
-**Kept from M101:** `wall_floor` 0.25 and `shade_floor` 0.5; the meadow's saturation; D26 (worst 0.62); D31 (heist_dusk 84738 triangles and 90 calls against main's 84672 and 89: +66 and +1). The colour test passes all 9 lines under `xvfb-run`, exit 0, at round 27. The headless suites: 55 checks, 0 failed.
+**Kept from M101:** `wall_floor` 0.25 and `shade_floor` 0.5; the meadow's saturation; D26 (worst 0.62); D31 (heist_dusk 84738 triangles and 90 calls against main's 84672 and 89: +66 and +1). The colour test passed all 9 lines under `xvfb-run`, exit 0, at round 27, and passes all 10 (with `figures`) at `585d8657`. The headless suites: 55 checks, 0 failed.
+
+**My own code review, before this handoff** (requesting-code-review, on `52ea9929..6e1fd9ae`; full list in the README's section "Code review of the M107 answer"):
+- **Fixed in `585d8657`: the figures' gain dimmed studio portraits and busts.** The global reached every creature, including those in a portrait's own SubViewport, and `Portrait._cache` kept them dim. A per-instance `look_lifted` flag, which WorldLook sets only on `CreatureModel` pieces in its own world's viewport, now gates the gain.
+- **Fixed in `585d8657`: the dusk eye boost read the lifted sun.** The sun is scaled by the figure's gain before the boost reads it.
+- **Rejected:** "the live crew are toon actors". `app.gd` sets `WorldView.figure_maker = Cast.figure`, which builds `CreatureModel`s.
+- **Left for the verifier:** the kit ease takes less back under a thrown shadow than in sun; the rim gain reaches every `toon_light` includer; the contact ring can tint a neighbouring tile; `OCCLUSION` 0.03 halves the models' footprint contact.
+- **Tests, each failing first:** the colour test's `figures` line (a rendered figure: a studio one keeps main's light, a lifted one takes back exactly the lift, at noon and at a dusk sun; it failed on `1a8d7da7` with the studio figure off by 0.240), and `_figure_flag` in the cards tests (a figure in the world and one added later are flagged; one in a SubViewport under the world, and one outside it, are not). The colour test passes all 10 lines under `xvfb-run`, exit 0.
 
 **The non-blocking notes:**
 - The kit_toon comment follows D28 (`917bb50c`).
@@ -59,7 +66,7 @@ Ready at the `ready_sha` in `docs/progress/status/LL1.json`, where the full chec
 
 Grounding stays at 1. The contact ring is back, but main's cast shadows still read a little deeper, because D26 holds them at 0.60. Accent stays at 1: the vault's accent needs WM1's shader.
 
-**New or changed tests, each failing first:** `contact` (colour test), `_figure_ease`, `_rim_ease`, and `_sky_up`'s rim line.
+**New or changed tests, each failing first:** `contact` and `figures` (colour test), `_figure_ease`, `_figure_flag`, `_rim_ease`, and `_sky_up`'s rim line.
 
 **Files changed since 52ea9929:**
 - `world_look.gd`, `toon_light.gdshaderinc`, `kit_toon.gdshader`, `creature_look.gdshaderinc`, `creature.gdshader`, `creature_fur.gdshader`, `creature_glass.gdshader`, `look_shadow_patches.gd` and `look_light_cards.gd`;
