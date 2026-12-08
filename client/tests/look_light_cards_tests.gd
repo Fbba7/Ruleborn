@@ -28,6 +28,7 @@ func run(view: WorldView) -> void:
 	_ink(view)
 	_ground_ease(view)
 	_patches_eased(view)
+	_water_eased(view)
 	_marks_eased(view)
 	_sky_up(view)
 	_second_isle(view)
@@ -322,6 +323,33 @@ func _patches_eased(view: WorldView) -> void:
 	view.set_sky_hour(was)
 	check.call("the grounding patches take the ground's share of the lift and its sky, as the "
 			+ "meadow they lie on does, so no ring at a wall draws lighter than the meadow (M109 (1))",
+		seen >= 2 and wrong.is_empty(), "seen %d, %s" % [seen, wrong.slice(0, 4)])
+
+
+## The water lies in the eased meadow: the pond, the streams and the falls'
+## pools draw with the water shader, which takes the toon light, so they
+## take the ground's share of the lift and its sky, as the meadow round them
+## does. Left at the whole lift, the pond's bank corners past its rounded
+## shore drew lighter than the grass at its rim, a pale diamond (M109 (3)).
+func _water_eased(view: WorldView) -> void:
+	var wrong := []
+	var seen := 0
+	var was := view.hour
+	for at: int in [12, 19]:
+		view.set_sky_hour(at)
+		var want := pow(WorldLook.lift_at(view.look.hour, view.look.realm), -WorldLook.GROUND_EASE)
+		for n: Node in view.find_children("*", "GeometryInstance3D", true, false):
+			var m := (n as GeometryInstance3D).material_override as ShaderMaterial
+			if m == null or m.shader == null or not m.shader.resource_path.ends_with("water.gdshader"):
+				continue
+			seen += 1
+			var gain: Variant = m.get_shader_parameter("light_gain")
+			var sky: Variant = m.get_shader_parameter("sky_up")
+			if gain == null or absf(float(gain) - want) > 0.001 or sky != view.look.sky_on_ground:
+				wrong.append([at, n.name, gain, want, sky, view.look.sky_on_ground])
+	view.set_sky_hour(was)
+	check.call("the water takes the ground's share of the lift and its sky, as the meadow "
+			+ "round it does, so no bank corner draws lighter than the grass (M109 (3))",
 		seen >= 2 and wrong.is_empty(), "seen %d, %s" % [seen, wrong.slice(0, 4)])
 
 

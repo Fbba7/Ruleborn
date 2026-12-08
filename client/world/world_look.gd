@@ -393,8 +393,11 @@ func ease_ground(root: Node) -> void:
 		# built in code, with no file to know it by, and left out they kept the
 		# whole lift, so their full-shade ring at a wall drew lighter than the
 		# eased meadow round it, a pale halo at the house walls (M109 (1)).
+		# The water lies in the meadow too: left at the whole lift, the pond's
+		# bank corners past its rounded shore drew lighter than the grass at
+		# its rim, a pale diamond on the pond (M109 (3)).
 		var ground := n is LookShadowPatches or path.ends_with("kit_ground.gdshader") \
-				or path.ends_with("look_ground.gdshader")
+				or path.ends_with("look_ground.gdshader") or path.ends_with("water.gdshader")
 		if ground:
 			sm.set_shader_parameter("light_gain", g)
 			sm.set_shader_parameter("sky_up", sky_on_ground)
