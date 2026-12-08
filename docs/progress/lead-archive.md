@@ -5,6 +5,25 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 280**, 8 December 2026, from about 08:10Z (session
+  `session_01SNkKxrKxV45i8zW14h2mE5`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **3D1-KT1-props merged at 7b5e9b8f.**
+  KT1 (ebe40c33) and AC1 (579a6e1f) were both ready: batch 0c0e9c8a went
+  to two verifiers on Opus 5.5 at effort high. **KT1:** heist_play,
+  heist_world, heist_dusk and realm_home clear, heist_close slight,
+  nothing worse, 8/20; candidate 4c4c247b (KT1 alone) failed its first
+  full checks only because the host checkout had no
+  `tools/art/node_modules` to seed (WM1-R2's export test); after `npm ci`
+  in `tools/art` on the host the re-run passed and it merged. M114 ends
+  KT1; M115 tells WM1 it merges second and re-measures the combined
+  budget (M86). **AC1 sent back** (M113): a clear gain on all three
+  pictures, but draw calls +1 (+2 and +216 triangles at close) and Q3
+  met on one figure of five; D29's rim waits on LL1's files, so
+  LEAD-OV17 asks the overseer (default (b), merge on the gain, from
+  9 December 08:50Z). M112 grants GR1-R4 (one line in
+  `kit_tests.gd`). LEAD-OV18: no task may take KT1's seat (LL1-light
+  waits on WM1-buildings). Seats: WM1, GR1, AC1. Pages republished.
+
 - **Cycle 279**, 8 December 2026, from about 07:39Z (session
   `session_01SNkKxrNPqgBecpsiKHUqow`, started by the launcher; Opus 5.5
   at effort medium by order 7). **Nothing merged, nothing started.** No
