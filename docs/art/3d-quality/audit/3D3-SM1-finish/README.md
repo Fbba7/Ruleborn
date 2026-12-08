@@ -207,7 +207,7 @@ the order swapped. The alarm step's cause now reads at play size:
   under reduced motion) and fades over its last 0.4 s. A step from the panel
   hangs its badge under the panel; a placed step stands it above its ring. At
   a phone's metre (72 px) it is 0.94 m tall, with a soft alarm halo. Its test
-  failed first (37.8 px tall at a phone's metre, against at least 50.4 px).
+  asks for at least 0.7 m (50.4 px) at a phone's metre.
 - **The panel's rim holds.** The rim stays at full for 0.8 s after a step,
   with a light core, then fades over 0.8 s (it was 0.6 s, fading at once).
   The ripple runs 2.0 s (was 1.2 s), and its stroke is 0.13 m (was 0.09 m).

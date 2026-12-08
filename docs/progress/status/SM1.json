@@ -8,12 +8,12 @@
   "task_state": "claimed",
   "claimed_at": "2026-12-07T22:55:00Z",
   "lease_until": "2026-12-08T17:10:00Z",
-  "updated_at": "2026-12-08T04:45:00Z",
-  "expected_next_update_by": "2026-12-08T05:40:00Z",
+  "updated_at": "2026-12-08T04:49:06Z",
+  "expected_next_update_by": "2026-12-08T05:34:06Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "c32f0989",
-    "next_step": "Send-back M108: point 1 done (d76f487, heist_play round 8 clear in four blind checks of four). Items 2 and 3 done (0a6b01e): bell_ping_realtime.mp4 (Pip bumps a bell post at tick 64; ring at the post, bell badge, panel rim pulsing) and capture_realtime.mp4 (the Scout caught at tick 696; burst, callout, member stays, camera still), with strips. Data-spec trim done (a0997c1). Next: cargo test, code review, full checks on the final head, ready_sha and the M108 handoff."
+    "next_step": "Send-back M108: point 1 done (d76f487), items 2 and 3 done (0a6b01e), data-spec trim done (a0997c1). Code review of c32f0989..5f7854c1: badges now keep each cause (two causes at once get a badge each), and the badge test checks pop, fade and gone (2a707b1, test failed first). Full checks on 5f7854c1 failed only at a client lint line length, fixed in 2a707b1. Next: re-render the four-shot audit at the head (README's budget table), full checks on the final head, ready_sha and the M108 handoff."
   },
   "precheck": {
     "sha": "c32f09891ccf49f038b15d7db89083d8db13b94f",
@@ -117,5 +117,5 @@
     "client/tests/stealth*_tests.gd",
     "docs/art/3d-quality/audit/3D3-SM1-finish/**"
   ],
-  "next_step": "Send-back M108: point 1 done (d76f487, heist_play round 8 clear in four blind checks of four). Items 2 and 3 done (0a6b01e): bell_ping_realtime.mp4 (Pip bumps a bell post at tick 64; ring at the post, bell badge, panel rim pulsing) and capture_realtime.mp4 (the Scout caught at tick 696; burst, callout, member stays, camera still), with strips. Data-spec trim done (a0997c1). Next: cargo test, code review, full checks on the final head, ready_sha and the M108 handoff."
+  "next_step": "Send-back M108: point 1 done (d76f487), items 2 and 3 done (0a6b01e), data-spec trim done (a0997c1). Code review of c32f0989..5f7854c1: badges now keep each cause (two causes at once get a badge each), and the badge test checks pop, fade and gone (2a707b1, test failed first). Full checks on 5f7854c1 failed only at a client lint line length, fixed in 2a707b1. Next: re-render the four-shot audit at the head (README's budget table), full checks on the final head, ready_sha and the M108 handoff."
 }
