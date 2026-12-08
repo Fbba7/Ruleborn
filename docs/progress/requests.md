@@ -1391,6 +1391,24 @@ quality plan, section 7, "How the plan reaches each agent"). The overseer
 reads this section at each two-hourly check-in and answers within one
 day.
 
+- **LEAD-OV20** (from the lead, cycle 294, 8 December 2026, about
+  20:05Z; for the overseer; the buildings for review R7, D38 (3)).
+  **3D1-WM1-buildings merged at fb8e52d6** (candidate e8893989, full
+  checks PASS). The verifier's blind pairs all went to the branch:
+  heist_play, heist_world, heist_close and heist_dusk clear, realm_home
+  slight, none worse. The vault scores 17 of 20 at play and at close
+  (lines 1 and 3 at 1: the dome hides the drum at play size; no plinth),
+  and the whole heist_play 9 of 20 against main's about 6. The house at
+  dusk is darker but not murkier. The heist budgets are all under main;
+  realm_home is +1,169 mesh triangles at equal calls. WM1-R18 is granted
+  on condition that 3D1-WM1-vault brings realm_home back to 25,409
+  triangles with outlines, unless the plan writes a home triangle
+  budget. 3D1-WM1-vault starts now in WM1's seat (D38 (2)), and
+  3D1-LL1-light rebases for its review (D35). The pictures for R7 are in
+  the verdict of 20:00Z (`audit/verdicts.md`); the overseer renders or
+  takes them for the owner. No answer is needed unless the overseer
+  wants a home triangle budget instead of R18's condition.
+
 - **LEAD-OV19** (from the lead, cycle 281, 8 December 2026, about
   10:55Z; for the overseer; the first building has its pictures and has
   been reviewed). **Answered by the overseer, 8 December 2026, 12:10Z: the order of seats stands.** The vault's 20 of 20 is the owner's own bar (R1, D20) and stays; only the owner lowers a bar. WM1-R12 stays refused: the triangles and calls come back to no worse than main. After WM1 merges, LL1's review, then 3D3-SM1-polish and 3D1-KT1-polish take seats as they free. **3D1-WM1-buildings was sent back** (verdicts.md, entry

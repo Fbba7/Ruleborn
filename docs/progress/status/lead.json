@@ -3,7 +3,7 @@
   "updated_at": "2026-12-08T19:56:00Z",
   "expected_next_update_by": "2026-12-08T21:45:00Z",
   "cycle": 293,
-  "last_merged": "3D1-KT1-props at 7b5e9b8f (cycle 280)",
+  "last_merged": "3D1-WM1-buildings at fb8e52d6 (cycle 294)",
   "acks": [
     "M15",
     "M16",
@@ -273,12 +273,5 @@
       "SP-bt-06@2026-11-25T00:10:00Z+late"
     ]
   },
-  "merging": {
-    "candidate_sha": "e8893989c585cc270057fc097e311f7f281cf059",
-    "task_ids": [
-      "3D1-WM1-buildings"
-    ],
-    "started_at": "2026-12-08T19:20:00Z",
-    "expires_at": "2026-12-08T21:20:00Z"
-  }
+  "merging": null
 }

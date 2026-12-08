@@ -4,7 +4,7 @@
   "phase": 1,
   "updated_at": "2026-12-08T18:25:00Z",
   "updated_by": "lead (cycle 292)",
-  "stop_at": "2026-12-08T21:00:00Z",
+  "stop_at": "2026-12-09T21:00:00Z",
   "lease_hours": 3,
   "status_every_minutes": 45,
   "check_minutes": 25,
@@ -649,10 +649,12 @@
         "client/world/stage_town.gd",
         "client/tests/world_tests.gd",
         "client/world/look_light_card.gdshader*",
-        "client/world/look_light_cards.gd.uid"
+        "client/world/look_light_cards.gd.uid",
+        "client/world/world_model.gdshader",
+        "client/world/world_model_batch.gdshader"
       ],
-      "updated_at": "2026-12-08T04:05:00Z",
-      "updated_by": "lead (cycle 278)"
+      "updated_at": "2026-12-08T20:05:00Z",
+      "updated_by": "lead (cycle 294)"
     },
     {
       "id": "3D1-GR1-ground",
@@ -744,16 +746,16 @@
         "D38 (OV-R21, cycle 292; plan.md section 12, card wins): the vault's 20 of 20 (D20, OV-R4) no longer holds this task's merge; it moves to 3D1-WM1-vault, before the slice exits (3D1-M1-slice). This task merges on its next review if its other blocking points are met (the budget no worse than main, the mask pass, the house no murkier than main's at dusk and home), with the vault as it stands. The owner sees the buildings as review R7 and may restore D20's old timing."
       ],
       "gate_items": [],
-      "attempts": 2,
+      "attempts": 3,
       "estimate_h": 26,
       "tier": 3,
       "critical": false,
-      "state": "open",
+      "state": "merged",
       "claim": null,
       "prior_branch": "claude/3d-world-models",
-      "prior_sha": "9de69141e09fb7bc7fd194a9ec6c2a731efe62aa",
-      "ready_sha": null,
-      "merged_sha": null,
+      "prior_sha": "3cb43249",
+      "ready_sha": "3cb43249",
+      "merged_sha": "fb8e52d6",
       "exceptions": [
         "client/world/world_view.gd",
         "client/world/fx_ground.gd",
@@ -763,8 +765,8 @@
         "client/tests/look_light_shadows_tests.gd",
         "tools/render/mask_pass.gd"
       ],
-      "updated_at": "2026-12-08T18:25:00Z",
-      "updated_by": "lead (cycle 292)"
+      "updated_at": "2026-12-08T20:05:00Z",
+      "updated_by": "lead (cycle 294)"
     },
     {
       "id": "3D1-WM1-vault",
@@ -800,12 +802,12 @@
       "state": "open",
       "claim": null,
       "prior_branch": "claude/3d-world-models",
-      "prior_sha": null,
+      "prior_sha": "3cb43249",
       "ready_sha": null,
       "merged_sha": null,
       "exceptions": [],
-      "updated_at": "2026-12-08T18:25:00Z",
-      "updated_by": "lead (cycle 292)"
+      "updated_at": "2026-12-08T20:05:00Z",
+      "updated_by": "lead (cycle 294)"
     },
     {
       "id": "3D1-KT1-props",
