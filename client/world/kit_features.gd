@@ -15,13 +15,20 @@ extends RefCounted
 ## The design's cell in metres: its units × K.
 const K := 0.45
 
+## The realms whose bushes are the sculpted models (3D1-KT1-props); the
+## others keep their own (dandelions, frost moss, ember grass).
+const MODEL_BUSHES := ["heart", "tidehold", "verdant", "lanternvale"]
+
 var kit: RealmKit
 var style: Dictionary
+## The sculpted trees, rocks and bushes (3D1-KT1-props).
+var props: PropPlacer
 
 
 func _init(owner: RealmKit) -> void:
 	kit = owner
 	style = KitStyle.of(owner.realm)
+	props = PropPlacer.new(self)
 
 
 ## Draw feature `f` on tile `t`.
@@ -65,9 +72,15 @@ func build(t: Vector2i, f: int) -> void:
 		RealmKit.F.HEDGE:
 			_hedge(t, c, plant)
 		RealmKit.F.TREE:
-			_tree(t, c, j, plant)
+			if style["tree"] == "round":
+				props.tree(t, c, j)
+			else:
+				_tree(t, c, j, plant)
 		RealmKit.F.BOULDER:
-			_boulder(t, c, j, rock)
+			if kit.realm != "tidehold":
+				props.boulder(t, c, j, rock)
+			else:
+				_boulder(t, c, j, rock)
 		RealmKit.F.STATUE:
 			_statue(c, j, stone)
 		RealmKit.F.CRYSTAL_OUTCROP:
@@ -86,7 +99,10 @@ func build(t: Vector2i, f: int) -> void:
 		RealmKit.F.SHADE_CANOPY:
 			_canopy(c, wood)
 		RealmKit.F.BUSH:
-			_bush(t, c, j, plant)
+			if kit.realm in MODEL_BUSHES:
+				props.bush(t, c, j)
+			else:
+				_bush(t, c, j, plant)
 		RealmKit.F.HOT_SPRING:
 			_spring(t, c, rock)
 		RealmKit.F.LANTERN_POST:

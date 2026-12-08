@@ -22,6 +22,35 @@ The scoring sheet and the ratings are in [`reference/README.md`](../reference/RE
 
 ## Entries
 
+### 3D1-WM1-buildings, 2026-12-08 10:55Z: sent back
+
+- **Main picture:** before and after `heist_play` (branch `claude/3d-world-models` at 7abbe141, on candidate c37dbc48 with 3D1-KT1-props already on main; main at ad297bac); also heist_world, heist_close, heist_dusk and realm_home. The verifier's renders are in the cycle's scratch space, not committed.
+- **Blind comparison:** five pairs, rated before the key was opened. heist_play clear; heist_world clear; heist_close clear (the vault alone a large gain, but its dome hangs over the Scout); heist_dusk clear; realm_home slight (only the vault and the level-2 hearth change). No picture worse.
+- **Score:** whole heist_play picture 8/20, below the bar (main about 6). The vault at play, lines 1 to 7 = 1, 1, 1, 1, 2, 2, 1: 13/20, below; at close 14/20, near. The card needs 20/20 at both. Scored without reading the builder's score.
+- **Size (D20, D29):** the vault's screen box 1.76 times wider and 1.81 times taller; 1.47 times the hearth's area at play against 1.5 (1.63 at close), unreliable until the mask pass is fixed. Heads: c0 1.00 to 0.94.
+- **Budget:** mesh triangles over the shared 60,000 at heist_play (60,608; main 59,158), heist_world (60,298) and heist_dusk (60,394); draw calls +5 at heist, +11 at realm_home (106 against 95). WM1-R12 (a draw-call exception) not granted.
+- **Still missing (blocking):** (1) the vault's 20/20: at play the dome reads top-heavy, its outline weak against the grass, the gold ribs its only strong material, the shade side only the last fifth of the dome (40 to 47 levels, met only just); (2) the triangles and calls back to no worse than main; (3) the mask pass misclasses the sculpted models (world_model.gdshader is not in `tools/render/mask_pass.gd`'s kit-shader list), so the pieces class drops from 6,684 px to 0 and Q5's path_links_every_building goes False: rule 6. The lead grants mask_pass.gd for that fix (M119); (4) re-measure D29's area after (3). WM1-R13 and WM1-R14 (a stopgap) granted.
+- **Checks:** the lead's full checks on candidate c37dbc48 were stopped unfinished once the verifier sent the task back; the verifier's owners.py diff passed and no test was loosened.
+
+### 3D1-KT1-props, 2026-12-08 09:50Z: merged at 7b5e9b8f
+
+- **Main picture:** before and after `heist_play` (branch `claude/3d-kit` at ebe40c33, alone on candidate 4c4c247b after 3D1-AC1-actors was sent back; main's code at 6c2bce2a); also heist_world, heist_close, heist_dusk and realm_home.
+- **Blind comparison:** five pairs, rated before the key was opened. heist_play clear; heist_world clear; heist_close slight; heist_dusk clear; realm_home clear. No picture worse.
+- **Score:** whole picture 8/20, below the bar. Scored without reading the builder's score.
+- **Budget:** heist_play mesh 57,130 to 59,158 triangles (842 under 60,000), draw calls 90 to 91; realm_home calls 93 to 95. By M86, 3D1-WM1-buildings merges second and re-measures the combined count (M115).
+- **Still missing (not blocking):** the boulder's paint reads as a turtle shell; some blossom-tree canopies look smeared; the pink tree and the boulder are borderline on the 40-level shade rule; a dark inked footing shard shows at some tree bases; KT1's handoff names a determinism check the tests do not have; KitPropsTests run only on the test fixture kit.
+- **Checks:** the verifier's client suite 575 of 575, the export byte-identical. The lead's full checks on candidate 4c4c247b: the first run failed only because the host checkout had no `tools/art/node_modules` to seed into the sandbox (the WM1-R2 export test); after `npm ci` in `tools/art` on the host, the re-run passed (09:44Z). No test was changed.
+
+### 3D1-AC1-actors, 2026-12-08 08:50Z: sent back
+
+- **Main picture:** before and after `heist_play` (branch `claude/3d-actors` at 579a6e1f, in the lead's batch 0c0e9c8a with 3D1-KT1-props; main's code at 6c2bce2a); also heist_close and heist_world. The verifier's renders are in the cycle's scratch space, not committed; its first blind set was overwritten by the KT1 verifier sharing the scratch space, so all three pairs were re-rendered and re-shuffled in a folder of its own, with the same result.
+- **Blind comparison:** three pairs, rated before the key was opened. heist_play clear on the figures (slight at full frame); heist_close clear (the breaker now shows beside the guard, the carrier's scarf, the scout's saturation); heist_world clear. No picture worse.
+- **Score:** heist_play lines 1, 3 and 6 = 1, 1, 1; whole picture 10/20, below the bar. Scored without reading the builder's score.
+- **Met:** the scene paint overrides, the darker guard ink and sash, the crew scarf in `CreatureGear.crew_kit`, a sneak clip for every kind (walk where a kind has none), the staged spread along the camera's x (the rules' root untouched), only the granted `fx_motion` line (M97), the D16 comparison picture and the outline recommendation; Q4 better (the breaker seen); no far LOD needed.
+- **Still missing (blocking):** (1) Q3 under 5% on every figure: at play c0 0.058, c1 0.140, c2 0.033, g0 0.117, g1 0.101 (main 0.141, 0.153, 0.148, 0.245, 0.195), a large gain but only c2 meets it; D29's darker tinted rim with no fade is not done, since its exception in LL1's files waits on 3D1-LL1-light, which is parked (D34; the lead's LEAD-OV17). (2) Budget rule 6, "no worse": draw calls +1 at heist_play, heist_world and heist_dusk, +2 calls and +216 triangles at heist_close; win them back (for example the three scarves in fewer draws) or a stated exception.
+- **Still missing (not blocking):** at close the crouched scout shows more crown than face; the new sash (#761222) is a quieter accent than main's red; `actor_tests` removes "sneak" from the shared animation library (better on the test's own copy).
+- **Checks:** the verifier's headless client suite: 590 pass, the 25 failures the same "against the server" ones as on main with no server up; gdlint clean on the 7 changed files. The lead's full checks on batch 0c0e9c8a were stopped after the send-back; KT1 is checked alone on candidate 4c4c247b.
+
 ### 3D3-SM1-finish, 2026-12-08 06:45Z: merged at 4d361793
 
 - **Main picture:** before and after `heist_play` (branch `claude/3d-stealth-markers` at 17a2ec83, in the lead's candidate 7a0e69e6); also heist_world and heist_close. The verifier's renders are in the cycle's scratch space, not committed.

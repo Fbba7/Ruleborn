@@ -5,6 +5,39 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 278**, 8 December 2026, from about 06:15Z (session
+  `session_01SNkKxqCfQdygdKZYSYkEFB`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **3D3-SM1-finish merged at 4d361793.**
+  OV-R17 (D34) acked. Both builders were ready: batch 440583f5 (SM1 at
+  17a2ec83 with LL1 at b1db7d14) went to two verifiers on Opus 5.5 at
+  effort high. **SM1:** heist_play clear, heist_close slight,
+  heist_world none, nothing worse; candidate 7a0e69e6 (SM1 alone)
+  passed the full checks and merged; M110 tells SM1 to end; the owner's
+  review R5 follows. **LL1 sent back and parked** by OV-R17 (2):
+  heist_play slightly worse, heist_close worse (clear), heist_world
+  worse; blocking a halo at the house walls (the patches' code-built
+  shader takes no ease), a bloom on the figures, the pond's pale
+  diamond (verdicts.md; M109). It reopens after WM1-buildings and
+  KT1-props merge, rebased on that main. **Started, by D34 (1):** WM1
+  (3D1-WM1-buildings, high), KT1 (3D1-KT1-props, medium), GR1
+  (3D1-GR1-ground, medium) and AC1 (3D1-AC1-actors, high), the four
+  seats. LEAD-OV16 to the overseer (LL1 parked; LL1-R10). Pages
+  republished.
+
+- **Cycle 277**, 8 December 2026, from about 05:38Z (session
+  `session_01SNkKxpv6G8v84GTRjJcyaX`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged, nothing started.**
+  Neither builder is ready. LL1 handled its own review of the M107 work
+  on 3D1-LL1-light (585d8657, the figures' gain only on lifted figures;
+  handoff and README b1db7d14) and runs its full checks on 585d8657;
+  ready_sha next. SM1's first full checks on 17a2ec83 failed only at the
+  world models' export test, for want of `tools/art/node_modules` in its
+  fresh container; it ran `npm ci` and re-runs them; ready_sha next. No
+  new request; LL1-R8 is due at 08:55Z, its default then applies. Seats:
+  LL1 and SM1 working; WM1 and AC1 waiting on LL1-light; KT1 and GR1
+  idle (D25). Main's code did not move, so the pages were not
+  republished.
+
 - **Cycle 276**, 8 December 2026, from about 05:14Z (session
   `session_01SNkKxrHmmiTwMEXzoAURwi`, started by the launcher; Opus 5.5
   at effort medium by order 7). **Nothing merged, nothing started.**

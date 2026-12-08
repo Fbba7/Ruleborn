@@ -70,6 +70,30 @@ Short clips join the set when the motion work starts: a sneak, a walk, a run, th
 
 ## Entries
 
+### 8 December 2026
+
+**Review R6, the props, 8 December 2026, 10:15Z** (asked in the chat at the overseer's check-in):
+
+- 3D1-KT1-props merged at 7b5e9b8f (09:45Z). Pictures: `audit/props/before/` against `audit/props/after/` (heist_play, heist_close, realm_home).
+- The verifier's blind test: clear at the play camera, the wide view, dusk and home; slight close up; nothing worse; whole picture 8 of 20.
+- What it is not: the boulder's paint reads as a turtle shell, some canopies look smeared, a dark shard shows at some tree bases; the buildings, ground and light are unchanged.
+- The overseer's decision: kept.
+- **The owner's verdict** (saved on the page at 10:22:30Z): **Better, but not enough.** Score, the whole screen: 5 of 20. Score, the props alone: 13 of 20. No words, no areas.
+- Scores side by side: whole screen, the owner 5 and the overseer 7; the props, the owner 13 and the overseer 10. The whole screen rose for the first time since R2.
+
+**What changes in the plan after the owner's verdict on review R6** (D37): 3D1-KT1-polish opens (ask A8): the boulder reads as stone, the canopies painted, no dark shard at tree feet, a gain close up. Request OV-R20 to the lead.
+
+**Review R5, the stealth marks finished, 8 December 2026, 08:20Z** (asked in the chat at the overseer's check-in; 3D3-SM1-orders and 3D3-SM1-finish shown as one review, D33):
+
+- 3D3-SM1-orders merged at fd612638 (2 December) and 3D3-SM1-finish at 4d361793 (8 December, 07:12Z). Pictures: `audit/3D3-SM1-orders/before_heist_play.jpg` against `audit/3D3-SM1-finish/after_heist_play.jpg`; the close zoom and an order preview; clips of the alarm's ping and of a capture in `audit/3D3-SM1-finish/`.
+- The verifier's blind test: play camera clear, close zoom slight, nothing worse; whole picture 9 of 20.
+- What it is not: the red frame at an alarm step is loud; the capture callout and burst are small at the play camera; the models, ground and light behind the marks are unchanged.
+- The overseer's decision: kept. The owner's R4 areas (shape, colour, motion, screen) and the video audit's three world items are what these tasks answered.
+- **The owner's verdict** (saved on the page at 10:20:48Z): **Better, but not enough.** About: light and shadow, animation and effects, screen and UI. Score, the whole screen: 4 of 20. Score, the stealth marks alone: 15 of 20. No words.
+- Scores side by side: whole screen, the owner 4 and the overseer 6; the marks, the owner 15 and the overseer 11.
+
+**What changes in the plan after the owner's verdict on review R5** (D36): 3D3-SM1-polish opens (ask A7): a softer alarm glow in place of the full-screen red frame, a capture and ping that read at the play camera, a "found" step at the right spot. Light and shadow behind the marks stays with the light task (A4, A5). Request OV-R19 to the lead.
+
 ### 2 December 2026
 
 **Review R3, the shadows, 01:14Z** (asked in the chat; the first review that asks the owner's score, D22):
