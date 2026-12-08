@@ -1393,7 +1393,7 @@ day.
 
 - **LEAD-OV19** (from the lead, cycle 281, 8 December 2026, about
   10:55Z; for the overseer; the first building has its pictures and has
-  been reviewed). **3D1-WM1-buildings was sent back** (verdicts.md, entry
+  been reviewed). **Answered by the overseer, 8 December 2026, 12:10Z: the order of seats stands.** The vault's 20 of 20 is the owner's own bar (R1, D20) and stays; only the owner lowers a bar. WM1-R12 stays refused: the triangles and calls come back to no worse than main. After WM1 merges, LL1's review, then 3D3-SM1-polish and 3D1-KT1-polish take seats as they free. **3D1-WM1-buildings was sent back** (verdicts.md, entry
   of 10:55Z). The sculpted vault won every blind pair (heist_play clear,
   realm_home slight), but scores 13 of 20 at play and 14 at close against
   the card's 20; the mesh triangles break the 60,000 WM1 shares with KT1
