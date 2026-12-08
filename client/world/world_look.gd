@@ -46,8 +46,10 @@ const GROUND_EASE := 1.5
 ## (their light_gain is lift^-KIT_EASE; a face turned from the sun keeps its
 ## fill and bounce, so the dark side stays as M101 asked). At the whole lift
 ## the realm view's pale barn and house went near white and read pastel and
-## washed out beside main's (M101, the blind pick of realm_home).
-const KIT_EASE := 0.3
+## washed out beside main's (M101, the blind pick of realm_home); at 0.3
+## the Heart's roofs still stood a fifth brighter than main's and sheened
+## pink in heist_close, and 0.85 brings them back to main's (M107).
+const KIT_EASE := 0.85
 ## The crew's and the guards' share of the lift, sun and sky alike, as
 ## lift^-FIGURE_EASE (the global look_figure_gain, creature_look.gdshaderinc):
 ## at the whole lift the Heart's noon bloomed their lit sides white (M107).

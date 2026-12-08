@@ -21,8 +21,10 @@ uniform float night = 0.0;
 // faces that stand up (a lit face keeps all its sun, AO_LIGHT_AFFECT is 0);
 // a top that faces the open sky keeps all of its blue, or Skyfield's cream
 // tops greyed at noon (the colour test's noon hue), and the night keeps
-// all of it, so a far side never goes black.
-uniform float side_sky : hint_range(0.0, 1.0) = 0.6;
+// all of it, so a far side never goes black. At 0.6 a wall turned from
+// the sun read too close to its lit neighbour in heist_play; 0.45 gives the
+// kit a clearer lit-against-shade split (M107).
+uniform float side_sky : hint_range(0.0, 1.0) = 0.45;
 
 varying float breath;
 varying float contact;
