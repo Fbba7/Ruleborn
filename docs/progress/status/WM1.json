@@ -16,7 +16,13 @@
     "last_green_sha": "eb7a68e0899f83774ec8fcfe29fd2b4887182ce6",
     "next_step": "89edfc6a pushed (review fixes). Adding the crew rings' show-through (world_model.gd + one line in world_view.gd, WM1-R14 to come) so the markers by the vault stay 80% seen at D29's size; tests and the full audit set re-running, then full checks on the new sha, blind comparison check, ready."
   },
-  "precheck": null,
+  "precheck": {
+    "sha": "89edfc6a0008a5d516a1fc118a61a77d8acbae44",
+    "state": "PASS",
+    "exit": 0,
+    "finished_at": "2026-12-08T08:23:27Z",
+    "summary": "All checks passed."
+  },
   "gate_request": null,
   "ready_sha": null,
   "stop_at": "2026-12-08T21:00:00Z",
