@@ -22,6 +22,7 @@ func run() -> void:
 	await _crew_kit()
 	await _scene_look()
 	await _scene_scope()
+	await _halo()
 	_spread_helper()
 	await _spread_in_scene()
 	_sneak_clip()
@@ -167,7 +168,11 @@ func _scene_look() -> void:
 	# mask's Q3 under 5%): a light kind's shaded side is held well up, a dark
 	# kind is drawn darker still, and a guard's sash is a deep red under a gold
 	# trim, not a red of the grass's value nor of the vault's red carpet (round 5).
-	var held := float(m.get_shader_parameter("far_floor")) >= floor_default + 0.15 and ember_exp <= 0.5
+	# Round 18: the shade is held higher still (0.8), so a light kind's shaded
+	# side clears the carpet's and the grass's value; the Emberling's glass is
+	# near solid, so its flames do not let the ground through (Q3).
+	var held := float(m.get_shader_parameter("far_floor")) >= 0.8 and ember_exp <= 0.5 \
+		and float(CreatureModel.SCENE_GLASS[&"emberling"]) >= 0.9
 	# M122: the sash stays a saturated accent (a near-black one lost the guard's
 	# mark); it moves off the carpet's red-orange (hue about 20 degrees) by hue,
 	# not by saturation.
@@ -246,6 +251,38 @@ func _scene_scope() -> void:
 
 # The outline's ink as set on the figure, or null when it was never set (the
 # shader's default would then hide a figure whose ink was never chosen).
+# Round 18 (M122's Q3): a guard's lantern halo is a disc no wider than its
+# light. A square quad's clear corners and faint rim showed the ground and
+# counted as the guard (the mask draws a figure's every surface), about half of
+# the guard's lost pixels; the glow's look inside the disc is kept.
+func _halo() -> void:
+	var host := Node3D.new()
+	tree.root.add_child(host)
+	var guard := _actor(host, &"glassgolem", Vector3(1.5, 0, 1.5), true)
+	await tree.process_frame
+	var halo := guard.find_child("Halo", true, false) as MeshInstance3D
+	var corners := -1.0
+	var edge := 99.0
+	var reach := 0.0
+	if halo != null and halo.mesh != null:
+		var verts: PackedVector3Array = halo.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+		var uvs: PackedVector2Array = halo.mesh.surface_get_arrays(0)[Mesh.ARRAY_TEX_UV]
+		corners = 0.0
+		for k: int in uvs.size():
+			var r := (uvs[k] - Vector2(0.5, 0.5)).length() * 2.0
+			corners = maxf(corners, r)
+			if r > 0.01:
+				edge = minf(edge, r)
+			reach = maxf(reach, Vector2(verts[k].x, verts[k].y).length())
+	var lr := 0.085 * guard.height() / CreatureGear._scale(guard)
+	check.call("actors: a guard's lantern halo is a disc no wider than its light, not a square with clear corners "
+		+ "(the mask's Q3)", halo != null and corners <= 0.9 and edge >= 0.8 and reach <= lr * 3.5,
+		"halo %s, outer uv radius %.2f, inner rim %.2f, reach %.3f against %.3f" % [halo != null, corners, edge,
+			reach, lr * 3.5])
+	host.queue_free()
+	await tree.process_frame
+
+
 func _ink_of(c: CreatureModel) -> Variant:
 	var outline: ShaderMaterial = c.get("_outline")
 	return outline.get_shader_parameter("ink") if outline != null else null

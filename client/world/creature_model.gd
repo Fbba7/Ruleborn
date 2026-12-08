@@ -86,7 +86,7 @@ const READABLE := Vector2(0.95, 1.4)
 ## paints it: no lift toward white, a low floor small on screen, so a gold
 ## kind reads gold and a dark kind dark against the ground (scoring lines 1
 ## and 6). Then per kind, over that. LOOK stays the portrait's look.
-const SCENE := {"tone": 0.04, "far_value": 0.26, "far_floor": 0.72, "exposure": 1.0, "flatten": 0.35}
+const SCENE := {"tone": 0.04, "far_value": 0.26, "far_floor": 0.82, "exposure": 1.0, "flatten": 0.35}
 const SCENE_KIND := {
 	"featherkin": {"paint_tint": Vector3(1.04, 0.98, 0.84)},
 	"emberling": {"far_value": 0.0, "far_floor": 0.0, "exposure": 0.3, "flatten": 0.0,
@@ -99,7 +99,7 @@ const SCENE_RIM := 0.55
 ## In the scene, the glass parts' opacity is at least this (D29's Q3): at the
 ## heist's 40 px a thin crystal spike lets the ground's gray through and the
 ## figure's edge is lost; near-solid glass keeps its own colour and rim.
-const SCENE_GLASS := {"glassgolem": 1.0, "emberling": 0.75}
+const SCENE_GLASS := {"glassgolem": 1.0, "emberling": 0.95}
 ## The crew scarf's own glow on a kind the scene draws dark (CreatureGear.crew_kit).
 const SCARF_GLOW := {"emberling": 0.6}
 ## How much lighter that scarf is painted, against the scene's dimming of the kind.

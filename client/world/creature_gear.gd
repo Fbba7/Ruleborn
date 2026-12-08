@@ -16,6 +16,11 @@ const HEIST_SASH := Color("#C8187A")
 const SASH_TRIM := Color("#F2C25C")
 const BRASS := Color("#C8963E")
 const LANTERN_GLOW := Color("#FFD68A")
+## The lantern halo's width, in lantern radii, and its disc's cut and segments
+## (_halo_disc). Round 17's square quad was 9 radii wide.
+const HALO_SPAN := 7.0
+const HALO_CUT := 0.88
+const HALO_SEGMENTS := 20
 const MOON := Color("#DCE6FF")
 ## The notes' colours (8.1's wheel, as law_fx_links.gd draws them).
 const NOTE_HUSH := Color("#5A4A9A")
@@ -173,9 +178,8 @@ static func guard_kit(c: CreatureModel) -> Node3D:
 	var lr := 0.085 * c.height() / s
 	# A soft halo, so the lantern reads at the heist's scale (a guard is found by its light).
 	var halo := MeshInstance3D.new()
-	var hq := QuadMesh.new()
-	hq.size = Vector2(lr * 9.0, lr * 9.0)
-	halo.mesh = hq
+	halo.name = "Halo"
+	halo.mesh = _halo_disc(lr * HALO_SPAN)
 	var hm := ShaderMaterial.new()
 	hm.shader = _blob_shader
 	hm.set_shader_parameter("face_camera", true)
@@ -337,6 +341,34 @@ static func _rod(st: SurfaceTool, a: Vector3, b: Vector3, r: float, col: Color) 
 		var d0 := u * cos(a0) + v * sin(a0)
 		var d1 := u * cos(a1) + v * sin(a1)
 		_quad(st, [a + d0 * r, b + d0 * r, b + d1 * r, a + d1 * r], [d0, d0, d1, d1], col, 0.0, 0.0)
+
+
+## The lantern halo's disc: a fan whose UVs run as a quad's of side `span`
+## would, cut at HALO_CUT of its radius, where the blob shader's fall-off has
+## all but faded (alpha under 0.05). A square quad's clear corners and faint
+## rim counted as the guard in the mask and showed the ground there (M122's
+## Q3); the glow inside is the same.
+static func _halo_disc(span: float) -> ArrayMesh:
+	var verts := PackedVector3Array([Vector3.ZERO])
+	var uvs := PackedVector2Array([Vector2(0.5, 0.5)])
+	var normals := PackedVector3Array([Vector3.BACK])
+	var idx := PackedInt32Array()
+	for i in HALO_SEGMENTS:
+		var a := TAU * float(i) / float(HALO_SEGMENTS)
+		var d := Vector2(cos(a), sin(a)) * HALO_CUT
+		verts.append(Vector3(d.x, d.y, 0.0) * span * 0.5)
+		uvs.append(Vector2(0.5, 0.5) + Vector2(d.x, -d.y) * 0.5)
+		normals.append(Vector3.BACK)
+		idx.append_array([0, 1 + i, 1 + (i + 1) % HALO_SEGMENTS])
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = verts
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	arrays[Mesh.ARRAY_TEX_UV] = uvs
+	arrays[Mesh.ARRAY_INDEX] = idx
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	return mesh
 
 
 static func _scale(c: CreatureModel) -> float:
