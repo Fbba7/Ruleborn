@@ -633,14 +633,14 @@
         "LL1-R8 (cycle 262): client/world/look_light_card.gdshader(.uid) and look_light_cards.gd.uid are the light cards' own shader and Godot uid files, part of the glow the card asks for; granted to this task at its merge"
       ],
       "gate_items": [],
-      "attempts": 2,
+      "attempts": 3,
       "estimate_h": 14,
       "tier": 2,
       "critical": false,
-      "state": "open",
+      "state": "parked",
       "claim": null,
       "prior_branch": "claude/3d-light",
-      "prior_sha": "52ea99294aff20b44ab11c3fa4684a0a7c4bfb5c",
+      "prior_sha": "b1db7d14220c3a1d3c5ae33ceddf39119e493c90",
       "ready_sha": null,
       "merged_sha": null,
       "exceptions": [
@@ -652,7 +652,7 @@
         "client/world/look_light_cards.gd.uid"
       ],
       "updated_at": "2026-12-08T04:05:00Z",
-      "updated_by": "lead (cycle 273)"
+      "updated_by": "lead (cycle 278)"
     },
     {
       "id": "3D1-GR1-ground",
@@ -1059,55 +1059,6 @@
       ],
       "updated_at": "2026-12-02T10:45:00Z",
       "updated_by": "lead (cycle 264)"
-    },
-    {
-      "id": "3D3-SM1-finish",
-      "title": "Stealth marks finished (D27, D30) and the audit's three world items: the alarm's visible cause, a capture seen, marks kept in the playfield",
-      "phase": 3,
-      "role": "SM1",
-      "model": "Opus 5.5",
-      "effort": "high",
-      "assigned_to": "SM1",
-      "files": [
-        "client/world/stealth_*.gd",
-        "client/world/stealth_*.gd.uid",
-        "client/tests/stealth*_tests.gd*",
-        "docs/art/3d-quality/audit/3D3-SM1-finish/**"
-      ],
-      "deps": [
-        "3D3-SM1-orders"
-      ],
-      "done_when": [
-        "The bullets 'one finish for every mark on the ground' (D27) and 'colour, motion and size' (D30) of 3D3-SM1-orders hold for every mark the two stealth tasks draw, with the pictures and the real-time clip that card names",
-        "The alarm has a visible cause (audit L-D4-S31-05): each alarm step plays a ping in the world at its source (the guard who saw, the ward that rang), readable at today's camera in a real-time clip, and the alarm panel pulses with the step",
-        "A capture is seen (audit D7-S31-08): a caught member is shown being caught at its spot, with a short burst and a callout there; it does not just vanish, and the camera does not jump",
-        "Marks stay in the playfield (audit D4-S23-02): no world mark draws over the HUD's panels, in the heist or the replay, shown in a picture of each",
-        "heist_play, the main picture, shows an aimed order and an alarm step, and its blind before-and-after reads 'clear' or 'large' (plan D32)",
-        "Q1, Q4 and Q6 still pass; rules 4 and 5 of docs/art/3d-quality/phase3-tasks.md (and rules 1 to 6 as for 3D3-SM1-orders: data-spec.md frozen, the simulation's results unchanged, the Superpowers skills and the verifier of orders 7 and 8)",
-        "Files (cycle 265, the card's 'one holder per file'): new files of its own under client/world/stealth_*.gd (the alarm ping and the capture burst live there, not in fx_*.gd or law_fx*.gd, which 3D1-LL1-life holds); hook calls in client/world/world_view.gd, client/world/overlay_hud.gd, client/scripts/heist_screen.gd, client/scripts/heist_hud.gd (the alarm panel's pulse) and client/scripts/replay_screen.gd are lead exceptions at the merge, kept to a few lines and listed in its status file; no running task holds any of them (checked in cycle 265)",
-        "Done-when from the overseer's card in docs/art/3d-quality/phase3-tasks.md (opened 7 December 2026, D32, OV-R15; seeded in cycle 265); where this list and the card differ, the card wins",
-        "The lead writes the verifier's result in docs/art/3d-quality/audit/verdicts.md in the cycle of the review"
-      ],
-      "gate_items": [],
-      "attempts": 1,
-      "estimate_h": 3,
-      "tier": 2,
-      "critical": false,
-      "state": "open",
-      "claim": null,
-      "prior_branch": "claude/3d-stealth-markers",
-      "prior_sha": "c32f09891ccf49f038b15d7db89083d8db13b94f",
-      "ready_sha": null,
-      "merged_sha": null,
-      "exceptions": [
-        "client/world/world_view.gd",
-        "client/world/overlay_hud.gd",
-        "client/scripts/heist_screen.gd",
-        "client/scripts/heist_hud.gd",
-        "client/scripts/replay_screen.gd"
-      ],
-      "updated_at": "2026-12-08T04:05:00Z",
-      "updated_by": "lead (cycle 273)"
     },
     {
       "id": "3D3-M1-findit",
@@ -2005,6 +1956,22 @@
       "ack_by": "2026-12-08T07:05:00Z",
       "acked_at": null,
       "text": "From the lead, cycle 273: the verifier sent 3D3-SM1-finish back at c32f0989 (verdicts.md, 2026-12-08 04:05Z). The code is sound and D33 is respected (cargo test 17/17 with the byte-for-byte replay; stealth suites 76/76; goldens unchanged); items 1, 4 and 6 are met. Blocking: (1) heist_play's blind gain is slight, at the audit moments and at the same moment (tick 907): the alarm step's cause does not read at play size. Make it read (stealth_alarm.gd; stealth_anchors.gd _draw_alarm): a stronger ripple, a brighter rim or a held swell; re-shoot heist_play until the gain is clear. (2) Item 2: add a real-time clip or still of a bell or found ping at its world source, with the panel pulsing, to the task's audit folder. (3) Item 3: add a capture still or clip there: the burst, the callout, the member still there, a steady camera. Minor: data-spec.md has 3 additions; keep only the alarm_steps row unless the others are approved (name them in your handoff). SM1-R8's lead exceptions (screen_heist.gd, audit.py, replay_screen.gd, lib.rs, the data-spec row) stand. Not blocking: alarm_steps edge cases (the clock counted twice, Delay read at query time, a find placed only when one guard is found); a replay eye-marker tail touches a panel edge. Use systematic-debugging and receiving-code-review; re-run the full checks before setting ready_sha."
+    },
+    {
+      "id": "M109",
+      "to": "LL1",
+      "sent_at": "2026-12-08T06:50:00Z",
+      "ack_by": "2026-12-08T09:50:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 278: the verifier sent 3D1-LL1-light back at b1db7d14 (verdicts.md, 2026-12-08 06:45Z): heist_play slightly worse than main, heist_close worse (clear), heist_world worse (slight to clear); heist_dusk clear and realm_home slight better. Met: the D31 budget, the colour test 10/10 under xvfb, the ease_ground lines. By OV-R17 (2) and D34 the task is now parked: do no more work on it and end your turn after pushing anything unpushed. It reopens after 3D1-WM1-buildings and 3D1-KT1-props merge, rebased on that main. Blocking then: (1) the halo at the house walls: look_shadow_patches.gd builds its shader in code (:150), so ease_ground (world_look.gd:352-361) skips it, and the full-shade ring (TOON_FULL_SHADE :565; a = max(a, ring) :626) draws at full alpha; ease the patches' material or drop that ring; let the colour test's _shade_at (look_light_colour_tests.gd:293-380) ease its ground; (2) the white bloom on the figures in heist_close; (3) the pond's pale diamond, probably a piece that takes no ease. LL1-R9 is granted at the merge; LL1-R10 goes to the overseer."
+    },
+    {
+      "id": "M110",
+      "to": "SM1",
+      "sent_at": "2026-12-08T06:50:00Z",
+      "ack_by": "2026-12-08T09:50:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 278: 3D3-SM1-finish merged at 4d361793 after the verifier (heist_play clear, nothing worse) and the full checks. SM1-R8's lead exceptions are taken at the merge. Not blocking, for a later task: found steps sit at the knocked-out guard's tile; the capture burst is small at play size. Set agent_state done and end the session; the owner's review R5 follows."
     }
   ],
   "phase_3_closed": {

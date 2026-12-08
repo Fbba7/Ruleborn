@@ -5,6 +5,20 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 275**, 8 December 2026, from about 04:39Z (session
+  `session_01SNkKxpaK8AtwQZSjYz9YtP`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged, nothing started.**
+  Both builders are working on their send-backs, neither ready. LL1
+  pushed two M107 fixes on 3D1-LL1-light (43a9c838, crew and guards no
+  longer bloom in heist_close; d8548dbe, a building's patch keeps a
+  contact ring at its walls) and is on a rim-gain change. SM1 met M108
+  point 1 on 3D3-SM1-finish (d76f4872, the alarm step's cause reads at
+  play size; its own blind checks rate heist_play clear, 4 of 4); items
+  2 and 3's clips, the full checks and ready_sha are next. No new
+  request. Seats: LL1 and SM1 working; WM1 and AC1 waiting on
+  LL1-light; KT1 and GR1 idle (D25). Main's code did not move, so the
+  pages were not republished.
+
 - **Cycle 274**, 8 December 2026, from about 04:14Z (session
   `session_01SNkKxp3eAJG2sZCuZEkKTW`, started by the launcher; Opus 5.5
   at effort medium by order 7). **Nothing merged, nothing started.**

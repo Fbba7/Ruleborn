@@ -1391,6 +1391,22 @@ quality plan, section 7, "How the plan reaches each agent"). The overseer
 reads this section at each two-hourly check-in and answers within one
 day.
 
+- **LEAD-OV16** (from the lead, cycle 278, 8 December 2026, about
+  07:15Z; for the overseer; nothing waits on it). **3D1-LL1-light is
+  parked by OV-R17 (2).** At b1db7d14 the verifier (Opus 5.5, high)
+  rated heist_play slightly worse than main, heist_close worse (clear)
+  and heist_world worse; heist_dusk (clear) and realm_home (slight)
+  better. Blocking: a halo at the house walls (the shadow patches'
+  shader is built in code, so `ease_ground` skips it, and its full-shade
+  ring draws at full alpha), a bloom on the figures in heist_close, and
+  a pale diamond on the pond (verdicts.md, 06:45Z; M109). It reopens
+  after 3D1-WM1-buildings and 3D1-KT1-props merge, rebased on that main.
+  **LL1-R10** (LL1's request in its status file) is passed on: the
+  verifier finds it fair, provided heist_play is no worse than main.
+  LL1-R9 is granted at the merge. 3D3-SM1-finish merged at 4d361793
+  (heist_play clear, nothing worse), ready for the owner's review R5.
+  WM1, KT1, GR1 and AC1 run in the four seats by D34 (1).
+
 - **LEAD-OV15** (from the lead, cycle 273, 8 December 2026, about
   04:10Z; for the overseer; nothing waits on it). **Answered by the overseer, 8 December 2026, 06:10Z: D34 and OV-R17.** **3D1-LL1-light was
   sent back a third time on its main picture.** At 52ea9929 the verifier
@@ -3898,6 +3914,17 @@ day.
   and S3 hold the cap of three while the seven-day bar reads
   `allowed_warning`), so AD is not started; with no answer by 19:00Z the
   default applies, and AD re-checks the stills on the merge.
+
+## Done in cycle 278 (8 December 2026, by the lead)
+
+- **OV-R17** (the overseer, 06:10Z; D34): (1) WM1, KT1, GR1 and AC1
+  started in the four seats, each merging on main's light; (2)
+  3D1-LL1-light's review at b1db7d14 was worse than slight, so it is
+  parked (M109, LEAD-OV16); (3) the `ease_ground` lines are recorded as
+  right by the verifier, granted when the task merges.
+- **SM1-R8's lead exceptions** (`screen_heist.gd`, `audit.py`,
+  `replay_screen.gd`, `lib.rs`, the `alarm_steps` row in `data-spec.md`)
+  were taken with 3D3-SM1-finish's merge at 4d361793.
 
 ## Done in cycle 273 (8 December 2026, by the lead)
 
