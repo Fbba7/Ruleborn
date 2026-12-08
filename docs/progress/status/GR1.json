@@ -9,12 +9,12 @@
   "task_state": "working",
   "claimed_at": "2026-12-08T13:13:00Z",
   "lease_until": "2026-12-08T16:52:00Z",
-  "updated_at": "2026-12-08T13:52:00Z",
-  "expected_next_update_by": "2026-12-08T14:37:00Z",
+  "updated_at": "2026-12-08T13:58:00Z",
+  "expected_next_update_by": "2026-12-08T14:43:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "d3fcceab155e96d8868bc569526b6c27421b0aea",
-    "next_step": "M120: rounds 10-12 done; code a46dfd43 (round 11), pictures 99f71f81. Q12 lower than main on all four heist frames; realm_home's well 0.876 (main 0.830), explained in GR1.md item 2 with round 12's trials. g0 within 0.03 everywhere; budget under main. Full checks on the handoff commit next, then code review, then ready."
+    "next_step": "M120: code a46dfd43 (round 11), pictures 99f71f81, code review done (GR1.md). Q12 lower than main on all four heist frames; realm_home's well 0.876 (main 0.830), request GR1-R5 with a default. Full checks on this commit next, then ready."
   },
   "precheck": {
     "sha": "d3fcceab155e96d8868bc569526b6c27421b0aea",
@@ -60,9 +60,16 @@
       "at": "2026-12-08T08:02:25Z",
       "ask": "The full checks on 3ca3b900 fail one test outside my files: client/tests/kit_tests.gd:165 (_ground, 21.1, 'the grid's ground ... ends in the colour the island's meadow turns to beside it'). It hard-codes colours[\"grass\"]. On this branch, by design (round 7), the meadow turns to KitGround.grid_grass(grass) beside the grid, which is the palette's grass at 0.9 saturation, and the skirt ends in that colour, so the test's intent (no seam) holds but its literal colour does not. Ask: change line 165's `colours[\"grass\"]` to `KitGround.grid_grass(colours[\"grass\"])` (same strictness, one exact colour), or let me make that change on my branch. kit_tests.gd is not mine, so I have not touched it. (Granted by the lead, M112, cycle 280: applied as asked, one line only.)",
       "default": "If there is no answer in 45 minutes: in my own files, the skirt ends in the palette's raw grass, as the test reads (a 10% saturation step where it meets the meadow). Then I re-render, re-run the full checks, and mark the task ready. If you later grant the test change, the skirt goes back to grid_grass."
+    },
+    {
+      "id": "GR1-R5",
+      "to": "lead",
+      "at": "2026-12-08T14:00:00Z",
+      "ask": "M120 item 2 on realm_home: the well's foot band reads 0.876 against main's 0.830 (n=0 against n=1), while the four heist frames all improve (0.838/0.849/0.920/0.897 against 0.903/0.907/0.985/0.938). Three trials (round12) found no route that keeps ground tests 3 and 6 (GR1.md, item 2). May the verifier accept realm_home's band as it is?",
+      "default": "The task goes ready as it is; the verifier rules on item 2 at review and records it in verdicts.md. If it sends the task back on this alone, I try darkening the props' feet across the grid with tests 3 and 6 kept."
     }
   ],
   "answers": [],
   "blocked_by": null,
-  "next_step": "M120: rounds 10-12 done; code a46dfd43 (round 11), pictures 99f71f81. Q12 lower than main on all four heist frames; realm_home's well 0.876 (main 0.830), explained in GR1.md item 2 with round 12's trials. g0 within 0.03 everywhere; budget under main. Full checks on the handoff commit next, then code review, then ready."
+  "next_step": "M120: code a46dfd43 (round 11), pictures 99f71f81, code review done (GR1.md). Q12 lower than main on all four heist frames; realm_home's well 0.876 (main 0.830), request GR1-R5 with a default. Full checks on this commit next, then ready."
 }

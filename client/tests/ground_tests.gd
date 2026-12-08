@@ -229,7 +229,12 @@ func _worn(kit: RealmKit) -> void:
 
 ## Grounded (scoring line 3): every building stands in a soft dark patch.
 ## The ground just outside each footprint is darker than the open grass,
-## so the foot reads at play size and nothing floats.
+## so the foot reads at play size and nothing floats. It reads the heart
+## palette's lived-in realm, as tests 3 and 5 do. The band d < 0.35 holds
+## the first ring of vertices past the footprint (KitGround.SUB = 3, so
+## d = 1/3); if SUB changes the band empties and the test fails (k == 0).
+## The bar, 0.88 of the open grass, is the darkness the audit's foot band
+## (Q12) needs; before this test the feet read 1.01 to 1.08.
 func _grounded(kit: RealmKit) -> void:
 	var a := _arrays(kit)
 	var verts: PackedVector3Array = a[Mesh.ARRAY_VERTEX]

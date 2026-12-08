@@ -1,6 +1,6 @@
 # GR1 ground: progress
 
-- Status: send-back M120 (verifier on candidate 4175080c), Opus 5.5 at effort high. Rounds 10, 11 and 12 are done. The code is a46dfd43 (round 11); 99f71f81 adds the rounds' pictures. Full checks run next on this handoff's commit, then a code review, then ready.
+- Status: send-back M120 (verifier on candidate 4175080c), Opus 5.5 at effort high. Rounds 10, 11 and 12 are done. The code is a46dfd43 (round 11); 99f71f81 adds the rounds' pictures. The code review is done (below). The full checks run on this handoff's commit, then ready.
 - Progress: 13 of 13 ground tests pass, including new test 6 (each building's foot is darker than the open grass), which failed before the fix. Every mask figure is within its tolerance against main 31c08ae5. Every frame's triangle total is under main's, with the same draw calls. Q12 is lower than main's on all four heist frames. On realm_home, Q12 is still n=0; see item 2.
 - Checks: earlier PASS on d3fcceab. This commit's run is recorded in the status file.
 - Next: the lead's verifier and the blind comparison.
@@ -142,7 +142,27 @@ Minor points, still true, for the verifier to weigh:
 - The foam adds 20 triangles per fall; it is paid for elsewhere.
 - `look_flora.gd:82` uses integer division on purpose.
 
-The review for M120 is below.
+## Code review for M120 (requesting-code-review, a reviewer subagent on 36ca1c32..a46dfd43)
+
+The verdict was "with fixes". The reviewer exported the base and the head and ran test 6 on both: it fails on the base for all 10 buildings (1.014 to 1.076) and passes at the head (0.784 to 0.875). The reviewer found no critical issue. My answers, under receiving-code-review:
+
+- **Important: realm_home's well, item 2.** This is open, and it is the verifier's call. Item 2 above gives the figures and the three trials. Request GR1-R5 asks for a ruling, with a default.
+- **Test 6's bar (0.88) sits close to the spire's 0.875.**
+  - Kept. Raising the bar would loosen a test.
+  - 0.88 is the darkness the foot band needs, and the base reads 1.01 or more.
+  - The test is deterministic. If later paint work trips it, the foot has really lightened.
+  - The reason for the bar is now in the test's comment.
+- **Test 6 reads the heart palette only.** That is now said in the test's comment, as for tests 3 and 5.
+  - In tidehold and verdant, the spire's foot reads 1.03 and 0.98, because of its plaza's wear. That is better than the base (tidehold 1.13 to 1.21), but not dark.
+  - Left for later: changing the plaza's wear moves the paint, and with it kit_ground's LOD (above).
+- **The contact shade now also darkens beds and banks near a building.**
+  - Kept. A bed lies under its water surface, and darkening near a wall is the same contact shade as on the grass.
+  - Moving it back before the wet override changes the paint, and kit_ground's LOD error sits at 1.920 against 2.012.
+- **The contact ring has no ragged edge.** Kept, for the same LOD reason. The ring is a soft fall over 0.75 tiles at 0.2, and the trodden earth above it is ragged.
+- **Test 6's band depends on SUB = 3.** That is now said in the test's comment. If SUB changes, the test fails loudly.
+- **The footprint lookup is copied in three tests.** Left as is; it is one line each.
+- **Two figures pass right at their limits.** heist_dusk c2 is +0.0295 against 0.03, and the LOD error is 1.920 against 2.012. Both are in the hazards above.
+- **Out of my files:** the reviewer suggests a test that guards the coupling between the LOD and the decals, for the owners of `stage_lod` and `law_fx`. For the lead.
 
 ## Tried and failed
 
