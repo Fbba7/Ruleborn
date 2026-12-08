@@ -306,7 +306,8 @@ func _shade() -> void:
 	print(("%s contact: a building's patch at its wall %.2f to %.2f of the lit ground's gray (%.2f to %.2f), "
 			+ "and %.2f lighter %.2f m beyond it (at least %.2f)")
 		% ["PASS" if held else "FAIL", SHADE_SHARE, CONTACT_MOST, wall_low, wall_high, fade, CONTACT_BEYOND, CONTACT_FADE])
-	print("%s halo: with the ground eased, every building's patch at its wall at most %.2f of the lit ground's gray (worst %.2f)"
+	print(("%s halo: with the ground eased, every building's patch at its wall at most %.2f "
+			+ "of the lit ground's gray (worst %.2f)")
 		% ["PASS" if halo <= HALO_MOST else "FAIL", HALO_MOST, halo])
 
 
