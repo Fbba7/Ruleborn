@@ -231,5 +231,7 @@
       "answer": "default (a) (lead, cycle 283): AC1 stops Q3 tuning at round 15 and hands off with the per-figure tables against main; the verifier judges Q3 at review on those numbers (every figure at or under main's in every picture). Applied: round 16 (review fixes) re-rendered, tables in docs/progress/AC1.md and the actors README"
     }
   ],
-  "next_step": "Ready at 59eb6ad for the lead's verifier. Main picture for the blind comparison: before/heist_play.jpg against round16/heist_play.jpg. Q3 judged on the per-figure tables (AC1-R-q3, answer (a)). Draw calls and heist triangles under main's in every shot; outline +108 and shadows +216 explained in the handoff."
+  "next_step": "Round 17 rendering: scarf cull (every crew kind under its bare triangle count), flat band, sash #C8187A, spread push 0.42. Then measure Q3/Q4/budget, revise for rounds 18-19, merge main, full checks before 20:00Z.",
+  "updated": "2026-12-08T16:32:51Z",
+  "last_commit": "8c114991"
 }
