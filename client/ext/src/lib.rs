@@ -103,6 +103,98 @@ fn guard_views(w: &World) -> Vec<GuardView> {
     }).collect()
 }
 
+/// One rise of the realm alarm as `alarm_steps` hands it to the client (plan
+/// D33, audit L-D4-S31-05), in plain types so a cargo test can read it. Read
+/// from what the world already holds, its log, its clock and its guards:
+/// building one changes nothing, so drawing the alarm's causes cannot change
+/// the heist or its replay.
+#[derive(Clone, Debug, PartialEq)]
+struct AlarmStepView {
+    /// The level reached, 1 to `sim::guard::ALARM_MAX`.
+    level: u8,
+    /// The tick it was reached.
+    tick: u32,
+    /// Why: "Clock" (thirty seconds more), "Found" (a knocked-out guard
+    /// discovered) or "Bell" (a bell post bumped).
+    cause: &'static str,
+    /// Where, as a tile: the bell post's, or the found guard's where it lies;
+    /// none for the clock, or for a find the world cannot pin to one guard.
+    at: Option<(i32, i32)>,
+    /// The found guard, when `at` is its tile.
+    guard: Option<i32>,
+}
+
+/// Every rise of the realm alarm so far, in order. Each `Event::Alarm` is one
+/// level; its tick's levels are shared out as `World::step` raised them:
+/// one to the clock when thirty seconds have just passed since `alarm_from`,
+/// one to each bell whose ring had come (oldest first), the rest to the find
+/// when the event says a knocked-out guard was found that tick. A find is
+/// placed only while exactly one knocked-out guard has been found.
+fn alarm_step_views(w: &World) -> Vec<AlarmStepView> {
+    alarm_steps_with(w, w.sheet.ticks(sim::laws_table::Param::EffectDelaySeconds).unwrap_or(0))
+}
+
+/// `alarm_step_views` with Delay's ticks given: a bell's ring comes `delay`
+/// ticks after its bump. The sheet's Delay now stands for every bell, so a
+/// Delay that has come or gone since a bell was bumped can name a bell
+/// where it was a find, or the clock where it was a bell.
+fn alarm_steps_with(w: &World, delay: u32) -> Vec<AlarmStepView> {
+    use sim::events::Event;
+    let found: Vec<usize> = (0..w.guards.len()).filter(|&i| w.guards[i].knocked_out && w.guards[i].found).collect();
+    let body = (found.len() == 1).then(|| {
+        let g = &w.guards[found[0]];
+        (w.grid.tile_at(g.at.x, g.at.y).map(|t| coords_of(w, t)), found[0] as i32)
+    });
+    let mut bells: std::collections::VecDeque<(u32, (i32, i32))> = std::collections::VecDeque::new();
+    let mut out: Vec<AlarmStepView> = Vec::new();
+    let events = &w.log.events;
+    let mut i = 0;
+    while i < events.len() {
+        let (now, e) = events[i];
+        match e {
+            Event::Bell { tile, .. } => {
+                bells.push_back((now, coords_of(w, tile as sim::grid::TileIndex)));
+                i += 1;
+            }
+            Event::Alarm { found: was_found, .. } => {
+                let mut levels = Vec::new();
+                // A tick's levels are logged one after another.
+                while let Some(&(t, Event::Alarm { level, .. })) = events.get(i) {
+                    if t != now {
+                        break;
+                    }
+                    levels.push(level);
+                    i += 1;
+                }
+                let n = levels.len();
+                let clock = (now > w.alarm_from && (now - w.alarm_from) % sim::guard::ALARM_STEP_TICKS == 0) as usize;
+                let clock = clock.min(n);
+                let rest = n - clock;
+                let ripe = bells.iter().take_while(|&&(t, _)| t.saturating_add(delay) <= now).count();
+                let rung = ripe.min(if was_found { rest.saturating_sub(1) } else { rest });
+                let finds = if was_found { rest - rung } else { 0 };
+                for (k, &level) in levels.iter().enumerate() {
+                    let step = if k < rung {
+                        let (_, at) = bells.pop_front().expect("a ripe bell");
+                        AlarmStepView { level, tick: now, cause: "Bell", at: Some(at), guard: None }
+                    } else if k < rung + finds {
+                        match body {
+                            Some((Some(at), g)) => AlarmStepView { level, tick: now, cause: "Found", at: Some(at),
+                                                                   guard: Some(g) },
+                            _ => AlarmStepView { level, tick: now, cause: "Found", at: None, guard: None },
+                        }
+                    } else {
+                        AlarmStepView { level, tick: now, cause: "Clock", at: None, guard: None }
+                    };
+                    out.push(step);
+                }
+            }
+            _ => i += 1,
+        }
+    }
+    out
+}
+
 /// Guard `index`'s sight zones, one byte a tile, by `World::sight_zones`;
 /// empty for a negative index. Plain types, so a cargo test can read it.
 fn zone_bytes(w: &World, index: i64) -> Vec<u8> {
@@ -1132,6 +1224,30 @@ impl RulebornReplay {
         self.w().map_or(0, |w| w.alarm as i64)
     }
 
+    /// Every rise of the realm alarm so far, oldest first (plan D33):
+    /// `[{"level", "tick", "cause": "Clock" | "Found" | "Bell", "at": Vector2i
+    /// (the bell post's or the found guard's tile, when known), "guard" (the
+    /// found guard, when known)}]`; empty with nothing loaded. Only reads.
+    #[func]
+    fn alarm_steps(&self) -> Array<VarDictionary> {
+        let mut out = Array::new();
+        let Some(w) = self.w() else { return out };
+        for s in alarm_step_views(w) {
+            let mut d = VarDictionary::new();
+            d.set("level", s.level as i64);
+            d.set("tick", s.tick as i64);
+            d.set("cause", &GString::from(s.cause));
+            if let Some((x, y)) = s.at {
+                d.set("at", Vector2i::new(x, y));
+            }
+            if let Some(g) = s.guard {
+                d.set("guard", g as i64);
+            }
+            out.push(&d);
+        }
+        out
+    }
+
     /// §13.2's report of the heist played so far on one island (TD.39), in
     /// the server's shape: `{"held"` seconds, `"alarm"`, `"bells"`, `"seen"`
     /// [{crew, x, y}], `"fired"` [{ward, x, y, times}], `"caught_by"` [{row,
@@ -1372,4 +1488,144 @@ mod guard_view_tests {
 
     const GOLDEN_LEN: usize = 697;
     const GOLDEN_SHA: &str = "afc82a085e3a6ed935d8a8a1399b9c7b6361c6f2c274084be6d06ad9d4e179a8";
+}
+
+#[cfg(test)]
+mod alarm_step_tests {
+    //! `alarm_steps` (plan D33): each rise of the alarm with its cause, read
+    //! from the world without changing it.
+    use super::{alarm_step_views, AlarmStepView, RulebornReplay};
+    use ruleborn_sim as sim;
+    use sim::events::Event;
+    use sim::fixed::{Fx, FX_ONE};
+    use sim::island::Island;
+    use sim::replay::{Heist, Kind};
+    use sim::World;
+
+    fn heist_of(island: &Island) -> Heist {
+        Heist { seed: 7, island: island.digest(), rules: sim::rules_version(), ticks: sim::MIN_TICKS, crew: 3,
+                era: None, manifest: None, commands: Vec::new(), checksums: Vec::new() }
+    }
+
+    /// guard_view_tests' heist, the crew landed and one of them walking into
+    /// the south guard's sight, played to the end; with `read`, the alarm's
+    /// steps are read every tick.
+    fn played(read: bool) -> (RulebornReplay, Vec<u64>, Vec<AlarmStepView>) {
+        let island = Island::example();
+        let heist = heist_of(&island);
+        let mut r = RulebornReplay { world: Some(World::from_island(&island, &heist)), heist: Some(heist),
+                                     island: Some(island.clone()), mismatch: 0, agreed: 0, era: None,
+                                     universe: None, entry: (0, false), crossing: None };
+        let (lx, ly) = island.landings()[0];
+        assert!(r.give(0, Kind::Land as i64, lx as i64 * 256 + 128, ly as i64 * 256 + 128), "the landing");
+        let (mut sums, mut steps) = (Vec::new(), Vec::new());
+        loop {
+            if r.w().unwrap().tick == 30 {
+                assert!(r.give(0, Kind::MoveTo as i64, 2 * 256 + 128, 8 * 256 + 128), "the walk");
+            }
+            if read {
+                steps = alarm_step_views(r.w().unwrap());
+            }
+            sums.push(r.w().unwrap().checksum());
+            if !r.step() {
+                break;
+            }
+        }
+        (r, sums, steps)
+    }
+
+    #[test]
+    fn reading_the_alarm_steps_every_tick_leaves_the_replay_byte_for_byte() {
+        let (read, read_sums, steps) = played(true);
+        let (unread, unread_sums, _) = played(false);
+        assert_eq!(read_sums, unread_sums, "the world drifted once its alarm steps were read");
+        let (a, b) = (read.recorded(), unread.recorded());
+        assert!(!a.is_empty(), "a replay was recorded");
+        assert_eq!(a, b, "the replay changed once its alarm steps were read");
+        // One step for each level the log holds, in order, at its tick.
+        let w = read.w().unwrap();
+        let logged: Vec<(u32, u8)> = w.log.events.iter().filter_map(|&(t, e)| match e {
+            Event::Alarm { level, .. } => Some((t, level)),
+            _ => None,
+        }).collect();
+        let last = steps.last().map(|s| s.tick).unwrap_or(0);
+        let seen: Vec<(u32, u8)> = logged.iter().copied().filter(|&(t, _)| t <= last).collect();
+        assert_eq!(steps.iter().map(|s| (s.tick, s.level)).collect::<Vec<_>>(), seen);
+        assert!(!steps.is_empty(), "the heist's alarm rises");
+        // The example heist's alarm rises with the clock alone, every thirty
+        // seconds from the start.
+        for s in &steps {
+            assert_eq!((s.cause, s.at, s.guard), ("Clock", None, None), "{s:?}");
+            assert_eq!((s.tick - w.alarm_from) % sim::guard::ALARM_STEP_TICKS, 0, "{s:?}");
+        }
+    }
+
+    /// The share-out, on a log written by hand: a bell that rang at once, the
+    /// clock, a find, then a tick with all three (a bell under Delay coming
+    /// due as thirty seconds pass and a body is found).
+    #[test]
+    fn each_level_gets_its_cause_and_place() {
+        let island = Island::example();
+        let mut w = World::from_island(&island, &heist_of(&island));
+        let step = sim::guard::ALARM_STEP_TICKS;
+        w.alarm_from = 0;
+        let (b1, b2) = (w.grid.index(3, 2).unwrap(), w.grid.index(5, 6).unwrap());
+        let alarm = |level: u8, found: bool| Event::Alarm { level, found };
+        w.log.events = vec![
+            (30, Event::Bell { crew: 0, tile: b1 as u16 }),
+            (31, alarm(1, false)),
+            (step, alarm(2, false)),
+            (step + 50, alarm(3, true)),
+            (2 * step - 100, Event::Bell { crew: 1, tile: b2 as u16 }),
+            (2 * step, alarm(4, true)),
+            (2 * step, alarm(5, true)),
+            (2 * step, alarm(6, true)),
+        ];
+        let middle = |t: u16| Fx(t as i64 * FX_ONE + FX_ONE / 2);
+        w.guards[0].knocked_out = true;
+        w.guards[0].found = true;
+        w.guards[0].at = sim::Point { x: middle(9), y: middle(4) };
+        let s = alarm_step_views(&w);
+        let got: Vec<(u8, u32, &str, Option<(i32, i32)>, Option<i32>)> =
+            s.iter().map(|s| (s.level, s.tick, s.cause, s.at, s.guard)).collect();
+        assert_eq!(got, vec![
+            (1, 31, "Bell", Some((3, 2)), None),
+            (2, step, "Clock", None, None),
+            (3, step + 50, "Found", Some((9, 4)), Some(0)),
+            (4, 2 * step, "Bell", Some((5, 6)), None),
+            (5, 2 * step, "Found", Some((9, 4)), Some(0)),
+            (6, 2 * step, "Clock", None, None),
+        ]);
+        // Two bodies found: the world cannot say which one a find was, so a
+        // find has no place; the bells and the clock keep theirs.
+        w.guards[1].knocked_out = true;
+        w.guards[1].found = true;
+        let s = alarm_step_views(&w);
+        assert_eq!(s[2], AlarmStepView { level: 3, tick: step + 50, cause: "Found", at: None, guard: None });
+        assert_eq!(s[0].at, Some((3, 2)));
+        // Nothing logged, nothing to show.
+        w.log.events.clear();
+        assert!(alarm_step_views(&w).is_empty());
+    }
+
+    /// Under Delay a bell's ring comes late: two bodies found while a bell's
+    /// ring is still on its way are two finds, and the bell's level comes
+    /// when its ring does.
+    #[test]
+    fn a_bell_under_delay_rings_when_its_ring_comes() {
+        let island = Island::example();
+        let mut w = World::from_island(&island, &heist_of(&island));
+        w.alarm_from = 0;
+        let delay = 3 * sim::TICKS_PER_SECOND;
+        let b = w.grid.index(3, 2).unwrap();
+        w.log.events = vec![
+            (100, Event::Bell { crew: 0, tile: b as u16 }),
+            (120, Event::Alarm { level: 1, found: true }),
+            (120, Event::Alarm { level: 2, found: true }),
+            (100 + delay, Event::Alarm { level: 3, found: false }),
+        ];
+        let s = super::alarm_steps_with(&w, delay);
+        let got: Vec<(u8, &str, Option<(i32, i32)>)> = s.iter().map(|s| (s.level, s.cause, s.at)).collect();
+        assert_eq!(got, vec![(1, "Found", None), (2, "Found", None), (3, "Bell", Some((3, 2)))]);
+    }
 }

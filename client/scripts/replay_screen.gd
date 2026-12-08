@@ -355,6 +355,8 @@ func _build() -> void:
 		App.services.router.go(&"home")))
 	column.add_child(UI.narrow(controls))
 	column.add_child(FxSkin.corner_clear())
+	view.anchors.keep_off = func() -> Array: return FxAnchors.rects_of(
+		[hud.clock_panel, hud.alarm_panel, hud.loot_panel, hud.laws_box] + column.get_children().slice(0, 3), view.anchors)
 
 
 func _draw_progress(ci: Control) -> void:

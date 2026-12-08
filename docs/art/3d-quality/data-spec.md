@@ -226,6 +226,7 @@ noted):
 | `pylons()` | Array[Dictionary] | `at`, `standing`, `law`, `school` | `World.laws` | O(laws) |
 | `vault()` | Dictionary | `at`, `health`, `exposed`, `open` | `World.vault` | O(1) |
 | `alarm()` | int | Alarm level, 0 to 6 | `World.alarm` | O(1) |
+| `alarm_steps()` | Array[Dictionary] | One entry per alarm level reached so far, in order: `level` int (1 to 6), `tick` int (the tick it rose), `cause` String (`Clock`: the time step; `Found`: a knocked-out guard was found; `Bell`: a bell post rang), `at` Vector2i (the bell's tile, or the found guard's tile; absent when not known, as when two bodies are found), `guard` int (the found guard's index; absent when not known). Only reads; added on 8 December 2026 (plan section 12, D33, an addition under section 9). It steps nothing and changes no replay byte. Known limits: a found guard's tile is read as the guard lies now, so a client reads it when the level rises; a bell's ring is timed by the sheet's Delay now, so a Delay that came or went after a bump can name the wrong cause; a level the log cannot tell apart reads `Clock` | `World.log` (`Event::Alarm`, `Event::Bell`), `World.alarm_from`, `World.sheet` (Delay), `Guard.knocked_out`, `Guard.found`, `Guard.at` | O(events) |
 
 **Sight and noise today:**
 
