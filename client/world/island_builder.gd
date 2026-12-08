@@ -246,6 +246,10 @@ func meadow() -> ArrayMesh:
 			# the grass `grass`), so the meadow runs on under the tiles.
 			var beside := off_grid(x, z)
 			c = c.lerp(grid_grass(grass), 1.0 - smoothstep(0.0, GRID_BLEND, beside))
+			# KitGround darkens the grid's outer tiles toward its edge; the
+			# same shade runs on past the edge and lifts again, so the grid
+			# has no frame.
+			c = c.darkened(0.1 * (1.0 - smoothstep(0.0, 2.0, beside)))
 			crow.append(c)
 			orow.append(beside)
 		pts.append(row)

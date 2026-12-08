@@ -255,8 +255,8 @@ func paint(u: float, v: float, lvl: int, on_wet: bool) -> Array:
 		c = c.lerp(IslandBuilder.hsl(grass, 0.03, 0.02, -0.05), -patch)
 	# The play area's middle catches the light: the grass darkens gently
 	# over the outer tiles toward the grid's edge, a broad fall with no
-	# line, and eases back over the last few tenths so the grid meets the
-	# island's grass with no dark frame.
+	# line. The island's meadow (IslandBuilder.meadow) carries the same
+	# shade on past the edge and lifts it again, so the grid has no frame.
 	var edge := minf(minf(u, v), minf(size.x - u, size.y - v))
 	var fall := 1.0 - smoothstep(0.3, 2.5, edge)
 	c = c.darkened(0.1 * fall)

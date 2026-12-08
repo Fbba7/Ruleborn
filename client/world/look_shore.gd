@@ -44,20 +44,21 @@ static func rim_rocks(b: IslandBuilder, rng: RandomNumberGenerator, clusters: in
 	return [rocks, rock_cols]
 
 
-## White water where a fall leaves its pool: small blobs of foam along both
-## sides of the outflow, from inside the pool out to the lip. No random
-## draws, so the rest of the island keeps its seeds.
+## White water where a fall leaves its pool: a few broad blobs of foam along
+## both sides of the outflow, from inside the pool out to the lip, kept to
+## 20 triangles a fall so the island's budget is no worse than before. No
+## random draws, so the rest of the island keeps its seeds.
 static func churn(b: IslandBuilder, pools: LookMesh, pool_c: Vector3, out: Vector3, side: Vector3) -> void:
-	for k in 8:
+	for k in 2:
 		for sgn: float in [-1.0, 1.0]:
 			var j := sin(k * 12.9898 + sgn * 4.1) * 0.5 + 0.5
-			var d := 0.15 + 1.0 * k / 7.0
-			var w := 0.3 + 0.18 * j + 0.1 * d
+			var d := 0.35 + 0.6 * k
+			var w := 0.32 + 0.14 * j + 0.1 * d
 			var c := pool_c + out * d + side * sgn * w
 			c.y = maxf(pool_c.y + 0.012, b.height(c.x, c.z) + 0.035)
-			var r := 0.1 + 0.08 * (1.0 - j) + 0.04 * (1.0 - d)
-			for i in 6:
-				var a0 := TAU * i / 6.0 + j
-				var a1 := TAU * (i + 1) / 6.0 + j
+			var r := 0.17 + 0.06 * (1.0 - j) + 0.04 * (1.0 - d)
+			for i in 5:
+				var a0 := TAU * i / 5.0 + j
+				var a1 := TAU * (i + 1) / 5.0 + j
 				pools.tri(c, c + Vector3(cos(a0), 0, sin(a0)) * r, c + Vector3(cos(a1), 0, sin(a1)) * r,
 					Color.WHITE, Vector3.UP, FOAM, FOAM, FOAM)
