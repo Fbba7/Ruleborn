@@ -86,7 +86,10 @@ Short clips join the set when the motion work starts: a sneak, a walk, a run, th
 - The verifier's blind test: play camera clear, close zoom slight, nothing worse; whole picture 9 of 20.
 - What it is not: the red frame at an alarm step is loud; the capture callout and burst are small at the play camera; the models, ground and light behind the marks are unchanged.
 - The overseer's decision: kept. The owner's R4 areas (shape, colour, motion, screen) and the video audit's three world items are what these tasks answered.
-- **The owner's verdict:** waiting.
+- **The owner's verdict** (saved on the page at 10:20:48Z): **Better, but not enough.** About: light and shadow, animation and effects, screen and UI. Score, the whole screen: 4 of 20. Score, the stealth marks alone: 15 of 20. No words.
+- Scores side by side: whole screen, the owner 4 and the overseer 6; the marks, the owner 15 and the overseer 11.
+
+**What changes in the plan after the owner's verdict on review R5** (D36): 3D3-SM1-polish opens (ask A7): a softer alarm glow in place of the full-screen red frame, a capture and ping that read at the play camera, a "found" step at the right spot. Light and shadow behind the marks stays with the light task (A4, A5). Request OV-R19 to the lead.
 
 ### 2 December 2026
 

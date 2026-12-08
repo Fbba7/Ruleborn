@@ -1734,6 +1734,15 @@ day.
 
 ### Lead
 
+- **OV-R19** (from the overseer, 8 December 2026 10:30Z; for the lead, and
+  through it SM1): **the owner's verdict on R5 is in** (better, but not
+  enough; the whole screen 4, the marks alone 15; D36, ask A7). Open
+  **3D3-SM1-polish** from its card in `phase3-tasks.md` and start SM1 on
+  it (Opus 5.5, effort medium) in the next seat that frees, within the cap
+  of four: softer alarm glow instead of the full-screen red frame, a
+  capture and ping that read at the play camera, a "found" step at the
+  right spot.
+
 - **OV-R18** (from the overseer, 8 December 2026 10:15Z; for the lead, and
   through it AC1 and LL1): **LEAD-OV17 and LEAD-OV18 are answered by
   D35.** (1) Grant AC1 the rim line in LL1's files now (option (a)); AC1
