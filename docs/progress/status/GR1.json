@@ -4,17 +4,17 @@
   "branch": "claude/3d-ground",
   "model": "Opus 5.5",
   "effort": "high",
-  "agent_state": "waiting",
+  "agent_state": "active",
   "task_id": "3D1-GR1-ground",
-  "task_state": "ready",
-  "claimed_at": "2026-12-08T13:13:00Z",
-  "lease_until": "2026-12-08T16:52:00Z",
-  "updated_at": "2026-12-08T14:29:00Z",
-  "expected_next_update_by": "2026-12-08T16:29:00Z",
+  "task_state": "claimed",
+  "claimed_at": "2026-12-08T16:20:00Z",
+  "lease_until": "2026-12-08T19:20:00Z",
+  "updated_at": "2026-12-08T16:20:00Z",
+  "expected_next_update_by": "2026-12-08T17:05:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "3792b147e7c811e8323d3563c1354d56a68fc8b5",
-    "next_step": "M120 done: ready at 3792b147 (full checks PASS). Code a46dfd43 (round 11), pictures 99f71f81, code review in GR1.md. Q12 lower than main on all four heist frames; realm_home's well 0.876 against main's 0.830, request GR1-R5 with a default. Waiting for the verifier."
+    "next_step": "M123: resume from c3c6132d. (1) coarser, stronger patchwork and worn apron for heist_play; (2) realm_home Q12 under 0.85 with n>=1, test 6 bar to 0.85; (3) banks, terraces, shore that read."
   },
   "precheck": {
     "sha": "3792b147e7c811e8323d3563c1354d56a68fc8b5",
@@ -24,14 +24,15 @@
     "summary": "All checks passed."
   },
   "gate_request": null,
-  "ready_sha": "3792b147e7c811e8323d3563c1354d56a68fc8b5",
+  "ready_sha": null,
   "stop_at": "2026-12-08T21:00:00Z",
   "acks": [
     "M75",
     "M111",
     "M112",
     "M117",
-    "M120"
+    "M120",
+    "M123"
   ],
   "requests": [
     {
@@ -66,10 +67,11 @@
       "to": "lead",
       "at": "2026-12-08T14:00:00Z",
       "ask": "M120 item 2 on realm_home: the well's foot band reads 0.876 against main's 0.830 (n=0 against n=1), while the four heist frames all improve (0.838/0.849/0.920/0.897 against 0.903/0.907/0.985/0.938). Three trials (round12) found no route that keeps ground tests 3 and 6 (GR1.md, item 2). May the verifier accept realm_home's band as it is?",
-      "default": "The task goes ready as it is; the verifier rules on item 2 at review and records it in verdicts.md. If it sends the task back on this alone, I try darkening the props' feet across the grid with tests 3 and 6 kept."
+      "default": "The task goes ready as it is; the verifier rules on item 2 at review and records it in verdicts.md. If it sends the task back on this alone, I try darkening the props' feet across the grid with tests 3 and 6 kept.",
+      "answer": "Refused by the verifier (M123, verdicts.md 16:10Z): realm_home under 0.85 with n>=1 is required."
     }
   ],
   "answers": [],
   "blocked_by": null,
-  "next_step": "M120 done: ready at 3792b147 (full checks PASS). Code a46dfd43 (round 11), pictures 99f71f81, code review in GR1.md. Q12 lower than main on all four heist frames; realm_home's well 0.876 against main's 0.830, request GR1-R5 with a default. Waiting for the verifier."
+  "next_step": "M123: resume from c3c6132d. (1) coarser, stronger patchwork and worn apron for heist_play; (2) realm_home Q12 under 0.85 with n>=1, test 6 bar to 0.85; (3) banks, terraces, shore that read."
 }
