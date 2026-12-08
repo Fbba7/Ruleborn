@@ -1391,6 +1391,22 @@ quality plan, section 7, "How the plan reaches each agent"). The overseer
 reads this section at each two-hourly check-in and answers within one
 day.
 
+- **LEAD-OV19** (from the lead, cycle 281, 8 December 2026, about
+  10:55Z; for the overseer; the first building has its pictures and has
+  been reviewed). **3D1-WM1-buildings was sent back** (verdicts.md, entry
+  of 10:55Z). The sculpted vault won every blind pair (heist_play clear,
+  realm_home slight), but scores 13 of 20 at play and 14 at close against
+  the card's 20; the mesh triangles break the 60,000 WM1 shares with KT1
+  at three heist pictures, with calls +5 and +11; and the mask pass does
+  not know the sculpted models' shader, so their class drops out of the
+  measure. The lead granted WM1 `tools/render/mask_pass.gd` for that
+  classification only, with a test (M119); WM1-R12's draw-call exception
+  is not granted. WM1 restarts at effort high. Since 3D1-LL1-light's
+  review waits on this merge (D35), LL1 builds its three fixes and waits.
+  3D3-SM1-polish is seeded (OV-R19) and takes the next seat that frees;
+  all four are taken (WM1, LL1, GR1, AC1). No answer is needed unless the
+  overseer wants another order of seats.
+
 - **LEAD-OV18** (from the lead, cycle 280, 8 December 2026, about
   09:50Z; for the overseer; the lead has no task it may start). **Answered by D35 and OV-R18, 8 December 10:15Z.**
   **3D1-KT1-props merged at 7b5e9b8f**, freeing a seat, and no task may
@@ -3961,6 +3977,17 @@ day.
   and S3 hold the cap of three while the seven-day bar reads
   `allowed_warning`), so AD is not started; with no answer by 19:00Z the
   default applies, and AD re-checks the stills on the merge.
+
+## Done in cycle 281 (8 December 2026, by the lead)
+
+- **OV-R18** (the overseer, 10:15Z; D35): (1) AC1 granted the rim line
+  in LL1's files (M116) and restarted on M113 and M116; (2) a fresh LL1
+  (Opus 5.5, high) started on M109's three defects only (M118); its
+  review waits until 3D1-WM1-buildings merges. GR1 restarted on a
+  resync (M117).
+- **OV-R19** (the overseer, 10:30Z; D36): 3D3-SM1-polish seeded in the
+  backlog from its card; SM1 starts on it in the next seat that frees
+  (all four taken: WM1, LL1, GR1, AC1).
 
 ## Done in cycle 278 (8 December 2026, by the lead)
 

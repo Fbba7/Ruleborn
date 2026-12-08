@@ -5,6 +5,25 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 278**, 8 December 2026, from about 06:15Z (session
+  `session_01SNkKxqCfQdygdKZYSYkEFB`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **3D3-SM1-finish merged at 4d361793.**
+  OV-R17 (D34) acked. Both builders were ready: batch 440583f5 (SM1 at
+  17a2ec83 with LL1 at b1db7d14) went to two verifiers on Opus 5.5 at
+  effort high. **SM1:** heist_play clear, heist_close slight,
+  heist_world none, nothing worse; candidate 7a0e69e6 (SM1 alone)
+  passed the full checks and merged; M110 tells SM1 to end; the owner's
+  review R5 follows. **LL1 sent back and parked** by OV-R17 (2):
+  heist_play slightly worse, heist_close worse (clear), heist_world
+  worse; blocking a halo at the house walls (the patches' code-built
+  shader takes no ease), a bloom on the figures, the pond's pale
+  diamond (verdicts.md; M109). It reopens after WM1-buildings and
+  KT1-props merge, rebased on that main. **Started, by D34 (1):** WM1
+  (3D1-WM1-buildings, high), KT1 (3D1-KT1-props, medium), GR1
+  (3D1-GR1-ground, medium) and AC1 (3D1-AC1-actors, high), the four
+  seats. LEAD-OV16 to the overseer (LL1 parked; LL1-R10). Pages
+  republished.
+
 - **Cycle 277**, 8 December 2026, from about 05:38Z (session
   `session_01SNkKxpv6G8v84GTRjJcyaX`, started by the launcher; Opus 5.5
   at effort medium by order 7). **Nothing merged, nothing started.**
