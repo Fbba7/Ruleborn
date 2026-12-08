@@ -9,12 +9,12 @@
   "task_state": "in_progress",
   "claimed_at": "2026-12-08T10:22:17Z",
   "lease_until": "2026-12-08T13:22:17Z",
-  "updated_at": "2026-12-08T11:50:00Z",
-  "expected_next_update_by": "2026-12-08T12:35:00Z",
+  "updated_at": "2026-12-08T11:39:43Z",
+  "expected_next_update_by": "2026-12-08T12:19:43Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "b1db7d14",
-    "next_step": "M118 (1) halo fixed (bb1cf4a0), (2) figure bloom fixed (e2e521a4), (3) pond diamond fixed (d664ad54): the water shader takes the toon light but ease_ground did not ease it, so the bank corners past the rounded shore drew lighter than the eased grass; the water now takes the ground's ease and sky. _water_eased fails before (light_gain unset on 6 pieces) and passes after. Next: audit pictures against main, waiting for 3D1-WM1-buildings to merge, then merge main and run the full checks"
+    "next_step": "M118 (1) halo, (2) figure bloom, (3) pond diamond fixed, each with a test that failed first (bb1cf4a0, e2e521a4, d664ad54). A blind pick of the audit pictures still picked main over the branch in heist_play, heist_close and heist_world: the kit's sculpted props and the vault (world_model.gdshader) took no ease, so the Heart's canopies blew to white and rocks and bushes glowed pale; this predates M118 (the pre-M118 branch shows it too). Fixing it as a fourth piece that took no ease (as M109 (3)): ease_ground scales the world models' sun tints from world_look.gd, with no edit to world_model.gdshader; test written, failed first, passes. Next: re-render, blind pick again, commit, audit pictures, wait for WM1, merge main, full checks."
   },
   "precheck": null,
   "gate_request": null,
@@ -316,5 +316,5 @@
   ],
   "answers": [],
   "notes": "3D1-LL1-light reopened by D35/M118 on M109's three defects only. Fresh session, Opus 5.5 at effort high. Superpowers skills read from docs/process/superpowers/.",
-  "next_step": "M118 (1) halo fixed (bb1cf4a0), (2) figure bloom fixed (e2e521a4), (3) pond diamond fixed (d664ad54): the water shader takes the toon light but ease_ground did not ease it, so the bank corners past the rounded shore drew lighter than the eased grass; the water now takes the ground's ease and sky. _water_eased fails before (light_gain unset on 6 pieces) and passes after. Next: audit pictures against main, waiting for 3D1-WM1-buildings to merge, then merge main and run the full checks"
+  "next_step": "M118 (1) halo, (2) figure bloom, (3) pond diamond fixed, each with a test that failed first (bb1cf4a0, e2e521a4, d664ad54). A blind pick of the audit pictures still picked main over the branch in heist_play, heist_close and heist_world: the kit's sculpted props and the vault (world_model.gdshader) took no ease, so the Heart's canopies blew to white and rocks and bushes glowed pale; this predates M118 (the pre-M118 branch shows it too). Fixing it as a fourth piece that took no ease (as M109 (3)): ease_ground scales the world models' sun tints from world_look.gd, with no edit to world_model.gdshader; test written, failed first, passes. Next: re-render, blind pick again, commit, audit pictures, wait for WM1, merge main, full checks."
 }
