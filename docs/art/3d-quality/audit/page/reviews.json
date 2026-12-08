@@ -660,5 +660,85 @@
   ],
   "decision": "Kept: the guards' sight, the order previews, the alarm's cause and a capture now read in the world. Your areas on R4 (shape, colour, motion, screen) are what this task answered; your verdict says how far.",
   "next": "The sculpted buildings with the bigger vault, then the props, ground and actors, each as its own review."
+ },
+ {
+  "id": "R6",
+  "day": "2026-12-08",
+  "askedAt": "2026-12-08T10:15:00Z",
+  "component": "Props: trees, bushes and boulders, painted in advance",
+  "task": "3D1-KT1-props",
+  "askScore": true,
+  "sceneScore": 7,
+  "pieceLabel": "The props alone",
+  "pieceScore": 10,
+  "oneLine": "The island's trees, bushes, flowers and boulders are new: sculpted and painted in advance, larger, with a lit top and a shaded side, a flowering bush in every Heart garden, and stone-grey boulders. The buildings, ground and light are as they were.",
+  "pairs": [
+   {
+    "label": "Heist, play camera (the game's real view)",
+    "before": "audit/props/before/heist_play.png",
+    "after": "audit/props/after/heist_play.png"
+   },
+   {
+    "label": "Heist, close zoom",
+    "before": "audit/props/before/heist_close.png",
+    "after": "audit/props/after/heist_close.png"
+   },
+   {
+    "label": "The realm at home",
+    "before": "audit/props/before/realm_home.png",
+    "after": "audit/props/after/realm_home.png"
+   }
+  ],
+  "bar": {
+   "max": 20,
+   "marks": [
+    {
+     "at": 4,
+     "kind": "scene",
+     "label": "Your score of the whole screen at R4"
+    },
+    {
+     "at": 7,
+     "kind": "scene",
+     "label": "The whole screen now, overseer"
+    },
+    {
+     "at": 16,
+     "kind": "target",
+     "label": "Where the slice must end: 16 of 20 (D21)"
+    }
+   ],
+   "note": "The whole heist picture at the play camera, on all ten lines."
+  },
+  "facts": [
+   [
+    "Merged",
+    "3D1-KT1-props (7b5e9b8f), 8 December 09:45Z, phase 1"
+   ],
+   [
+    "Blind test",
+    "Clear at the play camera, wide view, dusk and home; slight close up; nothing worse"
+   ],
+   [
+    "Verifier score, whole picture",
+    "8 of 20"
+   ],
+   [
+    "Cost",
+    "About 2,000 triangles and 1 draw call more at the play camera, within the budget"
+   ]
+  ],
+  "weak": [
+   "The boulder's paint reads as a turtle shell.",
+   "Some blossom-tree canopies look smeared, not painted.",
+   "A dark inked shard shows at the foot of some trees.",
+   "Close up the gain is small: the props are still simple shapes under the paint."
+  ],
+  "notDone": [
+   "The sculpted buildings and the bigger vault are next, then the ground and the characters.",
+   "The light is reopened on its defects only and judged after the buildings (D35)."
+  ],
+  "decision": "Kept: the props now read as painted objects with a lit and a shaded side, and the island looks fuller from the play camera. The boulder and the smeared canopies go to the props' polish with the buildings.",
+  "next": "The sculpted buildings with the bigger vault, then the ground and the characters."
  }
 ]

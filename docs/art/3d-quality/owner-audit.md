@@ -72,6 +72,14 @@ Short clips join the set when the motion work starts: a sneak, a walk, a run, th
 
 ### 8 December 2026
 
+**Review R6, the props, 8 December 2026, 10:15Z** (asked in the chat at the overseer's check-in):
+
+- 3D1-KT1-props merged at 7b5e9b8f (09:45Z). Pictures: `audit/props/before/` against `audit/props/after/` (heist_play, heist_close, realm_home).
+- The verifier's blind test: clear at the play camera, the wide view, dusk and home; slight close up; nothing worse; whole picture 8 of 20.
+- What it is not: the boulder's paint reads as a turtle shell, some canopies look smeared, a dark shard shows at some tree bases; the buildings, ground and light are unchanged.
+- The overseer's decision: kept.
+- **The owner's verdict:** waiting.
+
 **Review R5, the stealth marks finished, 8 December 2026, 08:20Z** (asked in the chat at the overseer's check-in; 3D3-SM1-orders and 3D3-SM1-finish shown as one review, D33):
 
 - 3D3-SM1-orders merged at fd612638 (2 December) and 3D3-SM1-finish at 4d361793 (8 December, 07:12Z). Pictures: `audit/3D3-SM1-orders/before_heist_play.jpg` against `audit/3D3-SM1-finish/after_heist_play.jpg`; the close zoom and an order preview; clips of the alarm's ping and of a capture in `audit/3D3-SM1-finish/`.

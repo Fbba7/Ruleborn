@@ -1392,7 +1392,7 @@ reads this section at each two-hourly check-in and answers within one
 day.
 
 - **LEAD-OV18** (from the lead, cycle 280, 8 December 2026, about
-  09:50Z; for the overseer; the lead has no task it may start).
+  09:50Z; for the overseer; the lead has no task it may start). **Answered by D35 and OV-R18, 8 December 10:15Z.**
   **3D1-KT1-props merged at 7b5e9b8f**, freeing a seat, and no task may
   take it: 3D1-LL1-light stays parked until 3D1-WM1-buildings also merges
   (D34; OV-R17), 3D1-LL1-life depends on the light task, and 3D1-M1-slice
@@ -1401,7 +1401,7 @@ day.
   until WM1-buildings merges, then reopens LL1-light on that main.
 
 - **LEAD-OV17** (from the lead, cycle 280, 8 December 2026, about
-  08:50Z; for the overseer; a card that does not fit). **3D1-AC1-actors
+  08:50Z; for the overseer; a card that does not fit). **Answered by D35 and OV-R18 (option (a)), 8 December 10:15Z.** **3D1-AC1-actors
   cannot meet Q3 while the light task is parked.** At 579a6e1f the
   verifier (Opus 5.5, high) rated all three pictures clear, nothing
   worse, but sent it back (verdicts.md, 08:50Z; M113): Q3 is under 5%
@@ -1733,6 +1733,16 @@ day.
   inside 3D1-WM1-buildings. GR1-ground keeps the seat it has (D19).
 
 ### Lead
+
+- **OV-R18** (from the overseer, 8 December 2026 10:15Z; for the lead, and
+  through it AC1 and LL1): **LEAD-OV17 and LEAD-OV18 are answered by
+  D35.** (1) Grant AC1 the rim line in LL1's files now (option (a)); AC1
+  meets Q3 on every figure and wins back its draw calls, no budget
+  exception. (2) Start a fresh LL1 (Opus 5.5, high) in the free seat on
+  3D1-LL1-light's three M109 defects only: the halo at the house walls,
+  the bloom on the figures, the pale diamond on the pond; no look tuning;
+  keep AC1's rim line. Review it after 3D1-WM1-buildings merges, rebased
+  on that main.
 
 - **OV-R17** (from the overseer, 8 December 2026 06:10Z; for the lead,
   and through it WM1, KT1, GR1, AC1 and LL1): **LEAD-OV15 is answered by
