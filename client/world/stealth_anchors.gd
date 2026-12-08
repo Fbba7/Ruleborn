@@ -444,14 +444,15 @@ func _draw_alarm(m: float, calm: bool) -> void:
 		edge.shadow_color = Color(FxSkin.ALARM_DEEP, a * 0.5)
 		edge.shadow_size = int(m * 0.35)
 		FxPen.style_box(self, edge, box)
-	var w := maxf(4.0, m * 0.09)
 	for mk in alarm.marks(self, m, calm):
 		var at: Vector2 = mk["at"]
 		var r: float = mk["r"]
+		var w: float = mk["w"]
 		var a: float = mk["alpha"]
-		var to := 180.0 if bool(mk["from_panel"]) else 360.0
-		FxPen.polygon(self, _band(at, r, 0.0, to, w * 1.6, true), Color(FxSkin.ALARM_DEEP, a * 0.6))
-		FxPen.polygon(self, _band(at, r, 0.0, to, w, true), Color(FxSkin.ALARM, a))
+		var from: float = mk["from"]
+		var to: float = mk["to"]
+		FxPen.polygon(self, _band(at, r, from, to, w * 1.6, true), Color(FxSkin.ALARM_DEEP, a * 0.6))
+		FxPen.polygon(self, _band(at, r, from, to, w, true), Color(FxSkin.ALARM, a))
 
 
 ## A band along a circle's arc, from `from` to `to` degrees (y down,

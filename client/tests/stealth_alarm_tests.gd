@@ -18,6 +18,7 @@ func _init(t: SceneTree, c: Callable) -> void:
 func run() -> void:
 	_real_steps()
 	await _clock_step()
+	await _ring_in_playfield()
 	await _placed_step()
 	await _calm_and_restart()
 	await _panel_found()
@@ -110,6 +111,47 @@ func _clock_step() -> void:
 	var gone := a.alarm.marks(a, m, false).is_empty() and a.alarm.pulse(a._time) == 0.0
 	check.call("an alarm step's ring widens and fades as it runs, and the panel's pulse with it, in real time "
 			+ "(L-D4-S31-05)", grows and calmer and gone, "%s -> %s, gone %s" % [r0, mid, gone])
+	view.queue_free()
+	await tree.process_frame
+
+
+## A step with no place rings from the alarm panel into the playfield and
+## never behind the panels beside it (audit D4-S23-02): with the timer and the
+## hint reaching lower than the alarm panel, every point of the drawn ring, its
+## dark edge included, stays in the room between the panels and on the screen,
+## all through the ping, and the ring still shows.
+func _ring_in_playfield() -> void:
+	var replay := _heist()
+	var view := _view(replay)
+	await tree.process_frame
+	await tree.process_frame
+	var a := view.anchors as StealthAnchors
+	var panel := Rect2(200, 40, 140, 70)
+	a.alarm.panel = func() -> Rect2: return panel
+	a.keep_off = func() -> Array: return [panel, Rect2(16, 40, 170, 120), Rect2(354, 40, 170, 96)]
+	a.tick(0.0)
+	await _to_step(view, replay)
+	var room := a._room()
+	var m := a._metre()
+	var bad: Array = []
+	var shown := 0
+	for u: float in [0.0, 0.25, 0.5, 0.75, 0.95]:
+		for calm: bool in [false, true]:
+			for mk in a.alarm.marks(a, m, calm):
+				var reach := float(mk["r"]) + float(mk.get("w", 0.0)) * 1.6
+				var from := float(mk.get("from", 0.0))
+				var to := float(mk.get("to", 360.0))
+				if to - from >= 60.0:
+					shown += 1
+				for k in 31:
+					var p := Vector2(mk["at"]) + Vector2.from_angle(deg_to_rad(lerpf(from, to, k / 30.0))) * reach
+					if p.y < room.position.y - 0.5 or p.x < -0.5 or p.x > a.size.x + 0.5:
+						bad.append([u, calm, p])
+						break
+		a.tick(StealthAlarm.PING * 0.2)
+	check.call("an alarm step's ring from the panel stays in the playfield, clear of the panels beside it "
+			+ "(audit D4-S23-02)", room.position.y > panel.end.y and bad.is_empty() and shown >= 6,
+		"room %s, outside %s, shown %d" % [room, bad, shown])
 	view.queue_free()
 	await tree.process_frame
 

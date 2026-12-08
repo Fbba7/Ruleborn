@@ -94,16 +94,20 @@ func glow(anchors: StealthAnchors, calm: bool) -> Dictionary:
 	return {"rect": rect, "grow": grow, "alpha": p}
 
 
-## Each step's ring now: {level, cause, at (its centre on screen), r, alpha,
-## from_panel}. A placed step rings at its source, stepped onto the playfield
-## when it is off the frame; a step with no place, or whose source is behind
-## the camera, rings down from the alarm panel's foot (the playfield's top
-## middle with no panel).
+## Each step's ring now: {level, cause, at (its centre on screen), r, w (its
+## stroke), from, to (the arc drawn, in degrees, clockwise from the right),
+## alpha, from_panel}. A placed step rings whole at its source, stepped onto
+## the playfield when it is off the frame; a step with no place, or whose
+## source is behind the camera, rings down from below the alarm panel (the
+## playfield's top middle with no panel) in a half ring that stays in the
+## playfield, clear of the panels beside it (audit D4-S23-02).
 func marks(anchors: StealthAnchors, m: float, calm: bool) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	var rect := panel_rect(anchors)
-	var foot := Vector2(rect.get_center().x, rect.end.y) if rect.size.x > 0.0 \
-		else Vector2(anchors.size.x * 0.5, anchors._room().position.y)
+	var room := anchors._room()
+	var foot := Vector2(rect.get_center().x, maxf(rect.end.y, room.position.y)) if rect.size.x > 0.0 \
+		else Vector2(anchors.size.x * 0.5, room.position.y)
+	var w := maxf(4.0, m * 0.09)
 	var cam := anchors._cam()
 	for k in steps:
 		var u := clampf((anchors._time - float(k["t"])) / PING, 0.0, 1.0)
@@ -111,9 +115,8 @@ func marks(anchors: StealthAnchors, m: float, calm: bool) -> Array[Dictionary]:
 		var from_panel := true
 		if k.has("at") and cam != null and not cam.is_position_behind(k["at"]):
 			var p := cam.unproject_position(k["at"])
-			var r0 := m * 0.6
-			var room := anchors._room().grow(-r0)
-			at = p.clamp(room.position, room.end) if room.size.x > 0.0 and room.size.y > 0.0 else p
+			var inner := room.grow(-m * 0.6)
+			at = p.clamp(inner.position, inner.end) if inner.size.x > 0.0 and inner.size.y > 0.0 else p
 			from_panel = false
 		var r := 0.0
 		if from_panel:
@@ -121,8 +124,16 @@ func marks(anchors: StealthAnchors, m: float, calm: bool) -> Array[Dictionary]:
 			r = half * 1.4 if calm else lerpf(half, half + m * 2.5, u)
 		else:
 			r = m * 1.0 if calm else lerpf(m * 0.4, m * 1.8, u)
-		out.append({"level": int(k["level"]), "cause": str(k["cause"]), "at": at, "r": r,
-			"alpha": 1.0 - u, "from_panel": from_panel})
+		var from := 0.0
+		var to := 360.0
+		if from_panel:
+			# The half ring hangs below its centre; where it would reach past the
+			# playfield's side, its ends are cut there (its dark edge counted).
+			var side := minf(at.x - room.position.x, room.end.x - at.x)
+			from = rad_to_deg(acos(clampf(side / (r + w * 1.6), 0.0, 1.0)))
+			to = 180.0 - from
+		out.append({"level": int(k["level"]), "cause": str(k["cause"]), "at": at, "r": r, "w": w,
+			"from": from, "to": to, "alpha": 1.0 - u, "from_panel": from_panel})
 	return out
 
 
