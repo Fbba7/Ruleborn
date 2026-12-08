@@ -231,8 +231,8 @@ func meadow() -> ArrayMesh:
 			# terraces' risers show their earth.
 			var shore := smoothstep(e - SHORE - 0.45, e - SHORE - 0.05, r)
 			c = c.lerp(hsl(rock, 0.0, -0.08, 0.16).lerp(gc, 0.35), shore * (0.4 + 0.2 * nn))
-			var steep := 1.0 - smoothstep(0.86, 0.98, nrow[j].y)
-			c = c.lerp(soil.lerp(dk, 0.3), steep * 0.6)
+			var steep := 1.0 - smoothstep(0.82, 0.97, nrow[j].y)
+			c = c.lerp(soil.lerp(dk, 0.3), steep * 0.2)
 			c = c.lerp(dk, smoothstep(e - 0.7, e, r) * 0.45)
 			# Next to the grid, the grid ground's own colour (KitGround paints
 			# the grass `grass`), so the meadow runs on under the tiles.

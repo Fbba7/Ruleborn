@@ -313,7 +313,7 @@ func paint(u: float, v: float, lvl: int, on_wet: bool) -> Array:
 	# deep at a building's wall and gone most of a tile out, lighter round
 	# a prop.
 	var contact := maxf(1.0 - smoothstep(0.0, 0.75, da), (1.0 - smoothstep(0.0, 0.3, df)) * 0.5)
-	c = c.darkened(0.22 * contact)
+	c = c.darkened(0.2 * contact)
 	return [c, Vector4(path, lush, 0.0, stone)]
 
 

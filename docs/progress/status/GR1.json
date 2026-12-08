@@ -9,12 +9,12 @@
   "task_state": "working",
   "claimed_at": "2026-12-08T13:13:00Z",
   "lease_until": "2026-12-08T16:13:00Z",
-  "updated_at": "2026-12-08T13:22:00Z",
-  "expected_next_update_by": "2026-12-08T14:07:00Z",
+  "updated_at": "2026-12-08T13:58:00Z",
+  "expected_next_update_by": "2026-12-08T14:43:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "d3fcceab155e96d8868bc569526b6c27421b0aea",
-    "next_step": "Send-back M120: before set re-rendered on main 31c08ae5 (audit/ground/before). Writing failing ground test 13 (buildings sit on a darker worn ring), then darker apron earth + contact shade, patch contrast, visible risers; rounds 10+."
+    "next_step": "M120 round 11: dark foot test (ground test 6) passes at 162278bf; contact shade 0.2 keeps kit_ground's coarse LOD (realm_home budget 37811, main 37817); the meadow's stronger riser tint reverted to main's because it moved the meadow's LOD and hid the law decals (teal pylon ring, vault zone). Rendering the full round 11, then compare, full checks, review, ready."
   },
   "precheck": {
     "sha": "d3fcceab155e96d8868bc569526b6c27421b0aea",
@@ -64,5 +64,5 @@
   ],
   "answers": [],
   "blocked_by": null,
-  "next_step": "Send-back M120: before set re-rendered on main 31c08ae5 (audit/ground/before). Writing failing ground test 13 (buildings sit on a darker worn ring), then darker apron earth + contact shade, patch contrast, visible risers; rounds 10+."
+  "next_step": "M120 round 11: dark foot test (ground test 6) passes at 162278bf; contact shade 0.2 keeps kit_ground's coarse LOD (realm_home budget 37811, main 37817); the meadow's stronger riser tint reverted to main's because it moved the meadow's LOD and hid the law decals (teal pylon ring, vault zone). Rendering the full round 11, then compare, full checks, review, ready."
 }
