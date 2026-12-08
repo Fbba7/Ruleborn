@@ -6,15 +6,15 @@
   "effort": "high",
   "agent_state": "active",
   "task_id": "3D1-WM1-buildings",
-  "task_state": "ready",
-  "claimed_at": "2026-12-08T10:45:00Z",
+  "task_state": "working",
+  "claimed_at": "2026-12-08T16:20:00Z",
   "lease_until": "2026-12-08T21:00:00Z",
-  "updated_at": "2026-12-08T15:02:00Z",
-  "expected_next_update_by": "2026-12-08T15:47:00Z",
+  "updated_at": "2026-12-08T16:20:00Z",
+  "expected_next_update_by": "2026-12-08T17:05:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "0daf68695605b1a4614c3d996dfa8d8d4fa6b2b3",
-    "next_step": "Ready at 0daf6869 on the send-back M119; waiting for the lead's review."
+    "next_step": "Send-back M121: items 3, 2, 4 (code), then the vault drum and plinth (item 1)."
   },
   "precheck": {
     "sha": "0daf68695605b1a4614c3d996dfa8d8d4fa6b2b3",
@@ -24,7 +24,7 @@
     "summary": "All checks passed."
   },
   "gate_request": null,
-  "ready_sha": "0daf68695605b1a4614c3d996dfa8d8d4fa6b2b3",
+  "ready_sha": null,
   "stop_at": "2026-12-08T21:00:00Z",
   "acks": [
     {
@@ -81,6 +81,11 @@
       "id": "M119",
       "acked_at": "2026-12-08T10:45:00Z",
       "note": "sent back on c37dbc48: (1) vault 13/20 play, 14/20 close; (2) triangles over 60,000 and draw calls +5 heist, +11 realm_home, R12 refused; (3) mask_pass misclasses the sculpted models, mask_pass.gd granted for that with a failing test first; (4) D29 1.47x, re-measure after (3); dome over the Scout. R13 and R14 granted. Using receiving-code-review and systematic-debugging"
+    },
+    {
+      "id": "M121",
+      "acked_at": "2026-12-08T16:20:00Z",
+      "note": "send-back of 0daf6869: (1) vault drum wider, lit stone plinth, dome <=~1.15x drum, lower drum luma>=70, keep 1.5x hearth; (2) Q12 no worse: Ground pieces drawn on layer 1 / own batch; (3) mask_pass _unhide skips freed nodes; (4) Q5 decoration: keep main's tree class or ask for re-baseline"
     }
   ],
   "requests": [
