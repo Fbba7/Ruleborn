@@ -9,8 +9,8 @@
   "task_state": "working",
   "claimed_at": "2026-12-01T12:08:00Z",
   "lease_until": "2026-12-08T11:50:00Z",
-  "updated_at": "2026-12-08T08:02:25Z",
-  "expected_next_update_by": "2026-12-08T08:47:25Z",
+  "updated_at": "2026-12-08T08:23:36Z",
+  "expected_next_update_by": "2026-12-08T09:08:36Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": null,
@@ -21,7 +21,8 @@
   "ready_sha": null,
   "stop_at": "2026-12-08T21:00:00Z",
   "acks": [
-    "M75"
+    "M75",
+    "M112"
   ],
   "requests": [
     {
@@ -48,11 +49,11 @@
       "id": "GR1-R4",
       "to": "lead",
       "at": "2026-12-08T08:02:25Z",
-      "ask": "The full checks on 3ca3b900 fail one test outside my files: client/tests/kit_tests.gd:165 (_ground, 21.1, 'the grid's ground ... ends in the colour the island's meadow turns to beside it'). It hard-codes colours[\"grass\"]. On this branch, by design (round 7), the meadow turns to KitGround.grid_grass(grass) beside the grid, which is the palette's grass at 0.9 saturation, and the skirt ends in that colour, so the test's intent (no seam) holds but its literal colour does not. Ask: change line 165's `colours[\"grass\"]` to `KitGround.grid_grass(colours[\"grass\"])` (same strictness, one exact colour), or let me make that change on my branch. kit_tests.gd is not mine, so I have not touched it.",
+      "ask": "The full checks on 3ca3b900 fail one test outside my files: client/tests/kit_tests.gd:165 (_ground, 21.1, 'the grid's ground ... ends in the colour the island's meadow turns to beside it'). It hard-codes colours[\"grass\"]. On this branch, by design (round 7), the meadow turns to KitGround.grid_grass(grass) beside the grid, which is the palette's grass at 0.9 saturation, and the skirt ends in that colour, so the test's intent (no seam) holds but its literal colour does not. Ask: change line 165's `colours[\"grass\"]` to `KitGround.grid_grass(colours[\"grass\"])` (same strictness, one exact colour), or let me make that change on my branch. kit_tests.gd is not mine, so I have not touched it. (Granted by the lead, M112, cycle 280: applied as asked, one line only.)",
       "default": "If there is no answer in 45 minutes: in my own files, the skirt ends in the palette's raw grass, as the test reads (a 10% saturation step where it meets the meadow). Then I re-render, re-run the full checks, and mark the task ready. If you later grant the test change, the skirt goes back to grid_grass."
     }
   ],
   "answers": [],
-  "blocked_by": "GR1-R4 (one test in kit_tests.gd, not my file), default applied at 2026-12-08T08:47:25Z",
-  "next_step": "Full checks: 2d826f4f failed the 1000-line lint (fixed in 3ca3b900, grid_grass moved to KitGround). 3ca3b900 fails kit_tests.gd:165 only (613 of 614). Waiting on GR1-R4, else its default."
+  "blocked_by": null,
+  "next_step": "M112 applied (kit_tests.gd:164, one line). Full checks re-run on that commit; then record and mark ready."
 }

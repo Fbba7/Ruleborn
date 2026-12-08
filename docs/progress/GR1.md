@@ -102,4 +102,4 @@ Nothing critical or important. Minor points, left for the verifier to weigh, not
 
 - GR1-R1 (lead): one line `GroundTests.new(check).run()` in `client/tests/world_model_tests.gd`, since `run.gd` is at its 1000-line limit. No answer in 45 minutes, so its default is applied on this branch; the lead grants or refuses it at review.
 
-- GR1-R4 (lead): kit_tests.gd:165 (21.1) expects the skirt to end in `colours["grass"]`. This branch's meadow turns to `KitGround.grid_grass(grass)` beside the grid, and the skirt ends in that colour. Ask: the expected colour becomes `KitGround.grid_grass(colours["grass"])`. Default, if there is no answer in 45 minutes: the skirt ends in the raw palette grass, as the test reads.
+- GR1-R4 (lead), granted in M112 and applied (one line, kit_tests.gd:164): kit_tests.gd:165 (21.1) expects the skirt to end in `colours["grass"]`. This branch's meadow turns to `KitGround.grid_grass(grass)` beside the grid, and the skirt ends in that colour. Ask: the expected colour becomes `KitGround.grid_grass(colours["grass"])`. Default, if there is no answer in 45 minutes: the skirt ends in the raw palette grass, as the test reads.
