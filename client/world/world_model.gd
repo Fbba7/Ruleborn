@@ -18,6 +18,8 @@ class_name WorldModel
 const SHADER := preload("res://world/world_model.gdshader")
 const GROUND := preload("res://world/world_model_ground.gdshader")
 const BATCH_SHADER := preload("res://world/world_model_batch.gdshader")
+const GROUND_BATCH_SHADER := preload("res://world/world_model_ground_batch.gdshader")
+const GROUND_BATCH := preload("res://world/world_model_ground_batch.gd")
 ## The most models one batch joins (world_model_batch.gdshader's arrays).
 const BATCH_MAX := 32
 ## The meta a batch carries (`batch`), in place of "model".
@@ -290,8 +292,8 @@ static func building(kind: String, realm_type := "heart", detail := BuildingKit.
 ## two texture arrays, its tint and motion carried along (world_model_batch.
 ## gdshader). The models stay, each with its ground piece, for what reads
 ## them (the shadow patches, the audit's tools), but the camera no longer
-## draws them (layers 0): the batch draws them all, and the shadow patches'
-## contact and thrown patches stand for their ground pieces. A root with
+## draws them (layers 0): the batch draws them all, and one more draw under
+## it, its "GroundBatch", draws their ground pieces (_grounds). A root with
 ## none keeps no batch; one whose models are as they were keeps its batch.
 ## Returns the batch, or null.
 static func batch(root: Node3D) -> MeshInstance3D:
@@ -418,9 +420,66 @@ static func batch(root: Node3D) -> MeshInstance3D:
 	out.mesh = mesh
 	out.material_override = mat
 	out.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var grounds := _grounds(models, root)
+	if grounds != null:
+		out.add_child(grounds)
 	root.add_child(out)
 	for b: MeshInstance3D in models:
 		_drawn(b, 0)
+	return out
+
+
+## The ground pieces of `models` (each one's "Ground"), joined into one more
+## draw under their batch (world_model_ground_batch.gdshader), lit by the
+## first one's sun and following it (M121: the feet stay shadowed as they
+## were with each piece drawn). Null when none has a ground piece.
+static func _grounds(models: Array[MeshInstance3D], root: Node3D) -> MeshInstance3D:
+	var verts := PackedVector3Array()
+	var normals := PackedVector3Array()
+	var uvs := PackedVector2Array()
+	var uv2s := PackedVector2Array()
+	var index := PackedInt32Array()
+	var first: ShaderMaterial = null
+	var h := GROUND_SIDE * 0.5
+	var corners: Array[Vector3] = [Vector3(-h, 0, -h), Vector3(h, 0, -h), Vector3(h, 0, h), Vector3(-h, 0, h)]
+	for b: MeshInstance3D in models:
+		var g := b.get_node_or_null("Ground") as MeshInstance3D
+		if g == null or not (g.material_override is ShaderMaterial):
+			continue
+		var gm := g.material_override as ShaderMaterial
+		if first == null:
+			first = gm
+		var at := _in(b, root) * g.transform
+		var s := maxf(at.basis.x.length(), 1e-4)
+		var size := Vector2(float(gm.get_shader_parameter("height")), float(gm.get_shader_parameter("radius")))
+		var start := verts.size()
+		for c: Vector3 in corners:
+			verts.append(at * c)
+			normals.append(Vector3.UP)
+			var turned := at.basis * c
+			uvs.append(Vector2(turned.x, turned.z) / s)
+			uv2s.append(size)
+		index.append_array([start, start + 1, start + 2, start, start + 2, start + 3])
+	if first == null:
+		return null
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = verts
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	arrays[Mesh.ARRAY_TEX_UV] = uvs
+	arrays[Mesh.ARRAY_TEX_UV2] = uv2s
+	arrays[Mesh.ARRAY_INDEX] = index
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	var mat := ShaderMaterial.new()
+	mat.shader = GROUND_BATCH_SHADER
+	mat.set_shader_parameter("sun", first.get_shader_parameter("sun"))
+	var out: MeshInstance3D = GROUND_BATCH.new()
+	out.name = "GroundBatch"
+	out.mesh = mesh
+	out.material_override = mat
+	out.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	out.source = first
 	return out
 
 

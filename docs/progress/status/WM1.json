@@ -9,12 +9,12 @@
   "task_state": "working",
   "claimed_at": "2026-12-08T16:20:00Z",
   "lease_until": "2026-12-08T21:00:00Z",
-  "updated_at": "2026-12-08T16:20:00Z",
-  "expected_next_update_by": "2026-12-08T17:05:00Z",
+  "updated_at": "2026-12-08T16:30:00Z",
+  "expected_next_update_by": "2026-12-08T17:15:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "0daf68695605b1a4614c3d996dfa8d8d4fa6b2b3",
-    "next_step": "Send-back M121: items 3, 2, 4 (code), then the vault drum and plinth (item 1)."
+    "next_step": "M121: items 3 and 2 fixed with failing tests first (mask_pass skips freed nodes; the batch's ground pieces in one more draw, GroundBatch). Next: re-measure Q12 and draw calls, item 4 (tree class), then the vault (item 1)."
   },
   "precheck": {
     "sha": "0daf68695605b1a4614c3d996dfa8d8d4fa6b2b3",
@@ -174,5 +174,5 @@
   "answers": [],
   "notes": "Lead cycle 248 (OV-R8, D25): work now on the branch; merge only after 3D1-LL1-shadows and 3D1-LL1-light are on main; final pictures and the route's four conditions checked on that main. Hero piece requests WM1-R1 to WM1-R4 were resolved at its merge (cec2fbe6). Send-back M119 (cycle 281): draw calls and triangles back to no worse than main in the heist pictures (16af2dbe), the mask misclass fixed (fe142bc3), D29 at 1.516; the code review's four findings fixed with failing tests first (9f4f7e82); gdlint order fix (0daf6869). The vault's blind 20/20 is not reached and is stated as a known gap.",
   "merged_sha": null,
-  "next_step": "Ready at 0daf6869: full checks passed, owners diff clean, combined figures in WM1.md (M115). Waiting for the lead's review."
+  "next_step": "M121: items 3 and 2 fixed with failing tests first (mask_pass skips freed nodes; the batch's ground pieces in one more draw, GroundBatch). Next: re-measure Q12 and draw calls, item 4 (tree class), then the vault (item 1)."
 }

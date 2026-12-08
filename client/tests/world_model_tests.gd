@@ -56,6 +56,8 @@ func run() -> void:
 	await _one_batch()
 	await _batch_cap()
 	await _sync_rebatch()
+	await _batch_grounds()
+	await _mask_unhide_freed()
 
 
 ## The loaded model under a view's vault (or the vault itself), or null.
@@ -885,6 +887,81 @@ func _sync_rebatch() -> void:
 	check.call("a sync asks for no new batch while the pylons, wards and vault are as they were, and asks for "
 			+ "one when the vault moves or opens (review of 3D1-WM1-buildings)", not idle and moved and opened, detail)
 	stage.queue_free()
+	await tree.process_frame
+
+
+## M121's second item: the batch keeps its models' ground pieces drawn (the
+## contact, worn and thrown patches main draws under each sculpted building,
+## Q12's shadowed feet), all of them in one more draw under the batch, lit
+## by the models' own sun; the mask pass hides it with the batch and draws
+## each ground piece again.
+func _batch_grounds() -> void:
+	var stage := StageView.new()
+	stage.size = Vector2(540, 960)
+	tree.root.add_child(stage)
+	stage.show_replay(StageRealm.replay_of(StageRealm.blank(3)))
+	var town := StageTown.new(stage)
+	var two: Array[Dictionary] = [{"kind": "hearth", "at": Vector2i(3, 3), "side": 2, "level": 2},
+		{"kind": "storehouse", "at": Vector2i(6, 3), "side": 2, "level": 1}]
+	town.build(two, RealmPalette.of(stage.realm_type), [], {})
+	await tree.process_frame
+	var batches := _batches(stage)
+	var held: Array = batches[0].get_meta(WorldModel.BATCH) if batches.size() == 1 else []
+	var ground: MeshInstance3D = null
+	if batches.size() == 1:
+		for c: Node in batches[0].get_children():
+			if c is MeshInstance3D and c.name == "GroundBatch":
+				ground = c
+	var quads := 0
+	if ground != null and ground.mesh != null:
+		quads = (ground.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX] as PackedVector3Array).size() / 4
+	var sun: Variant = null
+	var want_sun: Variant = null
+	if ground != null and held.size() > 0:
+		sun = (ground.material_override as ShaderMaterial).get_shader_parameter("sun")
+		var g0 := (held[0] as Node).get_node_or_null("Ground") as MeshInstance3D
+		want_sun = (g0.material_override as ShaderMaterial).get_shader_parameter("sun") if g0 else null
+	var ok: bool = ground != null and ground.layers == 1 and ground.is_visible_in_tree() and held.size() >= 3 \
+		and quads == held.size() and sun != null and sun == want_sun
+	var detail := "ground batch %s, layers %s, quads %d for %d held, sun %s want %s" % [ground != null,
+		ground.layers if ground else -1, quads, held.size(), sun, want_sun]
+	var mp: RefCounted = load(ProjectSettings.globalize_path("res://").path_join("../tools/render/mask_pass.gd")).new()
+	_mask_ready(mp, stage)
+	mp.call("_unbatch")
+	var each := 0
+	for b: MeshInstance3D in held:
+		var g := b.get_node_or_null("Ground") as MeshInstance3D
+		if g != null and g.layers == 1:
+			each += 1
+	ok = ok and ground != null and not ground.is_visible_in_tree() and each == held.size()
+	detail += "; mask pass: ground batch shown %s, ground pieces drawn %d" % [ground.is_visible_in_tree() if ground \
+		else false, each]
+	check.call("the batch keeps its models' ground pieces drawn, in one more draw lit by their sun, and the mask "
+			+ "pass draws each ground piece again (3D1-WM1-buildings, M121's second item)", ok, detail)
+	stage.queue_free()
+	await tree.process_frame
+
+
+## M121's third item: the mask pass shows again what it hid, though a node of
+## them was freed meanwhile (the batch, rebuilt while the world was hidden),
+## and goes on to the rest, with no error.
+func _mask_unhide_freed() -> void:
+	var mp: RefCounted = load(ProjectSettings.globalize_path("res://").path_join("../tools/render/mask_pass.gd")).new()
+	var root := Node3D.new()
+	tree.root.add_child(root)
+	var nodes: Array = []
+	for i in 3:
+		var n := MeshInstance3D.new()
+		n.visible = false
+		root.add_child(n)
+		nodes.append(n)
+	(nodes[1] as Node).free()
+	mp.call("_unhide", nodes)
+	var ok: bool = (nodes[0] as Node3D).visible and (nodes[2] as Node3D).visible
+	check.call("the mask pass shows again what it hid though one of them was freed meanwhile (3D1-WM1-buildings, "
+			+ "M121's third item)", ok, "first shown %s, last shown %s" % [(nodes[0] as Node3D).visible,
+			(nodes[2] as Node3D).visible])
+	root.queue_free()
 	await tree.process_frame
 
 

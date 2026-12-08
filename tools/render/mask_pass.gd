@@ -264,8 +264,9 @@ func _marks_alone() -> void:
 	await _save("marks3d")
 	for g: GeometryInstance3D in _marks3d:
 		g.visible = false
-	for n: GeometryInstance3D in shown:
-		n.visible = true
+	for n: Variant in shown:
+		if is_instance_valid(n):
+			(n as GeometryInstance3D).visible = true
 
 
 ## Draw the frame and save it as `name`.png.
@@ -314,9 +315,12 @@ func _hide_3d() -> Array:
 	return was
 
 
+## Show again what _hide_3d hid. A node freed meanwhile (WorldModel's batch,
+## built again while its models were hidden) is passed over (M121).
 func _unhide(nodes: Array) -> void:
-	for n: Node3D in nodes:
-		n.visible = true
+	for n: Variant in nodes:
+		if is_instance_valid(n):
+			(n as Node3D).visible = true
 
 
 func _material(m: int, c: Vector3) -> ShaderMaterial:
