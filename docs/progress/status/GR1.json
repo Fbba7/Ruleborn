@@ -4,21 +4,27 @@
   "branch": "claude/3d-ground",
   "model": "Opus 5.5",
   "effort": "high",
-  "agent_state": "active",
+  "agent_state": "waiting",
   "task_id": "3D1-GR1-ground",
-  "task_state": "working",
+  "task_state": "ready",
   "claimed_at": "2026-12-01T12:08:00Z",
-  "lease_until": "2026-12-08T14:05:04Z",
-  "updated_at": "2026-12-08T11:05:04Z",
-  "expected_next_update_by": "2026-12-08T11:50:04Z",
+  "lease_until": "2026-12-08T14:47:00Z",
+  "updated_at": "2026-12-08T11:47:00Z",
+  "expected_next_update_by": "2026-12-08T12:32:00Z",
   "long_run": null,
   "progress_marker": {
-    "last_green_sha": null,
-    "next_step": "Resync (M117): realm_home was 1309 mesh triangles over main after the merge (LOD choice: the ground's vertex paint and the clumped tufts raised the simplifier's error). Fixed in my files: now 22710 against main's 22716. Next: re-render all pictures, budget table, full checks, ready."
+    "last_green_sha": "d3fcceab155e96d8868bc569526b6c27421b0aea",
+    "next_step": "Resync (M117) done: main 2ca4e6d3 merged (main since then is docs only, f15de935 merges clean); round 9 pictures and budget in docs/art/3d-quality/audit/ground/round9 and GR1.md; full checks PASS on d3fcceab; owners.py diff clean. Waiting for review."
   },
-  "precheck": null,
+  "precheck": {
+    "sha": "d3fcceab155e96d8868bc569526b6c27421b0aea",
+    "state": "PASS",
+    "exit": 0,
+    "finished_at": "2026-12-08T11:42:04Z",
+    "summary": "All checks passed."
+  },
   "gate_request": null,
-  "ready_sha": null,
+  "ready_sha": "d3fcceab155e96d8868bc569526b6c27421b0aea",
   "stop_at": "2026-12-08T21:00:00Z",
   "acks": [
     "M75",
@@ -57,5 +63,5 @@
   ],
   "answers": [],
   "blocked_by": null,
-  "next_step": "Resync (M117) at effort high: main merged; client tests, re-render, budget, full checks, then ready again."
+  "next_step": "Ready for review at d3fcceab. For the verifier: every picture is at or under main 2ca4e6d3 in mesh and frame triangles (heist_play 58628 < 60000; realm_home 22710 vs 22716); builder shadow triangles +12 (21272 vs 21260). Code review of 4c07f2be found no bugs; two looks notes: (1) a kept pool stone at 0.4-0.6 rad from the outflow can sit under the ribbon edge (bank stone, not a dam; test 12 checks 0.35 rad); (2) ground test 12, like the foam check above it, relies on the heart kit's fixed fall_angles(). If 3D1-WM1-buildings merges first, I merge main again and re-measure."
 }
