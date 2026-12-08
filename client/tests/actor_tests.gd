@@ -21,6 +21,7 @@ func _init(t: SceneTree, c: Callable) -> void:
 func run() -> void:
 	await _crew_kit()
 	await _scene_look()
+	await _scene_scope()
 	_spread_helper()
 	await _spread_in_scene()
 	_sneak_clip()
@@ -140,8 +141,8 @@ func _scene_look() -> void:
 	var lifted := crew_far >= far_default and float(m.get_shader_parameter("far_floor")) >= floor_default \
 		and float(guard.material().get_shader_parameter("far_value")) > crew_far
 	var ember_exp := float(dark.material().get_shader_parameter("exposure"))
-	check.call("actors: in the scene a light kind keeps the far lifts and a guard is lifted more than the crew, "
-		+ "while a dark kind is exposed lower (the mask's Q3 at 40 px)",
+	check.call("actors: in the scene a light kind keeps the far lifts and the guards' kind (the glass golem) is "
+		+ "lifted more than the crew, while a dark kind is exposed lower (the mask's Q3 at 40 px)",
 		lifted and ember_exp < float(m.get_shader_parameter("exposure")),
 		"crew far %.2f (default %.2f), guard far %s, exposure %.2f against %s" % [crew_far, far_default,
 			guard.material().get_shader_parameter("far_value"), ember_exp, m.get_shader_parameter("exposure")])
@@ -150,13 +151,112 @@ func _scene_look() -> void:
 	# kind is drawn darker still, and a guard's sash is a deep red under a gold
 	# trim, not a red of the grass's value nor of the vault's red carpet (round 5).
 	var held := float(m.get_shader_parameter("far_floor")) >= floor_default + 0.15 and ember_exp <= 0.5
-	var sash := _luma(CreatureGear.SASH)
+	var sash := _luma(CreatureGear.HEIST_SASH)
 	check.call("actors: no part of a figure sits on the ground's mid gray at 40 px: a light kind's shade held up, "
 		+ "a dark kind darker, a guard's sash a deep red under its gold trim (the mask's Q3)",
 		held and sash < 0.22 and _luma(CreatureGear.SASH_TRIM) > 0.6,
 		"far_floor %s, ember exposure %.2f, sash luma %.2f" % [m.get_shader_parameter("far_floor"), ember_exp, sash])
 	host.queue_free()
 	await tree.process_frame
+
+
+# The heist's look stays the heist's (round 15's review). Off the rig (the
+# scout's and the hero's stages, the portraits) a figure keeps main's pure ink
+# and a guard main's red sash, crimson ink and far lift; under the rig they take
+# D29's tinted rim and the guard its deep sash. A kind with a glass floor gets
+# it whichever comes first, the scarf or the rig, and a figure taken off the
+# rig goes back to its portrait look, its scarf kept.
+func _scene_scope() -> void:
+	var host := Node3D.new()
+	tree.root.add_child(host)
+	var loose := CreatureModel.make(&"featherkin")
+	host.add_child(loose)
+	var loose_guard := CreatureModel.make(&"glassgolem")
+	loose_guard.set_guard(true)
+	host.add_child(loose_guard)
+	var crew := _actor(host, &"featherkin", Vector3(1.5, 0, 1.5))
+	var guard := _actor(host, &"glassgolem", Vector3(3.5, 0, 1.5), true)
+	await tree.process_frame
+	var portrait := is_equal_approx(_ink_of(loose).a, 1.0) and _ink_of(loose_guard).is_equal_approx(Color("#4A0A14")) \
+		and _has_colour(loose_guard, CreatureGear.SASH) and _gear_far(loose_guard) == null
+	var scene := _ink_of(crew).a < 1.0 and _ink_of(guard).a < 1.0 and _has_colour(guard, CreatureGear.HEIST_SASH) \
+		and not _has_colour(guard, CreatureGear.SASH) and is_equal_approx(float(_gear_far(guard)), 0.0)
+	check.call("actors: off the rig a figure keeps main's pure ink and a guard main's red sash and far lift; under "
+		+ "the rig the tinted rim (D29) and the deep sash", portrait and scene,
+		"loose ink %s, loose guard ink %s, red sash %s, far %s; crew ink %s, guard ink %s, deep sash %s, far %s" % [
+			_ink_of(loose), _ink_of(loose_guard), _has_colour(loose_guard, CreatureGear.SASH), _gear_far(loose_guard),
+			_ink_of(crew), _ink_of(guard), _has_colour(guard, CreatureGear.HEIST_SASH), _gear_far(guard)])
+	# The scarf first, then the rig: the glass floor still comes on, the scarf kept.
+	var ember := CreatureModel.make(&"emberling")
+	ember.set_night(false, SCOUT.lightened(0.35))
+	var root := Node3D.new()
+	host.add_child(root)
+	var rig := Node3D.new()
+	rig.name = "Rig"
+	root.add_child(rig)
+	rig.add_child(ember)
+	await tree.process_frame
+	var floor_a := float(CreatureModel.SCENE_GLASS[&"emberling"])
+	var floored := _glass_alpha(ember) >= floor_a - 0.01 and _scarfed(ember)
+	rig.remove_child(ember)
+	host.add_child(ember)
+	await tree.process_frame
+	var back := not ember.in_scene and _glass_alpha(ember) < floor_a - 0.01 and _scarfed(ember) \
+		and is_equal_approx(_ink_of(ember).a, 1.0)
+	check.call("actors: a glass kind takes its floor whether the scarf or the rig comes first, and off the rig it "
+		+ "goes back to its portrait look with its scarf", floored and back,
+		"floored %s (alpha %.2f), back %s (alpha %.2f, in scene %s)" % [floored, _glass_alpha(ember), back,
+			_glass_alpha(ember), ember.in_scene])
+	host.queue_free()
+	await tree.process_frame
+
+
+func _ink_of(c: CreatureModel) -> Color:
+	var outline: ShaderMaterial = c.get("_outline")
+	return outline.get_shader_parameter("ink") if outline != null else Color(0, 0, 0, 0)
+
+
+func _gear_mesh(c: CreatureModel) -> MeshInstance3D:
+	return c.find_child("guard_gear", true, false) as MeshInstance3D
+
+
+func _gear_far(c: CreatureModel) -> Variant:
+	var gear := _gear_mesh(c)
+	return (gear.material_override as ShaderMaterial).get_shader_parameter("far_value") if gear != null else -1.0
+
+
+func _has_colour(c: CreatureModel, want: Color) -> bool:
+	var gear := _gear_mesh(c)
+	if gear == null:
+		return false
+	# The gear's vertex colours are stored linear (CreatureGear._vertex).
+	var w := want.srgb_to_linear()
+	var cols: PackedColorArray = gear.mesh.surface_get_arrays(0)[Mesh.ARRAY_COLOR]
+	for col in cols:
+		if absf(col.r - w.r) < 0.01 and absf(col.g - w.g) < 0.01 and absf(col.b - w.b) < 0.01:
+			return true
+	return false
+
+
+# The lowest vertex alpha of the body's glass surfaces (the glass shader's opacity).
+func _glass_alpha(c: CreatureModel) -> float:
+	var lowest := 2.0
+	var mesh := c.body.mesh
+	for i in mesh.get_surface_count():
+		var mat := mesh.surface_get_material(i)
+		if mat != null and mat.resource_name == "creature_glass":
+			var arrays := mesh.surface_get_arrays(i)
+			if arrays[Mesh.ARRAY_COLOR] != null:
+				for col: Color in arrays[Mesh.ARRAY_COLOR]:
+					lowest = minf(lowest, col.a)
+	return lowest
+
+
+# Whether the scarf is welded into the body's first surface.
+func _scarfed(c: CreatureModel) -> bool:
+	var kit := c.get_node_or_null("crew_kit")
+	var merged: Dictionary = kit.get_meta("merged", {}) if kit != null else {}
+	return not merged.is_empty() and c.body.mesh.surface_get_array_len(0) == int(merged.from) + int(merged.count)
 
 
 func _luma(c: Color) -> float:
@@ -241,10 +341,15 @@ func _sneak_clip() -> void:
 	# model without one walks, it does not stand still.
 	var bare := CreatureModel.make(&"featherkin")
 	var lib := bare.player().get_animation_library(&"")
+	var kept: Animation = null
 	if lib != null and lib.has_animation(&"sneak"):
+		# The library is the kind's, shared by its models: put the clip back after.
+		kept = lib.get_animation(&"sneak")
 		lib.remove_animation(&"sneak")
 	bare.play(&"sneak")
 	var walks := bare.clip == &"walk"
+	if kept != null:
+		lib.add_animation(&"sneak", kept)
 	bare.free()
 	check.call("actors: a crouching actor plays the sneak, and a model without one walks rather than stands",
 		FxMotion.model_clip(false, true, "Crouch", false, false) == "sneak" and walks,

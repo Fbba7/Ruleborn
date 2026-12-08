@@ -7,7 +7,10 @@ extends RefCounted
 ## so this is ours). Gear is coloured by vertex, drawn with the character's own
 ## toon material, and sized by the kind's height and chest from the manifest.
 
-const SASH := Color("#4C0A18")
+## The guard's sash off the rig (the scout's and hero's stages, the portraits).
+const SASH := Color("#D63A40")
+## The guard's sash in the heist: deep, so it reads apart from the carpet (Q3).
+const HEIST_SASH := Color("#4C0A18")
 const SASH_TRIM := Color("#F2C25C")
 const BRASS := Color("#C8963E")
 const LANTERN_GLOW := Color("#FFD68A")
@@ -135,10 +138,11 @@ static func guard_kit(c: CreatureModel) -> Node3D:
 	var lift := Vector3(0, -rad * 0.3, 0)
 	var n := 16
 	var tilt := Basis(Vector3.BACK, 0.62)
+	var sash := HEIST_SASH if c.in_scene else SASH
 	for i in n:
 		var a0 := TAU * float(i) / float(n)
 		var a1 := TAU * float(i + 1) / float(n)
-		for band: Array in [[-0.5, 0.5, SASH, 0.0], [0.5, 0.64, SASH_TRIM, 0.4], [-0.64, -0.5, SASH_TRIM, 0.4],
+		for band: Array in [[-0.5, 0.5, sash, 0.0], [0.5, 0.64, SASH_TRIM, 0.4], [-0.64, -0.5, SASH_TRIM, 0.4],
 				[0.64, 0.72, INK, 0.0], [-0.72, -0.64, INK, 0.0]]:
 			# Never narrower than a set share of the height: on the small kinds
 			# a chest-wide band is a pixel at the heist's 40 px.
@@ -151,7 +155,7 @@ static func guard_kit(c: CreatureModel) -> Node3D:
 			var n1 := (tilt * Vector3(cos(a1), 0, sin(a1))).normalized()
 			_quad(st, [p00, p10, p11, p01], [n0, n1, n1, n0], band[2] as Color, float(band[3]), 0.0)
 	# A knot on the front.
-	_ball(st, lift + tilt * Vector3(rad * 0.25, -rad * 0.05, rad * 1.04), rad * 0.16, SASH.darkened(0.15), 0.0, 0.0,
+	_ball(st, lift + tilt * Vector3(rad * 0.25, -rad * 0.05, rad * 1.04), rad * 0.16, sash.darkened(0.15), 0.0, 0.0,
 		3, 4)
 	# The lantern on a crook staff at the right hand, hung above the head (a
 	# watchman's lamp): at the heist's 40 px a guard is told by its light and
@@ -160,8 +164,9 @@ static func guard_kit(c: CreatureModel) -> Node3D:
 	var gear := _instance(st, "guard_gear")
 	# No small-size lift on the gear: the far value step would raise the dark
 	# sash and staff to the carpet's mid-tone (Q3), and the lantern and gold
-	# trim are light enough without it.
-	(gear.material_override as ShaderMaterial).set_shader_parameter("far_value", 0.0)
+	# trim are light enough without it. Off the rig the gear keeps main's look.
+	if c.in_scene:
+		(gear.material_override as ShaderMaterial).set_shader_parameter("far_value", 0.0)
 	chest.add_child(gear)
 	var lr := 0.085 * c.height() / s
 	# A soft halo, so the lantern reads at the heist's scale (a guard is found by its light).

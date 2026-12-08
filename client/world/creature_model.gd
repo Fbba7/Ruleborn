@@ -31,9 +31,11 @@ const FORMS := [&"base", &"hush", &"spark", &"echo"]
 const MANIFEST := "res://art/creatures/manifest.json"
 ## The guard form's rim (CreatureGear.SASH, lifted).
 const GUARD_RIM := Color("#FF6F5E")
-## A guard's ink (§21.3's #1A0C14 toward the sash's red, as dark).
+## A guard's ink in the heist (§21.3's #1A0C14 toward the sash's red, as dark).
 const GUARD_INK := Color("#2A0510")
-## How much the ink takes the body's paint (D29's darker, tinted rim).
+## A guard's ink off the rig (the scout's and hero's stages, the portraits).
+const PORTRAIT_GUARD_INK := Color("#4A0A14")
+## How much the ink takes the body's paint (D29's darker, tinted rim, in the heist).
 const RIM_TINT := 0.5
 ## Each kind's own form pattern (§21.6: forms change "pattern, glow and one
 ## accessory"; creature_look.gdshaderinc): [shape, cells over the body's
@@ -153,6 +155,8 @@ var _gear: Dictionary = {}
 # The body mesh as exported, while gear is merged into it (put back when the
 # gear is dropped).
 var _bare_mesh: ArrayMesh = null
+# What is welded into the body (merge_into_body's arguments), to weld it again.
+var _weld: Array = []
 # The body as exported, while the scene's glass floor (SCENE_GLASS) is on.
 var _clear_mesh: ArrayMesh = null
 var _fur := 0
@@ -339,21 +343,35 @@ func _set_scene(on: bool) -> void:
 	if not night:
 		_material.set_shader_parameter("rim_strength", _day_rim())
 	_scene_glass(on)
+	# The heist's ink and guard kit (D29's tinted rim, the deep sash); off the
+	# rig, main's. A guard made before it stood on the rig is dressed again.
+	if guard:
+		set_guard(true)
+	else:
+		_ink()
 
 
 # The scene's glass floor (SCENE_GLASS): the glass surfaces' vertex alpha (the
 # glass shader's opacity) raised to the kind's floor, in a copy of the mesh.
 func _scene_glass(on: bool) -> void:
 	var floor_a := float(SCENE_GLASS.get(String(kind), 0.0))
-	if _glass == null or floor_a <= 0.0 or (_bare_mesh != null and not on):
+	if _glass == null or floor_a <= 0.0 or on == (_clear_mesh != null):
 		return
+	# A welded scarf is taken off and welded again on the new body, so the
+	# floor comes on and off whichever came first.
+	var weld := _weld
+	if not weld.is_empty():
+		_unmerge_body()
+	_glass_floor(on, floor_a)
+	if not weld.is_empty():
+		merge_into_body(weld[0], weld[1], weld[2])
+
+
+func _glass_floor(on: bool, floor_a: float) -> void:
 	if not on:
-		if _clear_mesh != null:
-			_mesh.mesh = _clear_mesh
-			_clear_mesh = null
-			_surfaces()
-		return
-	if _clear_mesh != null or _bare_mesh != null:
+		_mesh.mesh = _clear_mesh
+		_clear_mesh = null
+		_surfaces()
 		return
 	var src := _mesh.mesh as ArrayMesh
 	var out := ArrayMesh.new()
@@ -466,6 +484,7 @@ func merge_into_body(part: Array, socket_name: StringName, offset := Vector3.ZER
 		return {}
 	if _bare_mesh == null:
 		_bare_mesh = _mesh.mesh as ArrayMesh
+	_weld = [part, socket_name, offset]
 	var src := _bare_mesh
 	# Bone frame to mesh frame: skinning draws a vertex at bone × bind × v.
 	var to_mesh := skin.get_bind_pose(joint).affine_inverse() * Transform3D(Basis(), mark.position + offset)
@@ -545,6 +564,7 @@ func merge_into_body(part: Array, socket_name: StringName, offset := Vector3.ZER
 
 ## The body as exported again, the merged gear gone.
 func _unmerge_body() -> void:
+	_weld = []
 	if _bare_mesh != null:
 		_mesh.mesh = _bare_mesh
 		_bare_mesh = null
@@ -772,8 +792,11 @@ func _ink() -> void:
 		return
 	# D29's rim: the ink's alpha tints it by the body's own paint (darker, and
 	# of the figure's hue), so the line no longer fades through the ground's gray.
-	var ink: Color = HUSH_INK if form == &"hush" else (GUARD_INK if guard else CreatureGear.INK)
-	ink.a = 1.0 - RIM_TINT
+	var guard_ink := GUARD_INK if in_scene else PORTRAIT_GUARD_INK
+	var ink: Color = HUSH_INK if form == &"hush" else (guard_ink if guard else CreatureGear.INK)
+	# The tinted rim is the heist's (figures against its ground, D29); off the
+	# rig the ink stays pure, as on main.
+	ink.a = 1.0 - RIM_TINT if in_scene else 1.0
 	_outline.set_shader_parameter("ink", ink)
 	_outline.set_shader_parameter("width_px", OUTLINE_PX * (0.7 if form == &"hush" else 1.0))
 
@@ -837,11 +860,17 @@ func _rim() -> Color:
 func _drop_gear(key: StringName) -> void:
 	if _gear.has(key):
 		var holder := _gear[key] as Node
+		# Out of the tree at once, so gear made again in the same frame keeps
+		# its names (guard_gear, crew_kit).
 		for part: Node in holder.get_meta("parts", []):
 			if is_instance_valid(part):
+				if part.get_parent() != null:
+					part.get_parent().remove_child(part)
 				part.queue_free()
 		if holder.has_meta("merged"):
 			_unmerge_body()
+		if holder.get_parent() != null:
+			holder.get_parent().remove_child(holder)
 		holder.queue_free()
 		_gear.erase(key)
 
@@ -871,6 +900,9 @@ func _enter_tree() -> void:
 			_staged.append(self)
 		if not in_scene:
 			_set_scene(true)
+	elif in_scene:
+		# Taken off its rig: the portrait's look again.
+		_set_scene(false)
 
 
 func _exit_tree() -> void:
