@@ -1,0 +1,221 @@
+class_name ActorTests
+extends RefCounted
+## The characters in the heist's scene (3D1-AC1-actors, phase1-tasks.md task 7):
+## a crew member wears a scarf in its role's colour, so it is told from a guard
+## by its accent; under an actor's rig a model takes the scene's paint (its
+## kind's own colour, not washed pale by the far lifts); and figures that share
+## a tile are drawn a little apart, sideways on the screen, so neither hides the
+## other's head (the mask's Q4), while the rules' positions stay as they are.
+
+const SCOUT := Color("#F2B43C")
+
+var tree: SceneTree
+var check: Callable
+
+
+func _init(t: SceneTree, c: Callable) -> void:
+	tree = t
+	check = c
+
+
+func run() -> void:
+	await _crew_kit()
+	await _scene_look()
+	_spread_helper()
+	await _spread_in_scene()
+	_sneak_clip()
+
+
+# A model under a world-view actor's "Rig", the way world_view.gd's `_actor` holds it.
+func _actor(host: Node3D, kind: StringName, at: Vector3, guard := false) -> CreatureModel:
+	var root := Node3D.new()
+	root.position = at
+	host.add_child(root)
+	var rig := Node3D.new()
+	rig.name = "Rig"
+	root.add_child(rig)
+	var c := CreatureModel.make(kind)
+	if guard:
+		c.set_guard(true)
+	c.name = "Figure"
+	rig.add_child(c)
+	return c
+
+
+func _crew_kit() -> void:
+	var host := Node3D.new()
+	tree.root.add_child(host)
+	var side := SCOUT.lightened(0.35)
+	var crew := _actor(host, &"featherkin", Vector3(1.5, 0, 1.5))
+	crew.set_night(false, side)
+	await tree.process_frame
+	var kit := crew.get_node_or_null("crew_kit")
+	var parts: Array = kit.get_meta("parts", []) if kit != null else []
+	var coloured := kit != null and (kit.get_meta("colour", Color.BLACK) as Color).is_equal_approx(SCOUT)
+	check.call("actors: a crew member wears a scarf in its role's colour, on its own bones (the accent, line 6)",
+		coloured and not parts.is_empty() and (parts[0] as Node).get_parent() == crew.socket(&"chest"),
+		"kit %s, parts %d" % [kit != null, parts.size()])
+	# Round 4: from the heist's high camera the chest band hides under the head,
+	# so the scarf spreads into a collar over the shoulders, wider than the
+	# chest, that the camera sees from above whichever way the figure faces.
+	var scarf := (parts[0] as MeshInstance3D) if not parts.is_empty() else null
+	var rad := float(crew.info.get("chest_radius", 0.0)) * 1.12
+	var wide := scarf != null and rad > 0.0 and scarf.get_aabb().size.x >= rad * 2.8 \
+		and scarf.get_aabb().size.z >= rad * 2.8
+	check.call("actors: the scarf spreads into a collar wider than the chest, seen from the heist's high camera",
+		wide, "aabb %s, chest %.2f" % [scarf.get_aabb() if scarf != null else AABB(), rad])
+	crew.set_night(true, side)
+	await tree.process_frame
+	var once := crew.find_children("crew_kit", "", false, false).size() == 1
+	var guard := _actor(host, &"glassgolem", Vector3(4.5, 0, 1.5), true)
+	guard.set_night(false, side)
+	await tree.process_frame
+	var guard_bare := guard.get_node_or_null("crew_kit") == null
+	crew.set_guard(true)
+	await tree.process_frame
+	var dropped := crew.get_node_or_null("crew_kit") == null
+	check.call("actors: the scarf is made once, a guard never wears it, and turning guard takes it off",
+		once and guard_bare and dropped, "once %s, guard bare %s, dropped %s" % [once, guard_bare, dropped])
+	host.queue_free()
+	await tree.process_frame
+
+
+func _scene_look() -> void:
+	var host := Node3D.new()
+	tree.root.add_child(host)
+	var loose := CreatureModel.make(&"featherkin")
+	host.add_child(loose)
+	var crew := _actor(host, &"featherkin", Vector3(1.5, 0, 1.5))
+	var dark := _actor(host, &"emberling", Vector3(3.5, 0, 1.5))
+	await tree.process_frame
+	var m := crew.material()
+	var tint: Vector3 = m.get_shader_parameter("paint_tint")
+	var kept := is_equal_approx(float(loose.material().get_shader_parameter("tone")), 0.15) \
+		and (loose.material().get_shader_parameter("paint_tint") as Vector3).is_equal_approx(Vector3(0.94, 1.03, 1.12))
+	check.call("actors: under an actor's rig a kind keeps its paint's colour (no lift toward white, a warm gold "
+		+ "featherkin), and elsewhere its portrait look is kept", crew.in_scene and not loose.in_scene and kept
+		and float(m.get_shader_parameter("tone")) < 0.05 and tint.x > tint.z,
+		"tone %s, tint %s, kept %s" % [m.get_shader_parameter("tone"), tint, kept])
+	var floor_default := _default(&"far_floor")
+	var ember_floor := float(dark.material().get_shader_parameter("far_floor"))
+	check.call("actors: small on screen a dark kind stays dark (a lower far floor), so its three tones hold",
+		ember_floor < floor_default - 0.15, "far_floor %.2f against %.2f" % [ember_floor, floor_default])
+	# Round 2: a light kind keeps the far lifts (at least the shader's own), so it
+	# stands off the ground at 40 px (the mask's Q3); a guard is lifted more than
+	# the crew, and a dark kind is drawn darker than a light one.
+	var guard := _actor(host, &"glassgolem", Vector3(5.5, 0, 1.5), true)
+	await tree.process_frame
+	var far_default := _default(&"far_value")
+	var crew_far := float(m.get_shader_parameter("far_value"))
+	var lifted := crew_far >= far_default and float(m.get_shader_parameter("far_floor")) >= floor_default \
+		and float(guard.material().get_shader_parameter("far_value")) > crew_far
+	var ember_exp := float(dark.material().get_shader_parameter("exposure"))
+	check.call("actors: in the scene a light kind keeps the far lifts and a guard is lifted more than the crew, "
+		+ "while a dark kind is exposed lower (the mask's Q3 at 40 px)",
+		lifted and ember_exp < float(m.get_shader_parameter("exposure")),
+		"crew far %.2f (default %.2f), guard far %s, exposure %.2f against %s" % [crew_far, far_default,
+			guard.material().get_shader_parameter("far_value"), ember_exp, m.get_shader_parameter("exposure")])
+	# Round 3: at 40 px no part of a figure sits on the ground's mid gray (the
+	# mask's Q3 under 5%): a light kind's shaded side is held well up, a dark
+	# kind is drawn darker still, and a guard's sash is a deep red under a gold
+	# trim, not a red of the grass's value nor of the vault's red carpet (round 5).
+	var held := float(m.get_shader_parameter("far_floor")) >= floor_default + 0.15 and ember_exp <= 0.5
+	var sash := _luma(CreatureGear.SASH)
+	check.call("actors: no part of a figure sits on the ground's mid gray at 40 px: a light kind's shade held up, "
+		+ "a dark kind darker, a guard's sash a deep red under its gold trim (the mask's Q3)",
+		held and sash < 0.22 and _luma(CreatureGear.SASH_TRIM) > 0.6,
+		"far_floor %s, ember exposure %.2f, sash luma %.2f" % [m.get_shader_parameter("far_floor"), ember_exp, sash])
+	host.queue_free()
+	await tree.process_frame
+
+
+func _luma(c: Color) -> float:
+	return 0.299 * c.r + 0.587 * c.g + 0.114 * c.b
+
+
+# A uniform's default as the shared include writes it (the rendering server
+# gives none for an include's uniform headless; a missing one fails loudly).
+func _default(uniform: StringName) -> float:
+	var src := FileAccess.get_file_as_string("res://world/creature_look.gdshaderinc")
+	var re := RegEx.create_from_string("uniform float %s\\b[^=;]*=\\s*([0-9.]+)" % uniform)
+	var hit := re.search(src)
+	check.call("actors: the shader's default for %s is read" % uniform, hit != null)
+	return float(hit.get_string(1)) if hit != null else NAN
+
+
+func _spread_helper() -> void:
+	var a := Vector3(3.5, 0, 10.5)
+	var out: Array = ActorBuilder.spread([a, a, Vector3(9.5, 0, 2.5)], Vector3.RIGHT)
+	var gap := ((a + out[1]) - (a + out[0])) as Vector3
+	var ok := out.size() == 3 and gap.x >= ActorBuilder.SPREAD_PUSH * 1.5 and absf(gap.z) < 0.001 \
+		and absf(gap.y) < 0.001 and (out[2] as Vector3).is_zero_approx()
+	check.call("actors: two figures on one tile are drawn apart along the screen's sideways axis; a figure "
+		+ "alone is not moved", ok, "offsets %s" % [out])
+	var diag := Vector3(1, 0, -1).normalized()
+	var o2: Array = ActorBuilder.spread([a, a + diag * 0.2], diag)
+	var capped := (o2[0] as Vector3).length() <= ActorBuilder.SPREAD_PUSH + 0.001 \
+		and (o2[1] - o2[0] as Vector3).dot(diag) > 0.0
+	var same: Array = ActorBuilder.spread([a, a + diag * 0.2], diag)
+	check.call("actors: the spread keeps their order on screen, is capped and is the same every run",
+		capped and same == o2, "offsets %s" % [o2])
+
+
+func _spread_in_scene() -> void:
+	var host := Node3D.new()
+	tree.root.add_child(host)
+	var at := Vector3(3.5, 0, 10.5)
+	var crew := _actor(host, &"emberling", at)
+	var guard := _actor(host, &"glassgolem", at, true)
+	var alone := _actor(host, &"tidewalker", Vector3(9.5, 0, 2.5))
+	await tree.process_frame
+	await tree.process_frame
+	var apart := crew.global_position.distance_to(guard.global_position)
+	var roots_kept := (crew.get_parent().get_parent() as Node3D).position.is_equal_approx(at) \
+		and (guard.get_parent().get_parent() as Node3D).position.is_equal_approx(at)
+	check.call("actors: in the scene, a crew member and a guard on one tile stand apart on screen while the rules' "
+		+ "places are kept; a figure alone stays on its place", apart >= ActorBuilder.SPREAD_PUSH * 1.5
+		and roots_kept and alone.position.is_zero_approx(), "apart %.2f, alone %s" % [apart, alone.position])
+	host.queue_free()
+	await tree.process_frame
+
+
+# The slice's cast sneaks (L6): a clip of its own, slower than the walk, low on
+# its legs and leaning in, so a sneaking figure is told from a walking or a
+# running one at a glance.
+func _sneak_clip() -> void:
+	var bad: PackedStringArray = []
+	for kind: StringName in Cast.KIND.values():
+		var c := CreatureModel.make(kind)
+		var p := c.player()
+		if not c.clip_names().has("sneak"):
+			bad.append("%s: no sneak" % kind)
+			c.free()
+			continue
+		var sneak := p.get_animation(&"sneak")
+		var walk := p.get_animation(&"walk")
+		var bones := String(c.skeleton().get_parent().name) + "/Skeleton3D:"
+		var squat := sneak.find_track(NodePath(bones + "rig"), Animation.TYPE_SCALE_3D)
+		var low := squat >= 0 and (sneak.track_get_key_value(squat, 0) as Vector3).y < 0.9
+		var lean_s := sneak.find_track(NodePath(bones + "lean"), Animation.TYPE_ROTATION_3D)
+		var lean_w := walk.find_track(NodePath(bones + "lean"), Animation.TYPE_ROTATION_3D)
+		var leans := lean_s >= 0 and lean_w >= 0 and (sneak.track_get_key_value(lean_s, 0) as Quaternion).get_euler().x \
+			> (walk.track_get_key_value(lean_w, 0) as Quaternion).get_euler().x + 0.15
+		var paced := sneak.length > walk.length and walk.length > p.get_animation(&"run").length \
+			and sneak.loop_mode == Animation.LOOP_LINEAR and sneak != walk
+		if not (low and leans and paced):
+			bad.append("%s: low %s, leans %s, paced %s" % [kind, low, leans, paced])
+		c.free()
+	check.call("actors: each of the slice's cast has a sneak clip, slower than its walk, low on its legs and "
+		+ "leaning in, told from the walk and the run (L6)", bad.is_empty(), ", ".join(bad))
+	# The heist plays "sneak" for a crouching actor (FxMotion.model_clip); a
+	# model without one walks, it does not stand still.
+	var bare := CreatureModel.make(&"featherkin")
+	var lib := bare.player().get_animation_library(&"")
+	if lib != null and lib.has_animation(&"sneak"):
+		lib.remove_animation(&"sneak")
+	bare.play(&"sneak")
+	var walks := bare.clip == &"walk"
+	bare.free()
+	check.call("actors: a crouching actor plays the sneak, and a model without one walks rather than stands",
+		FxMotion.model_clip(false, true, "Crouch", false, false) == "sneak" and walks,
+		"crouch %s, bare plays %s" % [FxMotion.model_clip(false, true, "Crouch", false, false), walks])

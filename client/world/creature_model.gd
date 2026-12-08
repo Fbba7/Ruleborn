@@ -32,7 +32,7 @@ const MANIFEST := "res://art/creatures/manifest.json"
 ## The guard form's rim (CreatureGear.SASH, lifted).
 const GUARD_RIM := Color("#FF6F5E")
 ## A guard's ink (§21.3's #1A0C14 toward the sash's red, as dark).
-const GUARD_INK := Color("#4A0A14")
+const GUARD_INK := Color("#2A0510")
 ## Each kind's own form pattern (§21.6: forms change "pattern, glow and one
 ## accessory"; creature_look.gdshaderinc): [shape, cells over the body's
 ## height]. Shapes: 0 spots, 1 bands, 2 chevrons, 3 rings, 4 scales, 5 swirl,
@@ -78,12 +78,38 @@ const NIGHT_RIM_COLOUR := Color("#FFD89A")
 const FAR_RIM := Color(1.0, 0.96, 0.86)
 ## The heights the ruleborn band (0.5–1.4 m) is drawn at in a heist.
 const READABLE := Vector2(0.95, 1.4)
+## In the heist's scene (under an actor's "Rig"), the body's paint as the kind
+## paints it: no lift toward white, a low floor small on screen, so a gold
+## kind reads gold and a dark kind dark against the ground (scoring lines 1
+## and 6). Then per kind, over that. LOOK stays the portrait's look.
+const SCENE := {"tone": 0.04, "far_value": 0.26, "far_floor": 0.72, "exposure": 1.0, "flatten": 0.35}
+const SCENE_KIND := {
+	"featherkin": {"paint_tint": Vector3(1.04, 0.98, 0.84)},
+	"emberling": {"far_value": 0.0, "far_floor": 0.0, "exposure": 0.45, "flatten": 0.0,
+		"paint_tint": Vector3(0.55, 0.5, 0.5), "glow_from": 0.5},
+	"tidewalker": {"exposure": 1.45, "far_value": 0.32, "flatten": 0.6},
+	"glassgolem": {"far_value": 0.3, "exposure": 1.5, "flatten": 0.9},
+}
+## The crew's day rim in the scene: their role colour, a little stronger.
+const SCENE_RIM := 0.55
+## The sneak (L6), made from the walk: this much slower, the rig squashed from
+## the ground (low on its legs), the lean bone tipped this far forward, and
+## its bob kept to this share, so it is told from the walk and the run.
+const SNEAK_PACE := 1.45
+const SNEAK_SQUAT := Vector3(1.06, 0.84, 1.06)
+const SNEAK_LEAN := 0.25
+const SNEAK_BOB := 0.5
+## Keys a second when the walk is sampled into the sneak.
+const SNEAK_RATE := 30.0
 
 static var _manifest: Dictionary = {}
 static var _shader: Shader = load("res://world/creature.gdshader")
 static var _glass_shader: Shader = load("res://world/creature_glass.gdshader")
 static var _outline_shader: Shader = load("res://world/creature_outline.gdshader")
 static var _fur_shader: Shader = load("res://world/creature_fur.gdshader")
+# The figures in the scene, for drawing apart those that share a tile.
+static var _staged: Array[CreatureModel] = []
+static var _spread_frame := -1
 
 ## The kind (a key of the manifest), its manifest entry, and its state.
 var kind: StringName = &""
@@ -93,6 +119,8 @@ var guard := false
 var night := false
 var clip: StringName = &""
 var expression: StringName = &""
+## Whether the body wears the scene's look (`SCENE`): under an actor's rig.
+var in_scene := false
 
 var _model: Node3D
 var _skeleton: Skeleton3D
@@ -160,10 +188,13 @@ func face(direction: Vector3) -> void:
 
 
 ## Play one of the design's clips: idle, idle2, walk, run, carry, climb, leap,
-## slide, wade, hit, ko, celebrate, nap, work, ability (and any the kind adds).
-## `speed` scales it (a walk matched to the ground speed). An unknown clip
-## falls back to idle.
+## slide, wade, hit, ko, celebrate, nap, work, ability, sneak (made from the
+## walk) and any the kind adds.
+## `speed` scales it (a walk matched to the ground speed). A missing sneak
+## falls back to the walk, any other unknown clip to idle.
 func play(clip_name: StringName, speed := 1.0) -> void:
+	if clip_name == &"sneak" and not _player.has_animation(clip_name):
+		clip_name = &"walk"
 	var name_ok := clip_name if _player.has_animation(clip_name) else &"idle"
 	clip = name_ok
 	expression = &""
@@ -237,6 +268,7 @@ func set_guard(on: bool) -> void:
 	guard = on
 	_drop_gear(&"guard")
 	if on:
+		_drop_gear(&"crew")
 		_gear[&"guard"] = CreatureGear.guard_kit(self)
 	# A guard's rim is the sash's warm red, so at the heist's size a guard
 	# is told from the crew by its edge as well as its kit.
@@ -256,9 +288,37 @@ func set_guard(on: bool) -> void:
 func set_night(on: bool, side := Color(0, 0, 0, 0)) -> void:
 	night = on
 	_side = side
-	_material.set_shader_parameter("rim_strength", NIGHT_RIM if on else DAY_RIM)
+	_material.set_shader_parameter("rim_strength", NIGHT_RIM if on else _day_rim())
 	_body_param("lift", minf(1.0, _lift * (1.7 if on else 1.0)) * (0.25 if form == &"hush" else 1.0))
 	_material.set_shader_parameter("rim_colour", _rim())
+	# The crew's scarf in its role's colour (the side given is the role's,
+	# lightened for the rim; the scarf takes the role's own).
+	if guard or side.a <= 0.0:
+		_drop_gear(&"crew")
+	else:
+		var role := _unlighten(side)
+		var kit: Node = _gear.get(&"crew", null)
+		if kit == null or not (kit.get_meta("colour") as Color).is_equal_approx(role):
+			_drop_gear(&"crew")
+			_gear[&"crew"] = CreatureGear.crew_kit(self, role)
+
+
+## The scene's look on or off (on by itself under an actor's "Rig"): the
+## kind's paint unwashed, for the heist's play camera; off, the portrait's.
+func set_scene(on: bool) -> void:
+	in_scene = on
+	var look: Dictionary = LOOK.get(String(kind), {})
+	var scene := SCENE.duplicate()
+	scene.merge(SCENE_KIND.get(String(kind), {}), true)
+	for u: String in scene:
+		if on:
+			_body_param(StringName(u), scene[u])
+		elif look.has(u):
+			_body_param(StringName(u), look[u])
+		else:
+			_body_param(StringName(u), RenderingServer.shader_get_parameter_default(_shader.get_rid(), StringName(u)))
+	if not night:
+		_material.set_shader_parameter("rim_strength", _day_rim())
 
 
 ## A socket by name (a node that follows its bone): the design's glow points
@@ -346,6 +406,7 @@ func _build(kind_name: StringName, entry: Dictionary, fur_shells: int) -> void:
 	_mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 	_materials()
 	_set_loops()
+	_make_sneak()
 	_make_sockets()
 	_player.animation_finished.connect(_on_finished)
 	_fur = clampi(fur_shells, 0, int((entry.get("fur", {}) as Dictionary).get("shells", 0)))
@@ -451,6 +512,64 @@ func _set_loops() -> void:
 		anim.loop_mode = Animation.LOOP_NONE if ONCE.has(a) else Animation.LOOP_LINEAR
 
 
+# The sneak from the walk (SNEAK_*). The import compresses a clip's tracks,
+# which cannot be edited, so the walk is sampled into a new clip. A kind's
+# clips are one library that its models share, so it is made once.
+func _make_sneak() -> void:
+	if _player.has_animation(&"sneak") or not _player.has_animation(&"walk"):
+		return
+	var walk := _player.get_animation(&"walk")
+	var sneak := Animation.new()
+	sneak.length = walk.length * SNEAK_PACE
+	var steps := maxi(8, ceili(walk.length * SNEAK_RATE))
+	var rig := NodePath(String(_skeleton.get_parent().name) + "/Skeleton3D:rig")
+	var lean := NodePath(String(_skeleton.get_parent().name) + "/Skeleton3D:lean")
+	var tip := Quaternion(Vector3.RIGHT, SNEAK_LEAN)
+	var leaned := false
+	var squatted := false
+	for t: int in range(walk.get_track_count()):
+		var type := walk.track_get_type(t)
+		var path := walk.track_get_path(t)
+		if type not in [Animation.TYPE_POSITION_3D, Animation.TYPE_ROTATION_3D, Animation.TYPE_SCALE_3D]:
+			continue
+		var n := sneak.add_track(type)
+		sneak.track_set_path(n, path)
+		var values: Array = []
+		for i: int in range(steps + 1):
+			var at := walk.length * i / steps
+			match type:
+				Animation.TYPE_POSITION_3D:
+					values.append(walk.position_track_interpolate(t, at))
+				Animation.TYPE_ROTATION_3D:
+					values.append(walk.rotation_track_interpolate(t, at))
+				_:
+					values.append(walk.scale_track_interpolate(t, at))
+		if type == Animation.TYPE_POSITION_3D and path == rig:
+			var mean := 0.0
+			for v: Vector3 in values:
+				mean += v.y / values.size()
+			values = values.map(func(v: Vector3) -> Vector3: return Vector3(v.x, mean + (v.y - mean) * SNEAK_BOB, v.z))
+		elif type == Animation.TYPE_ROTATION_3D and path == lean:
+			values = values.map(func(q: Quaternion) -> Quaternion: return tip * q)
+			leaned = true
+		elif type == Animation.TYPE_SCALE_3D and path == rig:
+			values = values.map(func(v: Vector3) -> Vector3: return v * SNEAK_SQUAT)
+			squatted = true
+		for i: int in range(steps + 1):
+			sneak.track_insert_key(n, sneak.length * i / steps, values[i])
+	if not leaned:
+		var n := sneak.add_track(Animation.TYPE_ROTATION_3D)
+		sneak.track_set_path(n, lean)
+		sneak.rotation_track_insert_key(n, 0.0, tip)
+	if not squatted:
+		var n := sneak.add_track(Animation.TYPE_SCALE_3D)
+		sneak.track_set_path(n, rig)
+		sneak.scale_track_insert_key(n, 0.0, SNEAK_SQUAT)
+		sneak.scale_track_insert_key(n, sneak.length, SNEAK_SQUAT)
+	sneak.loop_mode = Animation.LOOP_LINEAR
+	_player.get_animation_library(&"").add_animation(&"sneak", sneak)
+
+
 func _make_sockets() -> void:
 	for s: Dictionary in info.get("sockets", []):
 		var bone := str(s.get("bone", ""))
@@ -480,6 +599,56 @@ func _ink() -> void:
 		return
 	_outline.set_shader_parameter("ink", HUSH_INK if form == &"hush" else (GUARD_INK if guard else CreatureGear.INK))
 	_outline.set_shader_parameter("width_px", OUTLINE_PX * (0.7 if form == &"hush" else 1.0))
+
+
+# The day rim's strength: the crew's role colour a little stronger in the scene.
+func _day_rim() -> float:
+	return SCENE_RIM if in_scene and not guard else DAY_RIM
+
+
+# The role's colour from the rim's (world_view lightens it by 0.35 for the rim).
+static func _unlighten(side: Color) -> Color:
+	var k := 0.35
+	return Color(clampf((side.r - k) / (1.0 - k), 0.0, 1.0), clampf((side.g - k) / (1.0 - k), 0.0, 1.0),
+		clampf((side.b - k) / (1.0 - k), 0.0, 1.0))
+
+
+# Once a frame, the first figure on stage draws apart those that share a tile:
+# each by its own offset along the screen's sideways axis, its rig (the rules'
+# place) untouched.
+static func _spread() -> void:
+	var frame := Engine.get_process_frames()
+	if frame == _spread_frame:
+		return
+	_spread_frame = frame
+	var live: Array[CreatureModel] = []
+	var at: Array = []
+	var gone: Array = []
+	for c: Variant in _staged:
+		if not is_instance_valid(c):
+			gone.append(c)
+			continue
+		var m := c as CreatureModel
+		if m.is_inside_tree() and m.get_parent() is Node3D:
+			live.append(m)
+			at.append((m.get_parent() as Node3D).global_position)
+	for c: Variant in gone:
+		_staged.erase(c)
+	if live.is_empty():
+		return
+	var right := Vector3.RIGHT
+	var cam := live[0].get_viewport().get_camera_3d()
+	if cam != null:
+		right = cam.global_basis.x
+	var out := ActorBuilder.spread(at, right)
+	for i in live.size():
+		var rig_basis := (live[i].get_parent() as Node3D).global_basis
+		# A rig squashed flat for a frame (a fall, a fade) keeps its last offset.
+		if absf(rig_basis.determinant()) < 0.0001:
+			continue
+		var off := rig_basis.inverse() * (out[i] as Vector3)
+		if off.is_finite():
+			live[i].position = off
 
 
 # The rim's colour: the kind's, the guard's red, warmed toward lamplight by night.
@@ -516,7 +685,22 @@ func _ghost(strength: float) -> void:
 	_player.speed_scale = 1.0
 
 
+func _enter_tree() -> void:
+	var rig := get_parent()
+	if rig != null and rig.name == &"Rig" and rig is Node3D:
+		if not _staged.has(self):
+			_staged.append(self)
+		if not in_scene:
+			set_scene(true)
+
+
+func _exit_tree() -> void:
+	_staged.erase(self)
+
+
 func _process(delta: float) -> void:
+	if _staged.has(self):
+		_spread()
 	if _echoes.is_empty():
 		return
 	# Remember where the body has been; each ghost stands where it stood a

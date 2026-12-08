@@ -66,6 +66,8 @@ func run() -> void:
 	check.call("characters: every kind has the standard sockets (head, hands, feet), so a Stray's bundle or a guard's "
 		+ "lantern fits any kind (21.6)", no_sockets.is_empty(), "missing: %s" % [no_sockets])
 	await _model()
+	# The characters in the heist's scene (3D1-AC1-actors), chained here as run.gd is at gdlint's cap.
+	await ActorTests.new(tree, check).run()
 
 
 func _model() -> void:
@@ -109,8 +111,14 @@ func _model() -> void:
 	c.set_guard(true)
 	await tree.process_frame
 	var chest := c.socket(&"chest")
-	var lamp := chest.get_node_or_null("lantern") as MeshInstance3D if chest != null else null
-	var sash := chest != null and chest.get_node_or_null("sash") != null
+	var gear := chest.get_node_or_null("guard_gear") as MeshInstance3D if chest != null else null
+	# The sash and the lantern are one mesh (one draw call, AC1-R5): each part is found in it by its colour.
+	var cols: Array = Array(gear.mesh.surface_get_arrays(0)[Mesh.ARRAY_COLOR]) if gear != null else []
+	var has := func(want: Color) -> bool:
+		var w := want.srgb_to_linear()
+		return cols.any(func(k: Color) -> bool: return absf(k.r - w.r) + absf(k.g - w.g) + absf(k.b - w.b) < 0.02)
+	var lamp := gear if has.call(CreatureGear.LANTERN_GLOW) else null
+	var sash: bool = has.call(CreatureGear.SASH)
 	# The lantern hangs from a crook over the head, so a guard is told by its light at the heist's 40 px.
 	var top := (lamp.global_transform * lamp.get_aabb()).end.y if lamp != null else 0.0
 	var over_head := top > c.socket(&"head_top").global_position.y
@@ -125,7 +133,7 @@ func _model() -> void:
 	c.set_guard(false)
 	await tree.process_frame
 	check.call("characters: as a guard a ruleborn wears a sash and carries a lantern on a crook over its head, on its "
-		+ "own bones, and takes them off (21.6)", sash and over_head and chest.get_node_or_null("lantern") == null,
+		+ "own bones, and takes them off (21.6)", sash and over_head and chest.get_node_or_null("guard_gear") == null,
 		"sash %s, lantern top %.2f over head %s" % [sash, top, over_head])
 	c.set_night(false, Color.GREEN)
 	var side_rim := (c.material().get_shader_parameter("rim_colour") as Color).is_equal_approx(Color.GREEN)
