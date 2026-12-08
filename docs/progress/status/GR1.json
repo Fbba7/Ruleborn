@@ -9,10 +9,10 @@
   "task_state": "working",
   "claimed_at": "2026-12-08T20:10:00Z",
   "lease_until": "2026-12-08T23:10:00Z",
-  "updated_at": "2026-12-08T20:10:00Z",
-  "expected_next_update_by": "2026-12-08T20:55:00Z",
+  "updated_at": "2026-12-08T20:33:26Z",
+  "expected_next_update_by": "2026-12-08T21:18:26Z",
   "long_run": null,
-  "progress_marker": "resync (lead cycle 294): merging main fb8e52d6 after 3D1-WM1-buildings, resolving world_model_tests.gd and world_view.gd",
+  "progress_marker": "resync merged and pushed (6805862b). Budget: realm_home is +924 mesh triangles over main because KitGround's L1 LOD error rises above StageLod's switch (the aprons' contact shade in vertex colour). Moving the apron shade into the ground shader (a uniform list of apron boxes), so the mesh's LOD matches main's again.",
   "precheck": {
     "sha": "6cb5c4a8270253b554ef63f8311d3ff0e35332a0",
     "state": "PASS",
@@ -80,5 +80,5 @@
   ],
   "answers": [],
   "blocked_by": null,
-  "next_step": "merge main, resolve, rebuild, re-render after set, full checks"
+  "next_step": "apron shade in shader, ground test 7 reads the drawn shade at the same 0.85 bar, re-render, compare, full checks, ready"
 }
