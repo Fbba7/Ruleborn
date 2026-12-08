@@ -9,12 +9,12 @@
   "task_state": "working",
   "claimed_at": "2026-12-08T10:21:54Z",
   "lease_until": "2026-12-08T13:21:54Z",
-  "updated_at": "2026-12-08T11:18:07Z",
-  "expected_next_update_by": "2026-12-08T12:03:07Z",
+  "updated_at": "2026-12-08T11:27:18Z",
+  "expected_next_update_by": "2026-12-08T12:12:18Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "579a6e1f52000d87ac0dd5d70c845efe2c04dafb",
-    "next_step": "Round 11 at 7f35cc1 (budget unchanged: play 89, world 88, close 81, dusk 88 draw calls). Q3 play c0 .065 c1 .081 c2 .030 g0 .095 g1 .063; world c1 .148 g0 .092 g1 .102; close c1 .113 c2 .082 g1 .088; dusk c1 .113 g0 .083 g1 .110. About half of each figure's lost pixels are anti-aliased blends at the 1.5-px ink (a world rule, world_tests.gd) and at dark-bright joins, crossing the ground's luma. Next: guard and Carrier close tuning, then pictures and handoff."
+    "next_step": "Round 14 at 140491c (budget unchanged: play 89, world 88, close 81, dusk 88 draw calls; main 91, 90, 82, 90). Q3 (main 30a56ff in brackets) play c0 .064 (.138) c1 .081 (.153) c2 .030 (.148) g0 .077 (.245) g1 .069 (.190); world c0 .049 c1 .145 (.177) c2 .069 g0 .073 (.243) g1 .098 (.137); close c0 .033 c1 .112 (.179) c2 .066 g1 .083 (.155); dusk c0 .041 c1 .114 (.141) c2 .069 (.183) g0 .078 (.290) g1 .111 (.142). Tuning stopped (AC1-R-q3). Next: round6 pictures, full checks, review, handoff, ready."
   },
   "precheck": null,
   "gate_request": null,
@@ -190,6 +190,18 @@
       "due": "2026-12-08T17:01:33Z",
       "default": "granted at merge (D35)",
       "escalate_to": "lead"
+    },
+    {
+      "id": "AC1-R-q3",
+      "from": "AC1",
+      "to": "lead",
+      "ask": "M116 (2), Q3 under 5% on every figure in every picture, is not met after rounds 9 to 14 (numbers in progress_marker). Every figure is at or far under main's in every picture; c0 is under 5% in world, close and dusk, c2 at .030 on play. What is left, measured per pixel (scratch q3diag/q3line): about half of each figure's lost pixels are anti-aliased blends along the 1.5-px ink and at dark-bright joins, whose luma crosses the ground's (90-120) whatever the paint; the ink's 1.5 px is a world rule (client/tests/world_tests.gd lines 142-143, not AC1's). c1, the emberling, loses most along its flame crown's and glass's edges against its dark coal body (world .090 of .145 at dark lines). The guards lose at the glass spikes (LL1's creature_glass shader draws them see-through), the line blends, and the sash where it crosses the red carpet. In heist_close g1's lantern sits behind c2's snout and moves c2's Q3 by luma coincidence (.061 to .082). Tried and reverted: a crimson sash #900C1E (matches the carpet's luma, g1 play .086), a wider ink (world_tests). Options: (a) the lead or verifier judges on these numbers; (b) the owner of tools/render/measure.py leaves the ink's anti-aliased fringe out of Q3's mask (not AC1's file); (c) LL1 makes the glass spikes opaque at the heist's size.",
+      "files": [],
+      "blocking": false,
+      "created_at": "2026-12-08T11:27:18Z",
+      "due": "2026-12-08T17:27:18Z",
+      "default": "(a): AC1 stops Q3 tuning at round 14 and hands off with the per-figure tables against main in AC1.md and the round README; the verifier judges at review on the numbers given",
+      "escalate_to": "lead"
     }
   ],
   "answers": [
@@ -226,5 +238,5 @@
       "answer": "granted (cycle 259, M98). Applied: heist_fx_tests.gd's crouch case expects \"sneak\" (line 290) and \"sneak\" joins the clips a figure may be played (line 294, the same check's condition, one line past 286-293 as the file stands); the check stays exact. A model without a sneak walks (CreatureModel.play), tested in actor_tests.gd"
     }
   ],
-  "next_step": "Draw calls won back at f74d174: the crew scarf is welded into the body's skinned mesh on the chest bone (no draw of its own). heist_play 89 draws / 86164 tris (main 91 / 86572), heist_world 88 / 85854 (90 / 86262), heist_close 81 / 77980 (82 / 78076), heist_dusk 88 / 85902 (90 / 86310). Next: Q3 under 5% on every figure (now play c0 .065 c1 .063 c2 .029 g0 .108 g1 .125), the rim line (AC1-R-rim), round6 pictures."
+  "next_step": "Round 14 at 140491c (budget unchanged: play 89, world 88, close 81, dusk 88 draw calls; main 91, 90, 82, 90). Q3 (main 30a56ff in brackets) play c0 .064 (.138) c1 .081 (.153) c2 .030 (.148) g0 .077 (.245) g1 .069 (.190); world c0 .049 c1 .145 (.177) c2 .069 g0 .073 (.243) g1 .098 (.137); close c0 .033 c1 .112 (.179) c2 .066 g1 .083 (.155); dusk c0 .041 c1 .114 (.141) c2 .069 (.183) g0 .078 (.290) g1 .111 (.142). Tuning stopped (AC1-R-q3). Next: round6 pictures, full checks, review, handoff, ready."
 }
