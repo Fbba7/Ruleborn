@@ -343,7 +343,7 @@ func _set_scene(on: bool) -> void:
 	if not night:
 		_material.set_shader_parameter("rim_strength", _day_rim())
 	_scene_glass(on)
-	# The heist's ink and guard kit (D29's tinted rim, the deep sash); off the
+	# The heist's ink and guard kit (D29's tinted rim, the heist sash); off the
 	# rig, main's. A guard made before it stood on the rig is dressed again.
 	if guard:
 		set_guard(true)

@@ -171,7 +171,7 @@ static func guard_kit(c: CreatureModel) -> Node3D:
 	# by the staff in its silhouette, in black as in colour.
 	_crook_lantern(c, st)
 	var gear := _instance(st, "guard_gear")
-	# No small-size lift on the gear: the far value step would raise the dark
+	# No small-size lift on the gear: the far value step would raise the heist
 	# sash and staff to the carpet's mid-tone (Q3), and the lantern and gold
 	# trim are light enough without it. Off the rig the gear keeps main's look.
 	if c.in_scene:

@@ -397,6 +397,117 @@ scoring sheet in [`../../reference/README.md`](../../reference/README.md),
   per-figure tables; the verifier judges Q3 on them (every figure at or
   under main's in every picture).
 
+## Rounds 17 to 20 (resync on M122, main f376b4d5)
+
+- **Why:** the verifier sent round 16 back (M122). In the blind pair the
+  guards' dark sash was lost on the carpet, so heist_play went to main.
+  Q3 was under 5% in only 5 of 19 readings. c2's head at play read under
+  0.80 (Q4). The scarves had to cost no triangles over main and no draw
+  call.
+- **What changed:**
+  - **round 17** (8c114991): a scarf costs no net triangles. The chest
+    triangles a welded scarf hides are culled in `merge_into_body`. The
+    scarf is a flat band, the guard's sash a saturated magenta (#C8187A),
+    and the crew spread wider at play (`SPREAD_PUSH` 0.3 to 0.42, c2's
+    head clear of its neighbours).
+  - **round 18** (5dd09792): the guard's lantern halo is a disc under the
+    lantern, the shade is held at 0.82, and the emberling's glass is near
+    solid.
+  - **round 19** (7db9de72): the halo disc ends where its glow stops
+    lifting the ground off the gray band (`HALO_CUT` 0.82, `HALO_SPAN`
+    5.0, `HALO_SEGMENTS` 20). The emberling's glass is solid. The light
+    kinds are a step brighter (exposure 1.12; the glass golem 2.2).
+  - **round 20** (e1e47a07): the guard's sash is a darker magenta
+    (#A6008E, luma about 0.26). The heist draws the sash at about half its
+    value. Round 19's magenta came out at luma 43 to 50 on a carpet of 57
+    to 107, so the dusk and close pictures lost it. Round 20's comes out
+    at 42 to 45 on a carpet of 74 to 108 at close, clear of it, and stays
+    saturated and off the carpet's hue (M122 (1): the hue moved, not the
+    saturation). `actor_tests.gd` checks the sash's saturation, its value,
+    its hue off the carpet and its luma (0.22 to 0.27). The test failed on
+    round 19's colour.
+- **Pictures:** `round17/` to `round20/` (the four heist pictures,
+  `audit.json` and `lost.jpg` each). The main picture for the blind
+  comparison is now `round20/heist_play.jpg` against
+  `before/heist_play.jpg`. Main since round 20's render is docs only, so
+  round 20 stands as the render on main.
+- **Q3, main 30a56ff against rounds 19 and 20** (the card's goal is under
+  5%; bold is under it):
+
+  | figure | play main | r19 | r20 | world main | r19 | r20 | close main | r19 | r20 | dusk main | r19 | r20 |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | c0 | 0.138 | 0.058 | 0.057 | 0.124 | **0.046** | **0.044** | 0.141 | **0.029** | **0.028** | 0.050 | **0.038** | **0.037** |
+  | c1 | 0.152 | **0.041** | **0.041** | 0.177 | 0.097 | 0.101 | 0.179 | 0.086 | 0.083 | 0.141 | 0.095 | 0.091 |
+  | c2 | 0.148 | **0.023** | **0.021** | 0.140 | 0.075 | 0.066 | 0.128 | 0.077 | 0.059 | 0.183 | 0.067 | 0.069 |
+  | g0 | 0.245 | 0.098 | 0.097 | 0.243 | 0.100 | 0.096 | | | | 0.290 | 0.100 | 0.102 |
+  | g1 | 0.190 | 0.083 | 0.068 | 0.137 | 0.091 | 0.083 | 0.155 | 0.068 | 0.063 | 0.141 | 0.104 | 0.079 |
+
+  - Rounds 17 and 18 for the record (play / world / close / dusk): g0
+    0.111 / 0.110 / - / 0.148 and 0.097 / 0.105 / - / 0.103; g1 0.073 /
+    0.089 / 0.086 / 0.118 and 0.073 / 0.091 / 0.073 / 0.097; c1 0.055 /
+    0.144 / 0.110 / 0.111 and 0.054 / 0.144 / 0.114 / 0.112.
+  - Every figure is under main's in every picture, by a third to
+    two-thirds. Five of nineteen readings are under 5% (c0 in world, close
+    and dusk, c1 and c2 at play). c0 at play is at 5.7%.
+  - **What is left is mostly the ink lines.** About half of a guard's lost
+    pixels (3 to 4% of the figure) are the anti-aliased pixels on the
+    inner ink lines and part borders. Between the bright body and the dark
+    ink, one pixel's blend crosses the ground's gray. These are inside the
+    figure, not on its edge, and they are there on every figure with ink
+    lines. Making the body darker or lighter moves them; it does not
+    remove them. The rest are the guard's spikes against the ground and
+    its shaded side at dusk.
+- **Q4 (heads seen), round 20:**
+
+  | shot | c0 | c1 | c2 | g0 | g1 |
+  |---|---|---|---|---|---|
+  | play | 1.000 | 0.937 | **0.909** | 1.000 | 1.000 |
+  | world | 1.000 | 1.000 | 0.974 | 1.000 | 1.000 |
+  | close | 1.000 | 1.000 | 0.994 | | 1.000 |
+  | dusk | 1.000 | 1.000 | 0.974 | 1.000 | 1.000 |
+
+  c2's head at play is at 0.909 (M122 (4): at least 0.80).
+- **Budget (round 20; rounds 18 and 19 are the same):**
+
+  | shot | heist triangles (mesh + outline), main | round 20 | calls, main | round 20 | shadow triangles, main | round 20 | frame, main | round 20 |
+  |---|---|---|---|---|---|---|---|---|
+  | heist_play | 86572 (59158 + 27414) | 85332 (58244 + 27088) | 91 | 89 | 66488 | 65836 | 163174 | 161282 |
+  | heist_world | 86262 (58848 + 27414) | 85022 (57934 + 27088) | 90 | 88 | 66488 | 65836 | 155720 | 153828 |
+  | heist_close | 78076 (54046 + 24030) | 77130 (53426 + 23704) | 82 | 81 | 61782 | 61130 | 142724 | 141126 |
+  | heist_dusk | 86310 (58896 + 27414) | 85070 (57982 + 27088) | 90 | 88 | 66488 | 65836 | 155768 | 153876 |
+
+  Under main's in every column of every shot, the outline and shadow
+  passes too (round 16 was over main's in both). No budget exception
+  (M122 (3)).
+- **Heights (Q2):** the guards measure 34.4 and 35.0 px at world (round
+  17: 38.9 and 39.6), g1 74.7 px at close (84.5). The guards' bodies are
+  the same size. Round 17's halo spread wider and was counted in the
+  guard's bounds. The plan sets no size target for Q2 (section 4.2, D3),
+  but mask.md's "Tolerances" row reads "each end within 8% of the plan's
+  range" (guards 38): g0's 34.4 is just under 38 × 0.92 = 34.96, g1's
+  35.0 just over. `audit.py compare` applies its 8% run against run, not
+  against the plan's range, so no check flags it. Round 16's 34.4 was
+  the same body; the verifier decides whether the row applies.
+- **g1's shadow at play:** the measure counts 48 px of it from round 17
+  on, against round 16's 922 (Q12; c0, c1, c2 and g0 are steady). The
+  count fell with round 17's wider spread at play, which moved g1 among
+  c1 and c2 and onto the red alarm tiles. In the picture the shadow is
+  still there, a dark patch to g1's right on those tiles. The measure
+  counts only the pixels its id pass tags as g1's shadow, and only 48 of
+  them are tagged there. The cause is not pinned down further.
+  Non-blocking (M122).
+- **Line 1: 1.** The rim reads as a dark line of each figure's own tone.
+  Q3 is a third to two-thirds of main's, under 5% in 5 of 19 readings,
+  the guards at 6 to 10%.
+- **Line 3: 1.** As round 16, with the crew spread clear at play.
+- **Line 6: 2.** The guards' sash reads as a saturated magenta in every
+  picture, apart from the carpet by hue and by value.
+- **Total: 4 of 6** (13 of 20 on the sheet's scale).
+- **Still missing:** Q3 under 5% on c1 (world, close, dusk), c2 (world,
+  close, dusk), c0 at play and both guards. What is left is mostly the
+  anti-aliased pixels of the inner ink lines. The handoff
+  (`docs/progress/AC1.md`) asks whether Q3 should count them.
+
 ## The outline on and off (D16)
 
 `outline-d16.jpg` shows the round-3 figures with the thin outline (left) and

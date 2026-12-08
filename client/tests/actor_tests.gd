@@ -166,8 +166,9 @@ func _scene_look() -> void:
 			guard.material().get_shader_parameter("far_value"), ember_exp, m.get_shader_parameter("exposure")])
 	# Round 3: at 40 px no part of a figure sits on the ground's mid gray (the
 	# mask's Q3 under 5%): a light kind's shaded side is held well up, a dark
-	# kind is drawn darker still, and a guard's sash is a deep red under a gold
-	# trim, not a red of the grass's value nor of the vault's red carpet (round 5).
+	# kind is drawn darker still, and a guard's sash sits under a gold trim, off
+	# the grass's value and off the vault's red carpet (round 5; since round 20 a
+	# saturated magenta, its hue well off the carpet's, checked below).
 	# Round 18: the shade is held higher still (0.8), so a light kind's shaded
 	# side clears the carpet's and the grass's value. Round 19: the Emberling's
 	# glass is solid, so its flames' rim does not let the ground through, and a
@@ -198,7 +199,7 @@ func _scene_look() -> void:
 # The heist's look stays the heist's (round 15's review). Off the rig (the
 # scout's and the hero's stages, the portraits) a figure keeps main's pure ink
 # and a guard main's red sash, crimson ink and far lift; under the rig they take
-# D29's tinted rim and the guard its deep sash. A kind with a glass floor gets
+# D29's tinted rim and the guard its heist sash. A kind with a glass floor gets
 # it whichever comes first, the scarf or the rig, and a figure taken off the
 # rig goes back to its portrait look, its scarf kept.
 func _scene_scope() -> void:
@@ -218,8 +219,8 @@ func _scene_scope() -> void:
 	var scene: bool = _ink_of(crew).a < 1.0 and _ink_of(guard).a < 1.0 and _has_colour(guard, CreatureGear.HEIST_SASH) \
 		and not _has_colour(guard, CreatureGear.SASH) and is_equal_approx(float(_gear_far(guard)), 0.0)
 	check.call("actors: off the rig a figure keeps main's pure ink and a guard main's red sash and far lift; under "
-		+ "the rig the tinted rim (D29) and the deep sash", portrait and scene,
-		"loose ink %s, loose guard ink %s, red sash %s, far %s; crew ink %s, guard ink %s, deep sash %s, far %s" % [
+		+ "the rig the tinted rim (D29) and the heist sash", portrait and scene,
+		"loose ink %s, loose guard ink %s, red sash %s, far %s; crew ink %s, guard ink %s, heist sash %s, far %s" % [
 			_ink_of(loose), _ink_of(loose_guard), _has_colour(loose_guard, CreatureGear.SASH), _gear_far(loose_guard),
 			_ink_of(crew), _ink_of(guard), _has_colour(guard, CreatureGear.HEIST_SASH), _gear_far(guard)])
 	# The scarf first, then the rig: the glass floor still comes on, the scarf kept.
@@ -251,14 +252,12 @@ func _scene_scope() -> void:
 		and (_ink_of(guard) as Color).is_equal_approx(Color("#4A0A14")) and _has_colour(guard, CreatureGear.SASH) \
 		and not _has_colour(guard, CreatureGear.HEIST_SASH) and _gear_far(guard) == null
 	check.call("actors: a guard taken off the rig goes back to main's red sash, crimson ink and far lift", guard_back,
-		"in scene %s, ink %s, red sash %s, deep sash %s, far %s" % [guard.in_scene, _ink_of(guard),
+		"in scene %s, ink %s, red sash %s, heist sash %s, far %s" % [guard.in_scene, _ink_of(guard),
 			_has_colour(guard, CreatureGear.SASH), _has_colour(guard, CreatureGear.HEIST_SASH), _gear_far(guard)])
 	host.queue_free()
 	await tree.process_frame
 
 
-# The outline's ink as set on the figure, or null when it was never set (the
-# shader's default would then hide a figure whose ink was never chosen).
 # Round 18 (M122's Q3): a guard's lantern halo is a disc no wider than its
 # light. A square quad's clear corners and faint rim showed the ground and
 # counted as the guard (the mask draws a figure's every surface), about half of
@@ -293,6 +292,8 @@ func _halo() -> void:
 	await tree.process_frame
 
 
+# The outline's ink as set on the figure, or null when it was never set (the
+# shader's default would then hide a figure whose ink was never chosen).
 func _ink_of(c: CreatureModel) -> Variant:
 	var outline: ShaderMaterial = c.get("_outline")
 	return outline.get_shader_parameter("ink") if outline != null else null
