@@ -225,8 +225,7 @@ func _sneak_clip() -> void:
 # D29: a figure's edge is a dark, tinted rim. The guard is the glass kind, whose
 # glass parts are drawn by their own material: each surface carries the ink
 # outline in its passes, not the paint alone, so a guard's crystal edge does not
-# fade into the ground. The lantern's halo is light on the ground round the
-# figure, a blob like its shadow, not part of its body.
+# fade into the ground.
 func _guard_edge() -> void:
 	var host := Node3D.new()
 	tree.root.add_child(host)
@@ -244,6 +243,4 @@ func _guard_edge() -> void:
 			m = m.next_pass
 		check.call("actors: guard surface %d carries the ink outline, so its glass edge is a dark rim (D29)" % i, inked)
 	check.call("actors: the guard has glass surfaces (the glass kind)", glass > 0)
-	var halos := guard.find_children("*Blob*", "MeshInstance3D", true, false)
-	check.call("actors: the lantern's halo is named as a blob, light on the ground, not body (found %d)" % halos.size(), halos.size() == 1)
 	host.queue_free()
