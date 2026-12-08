@@ -9,13 +9,10 @@
   "task_state": "in_progress",
   "claimed_at": "2026-12-08T16:20:00Z",
   "lease_until": "2026-12-08T19:20:00Z",
-  "updated_at": "2026-12-08T17:20:00Z",
-  "expected_next_update_by": "2026-12-08T18:05:00Z",
+  "updated_at": "2026-12-08T18:00:00Z",
+  "expected_next_update_by": "2026-12-08T18:45:00Z",
   "long_run": null,
-  "progress_marker": {
-    "last_green_sha": "3792b147e7c811e8323d3563c1354d56a68fc8b5",
-    "next_step": "Round 18 committed (22ffa0bd): heist_close c2 dQ3 +0.022, heist Q12 0.68-0.74. Round 19 trials (phase 15,25.5; a cast drop shade; a darker apron) did not move realm_home. Root cause found: the realm screen lifts its buildings off the replay (StageRealm.without_buildings) and never passes them to RealmKit, so KitGround's `blocked` is empty there and no worn apron or contact shade is painted under the town at all. A 9-line wiring prototype (GR1-R6) gives realm_home Q12 [0.721, 0.956, 0.844, 1.061], n=2. Next: GR1-R6's default at 18:00Z, final render, review, full checks before 20:00Z."
-  },
+  "progress_marker": "round 19 rendered; GR1-R6 default applied",
   "precheck": {
     "sha": "3792b147e7c811e8323d3563c1354d56a68fc8b5",
     "state": "PASS",
@@ -75,10 +72,11 @@
       "to": "lead",
       "at": "2026-12-08T17:20:00Z",
       "ask": "M123 item 2 (realm_home Q12 under 0.85, n>=1) cannot be met in my files: realm_screen.gd builds the replay without its buildings, so RealmKit sees no footprints and KitGround paints no apron there (blocked.size()==0 in that screen, checked). Fix, 9 lines, in three files no task in flight owns (owners.py: the lead): client/scripts/realm_screen.gd +1 (view.aprons from StageRealm.buildings), client/world/world_view.gd +2 (var aprons; kit.aprons = aprons), client/world/realm_kit.gd +6 (var aprons; their tiles join `blocked`, so the ground wears earth and a contact shade under each town building). Prototype result: realm_home Q12 [0.721, 0.956, 0.844, 1.061], n=2; budget unchanged (23644 mesh, frame 38745). Patch and picture: docs/art/3d-quality/audit/ground/proposal-realm-aprons/. May I apply it on my branch?",
-      "default": "If there is no answer by 18:00Z, I apply exactly that patch on claude/3d-ground and list the three files as exceptions in my handoff, for the lead to grant or refuse at the merge. If refused, the task is ready without it and item 2 stays open."
+      "default": "If there is no answer by 18:00Z, I apply exactly that patch on claude/3d-ground and list the three files as exceptions in my handoff, for the lead to grant or refuse at the merge. If refused, the task is ready without it and item 2 stays open.",
+      "state": "default applied 18:00Z (no answer)"
     }
   ],
   "answers": [],
   "blocked_by": null,
-  "next_step": "Round 18 committed (22ffa0bd): heist_close c2 dQ3 +0.022, heist Q12 0.68-0.74. Round 19 trials (phase 15,25.5; a cast drop shade; a darker apron) did not move realm_home. Root cause found: the realm screen lifts its buildings off the replay (StageRealm.without_buildings) and never passes them to RealmKit, so KitGround's `blocked` is empty there and no worn apron or contact shade is painted under the town at all. A 9-line wiring prototype (GR1-R6) gives realm_home Q12 [0.721, 0.956, 0.844, 1.061], n=2. Next: GR1-R6's default at 18:00Z, final render, review, full checks before 20:00Z."
+  "next_step": "No answer to GR1-R6 by 18:00Z, so its default applies: the realm-apron wiring (realm_screen.gd, world_view.gd, realm_kit.gd; listed as exceptions in the handoff for the lead to grant or refuse at the merge) is committed with ground test 7, which fails without it (6 footprints, 0 shaded) and passes with it. Round 19 (final, all five shots): realm_home Q12 [0.72, 0.93, 0.854, 1.083], n=1; heist Q12 0.68-0.74; heist_close c2 dQ3 reads +0.022 to +0.040 across repeat renders of the same code, so I am measuring main's own spread on that shot. Next: code review, full checks before 20:00Z, handoff."
 }

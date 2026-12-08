@@ -82,6 +82,9 @@ var heist := true
 ## The buildings standing ([kind, x, y, side], `RulebornIsland.buildings()`),
 ## when the screen knows them, so each footprint is drawn as its kind.
 var buildings: Array = []
+## Footprints ([x, y, side]) of buildings a screen draws itself, for the
+## ground's worn earth under them (`RealmKit.aprons`).
+var aprons: Array = []
 ## The kit's level of detail (T3: `BuildingKit.FULL`, or `BuildingKit.MID`
 ## for the realm screens and the home camera), set before `show_replay`.
 var kit_detail := BuildingKit.FULL
@@ -308,6 +311,7 @@ func _build_statics() -> void:
 	look.island(statics, _size, seed_from, colours)
 	var kit := RealmKit.new(replay, colours)
 	kit.buildings = buildings
+	kit.aprons = aprons
 	kit.island_seed = seed_from
 	kit.detail = kit_detail
 	kit.build()

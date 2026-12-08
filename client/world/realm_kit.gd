@@ -52,6 +52,9 @@ var realm := "heart"
 var buildings: Array = []
 ## The level a building is drawn at when its own is not given.
 var level := 3
+## Footprints ([x, y, side]) a screen draws its own buildings on, lifted
+## off the replay: the ground still wears earth and a contact shade there.
+var aprons: Array = []
 ## The island's seed (WorldView's, as it gives T2's IslandBuilder), so the
 ## grid's ground takes the meadow's own colour; 0 when unknown.
 var island_seed := 0
@@ -159,6 +162,10 @@ func build() -> void:
 		for dy in int(fp[3]):
 			for dx in int(fp[3]):
 				blocked[Vector2i(fp[1] + dx, fp[2] + dy)] = true
+	for ap: Array in aprons:
+		for dy in int(ap[2]):
+			for dx in int(ap[2]):
+				blocked[Vector2i(int(ap[0]) + dx, int(ap[1]) + dy)] = true
 	var kg := KitGround.new(size, heights, surfaces, features, blocked, WET, palette)
 	kg.terrain = ground
 	kg.water = water

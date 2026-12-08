@@ -23,6 +23,7 @@ func run() -> void:
 	_patches(kit)
 	_worn(kit)
 	_grounded(kit)
+	_lifted_feet()
 	_rim(kit)
 	_clumps(kit)
 	_banks(kit)
@@ -236,6 +237,60 @@ func _worn(kit: RealmKit) -> void:
 ## The bar, 0.85 of the open grass, is the audit's own shadowed-building
 ## bar (Q12, M120 and M123), and at least one building must meet it; before
 ## this test the feet read 1.01 to 1.08.
+## A screen that draws its own buildings lifts them off the replay
+## (`StageRealm.without_buildings`) and passes their footprints as
+## `RealmKit.aprons`: the ground must still wear dark earth at their feet.
+func _lifted_feet() -> void:
+	var ex := RulebornIsland.new()
+	ex.reset(9)
+	for b: Array in [["keeper_s_spire", 5, 4], ["hearth", 1, 1], ["star_well", 9, 1], ["library", 10, 9],
+			["storehouse", 5, 10], ["garden", 1, 9]]:
+		ex.place_building(b[0], b[1], b[2])
+	var replay := RulebornReplay.new()
+	replay.start("7", 4500, 3, StageRealm.without_buildings(ex))
+	var kit := RealmKit.new(replay, RealmPalette.of("heart"))
+	var foots := []
+	for b: Array in ex.buildings():
+		kit.aprons.append([int(b[1]), int(b[2]), int(b[3])])
+		foots.append([b[0], int(b[1]), int(b[2]), int(b[3])])
+	kit.island_seed = 7
+	kit.detail = BuildingKit.FULL
+	kit.build()
+	var a := _arrays(kit)
+	var verts: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+	var cols: PackedColorArray = a[Mesh.ARRAY_COLOR]
+	var nrms: PackedVector3Array = a[Mesh.ARRAY_NORMAL]
+	var grass := 0.0
+	var g := _open_grass(kit)
+	for e: Array in g:
+		grass += (e[1] as Color).get_luminance()
+	grass /= maxf(1.0, g.size())
+	var light := []
+	var shaded := 0
+	for f: Array in foots:
+		var o := Vector2(int(f[1]), int(f[2]))
+		var side := int(f[3])
+		var lum := 0.0
+		var k := 0
+		for i in verts.size():
+			if nrms[i].y < 0.99:
+				continue
+			var u := verts[i].x + kit.size.x / 2.0
+			var v := verts[i].z + kit.size.y / 2.0
+			var d := maxf(maxf(maxf(o.x - u, u - (o.x + side)), 0.0), maxf(maxf(o.y - v, v - (o.y + side)), 0.0))
+			if d > 0.0 and d < 0.35:
+				lum += cols[i].get_luminance()
+				k += 1
+		var ratio := lum / maxf(1, k) / maxf(0.001, grass)
+		if k == 0 or ratio > 0.85:
+			light.append("%s %.2f" % [f[0], ratio])
+		else:
+			shaded += 1
+	check.call("buildings a screen lifts off the replay still stand in dark earth, from RealmKit.aprons (3D1-GR1-ground)",
+		foots.size() > 3 and kit.buildings.is_empty() and shaded >= 1 and light.is_empty(),
+		"%d footprints, %d shaded; too light: %s" % [foots.size(), shaded, light])
+
+
 func _grounded(kit: RealmKit) -> void:
 	var a := _arrays(kit)
 	var verts: PackedVector3Array = a[Mesh.ARRAY_VERTEX]

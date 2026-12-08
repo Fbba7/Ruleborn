@@ -371,6 +371,7 @@ func _draw_realm() -> void:
 	if replay == null:
 		return
 	view.realm_type = StageRealm.realm_type(str(realm.get("type", "Heart")))
+	view.aprons = buildings.map(func(b: Dictionary) -> Array: return [b["at"].x, b["at"].y, b["side"]])
 	view.show_replay(replay)
 	# The design's realm view is the town at home: its guards stand their
 	# posts on the defence screens, not here (and §21.3's budget is spent on
