@@ -9,10 +9,10 @@
   "task_state": "working",
   "claimed_at": "2026-12-08T20:10:00Z",
   "lease_until": "2026-12-08T23:10:00Z",
-  "updated_at": "2026-12-08T20:33:26Z",
-  "expected_next_update_by": "2026-12-08T21:18:26Z",
+  "updated_at": "2026-12-08T20:43:07Z",
+  "expected_next_update_by": "2026-12-08T21:28:07Z",
   "long_run": null,
-  "progress_marker": "resync merged and pushed (6805862b). Budget: realm_home is +924 mesh triangles over main because KitGround's L1 LOD error rises above StageLod's switch (the aprons' contact shade in vertex colour). Moving the apron shade into the ground shader (a uniform list of apron boxes), so the mesh's LOD matches main's again.",
+  "progress_marker": "main 7322ba10 merged (3946961b), with D39/OV-R22 (A12): the ground's new bullet, no large flat-colour area at play camera. Reworking kit_ground.gdshader into a painted ground (hue zones and value steps, grass strokes, clumps of flowers and pebbles, wear at feet and paths); vertex-colour detail lowered so KitGround's L1 LOD matches main's budget again.",
   "precheck": {
     "sha": "6cb5c4a8270253b554ef63f8311d3ff0e35332a0",
     "state": "PASS",
@@ -25,12 +25,13 @@
   "ready_sha": null,
   "stop_at": "2026-12-09T21:00:00Z",
   "acks": [
-    "M75",
     "M111",
     "M112",
     "M117",
     "M120",
-    "M123"
+    "M123",
+    "M75",
+    "OV-R22"
   ],
   "requests": [
     {
@@ -80,5 +81,5 @@
   ],
   "answers": [],
   "blocked_by": null,
-  "next_step": "apron shade in shader, ground test 7 reads the drawn shade at the same 0.85 bar, re-render, compare, full checks, ready"
+  "next_step": "D39 painted ground in the shader, three render-look-revise rounds (audit/ground/round*), budget <= main, re-render before/after, full checks, ready"
 }
