@@ -5,6 +5,19 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 282**, 8 December 2026, from about 11:14Z (session
+  `session_01SNkKxn54vicjcHXCdmrn7A`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged, nothing started.** No
+  builder is ready and the four seats are full, every session working
+  on its cycle-281 restart: WM1 fixed M119 item 3 (mask pass classes the
+  sculpted models, fe142bc3), budget and vault score next; LL1 fixed
+  M118 (1), the halo at the walls (bb1cf4a0), bloom and pond next; GR1
+  brought realm_home back under main's budget on its M117 resync
+  (d3fcceab), full checks next; AC1 rendered round 9 with D35's tinted
+  rim (84f751f1), Q3 next. OV-R20 (D37): 3D1-KT1-polish seeded from its
+  card, after 3D3-SM1-polish in the queue; both wait for a free seat.
+  Main's code did not move, so the pages were not republished.
+
 - **Cycle 281**, 8 December 2026, from about 10:10Z (session
   `session_01SNkKxnsJ2WSS5XCnNVnbKc`, started by the launcher; Opus 5.5
   at effort medium by order 7). **Nothing merged; 3D1-WM1-buildings sent
