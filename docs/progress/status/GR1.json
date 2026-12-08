@@ -4,24 +4,24 @@
   "branch": "claude/3d-ground",
   "model": "Opus 5.5",
   "effort": "high",
-  "agent_state": "active",
+  "agent_state": "waiting",
   "task_id": "3D1-GR1-ground",
-  "task_state": "in_progress",
+  "task_state": "ready",
   "claimed_at": "2026-12-08T16:20:00Z",
   "lease_until": "2026-12-08T20:30:00Z",
-  "updated_at": "2026-12-08T18:53:00Z",
-  "expected_next_update_by": "2026-12-08T19:38:00Z",
+  "updated_at": "2026-12-08T18:55:00Z",
+  "expected_next_update_by": null,
   "long_run": null,
-  "progress_marker": "full checks on 6cb5c4a8 still running at 18:52Z: past the client section (624 of 624 Godot tests passed, gdlint clean), now on the UI gate sheets; earlier run on 0f78602f failed only at gdlint (world_view.gd 1003 lines), fixed by rewrapping comments",
+  "progress_marker": "ready: full checks PASS on 6cb5c4a8 (624 of 624 client tests, gdlint clean); M123 answered item by item in GR1.md",
   "precheck": {
-    "sha": "0f78602f1981a0397259578568b09f52abae8e60",
-    "state": "FAIL",
-    "exit": 1,
-    "finished_at": "2026-12-08T18:19:59Z",
-    "summary": "== the client: the same simulation inside Godot, and its screen ==: Failure: 1 problem found"
+    "sha": "6cb5c4a8270253b554ef63f8311d3ff0e35332a0",
+    "state": "PASS",
+    "exit": 0,
+    "finished_at": "2026-12-08T18:52:30Z",
+    "summary": "All checks passed."
   },
   "gate_request": null,
-  "ready_sha": null,
+  "ready_sha": "6cb5c4a8270253b554ef63f8311d3ff0e35332a0",
   "stop_at": "2026-12-08T21:00:00Z",
   "acks": [
     "M75",
@@ -78,5 +78,5 @@
   ],
   "answers": [],
   "blocked_by": null,
-  "next_step": "When the full checks on 6cb5c4a8 pass: record them, run owners.py diff, set ready_sha 6cb5c4a8, task_state ready, agent_state waiting. If they fail: debug, and start no new full run after 20:00Z; stop protocol at 20:30Z. Open for the verifier: realm_home budget +928 (hazard in GR1.md) and GR1-R6's three exception files."
+  "next_step": "The lead's verifier and the blind comparison. Open for review: heist_play's 'clear' (the blind pair's call); realm_home budget +928 triangles over main (hazard in GR1.md); GR1-R6's three exception files (realm_screen.gd, world_view.gd, realm_kit.gd), which owners.py diff flags as expected."
 }

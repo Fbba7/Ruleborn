@@ -1,6 +1,6 @@
 # GR1 ground: progress
 
-- Status: send-back M123 (the verifier on candidate 3792b147), on Opus 5.5 at effort high.
+- Status: **ready at 6cb5c4a8**, for the verifier. Send-back M123 (the verifier on candidate 3792b147), on Opus 5.5 at effort high.
   - Rounds 13 to 19 are done. The code is round 19 plus the code review's fixes (0f78602f), which change no picture, plus a lint fix that changes only comments.
   - The pictures are in `docs/art/3d-quality/audit/ground/round13/` to `round19/`.
 - Progress:
@@ -11,7 +11,7 @@
 - Checks:
   - **The first run on 0f78602f failed** at gdlint: `world_view.gd` reached 1003 lines, over the 1000-line limit. Main has 999 lines, and the aprons wiring added 4.
   - **The fix:** three comments rewrapped (the aprons field, the `figure_maker` doc and the statics comment). The file is back to 999 lines, `gdlint` passes on the whole client, and no code changed.
-  - The full checks run again on the fix commit (status file, `precheck`).
+  - **The full checks on the fix commit 6cb5c4a8 passed** ("All checks passed.", 624 of 624 client tests). It is the ready commit.
 - Next: the lead's verifier and the blind comparison.
 - Blocked by: nothing.
 - Owner decision needed: none.
