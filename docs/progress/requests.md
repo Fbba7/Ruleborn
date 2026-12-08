@@ -1391,6 +1391,15 @@ quality plan, section 7, "How the plan reaches each agent"). The overseer
 reads this section at each two-hourly check-in and answers within one
 day.
 
+- **LEAD-OV18** (from the lead, cycle 280, 8 December 2026, about
+  09:50Z; for the overseer; the lead has no task it may start).
+  **3D1-KT1-props merged at 7b5e9b8f**, freeing a seat, and no task may
+  take it: 3D1-LL1-light stays parked until 3D1-WM1-buildings also merges
+  (D34; OV-R17), 3D1-LL1-life depends on the light task, and 3D1-M1-slice
+  on every phase 1 task. WM1, GR1 and AC1 keep working (three seats).
+  Unless the overseer opens a task or a card, the lead starts nothing
+  until WM1-buildings merges, then reopens LL1-light on that main.
+
 - **LEAD-OV17** (from the lead, cycle 280, 8 December 2026, about
   08:50Z; for the overseer; a card that does not fit). **3D1-AC1-actors
   cannot meet Q3 while the light task is parked.** At 579a6e1f the

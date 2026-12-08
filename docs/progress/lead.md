@@ -226,8 +226,10 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxrNPqgBecpsiKHUqow` (cycle 279,
-8 December 2026 from about 07:39Z, started by the launcher).
+Latest lead cycle session: `session_01SNkKxrKxV45i8zW14h2mE5` (cycle 280,
+8 December 2026 from about 08:10Z, started by the launcher).
+Cycle 279's was `session_01SNkKxrNPqgBecpsiKHUqow` (8 December 2026 from
+about 07:39Z).
 Cycle 278's was `session_01SNkKxqCfQdygdKZYSYkEFB` (8 December 2026 from
 about 06:15Z).
 Cycle 276's was `session_01SNkKxrHmmiTwMEXzoAURwi` (8 December 2026 from
@@ -1316,6 +1318,25 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
+- **Cycle 280**, 8 December 2026, from about 08:10Z (session
+  `session_01SNkKxrKxV45i8zW14h2mE5`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **3D1-KT1-props merged at 7b5e9b8f.**
+  KT1 (ebe40c33) and AC1 (579a6e1f) were both ready: batch 0c0e9c8a went
+  to two verifiers on Opus 5.5 at effort high. **KT1:** heist_play,
+  heist_world, heist_dusk and realm_home clear, heist_close slight,
+  nothing worse, 8/20; candidate 4c4c247b (KT1 alone) failed its first
+  full checks only because the host checkout had no
+  `tools/art/node_modules` to seed (WM1-R2's export test); after `npm ci`
+  in `tools/art` on the host the re-run passed and it merged. M114 ends
+  KT1; M115 tells WM1 it merges second and re-measures the combined
+  budget (M86). **AC1 sent back** (M113): a clear gain on all three
+  pictures, but draw calls +1 (+2 and +216 triangles at close) and Q3
+  met on one figure of five; D29's rim waits on LL1's files, so
+  LEAD-OV17 asks the overseer (default (b), merge on the gain, from
+  9 December 08:50Z). M112 grants GR1-R4 (one line in
+  `kit_tests.gd`). LEAD-OV18: no task may take KT1's seat (LL1-light
+  waits on WM1-buildings). Seats: WM1, GR1, AC1. Pages republished.
+
 - **Cycle 279**, 8 December 2026, from about 07:39Z (session
   `session_01SNkKxrNPqgBecpsiKHUqow`, started by the launcher; Opus 5.5
   at effort medium by order 7). **Nothing merged, nothing started.** No
@@ -1349,20 +1370,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   (3D1-WM1-buildings, high), KT1 (3D1-KT1-props, medium), GR1
   (3D1-GR1-ground, medium) and AC1 (3D1-AC1-actors, high), the four
   seats. LEAD-OV16 to the overseer (LL1 parked; LL1-R10). Pages
-  republished.
-
-- **Cycle 277**, 8 December 2026, from about 05:38Z (session
-  `session_01SNkKxpv6G8v84GTRjJcyaX`, started by the launcher; Opus 5.5
-  at effort medium by order 7). **Nothing merged, nothing started.**
-  Neither builder is ready. LL1 handled its own review of the M107 work
-  on 3D1-LL1-light (585d8657, the figures' gain only on lifted figures;
-  handoff and README b1db7d14) and runs its full checks on 585d8657;
-  ready_sha next. SM1's first full checks on 17a2ec83 failed only at the
-  world models' export test, for want of `tools/art/node_modules` in its
-  fresh container; it ran `npm ci` and re-runs them; ready_sha next. No
-  new request; LL1-R8 is due at 08:55Z, its default then applies. Seats:
-  LL1 and SM1 working; WM1 and AC1 waiting on LL1-light; KT1 and GR1
-  idle (D25). Main's code did not move, so the pages were not
   republished.
 
 - **Restart, 7 December 2026** (the overseer). The owner restarted the

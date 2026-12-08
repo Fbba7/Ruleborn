@@ -22,6 +22,15 @@ The scoring sheet and the ratings are in [`reference/README.md`](../reference/RE
 
 ## Entries
 
+### 3D1-KT1-props, 2026-12-08 09:50Z: merged at 7b5e9b8f
+
+- **Main picture:** before and after `heist_play` (branch `claude/3d-kit` at ebe40c33, alone on candidate 4c4c247b after 3D1-AC1-actors was sent back; main's code at 6c2bce2a); also heist_world, heist_close, heist_dusk and realm_home.
+- **Blind comparison:** five pairs, rated before the key was opened. heist_play clear; heist_world clear; heist_close slight; heist_dusk clear; realm_home clear. No picture worse.
+- **Score:** whole picture 8/20, below the bar. Scored without reading the builder's score.
+- **Budget:** heist_play mesh 57,130 to 59,158 triangles (842 under 60,000), draw calls 90 to 91; realm_home calls 93 to 95. By M86, 3D1-WM1-buildings merges second and re-measures the combined count (M115).
+- **Still missing (not blocking):** the boulder's paint reads as a turtle shell; some blossom-tree canopies look smeared; the pink tree and the boulder are borderline on the 40-level shade rule; a dark inked footing shard shows at some tree bases; KT1's handoff names a determinism check the tests do not have; KitPropsTests run only on the test fixture kit.
+- **Checks:** the verifier's client suite 575 of 575, the export byte-identical. The lead's full checks on candidate 4c4c247b: the first run failed only because the host checkout had no `tools/art/node_modules` to seed into the sandbox (the WM1-R2 export test); after `npm ci` in `tools/art` on the host, the re-run passed (09:44Z). No test was changed.
+
 ### 3D1-AC1-actors, 2026-12-08 08:50Z: sent back
 
 - **Main picture:** before and after `heist_play` (branch `claude/3d-actors` at 579a6e1f, in the lead's batch 0c0e9c8a with 3D1-KT1-props; main's code at 6c2bce2a); also heist_close and heist_world. The verifier's renders are in the cycle's scratch space, not committed; its first blind set was overwritten by the KT1 verifier sharing the scratch space, so all three pairs were re-rendered and re-shuffled in a folder of its own, with the same result.
