@@ -25,17 +25,33 @@ extends MultiMeshInstance3D
 ## realm. Where a real cast shadow lies it keeps that shade's tone, but it is
 ## a flat disc of the tile's mean colour, so at its middle it smooths the
 ## ground's own detail (cobbles, flecks) under what stands.
-## The tiles' and the footprints' patches also take a little of the fill at
-## their middle (OCCLUSION), as the ground under a building does.
+## A building's tile patch also takes back some of the fill in a ring at its
+## walls (OCCLUSION, CONTACT_*), darkest there and fading outward, as the
+## ground round a building's foot does; a model's footprint patch takes it
+## at its middle.
 
 const NAME := "Patches"
 ## How dense a tile's patch is at most: 1 lays the full cast shade.
 const DENSITY := 0.95
-## How much of the light a footprint takes back at its middle, over the
-## cast shade (the ground's own occlusion under what stands). Kept small: at
-## 0.22 a patch's middle read under half the lit ground's gray, a dark hole
-## (D26: every patch at least 60% of it).
-const OCCLUSION := 0.06
+## How much of the light a footprint takes back, over the cast shade (the
+## ground's own occlusion round what stands): a building's tile patch at its
+## walls, a model's footprint patch at its middle. Kept to what leaves the
+## ground at least 60% of the lit ground's gray (D26): at 0.22 over the whole
+## middle a patch read under half of it, a dark hole.
+const OCCLUSION := 0.03
+## A building's tile patch is laid in full at its walls, whatever its own
+## fade there: from CONTACT_IN metres out from its tile's middle it rises to
+## full at CONTACT_WALL (a tile's half-width, where its wall stands), and
+## fades out from CONTACT_FADE_FROM to nothing at CONTACT_OUT, past the
+## patch's own rim (its quad is drawn that wide, its own disc kept to its
+## width). At its middle, hidden under the building, it keeps its own fade.
+## M107: with the middle's occlusion cut to 0.06 the buildings in heist_close
+## stood on lit ground, the patch only a fifth dense at the walls; a ring out
+## to 0.85 m hid under the plinths, a thin line at play zoom.
+const CONTACT_IN := 0.3
+const CONTACT_WALL := 0.5
+const CONTACT_FADE_FROM := 0.55
+const CONTACT_OUT := 1.1
 ## What stands under this height (metres) is a bush, a hedge or a low prop:
 ## its patch is LOW_WIDTH wide and LOW_DENSITY dense.
 const LOW := 1.0
@@ -197,7 +213,7 @@ func _draw(pieces: Array[MeshInstance3D]) -> void:
 		var r := scatter[i + 1].x * 1.5 + 0.2
 		at.append(Transform3D(Basis().scaled(Vector3(r * 2.0, 1, r * 2.0)), scatter[i] + Vector3(0, 0.04, 0)))
 		alpha.append(clampf(scatter[i + 1].y / 1.5, 0.45, 1.0))
-		held.append(OCCLUSION * 0.5)
+		held.append(0.0)
 		shape.append(Vector2.ZERO)
 	for mi in pieces:
 		if kind_of(mi) == "model":
@@ -207,10 +223,15 @@ func _draw(pieces: Array[MeshInstance3D]) -> void:
 		var d := disc(spot.w, size)
 		# Under a figure's own blob, 2 cm up (WorldView._blob), so the
 		# figure's contact shadow lies over the patch, not under it.
-		at.append(Transform3D(Basis().scaled(Vector3(d.x, 1, d.x)), Vector3(spot.x, spot.y + LIFT, spot.z)))
+		# A building's quad is drawn wide enough for its contact ring; its own
+		# disc keeps its width (its half-width, negative, in the custom data).
+		# A bush's soft contact takes no ring (D26).
+		var ringed := spot.w >= LOW
+		var quad := maxf(d.x, CONTACT_OUT * 2.0) if ringed else d.x
+		at.append(Transform3D(Basis().scaled(Vector3(quad, 1, quad)), Vector3(spot.x, spot.y + LIFT, spot.z)))
 		alpha.append(d.y)
-		held.append(OCCLUSION)
-		shape.append(Vector2.ZERO)
+		held.append(OCCLUSION if ringed else 0.0)
+		shape.append(Vector2(-d.x * 0.5, 0.0) if ringed else Vector2.ZERO)
 	multimesh.instance_count = at.size()
 	laid.resize(at.size())
 	drawn.resize(at.size())
@@ -225,7 +246,10 @@ func _draw(pieces: Array[MeshInstance3D]) -> void:
 		multimesh.set_instance_color(i, c)
 		drawn[i] = c
 		multimesh.set_instance_custom_data(i, Color(g[1], held[i], shape[i].x, shape[i].y))
-		cut[i] = Vector4(at[i].basis.x.length(), at[i].basis.z.length(), shape[i].x, shape[i].y)
+		# A ringed building's disc: its own width, not its wider quad's.
+		var own := -shape[i].x * 2.0 if shape[i].x < 0.0 else 0.0
+		cut[i] = Vector4(own if own > 0.0 else at[i].basis.x.length(), own if own > 0.0 else at[i].basis.z.length(),
+			maxf(shape[i].x, 0.0), shape[i].y)
 	visible = not at.is_empty()
 
 
@@ -527,6 +551,11 @@ render_mode blend_mix, specular_disabled, cull_disabled, depth_draw_never, shado
 // LookShadowPatches.THROWN_FADE and THROWN_FADE_FROM.
 const float THROWN_FADE = {fade};
 const float THROWN_FADE_FROM = {fade_from};
+// LookShadowPatches.CONTACT_*.
+const float CONTACT_IN = {contact_in};
+const float CONTACT_WALL = {contact_wall};
+const float CONTACT_FADE_FROM = {contact_fade_from};
+const float CONTACT_OUT = {contact_out};
 // A soft disc of the ground under it, lit in full shade by the one toon
 // light: densest at the middle, gone at the rim, so over open ground it lays
 // the shade a cast shadow would, and over a cast shadow it keeps that
@@ -553,6 +582,10 @@ varying vec2 shape;
 // 1 for the plain soft disc, whose fade is squared so it has no rim; a
 // model's shaped patch keeps one soft band at its edge.
 varying float plain;
+// A plain disc's quad's half-width, and its own disc's, in metres (a
+// building's quad is wider, for its contact ring).
+varying float half_wide;
+varying float own_half;
 
 void vertex() {
 	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
@@ -560,6 +593,8 @@ void vertex() {
 	vec2 zw = INSTANCE_CUSTOM.zw;
 	shape = vec2(max(zw.x, 1.0), zw.y > 0.0 ? zw.y : 0.15);
 	plain = zw.y > 0.0 ? 0.0 : 1.0;
+	half_wide = length(MODEL_MATRIX[0].xyz) * 0.5;
+	own_half = INSTANCE_CUSTOM.z < 0.0 ? -INSTANCE_CUSTOM.z : half_wide;
 }
 
 void fragment() {
@@ -568,6 +603,8 @@ void fragment() {
 	float r = length(vec2(max(abs(q.x) - (shape.x - 1.0), 0.0), q.y));
 	float a = (1.0 - smoothstep(shape.y, 1.0, r));
 	if (plain > 0.5) {
+		// Its own disc, inside its quad.
+		a = 1.0 - smoothstep(shape.y, 1.0, r * half_wide / own_half);
 		a *= a;
 	}
 	// A thrown strip (longer than wide) fades along its length away from its
@@ -580,9 +617,20 @@ void fragment() {
 	if (brush > 0.0) {
 		albedo = look_brush(albedo, world_pos.xz, brush);
 	}
-	albedo *= 1.0 - ground.y * (1.0 - smoothstep(0.0, 0.7, r));
+	if (plain > 0.5) {
+		// A building's tile patch: a ring at its walls, in metres.
+		float d = r * half_wide;
+		float ring = smoothstep(CONTACT_IN, CONTACT_WALL, d) * (1.0 - smoothstep(CONTACT_FADE_FROM, CONTACT_OUT, d));
+		ring *= step(0.001, ground.y);
+		albedo *= 1.0 - ground.y * ring;
+		a = max(a, ring);
+	} else {
+		albedo *= 1.0 - ground.y * (1.0 - smoothstep(0.0, 0.7, r));
+	}
 	ALBEDO = saturated(albedo);
 	ALPHA = COLOR.a * a;
 }
-""".format({"fade": "%.3f" % THROWN_FADE, "fade_from": "%.3f" % THROWN_FADE_FROM})
+""".format({"fade": "%.3f" % THROWN_FADE, "fade_from": "%.3f" % THROWN_FADE_FROM,
+		"contact_in": "%.3f" % CONTACT_IN, "contact_wall": "%.3f" % CONTACT_WALL,
+		"contact_fade_from": "%.3f" % CONTACT_FADE_FROM, "contact_out": "%.3f" % CONTACT_OUT})
 	return _shader

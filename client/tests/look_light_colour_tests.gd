@@ -62,6 +62,14 @@ const DESIGN_LIGHT := {
 ## patch (LookShadowPatches).
 const SHADE_SHARE := 0.6
 const SHADE_HOURS := [7, 12, 19, 23]
+## M107 (heist_close blind-rated worse than main: "weaker contact under the
+## buildings"): a building's patch is darkest at its wall, half a tile out
+## from its tile's middle, at most CONTACT_MOST of the lit ground's gray
+## (still at least SHADE_SHARE, D26), and the ground CONTACT_BEYOND further
+## out is lighter by at least CONTACT_FADE: contact that fades outward.
+const CONTACT_MOST := 0.8
+const CONTACT_BEYOND := 0.35
+const CONTACT_FADE := 0.08
 ## The card took the ink off the kit's props, and at night they sank into
 ## the dark ground with nothing round them (the blind pick: Skyfield,
 ## Crystalline and Tidehold at 23), and by day blended into the ground
@@ -243,23 +251,33 @@ func _noon() -> void:
 func _shade() -> void:
 	var worst := INF
 	var worst_patch := INF
+	var wall_low := INF
+	var wall_high := -INF
+	var fade := INF
 	var lines: Array[String] = []
 	for realm: String in REALMS:
 		for hour: int in SHADE_HOURS:
-			var got: Vector2 = await _shade_at(realm, hour)
+			var got: Vector4 = await _shade_at(realm, hour)
 			worst = minf(worst, got.x)
 			worst_patch = minf(worst_patch, got.y)
-			lines.append("%s at %d: a thrown shadow %.2f, a patch %.2f of the lit ground's gray" % [realm, hour, got.x, got.y])
+			wall_low = minf(wall_low, got.z)
+			wall_high = maxf(wall_high, got.z)
+			fade = minf(fade, got.w - got.z)
+			lines.append("%s at %d: a thrown shadow %.2f, a patch %.2f, at the wall %.2f, beyond it %.2f of the lit ground's gray"
+				% [realm, hour, got.x, got.y, got.z, got.w])
 	for line in lines:
 		print("  ", line)
 	print("%s shade: every thrown shadow at least %.2f of the lit ground's gray (worst %.2f)"
 		% ["PASS" if worst >= SHADE_SHARE else "FAIL", SHADE_SHARE, worst])
 	print("%s patch: every grounding patch at least %.2f of the lit ground's gray (worst %.2f)"
 		% ["PASS" if worst_patch >= SHADE_SHARE else "FAIL", SHADE_SHARE, worst_patch])
+	var held := wall_low >= SHADE_SHARE and wall_high <= CONTACT_MOST and fade >= CONTACT_FADE
+	print("%s contact: a building's patch at its wall %.2f to %.2f of the lit ground's gray (%.2f to %.2f), and %.2f lighter %.2f m beyond it (at least %.2f)"
+		% ["PASS" if held else "FAIL", SHADE_SHARE, CONTACT_MOST, wall_low, wall_high, fade, CONTACT_BEYOND, CONTACT_FADE])
 
 
 ## (thrown shadow, patch) over lit ground, in gray, for one realm and hour.
-func _shade_at(realm: String, hour: int) -> Vector2:
+func _shade_at(realm: String, hour: int) -> Vector4:
 	const SPAN := 24
 	const PX := 10
 	var view := SubViewport.new()
@@ -339,9 +357,13 @@ func _shade_at(realm: String, hour: int) -> Vector2:
 	grays.sort()
 	var shade: float = grays[100]
 	var patch: float = read.call(foot + flat * 0.2)
+	# A building's wall stands half a tile out from its tile's middle.
+	var wall: float = read.call(foot + flat * 0.5)
+	var beyond: float = read.call(foot + flat * (0.5 + CONTACT_BEYOND))
 	view.queue_free()
 	await process_frame
-	return Vector2(shade / maxf(lit, 0.001), patch / maxf(lit, 0.001))
+	var l := maxf(lit, 0.001)
+	return Vector4(shade / l, patch / l, wall / l, beyond / l)
 
 
 func _night_edge() -> void:
