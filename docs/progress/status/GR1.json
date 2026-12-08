@@ -9,16 +9,16 @@
   "task_state": "in_progress",
   "claimed_at": "2026-12-08T16:20:00Z",
   "lease_until": "2026-12-08T20:30:00Z",
-  "updated_at": "2026-12-08T18:22:00Z",
-  "expected_next_update_by": "2026-12-08T19:05:00Z",
+  "updated_at": "2026-12-08T18:25:00Z",
+  "expected_next_update_by": "2026-12-08T19:10:00Z",
   "long_run": null,
-  "progress_marker": "code review done (important: aprons in the world key; minors 1, 2, 4 applied, 3 declined); budget excess traced to the ground mesh LOD pick, one trial left",
+  "progress_marker": "full checks on 0f78602f failed only at gdlint (world_view.gd 1003 lines > 1000); fixed at 6cb5c4a8 (comments rewrapped, 999 lines, no code change); full checks running on 6cb5c4a8 since 18:22Z; handoff and round 19 pictures pushed",
   "precheck": {
-    "sha": "3792b147e7c811e8323d3563c1354d56a68fc8b5",
-    "state": "PASS",
-    "exit": 0,
-    "finished_at": "2026-12-08T14:28:34Z",
-    "summary": "All checks passed."
+    "sha": "0f78602f1981a0397259578568b09f52abae8e60",
+    "state": "FAIL",
+    "exit": 1,
+    "finished_at": "2026-12-08T18:19:59Z",
+    "summary": "== the client: the same simulation inside Godot, and its screen ==: Failure: 1 problem found"
   },
   "gate_request": null,
   "ready_sha": null,
@@ -78,5 +78,5 @@
   ],
   "answers": [],
   "blocked_by": null,
-  "next_step": "Code review answered: the aprons now join WorldView's rebuild key; the foot-band loop is shared by ground tests 6 and 7 (14 pass). realm_home's budget reads +928 over main (26337 vs 25409): the renderer keeps a finer level of KitGround's top mesh because its simplified level's error rose past the threshold (4.7 vs main's 2.0), from the grass patchwork since round 15, not the contact ring (trials vA, contact=0). One trial of the patch phase, then full checks before 20:00Z and the handoff."
+  "next_step": "When the full checks on 6cb5c4a8 pass: record them, run owners.py diff, set ready_sha 6cb5c4a8, task_state ready, agent_state waiting. If they fail: debug, and start no new full run after 20:00Z; stop protocol at 20:30Z. Open for the verifier: realm_home budget +928 (hazard in GR1.md) and GR1-R6's three exception files."
 }
