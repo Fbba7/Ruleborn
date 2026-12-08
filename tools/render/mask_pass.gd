@@ -425,7 +425,7 @@ func _classify(g: GeometryInstance3D) -> void:
 		var m := g.material_override as ShaderMaterial
 		if m != null and m.shader != null:
 			shader_path = m.shader.resource_path
-		if shader_path.get_file() == "world_model_ground.gdshader": mode = 1
+		if _ground_piece(shader_path): mode = 1
 		elif g == view._vault or (view._vault and view._vault.is_ancestor_of(g)):
 			cls = Vector3(VAULT, 0, 0)
 		elif g == view._skiff:
@@ -490,6 +490,14 @@ func _classify(g: GeometryInstance3D) -> void:
 		var mi := g as MeshInstance3D
 		for s in mi.get_surface_override_material_count():
 			mi.set_surface_override_material(s, null)
+
+
+## Whether a mesh drawn with the shader at `shader_path` is a sculpted
+## model's ground piece: its own (world_model_ground.gdshader), or its batch's
+## joined pieces (world_model_ground_batch.gdshader). Either is ground, not the
+## building on it (M121).
+func _ground_piece(shader_path: String) -> bool:
+	return shader_path.get_file() in ["world_model_ground.gdshader", "world_model_ground_batch.gdshader"]
 
 
 ## Whether `g` is under the screen's layers over the realm (StageView).
