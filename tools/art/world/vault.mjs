@@ -681,7 +681,18 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx, ox = x, oy = y, oz = z) {
       base = lerp3(pal[0], pal[1], smoothstep(0.0, 0.55, v));
       base = lerp3(base, pal[2], smoothstep(0.7, 1.0, v) * 0.5);
       const tone = sc.row >= 0 ? hash2(Math.floor((sc.u + 0.5) * 97 + sc.row * 13), sc.row) : 0.5;
-      base = lerp3(base, tone > 0.5 ? pal[0] : pal[2], Math.abs(tone - 0.5) * 0.15);
+      base = lerp3(base, tone > 0.5 ? pal[0] : pal[2], Math.abs(tone - 0.5) * 0.3);
+      // Glazed tiles (sheet line 4): each scale's belly catches a soft glint
+      // on the side turned to the light, so the roof reads as fired glaze
+      // beside the gold and the stone, not as flat paint.
+      if (sc.row >= 0) {
+        const gu = sc.u / 0.2, gv = (v - 0.6) / 0.2;
+        const glint = Math.exp(-(gu * gu + gv * gv)) * smoothstep(-0.35, 0.5, ndl);
+        base = lerp3(base, hex('#F2B6E2'), clamp(glint * 0.75, 0, 0.75));
+        // The lip's own bright edge, just above its dark undercut.
+        const lip = smoothstep(0.78, 0.88, v) * (1 - smoothstep(0.9, 0.97, v));
+        base = lerp3(base, hex('#D886C4'), lip * 0.5 * smoothstep(-0.5, 0.4, ndl));
+      }
       // The dome brightens to its crown.
       base = lerp3(base, pal[0], smoothstep(0.95, 1.2, ly) * 0.3);
       break;
