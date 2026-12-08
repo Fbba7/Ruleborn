@@ -48,5 +48,5 @@ void vertex() {
 }
 
 void fragment() {
-	ALBEDO = ink.rgb;
+	ALBEDO = ink.rgb * mix(vec3(1.0), COLOR.rgb, 1.0 - ink.a);
 }

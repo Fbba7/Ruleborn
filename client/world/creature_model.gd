@@ -33,6 +33,8 @@ const MANIFEST := "res://art/creatures/manifest.json"
 const GUARD_RIM := Color("#FF6F5E")
 ## A guard's ink (§21.3's #1A0C14 toward the sash's red, as dark).
 const GUARD_INK := Color("#2A0510")
+## How much the ink takes the body's paint (D29's darker, tinted rim).
+const RIM_TINT := 0.5
 ## Each kind's own form pattern (§21.6: forms change "pattern, glow and one
 ## accessory"; creature_look.gdshaderinc): [shape, cells over the body's
 ## height]. Shapes: 0 spots, 1 bands, 2 chevrons, 3 rings, 4 scales, 5 swirl,
@@ -85,13 +87,21 @@ const READABLE := Vector2(0.95, 1.4)
 const SCENE := {"tone": 0.04, "far_value": 0.26, "far_floor": 0.72, "exposure": 1.0, "flatten": 0.35}
 const SCENE_KIND := {
 	"featherkin": {"paint_tint": Vector3(1.04, 0.98, 0.84)},
-	"emberling": {"far_value": 0.0, "far_floor": 0.0, "exposure": 0.45, "flatten": 0.0,
-		"paint_tint": Vector3(0.55, 0.5, 0.5), "glow_from": 0.5},
-	"tidewalker": {"exposure": 1.45, "far_value": 0.32, "flatten": 0.6},
+	"emberling": {"far_value": 0.0, "far_floor": 0.0, "exposure": 0.3, "flatten": 0.0,
+		"paint_tint": Vector3(0.55, 0.5, 0.5), "glow_from": 0.5, "gear_tint": Vector3(2.2, 2.2, 2.2)},
+	"tidewalker": {"exposure": 1.45, "far_value": 0.32, "flatten": 0.85},
 	"glassgolem": {"far_value": 0.3, "exposure": 1.5, "flatten": 0.9},
 }
 ## The crew's day rim in the scene: their role colour, a little stronger.
 const SCENE_RIM := 0.55
+## In the scene, the glass parts' opacity is at least this (D29's Q3): at the
+## heist's 40 px a thin crystal spike lets the ground's gray through and the
+## figure's edge is lost; near-solid glass keeps its own colour and rim.
+const SCENE_GLASS := {"glassgolem": 0.92, "emberling": 0.75}
+## The crew scarf's own glow on a kind the scene draws dark (CreatureGear.crew_kit).
+const SCARF_GLOW := {"emberling": 0.6}
+## How much lighter that scarf is painted, against the scene's dimming of the kind.
+const SCARF_LIGHT := {"emberling": 0.55}
 ## The sneak (L6), made from the walk: this much slower, the rig squashed from
 ## the ground (low on its legs), the lean bone tipped this far forward, and
 ## its bob kept to this share, so it is told from the walk and the run.
@@ -139,6 +149,8 @@ var _gear: Dictionary = {}
 # The body mesh as exported, while gear is merged into it (put back when the
 # gear is dropped).
 var _bare_mesh: ArrayMesh = null
+# The body as exported, while the scene's glass floor (SCENE_GLASS) is on.
+var _clear_mesh: ArrayMesh = null
 var _fur := 0
 var _lift := 0.5
 ## The crew's role colour for the rim, when set_night gives one.
@@ -322,6 +334,40 @@ func set_scene(on: bool) -> void:
 			_body_param(StringName(u), RenderingServer.shader_get_parameter_default(_shader.get_rid(), StringName(u)))
 	if not night:
 		_material.set_shader_parameter("rim_strength", _day_rim())
+	_scene_glass(on)
+
+
+# The scene's glass floor (SCENE_GLASS): the glass surfaces' vertex alpha (the
+# glass shader's opacity) raised to the kind's floor, in a copy of the mesh.
+func _scene_glass(on: bool) -> void:
+	var floor_a := float(SCENE_GLASS.get(String(kind), 0.0))
+	if _glass == null or floor_a <= 0.0 or (_bare_mesh != null and not on):
+		return
+	if not on:
+		if _clear_mesh != null:
+			_mesh.mesh = _clear_mesh
+			_clear_mesh = null
+			_surfaces()
+		return
+	if _clear_mesh != null or _bare_mesh != null:
+		return
+	var src := _mesh.mesh as ArrayMesh
+	var out := ArrayMesh.new()
+	for i in src.get_surface_count():
+		var arrays := src.surface_get_arrays(i)
+		var mat := src.surface_get_material(i)
+		if mat != null and mat.resource_name == "creature_glass" and arrays[Mesh.ARRAY_COLOR] != null:
+			var cols: PackedColorArray = arrays[Mesh.ARRAY_COLOR]
+			for k in cols.size():
+				cols[k].a = maxf(cols[k].a, floor_a)
+			arrays[Mesh.ARRAY_COLOR] = cols
+		var flags := src.surface_get_format(i) & Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS
+		out.add_surface_from_arrays(src.surface_get_primitive_type(i), arrays, [], {}, flags)
+		out.surface_set_material(i, mat)
+		out.surface_set_name(i, src.surface_get_name(i))
+	_clear_mesh = src
+	_mesh.mesh = out
+	_surfaces()
 
 
 ## A socket by name (a node that follows its bone): the design's glow points
@@ -723,7 +769,11 @@ func _on_finished(anim: StringName) -> void:
 func _ink() -> void:
 	if _outline == null:
 		return
-	_outline.set_shader_parameter("ink", HUSH_INK if form == &"hush" else (GUARD_INK if guard else CreatureGear.INK))
+	# D29's rim: the ink's alpha tints it by the body's own paint (darker, and
+	# of the figure's hue), so the line no longer fades through the ground's gray.
+	var ink: Color = HUSH_INK if form == &"hush" else (GUARD_INK if guard else CreatureGear.INK)
+	ink.a = 1.0 - RIM_TINT
+	_outline.set_shader_parameter("ink", ink)
 	_outline.set_shader_parameter("width_px", OUTLINE_PX * (0.7 if form == &"hush" else 1.0))
 
 

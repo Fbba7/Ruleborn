@@ -7,7 +7,7 @@ extends RefCounted
 ## so this is ours). Gear is coloured by vertex, drawn with the character's own
 ## toon material, and sized by the kind's height and chest from the manifest.
 
-const SASH := Color("#761222")
+const SASH := Color("#4C0A18")
 const SASH_TRIM := Color("#F2C25C")
 const BRASS := Color("#C8963E")
 const LANTERN_GLOW := Color("#FFD68A")
@@ -199,6 +199,14 @@ static func crew_kit(c: CreatureModel, colour: Color) -> Node3D:
 	# one band down to it (two pixels tall on screen, a step and a shade read
 	# alike), and the body's outline inks its rim, for M113's triangles.
 	var deep := colour.darkened(0.6)
+	# A kind the scene draws dark (the Emberling's coal) lights its scarf a
+	# little from within, so the role's colour is not drawn down to the
+	# ground's gray with the body (Q3; at 0.31 and up the glow runs hot, so the
+	# scarf reads as a lit cloth at the heist's size).
+	var glow := float(CreatureModel.SCARF_GLOW.get(String(c.kind), 0.0))
+	# and paints it lighter, against the scene's dimming, so its value clears
+	# the carpet's mid-tone rather than landing on it.
+	colour = colour.lightened(float(CreatureModel.SCARF_LIGHT.get(String(c.kind), 0.0)))
 	var n := SCARF_SEGMENTS
 	for i in n:
 		var a0 := TAU * float(i) / float(n)
@@ -212,7 +220,7 @@ static func crew_kit(c: CreatureModel, colour: Color) -> Node3D:
 		for k: int in [0, 1, 2, 0, 2, 3]:
 			var low := k < 2
 			_vertex(st, [p00, p10, p11, p01][k] as Vector3, [n0, n1, n1, n0][k] as Vector3, deep if low else colour,
-				0.0 if low else 0.15, 0.0)
+				0.0 if low else 0.15, glow)
 		# The collar: from the band's top it spreads over the shoulders, so the
 		# heist's high camera sees the role's colour round the neck from above,
 		# whichever way the figure faces.
@@ -226,7 +234,7 @@ static func crew_kit(c: CreatureModel, colour: Color) -> Node3D:
 		var q11 := Vector3(cos(a1) * r_in, y_in, sin(a1) * r_in)
 		var m0 := Vector3(cos(a0), 1.4, sin(a0)).normalized()
 		var m1 := Vector3(cos(a1), 1.4, sin(a1)).normalized()
-		_quad(st, [q00, q10, q11, q01], [m0, m1, m1, m0], colour.lightened(0.3), 0.15, 0.0)
+		_quad(st, [q00, q10, q11, q01], [m0, m1, m1, m0], colour.lightened(0.3), 0.15, glow)
 	# The two ends, hanging at the front (+Z in the export's frame, which the
 	# chest bone keeps): broad and slightly apart. Behind, the body hides them.
 	for side: float in [-1.0, 1.0]:
@@ -234,7 +242,7 @@ static func crew_kit(c: CreatureModel, colour: Color) -> Node3D:
 		var tip := top + Vector3(side * rad * 0.12, -rad * 1.4, rad * 0.12)
 		var x := Vector3(w * 0.5, 0.0, 0.0)
 		var out := Vector3(0.0, 0.0, 1.0)
-		_quad(st, [top - x, top + x, tip + x, tip - x], [out, out, out, out], colour, 0.15, 0.0)
+		_quad(st, [top - x, top + x, tip + x, tip - x], [out, out, out, out], colour, 0.15, glow)
 	holder.set_meta("merged", c.merge_into_body(st.commit_to_arrays(), &"chest", Vector3(0.0, rad * 0.55, 0.0)))
 	holder.set_meta("parts", [])
 	c.add_child(holder)
