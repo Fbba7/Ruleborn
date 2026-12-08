@@ -82,6 +82,7 @@ Ready at `ready_sha` in `docs/progress/status/LL1.json`, where the full checks a
 **Code review before the handoff:**
 - Every island on a look now follows the hour: StagePlan's outer isles kept the whole lift and lost their light cards. Test `_second_isle`, red first.
 - The soft-tone test holds the shader to its tones.
+- The look's list of see-through marks drops its dead entries within an hour (1f39af92): a long heist added one entry per ring or blob until the next change of hour. Test `_marks_bounded`, red first (510 entries).
 - The remaining notes for the verifier are in the audit README, "Code review before the handoff".
 
 ### The fourth resync (send-back of 1 December 2026, 21:05Z), point by point
