@@ -61,6 +61,26 @@
       "feedback": "It is way better but:\n- General: some shadows are too dark\n- there are places where there are random shadows that should not exist like close to the bushes\n- the shadows in big buildings are okay but in bushes are weird",
       "source": "page",
       "recordedAt": "2026-12-02T01:19:23Z"
+    },
+    {
+      "id": "V5",
+      "review": "R4",
+      "day": "2026-12-02",
+      "at": "2026-12-02T09:27:36Z",
+      "kind": "first",
+      "verdict": "notenough",
+      "areas": [
+        "shape",
+        "colour",
+        "motion",
+        "screen"
+      ],
+      "scene": 4,
+      "piece": 12,
+      "feedback": "",
+      "source": "page",
+      "recordedAt": "2026-12-02T09:28:46Z",
+      "note": "No words; the owner chose the areas shape, colour and materials, animation and effects, screen and UI. The overseer read them as asks for the marks themselves (A6) and said so in its reply."
     }
   ],
   "asks": [
@@ -72,7 +92,7 @@
         "V1",
         "V2"
       ],
-      "means": "The vault is the objective, so it must read as the most important building. It becomes the largest building of the realm: about 1.6 times its present height and width at the play camera, taller and wider than any other building. Its base stays on its own tile, the crew's lanes stay open, and heads and markers beside it stay at least 80% visible.",
+      "means": "The vault is the objective, so it must read as the most important building. It becomes the largest building by mass and footprint: about 1.6 times its present height and width, covering at the play camera at least 1.5 times the screen area of every building in the heist pictures, and as wide as the heist test allows against the storehouse at home; slim spires and the kit's kinds may stand taller (D28, D29). Its base stays on its own tile, the crew's lanes stay open, and heads and markers beside it stay at least 80% visible.",
       "decision": "D20",
       "request": "OV-R3",
       "task": "3D1-WM1-buildings",
@@ -257,6 +277,36 @@
           "status": "building",
           "at": "2026-12-02T04:05:23Z",
           "note": "LL1 is building the light task with it."
+        }
+      ]
+    },
+    {
+      "id": "A6",
+      "day": "2026-12-02",
+      "title": "Stealth marks with a finished shape, colour and motion",
+      "from": [
+        "V5"
+      ],
+      "means": "Read from the areas the owner chose (no words): every mark on the ground has soft edges that follow the ground (shape); the marks use the game's painted palette, not a flat red wash (colour); zones ease in and out when a guard is chosen, the meter fills smoothly and a state change swells in real time, not as a time-lapse (motion); and the marks stay legible at the play camera, not only close up (screen).",
+      "decision": "D30",
+      "request": "OV-R13",
+      "task": "3D3-SM1-orders",
+      "status": "lead",
+      "steps": [
+        {
+          "status": "recorded",
+          "at": "2026-12-02T09:28:46Z",
+          "note": "Written under review R4 in owner-audit.md, with the owner's scores (4 and 12) and areas; no words."
+        },
+        {
+          "status": "planned",
+          "at": "2026-12-02T09:28:46Z",
+          "note": "Plan section 12, decision D30; the card of 3D3-SM1-orders in phase3-tasks.md."
+        },
+        {
+          "status": "lead",
+          "at": "2026-12-02T09:28:46Z",
+          "note": "Request OV-R13 to the lead, for SM1."
         }
       ]
     }

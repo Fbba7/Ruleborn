@@ -30,6 +30,7 @@ The six tasks of phase 3, "Stealth and orders" ([`plan.md`](plan.md), section 6)
 | 3D3-DT1-cover | DT1 (data) | Opus 5.5, high | 2 | 3D3-DT1-orders |
 | 3D3-SM1-stealth | SM1 (stealth markers) | Opus 5.5, medium | 11 | 3D3-DT1-sight, 3D3-DT1-cover; 3D1-SC1-screen merged |
 | 3D3-SM1-orders | SM1 (stealth markers) | Opus 5.5, medium | 10 | 3D3-DT1-orders, 3D3-SM1-stealth |
+| 3D3-SM1-finish | SM1 (stealth markers) | Opus 5.5, medium | 3 | 3D3-SM1-orders merged without D30's bullet (else not opened) |
 | 3D3-M1-findit | M1 (measure) | Sonnet 5.5, medium | 4 | 3D3-SM1-orders; 3D1-M1-slice merged |
 
 The data tasks change `sim/` and `client/ext/`, so they run at effort high (order 7). The three data tasks run one after the other on one seat, because they all move code in `sim/src/lib.rs`. 3D3-DT1-cover was added on 1 December 2026 (plan section 12, D23), when 3D3-DT1-sight's rewording of the cover table left the bush rule to the screen.
@@ -78,7 +79,24 @@ The data tasks change `sim/` and `client/ext/`, so they run at effort high (orde
 - **Cost.** `foresee()` is called when the target tile changes, not every frame. The heist holds its frame budget of §21.3 while the player drags a target, measured on the pilot realm's largest island.
 - **The preview is honest.** A test gives the order after a preview and shows the crew is seen where the mark said, or not seen when it said safe.
 - **One finish for every mark on the ground** (D27, the overseer's look at 3D3-SM1-stealth). The path, the seen point and the noise reach are painted marks with soft edges that follow the ground, and the stealth zones are brought to the same finish: no hard square tile outlines. The hide ring is told apart from the heard ripples, and the open and closed eye icons are told apart in gray at play size.
-- **Proof.** Three pictures (a safe order, a seen order, a loud order), one picture of the stealth zones before and after their new edges, and one clip of a dragged target. Rules 4 and 5.
+- **Colour, motion and size** (D30, the owner's verdict on review R4: shape, colour, motion, screen). The marks use the game's painted palette, not a flat red wash; the zones ease in and out when a guard is chosen; the meter fills smoothly and a state change swells in real time; every mark stays legible at the play camera, not only close up.
+- **Proof.** Three pictures (a safe order, a seen order, a loud order), one picture of the stealth zones before and after their new edges, a real-time clip of a guard rising from Unaware to Alerted, and one clip of a dragged target. Rules 4 and 5.
+
+### 3D3-SM1-finish
+
+**Opened only if** 3D3-SM1-orders merges before its card carried D30's "colour, motion and size" (it was under review when the owner's verdict on review R4 came in). Otherwise this task is closed unopened.
+
+**Open, 7 December 2026** (plan D32): 3D3-SM1-orders merged first, so this task opens, with the video audit's three world items added ([`audit/video-audit-2026-12-03.md`](audit/video-audit-2026-12-03.md); the plan's fifth adjustment).
+
+**Files.** As 3D3-SM1-stealth, plus the world-event files the three audit items need. One holder per file (plan section 7): the lead checks that no running task holds them before it starts this one, and names them in the launch prompt.
+
+**Done when:**
+- the bullets "one finish for every mark on the ground" (D27) and "colour, motion and size" (D30) of 3D3-SM1-orders hold for every mark the two stealth tasks draw, with the pictures and the real-time clip that card names;
+- **the alarm has a visible cause** (audit L-D4-S31-05): each alarm step plays a ping in the world at its source (the guard who saw, the ward that rang), readable at today's camera in a real-time clip, and the alarm panel pulses with the step;
+- **a capture is seen** (audit D7-S31-08): a caught member is shown being caught at its spot, with a short burst and a callout there; it does not just vanish, and the camera does not jump;
+- **marks stay in the playfield** (audit D4-S23-02): no world mark draws over the HUD's panels, in the heist or the replay, shown in a picture of each;
+- heist_play, the main picture, shows an aimed order and an alarm step, and its blind before-and-after reads "clear" or "large" (plan D32);
+- Q1, Q4 and Q6 still pass; rules 4 and 5.
 
 ### 3D3-M1-findit
 

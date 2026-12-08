@@ -2,8 +2,8 @@
   "_comment": "The live backlog (docs/guides/agent-protocol.md, 'The task format'); the lead writes it on main. Since 25 November 2026 the product tasks are the 3D quality wave (docs/art/3d-quality/plan.md, section 6 'Phases' and section 7 'Tracks'), started by the owner (CLAUDE.md order 1). Models and efforts follow CLAUDE.md order 7: each task names its model and effort; every task is reviewed by a verifier on Opus 5.5 at effort high before it merges. Tasks of the UI wave are kept below as history. Owner tasks (assigned_to 'owner') are never claimed by an agent.",
   "wave": "3D quality wave",
   "phase": 1,
-  "updated_at": "2026-12-02T04:30:00Z",
-  "updated_by": "lead",
+  "updated_at": "2026-12-08T04:05:00Z",
+  "updated_by": "lead (cycle 273)",
   "stop_at": "2026-12-08T21:00:00Z",
   "lease_hours": 3,
   "status_every_minutes": 45,
@@ -595,7 +595,7 @@
       "phase": 1,
       "role": "LL1",
       "model": "Opus 5.5",
-      "effort": "medium",
+      "effort": "high",
       "assigned_to": "LL1",
       "files": [
         "client/world/world_look.gd",
@@ -615,7 +615,8 @@
         "3D1-LL1-shadows"
       ],
       "done_when": [
-        "the design's colours show as designed (the colour error fixed, with a test); buildings, props and ground are shaded softly, with a lit top, a middle side and a dark side from one key light, and no ink outline; figures keep their outline for now (3D1-AC1-actors decides); each of dawn, noon, dusk and night looks different on sight; at dawn, dusk and night the thrown shadows and patches of every realm take the hour's tint and soften at a low sun, never a near-black hard pool, and a self-shadow never blackens a whole side (D24: emberreach at 19 by the vault and verdant at 23 are named); no realm's picture at any hour is worse than main before the shadow pass, in a blind pick; windows and lamps are lit at dusk and night, with glow drawn by light cards and no full-screen pass; the assembled kit gets darker creases, undersides and wall feet (at most 3 hours); rules 1 to 7.",
+        "the design's colours show as designed (the colour error fixed, with a test); buildings, props and ground are shaded softly, with a lit top, a middle side and a dark side from one key light, and no ink outline on the sculpted models (the assembled kit keeps its ink until each piece is replaced by its sculpted model, D28); figures keep their outline for now (3D1-AC1-actors decides); each of dawn, noon, dusk and night looks different on sight; at dawn, dusk and night the thrown shadows and patches of every realm take the hour's tint and soften at a low sun, never a near-black hard pool, and a self-shadow never blackens a whole side (D24: emberreach at 19 by the vault and verdant at 23 are named); no realm's picture at any hour is worse than main before the shadow pass, in a blind pick; in gray, every thrown shadow and patch stays at least 60% as bright as the lit ground beside it, and faces turned from the sun get bounced light, so no side goes black (D26, the owner's \"some shadows are too dark\"); grass clumps, flowers and petals cast no patch and no shadow, and bushes and hedges throw one soft shadow shaped like the bush, while the big buildings keep theirs (D26, \"random shadows ... close to the bushes\", \"in bushes are weird\"); windows and lamps are lit at dusk and night, with glow drawn by light cards and no full-screen pass; the assembled kit gets darker creases, undersides and wall feet (at most 3 hours); rules 1 to 7.",
+        "D28 (OV-R11, cycle 258, from the card): the assembled kit keeps its ink until each piece is replaced by its sculpted model; the verifier judges D24 on the branch with the ink kept (LL1's one-commit swap c770d21d plus world_tests' material check counting kit ink)",
         "D26 (OV-R9, cycle 250, from the card): in gray, every thrown shadow and patch stays at least 60% as bright as the lit ground beside it, tinted to the hour, never near-black, and faces turned from the sun get bounced light, so no side goes black; grass clumps, flowers and petals cast no patch and no shadow, and bushes and hedges throw one soft shadow shaped like the bush, while the big buildings keep theirs",
         "Fourth adjustment (cycle 225, OV-R2): look_paint.gd and look_flora.gd are the ground's (3D1-GR1-ground); if the colour fix needs one before GR1 starts, LL1 asks the lead, who lends it for this task",
         "Kept from the seeded card: The design's colours show as designed (colour error fixed, with a test)",
@@ -628,27 +629,30 @@
         "The lead writes the verifier's result in docs/art/3d-quality/audit/verdicts.md in the cycle of the review, and tells the overseer of hand-offs in docs/progress/requests.md",
         "OV-R5 / D21 (owner's verdict on R2, 1 December 2026): the slice is judged on the whole heist_play picture (at least 16 of 20 with no line at 0, scored blind); this task's lines (three tones, materials, ground) are among the ones the owner named, and a slice that falls short on them sends this layer back",
         "OV-R7 (cycle 244, D24): carries the shadow pass's low-light points 1 and 2 of the 21:05Z send-back (emberreach at 19 by the vault, verdant at 23) and any other-realm low-light loss recorded at the shadow pass's merge; merges only when no realm at any hour is worse than main before the shadow pass, in a blind pick",
-        "D26 (2): the verifier first looks at the calibration pictures in docs/art/3d-quality/reference/README.md before it scores a whole picture; the slice's exit counts the lower of the verifier's and the overseer's whole-picture scores"
+        "D26 (2): the verifier first looks at the calibration pictures in docs/art/3d-quality/reference/README.md before it scores a whole picture; the slice's exit counts the lower of the verifier's and the overseer's whole-picture scores",
+        "LL1-R8 (cycle 262): client/world/look_light_card.gdshader(.uid) and look_light_cards.gd.uid are the light cards' own shader and Godot uid files, part of the glow the card asks for; granted to this task at its merge"
       ],
       "gate_items": [],
-      "attempts": 0,
+      "attempts": 2,
       "estimate_h": 14,
       "tier": 2,
       "critical": false,
       "state": "open",
       "claim": null,
-      "prior_branch": null,
-      "prior_sha": null,
+      "prior_branch": "claude/3d-light",
+      "prior_sha": "52ea99294aff20b44ab11c3fa4684a0a7c4bfb5c",
       "ready_sha": null,
       "merged_sha": null,
       "exceptions": [
         "client/world/world_view.gd",
         "client/world/realm_kit.gd",
         "client/world/stage_town.gd",
-        "client/tests/world_tests.gd"
+        "client/tests/world_tests.gd",
+        "client/world/look_light_card.gdshader*",
+        "client/world/look_light_cards.gd.uid"
       ],
-      "updated_at": "2026-12-02T02:45:00Z",
-      "updated_by": "lead (cycle 251)"
+      "updated_at": "2026-12-08T04:05:00Z",
+      "updated_by": "lead (cycle 273)"
     },
     {
       "id": "3D1-GR1-ground",
@@ -719,7 +723,9 @@
         "3D1-WM1-hero-piece"
       ],
       "done_when": [
-        "each of the slice's other building kinds loads from a sculpted model at the look the slice shows, at both detail levels, in the realm's colours; each is named from its gray shape at play size; the models stay inside the budgets the overseer set after the hero piece; rules 1 to 7.",
+        "each of the slice's other building kinds loads from a sculpted model at the look the slice shows, at both detail levels, in the realm's colours; each is named from its gray shape at play size; the vault is brought to the same conditions and becomes the largest building of the realm (`plan.md` section 12, D20: about 1.6 times its height and width at the play camera, the largest building by mass and footprint, covering at the play camera at least 1.5 times the screen area of every building in the heist pictures (the hearth, the garden), and against the storehouse at home as wide as the heist test's 3.0 m allows (slim spires such as the star well and the guardian post, and the kit's kinds, stay out of the comparison and may stand taller; D28, D29), its base on its own tile, the crew's lanes open, heads and markers by it at least 80% visible), and the vault scores 20 of 20 on the scoring sheet (D20, the owner's verdict of 13:21Z: lines 1 to 7 each at 2, at the play camera and at the close zoom, scored blind by the verifier; the dome's shade side clearly darker than its lit side and its tiles reading at play size); each building's bytes are reported; the models stay inside the budgets of `plan.md` section 5; the conditions of the route decision hold (`plan.md` section 6, \"The decision\": the shade side of each main form at least 40 gray levels darker than its lit side; detail that reads at the play camera first; the base stands off the ground in gray; one neutral bake tinted by the game); rules 1 to 7.",
+        "D29 (OV-R12, cycle 262, from the card): the vault covers at least 1.5 times the screen area of every building in the heist pictures (the hearth, the garden), and against the storehouse at home as wide as the heist test's 3.0 m allows; spires and the kit's kinds stay out of the comparison; every head beside it at least 80% seen",
+        "D28 (OV-R11, cycle 258, from the card): the vault is the largest building by mass and footprint, covering at the play camera at least 1.5 times the screen area of any other building; slim spires such as the star well and the guardian post may stand taller",
         "Route decision (overseer, 1 December 2026, LEAD-OV2: the route spreads; plan.md section 6, \"The decision\", D18): the shade side of each main form at least 40 gray levels darker than its lit side; detail that reads at the play camera first; the base stands off the ground in gray; one neutral bake tinted by the game",
         "The vault is brought to the route decision's first condition inside this task (LEAD-OV2's answer)",
         "Fourth adjustment (cycle 225, OV-R2): WM1 puts the first building's pictures in the task's audit folder and says so in its status file; the lead tells the overseer the same cycle; WM1 goes on without waiting for the answer. Starts only once the overseer's route decision is written in plan.md section 6; no longer waits for the owner's verdict",
@@ -751,10 +757,11 @@
         "client/world/fx_ground.gd",
         "client/world/stage_town.gd",
         "client/tests/world_tests.gd",
-        "client/tests/run.gd"
+        "client/tests/run.gd",
+        "client/tests/look_light_shadows_tests.gd"
       ],
-      "updated_at": "2026-12-02T00:40:00Z",
-      "updated_by": "lead (cycle 248)"
+      "updated_at": "2026-12-02T05:35:00Z",
+      "updated_by": "lead (cycle 256)"
     },
     {
       "id": "3D1-KT1-props",
@@ -832,14 +839,17 @@
         "3D1-LL1-shadows"
       ],
       "done_when": [
-        "each figure in the heist has its own shadow; under 5% of a figure's pixels sit near the ground's gray (Q3); crew are told from guards at a glance; the slice's cast has a sneak clip told apart from walk and run; one picture shows the figures with their thin outline and without it, on the softly shaded world, and the builder recommends one; figures that share a tile or stand together by the vault are drawn apart, so that each head is at least 80% visible (Q4), with no change to where the game's rules place them; a simpler figure is drawn at distance where the budget needs it, with nothing lost at the play camera; `art/design/` is not edited; rules 1 to 7.",
+        "each figure in the heist has its own shadow; under 5% of a figure's pixels sit near the ground's gray (Q3), measured on every pixel; the outline's edge does not fade through the ground's gray but is a darker, tinted rim (D29; AC1 changes the outline's line in LL1's files by an exception the lead grants once 3D1-LL1-light is on main); crew are told from guards at a glance; the slice's cast has a sneak clip told apart from walk and run; one picture shows the figures with their thin outline and without it, on the softly shaded world, and the builder recommends one; figures that share a tile or stand together by the vault are drawn apart, so that each head is at least 80% visible (Q4), with no change to where the game's rules place them; a simpler figure is drawn at distance where the budget needs it, with nothing lost at the play camera; `art/design/` is not edited; rules 1 to 7.",
+        "D29 (OV-R12, cycle 262, from the card): Q3 is measured on every pixel; the outline's edge is a darker, tinted rim with no fade through the ground's gray; AC1 changes the outline's line in LL1's files by an exception the lead grants once 3D1-LL1-light is on main",
         "Starts now in its own files (D27, OV-R10; deps to start: 3D1-LL1-shadows, merged); merges only after 3D1-LL1-light is on main, with its pictures rendered and checked on that main: build and revise now, bring main in and re-render before marking ready",
         "Kept from the seeded card: Plan section 5, L5 and the sneak clip of L6, on the slice's cast; art/design/ not edited",
         "Rules 1 to 7 of docs/art/3d-quality/phase1-tasks.md: read reference/README.md (the bar and the scoring sheet), plan.md sections 4 to 8 and the card first; at least three look-and-revise rounds scored with the scoring sheet on the task's lines, each round's pictures kept in the task's audit folder; before (from the main it started on) and after pictures of every audit picture it touches, same settings; the score on the task's lines in the handoff, with what is still missing; nothing of another game copied; mask figures and the budget: line no worse than main; bash tools/run_checks.sh passes",
         "Verifier (plan section 8): reads reference/README.md and plan sections 4 and 8, runs the blind before-and-after comparison, scores the task's lines with the scoring sheet without reading the builder's score; merges only on a gain of 'clear' or 'large' on its main picture, with no picture worse",
         "Merges only after 3D1-M1-audit-set has merged and day 0 is stored",
         "Done-when from the overseer's card in docs/art/3d-quality/phase1-tasks.md (cycle 224, order 9); where this list and the card differ, the card wins",
-        "The lead writes the verifier's result in docs/art/3d-quality/audit/verdicts.md in the cycle of the review, and tells the overseer of hand-offs in docs/progress/requests.md"
+        "The lead writes the verifier's result in docs/art/3d-quality/audit/verdicts.md in the cycle of the review, and tells the overseer of hand-offs in docs/progress/requests.md",
+        "AC1-R6 (cycle 258): client/world/fx_motion.gd is lent for one line only, model_clip returning \"sneak\" for the 'Crouch' gait, and its doc comment; a model without a sneak clip falls back to walk",
+        "AC1-R8 (cycle 259): client/tests/heist_fx_tests.gd is lent for lines 286-293 only: the crouch case expects \"sneak\" and \"sneak\" joins the clips a figure may be played; the check stays exact"
       ],
       "gate_items": [],
       "attempts": 0,
@@ -852,9 +862,13 @@
       "prior_sha": null,
       "ready_sha": null,
       "merged_sha": null,
-      "exceptions": [],
-      "updated_at": "2026-12-02T04:30:00Z",
-      "updated_by": "lead"
+      "exceptions": [
+        "client/tests/creature_tests.gd",
+        "client/world/fx_motion.gd",
+        "client/tests/heist_fx_tests.gd"
+      ],
+      "updated_at": "2026-12-02T07:00:00Z",
+      "updated_by": "lead (cycle 259)"
     },
     {
       "id": "3D1-LL1-life",
@@ -1003,102 +1017,12 @@
       "updated_by": "lead"
     },
     {
-      "id": "3D3-DT1-orders",
-      "title": "Order previews: noise(), route() and foresee(), from the frozen data spec",
-      "phase": 3,
-      "role": "DT1",
-      "model": "Opus 5.5",
-      "effort": "high",
-      "assigned_to": "DT1",
-      "files": [
-        "sim/src/lib.rs",
-        "sim/src/guard.rs",
-        "sim/src/tests.rs",
-        "client/ext/src/lib.rs",
-        "client/ext/src/tests.rs",
-        "docs/art/3d-quality/data-spec.md"
-      ],
-      "deps": [
-        "3D3-DT1-sight"
-      ],
-      "done_when": [
-        "noise(x, y, gait), route(actor, x, y) and foresee(actor, x, y, ticks) exist as the spec's sections 6 and 7 describe them; phase_noise calls sound_reach and MoveTo calls route_for; a preview never spends a wall pass (a test); foresee never touches the heist's own world, its command log or its replay (a test comparing the replay's bytes before and after 1,000 calls); a test shows foresee's seen_tick and arrives equal what then happens; foresee at its cap of 300 ticks is timed on the pilot realm's largest island in the client's build and the figure added to section 8 (over 4 ms: say so in requests.md, lower nothing); the golden replay tests pass unchanged; bash tools/run_checks.sh passes",
-        "Rules 1 to 6 of docs/art/3d-quality/phase3-tasks.md (read data-spec.md whole, plan.md sections 4.2 and 9, then the card; the data spec is frozen; the simulation's results do not change; the slice's gains Q1, Q4, Q6 are kept; before and after pictures of marker tasks in docs/art/3d-quality/audit/<task>/; the Superpowers skills and the verifier of orders 7 and 8)",
-        "Opens not before 3D1-SC1-screen has merged, and only on a seat no phase 1 art task is waiting for (phase3-tasks.md, 'When these tasks may start')",
-        "Done-when from the overseer's card in docs/art/3d-quality/phase3-tasks.md (seeded in cycle 231); where this list and the card differ, the card wins"
-      ],
-      "gate_items": [],
-      "attempts": 0,
-      "estimate_h": 8,
-      "tier": 2,
-      "critical": false,
-      "state": "merged",
-      "claim": null,
-      "prior_branch": null,
-      "prior_sha": null,
-      "ready_sha": null,
-      "merged_sha": "d9a0f5a9",
-      "exceptions": [
-        "sim/systems.json"
-      ],
-      "updated_at": "2026-12-01T20:25:00Z",
-      "updated_by": "lead (cycle 240)"
-    },
-    {
-      "id": "3D3-SM1-stealth",
-      "title": "Stealth markers (Q7): three zones, hiding places, the suspicion meter, six state icons, heard",
-      "phase": 3,
-      "role": "SM1",
-      "model": "Opus 5.5",
-      "effort": "medium",
-      "assigned_to": "SM1",
-      "files": [
-        "client/world/stealth_*.gd",
-        "client/tests/stealth*_tests.gd*",
-        "docs/art/3d-quality/audit/3D3-SM1-stealth/**"
-      ],
-      "deps": [
-        "3D3-DT1-sight",
-        "3D3-DT1-cover",
-        "3D1-SC1-screen"
-      ],
-      "done_when": [
-        "Q7: three zones of the chosen (or nearest) guard on the ground from zones(), told apart by tone, the corner of the eye fainter, other guards a thin cone; hiding places (unlit tiles, and the tiles that hide a crew member now, cover() bit 4, D23) marked only inside a shown zone; the screen never counts the crew in a bush itself; each guard's suspicion as one meter on its own marker toward 200, 600, 1000; six states with their own icons, told apart in gray at play size, a change seen within half a second, the screen never computes the state; heard shows where a sound came from; proof: one picture per state, zones on flat ground and across a height change, a 10-second clip Unaware to Alerted and back; text at 200% and high contrast pass; no frozen contract changes",
-        "Files: new files of its own beside fx_ground.gd in client/world/ (named in its status file; the lead widens the claim to those names), and the calls that hook them into world_view.gd and overlay_hud.gd (lead exceptions at the merge); it does not edit fx_*.gd or law_fx*.gd (3D1-LL1-life holds them)",
-        "Rules 1 to 6 of docs/art/3d-quality/phase3-tasks.md (read data-spec.md whole, plan.md sections 4.2 and 9, then the card; the data spec is frozen; the simulation's results do not change; the slice's gains Q1, Q4, Q6 are kept; before and after pictures of marker tasks in docs/art/3d-quality/audit/<task>/; the Superpowers skills and the verifier of orders 7 and 8)",
-        "Opens not before 3D1-SC1-screen has merged, and only on a seat no phase 1 art task is waiting for (phase3-tasks.md, 'When these tasks may start')",
-        "Done-when from the overseer's card in docs/art/3d-quality/phase3-tasks.md (seeded in cycle 231); where this list and the card differ, the card wins",
-        "OV-R6 (cycle 244, plan.md section 12 D23): deps gain 3D3-DT1-cover; the hiding places come from cover() bit 4 'hides now' (today's branch reads bits 2 and 3); it merges only after 3D3-DT1-cover",
-        "SM1-R3 (cycle 246): stealth_anchors.gd's marker draws are data drawing; one screens.data_files line for client/world/stealth_anchors.gd in tools/ui_bake/budgets.json (exception), no raise"
-      ],
-      "gate_items": [],
-      "attempts": 0,
-      "estimate_h": 11,
-      "tier": 2,
-      "critical": false,
-      "state": "merged",
-      "claim": null,
-      "prior_branch": null,
-      "prior_sha": null,
-      "ready_sha": "ccce013c",
-      "merged_sha": "9cbd538a",
-      "exceptions": [
-        "tools/ui_bake/budgets.json",
-        "client/tests/run.gd",
-        "client/world/world_view.gd",
-        "client/world/stealth_anchors.gd.uid",
-        "client/world/stealth_zones.gd.uid"
-      ],
-      "updated_at": "2026-12-02T02:30:00Z",
-      "updated_by": "lead (cycle 250)"
-    },
-    {
       "id": "3D3-SM1-orders",
       "title": "Order previews on screen (Q8): path, where the crew will be seen, how loud",
       "phase": 3,
       "role": "SM1",
       "model": "Opus 5.5",
-      "effort": "medium",
+      "effort": "high",
       "assigned_to": "SM1",
       "files": [
         "client/world/stealth_*.gd",
@@ -1118,19 +1042,72 @@
         "Done-when from the overseer's card in docs/art/3d-quality/phase3-tasks.md (seeded in cycle 231); where this list and the card differ, the card wins"
       ],
       "gate_items": [],
-      "attempts": 0,
+      "attempts": 1,
       "estimate_h": 10,
+      "tier": 2,
+      "critical": false,
+      "state": "merged",
+      "claim": null,
+      "prior_branch": "claude/3d-stealth-markers",
+      "prior_sha": "1a9d6821",
+      "ready_sha": "5ab900d2c000a81e461f3efd6e66137b75a41d2a",
+      "merged_sha": "fd612638",
+      "exceptions": [
+        "client/world/world_view.gd",
+        "client/scripts/heist_screen.gd",
+        "client/world/stealth_*.gd.uid"
+      ],
+      "updated_at": "2026-12-02T10:45:00Z",
+      "updated_by": "lead (cycle 264)"
+    },
+    {
+      "id": "3D3-SM1-finish",
+      "title": "Stealth marks finished (D27, D30) and the audit's three world items: the alarm's visible cause, a capture seen, marks kept in the playfield",
+      "phase": 3,
+      "role": "SM1",
+      "model": "Opus 5.5",
+      "effort": "high",
+      "assigned_to": "SM1",
+      "files": [
+        "client/world/stealth_*.gd",
+        "client/world/stealth_*.gd.uid",
+        "client/tests/stealth*_tests.gd*",
+        "docs/art/3d-quality/audit/3D3-SM1-finish/**"
+      ],
+      "deps": [
+        "3D3-SM1-orders"
+      ],
+      "done_when": [
+        "The bullets 'one finish for every mark on the ground' (D27) and 'colour, motion and size' (D30) of 3D3-SM1-orders hold for every mark the two stealth tasks draw, with the pictures and the real-time clip that card names",
+        "The alarm has a visible cause (audit L-D4-S31-05): each alarm step plays a ping in the world at its source (the guard who saw, the ward that rang), readable at today's camera in a real-time clip, and the alarm panel pulses with the step",
+        "A capture is seen (audit D7-S31-08): a caught member is shown being caught at its spot, with a short burst and a callout there; it does not just vanish, and the camera does not jump",
+        "Marks stay in the playfield (audit D4-S23-02): no world mark draws over the HUD's panels, in the heist or the replay, shown in a picture of each",
+        "heist_play, the main picture, shows an aimed order and an alarm step, and its blind before-and-after reads 'clear' or 'large' (plan D32)",
+        "Q1, Q4 and Q6 still pass; rules 4 and 5 of docs/art/3d-quality/phase3-tasks.md (and rules 1 to 6 as for 3D3-SM1-orders: data-spec.md frozen, the simulation's results unchanged, the Superpowers skills and the verifier of orders 7 and 8)",
+        "Files (cycle 265, the card's 'one holder per file'): new files of its own under client/world/stealth_*.gd (the alarm ping and the capture burst live there, not in fx_*.gd or law_fx*.gd, which 3D1-LL1-life holds); hook calls in client/world/world_view.gd, client/world/overlay_hud.gd, client/scripts/heist_screen.gd, client/scripts/heist_hud.gd (the alarm panel's pulse) and client/scripts/replay_screen.gd are lead exceptions at the merge, kept to a few lines and listed in its status file; no running task holds any of them (checked in cycle 265)",
+        "Done-when from the overseer's card in docs/art/3d-quality/phase3-tasks.md (opened 7 December 2026, D32, OV-R15; seeded in cycle 265); where this list and the card differ, the card wins",
+        "The lead writes the verifier's result in docs/art/3d-quality/audit/verdicts.md in the cycle of the review"
+      ],
+      "gate_items": [],
+      "attempts": 1,
+      "estimate_h": 3,
       "tier": 2,
       "critical": false,
       "state": "open",
       "claim": null,
-      "prior_branch": null,
-      "prior_sha": null,
+      "prior_branch": "claude/3d-stealth-markers",
+      "prior_sha": "c32f09891ccf49f038b15d7db89083d8db13b94f",
       "ready_sha": null,
       "merged_sha": null,
-      "exceptions": [],
-      "updated_at": "2026-12-02T04:30:00Z",
-      "updated_by": "lead"
+      "exceptions": [
+        "client/world/world_view.gd",
+        "client/world/overlay_hud.gd",
+        "client/scripts/heist_screen.gd",
+        "client/scripts/heist_hud.gd",
+        "client/scripts/replay_screen.gd"
+      ],
+      "updated_at": "2026-12-08T04:05:00Z",
+      "updated_by": "lead (cycle 273)"
     },
     {
       "id": "3D3-M1-findit",
@@ -1860,6 +1837,174 @@
       "sent_at": "2026-12-02T02:45:00Z",
       "ack_by": "2026-12-02T05:45:00Z",
       "acked_at": null
+    },
+    {
+      "id": "M88",
+      "to": "AC1",
+      "text": "From the lead, cycle 255: AC1-R1 granted: client/tests/run.gd is in 3D1-AC1-actors' exceptions for the one line `await ActorTests.new(self, check).run()` after CreatureTests (other tasks hold lines there too: merge main first and keep every line). AC1-R2: your default stands: do not edit client/world/creature_look.gdshaderinc (3D1-LL1-light also holds it); if a round truly needs it, only neutral-default uniforms, and since you merge after LL1-light you bring main in first. AC1-R3: your default stands: the shared-tile spread stays inside CreatureModel (a pure, tested helper in actor_builder.gd); world_view.gd is not granted, it is already held by LL1-light and WM1-buildings. AC1-R4: your default stands, cast.gd is not touched. Ack this in your status file.",
+      "sent_at": "2026-12-02T04:55:00Z",
+      "ack_by": "2026-12-02T07:55:00Z",
+      "acked_at": null
+    },
+    {
+      "id": "M89",
+      "to": "AC1",
+      "text": "From the lead, cycle 256: AC1-R1 as you now ask it is granted, replacing M88's run.gd line: client/tests/creature_tests.gd is in 3D1-AC1-actors' exceptions for the one line (and its comment) at the end of CreatureTests.run() chaining `await ActorTests.new(tree, check).run()`; client/tests/run.gd is no longer in your exceptions and stays untouched. M88's answers to AC1-R2, R3 and R4 stand. Ack M88 and M89 in your status file.",
+      "sent_at": "2026-12-02T05:35:00Z",
+      "ack_by": "2026-12-02T08:35:00Z",
+      "acked_at": null
+    },
+    {
+      "id": "M90",
+      "to": "SM1",
+      "text": "From the lead, cycle 256: SM1-R4 granted: client/world/world_view.gd (the `aimed(at: Vector2)` signal after `signal held` and the two-line emit in the mouse-motion branch) and client/scripts/heist_screen.gd (the one line `StealthPreview.hook(self)` in place of `view.held.connect(open_gait_menu)`) are in 3D3-SM1-orders' exceptions, those lines only. world_view.gd is also held by 3D1-LL1-light and 3D1-WM1-buildings: before you mark ready, merge main in and keep every other task's lines. SM1-R5 goes to the overseer (LEAD-OV10); your default (the unsure tone for another gait, no spec change) applies meanwhile. Ack this in your status file.",
+      "sent_at": "2026-12-02T05:35:00Z",
+      "ack_by": "2026-12-02T08:35:00Z",
+      "acked_at": "2026-12-02T10:45:00Z"
+    },
+    {
+      "id": "M91",
+      "to": "WM1",
+      "text": "From the lead, cycle 256: WM1-R9 granted: client/tests/look_light_shadows_tests.gd is in 3D1-WM1-buildings' exceptions for the 4-line _footprint change only (the check and its assertion unchanged). 3D1-LL1-light owns the look_light*_tests files and merges before you (D25): merge main in first and keep LL1's changes. WM1-R10 goes to the overseer (LEAD-OV10); your default (the vault leads in width and mass, the slim spires keep their height, the handoff says so) applies meanwhile. Ack this in your status file.",
+      "sent_at": "2026-12-02T05:35:00Z",
+      "ack_by": "2026-12-02T08:35:00Z",
+      "acked_at": null
+    },
+    {
+      "id": "M92",
+      "to": "LL1",
+      "text": "From the lead, cycle 256: LL1-R7 goes to the overseer (LEAD-OV10), since choosing between D24 and the no-ink rule changes the card's done-when. Your default applies until the overseer answers: hand off as the card says (no kit ink, 12c9a775's look) with rounds 6 to 8 and their pictures in docs/art/3d-quality/audit/light/; the verifier will judge D24 knowing the loss is the ink, and if the overseer keeps the ink, the swap is c770d21d plus world_tests' material check. Do not wait for the answer to hand off. Ack this in your status file.",
+      "sent_at": "2026-12-02T05:35:00Z",
+      "ack_by": "2026-12-02T08:35:00Z",
+      "acked_at": null
+    },
+    {
+      "id": "M93",
+      "to": "AC1",
+      "sent_at": "2026-12-02T06:00:00Z",
+      "ack_by": "2026-12-02T09:00:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 257: AC1-R5, way (a) is granted: client/tests/creature_tests.gd, already in 3D1-AC1-actors' exceptions for the ActorTests chain (M89), also covers lines 113-116 so the guard's sash and lantern can be one mesh; the check keeps its meaning (both parts still found and asserted). Bring heist_play as close to main's 89 draw calls as you can and state the remaining difference (+1 expected) and the triangle count in the handoff and the compare report; the verifier rules on it at review."
+    },
+    {
+      "id": "M94",
+      "to": "LL1",
+      "sent_at": "2026-12-02T06:45:00Z",
+      "ack_by": "2026-12-02T09:45:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 258 (OV-R11, plan D28): the assembled kit keeps its ink until each piece is replaced by its sculpted model. 3D1-LL1-light is not merged at 52dfc6f0: apply your one-commit swap c770d21d (two arguments) plus world_tests' material check back to counting kit ink, bring main in, re-render the D24 pictures with the ink kept, re-run bash tools/run_checks.sh, and hand off with the new ready_sha. The verifier judges D24 on the branch with the ink. Your done_when in backlog.json is updated from the card."
+    },
+    {
+      "id": "M95",
+      "to": "WM1",
+      "sent_at": "2026-12-02T06:45:00Z",
+      "ack_by": "2026-12-02T09:45:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 258 (OV-R11, plan D28): your default stands, with the card's measure: the vault leads by mass and footprint, covering at the play camera at least 1.5 times the screen area of any other building; slim spires (the star well, the guardian post) may stand taller. Report the screen-area ratio in your handoff. Your done_when in backlog.json is updated from the card."
+    },
+    {
+      "id": "M96",
+      "to": "SM1",
+      "sent_at": "2026-12-02T06:45:00Z",
+      "ack_by": "2026-12-02T09:45:00Z",
+      "acked_at": "2026-12-02T10:45:00Z",
+      "text": "From the lead, cycle 258 (OV-R11, plan D28): the unsure gait tone stands; no spec change. SM1-R6: the default applies, Q8 merges without a fix to the gait menu; the lead records the gait menu's clipping at TEXT=200 as a follow-up for its owner. Note it in your handoff."
+    },
+    {
+      "id": "M97",
+      "to": "AC1",
+      "sent_at": "2026-12-02T06:45:00Z",
+      "ack_by": "2026-12-02T09:45:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 258: AC1-R6 granted: client/world/fx_motion.gd is now in 3D1-AC1-actors' exceptions for the one line (model_clip returns \"sneak\" for the 'Crouch' gait) and its doc comment; nothing else in that file. AC1-R7: sent to the overseer as LEAD-OV11; meanwhile your default applies: best effort on Q3, numbers per figure in the handoff, and the verifier judges it with the outline picture (D16)."
+    },
+    {
+      "id": "M98",
+      "to": "AC1",
+      "sent_at": "2026-12-02T07:00:00Z",
+      "ack_by": "2026-12-02T10:00:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 259: AC1-R8 granted: client/tests/heist_fx_tests.gd lines 286-293 join 3D1-AC1-actors' exceptions, only to expect \"sneak\" for model_clip(false, true, \"Crouch\", false, false) and to accept \"sneak\" among the clips a figure may be played; the check stays exact, nothing else in that file. Apply fx_motion.gd's crouch line (M97) with it. Add M98 to your acks."
+    },
+    {
+      "id": "M99",
+      "to": "WM1",
+      "sent_at": "2026-12-02T07:20:00Z",
+      "ack_by": "2026-12-02T10:20:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 260: WM1-R11 sent to the overseer as LEAD-OV12 (D28's 1.5x screen area against Q4 and the heist test's 3.0 m width). Meanwhile your default applies: the spires and the kit's kinds stay out of the area comparison; the vault's upper part grows until it covers 1.5x every broad building while every head by it stays at least 80% seen; where Q4 or the 3.0 m width test stops it first, it stops there and the handoff gives the ratio reached (round 14: 1.29x the storehouse). The width test is not loosened. Add M99 to your acks."
+    },
+    {
+      "id": "M100",
+      "to": "SM1",
+      "sent_at": "2026-12-02T07:25:00Z",
+      "ack_by": "2026-12-02T10:25:00Z",
+      "acked_at": "2026-12-02T09:19:00Z",
+      "text": "From the lead, cycle 260: the verifier sent 3D3-SM1-orders back at 1c64928f (candidate 817fea9d). One must-fix, the card's Cost line: StealthPreview.follow() (stealth_preview.gd:116-121) re-aims on every change of replay.tick(), so foresee() (up to 300 ticks) runs once per heist tick (30 a second) on the same tile while the gait menu is open. The card says foresee() is called when the target tile changes, not every frame. Fix: read foresee() again only on a change of crew member or target tile (a change of gait reads noise() alone), as the card says. If you judge a preview that follows the heist necessary for honesty, write a request to the overseer in your status file with that default (at most 4 re-reads a second, stated in the header) and keep the card's rule until it is answered. Add a test that counts foresee_calls over 60 ticks on one tile; make stealth_preview.gd's header and test 29's name say what the code does. Not blocking, fix if cheap: a test for a path across a wall (the wall tone); the README says the path comes from foresee(), it comes from route(); the far and mid zone tones nearly vanish on the cobble path and lit grass (after_heist_play, after_heist_dusk); order_loud's noise field is weak on lit grass. Blind: heist_close, zones_flat, zones_hide clear; heist_play, heist_world, heist_dusk slight; none worse. Line 9 8/20. Details in docs/art/3d-quality/audit/verdicts.md. Restart on Opus 5.5 at effort high (order 7: a send-back)."
+    },
+    {
+      "id": "M101",
+      "to": "LL1",
+      "sent_at": "2026-12-02T08:26:00Z",
+      "ack_by": "2026-12-02T11:26:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 262: the verifier sent 3D1-LL1-light back at 1e659875 (candidate 283e5a45). Blind: heist_play (the main picture), heist_close and heist_world slight; heist_dusk clear (the light cards); realm_home main picked, the branch slightly worse with a milky haze. The plan needs clear or large on the main picture. heist_play scored 5/14 (lines 1 to 7 = 1,1,1,0,0,1,1), far below the bar. D24 met (27 of 28 realm-hours at or above pre-shadow main), D26's shadows and D28's ink kept. Must-fix: (1) bring back the dark side on kit pieces through the ramp or bounce (toon_light.gdshaderinc:38,151), not by lowering shade_floor; (2) the haze: retune LIFT (up to 2.39) and GROUND_EASE (1.4) in world_look.gd:30-36, with light_gain in toon_light.gdshaderinc:48,189, until the meadow keeps main's saturation and realm_home is no worse than main; (3) re-shoot heist_play and aim for a clear gain; (4) heist_dusk is 84,808 triangles and 90 calls against main's 84,742 and 89: win them back, or ask the overseer in your status file for a stated exception with a default; (5) look_light_colour_tests.gd:76 prints SKIP when headless, so the D26 60% rule and the colour fix are not enforced in the checks: make them run headless, or say the gap plainly in your handoff. Optional: key look_light_cards.gd's _by_mesh cache by something stabler than RID (lines 32, 213). LL1-R8 is granted (the light card shader and uid files). Details in docs/art/3d-quality/audit/verdicts.md. Restart on Opus 5.5 at effort high (order 7: a send-back), resuming from 1e659875."
+    },
+    {
+      "id": "M102",
+      "to": "WM1",
+      "sent_at": "2026-12-02T08:26:00Z",
+      "ack_by": "2026-12-02T11:26:00Z",
+      "acked_at": "2026-12-02T08:44:00Z",
+      "text": "From the lead, cycle 262: the overseer answered LEAD-OV12 with D29 (OV-R12). 3D1-WM1-buildings' done_when now carries the card's text and D29's area measure (done_when items 0 and 1 on main, b9c7946a). Read them and the plan's section 12 (D29) before your next hand-off; where your default under M99 differs, D29 wins."
+    },
+    {
+      "id": "M103",
+      "to": "AC1",
+      "sent_at": "2026-12-02T08:26:00Z",
+      "ack_by": "2026-12-02T11:26:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 262: the overseer answered LEAD-OV11 with D29 (OV-R12). 3D1-AC1-actors' done_when now carries the card's text and D29 (items 0 and 1 on main, b9c7946a): Q3 is measured on every pixel, and the outline's edge becomes a darker tinted rim. client/world/creature_outline.gdshader is LL1's file; it is granted to your task once 3D1-LL1-light merges. The verifier sent 3D1-LL1-light back this cycle, so you keep waiting; your merge stays after LL1-light's (D27)."
+    },
+    {
+      "id": "M104",
+      "to": "SM1",
+      "sent_at": "2026-12-02T10:45:00Z",
+      "ack_by": "2026-12-02T13:45:00Z",
+      "acked_at": "2026-12-07T22:50:00Z",
+      "text": "From the lead, cycle 264: 3D3-SM1-orders merged at fd612638 (full checks PASS at candidate ec8e2934; the verifier on Opus 5.5 high approved M100's fix). SM1-R4's hook lines and uid files went in with it; SM1-R5's default stands; SM1-R6 stays a follow-up for the gait menu's owner (M96). No SM1 task is left: set agent_state \"done\" in your status file, push to claude/3d-stealth-markers and end your session."
+    },
+    {
+      "id": "M105",
+      "to": "LL1",
+      "sent_at": "2026-12-07T22:45:00Z",
+      "ack_by": "2026-12-08T01:45:00Z",
+      "acked_at": "2026-12-08T00:01:00Z",
+      "text": "From the lead, cycle 265 (the owner's restart of 7 December): first commit and push to claude/3d-light anything you had not pushed when the overseer interrupted you on 2 December, then finish your send-back on 3D1-LL1-light (round 17 at 090fd3ed) with D31 (OV-R14: heist_dusk at most 100 triangles and 1 draw call above main). 3D1-LL1-light merges before any other ready task (D19, D25); WM1, KT1, GR1 and AC1 wait for it. The lead could not wake your session itself (cycle 265); read this when the overseer resumes you."
+    },
+    {
+      "id": "M106",
+      "to": "SM1",
+      "sent_at": "2026-12-08T00:30:00Z",
+      "ack_by": "2026-12-08T03:30:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 268, passing on OV-R16: the overseer answered SM1-R7 with D33 (plan section 12). Its default stands: a read-only alarm_steps() in the extension and its row in data-spec.md, both lead exceptions at the merge; no replay byte, checksum, step order or sim/ file changes. If the alarm's cause cannot be read without changing sim/, stop that one item and write under \"Overseer\" in requests.md; the rest of 3D3-SM1-finish goes on. 3D3-SM1-orders is shown to the owner together with 3D3-SM1-finish, as review R5."
+    },
+    {
+      "id": "M107",
+      "to": "LL1",
+      "sent_at": "2026-12-08T04:05:00Z",
+      "ack_by": "2026-12-08T07:05:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 273: the verifier sent 3D1-LL1-light back at 52ea9929 (verdicts.md, 2026-12-08 04:05Z). Met: M101's must-fixes 1, 2, 4 and 5 (the colour test passes 8 of 8 under xvfb; heist_dusk +66 triangles and +1 call, within D31). Blocking: (1) heist_play's blind gain is still slight, and what gain there is comes from the water, not the light on the land. Give the kit a stronger lit-against-shade split and a clearer accent on the vault and house at today's camera, and re-render against main. (2) heist_close is now slightly worse than main: building contact was cut from 0.22 to 0.06 (look_shadow_patches.gd:38, OCCLUSION); bring contact back under the buildings, darkest near the walls and fading outward; and fix the white bloom on the crew and guard and the pink roof sheen in heist_close (front_fill 0.35 with bounce 0.16, toon_light.gdshaderinc:35,59; the rim term with light_gain, :250). Done means heist_close blind-rated at least 'none' against main. Not blocking: kit_toon.gdshader's comment 'The kit carries no ink' contradicts D28; the _by_mesh cache's forget() in look_light_cards.gd:32; the ease_ground lines in world_view.gd and stage_town.gd go past LL1-R4/R5's narrow grants, so name each in your handoff; the realm_kit.gd exception is unused. Use systematic-debugging and receiving-code-review; re-run the full checks before setting ready_sha."
+    },
+    {
+      "id": "M108",
+      "to": "SM1",
+      "sent_at": "2026-12-08T04:05:00Z",
+      "ack_by": "2026-12-08T07:05:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 273: the verifier sent 3D3-SM1-finish back at c32f0989 (verdicts.md, 2026-12-08 04:05Z). The code is sound and D33 is respected (cargo test 17/17 with the byte-for-byte replay; stealth suites 76/76; goldens unchanged); items 1, 4 and 6 are met. Blocking: (1) heist_play's blind gain is slight, at the audit moments and at the same moment (tick 907): the alarm step's cause does not read at play size. Make it read (stealth_alarm.gd; stealth_anchors.gd _draw_alarm): a stronger ripple, a brighter rim or a held swell; re-shoot heist_play until the gain is clear. (2) Item 2: add a real-time clip or still of a bell or found ping at its world source, with the panel pulsing, to the task's audit folder. (3) Item 3: add a capture still or clip there: the burst, the callout, the member still there, a steady camera. Minor: data-spec.md has 3 additions; keep only the alarm_steps row unless the others are approved (name them in your handoff). SM1-R8's lead exceptions (screen_heist.gd, audit.py, replay_screen.gd, lib.rs, the data-spec row) stand. Not blocking: alarm_steps edge cases (the clock counted twice, Delay read at query time, a find placed only when one guard is found); a replay eye-marker tail touches a panel edge. Use systematic-debugging and receiving-code-review; re-run the full checks before setting ready_sha."
     }
   ],
   "phase_3_closed": {
