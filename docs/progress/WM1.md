@@ -35,10 +35,10 @@
   - Tests first: `_heist_buildings`, the mipmap layers, and the batch shader in `_materials`.
 - **Item 3, the mask pass** (fe142bc3, under the lead's grant of `tools/render/mask_pass.gd`).
   - The pass reads `world_model.gdshader` as the kit's own material, a model's ground patch as ground, the vault's and the pieces' sculpted children as VAULT and PIECE, and the home town's sculpted buildings as BUILDING.
-  - Test 518 failed before the fix. Q5_LINE
+  - Test 518 failed before the fix. Q5 (`path_links_every_building`) reads true in the audit's heist_play and heist_world.
 - **Item 4, D29's area.** Re-measured after item 3, at play: the vault covers 31,184 px, against the hearth's 20,571 px, a ratio of **1.516** (c37dbc48: 1.47).
 - **Heads by the vault** (Q4): at play c0 1.0, c1 0.928, g0 1.0, g1 1.0; at close c0 1.0, c2 0.994, g1 0.965. The Scout (c0) is fully seen, against 0.94 on c37dbc48.
-- **M115: the combined figures** (this branch with KT1-props, against main 2455f3b5, which also carries KT1-props):
+- **M115: the combined figures** (this branch with KT1-props, against the integration branch 52f17197, which also carries KT1-props; "main" below is that branch):
 
   | Picture | Mesh triangles (branch / main) | Draw calls (branch / main) | Frame (branch / main) |
   |---|---:|---:|---|
@@ -49,7 +49,12 @@
 
   - heist_play is 1,285 under the shared 60,000; its outline passes are 25,275 triangles (main 27,414).
   - realm_home's draw calls are one fewer than main's. Its triangles are above main's: mesh +1,160; with the outline passes 25,630 against 25,409 (+221); the frame +1,837. M119 item 2 named only the heist's 60,000 for triangles; realm_home has no such cap, and I state the figures for the lead to judge.
-- **Code review (requesting-code-review).** REVIEW_LINE
+- **Code review (requesting-code-review).** A reviewer read the send-back's diff against M119 and the plan. Fixed in 9f4f7e82, each with a test that failed first:
+  - The batch held only the first 32 models it found, shown or not, so a hidden model could take a place and a 33rd shown model drew nothing. Now every model is watched, the first 32 shown ones are held and the rest draw on their own (`_batch_cap`).
+  - `FxGround.pieces` asked for a rebatch every frame; now only when the pieces' key, the vault's place or its open state changes (`_sync_rebatch`).
+  - A home screen rebuilt at FULL after LOW lost the rings' show-through for good; the pass is now kept on the material and put back (`_rings_show_through`).
+  - The mask pass classified the batch's own node; it now skips it.
+  - Minors left open, stated for the lead: the batch key ignores a model's tint, motion and glow (glow and motion are set once from the model's spec when it is made); a moving model's pivot is not turned with the model when it is batched; the batch's layers keep their own mipmaps rather than the source textures'; `world_tests`' `_materials` counts shaders, not materials.
 - **Checks.**
   - Client tests: SUITE_LINE
   - Full checks of `READY_SHA`: PRECHECK_LINE
