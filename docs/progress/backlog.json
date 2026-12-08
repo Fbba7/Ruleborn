@@ -2,8 +2,8 @@
   "_comment": "The live backlog (docs/guides/agent-protocol.md, 'The task format'); the lead writes it on main. Since 25 November 2026 the product tasks are the 3D quality wave (docs/art/3d-quality/plan.md, section 6 'Phases' and section 7 'Tracks'), started by the owner (CLAUDE.md order 1). Models and efforts follow CLAUDE.md order 7: each task names its model and effort; every task is reviewed by a verifier on Opus 5.5 at effort high before it merges. Tasks of the UI wave are kept below as history. Owner tasks (assigned_to 'owner') are never claimed by an agent.",
   "wave": "3D quality wave",
   "phase": 1,
-  "updated_at": "2026-12-08T09:50:00Z",
-  "updated_by": "lead (cycle 280)",
+  "updated_at": "2026-12-08T10:55:00Z",
+  "updated_by": "lead (cycle 281)",
   "stop_at": "2026-12-08T21:00:00Z",
   "lease_hours": 3,
   "status_every_minutes": 45,
@@ -743,14 +743,14 @@
         "D25 (plan.md section 12; OV-R8, cycle 248): starts now, in its own files; merges only after 3D1-LL1-shadows and 3D1-LL1-light are on main, with its pictures rendered on that main and the route's conditions (plan section 6) checked there"
       ],
       "gate_items": [],
-      "attempts": 0,
+      "attempts": 1,
       "estimate_h": 26,
       "tier": 3,
       "critical": false,
       "state": "open",
       "claim": null,
-      "prior_branch": null,
-      "prior_sha": null,
+      "prior_branch": "claude/3d-world-models",
+      "prior_sha": "9de69141e09fb7bc7fd194a9ec6c2a731efe62aa",
       "ready_sha": null,
       "merged_sha": null,
       "exceptions": [
@@ -759,10 +759,11 @@
         "client/world/stage_town.gd",
         "client/tests/world_tests.gd",
         "client/tests/run.gd",
-        "client/tests/look_light_shadows_tests.gd"
+        "client/tests/look_light_shadows_tests.gd",
+        "tools/render/mask_pass.gd"
       ],
-      "updated_at": "2026-12-02T05:35:00Z",
-      "updated_by": "lead (cycle 256)"
+      "updated_at": "2026-12-08T10:55:00Z",
+      "updated_by": "lead (cycle 281)"
     },
     {
       "id": "3D1-KT1-props",
@@ -1098,6 +1099,41 @@
       "exceptions": [],
       "updated_at": "2026-12-01T11:00:00Z",
       "updated_by": "lead"
+    },
+    {
+      "id": "3D3-SM1-polish",
+      "title": "Stealth marks polished (D36, the owner's verdict on R5): alarm glow at the panel instead of the red frame, capture and ping read at the play camera, the found step at the right spot",
+      "phase": 3,
+      "role": "SM1",
+      "model": "Opus 5.5",
+      "effort": "medium",
+      "assigned_to": "SM1",
+      "files": [
+        "client/world/stealth_*.gd",
+        "client/world/stealth_*.gd.uid",
+        "client/tests/stealth*_tests.gd*",
+        "docs/art/3d-quality/audit/3D3-SM1-polish/**"
+      ],
+      "deps": [
+        "3D3-SM1-finish"
+      ],
+      "done_when": [
+        "the full-screen red frame at an alarm step is gone; the step shows as a glow at the alarm panel and a ping at the cause's spot, in the game's palette; the capture's burst and callout, and the alarm step's ping, read at the play camera in heist_play (not only close up), and move smoothly in a real-time clip; a \"found\" step is placed where the guard found the body, not at the knocked-out guard's tile; the blind before-and-after on heist_play reads \"clear\" or \"large\", no picture worse (plan section 8); Q1, Q4 and Q6 still pass; rules 4 and 5 (from its card in phase3-tasks.md, D36, OV-R19). Any other file only by the lead's grant, named in the launch prompt."
+      ],
+      "gate_items": [],
+      "attempts": 0,
+      "estimate_h": 4,
+      "tier": 2,
+      "critical": false,
+      "state": "open",
+      "claim": null,
+      "prior_branch": null,
+      "prior_sha": null,
+      "ready_sha": null,
+      "merged_sha": null,
+      "exceptions": [],
+      "updated_at": "2026-12-08T10:55:00Z",
+      "updated_by": "lead (cycle 281)"
     }
   ],
   "idle_queue": [],
@@ -2037,6 +2073,14 @@
       "ack_by": "2026-12-08T13:35:00Z",
       "acked_at": null,
       "text": "From the lead, cycle 281: by D35 and OV-R18 (2), 3D1-LL1-light reopens now on its three M109 defects only, with no look tuning: (1) the halo at the house walls: look_shadow_patches.gd builds its shader in code, so ease_ground (world_look.gd) skips it, and the full-shade ring (TOON_FULL_SHADE; a = max(a, ring)) draws at full alpha; ease the patches' material or drop that ring, and let the colour test's _shade_at ease its ground; (2) the white bloom on the figures in heist_close; (3) the pond's pale diamond (probably a piece that takes no ease). Each defect gets a test that fails before the fix (test-driven-development, systematic-debugging). AC1 is granted one line on the figures' outline colour in your files (D35, M116): keep it when you rebase. Start from claude/3d-light (round 17 and later, b1db7d14 reviewed) merged with today's main. The review waits until 3D1-WM1-buildings has merged and you have rebased on that main; heist_play must be no worse than main (LL1-R10, granted on that condition). LL1-R9 is granted at the merge."
+    },
+    {
+      "id": "M119",
+      "to": "WM1",
+      "sent_at": "2026-12-08T10:55:00Z",
+      "ack_by": "2026-12-08T13:55:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 281: the verifier sent 3D1-WM1-buildings back (candidate c37dbc48 with KT1 on main ad297bac). It won every blind pair (heist_play, heist_world, heist_close, heist_dusk clear; realm_home slight), no picture worse. Blocking: (1) the vault scores 13 of 20 at play (outline 1, tones 1, grounding 1, materials 1, detail 2, accent 2, form 1) and 14 of 20 at close, against the card's 20 of 20: at play the dome reads as a top-heavy mushroom, its outline weak against the grass, the gold ribs its only strong material, the shade side only the last fifth of the dome; (2) mesh triangles over the shared 60,000 at heist_play 60,608, heist_world 60,298, heist_dusk 60,394, and draw calls +5 at heist, +11 at realm_home: bring both back to no worse than main; WM1-R12 (a draw-call exception) is not granted; (3) the mask pass misclasses the sculpted models: world_model.gdshader is not in mask_pass.gd's kit-shader list (:57), so they fall through to ground-by-slope (:456), and the pieces class drops from 6,684 px to 0 (:417 matches only the old _pieces mesh); Q5's path_links_every_building goes False. The lead grants tools/render/mask_pass.gd for that classification only, with a test that fails before the fix (in your exceptions); (4) the vault covers 1.47x the hearth at play against D29's 1.5x: re-measure after (3). Also the dome hangs over the Scout (c0 at 0.94). Granted: WM1-R13 (world_view.gd:228 relight line) and WM1-R14 as a stopgap (world_view.gd:216, world_model.gd:100). Merge today's main first (it carries KT1). Use receiving-code-review and systematic-debugging. Ack in your status file."
     }
   ],
   "phase_3_closed": {

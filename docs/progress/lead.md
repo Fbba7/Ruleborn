@@ -226,9 +226,10 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxrKxV45i8zW14h2mE5` (cycle 280,
-8 December 2026 from about 08:10Z, started by the launcher).
-Cycle 279's was `session_01SNkKxrNPqgBecpsiKHUqow` (8 December 2026 from
+Latest lead cycle session: `session_01SNkKxnsJ2WSS5XCnNVnbKc` (cycle 281,
+8 December 2026 from about 10:10Z, started by the launcher).
+Cycle 280's was `session_01SNkKxrKxV45i8zW14h2mE5` (8 December 2026 from
+about 08:10Z). Cycle 279's was `session_01SNkKxrNPqgBecpsiKHUqow` (8 December 2026 from
 about 07:39Z).
 Cycle 278's was `session_01SNkKxqCfQdygdKZYSYkEFB` (8 December 2026 from
 about 06:15Z).
@@ -1321,6 +1322,25 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
+- **Cycle 281**, 8 December 2026, from about 10:10Z (session
+  `session_01SNkKxnsJ2WSS5XCnNVnbKc`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged; 3D1-WM1-buildings sent
+  back.** WM1 was ready at 7abbe141; GR1's ready 2c47b411 conflicted
+  with KT1's merge in `world_model_tests.gd`, so GR1 went to a resync
+  (M117) and candidate c37dbc48 carried WM1 alone. The verifier (Opus
+  5.5, high): every blind pair won (heist_play, heist_world, heist_close,
+  heist_dusk clear; realm_home slight), nothing worse; but the vault
+  scores 13/20 at play and 14/20 at close against the card's 20/20, the
+  mesh triangles break the shared 60,000 at three heist pictures (calls
+  +5, +11 at home), and the mask pass misclasses the sculpted models
+  (rule 6). M119 sends it back, grants `tools/render/mask_pass.gd` for
+  that fix, refuses WM1-R12, grants R13 and R14 (a stopgap); the full
+  checks were stopped unfinished; verdicts.md and LEAD-OV19 written. By
+  D35/OV-R18: AC1 restarted with the rim grant (M116), GR1 on its resync
+  (M117), a fresh LL1 on M109's three defects (M118, review after WM1
+  merges). OV-R19: 3D3-SM1-polish seeded, next free seat. Seats: WM1,
+  LL1, GR1, AC1. Pages not republished (main's code unchanged).
+
 - **Cycle 280**, 8 December 2026, from about 08:10Z (session
   `session_01SNkKxrKxV45i8zW14h2mE5`, started by the launcher; Opus 5.5
   at effort medium by order 7). **3D1-KT1-props merged at 7b5e9b8f.**
@@ -1355,25 +1375,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   checks next. M109 and M110 acks due 09:50Z. LL1 stays parked (OV-R17).
   Seats: WM1, KT1, GR1, AC1 working (cap four). Main's code did not
   move, so the pages were not republished.
-
-- **Cycle 278**, 8 December 2026, from about 06:15Z (session
-  `session_01SNkKxqCfQdygdKZYSYkEFB`, started by the launcher; Opus 5.5
-  at effort medium by order 7). **3D3-SM1-finish merged at 4d361793.**
-  OV-R17 (D34) acked. Both builders were ready: batch 440583f5 (SM1 at
-  17a2ec83 with LL1 at b1db7d14) went to two verifiers on Opus 5.5 at
-  effort high. **SM1:** heist_play clear, heist_close slight,
-  heist_world none, nothing worse; candidate 7a0e69e6 (SM1 alone)
-  passed the full checks and merged; M110 tells SM1 to end; the owner's
-  review R5 follows. **LL1 sent back and parked** by OV-R17 (2):
-  heist_play slightly worse, heist_close worse (clear), heist_world
-  worse; blocking a halo at the house walls (the patches' code-built
-  shader takes no ease), a bloom on the figures, the pond's pale
-  diamond (verdicts.md; M109). It reopens after WM1-buildings and
-  KT1-props merge, rebased on that main. **Started, by D34 (1):** WM1
-  (3D1-WM1-buildings, high), KT1 (3D1-KT1-props, medium), GR1
-  (3D1-GR1-ground, medium) and AC1 (3D1-AC1-actors, high), the four
-  seats. LEAD-OV16 to the overseer (LL1 parked; LL1-R10). Pages
-  republished.
 
 - **Restart, 7 December 2026** (the overseer). The owner restarted the
   program on the 3D quality plan, with the video audit of 3 December
