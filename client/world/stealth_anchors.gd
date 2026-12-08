@@ -109,7 +109,7 @@ func _draw_edge(_calm: bool) -> void:
 func capture_marks(m: float, calm: bool) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	var font := FxSkin.words()
-	var px := int(clampf(m * 0.36, 28.0, 44.0))
+	var px := int(clampf(m * 0.46, 32.0, 52.0))
 	for k in events.captures:
 		var at := _on_screen(k["at"])
 		if at == OFF:
@@ -545,10 +545,14 @@ func _draw_pops(m: float, calm: bool) -> void:
 		var s: float = mk["pop"]
 		var box: Rect2 = mk["box"]
 		box = Rect2(box.get_center() - box.size * s * 0.5, box.size * s)
+		# A soft red halo behind it, as the alarm's badges have, so it stands off
+		# the ground at the play camera (D36).
+		var halo := m * 0.22 * s
+		FxPen.polygon(self, FxPen.rounded(box.grow(halo), px * 0.6 * s + halo), Color(FxSkin.ALARM, 0.35 * alpha))
 		var plate := StyleBoxFlat.new()
 		plate.bg_color = Color(FxSkin.ALARM_DEEP, 0.92 * alpha)
 		plate.border_color = Color(FxSkin.INK_LINE, alpha)
-		plate.set_border_width_all(2)
+		plate.set_border_width_all(3)
 		plate.set_corner_radius_all(int(px * 0.6 * s))
 		FxPen.style_box(self, plate, box)
 		var tpx := int(px * s)
