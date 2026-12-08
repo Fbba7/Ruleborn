@@ -488,7 +488,7 @@ func _draw_alarm(m: float, calm: bool) -> void:
 		var ring := FxPen.rounded(box, m * 0.25)
 		ring.append(ring[0])
 		var bw := maxf(4.0, m * 0.12)
-		FxPen.polyline(self, ring, Color(FxSkin.ALARM_DEEP, a * 0.35), bw + m * 0.35)
+		FxPen.polyline(self, ring, Color(FxSkin.ALARM_DEEP, a * 0.3), bw + m * 0.15)
 		FxPen.polyline(self, ring, Color(FxSkin.ALARM, a), bw)
 	for mk in alarm.marks(self, m, calm):
 		var a: float = mk["alpha"]

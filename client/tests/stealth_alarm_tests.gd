@@ -21,6 +21,7 @@ func run() -> void:
 	await _ring_in_playfield()
 	await _ring_flat_under_panel()
 	await _glow_hollow()
+	await _glow_hugs_panel()
 	await _placed_step()
 	await _placed_in_playfield()
 	await _calm_and_restart()
@@ -241,6 +242,48 @@ func _glow_hollow() -> void:
 		FxPen.end(a)
 	check.call("the alarm panel's glow is a ring round the panel, hollow in the middle, not a grey box under "
 			+ "it (look round 5)", drawn > 0 and inside == 0, "drawn %d triangles, %d over the middle" % [drawn, inside])
+	view.queue_free()
+	await tree.process_frame
+
+
+## Look round 6: the alarm panel's glow is a rim that hugs the panel, not a
+## frame standing off it. Over the pulse, calm or not, nothing it draws beside
+## or above the panel reaches more than 0.3 m past the panel's edge (both
+## blind judges of round 5 read the wider frame as broken, half hidden behind
+## the panels beside it).
+func _glow_hugs_panel() -> void:
+	var replay := _heist()
+	var view := _view(replay)
+	await tree.process_frame
+	await tree.process_frame
+	var a := view.anchors as StealthAnchors
+	var panel := Rect2(200, 40, 140, 70)
+	a.alarm.panel = func() -> Rect2: return panel
+	a.tick(0.0)
+	await _to_step(view, replay)
+	var m := a._metre()
+	var farthest := 0.0
+	var seen := 0
+	for k in 3:
+		for calm: bool in [false, true]:
+			FxPen.begin(a)
+			a._draw_alarm(m, calm)
+			var pen := FxPen._pen(a)
+			for i in pen.points.size():
+				var q := pen.points[i]
+				# The step's ripple hangs below the panel's foot; only the glow
+				# is drawn above it.
+				if pen.colours[i].a <= 0.02 or q.y >= panel.end.y - 1.0:
+					continue
+				seen += 1
+				var out := maxf(maxf(panel.position.x - q.x, q.x - panel.end.x), panel.position.y - q.y)
+				farthest = maxf(farthest, out)
+			pen.indices = PackedInt32Array()
+			FxPen.end(a)
+		a.tick(StealthAlarm.PULSE * 0.3)
+	check.call("the alarm panel's glow is a rim that hugs the panel, reaching no more than 0.3 m past its edge "
+			+ "over the pulse (look round 6, line 9)", seen > 0 and farthest <= m * 0.3,
+		"%d points, farthest %.1f px past the panel, most allowed %.1f" % [seen, farthest, m * 0.3])
 	view.queue_free()
 	await tree.process_frame
 
