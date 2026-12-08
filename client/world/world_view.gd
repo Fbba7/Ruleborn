@@ -225,7 +225,7 @@ func _build_stage() -> void:
 func set_sky_hour(when: int) -> void:
 	hour = when
 	look.set_hour(when)
-	WorldModel.relight(statics, look.hour)
+	WorldModel.relight(self, look.hour)
 	_light_figures()
 
 

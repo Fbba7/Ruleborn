@@ -72,7 +72,8 @@ func build(buildings: Array[Dictionary], colours: Dictionary, producers: Array, 
 	var g := Geo.new()
 	var fine := Geo.new()
 	for c: Node in get_children():
-		if c.has_meta("model"):
+		if WorldModel.is_model(c):
+			remove_child(c)
 			c.queue_free()
 	WorldModel.ask(g)
 	for b: Dictionary in buildings:
@@ -94,7 +95,7 @@ func build(buildings: Array[Dictionary], colours: Dictionary, producers: Array, 
 	houses.mesh = g.mesh()
 	trim.mesh = fine.mesh()
 	for m: MeshInstance3D in WorldModel.placed(g, BuildingKit.MID):
-		WorldModel.by_hour(m, view.look.hour)
+		WorldModel.by_hour(m, view.look.hour, WorldModel.sun_of(view))
 		add_child(m)
 	for p: Dictionary in producers:
 		var home := _find(str(p["kind"]))

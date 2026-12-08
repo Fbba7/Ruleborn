@@ -88,6 +88,12 @@ static func vault(open: bool, realm_type := "heart", detail := BuildingKit.FULL)
 	return v
 
 
+## Whether `n` is a sculpted model's body (a worker's or a figure's root
+## carries "model" too, as a flag, not a file).
+static func is_model(n: Node) -> bool:
+	return n is MeshInstance3D and n.has_meta("model") and n.get_meta("model") is String
+
+
 ## Whether `kind` at `lvl` is drawn as a sculpted model.
 static func sculpted(kind: String, lvl: int) -> bool:
 	return KINDS.has(kind) and lvl <= LAST_LEVEL
@@ -126,15 +132,27 @@ static func stand(root: Node, kit: RealmKit, detail: int, hour: int) -> void:
 		root.add_child(b)
 
 
-## Gives `hour` to the kit's layers under `root` (RealmKit.by_hour) and to
-## every sculpted model under it (WorldView.set_sky_hour, §21.2).
-static func relight(root: Node, hour: int) -> void:
-	RealmKit.by_hour(root, hour)
-	if root == null:
+## Gives `hour` to the kit's pieces under `view` (RealmKit.by_hour) and to
+## every sculpted model under it, on its statics and its layers alike (the
+## home screen's town; WorldView.set_sky_hour, §21.2).
+static func relight(view: WorldView, hour: int) -> void:
+	if view == null:
 		return
-	for n: Node in root.find_children("*", "MeshInstance3D", true, false):
-		if str(n.get_meta("model", "")) != "":
-			by_hour(n as MeshInstance3D, hour)
+	RealmKit.by_hour(view, hour)
+	var sun := sun_of(view)
+	for n: Node in view.find_children("*", "MeshInstance3D", true, false):
+		if is_model(n):
+			by_hour(n as MeshInstance3D, hour, sun)
+
+
+## The sun the view's shadow patches throw from (WorldLook.set_hour turns
+## it), or zero when the view has none: a model's ground piece leans away
+## from the same sun, so the two never disagree.
+static func sun_of(view: WorldView) -> Vector3:
+	var patches: LookShadowPatches = null
+	if view != null and view.statics != null:
+		patches = view.statics.get_node_or_null(LookShadowPatches.NAME) as LookShadowPatches
+	return patches.sun if patches != null else Vector3.ZERO
 
 
 ## The sculpted buildings the kit handed over on `layer` (`ask`), placed, at
@@ -246,15 +264,17 @@ static func surface_material(v: MeshInstance3D) -> ShaderMaterial:
 
 ## The hour's light, as RealmKit.by_hour does for the kit: what glows shines
 ## brighter at dusk and at night, and the thrown shadow falls away from the
-## realm's sun.
-static func by_hour(v: MeshInstance3D, hour: int) -> void:
+## realm's sun, or from `sun` when given (the shadow patches' sun, sun_of).
+static func by_hour(v: MeshInstance3D, hour: int, sun := Vector3.ZERO) -> void:
 	var m := surface_material(v)
 	if m != null:
 		m.set_shader_parameter("night", {"day": 0.0, "dusk": 0.5, "night": 1.0}[RealmPalette.hour_key(hour)])
 	var ground := v.get_node_or_null("Ground") as MeshInstance3D
 	if ground != null:
-		var sun := RealmPalette.sun_from(hour, str(v.get_meta("realm", PAINTED_REALM)))
-		(ground.material_override as ShaderMaterial).set_shader_parameter("sun", sun)
+		var to := sun.normalized()
+		if sun == Vector3.ZERO:
+			to = RealmPalette.sun_from(hour, str(v.get_meta("realm", PAINTED_REALM)))
+		(ground.material_override as ShaderMaterial).set_shader_parameter("sun", to)
 
 
 static func _body_material(src: String, realm_type: String) -> ShaderMaterial:

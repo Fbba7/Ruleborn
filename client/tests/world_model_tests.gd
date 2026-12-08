@@ -46,6 +46,7 @@ func run() -> void:
 	await _heist_pieces()
 	await _home_town()
 	await _sky_hour()
+	await _home_sky_hour()
 
 
 ## The loaded model under a view's vault (or the vault itself), or null.
@@ -491,15 +492,16 @@ func _home_town() -> void:
 func _town_models(town: StageTown) -> Array[MeshInstance3D]:
 	var out: Array[MeshInstance3D] = []
 	for c: Node in town.get_children():
-		if c is MeshInstance3D and c.has_meta("model") and not c.is_queued_for_deletion():
+		if WorldModel.is_model(c) and not c.is_queued_for_deletion():
 			out.append(c as MeshInstance3D)
 	return out
 
 
 ## The sky's hour reaches the sculpted models (WM1 review, its first finding):
 ## after set_sky_hour, every building, the vault and every piece in the heist
-## take that hour's glow and their ground pieces that hour's sun, whatever the
-## hour the view was built at.
+## take that hour's glow, and their ground pieces the sun the world is lit by
+## (the shadow patches' turned sun, LL1's: the review of 8e9cab56..eb7a68e0,
+## its first finding), whatever the hour the view was built at.
 func _sky_hour() -> void:
 	var replay := RulebornReplay.new()
 	replay.start("7", 4500, 3, WorldTests.island())
@@ -510,22 +512,69 @@ func _sky_hour() -> void:
 	await tree.process_frame
 	var bad: Array[String] = []
 	var seen := 0
-	for when: int in [19, 12]:
+	var pieces := 0
+	var patches := view.statics.get_node_or_null(LookShadowPatches.NAME) as LookShadowPatches
+	for when: int in [19, 12, 12]:
 		view.set_sky_hour(when)
-		var night: float = {"day": 0.0, "dusk": 0.5, "night": 1.0}[RealmPalette.hour_key(when)]
-		for n: Node in view.statics.find_children("*", "MeshInstance3D", true, false):
-			var b := n as MeshInstance3D
-			if str(b.get_meta("model", "")) == "":
-				continue
-			seen += 1
-			var m := WorldModel.surface_material(b)
-			var g := b.get_node_or_null("Ground") as MeshInstance3D
-			var sun: Variant = RealmPalette.sun_from(when, str(b.get_meta("realm", WorldModel.PAINTED_REALM)))
-			if m == null or not is_equal_approx(float(m.get_shader_parameter("night")), night) or g == null \
-					or (g.material_override as ShaderMaterial).get_shader_parameter("sun") != sun:
-				bad.append("%s at %d" % [b.name, when])
+		bad.append_array(lit_wrong(view, when, patches))
+		seen += _models_under(view.statics).size()
+		if view._pieces != null:
+			pieces += _models_under(view._pieces).size()
 	check.call("set_sky_hour lights the heist's sculpted buildings, vault and pieces for the hour asked, their glow "
-			+ "and their ground pieces' sun (3D1-WM1-buildings, its review's first finding)",
-			seen > 2 and bad.is_empty(), "seen %d, wrong %s" % [seen, bad])
+			+ "and their ground pieces' sun, the sun the shadow patches throw from (3D1-WM1-buildings, its "
+			+ "review's first finding; the second review's first finding)",
+			patches != null and seen > 2 and pieces > 0 and bad.is_empty(),
+			"patches %s, seen %d, pieces %d, wrong %s" % [patches != null, seen, pieces, bad])
 	view.queue_free()
 	await tree.process_frame
+
+
+## The home screen's sculpted town takes the sky's hour too (the second
+## review's second finding): StageTown stands under the view's layers, not
+## its statics.
+func _home_sky_hour() -> void:
+	var view := StageView.new()
+	view.size = Vector2(540, 960)
+	tree.root.add_child(view)
+	view.show_replay(StageRealm.replay_of(StageRealm.blank(3)))
+	var town := StageTown.new(view)
+	var one: Array[Dictionary] = [{"kind": "hearth", "at": Vector2i(3, 3), "side": 2, "level": 2}]
+	town.build(one, RealmPalette.of(view.realm_type), [], {})
+	await tree.process_frame
+	var patches := view.statics.get_node_or_null(LookShadowPatches.NAME) as LookShadowPatches
+	var bad: Array[String] = []
+	for when: int in [19, 12]:
+		view.set_sky_hour(when)
+		bad.append_array(lit_wrong(town, when, patches))
+	var n := _town_models(town).size()
+	check.call("set_sky_hour lights the home screen's sculpted town for the hour asked, its glow and its ground "
+			+ "pieces' sun (3D1-WM1-buildings, the second review's second finding)", n == 1 and bad.is_empty(),
+			"models %d, wrong %s" % [n, bad])
+	view.queue_free()
+	await tree.process_frame
+
+
+## The sculpted models under `root` not lit for `when`: their glow, and their
+## ground piece's sun (the patches' sun when there are patches, else the
+## realm's table sun).
+static func lit_wrong(root: Node, when: int, patches: LookShadowPatches) -> Array[String]:
+	var bad: Array[String] = []
+	var night: float = {"day": 0.0, "dusk": 0.5, "night": 1.0}[RealmPalette.hour_key(when)]
+	for b: MeshInstance3D in _models_under(root):
+		var m := WorldModel.surface_material(b)
+		var g := b.get_node_or_null("Ground") as MeshInstance3D
+		var sun := patches.sun.normalized() if patches != null \
+			else RealmPalette.sun_from(when, str(b.get_meta("realm", WorldModel.PAINTED_REALM)))
+		var got: Variant = (g.material_override as ShaderMaterial).get_shader_parameter("sun") if g != null else null
+		if m == null or not is_equal_approx(float(m.get_shader_parameter("night")), night) \
+				or not (got is Vector3 and (got as Vector3).is_equal_approx(sun)):
+			bad.append("%s at %d (sun %s, want %s)" % [b.name, when, got, sun])
+	return bad
+
+
+static func _models_under(root: Node) -> Array[MeshInstance3D]:
+	var out: Array[MeshInstance3D] = []
+	for n: Node in root.find_children("*", "MeshInstance3D", true, false):
+		if WorldModel.is_model(n) and not n.is_queued_for_deletion():
+			out.append(n as MeshInstance3D)
+	return out
