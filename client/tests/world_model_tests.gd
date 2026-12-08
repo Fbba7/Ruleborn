@@ -44,6 +44,7 @@ func run() -> void:
 	_shadow_turns_not()
 	_pieces()
 	await _heist_pieces()
+	await _home_town()
 
 
 ## The loaded model under a view's vault (or the vault itself), or null.
@@ -454,3 +455,40 @@ func _heist_pieces() -> void:
 			"want %s got %s" % [want, got])
 	view.queue_free()
 	await tree.process_frame
+
+
+## The home screen's buildings (StageTown, the realm view's town) stand as
+## their sculpted models at MID, one at each sculpted building's mid, made
+## anew on each rebuild and gone when the building is (WM1-R8).
+func _home_town() -> void:
+	var view := StageView.new()
+	view.size = Vector2(540, 960)
+	tree.root.add_child(view)
+	view.show_replay(StageRealm.replay_of(StageRealm.blank(3)))
+	var town := StageTown.new(view)
+	var colours := RealmPalette.of(view.realm_type)
+	var one: Array[Dictionary] = [{"kind": "hearth", "at": Vector2i(3, 3), "side": 2, "level": 2}]
+	town.build(one, colours, [], {})
+	var first := _town_models(town)
+	var mid: Vector3 = town.placed[0]["mid"] if town.placed.size() == 1 else Vector3.INF
+	town.build(one, colours, [], {})
+	var again := _town_models(town)
+	town.build([] as Array[Dictionary], colours, [], {})
+	var none := _town_models(town)
+	var ok := first.size() == 1 and str(first[0].get_meta("kind")) == "hearth" \
+		and str(first[0].get_meta("model", "")) == WorldModel.source("hearth", BuildingKit.MID) \
+		and first[0].position.is_equal_approx(mid) and again.size() == 1 and none.is_empty()
+	check.call("the home screen's town shows a level 2 hearth as its sculpted model at MID at the building's mid, "
+			+ "once after a rebuild and none once it is gone (3D1-WM1-buildings, WM1-R8)", ok,
+			"first %d at %s (mid %s) again %d none %d" % [first.size(),
+				first[0].position if first.size() > 0 else Vector3.ZERO, mid, again.size(), none.size()])
+	view.queue_free()
+	await tree.process_frame
+
+
+func _town_models(town: StageTown) -> Array[MeshInstance3D]:
+	var out: Array[MeshInstance3D] = []
+	for c: Node in town.get_children():
+		if c.has_meta("model") and not c.is_queued_for_deletion():
+			out.append(c as MeshInstance3D)
+	return out
