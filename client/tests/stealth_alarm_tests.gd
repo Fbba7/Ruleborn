@@ -20,6 +20,7 @@ func run() -> void:
 	await _clock_step()
 	await _ring_in_playfield()
 	await _placed_step()
+	await _placed_in_playfield()
 	await _calm_and_restart()
 	await _panel_found()
 
@@ -177,6 +178,49 @@ func _placed_step() -> void:
 	check.call("an alarm step with a place pings at its source in the world, the bell post or the found body "
 			+ "(alarm_steps(), plan D33)", placed and a.alarm.pulse(a._time) > 0.8,
 		"%s at %s" % [marks, spot])
+	view.queue_free()
+	await tree.process_frame
+
+
+## A placed step whose source stands under a panel, or off the frame, rings
+## whole on the playfield: no part of its ring, its dark edge counted, reaches
+## behind the panels, at any moment of its ping (audit D4-S23-02).
+func _placed_in_playfield() -> void:
+	var replay := _heist()
+	var view := _view(replay)
+	await tree.process_frame
+	await tree.process_frame
+	var a := view.anchors as StealthAnchors
+	a.alarm.panel = func() -> Rect2: return Rect2(200, 40, 140, 70)
+	# A top panel down to below the screen's middle, where the followed crew
+	# member (the bell post's tile) stands.
+	a.keep_off = func() -> Array: return [Rect2(0, 0, 540, 700), Rect2(0, 1080, 540, 90)]
+	var tile := Vector2i((replay.crew()[0]["at"] as Vector2).floor())
+	a.alarm.causes = func(_r: RulebornReplay) -> Array:
+		return [{"level": 1, "tick": replay.tick(), "cause": "Bell", "at": tile}]
+	a.tick(0.0)
+	await _to_step(view, replay)
+	var room := a._room()
+	var spot := a._on_screen(view.world_at(Vector2(tile) + Vector2(0.5, 0.5)))
+	var bad: Array = []
+	var shown := 0
+	for u: float in [0.0, 0.25, 0.5, 0.75, 0.95]:
+		for calm: bool in [false, true]:
+			for mk in a.alarm.marks(a, a._metre(), calm):
+				if bool(mk["from_panel"]):
+					continue
+				shown += 1
+				var reach := float(mk["r"]) + float(mk["w"]) * 1.6
+				var inside := Rect2(room.position - Vector2.ONE * 0.5, room.size + Vector2.ONE)
+				for k in 36:
+					var p := Vector2(mk["at"]) + Vector2.from_angle(deg_to_rad(lerpf(mk["from"], mk["to"], k / 36.0))) * reach
+					if not inside.has_point(p):
+						bad.append([u, calm, p])
+						break
+		a.tick(StealthAlarm.PING * 0.2)
+	check.call("an alarm step placed under a panel or off the frame rings whole on the playfield, clear of the "
+			+ "panels (audit D4-S23-02)", spot.y < room.position.y and bad.is_empty() and shown == 10,
+		"room %s, source %s, outside %s, shown %d" % [room, spot, bad, shown])
 	view.queue_free()
 	await tree.process_frame
 

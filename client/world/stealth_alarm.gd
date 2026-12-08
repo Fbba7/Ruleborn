@@ -97,7 +97,8 @@ func glow(anchors: StealthAnchors, calm: bool) -> Dictionary:
 ## Each step's ring now: {level, cause, at (its centre on screen), r, w (its
 ## stroke), from, to (the arc drawn, in degrees, clockwise from the right),
 ## alpha, from_panel}. A placed step rings whole at its source, stepped onto
-## the playfield when it is off the frame; a step with no place, or whose
+## the playfield, its ring clear of the panels, when it is off the frame or
+## under a panel; a step with no place, or whose
 ## source is behind the camera, rings down from below the alarm panel (the
 ## playfield's top middle with no panel) in a half ring that stays in the
 ## playfield, clear of the panels beside it (audit D4-S23-02).
@@ -114,9 +115,15 @@ func marks(anchors: StealthAnchors, m: float, calm: bool) -> Array[Dictionary]:
 		var at := foot
 		var from_panel := true
 		if k.has("at") and cam != null and not cam.is_position_behind(k["at"]):
+			# Stepped in from the playfield's edges by its widest ring (its dark
+			# edge counted), so it rings whole there; a source that far inside
+			# stands where it is.
+			var reach := (m * 1.0 if calm else m * 1.8) + w * 1.6
+			var lo := room.position + Vector2.ONE * reach
+			var hi := room.end - Vector2.ONE * reach
 			var p := cam.unproject_position(k["at"])
-			var inner := room.grow(-m * 0.6)
-			at = p.clamp(inner.position, inner.end) if inner.size.x > 0.0 and inner.size.y > 0.0 else p
+			at = Vector2(clampf(p.x, lo.x, hi.x) if lo.x <= hi.x else room.get_center().x,
+				clampf(p.y, lo.y, hi.y) if lo.y <= hi.y else room.get_center().y)
 			from_panel = false
 		var r := 0.0
 		if from_panel:
