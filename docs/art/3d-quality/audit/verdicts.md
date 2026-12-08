@@ -22,6 +22,16 @@ The scoring sheet and the ratings are in [`reference/README.md`](../reference/RE
 
 ## Entries
 
+### 3D1-WM1-buildings, 2026-12-08 10:55Z: sent back
+
+- **Main picture:** before and after `heist_play` (branch `claude/3d-world-models` at 7abbe141, on candidate c37dbc48 with 3D1-KT1-props already on main; main at ad297bac); also heist_world, heist_close, heist_dusk and realm_home. The verifier's renders are in the cycle's scratch space, not committed.
+- **Blind comparison:** five pairs, rated before the key was opened. heist_play clear; heist_world clear; heist_close clear (the vault alone a large gain, but its dome hangs over the Scout); heist_dusk clear; realm_home slight (only the vault and the level-2 hearth change). No picture worse.
+- **Score:** whole heist_play picture 8/20, below the bar (main about 6). The vault at play, lines 1 to 7 = 1, 1, 1, 1, 2, 2, 1: 13/20, below; at close 14/20, near. The card needs 20/20 at both. Scored without reading the builder's score.
+- **Size (D20, D29):** the vault's screen box 1.76 times wider and 1.81 times taller; 1.47 times the hearth's area at play against 1.5 (1.63 at close), unreliable until the mask pass is fixed. Heads: c0 1.00 to 0.94.
+- **Budget:** mesh triangles over the shared 60,000 at heist_play (60,608; main 59,158), heist_world (60,298) and heist_dusk (60,394); draw calls +5 at heist, +11 at realm_home (106 against 95). WM1-R12 (a draw-call exception) not granted.
+- **Still missing (blocking):** (1) the vault's 20/20: at play the dome reads top-heavy, its outline weak against the grass, the gold ribs its only strong material, the shade side only the last fifth of the dome (40 to 47 levels, met only just); (2) the triangles and calls back to no worse than main; (3) the mask pass misclasses the sculpted models (world_model.gdshader is not in `tools/render/mask_pass.gd`'s kit-shader list), so the pieces class drops from 6,684 px to 0 and Q5's path_links_every_building goes False: rule 6. The lead grants mask_pass.gd for that fix (M119); (4) re-measure D29's area after (3). WM1-R13 and WM1-R14 (a stopgap) granted.
+- **Checks:** the lead's full checks on candidate c37dbc48 were stopped unfinished once the verifier sent the task back; the verifier's owners.py diff passed and no test was loosened.
+
 ### 3D1-KT1-props, 2026-12-08 09:50Z: merged at 7b5e9b8f
 
 - **Main picture:** before and after `heist_play` (branch `claude/3d-kit` at ebe40c33, alone on candidate 4c4c247b after 3D1-AC1-actors was sent back; main's code at 6c2bce2a); also heist_world, heist_close, heist_dusk and realm_home.

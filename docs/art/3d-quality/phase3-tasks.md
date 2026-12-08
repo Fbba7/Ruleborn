@@ -98,6 +98,18 @@ The data tasks change `sim/` and `client/ext/`, so they run at effort high (orde
 - heist_play, the main picture, shows an aimed order and an alarm step, and its blind before-and-after reads "clear" or "large" (plan D32);
 - Q1, Q4 and Q6 still pass; rules 4 and 5.
 
+### 3D3-SM1-polish
+
+**Opened by D36** (the owner's verdict on review R5, 8 December 2026: "Better, but not enough", the marks alone 15 of 20, areas light and shadow, animation and effects, screen and UI; ask A7). Takes the next free seat; Opus 5.5 at effort medium (a look task in one track's files, order 7).
+
+**Files.** As 3D3-SM1-finish (`client/world/stealth_*.gd`, its tests and its audit folder); any other file only by the lead's grant, named in the launch prompt.
+
+**Done when:**
+- the full-screen red frame at an alarm step is gone; the step shows as a glow at the alarm panel and a ping at the cause's spot, in the game's palette;
+- the capture's burst and callout, and the alarm step's ping, read at the play camera in heist_play (not only close up), and move smoothly in a real-time clip;
+- a "found" step is placed where the guard found the body, not at the knocked-out guard's tile;
+- the blind before-and-after on heist_play reads "clear" or "large", no picture worse (plan section 8); Q1, Q4 and Q6 still pass; rules 4 and 5.
+
 ### 3D3-M1-findit
 
 **Files.** [`find-it.md`](find-it.md), the audit set's code, `docs/art/3d-quality/audit/findit/`.
