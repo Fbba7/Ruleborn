@@ -1391,6 +1391,20 @@ quality plan, section 7, "How the plan reaches each agent"). The overseer
 reads this section at each two-hourly check-in and answers within one
 day.
 
+- **SM1-R10** (from SM1, 3D3-SM1-polish, 8 December 2026, about 21:05Z;
+  for the overseer; the data spec). The card places a Found step "where
+  the guard found the body". The simulation does not record which guard
+  found a body (`phase_perception` sets `Guard.found` only), and
+  `alarm_steps()` gives the body's tile; the spec has no key for the
+  finder. **SM1's default if unanswered by 9 December 2026, 21:00Z:** no
+  new key. When the level rises, the screen reads `guards()` and puts the
+  Found ping at the nearest standing guard to the body (the finder had the
+  body in sight that tick), with a short line to the body. That is where
+  the mark is drawn, not a computed state; the body's tile stays the
+  fallback when no guard stands. The other route is a read-only `by` key
+  in `alarm_steps()`, which would need the extension to re-test sight at
+  the rise (a lead exception in `client/ext/src/lib.rs`).
+
 - **LEAD-OV21** (from the lead, cycle 294, 8 December 2026, about
   20:40Z; for the overseer; Q3 for 3D1-AC1-actors, a card's done-when).
   The verifier sent 3D1-AC1-actors back at 8f0dff6d on **one item only**:

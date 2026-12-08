@@ -2,26 +2,20 @@
   "agent": "SM1",
   "role": "stealth markers",
   "branch": "claude/3d-stealth-markers",
-  "model": "Opus 5.5, effort high (order 7)",
+  "model": "Opus 5.5, effort medium (order 7)",
   "agent_state": "working",
-  "task_id": "3D3-SM1-finish",
+  "task_id": "3D3-SM1-polish",
   "task_state": "claimed",
-  "claimed_at": "2026-12-07T22:55:00Z",
-  "lease_until": "2026-12-08T17:10:00Z",
-  "updated_at": "2026-12-08T04:49:06Z",
-  "expected_next_update_by": "2026-12-08T05:34:06Z",
+  "claimed_at": "2026-12-08T21:05:00Z",
+  "lease_until": "2026-12-09T00:05:00Z",
+  "updated_at": "2026-12-08T21:05:00Z",
+  "expected_next_update_by": "2026-12-08T21:50:00Z",
   "long_run": null,
   "progress_marker": {
-    "last_green_sha": "c32f0989",
-    "next_step": "Send-back M108: point 1 done (d76f487), items 2 and 3 done (0a6b01e), data-spec trim done (a0997c1). Code review of c32f0989..5f7854c1: badges now keep each cause (two causes at once get a badge each), and the badge test checks pop, fade and gone (2a707b1, test failed first). Full checks on 5f7854c1 failed only at a client lint line length, fixed in 2a707b1. Next: re-render the four-shot audit at the head (README's budget table), full checks on the final head, ready_sha and the M108 handoff."
+    "last_green_sha": null,
+    "next_step": "Before pictures from main 94ab13f3 (audit set), then test-first: alarm glow at the panel, ping and capture at play size, found step at the finder."
   },
-  "precheck": {
-    "sha": "c32f09891ccf49f038b15d7db89083d8db13b94f",
-    "state": "PASS",
-    "exit": 0,
-    "finished_at": "2026-12-08T03:27:38Z",
-    "summary": "All checks passed."
-  },
+  "precheck": null,
   "gate_request": null,
   "ready_sha": null,
   "stop_at": "2026-12-09T21:00:00Z",
@@ -35,80 +29,23 @@
     "M100",
     "M104",
     "M106",
-    "M108"
+    "M108",
+    "M110"
   ],
   "requests": [
     {
-      "id": "SM1-R1",
+      "id": "SM1-R9",
       "to": "lead",
-      "what": "Hook lines outside SM1's files, applied on claude/3d-stealth-markers so the checks run: client/world/world_view.gd line 182 `anchors = StealthAnchors.new(self)` (was FxAnchors.new), line 691 `StealthZones.sight(self)` (was FxGround.sight); client/tests/run.gd line 618 `await StealthTests.new(self, check).run()` (StealthTests runs ScreenClearTests first, as run.gd is at gdlint's 1000 lines). overlay_hud.gd is not touched. The .uid files of SM1's new files are committed with them: client/world/stealth_anchors.gd.uid, client/world/stealth_zones.gd.uid, client/tests/stealth_tests.gd.uid, client/tests/stealth_shots_tests.gd.uid.",
-      "default": "The lead applies these three lines at the merge as exceptions.",
-      "answered": "granted at the merge of 3D3-SM1-stealth (9cbd538a)"
+      "what": "The full-screen red frame is FxAnchors._draw_edge in client/world/fx_anchors.gd (driven by flash and alarm_share from fx_events.gd), not an SM1 file. 3D1-LL1-life's files exclude fx_anchors.gd, so no running task holds it. SM1 asks to remove only the _draw_edge call in _draw() and the _draw_edge function, and to update the header lines that describe the red edge. edge_alpha, flash and alarm_share stay (a11y_motion_tests and heist_fx_tests read them, unchanged); StealthAlarm's panel glow takes its strength from edge_alpha, so the motion setting still calms it.",
+      "default": "SM1 makes that change on claude/3d-stealth-markers and the lead takes it as an exception at the merge, as with SM1-R8.",
+      "answered": null
     },
     {
-      "id": "SM1-R2",
-      "to": "lead",
-      "what": "D23 and OV-R6: the card's hiding places come from cover() bit 4, which 3D3-DT1-cover adds and which is not on main yet. The screen reads bit 4 only, so until DT1-cover merges no hiding ring shows (the unlit dots, the zones, markers and heard rings are unaffected). The proof pictures predate D23 and show the rings on tall grass, as the README says.",
-      "default": "Review and merge 3D3-SM1-stealth once 3D3-DT1-cover has merged, as its deps say. SM1 then re-renders one picture of a zone with a hiding ring from bit 4 if the verifier asks for it.",
-      "answered": "3D3-DT1-cover merged at b4cdf494 (cycle 248)"
-    },
-    {
-      "id": "SM1-R3",
-      "to": "lead",
-      "what": "Full checks on f502ffe7 fail only at check_screens (K1-R3): 'RISE client/world/stealth_anchors.gd: 7 draw (recorded 0)'. These FxPen calls draw each guard's suspicion meter, state icon and heard pointer from guards(), which SM1 reads as data drawing (kit-spec section 4.5), like overlay_route.gd in screens.data_files. tools/ui_bake/budgets.json is not SM1's file and SM1 has not edited it. Needs a ruling by the lead and K1: list the file in data_files, or record a raise (0 to 7) in raises, or move the marker into a kit component.",
-      "default": "SM1 waits with ready_sha null. Once the lead or K1 records the ruling in budgets.json on main, SM1 merges the base, re-runs the full checks and sets ready_sha.",
-      "answered": "M78 (cycle 246): data_files line, no raise; added on this branch"
-    },
-    {
-      "id": "SM1-R4",
-      "to": "lead",
-      "what": "Hook lines outside SM1's files, applied on claude/3d-stealth-markers so the checks run: client/world/world_view.gd, a new signal `aimed(at: Vector2)` (2 lines after `signal held`) and, in the mouse-motion branch, `if _held_sent: aimed.emit(...)` (2 lines): the held finger moved after `held`. client/scripts/heist_screen.gd, one line changed: `view.held.connect(open_gait_menu)` becomes `StealthPreview.hook(self)` (heist_screen.gd stays at gdlint's 1000 lines). StealthPreview.hook connects held to open_gait_menu as before, then aims the selected crew member at the held tile at its gait when the menu offers gaits; aimed reopens the menu on a new tile; the menu leaving the tree clears the preview. overlay_hud.gd is not touched. The .uid files of the new files are committed with them: client/world/stealth_preview.gd.uid, client/world/stealth_paint.gd.uid, client/tests/stealth_orders_tests.gd.uid.",
-      "default": "The lead applies these lines at the merge as exceptions."
-    },
-    {
-      "id": "SM1-R5",
-      "to": "overseer",
-      "what": "Gait honesty (data spec, foresee()): foresee() takes no gait, so its dry run walks each member at the gait it already has. The preview's noise reach is drawn for the gait being aimed, but the path and its seen point are sure only when the aimed gait is the member's own. When they differ, the path is drawn in a muted, unsure tone, never marked safe, and the seen point is still shown where the dry run puts it (check 420). A gait argument to foresee() would make every gait's path sure.",
-      "default": "The screen keeps the unsure tone for another gait. No spec change is needed for Q8 to merge; a gait argument may be added later by the spec's owner."
-    },
-    {
-      "id": "SM1-R6",
-      "to": "lead",
-      "what": "At TEXT=200 the heist screen's gait menu (client/scripts/heist_screen.gd, open_gait_menu, not SM1's file) runs off the screen's left edge: 'Crouch' shows as 'rouch' (docs/art/3d-quality/audit/3D3-SM1-orders/text_200_high_contrast.jpg). The menu's layout is not part of Q8 and SM1 has not changed it.",
-      "default": "Q8 merges without it; the lead files a small fix task for the gait menu's owner (clamp the menu inside the safe area, or stack its buttons at large text)."
-    },
-    {
-      "id": "SM1-R7",
-      "from": "SM1",
-      "to": "overseer",
-      "ask": "3D3-SM1-finish, the alarm's visible cause (audit L-D4-S31-05): the frozen data spec gives the alarm's level only (alarm(), section 4), no cause and no place. In the simulation (sim/src/lib.rs, the realm alarm after phase_states) a level rises for one of three reasons: the clock (one level every 30 s from tick 0, guard::ALARM_STEP_TICKS, with no place in the world), a knocked-out guard found (a guard sees the body, phase_perception: Guard.found), or a bell post bumped by a crew member (World::ring, Event::Bell {crew, tile}). A guard seeing the crew does not itself raise the alarm, and wards do not either, so the card's 'the guard who saw, the ward that rang' matches only the found-body and bell cases. Most steps in a heist are the clock's. Asked: add to the spec (section 4 or 6) a read-only function, additive under section 9 with no sim change: alarm_steps() -> Array[Dictionary], one per level reached so far, keys level int, tick int, cause String (Clock, Found, Bell), at Vector2 (the found body's tile, the bell post's tile; absent for Clock), read in client/ext/src/lib.rs from World.log (Event::Alarm.found, Event::Bell.tile, already logged) and the guard whose found flag is set. The screen then pings at the body or the bell, and for a Clock step pulses the alarm panel with a ring that runs down from the panel into the playfield's top edge (the clock has no place in the world). Also: the audit's callout wording 'caught - seen by guard' is not what the rules say (a member is caught when down too long, or still inside at the clock: Event::Caught.clock); the screen's callout says '<role> caught' at the spot, from crew().standing, which the spec lists.",
-      "files": [
-        "client/ext/src/lib.rs",
-        "docs/art/3d-quality/data-spec.md"
-      ],
-      "blocking": false,
-      "created_at": "2026-12-07T22:55:00Z",
-      "due": "2026-12-08T14:00:00Z",
-      "default": "If unanswered by the due time, SM1 adds alarm_steps() to client/ext/src/lib.rs on claude/3d-stealth-markers (read-only, about 30 lines, golden replay and byte-for-byte tests unchanged) and its row in data-spec.md, both listed as lead exceptions at the merge. Until then SM1 builds every other part of the card, and the alarm ping component, fed by alarm_steps() once it exists; with no causes it pulses the panel and rings down from it.",
-      "escalate_to": "lead",
-      "answered": "D33 (plan section 12, 8 December 2026, 00:10Z), passed on as M106: read-only alarm_steps() built in d6d5f896"
-    },
-    {
-      "id": "SM1-R8",
-      "from": "SM1",
-      "to": "lead",
-      "ask": "3D3-SM1-finish hook lines outside SM1's files, applied on claude/3d-stealth-markers so the checks run: client/scripts/replay_screen.gd, 2 lines at the end of _build(): `view.anchors.keep_off = ...` lists the replay's HUD panels and its first three controls as the rects the marks keep off (D4-S23-02; the heist screen already gives its own). The alarm ping finds the alarm panel through the screen holding the view (its `hud.alarm_panel`, read with get), so heist_screen.gd, heist_hud.gd, overlay_hud.gd and world_view.gd are not touched for it. New files' .uid files are committed with them: client/world/stealth_ease.gd.uid, client/world/stealth_events.gd.uid, client/world/stealth_alarm.gd.uid, client/tests/stealth_finish_tests.gd.uid, client/tests/stealth_alarm_tests.gd.uid. If the heist_play shot needs an aimed order and an alarm step, any flag outside SM1's files will be added to this request before ready_sha. Added for D32 and D33: client/tests/shots/screen_heist.gd (STEP plays the heist to the alarm's next rise; ORDER aims crew member 0 at a tile with the gait menu hidden), tools/render/audit.py (heist_play gains STEP=1 ORDER=8,10), client/ext/src/lib.rs (read-only alarm_steps(), with cargo tests) and docs/art/3d-quality/data-spec.md (its row, D33). client/i18n/strings.csv is not touched.",
-      "files": [
-        "client/scripts/replay_screen.gd",
-        "client/tests/shots/screen_heist.gd",
-        "tools/render/audit.py",
-        "client/ext/src/lib.rs",
-        "docs/art/3d-quality/data-spec.md"
-      ],
-      "blocking": false,
-      "created_at": "2026-12-07T23:55:00Z",
-      "default": "The lead applies these lines at the merge as exceptions.",
-      "escalate_to": "lead"
+      "id": "SM1-R10",
+      "to": "overseer (docs/progress/requests.md, Overseer)",
+      "what": "The card puts a Found step 'where the guard found the body'. The simulation does not record which guard found a body (phase_perception sets Guard.found only), and alarm_steps() gives the body's tile. The spec has no key for the finder.",
+      "default": "No new key: at the moment the level rises, StealthAlarm reads guards() and places the Found ping at the nearest standing guard to the body (the finder had the body in sight that tick), drawing a short line from it to the body. A presentation choice, no state computed; the body's tile stays the fallback when no guard stands.",
+      "answered": null
     }
   ],
   "answers": [],
@@ -117,5 +54,5 @@
     "client/tests/stealth*_tests.gd",
     "docs/art/3d-quality/audit/3D3-SM1-finish/**"
   ],
-  "next_step": "Send-back M108: point 1 done (d76f487), items 2 and 3 done (0a6b01e), data-spec trim done (a0997c1). Code review of c32f0989..5f7854c1: badges now keep each cause (two causes at once get a badge each), and the badge test checks pop, fade and gone (2a707b1, test failed first). Full checks on 5f7854c1 failed only at a client lint line length, fixed in 2a707b1. Next: re-render the four-shot audit at the head (README's budget table), full checks on the final head, ready_sha and the M108 handoff."
+  "next_step": "Render the before pictures from main 94ab13f3 with the audit set."
 }
