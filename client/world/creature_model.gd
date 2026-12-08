@@ -90,7 +90,7 @@ const SCENE_KIND := {
 	"emberling": {"far_value": 0.0, "far_floor": 0.0, "exposure": 0.3, "flatten": 0.0,
 		"paint_tint": Vector3(0.55, 0.5, 0.5), "glow_from": 0.5, "gear_tint": Vector3(2.2, 2.2, 2.2)},
 	"tidewalker": {"exposure": 1.45, "far_value": 0.32, "flatten": 0.85},
-	"glassgolem": {"far_value": 0.3, "far_floor": 0.92, "exposure": 1.7, "flatten": 0.9},
+	"glassgolem": {"far_value": 0.4, "far_floor": 0.92, "exposure": 2.0, "flatten": 0.9},
 }
 ## The crew's day rim in the scene: their role colour, a little stronger.
 const SCENE_RIM := 0.55
