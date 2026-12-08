@@ -5,6 +5,21 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 284**, 8 December 2026, from about 12:50Z (session
+  `session_01SNkKxoDWD9zEzBKF7mJe5z`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged.** GR1 marked
+  3D1-GR1-ground ready; its candidate 4175080c built and passed the
+  ownership checks, and the verifier (Opus 5.5, effort high) sent it
+  back: heist_play's gain is not clear (whole picture 9/20), the Q12
+  foot ratio is worse than main's, the banks, terraces and shore do not
+  read, and Q3 at heist_dusk is borderline (verdicts.md, M120). GR1 was
+  restarted on the send-back (`session_01SNkKxqEexw3SZhhTfcfs9r`, Opus 5.5
+  high), resuming from d3fcceab; the full-checks run on the candidate
+  was stopped unfinished after the send-back. LL1-R12 is granted after
+  3D1-WM1-buildings merges (requests.md, cycle 284). The merge lock is
+  cleared. AC1 and WM1 keep working; LL1's review waits for WM1's merge
+  (D35). 3D3-SM1-polish, then 3D1-KT1-polish, wait for a free seat.
+
 - **Cycle 283**, 8 December 2026, from about 11:38Z (session
   `session_01SNkKxn1dK9UixEyip8w7wb`, started by the launcher; Opus 5.5
   at effort medium by order 7). **Nothing merged, nothing started.** No
