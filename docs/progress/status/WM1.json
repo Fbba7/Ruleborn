@@ -9,8 +9,8 @@
   "task_state": "working",
   "claimed_at": "2026-12-08T10:45:00Z",
   "lease_until": "2026-12-08T21:00:00Z",
-  "updated_at": "2026-12-08T14:12:00Z",
-  "expected_next_update_by": "2026-12-08T14:57:00Z",
+  "updated_at": "2026-12-08T14:27:00Z",
+  "expected_next_update_by": "2026-12-08T15:12:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "7abbe141b167828ff441d0f6e1ed6229b11e6859",
@@ -168,5 +168,5 @@
   "answers": [],
   "notes": "Lead cycle 248 (OV-R8, D25): work now on the branch; merge only after 3D1-LL1-shadows and 3D1-LL1-light are on main; final pictures and the route's four conditions checked on that main. Hero piece requests WM1-R1 to WM1-R4 were resolved at its merge (cec2fbe6).",
   "merged_sha": null,
-  "next_step": "M119 item 1: vault rounds 17-29 committed with before/after pictures and scored notes (docs/art/3d-quality/audit/buildings/vault/round17..29). Round 28: a flagstone apron filling the vault's tile. Round 29: plinth back to full size, drum foot broader (KX_DRUM 1.55); D29 area at play 1.516x the hearth (item 4), heads c0 1.0 play and close, heist_play 58,715 mesh triangles and 89 calls (main 59,158 and 91); fast checks 43/43. Own score about 17/20. Next: one or two more rounds (chunky form, density, life), full checks, ready before 20:00Z."
+  "next_step": "Review fixes pushed (9f4f7e82); client suite on it: 604 ok, 25 not ok all against the server, new tests 520/521/524/525 ok. Full checks of 9f4f7e82 running; integration-branch and branch budget audits running for the handoff's figures; then owners diff and ready."
 }

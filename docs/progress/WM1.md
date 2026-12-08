@@ -56,7 +56,7 @@
   - The mask pass classified the batch's own node; it now skips it.
   - Minors left open, stated for the lead: the batch key ignores a model's tint, motion and glow (glow and motion are set once from the model's spec when it is made); a moving model's pivot is not turned with the model when it is batched; the batch's layers keep their own mipmaps rather than the source textures'; `world_tests`' `_materials` counts shaders, not materials.
 - **Checks.**
-  - Client tests: SUITE_LINE
+  - Client tests: 629 tests on 9f4f7e82: 604 ok; the 25 not ok are the tests against the server, which this container does not run. The new tests (520, 521, 524, 525 and the mask pass's 518) are ok.
   - Full checks of `READY_SHA`: PRECHECK_LINE
   - Owners diff against the integration branch: OWNERS_LINE
 - **Known gaps.**
