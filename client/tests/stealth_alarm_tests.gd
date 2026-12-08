@@ -31,6 +31,7 @@ func run() -> void:
 	await _glow_held()
 	await _cause_badge()
 	await _badge_per_cause()
+	await _badges_keep_causes()
 
 
 ## A heist with its crew landed, stepped to the tick before the alarm's first
@@ -562,21 +563,31 @@ func _cause_badge() -> void:
 		and Rect2(Vector2.ZERO, a.size).encloses(box) and clear \
 		and absf(box.get_center().x - panel.get_center().x) <= panel.size.x * 0.5 \
 		and box.position.y - room.position.y <= m * 2.0
+	# Fresh, it pops in larger, but not under reduced motion.
+	var calm := a.alarm.badges(a, m, true)
+	var popped: float = float(b.get("scale", 0.0))
+	var still := calm.size() == 1 and is_equal_approx(float(calm[0]["scale"]), 1.0) and popped > 1.1
 	a.tick(0.7)
 	var holds: bool = a.alarm.badges(a, m, false).size() == 1 and float(a.alarm.badges(a, m, false)[0]["alpha"]) >= 0.95
-	var calm := a.alarm.badges(a, m, true)
-	var still := calm.size() == 1 and is_equal_approx(float(calm[0]["scale"]), 1.0)
 	# At a phone's metre (about 72 px on a 1080 px wide screen) the badge stands
 	# at least 0.7 m tall, so its icon reads at play size (heist_play, M108).
 	var phone := a.alarm.badges(a, 72.0, true)
 	var tall: float = (phone[0]["box"] as Rect2).size.y if phone.size() == 1 else 0.0
 	still = still and tall >= 72.0 * 0.7
-	a.tick(StealthAlarm.BADGE)
-	var gone := a.alarm.badges(a, m, false).is_empty()
+	# Halfway through its last FADE it is half faded; just past BADGE, while
+	# the step's ping still runs, it is gone.
+	a.tick(StealthAlarm.BADGE - StealthAlarm.FADE * 0.5 - 0.7)
+	var late := a.alarm.badges(a, m, false)
+	var faded: float = float(late[0]["alpha"]) if late.size() == 1 else -1.0
+	var fades := faded > 0.2 and faded < 0.8
+	a.tick(StealthAlarm.FADE * 0.5 + 0.05)
+	var gone := a.alarm.badges(a, m, false).is_empty() and a.alarm.steps.size() == 1
 	check.call("an alarm step of the clock hangs a badge naming its cause just under the alarm panel, in the "
-			+ "playfield and off the panels; it holds, then fades (send-back M108)",
-		placed and holds and still and gone,
-		"badge %s, room %s, holds %s, calm %s, gone %s, metre %.1f, %.1f px tall at a phone's metre" % [b, room, holds, calm, gone, m, tall])
+			+ "playfield and off the panels; it pops in (not under reduced motion), holds, fades over its last "
+			+ "FADE and is gone at BADGE (send-back M108)",
+		placed and holds and still and fades and gone,
+		("badge %s, room %s, holds %s, calm %s, popped %.2f, faded %.2f, gone %s, metre %.1f, "
+			+ "%.1f px tall at a phone's metre") % [b, room, holds, calm, popped, faded, gone, m, tall])
 	view.queue_free()
 	await tree.process_frame
 
@@ -615,5 +626,40 @@ func _badge_per_cause() -> void:
 		and shapes["Clock"] != shapes["Bell"] and not str(shapes["Bell"]).is_empty()
 	check.call("an alarm step with a place hangs its badge over its source, and each cause draws its own icon "
 			+ "(send-back M108)", over and differ, "badge %s, ring at %s, icons %s" % [b, ring_at, shapes])
+	view.queue_free()
+	await tree.process_frame
+
+
+## Send-back M108 review: steps at the same moment share a badge only when
+## they have the same cause (and, for placed steps, the same place); two causes
+## at once each keep their own badge, so neither cause is hidden.
+func _badges_keep_causes() -> void:
+	var replay := _heist()
+	var view := _view(replay)
+	await tree.process_frame
+	await tree.process_frame
+	var a := view.anchors as StealthAnchors
+	a.alarm.panel = func() -> Rect2: return Rect2(200, 40, 140, 70)
+	a.tick(0.0)
+	await _to_step(view, replay)
+	var m := a._metre()
+	var t := a._time
+	var spot: Vector3 = view.world_at(replay.crew()[0]["at"])
+	var there: Vector3 = view.world_at((replay.crew()[0]["at"] as Vector2) + Vector2(3, 0))
+	a.alarm.steps.assign([{"level": 1, "cause": "Clock", "t": t}, {"level": 2, "cause": "Found", "t": t}])
+	var two := a.alarm.badges(a, m, false)
+	var causes := two.map(func(d: Dictionary) -> String: return str(d["cause"]))
+	var apart := two.size() == 2 and causes.has("Clock") and causes.has("Found")
+	a.alarm.steps.assign([{"level": 1, "cause": "Clock", "t": t}, {"level": 2, "cause": "Clock", "t": t}])
+	var same := a.alarm.badges(a, m, false)
+	var shared := same.size() == 1 and int(same[0]["n"]) == 2
+	a.alarm.steps.assign([{"level": 1, "cause": "Bell", "t": t, "at": spot},
+		{"level": 2, "cause": "Bell", "t": t, "at": spot}, {"level": 3, "cause": "Bell", "t": t, "at": there}])
+	var rung := a.alarm.badges(a, m, false)
+	var ns := rung.map(func(d: Dictionary) -> int: return int(d["n"]))
+	var placed := rung.size() == 2 and ns.has(2) and ns.has(1)
+	check.call("alarm steps at the same moment share a badge only with the same cause and place; two causes at "
+			+ "once keep a badge each (send-back M108 review)", apart and shared and placed,
+		"two causes %s, same cause %s, placed %s" % [causes, same.map(func(d: Dictionary) -> int: return int(d["n"])), ns])
 	view.queue_free()
 	await tree.process_frame

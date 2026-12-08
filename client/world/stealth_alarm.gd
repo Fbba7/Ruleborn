@@ -164,10 +164,12 @@ func marks(anchors: StealthAnchors, m: float, calm: bool) -> Array[Dictionary]:
 
 
 ## Each step's cause badge now (M108: what raised the alarm reads at play
-## size): {cause, box (in the anchors' pixels), alpha, scale, n}. A step from
-## the panel hangs its badge under its ripple, below the panel; a placed step
-## stands its badge above its ring. Steps from the panel at the same moment
-## share one badge (n counts them). Each badge stands BADGE seconds, pops in
+## size): {cause, box (in the anchors' pixels), alpha, scale, n, t,
+## from_panel, place}. A step from the panel hangs its badge under its ripple,
+## below the panel; a placed step stands its badge above its ring. Steps at
+## the same moment with the same cause (and place) share one badge, n counting
+## them; different causes keep a badge each, side by side under the panel.
+## Each badge stands BADGE seconds, pops in
 ## over POP (not under reduced motion) and fades over its last FADE, and stays
 ## in the playfield, clear of the panels.
 func badges(anchors: StealthAnchors, m: float, calm: bool) -> Array[Dictionary]:
@@ -175,31 +177,49 @@ func badges(anchors: StealthAnchors, m: float, calm: bool) -> Array[Dictionary]:
 	var mks := marks(anchors, m, calm)
 	var px := clampf(m * 0.75, 24.0, 64.0)
 	var size := Vector2(px * 2.3, px * 1.25)
-	var shared := -1
+	var gap := px * 0.25
 	for i in mini(mks.size(), steps.size()):
 		var age := anchors._time - float(steps[i]["t"])
 		if age >= BADGE:
 			continue
 		var mk: Dictionary = mks[i]
+		var t := float(steps[i]["t"])
+		var cause := str(mk["cause"])
+		var from_panel := bool(mk["from_panel"])
+		var place: Variant = null if from_panel else steps[i].get("at")
+		# Steps at the same moment share a badge only with the same cause and,
+		# for placed steps, the same place: two causes at once keep a badge each.
+		var same := out.filter(func(b: Dictionary) -> bool:
+			return is_equal_approx(t, float(b["t"])) and str(b["cause"]) == cause \
+				and bool(b["from_panel"]) == from_panel and b["place"] == place)
+		if not same.is_empty():
+			same[0]["n"] = int(same[0]["n"]) + 1
+			continue
 		var at: Vector2 = mk["at"]
-		var alpha := clampf((BADGE - age) / FADE, 0.0, 1.0)
-		var scale := 1.0 if calm else 1.0 + 0.3 * (1.0 - clampf(age / POP, 0.0, 1.0))
-		if bool(mk["from_panel"]):
-			if shared >= 0:
-				var b: Dictionary = out[shared]
-				if is_equal_approx(float(steps[i]["t"]), float(b["t"])):
-					b["n"] = int(b["n"]) + 1
-					continue
-			var box := Rect2(Vector2(at.x - size.x * 0.5, at.y + m * 0.75), size)
-			box.position += anchors.into_playfield(box)
-			shared = out.size()
-			out.append({"cause": str(mk["cause"]), "box": box, "alpha": alpha, "scale": scale, "n": 1,
-				"t": float(steps[i]["t"])})
-		else:
-			var box := Rect2(Vector2(at.x - size.x * 0.5, at.y - m * 0.9 - size.y), size)
-			box.position += anchors.into_playfield(box)
-			out.append({"cause": str(mk["cause"]), "box": box, "alpha": alpha, "scale": scale, "n": 1,
-				"t": float(steps[i]["t"])})
+		var top := at.y + m * 0.75 if from_panel else at.y - m * 0.9 - size.y
+		out.append({"cause": cause, "box": Rect2(Vector2(at.x - size.x * 0.5, top), size),
+			"alpha": clampf((BADGE - age) / FADE, 0.0, 1.0),
+			"scale": 1.0 if calm else 1.0 + 0.3 * (1.0 - clampf(age / POP, 0.0, 1.0)),
+			"n": 1, "t": t, "from_panel": from_panel, "place": place})
+	# Badges under the panel from the same moment stand side by side, as a row
+	# centred under it.
+	var rows := {}
+	for b in out:
+		if bool(b["from_panel"]):
+			var key := snappedf(float(b["t"]), 0.001)
+			if not rows.has(key):
+				rows[key] = []
+			rows[key].append(b)
+	for key: float in rows:
+		var row: Array = rows[key]
+		for k in row.size():
+			var box: Rect2 = row[k]["box"]
+			box.position.x += (k - (row.size() - 1) * 0.5) * (size.x + gap)
+			row[k]["box"] = box
+	for b in out:
+		var box: Rect2 = b["box"]
+		box.position += anchors.into_playfield(box)
+		b["box"] = box
 	return out
 
 
