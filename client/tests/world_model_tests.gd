@@ -37,6 +37,7 @@ func run() -> void:
 	await _home()
 	_open_and_levels()
 	_vault_size()
+	_vault_drum()
 	_no_lods()
 	_realm_tint()
 	_sculpted_kinds()
@@ -58,6 +59,7 @@ func run() -> void:
 	await _sync_rebatch()
 	await _batch_grounds()
 	await _mask_unhide_freed()
+	_mask_ground_batch()
 
 
 ## The loaded model under a view's vault (or the vault itself), or null.
@@ -267,6 +269,29 @@ func _vault_size() -> void:
 	check.call("the Vault is the realm's largest building: over 1.5 times the hero piece's height, wider than "
 			+ "every other sculpted kind and taller than every broad one, its foot still on its tile and its "
 			+ "thrown shadow as tall as it (3D1-WM1-buildings, D20)", ok, ", ".join(detail))
+
+
+## M121 (1): the dome sits on its drum, not over it. Seen from the front the
+## dome (its rim) is at most about 1.15 times as wide as the drum at its
+## middle height, so the drum carries it as a tower carries its roof.
+func _vault_drum() -> void:
+	var ok := true
+	var detail := []
+	for level: int in [BuildingKit.FULL, BuildingKit.MID]:
+		var v := WorldModel.vault(false, "heart", level)
+		var drum := 0.0
+		var dome := 0.0
+		for p: Vector3 in v.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]:
+			if p.y > 0.85 and p.y < 1.15:
+				drum = maxf(drum, absf(p.x))
+			elif p.y >= 1.15:
+				dome = maxf(dome, absf(p.x))
+		var ratio := dome / drum if drum > 0.0 else 99.0
+		ok = ok and ratio <= 1.15
+		detail.append("level %d: dome %.2f, drum %.2f, ratio %.2f" % [level, dome, drum, ratio])
+		v.free()
+	check.call("the Vault's dome is at most 1.15 times as wide as its drum at mid height, so the drum carries "
+			+ "it (3D1-WM1-buildings, M121)", ok, ", ".join(detail))
 
 
 ## The models are already cut to their budgets, so the importer must not cut
@@ -1019,3 +1044,18 @@ func _heist_buildings() -> void:
 			+ "(3D1-WM1-buildings, M119's triangles and draw calls)", ok, "got %s batches %d" % [got, batches.size()])
 	view.queue_free()
 	await tree.process_frame
+
+
+## M121 (2): the mask pass takes the batch's ground pieces as ground, as it
+## takes each model's own ground piece, not as the building above them, so
+## Q12 measures the ground under a building's foot and finds its shadow.
+func _mask_ground_batch() -> void:
+	var mp: RefCounted = load(ProjectSettings.globalize_path("res://").path_join("../tools/render/mask_pass.gd")).new()
+	var paths := [WorldModel.GROUND_BATCH_SHADER.resource_path, "res://world/world_model_ground.gdshader"]
+	var got := []
+	for p: String in paths:
+		got.append(mp.has_method("_ground_piece") and bool(mp.call("_ground_piece", p)))
+	var other: bool = mp.has_method("_ground_piece") and bool(mp.call("_ground_piece", "res://world/world_model.gdshader"))
+	check.call("the mask pass takes the batch's ground pieces as ground, as each model's own, and not the model "
+			+ "itself (3D1-WM1-buildings, M121's second item)", got == [true, true] and not other,
+			"batch %s, single %s, model %s" % [got[0], got[1], other])

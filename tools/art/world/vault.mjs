@@ -31,7 +31,12 @@ export const PAD = 0, PLINTH = 1, STONE = 2, BRASS = 3, GOLD = 4, IRON = 5, ROOF
 
 // The growth above the plinth (D20): the carving space's DRUM_Y1 is drawn
 // at TOP, the lid's foot.
-export const KX_DRUM = 1.55, KX_DRUM_TOP = 2.12, KY_DRUM = 2.72, KX_LID = 2.06, KY_LID = 1.92;
+export const KX_DRUM = 1.55, KX_DRUM_TOP = 2.16, KY_DRUM = 2.72, KX_LID = 2.02, KY_LID = 1.92;
+// The drum keeps KX_DRUM up to its foot's top (D20: the foot on its tile),
+// grows behind the skirt to KX_SKIRT by the skirt's ledge, then to
+// KX_DRUM_TOP by its middle, so it stands as wide as the dome it carries
+// (M121: the dome at most about 1.15 times the drum).
+const KX_SKIRT = 1.9, FOOT_Y = 0.25, LEDGE_Y = 0.44, MID_Y = 1.3;
 const Y0 = 0.185;
 export const TOP = Y0 + (0.75 - Y0) * KY_DRUM;
 export const PIVOT = [0, TOP, -0.6 * KX_LID];
@@ -261,31 +266,85 @@ function door(x, y, z) {
   return D;
 }
 
-function brazier(x, y, z) {
-  // Mirror the two braziers into one.
-  const bx = Math.abs(x) - 0.4, bz = z - 0.44;
-  if (len2(bx, bz) > 0.14 || y > 0.56) return;
-  U(cylY(bx, y, bz, 0.05, 0.18, 0.205, 0.008), IRON);
-  U(cylY(bx, y, bz, 0.022, 0.18, 0.3, 0.004), IRON);
-  U(sphere(bx, y - 0.25, bz, 0.03), BRASS);
+function brazier(wx, wy, wz) {
+  if (wz < 0.4 || wy < 0.45 || wy > 1.4) return;
+  const [bx, y, bz, side] = sconceLocal(wx, wy, wz);
+  if (len3(bx, y - 0.4, bz) > 0.26) return;
+  // The bracket: an iron arm from the drum, a stem under the bowl.
+  const ix = -side * Math.sin(SCONCE_A), iz = -Math.cos(SCONCE_A);
+  U(capsule(bx, y, bz, 0, 0.27, 0, ix * 0.13, 0.2, iz * 0.13, 0.012), IRON);
+  U(capsule(bx, y, bz, ix * 0.13, 0.13, iz * 0.13, ix * 0.13, 0.31, iz * 0.13, 0.016), IRON);
+  U(cylY(bx, y, bz, 0.02, 0.22, 0.3, 0.004), IRON);
+  U(sphere(bx, y - 0.25, bz, 0.026), BRASS);
   // The bowl, its brass lip, the coals heaped in it and their flame.
   const bowl = smax(sphere(bx, y - 0.34, bz, 0.078), y - 0.345, 0.01);
   U(bowl, IRON);
   U(torusY(bx, y - 0.345, bz, 0.074, 0.012), BRASS);
-  const coal = smax(sphere(bx, y - 0.32, bz, 0.066), y - 0.375, 0.01) - 0.006 * (noise3(x * 70, y * 70, z * 70) + 1);
+  const coal = smax(sphere(bx, y - 0.32, bz, 0.066), y - 0.375, 0.01) - 0.006 * (noise3(wx * 45, wy * 45, wz * 45) + 1);
   U(coal, COALS);
   const t = clamp((y - 0.35) / 0.17, 0, 1);
   const w = 0.055 * Math.pow(Math.sin(Math.min(t * 1.25, 1) * Math.PI * 0.9 + 0.1), 0.9) * (1 - t * 0.45);
-  const sway = 0.012 * Math.sin(t * 5.5 + (x > 0 ? 0 : 2));
-  const flame = Math.max(len2(bx - sway * t, bz) - w, 0.355 - y, y - 0.535) + 0.003 * noise3(x * 50, y * 25, z * 50);
+  const sway = 0.012 * Math.sin(t * 5.5 + (side > 0 ? 0 : 2));
+  const flame = Math.max(len2(bx - sway * t, bz) - w, 0.355 - y, y - 0.535) + 0.003 * noise3(wx * 30, wy * 30, wz * 30);
   U(flame * 0.8, FIRE);
 }
 
 // A point of the grown drum's space, in the space it is carved in.
+function drumK(y) {
+  return KX_DRUM + (KX_SKIRT - KX_DRUM) * smoothstep(FOOT_Y, LEDGE_Y + 0.06, y)
+    + (KX_DRUM_TOP - KX_SKIRT) * smoothstep(LEDGE_Y + 0.06, MID_Y, y);
+}
 function drumSpace(x, y, z) {
-  const t = clamp((y - Y0) / (TOP - Y0), 0, 1);
-  const k = KX_DRUM + (KX_DRUM_TOP - KX_DRUM) * Math.pow(t, 1.6);
+  const k = drumK(y);
   return [x / k, Y0 + (y - Y0) / KY_DRUM, z / k];
+}
+
+// The skirt: a battered course of dressed stone round the drum's foot, from
+// the plinth up to a lit ledge, so the wide drum stands on stone as wide as
+// it, not on its narrow foot. Below FOOT_Y it keeps inside D20's foot. In
+// front a step is cut to the door's threshold.
+const SKIRT_A = 0.885, SKIRT_BATTER = 0.66;
+function skirtSdf(x, y, z) {
+  const a = SKIRT_A + SKIRT_BATTER * Math.max(y - 0.17, 0);
+  // The battered face, measured across it (its slope is gentle enough that
+  // the factor keeps the field honest).
+  const face = octPrism(x, y, z, a, 0.12, LEDGE_Y - 0.035, 0.012) * 0.83;
+  // The ledge: a lit cap that juts a little past the face.
+  const ledge = octPrism(x, y, z, SKIRT_A + SKIRT_BATTER * (LEDGE_Y - 0.17) + 0.035, LEDGE_Y - 0.05, LEDGE_Y, 0.012);
+  let d = Math.min(face, ledge);
+  // The threshold step before the door.
+  const step = Math.max(Math.abs(x) - 0.36, -z, 0.3 - y);
+  d = smax(d, -step, 0.01);
+  if (d > 0.03) return d;
+  const j = radialJoint(x, z, Math.PI / 8, y < LEDGE_Y - 0.05 ? Math.PI / 16 : 0);
+  d += DET * 0.008 * (1 - smoothstep(0.0, 0.016, j));
+  // A coursing joint halfway up the face.
+  d += DET * 0.006 * (1 - smoothstep(0.0, 0.012, Math.abs(y - 0.28)));
+  return d;
+}
+
+// The braziers hang as sconces on the drum either side of the door, their
+// bowls at SCONCE_Y, carved in a space SCONCE_K times smaller, the bowl at
+// its local height 0.34. Returns the local point of the nearer sconce.
+const SCONCE_A = 0.52, SCONCE_Y = 0.78, SCONCE_K = 1.65;
+// How much of a sconce's warm light falls on the drum at (wx, wy, wz):
+// a soft pool round each flame, taller below it than above.
+function sconcePool(wx, wy, wz) {
+  if (wz < 0) return 0;
+  const r = DRUM_R * drumK(SCONCE_Y) + 0.17;
+  const fy = SCONCE_Y + 0.12, cz = r * Math.cos(SCONCE_A), sx = r * Math.sin(SCONCE_A);
+  let p = 0;
+  for (const s of [-1, 1]) {
+    const dx = wx - s * sx, dz = wz - cz, dy = (wy - fy) * (wy < fy ? 0.55 : 1.2);
+    p = Math.max(p, Math.exp(-(dx * dx + dy * dy + dz * dz) / (0.42 * 0.42)));
+  }
+  return p;
+}
+function sconceLocal(wx, wy, wz) {
+  const s = Math.sign(wx) || 1;
+  const r = DRUM_R * drumK(SCONCE_Y) + 0.17;
+  const cx = s * r * Math.sin(SCONCE_A), cz = r * Math.cos(SCONCE_A);
+  return [(wx - cx) / SCONCE_K, 0.34 + (wy - SCONCE_Y) / SCONCE_K, (wz - cz) / SCONCE_K, s];
 }
 
 export function base(wx, wy, wz) {
@@ -294,8 +353,11 @@ export function base(wx, wy, wz) {
   SCL = 1;
   U(padSdf(wx, wy, wz), PAD);
   if (len2(wx, wz) < 1.0 && wy < 0.25) U(plinthSdf(wx, wy, wz), PLINTH);
+  if (len2(wx, wz) < 1.3 && wy < LEDGE_Y + 0.02) U(skirtSdf(wx, wy, wz), PLINTH);
   const [x, y, z] = drumSpace(wx, wy, wz);
-  SCL = Math.min(KX_DRUM, KY_DRUM);
+  // Where the drum grows fastest its carving space bends; the smaller
+  // factor there keeps the field from overstating its distance.
+  SCL = wy > FOOT_Y && wy < LEDGE_Y + 0.12 ? 1.1 : Math.min(KX_DRUM, KY_DRUM);
   if (y > 0.12 && y < 0.82 && len2(x, z) < 0.66) {
     let stone = drumStone(x, y, z);
     U(stone, STONE);
@@ -311,7 +373,8 @@ export function base(wx, wy, wz) {
       if (y < CAV_Y + 0.004) M = DARK;
     }
   }
-  brazier(x, y, z);
+  SCL = SCONCE_K;
+  brazier(wx, wy, wz);
   SCL = 1;
   mat = M;
   return D;
@@ -522,7 +585,7 @@ const lerp3 = (a, b, t) => [mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2], b[
 // question 1 (export_world.mjs --realm).
 const PAL = {
   [PAD]: [hex('#EADBC0'), hex('#BCA88C'), hex('#6A5654')],
-  [PLINTH]: [hex('#B4A0AE'), hex('#806A84'), hex('#3E3050')],
+  [PLINTH]: [hex('#D6C6CC'), hex('#A893A6'), hex('#5E4C6C')],
   [STONE]: [hex('#FFF0D2'), hex('#F0CC9C'), hex('#A87462')],
   [BRASS]: [hex('#FFE59A'), hex('#E0A63E'), hex('#8E4F22')],
   [GOLD]: [hex('#FFF6BE'), hex('#FFC531'), hex('#B4621A')],
@@ -654,8 +717,6 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx, ox = x, oy = y, oz = z) {
         // Joints wide and deep enough to survive the game's shade side.
         const joint = 1 - smoothstep(0.012, 0.03, b.e);
         base = lerp3(base, [pal[2][0] * 0.45, pal[2][1] * 0.38, pal[2][2] * 0.45], joint * 0.9);
-        // The drum's foot sits in its own shadow where it meets the plinth.
-        base = lerp3(base, pal[2], (1 - smoothstep(0.24, 0.36, dy)) * 0.3);
       } else {
         const blk = hash3(Math.floor(Math.atan2(x, z) * 1.9 + 7), Math.floor(y * 15.8), 3);
         base = lerp3(base, blk > 0.5 ? pal[0] : pal[2], Math.abs(blk - 0.5) * 0.5);
@@ -723,7 +784,7 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx, ox = x, oy = y, oz = z) {
       break;
     }
     case FIRE: {
-      const h = clamp((dy - 0.355) / 0.18, 0, 1);
+      const h = clamp((sconceLocal(x, y, z)[1] - 0.355) / 0.18, 0, 1);
       base = lerp3(pal[0], pal[1], smoothstep(0.0, 0.5, h));
       base = lerp3(base, pal[2], smoothstep(0.45, 1.0, h));
       t = 1;
@@ -731,7 +792,7 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx, ox = x, oy = y, oz = z) {
       break;
     }
     case COALS: {
-      const c = noise3(x * 90, y * 90, z * 90);
+      const c = noise3(x * 55, y * 55, z * 55);
       base = c > 0.1 ? lerp3(pal[1], pal[0], (c - 0.1) * 2) : lerp3(pal[2], pal[1], c + 0.9);
       t = 1;
       break;
@@ -753,7 +814,7 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx, ox = x, oy = y, oz = z) {
     // drum's seen side is the one the game's sun leaves in shade, and the
     // game's light shades it again, so its stone keeps most of its value
     // here (a higher floor, less violet) and its blocks still read there.
-    const floor = m === ROOF ? 0.16 : m === STONE ? 0.8 : 0.3;
+    const floor = m === ROOF ? 0.16 : m === STONE ? 0.9 : m === PLINTH ? 0.55 : 0.3;
     const lit = form ? floor + (1.16 - floor) * t * t * (3 - 2 * t) : 0.72 + 0.4 * t;
     col = [col[0] * lit, col[1] * lit, col[2] * lit];
     // The big forms' shade side turns cool, toward the toon ramp's violet,
@@ -767,7 +828,7 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx, ox = x, oy = y, oz = z) {
     const occ = 1 - ao;
     // Under the dome's eaves the drum keeps its stone (sheet line 4): the
     // eaves darken it less than a deep crevice.
-    const occMax = m === STONE ? 0.42 : 0.72;
+    const occMax = m === STONE ? (y < 1.2 ? 0.28 : 0.42) : 0.72;
     col = lerp3(col, [col[0] * SHADE[0] * 1.2, col[1] * SHADE[1] * 1.2, col[2] * SHADE[2] * 1.2], clamp(occ * 1.3, 0, occMax));
     const edge = smoothstep(0.25, 0.75, cx);
     col = lerp3(col, [Math.min(1, col[0] * 1.25 + 0.08), Math.min(1, col[1] * 1.22 + 0.07), Math.min(1, col[2] * 1.15 + 0.05)], edge * 0.7);
@@ -777,6 +838,12 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx, ox = x, oy = y, oz = z) {
     // Warm bounce from the sunlit ground on what faces out low down.
     const low = (1 - smoothstep(0.05, 0.42, y)) * clamp(1 - ny, 0, 1);
     col = lerp3(col, [col[0] * 1.1 + 0.03, col[1] * 1.0 + 0.01, col[2] * 0.86], low * 0.45);
+    // The sconces' fire throws a warm pool on the drum and the skirt below
+    // it, so the drum's lower half, in the game's shade, still reads lit (M121).
+    if (m === STONE || m === PLINTH) {
+      const pool = sconcePool(x, y, z);
+      col = lerp3(col, [Math.min(1, col[0] * 1.18 + 0.12), Math.min(1, col[1] * 1.1 + 0.07), col[2] * 0.95 + 0.02], pool * 0.6);
+    }
   }
   const wall = m === STONE || m === PLINTH ? 1 : 0;
   const trim = m === BRASS || m === GOLD ? 1 : 0;
