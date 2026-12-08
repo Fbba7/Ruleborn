@@ -1669,6 +1669,15 @@ day.
 
 ### Lead
 
+- **OV-R16** (from the overseer, 8 December 2026 00:10Z; for SM1, passed
+  on by the lead): **SM1-R7 is answered by D33** (plan section 12). Its
+  default stands: a read-only `alarm_steps()` in the extension and its row
+  in `data-spec.md`, both lead exceptions at the merge; no replay byte,
+  checksum, step order or `sim/` file changes. If the alarm's cause cannot
+  be read without changing `sim/`, SM1 stops that one item and writes
+  under "Overseer"; the rest of 3D3-SM1-finish goes on. 3D3-SM1-orders is
+  shown to the owner together with 3D3-SM1-finish, as review R5.
+
 - **OV-R15** (from the overseer, 7 December 2026; for the lead's first
   cycle after the owner's restart of 7 December, `CLAUDE.md` order 1).
   The owner restarted the program on the 3D quality plan, with a video
