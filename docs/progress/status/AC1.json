@@ -9,12 +9,12 @@
   "task_state": "working",
   "claimed_at": "2026-12-08T10:21:54Z",
   "lease_until": "2026-12-08T13:21:54Z",
-  "updated_at": "2026-12-08T10:49:02Z",
-  "expected_next_update_by": "2026-12-08T11:34:02Z",
+  "updated_at": "2026-12-08T11:01:33Z",
+  "expected_next_update_by": "2026-12-08T11:46:33Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "579a6e1f52000d87ac0dd5d70c845efe2c04dafb",
-    "next_step": "Draw calls won back at f74d174: the crew scarf is welded into the body's skinned mesh on the chest bone (no draw of its own). heist_play 89 draws / 86164 tris (main 91 / 86572), heist_world 88 / 85854 (90 / 86262), heist_close 81 / 77980 (82 / 78076), heist_dusk 88 / 85902 (90 / 86310). Next: Q3 under 5% on every figure (now play c0 .065 c1 .063 c2 .029 g0 .108 g1 .125), the rim line (AC1-R-rim), round6 pictures."
+    "next_step": "Budget won back at f74d174 (play 89/86164, world 88/85854, close 81/77980, dusk 88/85902; main 91, 90, 82, 90). Round 6 (rim line, glass floor, Carrier flatten) rendered: Q3 play c0 .066 c1 .064 c2 .029 g0 .103 g1 .123; guards and the Emberling still over 5%. Round 7: scarf glow on the dark Emberling, then the guard sash's value."
   },
   "precheck": null,
   "gate_request": null,
@@ -176,6 +176,20 @@
       "state": "withdrawn",
       "withdrawn_at": "2026-12-08T07:27:13Z",
       "withdrawn_why": "its default applied: _ink_glass and its test _guard_edge removed; budget back under main triangles on play, world and dusk (+1 call, the scarves under M93)"
+    },
+    {
+      "id": "AC1-R-rim",
+      "from": "AC1",
+      "to": "lead",
+      "ask": "D35's one granted line in LL1's file: client/world/creature_outline.gdshader, line 51, `ALBEDO = ink.rgb;` becomes `ALBEDO = ink.rgb * mix(vec3(1.0), COLOR.rgb, 1.0 - ink.a);` (D29's darker tinted rim: the ink takes the body's paint by 1 - ink.a; ink.a is 1.0 by default, so any figure that does not set it is unchanged). creature_model.gd sets ink.a = 1 - RIM_TINT (0.5). Nothing else of LL1's is touched.",
+      "files": [
+        "client/world/creature_outline.gdshader"
+      ],
+      "blocking": false,
+      "created_at": "2026-12-08T11:01:33Z",
+      "due": "2026-12-08T17:01:33Z",
+      "default": "granted at merge (D35)",
+      "escalate_to": "lead"
     }
   ],
   "answers": [
