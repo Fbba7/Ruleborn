@@ -260,8 +260,11 @@ message and the hard-edged zone strip.
 ## Q1, Q4, Q6 and the budgets (rule 5)
 
 `python3 tools/render/audit.py OUT --only heist_play,heist_world,heist_close,heist_dusk`
-was run on main (`before_audit.json`) and on this branch at its final code
-(`after_audit.json`).
+was run on main (`before_audit.json`, main 184093e1) and on this branch at
+its final code (`after_audit.json`, a5b3c643: the code of 2a707b1, after the
+code review). Main's tip is not an ancestor of the branch, so `audit.py`
+records the branch head as `main` in the after run; main's code has not
+changed since 184093e1. The four `after_heist_*.jpg` stills are that run's.
 
 `audit.py compare` finds one difference, in heist_play, and none in
 heist_world, heist_close or heist_dusk. That difference is rule 5's expected
@@ -272,7 +275,8 @@ in other places. Rendered at main's moment, the picture matches main
 | | Before (main) | After (this branch) |
 |---|---|---|
 | heist_play, heist | 84624 triangles (56820 mesh), 89 draw calls | 84934 triangles (57130 mesh), 90 draw calls |
-| heist_play, frame | 155802 triangles, 139 draw calls | 156862 triangles, 142 draw calls |
+| heist_play, frame | 155802 triangles, 139 draw calls | 157980 triangles, 143 draw calls |
+| heist_world, heist_close, heist_dusk | 150526 / 137530 / 150574 frame triangles | the same, budget lines unchanged |
 | heist_play, band / panels | 0.5564 / 0.2645 | 0.5564 / 0.2645 |
 | Q11, all four pictures | clear (heist_close's guard g0 is off the frame) | the same |
 
@@ -287,8 +291,8 @@ in other places. Rendered at main's moment, the picture matches main
   of the panels (D4-S23-02), and the capture's callout steps clear of figures
   and chips (round 3, with a test).
 - **Q6 (one marker per actor, one per objective):** no marker is added. A
-  capture's callout stands for 2 s at the member it names, and an alarm step's
-  ring stands for 1.2 s; neither is a standing marker.
+  capture's callout stands for 2 s at the member it names, an alarm step's
+  ring runs 2.0 s and its cause badge stands 1.8 s; none is a standing marker.
 
 ## Rule 4 pairs
 
