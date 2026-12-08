@@ -9,12 +9,12 @@
   "task_state": "working",
   "claimed_at": "2026-12-08T10:21:54Z",
   "lease_until": "2026-12-08T13:21:54Z",
-  "updated_at": "2026-12-08T10:21:54Z",
-  "expected_next_update_by": "2026-12-08T11:06:54Z",
+  "updated_at": "2026-12-08T10:49:02Z",
+  "expected_next_update_by": "2026-12-08T11:34:02Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "579a6e1f52000d87ac0dd5d70c845efe2c04dafb",
-    "next_step": "Resync on M113+M116 (D35): main 5512c50 merged in. Next: the rim line in LL1's outline shader (AC1-R-rim), the scarves in fewer draws, Q3 under 5% on every figure."
+    "next_step": "Draw calls won back at f74d174: the crew scarf is welded into the body's skinned mesh on the chest bone (no draw of its own). heist_play 89 draws / 86164 tris (main 91 / 86572), heist_world 88 / 85854 (90 / 86262), heist_close 81 / 77980 (82 / 78076), heist_dusk 88 / 85902 (90 / 86310). Next: Q3 under 5% on every figure (now play c0 .065 c1 .063 c2 .029 g0 .108 g1 .125), the rim line (AC1-R-rim), round6 pictures."
   },
   "precheck": null,
   "gate_request": null,
@@ -212,5 +212,5 @@
       "answer": "granted (cycle 259, M98). Applied: heist_fx_tests.gd's crouch case expects \"sneak\" (line 290) and \"sneak\" joins the clips a figure may be played (line 294, the same check's condition, one line past 286-293 as the file stands); the check stays exact. A model without a sneak walks (CreatureModel.play), tested in actor_tests.gd"
     }
   ],
-  "next_step": "Resync on M113+M116 (D35): main 5512c50 merged in. Next: the rim line in LL1's outline shader (AC1-R-rim), the scarves in fewer draws, Q3 under 5% on every figure."
+  "next_step": "Draw calls won back at f74d174: the crew scarf is welded into the body's skinned mesh on the chest bone (no draw of its own). heist_play 89 draws / 86164 tris (main 91 / 86572), heist_world 88 / 85854 (90 / 86262), heist_close 81 / 77980 (82 / 78076), heist_dusk 88 / 85902 (90 / 86310). Next: Q3 under 5% on every figure (now play c0 .065 c1 .063 c2 .029 g0 .108 g1 .125), the rim line (AC1-R-rim), round6 pictures."
 }
