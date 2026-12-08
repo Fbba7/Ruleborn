@@ -1,9 +1,9 @@
 # SM1 stealth markers: progress
 
-- Status: ready, ready_sha c32f0989 (full checks PASS, 03:27Z, 8 December). 3D3-SM1-finish (D27, D30, D32, D33), Opus 5.5 at effort high; started 7 December 2026, 22:50Z.
+- Status: working on send-back M108 (verifier at c32f0989, 8 December 04:05Z). 3D3-SM1-finish (D27, D30, D32, D33), Opus 5.5 at effort high.
 - Progress: seven look rounds; main merged (aba030d3, c7aa80a9); proofs in `docs/art/3d-quality/audit/3D3-SM1-finish/`.
 - Done: the alarm's cause (steps from `alarm_steps()`, a ping at the source, a crescent from the panel, the panel's rim pulse); a capture seen (burst and callout at the spot); marks kept in the playfield, heist and replay; the zones' ease; heist_play with an aimed order and an alarm step.
-- Next: the lead's verifier on c32f0989 (code review findings fixed, see the handoff), then review R5 with 3D3-SM1-orders (D33).
+- Next: M108: the alarm cause readable at play size (heist_play clear), a bell or found ping clip, a capture still, data-spec back to one row.
 - Blocked by: none.
 - Owner decision needed: none.
 
