@@ -94,7 +94,8 @@ static func vault(open: bool, realm_type := "heart", detail := BuildingKit.FULL)
 ## The crew's rings and the chosen crew's route, shown through what stands in
 ## front of them (the card: markers by the vault at least 80% visible): `m`
 ## gets a fainter second pass, drawn only where the ring is hidden (its depth
-## test inverted) and writing no depth. Returns `m`.
+## test inverted) and writing no depth, and only where a sculpted body set
+## the stencil, so a figure's own body still hides its ring. Returns `m`.
 static func show_through(m: Material, opacity := 0.55) -> Material:
 	var t := StandardMaterial3D.new()
 	t.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -104,6 +105,10 @@ static func show_through(m: Material, opacity := 0.55) -> Material:
 	t.cull_mode = BaseMaterial3D.CULL_DISABLED
 	t.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
 	t.depth_test = BaseMaterial3D.DEPTH_TEST_INVERTED
+	t.stencil_mode = BaseMaterial3D.STENCIL_MODE_CUSTOM
+	t.stencil_flags = BaseMaterial3D.STENCIL_FLAG_READ
+	t.stencil_compare = BaseMaterial3D.STENCIL_COMPARE_EQUAL
+	t.stencil_reference = STENCIL_REF
 	m.next_pass = t
 	return m
 

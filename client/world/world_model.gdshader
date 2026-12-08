@@ -12,6 +12,10 @@
 // keep their own colour.
 shader_type spatial;
 render_mode specular_disabled;
+// Marks the stencil where the body is drawn: the markers' show-through
+// pass (WorldModel.show_through) draws only there, so a ring shows through
+// a building, never through a figure (WorldModel.STENCIL_REF).
+stencil_mode write, compare_always, 1;
 
 uniform sampler2D paint : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 uniform sampler2D mask : filter_linear_mipmap, repeat_disable;
