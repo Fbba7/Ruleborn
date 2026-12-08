@@ -7,7 +7,10 @@ extends RefCounted
 ## so this is ours). Gear is coloured by vertex, drawn with the character's own
 ## toon material, and sized by the kind's height and chest from the manifest.
 
+## The guard's sash off the rig (the scout's and hero's stages, the portraits).
 const SASH := Color("#D63A40")
+## The guard's sash in the heist: deep, so it reads apart from the carpet (Q3).
+const HEIST_SASH := Color("#4C0A18")
 const SASH_TRIM := Color("#F2C25C")
 const BRASS := Color("#C8963E")
 const LANTERN_GLOW := Color("#FFD68A")
@@ -19,6 +22,9 @@ const NOTE_ECHO := Color("#3CC6D8")
 ## §21.3's ink.
 const INK := Color("#1A0C14")
 const EMBER := Color("#FF8A2A")
+# The crew scarf's segments round the neck: at the heist's 40 px a ring of
+# eight reads round, and each is drawn three times (body, ink, shadow).
+const SCARF_SEGMENTS := 8
 
 static var _blob_shader: Shader = load("res://world/creature_blob.gdshader")
 static var _shader: Shader = load("res://world/creature.gdshader")
@@ -127,34 +133,41 @@ static func guard_kit(c: CreatureModel) -> Node3D:
 	# A little outside the chest, so fleece and fur do not swallow it.
 	var rad := float(c.info.get("chest_radius", c.height() * 0.22 / s)) * 1.18
 	var st := _tool()
-	# The sash: a flat band round an ellipse tilted across the body.
-	var n := 28
+	# The sash: a flat band round an ellipse tilted across the body, a little
+	# below the chest bone (it shares one mesh with the lantern: one draw call).
+	var lift := Vector3(0, -rad * 0.3, 0)
+	var n := 16
 	var tilt := Basis(Vector3.BACK, 0.62)
+	var sash := HEIST_SASH if c.in_scene else SASH
 	for i in n:
 		var a0 := TAU * float(i) / float(n)
 		var a1 := TAU * float(i + 1) / float(n)
-		for band: Array in [[-0.5, 0.5, SASH, 0.0], [0.5, 0.64, SASH_TRIM, 0.4], [-0.64, -0.5, SASH_TRIM, 0.4],
+		for band: Array in [[-0.5, 0.5, sash, 0.0], [0.5, 0.64, SASH_TRIM, 0.4], [-0.64, -0.5, SASH_TRIM, 0.4],
 				[0.64, 0.72, INK, 0.0], [-0.72, -0.64, INK, 0.0]]:
 			# Never narrower than a set share of the height: on the small kinds
 			# a chest-wide band is a pixel at the heist's 40 px.
 			var w := maxf(rad * 0.56, 0.08 * c.height() / s)
-			var p00 := tilt * Vector3(cos(a0) * rad * 1.08, float(band[0]) * w, sin(a0) * rad * 1.02)
-			var p01 := tilt * Vector3(cos(a0) * rad * 1.08, float(band[1]) * w, sin(a0) * rad * 1.02)
-			var p10 := tilt * Vector3(cos(a1) * rad * 1.08, float(band[0]) * w, sin(a1) * rad * 1.02)
-			var p11 := tilt * Vector3(cos(a1) * rad * 1.08, float(band[1]) * w, sin(a1) * rad * 1.02)
+			var p00 := lift + tilt * Vector3(cos(a0) * rad * 1.08, float(band[0]) * w, sin(a0) * rad * 1.02)
+			var p01 := lift + tilt * Vector3(cos(a0) * rad * 1.08, float(band[1]) * w, sin(a0) * rad * 1.02)
+			var p10 := lift + tilt * Vector3(cos(a1) * rad * 1.08, float(band[0]) * w, sin(a1) * rad * 1.02)
+			var p11 := lift + tilt * Vector3(cos(a1) * rad * 1.08, float(band[1]) * w, sin(a1) * rad * 1.02)
 			var n0 := (tilt * Vector3(cos(a0), 0, sin(a0))).normalized()
 			var n1 := (tilt * Vector3(cos(a1), 0, sin(a1))).normalized()
 			_quad(st, [p00, p10, p11, p01], [n0, n1, n1, n0], band[2] as Color, float(band[3]), 0.0)
 	# A knot on the front.
-	_ball(st, tilt * Vector3(rad * 0.25, -rad * 0.05, rad * 1.04), rad * 0.16, SASH.darkened(0.15), 0.0, 0.0)
-	var sash := _instance(st, "sash")
-	sash.position.y = -rad * 0.3
-	chest.add_child(sash)
+	_ball(st, lift + tilt * Vector3(rad * 0.25, -rad * 0.05, rad * 1.04), rad * 0.16, sash.darkened(0.15), 0.0, 0.0,
+		3, 4)
 	# The lantern on a crook staff at the right hand, hung above the head (a
 	# watchman's lamp): at the heist's 40 px a guard is told by its light and
 	# by the staff in its silhouette, in black as in colour.
-	var lantern := _instance(_crook_lantern(c), "lantern")
-	chest.add_child(lantern)
+	_crook_lantern(c, st)
+	var gear := _instance(st, "guard_gear")
+	# No small-size lift on the gear: the far value step would raise the dark
+	# sash and staff to the carpet's mid-tone (Q3), and the lantern and gold
+	# trim are light enough without it. Off the rig the gear keeps main's look.
+	if c.in_scene:
+		(gear.material_override as ShaderMaterial).set_shader_parameter("far_value", 0.0)
+	chest.add_child(gear)
 	var lr := 0.085 * c.height() / s
 	# A soft halo, so the lantern reads at the heist's scale (a guard is found by its light).
 	var halo := MeshInstance3D.new()
@@ -168,8 +181,77 @@ static func guard_kit(c: CreatureModel) -> Node3D:
 	halo.material_override = hm
 	halo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	halo.position = _lamp_at(c)
-	lantern.add_child(halo)
-	holder.set_meta("parts", [sash, lantern])
+	gear.add_child(halo)
+	holder.set_meta("parts", [gear])
+	c.add_child(holder)
+	return holder
+
+
+## The crew's mark (the heist's accent, scoring line 6): a scarf in the role's
+## colour round the neck, spreading into a collar over the shoulders, its ends
+## hanging at the front. It is part of the body's own mesh, on the chest bone
+## (M113: a mesh of its own was one more draw per crew member), so the body's
+## ink outline edges it on grass and stone at the heist's 40 px. A guard wears
+## the sash instead; the two never meet on one figure.
+static func crew_kit(c: CreatureModel, colour: Color) -> Node3D:
+	var holder := Node3D.new()
+	holder.name = "crew_kit"
+	holder.set_meta("colour", colour)
+	var s := _scale(c)
+	var rad := float(c.info.get("chest_radius", c.height() * 0.22 / s)) * 1.12
+	var st := _tool()
+	var w := maxf(rad * 0.55, 0.09 * c.height() / s)
+	# Round 4: a dark edge under the role's colour, so the band reads by value
+	# at 40 px on any body, a gold scarf on a gold kind too: round 6 shades the
+	# one band down to it (two pixels tall on screen, a step and a shade read
+	# alike), and the body's outline inks its rim, for M113's triangles.
+	var deep := colour.darkened(0.6)
+	# A kind the scene draws dark (the Emberling's coal) lights its scarf a
+	# little from within, so the role's colour is not drawn down to the
+	# ground's gray with the body (Q3; at 0.31 and up the glow runs hot, so the
+	# scarf reads as a lit cloth at the heist's size).
+	var glow := float(CreatureModel.SCARF_GLOW.get(String(c.kind), 0.0))
+	# and paints it lighter, against the scene's dimming, so its value clears
+	# the carpet's mid-tone rather than landing on it.
+	colour = colour.lightened(float(CreatureModel.SCARF_LIGHT.get(String(c.kind), 0.0)))
+	var n := SCARF_SEGMENTS
+	for i in n:
+		var a0 := TAU * float(i) / float(n)
+		var a1 := TAU * float(i + 1) / float(n)
+		var p00 := Vector3(cos(a0) * rad, -0.85 * w, sin(a0) * rad)
+		var p01 := Vector3(cos(a0) * rad * 0.96, 0.5 * w, sin(a0) * rad * 0.96)
+		var p10 := Vector3(cos(a1) * rad, -0.85 * w, sin(a1) * rad)
+		var p11 := Vector3(cos(a1) * rad * 0.96, 0.5 * w, sin(a1) * rad * 0.96)
+		var n0 := Vector3(cos(a0), 0.15, sin(a0)).normalized()
+		var n1 := Vector3(cos(a1), 0.15, sin(a1)).normalized()
+		for k: int in [0, 1, 2, 0, 2, 3]:
+			var low := k < 2
+			_vertex(st, [p00, p10, p11, p01][k] as Vector3, [n0, n1, n1, n0][k] as Vector3, deep if low else colour,
+				0.0 if low else 0.15, glow)
+		# The collar: from the band's top it spreads over the shoulders, so the
+		# heist's high camera sees the role's colour round the neck from above,
+		# whichever way the figure faces.
+		var r_in := rad * 0.96
+		var r_out := rad * 1.6
+		var y_in := w * 0.5
+		var y_out := w * -0.05
+		var q00 := Vector3(cos(a0) * r_out, y_out, sin(a0) * r_out)
+		var q01 := Vector3(cos(a0) * r_in, y_in, sin(a0) * r_in)
+		var q10 := Vector3(cos(a1) * r_out, y_out, sin(a1) * r_out)
+		var q11 := Vector3(cos(a1) * r_in, y_in, sin(a1) * r_in)
+		var m0 := Vector3(cos(a0), 1.4, sin(a0)).normalized()
+		var m1 := Vector3(cos(a1), 1.4, sin(a1)).normalized()
+		_quad(st, [q00, q10, q11, q01], [m0, m1, m1, m0], colour.lightened(0.3), 0.15, glow)
+	# The two ends, hanging at the front (+Z in the export's frame, which the
+	# chest bone keeps): broad and slightly apart. Behind, the body hides them.
+	for side: float in [-1.0, 1.0]:
+		var top := Vector3(side * rad * 0.28, -w * 0.3, rad * 0.98)
+		var tip := top + Vector3(side * rad * 0.12, -rad * 1.4, rad * 0.12)
+		var x := Vector3(w * 0.5, 0.0, 0.0)
+		var out := Vector3(0.0, 0.0, 1.0)
+		_quad(st, [top - x, top + x, tip + x, tip - x], [out, out, out, out], colour, 0.15, glow)
+	holder.set_meta("merged", c.merge_into_body(st.commit_to_arrays(), &"chest", Vector3(0.0, rad * 0.55, 0.0)))
+	holder.set_meta("parts", [])
 	c.add_child(holder)
 	return holder
 
@@ -212,9 +294,8 @@ static func _lamp_at(c: CreatureModel) -> Vector3:
 
 # The staff (a dark rod from below the hand to over the head, bent into a
 # crook) and the lantern hung from it: brass cap and base, a glowing body.
-static func _crook_lantern(c: CreatureModel) -> SurfaceTool:
+static func _crook_lantern(c: CreatureModel, st: SurfaceTool) -> void:
 	var s := _scale(c)
-	var st := _tool()
 	var h := c.height() / s
 	var top := _crook_top(c)
 	var hand := _rest_from_chest(c, &"hand_R")
@@ -226,11 +307,10 @@ static func _crook_lantern(c: CreatureModel) -> SurfaceTool:
 	_rod(st, top, hook, r, wood)
 	var lr := 0.085 * h
 	var at := _lamp_at(c) + Vector3(0, lr * 1.9, 0)
-	_ball(st, at + Vector3(0, -lr * 1.9, 0), lr, LANTERN_GLOW, 0.0, 1.0)
+	_ball(st, at + Vector3(0, -lr * 1.9, 0), lr, LANTERN_GLOW, 0.0, 1.0, 5, 8)
 	_cylinder(st, at + Vector3(0, -lr * 0.95, 0), lr * 0.7, lr * 0.32, BRASS, 0.45)
 	_cylinder(st, at + Vector3(0, -lr * 2.85, 0), lr * 0.75, lr * 0.25, BRASS, 0.45)
 	_rod(st, hook, at + Vector3(0, -lr * 0.8, 0), r * 0.5, BRASS)
-	return st
 
 
 # A round rod from a to b (six sides, capped by its neighbours).
@@ -292,9 +372,9 @@ static func _quad(st: SurfaceTool, p: Array, n: Array, col: Color, gloss: float,
 		_vertex(st, p[k] as Vector3, n[k] as Vector3, col, gloss, glow)
 
 
-static func _ball(st: SurfaceTool, at: Vector3, r: float, col: Color, gloss: float, glow: float) -> void:
-	var rings := 6
-	var segs := 10
+# A ball of rings × segs quads (fewer for the small knots: a pixel or two at the heist's 40 px).
+static func _ball(st: SurfaceTool, at: Vector3, r: float, col: Color, gloss: float, glow: float, rings := 6,
+		segs := 10) -> void:
 	for i in rings:
 		for j in segs:
 			var pts: Array = []
@@ -308,8 +388,9 @@ static func _ball(st: SurfaceTool, at: Vector3, r: float, col: Color, gloss: flo
 			_quad(st, [pts[0], pts[3], pts[2], pts[1]], [nrm[0], nrm[3], nrm[2], nrm[1]], col, gloss, glow)
 
 
+# A capped cylinder; each cap is a fan of single triangles (no degenerate halves).
 static func _cylinder(st: SurfaceTool, at: Vector3, r: float, h: float, col: Color, gloss: float) -> void:
-	var segs := 10
+	var segs := 8
 	for j in segs:
 		var a0 := TAU * float(j) / float(segs)
 		var a1 := TAU * float(j + 1) / float(segs)
@@ -317,10 +398,10 @@ static func _cylinder(st: SurfaceTool, at: Vector3, r: float, h: float, col: Col
 		var d1 := Vector3(cos(a1), 0, sin(a1))
 		var up := Vector3(0, h * 0.5, 0)
 		_quad(st, [at + d0 * r - up, at + d0 * r + up, at + d1 * r + up, at + d1 * r - up], [d0, d0, d1, d1], col, gloss, 0.0)
-		var nu: Array = [Vector3.UP, Vector3.UP, Vector3.UP, Vector3.UP]
-		var nd: Array = [Vector3.DOWN, Vector3.DOWN, Vector3.DOWN, Vector3.DOWN]
-		_quad(st, [at + up, at + up + d1 * r, at + up + d0 * r, at + up], nu, col, gloss, 0.0)
-		_quad(st, [at - up, at - up + d0 * r, at - up + d1 * r, at - up], nd, col, gloss, 0.0)
+		for v: Vector3 in [at + up, at + up + d1 * r, at + up + d0 * r]:
+			_vertex(st, v, Vector3.UP, col, gloss, 0.0)
+		for v: Vector3 in [at - up, at - up + d0 * r, at - up + d1 * r]:
+			_vertex(st, v, Vector3.DOWN, col, gloss, 0.0)
 
 
 static func _ring(st: SurfaceTool, at: Vector3, r: float, t: float, col: Color, glow := 0.0) -> void:

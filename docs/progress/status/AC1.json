@@ -1,0 +1,234 @@
+{
+  "agent": "AC1",
+  "role": "actors track: characters in the scene (L5) and the sneak clip for the slice's cast (L6)",
+  "branch": "claude/3d-actors",
+  "model": "Opus 5.5",
+  "effort": "high",
+  "agent_state": "active",
+  "task_id": "3D1-AC1-actors",
+  "task_state": "working",
+  "claimed_at": "2026-12-08T10:21:54Z",
+  "lease_until": "2026-12-08T16:08:51Z",
+  "updated_at": "2026-12-08T13:08:51Z",
+  "expected_next_update_by": "2026-12-08T14:08:51Z",
+  "long_run": null,
+  "progress_marker": {
+    "last_green_sha": "579a6e1f52000d87ac0dd5d70c845efe2c04dafb",
+    "next_step": "Full checks on 0b8c193 failed on lint (creature_model.gd had 24 public methods, cap 20); fixed at 54d2f07 (gdlint clean). Own verifier (receiving-code-review) sent round 15 back; working through it: scope the rim tint and the guard look to scene figures, fix _scene_glass's order and the reset on leaving the rig, restore the sneak clip after its test, fix the guard-lift test, add tests, and answer the budget (shadow +216 and outline +108 from M113's welded scarves). Then round 16 pictures and full checks."
+  },
+  "precheck": null,
+  "gate_request": null,
+  "ready_sha": null,
+  "stop_at": "2026-12-08T21:00:00Z",
+  "acks": [
+    "M88",
+    "M89",
+    "M93",
+    "M97",
+    "M98",
+    "M103",
+    "M113",
+    "M116"
+  ],
+  "requests": [
+    {
+      "id": "AC1-R1",
+      "from": "AC1",
+      "to": "lead",
+      "ask": "Register the actor tests. client/tests/run.gd is at gdlint's 1000-line cap, so instead of a line there, one line at the end of CreatureTests.run() in client/tests/creature_tests.gd chains them: `await ActorTests.new(tree, check).run()` (the pattern stealth_tests.gd uses for ScreenClearTests). Please grant client/tests/creature_tests.gd as an exception on 3D1-AC1-actors (the new file client/tests/actor_tests.gd is mine).",
+      "files": [
+        "client/tests/creature_tests.gd"
+      ],
+      "blocking": true,
+      "created_at": "2026-12-02T04:45:00Z",
+      "due": "2026-12-02T10:45:00Z",
+      "default": "AC1 adds that one line (and its comment) to creature_tests.gd under an exception, and the lead resolves it at merge; run.gd is untouched",
+      "escalate_to": "lead"
+    },
+    {
+      "id": "AC1-R2",
+      "from": "AC1",
+      "to": "lead",
+      "ask": "client/world/creature_look.gdshaderinc is in both my files and 3D1-LL1-light's (creature*.gdshader*). I plan no edit to it; if a round needs one, I would only add uniforms whose defaults leave every picture unchanged.",
+      "files": [
+        "client/world/creature_look.gdshaderinc"
+      ],
+      "blocking": false,
+      "created_at": "2026-12-02T04:45:00Z",
+      "due": "2026-12-02T10:45:00Z",
+      "default": "AC1 does not edit it; any change it needs is per-model uniforms in creature_model.gd; if one is unavoidable, only neutral-default uniforms, merged with LL1-light's changes when main comes in",
+      "escalate_to": "lead"
+    },
+    {
+      "id": "AC1-R3",
+      "from": "AC1",
+      "to": "lead",
+      "ask": "Q4: figures that share a tile (heist_play: Breaker c1 and guard g1 at (3.5,10.5)) must be drawn apart without moving the rule position. Cleanest is a visual offset where world_view.gd places actors (lines ~700-730). May I have world_view.gd's actor-placement lines as an exception, or should it stay inside CreatureModel?",
+      "files": [
+        "client/world/world_view.gd"
+      ],
+      "blocking": false,
+      "created_at": "2026-12-02T04:45:00Z",
+      "due": "2026-12-02T10:45:00Z",
+      "default": "self-contained: CreatureModel offsets its own model and blob sideways along the camera (pure helper in actor_builder.gd, tested); world_view.gd untouched",
+      "escalate_to": "lead"
+    },
+    {
+      "id": "AC1-R4",
+      "from": "AC1",
+      "to": "lead",
+      "ask": "If crew vs guard reading needs the role passed to the figure beyond set_night's side colour, client/world/cast.gd (28 lines) would carry it.",
+      "files": [
+        "client/world/cast.gd"
+      ],
+      "blocking": false,
+      "created_at": "2026-12-02T04:45:00Z",
+      "due": "2026-12-02T10:45:00Z",
+      "default": "not touched: the role colour already reaches the figure through set_night(on, side)",
+      "escalate_to": "lead"
+    },
+    {
+      "id": "AC1-R5",
+      "from": "AC1",
+      "to": "lead",
+      "ask": "Budget line. The crew's role scarf (the task's accent, scoring line 6) is one mesh per crew member: heist_play draws 92 calls against main's 89 (three crew). Triangles are offset (fewer segments on the knots, the guard's sash and the lantern's brass, with no change visible at 40 px). Two ways to win back draw calls: (a) grant client/tests/creature_tests.gd lines 113-116, so the guard's sash and lantern can be one mesh (that test looks both up by node name); heist_play would then be 90 against 89; (b) accept the scarves' cost as it is (the heist's cap is 150 draw calls). Neither reaches 89 without dropping the accent or the guard's halo.",
+      "files": [
+        "client/tests/creature_tests.gd"
+      ],
+      "blocking": false,
+      "created_at": "2026-12-02T05:25:00Z",
+      "due": "2026-12-02T11:25:00Z",
+      "default": "(b): AC1 keeps the scarves as one mesh each and leaves creature_tests.gd's guard check as it is; the handoff and the compare report state the budget difference (+3 draw calls, triangles no worse), and the verifier rules on it at review",
+      "escalate_to": "lead"
+    },
+    {
+      "id": "AC1-R6",
+      "from": "AC1",
+      "to": "lead",
+      "ask": "The sneak clip (card task 7: the slice's cast has a sneak clip, told from walk and run). CreatureModel builds a 'sneak' clip at load from each kind's own walk: crouched from the ground, leaning in, slower steps (my file, tested). For the world to play it, client/world/fx_motion.gd's model_clip must return \"sneak\" for the 'Crouch' gait instead of \"walk\" (one line, plus its doc comment). fx_motion.gd is not in my files. May I have that line as an exception?",
+      "files": [
+        "client/world/fx_motion.gd"
+      ],
+      "blocking": false,
+      "created_at": "2026-12-02T06:03:00Z",
+      "due": "2026-12-02T12:03:00Z",
+      "default": "AC1 changes only model_clip's crouch line (\"walk\" to \"sneak\") and its doc comment in fx_motion.gd, under this request; a model without a sneak clip falls back to its walk in CreatureModel.play, so nothing else changes; the owners diff shows the one file",
+      "escalate_to": "lead"
+    },
+    {
+      "id": "AC1-R7",
+      "from": "AC1",
+      "to": "lead",
+      "ask": "Q3's 'under 5% of a figure's pixels near the ground's gray' cannot be reached for some figures at the heist's 40 px. The outline's fade from ink to paint alone crosses the ground's luma band and makes up 1.5 to 8.3% of a figure's pixels (measured per figure on heist_play). Round 3 figures: play c0 6.1%, c1 14.2%, c2 10.3%, g0 12.0%, g1 13.5%. Please raise the card misfit with the overseer (the done-when's 5% against the outline D16 keeps).",
+      "files": [],
+      "blocking": false,
+      "created_at": "2026-12-02T06:17:00Z",
+      "due": "2026-12-02T12:17:00Z",
+      "default": "best effort: each figure's Q3 well below main's, the per-figure numbers and the seam's share in the handoff and the compare report, and the verifier judges it with the outline picture (D16). If D16 drops the outline on figures, Q3 is measured again without it",
+      "escalate_to": "lead"
+    },
+    {
+      "id": "AC1-R8",
+      "from": "AC1",
+      "to": "lead",
+      "ask": "M97 grants fx_motion.gd's crouch line, but client/tests/heist_fx_tests.gd lines 286-293 pin the old answer: model_clip(false, true, \"Crouch\", false, false) must be \"walk\" in its expected list, and the clips a figure may be played (line 293) do not include \"sneak\". With the line changed alone that check fails. May I have those lines as an exception, to expect \"sneak\" for the crouch and accept \"sneak\" among the played clips? The check stays exact; nothing is loosened. Correction to AC1-R6's default: CreatureModel.play falls back to \"idle\", not to the walk, for a model without the clip; every kind has a sneak clip (ActorTests checks each), so this does not arise for a CreatureModel",
+      "files": [
+        "client/tests/heist_fx_tests.gd"
+      ],
+      "blocking": false,
+      "created_at": "2026-12-02T06:45:00Z",
+      "due": "2026-12-02T12:45:00Z",
+      "default": "fx_motion.gd stays as main's on the branch: the sneak clip is built and tested for each kind and shown in audit/actors/round3/gaits.jpg, and the world keeps playing the walk, slowed, when crouched until the lead grants the test lines",
+      "escalate_to": "lead"
+    },
+    {
+      "id": "AC1-R9",
+      "from": "AC1",
+      "to": "lead",
+      "ask": "D29 (M103) grants client/world/creature_outline.gdshader to 3D1-AC1-actors once 3D1-LL1-light is on main; D34 now merges AC1 on today's main while LL1-light is paused. May I have creature_outline.gdshader (and, only if the rim needs it, creature_look.gdshaderinc's outline lines) as an exception now, for the outline's edge only: a darker rim tinted by the figure's own paint, with no fade through the ground's gray? Neutral to every other file; LL1 resolves against it when 3D1-LL1-light reopens on that main (D34 (2)).",
+      "files": [
+        "client/world/creature_outline.gdshader",
+        "client/world/creature_look.gdshaderinc"
+      ],
+      "blocking": false,
+      "created_at": "2026-12-08T07:00:00Z",
+      "due": "2026-12-08T13:00:00Z",
+      "default": "AC1 changes only the outline's edge in creature_outline.gdshader (the ink and width uniforms and the fragment's colour), names each line in its handoff and the owners diff, and the lead adds the file to the exceptions at the merge as D29 intends; creature_look.gdshaderinc stays as main's",
+      "escalate_to": "lead",
+      "state": "withdrawn",
+      "withdrawn_at": "2026-12-08T07:27:13Z",
+      "withdrawn_why": "the outline edge ring holds only about 20-25% of the Q3 losses (round5/lost.jpg); a darker rim would not bring c1, g0 or g1 under 5%. Nothing of creature_outline.gdshader or creature_look.gdshaderinc is changed"
+    },
+    {
+      "id": "AC1-R10",
+      "from": "AC1",
+      "to": "lead",
+      "ask": "A stated budget exception (like D31) for the guards' glass ink. The glass kind's crystal body (a guard is always the glass kind) had no ink pass, so its translucent edge faded into the ground. With the ink pass on the guard's one glass surface (creature_model.gd _ink_glass; test actor_tests.gd _guard_edge), Q3 on heist_play g0 0.121 -> 0.112 and g1 0.132 -> 0.124, heist_close g1 0.138 -> 0.128 (main: 0.243, 0.135, 0.157). It costs one outline pass per guard: heist_play and heist_world 85968 triangles and 94 draw calls against main's 84624 and 89 (+1 call is the scarves under M93, +4 calls and +1440 triangles are the guards' glass ink, its shadow passes included); heist_close 77374 / 85 against 76438 / 81; heist_dusk 86016 / 94 against 84672 / 89. The frame stays far inside its 150 calls. May I keep it, at those numbers at most?",
+      "files": [
+        "client/world/creature_model.gd"
+      ],
+      "blocking": false,
+      "created_at": "2026-12-08T07:30:00Z",
+      "due": "2026-12-08T13:30:00Z",
+      "default": "Unless granted before AC1's full checks (no later than 19:00Z), AC1 ships without the glass ink (_ink_glass removed, its test lines with it): the budget then stays at main's triangles or under on heist_play, with the one scarf call under M93, and the handoff gives both Q3 tables",
+      "escalate_to": "lead",
+      "updated_at": "2026-12-08T07:16:00Z",
+      "state": "withdrawn",
+      "withdrawn_at": "2026-12-08T07:27:13Z",
+      "withdrawn_why": "its default applied: _ink_glass and its test _guard_edge removed; budget back under main triangles on play, world and dusk (+1 call, the scarves under M93)"
+    },
+    {
+      "id": "AC1-R-rim",
+      "from": "AC1",
+      "to": "lead",
+      "ask": "D35's one granted line in LL1's file: client/world/creature_outline.gdshader, line 51, `ALBEDO = ink.rgb;` becomes `ALBEDO = ink.rgb * mix(vec3(1.0), COLOR.rgb, 1.0 - ink.a);` (D29's darker tinted rim: the ink takes the body's paint by 1 - ink.a; ink.a is 1.0 by default, so any figure that does not set it is unchanged). creature_model.gd sets ink.a = 1 - RIM_TINT (0.5). Nothing else of LL1's is touched.",
+      "files": [
+        "client/world/creature_outline.gdshader"
+      ],
+      "blocking": false,
+      "created_at": "2026-12-08T11:01:33Z",
+      "due": "2026-12-08T17:01:33Z",
+      "default": "granted at merge (D35)",
+      "escalate_to": "lead"
+    }
+  ],
+  "answers": [
+    {
+      "id": "AC1-R1",
+      "answer": "granted as client/tests/run.gd (lead cycle 255, M88); run.gd is at gdlint's 1000-line cap, so ActorTests shares line 615 with CreatureTests (one line, semicolon), and the chain in creature_tests.gd is removed; superseded by cycle 256 (M89): granted as client/tests/creature_tests.gd, the chain is at the end of CreatureTests.run() and client/tests/run.gd equals main's again (done)"
+    },
+    {
+      "id": "AC1-R2",
+      "answer": "default stands (cycle 255)"
+    },
+    {
+      "id": "AC1-R3",
+      "answer": "default stands (cycle 255)"
+    },
+    {
+      "id": "AC1-R4",
+      "answer": "default stands (cycle 255)"
+    },
+    {
+      "id": "AC1-R5",
+      "answer": "way (a) granted, creature_tests.gd lines 113-116 (cycle 257, M93). Done on the branch: the guard's sash and lantern are one mesh 'guard_gear', and the test finds each part in it by its vertex colour. The take-off line that followed (it looked up the old 'lantern' node by name) now checks for 'guard_gear', so it keeps checking that the gear is removed and is not loosened. Both lines are in the owners diff"
+    },
+    {
+      "id": "AC1-R6",
+      "answer": "granted (cycle 258, M97): fx_motion.gd's crouch line and its doc comment; applied with AC1-R8 (model_clip returns \"sneak\" for 'Crouch')"
+    },
+    {
+      "id": "AC1-R7",
+      "answer": "sent to the overseer as LEAD-OV11 (cycle 258, M97); the default applies"
+    },
+    {
+      "id": "AC1-R8",
+      "answer": "granted (cycle 259, M98). Applied: heist_fx_tests.gd's crouch case expects \"sneak\" (line 290) and \"sneak\" joins the clips a figure may be played (line 294, the same check's condition, one line past 286-293 as the file stands); the check stays exact. A model without a sneak walks (CreatureModel.play), tested in actor_tests.gd"
+    },
+    {
+      "id": "AC1-R-q3",
+      "answer": "default (a) (lead, cycle 283): AC1 stops Q3 tuning at round 15 and hands off with the per-figure tables against main; the verifier judges Q3 at review on those numbers (every figure at or under main's in every picture). Applied: round 16 (review fixes) re-rendered, tables in docs/progress/AC1.md and the actors README"
+    }
+  ],
+  "next_step": "Round 16 rendered at 377c725 (review fixes 41d51f3; Q3 every figure under main's, heist triangles and calls under main's; outline +108 and shadows +216 from the welded scarves, not counted / no cap); handoff and README written; AC1-R-q3 answered (a). Next: full checks on the pushed head, then ready_sha."
+}
