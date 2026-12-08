@@ -70,6 +70,20 @@ Budget, round 8 against today's main. Every frame is at or under main's, with th
   - What's missing for 2: at play size, the patches and terraces read softly, not boldly. The outer meadow reads a little hazier and grayer than main's richer green; that is a risk in the blind comparison.
   - My honest guess at the blind comparison: "slight" to "clear". The gain is in form, not in colour.
 
+## Code review (requesting-code-review, a reviewer subagent on the diff against main)
+
+Nothing critical or important. Minor points, left for the verifier to weigh, not changed after the checks ran:
+
+- `kit_ground.gd` around line 285: the contact shade now comes from buildings' aprons and props' feet only. Blocked tiles, hedges and fences lose the old soft ring. The `occ` field is still filled but nothing reads it.
+- `kit_ground.gd` `near_box`: 34 cell lookups per painted vertex. This costs build time only, not frame time.
+- `tufts_on` and the patch noise are keyed to tile position, not the island's seed, as main's noise already is. So realms of the same size share their clump pattern.
+- `look_shore.gd` around line 49: the comment says "no worse than before", but the foam adds 20 triangles per fall. Each picture's total is still at or under main's (the budget table above), because other cuts pay for it.
+- `ground_tests.gd` `_clumps` tests `tufts_on`, not the tufts actually placed, which skip trail tiles. `_breakers`' "seated" check is true by construction.
+- Two done_when items have no new test here:
+  - Walkable tiles stay quiet (Q5): measured by the audit's figures, not by a unit test.
+  - The paths between linked buildings: already on main (4cdf9052).
+- `look_flora.gd:82` `n / 5` is integer division. It is meant that way and only warns.
+
 ## Tried and failed
 
 - Lighter grass to make buildings stand off in gray (rounds 1 and 2). It made the tan crew and guards blend into the ground: heist_play c0's Q3 went from 0.129 (main) to 0.173, then 0.234. Commit b591ce2c's message says "Q3 down 3 to 7 points"; that was a misread of `compare`'s order (main's figure comes first) and is wrong.

@@ -9,8 +9,8 @@
   "task_state": "working",
   "claimed_at": "2026-12-01T12:08:00Z",
   "lease_until": "2026-12-08T11:50:00Z",
-  "updated_at": "2026-12-08T07:50:00Z",
-  "expected_next_update_by": "2026-12-08T08:35:00Z",
+  "updated_at": "2026-12-08T07:48:48Z",
+  "expected_next_update_by": "2026-12-08T08:33:48Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": null,
@@ -46,5 +46,6 @@
     }
   ],
   "answers": [],
-  "blocked_by": []
+  "blocked_by": [],
+  "next_step": "Full checks running on 2d826f4f; code review done (no critical or important findings, minor points in the handoff). When the checks pass: record them, set ready with that sha."
 }
