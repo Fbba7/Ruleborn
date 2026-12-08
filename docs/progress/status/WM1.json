@@ -8,13 +8,13 @@
   "task_id": "3D1-WM1-buildings",
   "task_state": "working",
   "claimed_at": "2026-12-08T06:46:28Z",
-  "lease_until": "2026-12-08T09:46:28Z",
-  "updated_at": "2026-12-08T06:46:28Z",
-  "expected_next_update_by": "2026-12-08T07:31:28Z",
+  "lease_until": "2026-12-08T10:00:32Z",
+  "updated_at": "2026-12-08T07:00:32Z",
+  "expected_next_update_by": "2026-12-08T07:45:32Z",
   "long_run": null,
   "progress_marker": {
-    "last_green_sha": "28fb14a9d7784f47946e955918d5d8e57ce0aed7",
-    "next_step": "Resumed by lead cycle 278 (D34, OV-R17): main merged in (docs only since f150af61); applying WM1-R8 with WM1-R9 and the _home_town test; then re-render before/after on today's main with the audit set, blind re-score, full checks, code review, ready."
+    "last_green_sha": "f2fc12b4cb51cc96e6a68cc08c3f76a34f765151",
+    "next_step": "WM1-R8 and WM1-R9 applied with the _home_town test (f2fc12b4; 549 ok, 25 server-bound). Rendering the audit set before (main 0d9d61a7) and after (branch); then compare, blind re-score, full checks, code review, ready."
   },
   "precheck": null,
   "gate_request": null,
