@@ -6,15 +6,15 @@
   "effort": "high",
   "agent_state": "active",
   "task_id": "3D1-LL1-light",
-  "task_state": "claimed",
+  "task_state": "in_progress",
   "claimed_at": "2026-12-08T10:22:17Z",
   "lease_until": "2026-12-08T13:22:17Z",
-  "updated_at": "2026-12-08T10:22:17Z",
-  "expected_next_update_by": "2026-12-08T11:07:17Z",
+  "updated_at": "2026-12-08T10:31:00Z",
+  "expected_next_update_by": "2026-12-08T11:16:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "b1db7d14",
-    "next_step": "M118: fix M109's three defects (halo at the house walls, bloom on the figures in heist_close, the pond's pale diamond), each with a failing test first; main 5512c50 merged in"
+    "next_step": "M118 (1) halo: patches now eased in ease_ground (WIP, uncommitted); the colour test eases its ground too and D26 then fails on the eased meadow (sky_up takes back more than the rendered ambient); root cause in progress. (2) bloom and (3) pond next"
   },
   "precheck": null,
   "gate_request": null,
@@ -301,5 +301,5 @@
   ],
   "answers": [],
   "notes": "3D1-LL1-light reopened by D35/M118 on M109's three defects only. Fresh session, Opus 5.5 at effort high. Superpowers skills read from docs/process/superpowers/.",
-  "next_step": "M118: fix M109's three defects (halo at the house walls, bloom on the figures in heist_close, the pond's pale diamond), each with a failing test first; main 5512c50 merged in"
+  "next_step": "M118 (1) halo: patches now eased in ease_ground (WIP, uncommitted); the colour test eases its ground too and D26 then fails on the eased meadow (sky_up takes back more than the rendered ambient); root cause in progress. (2) bloom and (3) pond next"
 }
