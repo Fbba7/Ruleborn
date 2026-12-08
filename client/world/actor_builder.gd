@@ -31,7 +31,7 @@ const HIP := Vector3(0.121, 0.0, -0.02)
 ## crew member's square) are drawn apart sideways on the screen, each by up to
 ## `SPREAD_PUSH` metres, so neither hides the other's head at the heist's size.
 const SPREAD_NEAR := 0.7
-const SPREAD_PUSH := 0.3
+const SPREAD_PUSH := 0.42
 
 static var _cache := {}
 

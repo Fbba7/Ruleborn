@@ -9,8 +9,10 @@ extends RefCounted
 
 ## The guard's sash off the rig (the scout's and hero's stages, the portraits).
 const SASH := Color("#D63A40")
-## The guard's sash in the heist: deep, so it reads apart from the carpet (Q3).
-const HEIST_SASH := Color("#4C0A18")
+## The guard's sash in the heist: a saturated magenta-crimson, its hue far from
+## the carpet's orange-brown so it reads apart by colour, and light enough
+## that the heist's dimming does not draw it to near black (M122).
+const HEIST_SASH := Color("#C8187A")
 const SASH_TRIM := Color("#F2C25C")
 const BRASS := Color("#C8963E")
 const LANTERN_GLOW := Color("#FFD68A")
@@ -201,11 +203,9 @@ static func crew_kit(c: CreatureModel, colour: Color) -> Node3D:
 	var rad := float(c.info.get("chest_radius", c.height() * 0.22 / s)) * 1.12
 	var st := _tool()
 	var w := maxf(rad * 0.55, 0.09 * c.height() / s)
-	# Round 4: a dark edge under the role's colour, so the band reads by value
-	# at 40 px on any body, a gold scarf on a gold kind too: round 6 shades the
-	# one band down to it (two pixels tall on screen, a step and a shade read
-	# alike), and the body's outline inks its rim, for M113's triangles.
-	var deep := colour.darkened(0.6)
+	# One colour on the whole band (M122): round 6 shaded its lower half down
+	# to a dark edge, which the heist's light drew to the ground's gray (Q3),
+	# and the body's ink outline already edges it.
 	# A kind the scene draws dark (the Emberling's coal) lights its scarf a
 	# little from within, so the role's colour is not drawn down to the
 	# ground's gray with the body (Q3; at 0.31 and up the glow runs hot, so the
@@ -225,9 +225,7 @@ static func crew_kit(c: CreatureModel, colour: Color) -> Node3D:
 		var n0 := Vector3(cos(a0), 0.15, sin(a0)).normalized()
 		var n1 := Vector3(cos(a1), 0.15, sin(a1)).normalized()
 		for k: int in [0, 1, 2, 0, 2, 3]:
-			var low := k < 2
-			_vertex(st, [p00, p10, p11, p01][k] as Vector3, [n0, n1, n1, n0][k] as Vector3, deep if low else colour,
-				0.0 if low else 0.15, glow)
+			_vertex(st, [p00, p10, p11, p01][k] as Vector3, [n0, n1, n1, n0][k] as Vector3, colour, 0.15, glow)
 		# The collar: from the band's top it spreads over the shoulders, so the
 		# heist's high camera sees the role's colour round the neck from above,
 		# whichever way the figure faces.
@@ -250,7 +248,21 @@ static func crew_kit(c: CreatureModel, colour: Color) -> Node3D:
 		var x := Vector3(w * 0.5, 0.0, 0.0)
 		var out := Vector3(0.0, 0.0, 1.0)
 		_quad(st, [top - x, top + x, tip + x, tip - x], [out, out, out, out], colour, 0.15, glow)
-	holder.set_meta("merged", c.merge_into_body(st.commit_to_arrays(), &"chest", Vector3(0.0, rad * 0.55, 0.0)))
+	# The body under the band and the collar is not drawn, so the scarf costs
+	# no triangles in any pass (M122, rule 6). A point is hidden inside the
+	# band (deeper points only lower down, so the high camera looking down the
+	# gap at the neck still finds the body) or under the collar's cone, each
+	# with a margin so no edge of the cut can show.
+	var hidden := func(p: Vector3) -> bool:
+		var r := Vector2(p.x, p.z).length()
+		if p.y < -0.75 * w:
+			return false
+		if r < rad * 0.9 and p.y < 0.42 * w - 2.0 * maxf(0.0, rad * 0.9 - r):
+			return true
+		var under := 0.5 * w - (r - rad * 0.96) / (rad * 0.64) * 0.55 * w
+		return r >= rad * 0.97 and r < rad * 1.5 and p.y > 0.0 and p.y < under - 0.1 * w
+	holder.set_meta("merged", c.merge_into_body(st.commit_to_arrays(), &"chest", Vector3(0.0, rad * 0.55, 0.0),
+		hidden))
 	holder.set_meta("parts", [])
 	c.add_child(holder)
 	return holder

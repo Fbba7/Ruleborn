@@ -364,7 +364,7 @@ func _scene_glass(on: bool) -> void:
 		_unmerge_body()
 	_glass_floor(on, floor_a)
 	if not weld.is_empty():
-		merge_into_body(weld[0], weld[1], weld[2])
+		merge_into_body(weld[0], weld[1], weld[2], weld[3])
 
 
 func _glass_floor(on: bool, floor_a: float) -> void:
@@ -457,18 +457,21 @@ func skeleton() -> Skeleton3D:
 	return _skeleton
 
 
-## The body's material (forms, flashes and tints are its parameters).
-
-
 ## Gear merged into the body's first surface, rigidly on the bone of a socket,
 ## so it costs no draw of its own (a mesh of its own is one more draw at every
 ## figure: M113's budget) and the body's ink outline edges it. `part` is a
 ## SurfaceTool's arrays in the socket's frame, moved by `offset`; it takes the
 ## atlas's white cell, so its colour is its vertex colour, and its UV2 flags
 ## (an accessory's gloss and glow) as the export's gear does. One part at a
-## time: a second replaces the first. Returns where it went (`joint`, `from`,
-## `count`), or {} when the body has no skin or the socket no bone.
-func merge_into_body(part: Array, socket_name: StringName, offset := Vector3.ZERO) -> Dictionary:
+## time: a second replaces the first. `cull`, when given, takes a point in the
+## part's frame and says whether the part hides it: the body's triangles whose
+## three corners it hides are not drawn (every vertex stays, so the skin and the
+## outline's welded normals are untouched), and the part costs no triangles the
+## body did not already pay (M122, rule 6). Returns where it went (`joint`,
+## `from`, `count`, `culled` triangles), or {} when the body has no skin or the
+## socket no bone.
+func merge_into_body(part: Array, socket_name: StringName, offset := Vector3.ZERO,
+		cull := Callable()) -> Dictionary:
 	var mark := socket(socket_name)
 	var att := mark.get_parent() as BoneAttachment3D if mark != null else null
 	var skin := _mesh.skin
@@ -484,7 +487,7 @@ func merge_into_body(part: Array, socket_name: StringName, offset := Vector3.ZER
 		return {}
 	if _bare_mesh == null:
 		_bare_mesh = _mesh.mesh as ArrayMesh
-	_weld = [part, socket_name, offset]
+	_weld = [part, socket_name, offset, cull]
 	var src := _bare_mesh
 	# Bone frame to mesh frame: skinning draws a vertex at bone × bind × v.
 	var to_mesh := skin.get_bind_pose(joint).affine_inverse() * Transform3D(Basis(), mark.position + offset)
@@ -545,8 +548,22 @@ func merge_into_body(part: Array, socket_name: StringName, offset := Vector3.ZER
 	arrays[Mesh.ARRAY_TEX_UV2] = uv2s
 	arrays[Mesh.ARRAY_BONES] = bones
 	arrays[Mesh.ARRAY_WEIGHTS] = weights
+	var culled := 0
 	if arrays[Mesh.ARRAY_INDEX] != null:
 		var idx: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+		if cull.is_valid():
+			var back := to_mesh.affine_inverse()
+			var hid := PackedByteArray()
+			hid.resize(from)
+			for k in from:
+				hid[k] = 1 if cull.call(back * verts[k]) else 0
+			var kept := PackedInt32Array()
+			for t in range(0, idx.size(), 3):
+				if hid[idx[t]] == 1 and hid[idx[t + 1]] == 1 and hid[idx[t + 2]] == 1:
+					culled += 1
+				else:
+					kept.append_array([idx[t], idx[t + 1], idx[t + 2]])
+			idx = kept
 		for k in count:
 			idx.append(from + k)
 		arrays[Mesh.ARRAY_INDEX] = idx
@@ -559,7 +576,7 @@ func merge_into_body(part: Array, socket_name: StringName, offset := Vector3.ZER
 		out.surface_set_name(i, src.surface_get_name(i))
 	_mesh.mesh = out
 	_surfaces()
-	return {"joint": joint, "from": from, "count": count}
+	return {"joint": joint, "from": from, "count": count, "culled": culled}
 
 
 ## The body as exported again, the merged gear gone.
@@ -571,6 +588,7 @@ func _unmerge_body() -> void:
 		_surfaces()
 
 
+## The body's material (forms, flashes and tints are its parameters).
 func material() -> ShaderMaterial:
 	return _material
 

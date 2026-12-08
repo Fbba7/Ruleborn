@@ -93,6 +93,23 @@ func _crew_kit() -> void:
 	var wide := rad > 0.0 and span.size.x >= rad * 2.8 and span.size.z >= rad * 2.8
 	check.call("actors: the scarf spreads into a collar wider than the chest, seen from the heist's high camera",
 		wide, "span %s, chest %.2f" % [span, rad])
+	# M122 (rule 6): the scarf costs no triangles in the body, ink or shadow
+	# passes. The body's triangles the scarf's tube hides (the neck and chest
+	# inside it) are not drawn, so the merged body draws no more indices than
+	# the bare one; every vertex is kept, so the weld's ranges stand.
+	var tris: int = (arrays[Mesh.ARRAY_INDEX] as PackedInt32Array).size() / 3
+	var bare_tris: int = (bare.body.mesh.surface_get_arrays(0)[Mesh.ARRAY_INDEX] as PackedInt32Array).size() / 3
+	check.call("actors: the scarf costs no triangles: the body's triangles inside its tube are not drawn (M122, "
+		+ "rule 6)", tris <= bare_tris and int(merged.get("culled", 0)) > 0,
+		"%d triangles against the bare body's %d (%d culled)" % [tris, bare_tris, int(merged.get("culled", 0))])
+	# M122 (Q3): the scarf is the role's colour throughout, with no shade down
+	# to the ground's gray along its lower edge.
+	var cols: PackedColorArray = arrays[Mesh.ARRAY_COLOR]
+	var low := INF
+	for k in range(from, from + count):
+		low = minf(low, _luma(cols[k].linear_to_srgb()))
+	check.call("actors: the scarf is the role's colour throughout, not shaded down to the ground's gray (Q3)",
+		count > 0 and low >= _luma(SCOUT) - 0.01, "darkest %.2f against the role's %.2f" % [low, _luma(SCOUT)])
 	crew.set_night(true, side)
 	await tree.process_frame
 	var once := crew.find_children("crew_kit", "", false, false).size() == 1 \
@@ -151,11 +168,16 @@ func _scene_look() -> void:
 	# kind is drawn darker still, and a guard's sash is a deep red under a gold
 	# trim, not a red of the grass's value nor of the vault's red carpet (round 5).
 	var held := float(m.get_shader_parameter("far_floor")) >= floor_default + 0.15 and ember_exp <= 0.5
-	var sash := _luma(CreatureGear.HEIST_SASH)
+	# M122: the sash stays a saturated accent (a near-black one lost the guard's
+	# mark); it moves off the carpet's red-orange (hue about 20 degrees) by hue,
+	# not by saturation.
+	var sash := CreatureGear.HEIST_SASH
+	var off_carpet := absf(wrapf(sash.h * 360.0 - 20.0, -180.0, 180.0))
 	check.call("actors: no part of a figure sits on the ground's mid gray at 40 px: a light kind's shade held up, "
-		+ "a dark kind darker, a guard's sash a deep red under its gold trim (the mask's Q3)",
-		held and sash < 0.22 and _luma(CreatureGear.SASH_TRIM) > 0.6,
-		"far_floor %s, ember exposure %.2f, sash luma %.2f" % [m.get_shader_parameter("far_floor"), ember_exp, sash])
+		+ "a dark kind darker, a guard's sash saturated, off the carpet's hue, under its gold trim (the mask's Q3)",
+		held and sash.s >= 0.75 and sash.v >= 0.6 and off_carpet >= 40.0 and _luma(CreatureGear.SASH_TRIM) > 0.6,
+		"far_floor %s, ember exposure %.2f, sash s %.2f v %.2f, %.0f degrees off the carpet" % [
+			m.get_shader_parameter("far_floor"), ember_exp, sash.s, sash.v, off_carpet])
 	host.queue_free()
 	await tree.process_frame
 
@@ -290,7 +312,9 @@ func _spread_helper() -> void:
 	var a := Vector3(3.5, 0, 10.5)
 	var out: Array = ActorBuilder.spread([a, a, Vector3(9.5, 0, 2.5)], Vector3.RIGHT)
 	var gap := ((a + out[1]) - (a + out[0])) as Vector3
-	var ok := out.size() == 3 and gap.x >= ActorBuilder.SPREAD_PUSH * 1.5 and absf(gap.z) < 0.001 \
+	# M122 (Q4): two on one tile stand far enough apart that the guard's eye
+	# ring (the HUD's, over its head) clears the crew member's head at play.
+	var ok := out.size() == 3 and gap.x >= 0.8 and absf(gap.z) < 0.001 \
 		and absf(gap.y) < 0.001 and (out[2] as Vector3).is_zero_approx()
 	check.call("actors: two figures on one tile are drawn apart along the screen's sideways axis; a figure "
 		+ "alone is not moved", ok, "offsets %s" % [out])
@@ -316,7 +340,7 @@ func _spread_in_scene() -> void:
 	var roots_kept := (crew.get_parent().get_parent() as Node3D).position.is_equal_approx(at) \
 		and (guard.get_parent().get_parent() as Node3D).position.is_equal_approx(at)
 	check.call("actors: in the scene, a crew member and a guard on one tile stand apart on screen while the rules' "
-		+ "places are kept; a figure alone stays on its place", apart >= ActorBuilder.SPREAD_PUSH * 1.5
+		+ "places are kept; a figure alone stays on its place", apart >= 0.8
 		and roots_kept and alone.position.is_zero_approx(), "apart %.2f, alone %s" % [apart, alone.position])
 	host.queue_free()
 	await tree.process_frame
