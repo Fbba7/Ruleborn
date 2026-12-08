@@ -22,6 +22,16 @@ The scoring sheet and the ratings are in [`reference/README.md`](../reference/RE
 
 ## Entries
 
+### 3D1-GR1-ground, 2026-12-08 13:30Z: sent back
+
+- **Main picture:** before and after `heist_play` (branch `claude/3d-ground` at d3fcceab, on candidate 4175080c; main at 7bba8afd); also heist_world, heist_close, heist_dusk, realm_home and builder. The verifier rendered both sides itself; the renders are in the cycle's scratch space, not committed.
+- **Blind comparison:** six pairs, rated before the key was opened. heist_play slight; heist_world slight; heist_close slight; heist_dusk slight to none; builder slight (all for the branch: broader patches, darker rim, drifts, rim boulders, pool foam); realm_home went to main by a hair (greyer, duller). The main picture's gain is not clear.
+- **Score:** the task's lines 3 (grounding) 1 and 8 (ground) 1: below the bar. Whole heist_play picture 9/20, below. Scored without reading the builder's score.
+- **Budget:** every world mesh total lower than main (heist_play 58,628 against 59,158), draw calls the same.
+- **Mask figures:** Q1, Q4, Q6 and Q11 unchanged; Q5 better everywhere. Q12 worse: the foot ratio rises at heist_play from 0.903 to 0.998, at heist_dusk from 0.955 to 1.076, and realm_home's shadowed buildings drop from 1 to 0 (a light apron, and the contact ring cut to 0.04). Q3 for guard g0 at heist_dusk rises 0.033 against a tolerance of 0.03, which may be noise.
+- **Still missing (blocking, M120):** (1) a clear gain on heist_play, with patches and worn ground that read at play size; (2) the dark foot under buildings back, Q12 no worse than main; (3) the banks, terraces and shore visible, not only in the heights; (4) Q3 for g0 within tolerance; (5) realm_home no worse. Optional: paths linking the realm's buildings.
+- **Checks:** 12 of 12 ground tests and 37 of 37 world-model and kit tests pass on the candidate. The new ground tests fail on main. No test was loosened. The lead's full checks on 4175080c were stopped unfinished once the verifier sent the task back. owners.py diff and claims passed.
+
 ### 3D1-WM1-buildings, 2026-12-08 10:55Z: sent back
 
 - **Main picture:** before and after `heist_play` (branch `claude/3d-world-models` at 7abbe141, on candidate c37dbc48 with 3D1-KT1-props already on main; main at ad297bac); also heist_world, heist_close, heist_dusk and realm_home. The verifier's renders are in the cycle's scratch space, not committed.
