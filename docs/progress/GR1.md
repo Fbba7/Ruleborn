@@ -1,129 +1,164 @@
 # GR1 ground: progress
 
-- Status: resync on M117 (cycle 281), Opus 5.5 at effort high. Full checks run next on the round 9 commit; ready_sha is set once they pass.
-- Progress: today's main merged twice (abc350d9, then f0675032, docs only). world_model_tests.gd keeps both lines, KitPropsTests and GroundTests. Round 9 is rendered on main 2ca4e6d3. 12 of 12 ground tests pass (new test 12). Every frame's triangle total is at or under main's, with the same draw calls. heist_play's world mesh is 58628, under 60000. Every mask figure is within its tolerance.
-- Checks: earlier PASS on 2c47b411 (before the resync). This commit's run is recorded in the status file.
+- Status: send-back M120 (verifier on candidate 4175080c), Opus 5.5 at effort high. Rounds 10, 11 and 12 are done. The code is a46dfd43 (round 11); 99f71f81 adds the rounds' pictures. Full checks run next on this handoff's commit, then a code review, then ready.
+- Progress: 13 of 13 ground tests pass, including new test 6 (each building's foot is darker than the open grass), which failed before the fix. Every mask figure is within its tolerance against main 31c08ae5. Every frame's triangle total is under main's, with the same draw calls. Q12 is lower than main's on all four heist frames. On realm_home, Q12 is still n=0; see item 2.
+- Checks: earlier PASS on d3fcceab. This commit's run is recorded in the status file.
 - Next: the lead's verifier and the blind comparison.
-- Blocked by: nothing. D34 lifts D25's wait on 3D1-LL1-light. 3D1-WM1-buildings was sent back (M119): if it merges before this task, I merge main again and re-measure.
+- Blocked by: nothing.
 - Owner decision needed: none.
 
-## The resync (M117)
+## M120, item by item
 
-- The conflict: one line each in `client/tests/world_model_tests.gd` (KT1's `KitPropsTests` and my `GroundTests`). Both are kept.
-- The budget on today's main. KT1's props raised every heist frame. Against that main, my branch's realm_home came out 1309 mesh triangles over main's.
-  - The cause was the choice of LOD, not geometry. The ground mesh has main's geometry, and only its vertex colours differ. `StageLod` builds the LODs with `ImporterMesh.generate_lods`, whose simplifier counts colour error. My ground paint raised the coarse level's error from 2.01 to 2.72 m, so at realm_home's distance the renderer drew the finer level. The clumped tufts also gained a third LOD level.
-  - The fix, in my files only:
-    - softer ragged edge noise (0.2/0.1, was 0.3/0.15);
-    - the contact shade at 0.04 (was 0.08);
-    - wider tufts (radius 0.1 to 0.35, was 0.06 to 0.26);
-    - each pool's disc on 16 sides (was 20).
-  - A stone sat across each pool's outflow, damming the water as it left. The stone ring now leaves a gap there; its random draws are kept, so the rest of the island keeps its seeds. New ground test 12 failed before this fix and passes after it.
-  - `island_builder.gd` is at 1000 lines, the linter's limit.
-- **A warning for later work:** this LOD error reacts sharply and unevenly to the ground paint. A small change to the paint can flip realm_home back over main's budget. Re-measure realm_home after any change to `KitGround.paint()`.
+The before set is `before/`, re-rendered on main 31c08ae5 (commit 36ca1c32). Round 11 is `round11/`. Since then main has gained only the lead's docs commits (cycles 285 and 286).
 
-| Deliverable | Status | Evidence |
-|---|---|---|
-| Play grid heights unchanged | done, tested | `client/tests/ground_tests.gd` tests 1 and 2 |
-| Middle tone, broad patches | done, tested | tests 3 and 4; `client/world/kit_ground.gd` `paint()` |
-| Worn patch under every building and prop | done, tested | test 5; `near_box("apron")`, `near_box("foot")` |
-| Darker rim toward the grid's edge | done, tested | test 6 |
-| Pools' outflows open, no stone across them | done, tested | test 12; `IslandBuilder.waterfalls()` |
-| Grass in clumps | done, tested | test 7; `_tufts` |
-| Banks, terraces and a shore past the grid | done, tested | test 8; `client/world/island_builder.gd` `height()`, `meadow()` |
-| Soft dark ring where objects meet the grass | done | `paint()` contact ring |
-| Faint tile grid | already on main | `kit_ground.gdshader` seam |
-| Flowers in drifts at the edges | done, tested | test 9; `LookFlora.drifts()` (same bush count) |
-| Boulders breaking the rim | done, tested | test 10; `LookShore.rim_rocks()` (`client/world/look_shore.gd`) |
-| Foam where the falls leave their pools | done, tested | test 11; `LookShore.churn()` |
-| Paths and plaza | on main already | trails `kit_ground.gd` `trail_at`; flagstone courtyard round the Keeper's Spire (`realm_kit.gd:173`, painted at `kit_ground.gd:299`), the Heart's Spire on its clock dial |
+1. **heist_play gains "clear".** That is the blind comparison's call. Here is what changed for it, with main on the left in `round11/compare_heist_play.png`:
+   - every building stands in a dark trodden foot, with a ring that fades out most of a tile from the wall;
+   - the patches have more contrast (light patches +0.05 saturation and +0.1 lightness, dark patches −0.08 lightness);
+   - the law decals still show (the teal pylon ring and the vault zone).
+2. **Q12 no worse than main.** Measured as the verifier does: the 16 px band below each building, over the mean of all uncovered tops.
 
-## Rounds
+   | Picture | Main 31c08ae5 | Round 11 |
+   |---|---|---|
+   | heist_play | 0.903 | **0.838** |
+   | heist_world | 0.907 | **0.849** |
+   | heist_close | 0.985 | **0.920** |
+   | heist_dusk | 0.938 | **0.897** |
+   | realm_home, by building | 0.830, 0.955, 0.991, 1.19 (n=1) | 0.876, 1.035, 0.975, 1.17 (n=0) |
 
-Pictures are in `docs/art/3d-quality/audit/ground/roundN/`, at the same settings as the before set.
-- Rounds 1 to 6: rendered against old main (7e24cd6). Their before set is replaced.
-- Rounds 7 and 8: on main 698f0edb (its before set is replaced by round 9's).
-- Round 9: on main 2ca4e6d3, after the resync.
-- `before/`: rendered on main 2ca4e6d3 (the worktree at that commit), with `audit.py <out> --only heist_play,heist_world,heist_close,heist_dusk,realm_home,builder`. It holds the six pictures this task touches.
+   - The four heist frames meet the item. realm_home does not: its first building, the well, reads 0.876, against main's 0.830.
+   - **Why the well's band stays at 0.876** (round 12 is the evidence):
+     - Main's band was darker because of main's wide apron. It was interpolated, broken by noise, and dark from main's `occ` shade. On this branch, the apron is keyed to each building's footprint distance.
+     - Paint changes keyed to that distance do not move the well's band at all (pixel difference 0.00). The band sits below the well's bbox, in screen space past its foot, on ground that belongs to the next tiles.
+     - Round 12 holds three trials, each `realm_home_X.png` with `audit_X.json`:
+       - (a) No light patches near buildings: no change.
+       - (b) A wider ring round props: the well reached 0.808, but only because a lamp post's foot reaches into the band. It broke ground tests 3 and 6.
+       - (c) A dark halo round every building: no change to the well. It broke tests 3, 6 and 7.
+     - None was kept, and no test was loosened.
+     - The well's foot still reads through the trodden earth, the contact ring and the shadow blob.
+   - **For the verifier:** the four heist frames improve by 0.04 to 0.065, and realm_home's other three buildings sit within 0.08 of main, two of them lower. If n≥1 on realm_home is required, the only route I found means changing the props' feet across the grid, which breaks tests 3 and 6.
+3. **Banks, terraces and shore visible in heist_world and realm_home.**
+   - heist_world (`round11/compare_heist_world.png`): stepped grass banks and terraces at the rim, boulders breaking it, and the falls' pool with its foam.
+   - realm_home (`round11/compare_realm_home.png`): ledges step down at the island's rim on both sides.
+   - Ground test 9 checks the steps.
+4. **Guard g0 within 0.03 of main.**
 
-- Round 1: lighter, softer grass (#94AE78), patches of tone, worn patches, terraces. It read gray-olive, and the terraces barely showed.
-- Round 2: lighter still (#96B47A), with a lighter middle. Q3 rose (see "Tried and failed").
-- Round 3: the grass back near main's luma (#8AA272), with only the grid's outer row darkened. heist_play's Q3 came back within tolerance.
-- Round 4: a little more green at the same luma (#86A46C).
-- Round 5 (not kept): flowering bushes in drifts at the edges, and a boulder leading each rim cluster. The boulders read as flat reddish plates.
-- Round 6: grayer, sunk boulders, and white water where each fall leaves its pool.
-- Round 7 (today's main): main brought in and retuned.
-  - Changes: the heart's grass is #7FA462; the grid's grass is 10% less saturated than the meadow's (`IslandBuilder.grid_grass`); a broad shade over the grid's outer tiles (test 6); steeper terraces.
-  - Flaw: a dark diamond frame showed where the grid meets the meadow. The grid's edge was darkened, and the meadow just past it was not.
-- Round 8: the diamond is gone and the foam is within budget.
-  - The frame: the meadow carries the grid's edge shade on for 2 m past the edge and lifts it again (`IslandBuilder.meadow`).
-  - The foam: on the builder screen it cost 288 triangles (three falls), and put that frame 218 triangles over main's. It is now two broad blobs a side, 20 triangles a fall (`LookShore.churn`).
-  - Side-by-side pictures: `round8/compare_heist_play.png` and `round8/compare_realm_home.png` (main on the left).
+   | Picture | Main | Round 11 | Change |
+   |---|---|---|---|
+   | heist_play | 0.2445 | 0.2695 | +0.025 |
+   | heist_world | 0.2436 | 0.2607 | +0.017 |
+   | heist_dusk | 0.3043 | 0.3045 | +0.0002 |
+   | builder | 0.1775 | 0.1787 | +0.001 |
 
-- Round 9 (main 2ca4e6d3, the resync): round 8's look, kept under main's budget on main with KT1's props (the resync, above). Side by side, main on the left: `round9/compare_heist_play.png` and `round9/compare_realm_home.png`.
+   - Every other Q3 figure is also within 0.03. The closest is heist_dusk c2, the fox, at 0.1435 → 0.1730 (+0.0295).
+5. **realm_home keeps its blind pick.**
+   - Patch contrast is up, on the light side and the dark side, as in item 1.
+   - The grid's grass keeps 0.9 of the palette's saturation: `KitGround.grid_grass`, granted in M112 for the skirt test. The meadow keeps the full saturation.
+   - Side by side: `round11/compare_realm_home.png`.
+6. **Paths between buildings: already on main.**
+   - `realm_kit.gd:183` sets `kg.trails = _trails(footprints)`.
+   - `kit_ground.gdshader:164` draws them.
+   - This branch now darkens the contact ring after the path wear, so a building's foot reads on its path too.
 
-Mask figures, round 9 against main 2ca4e6d3 (`audit.py compare before round9`). It flags only the budget lines, which differ because they are lower. The Q3 tolerance is 3 points.
-- Q3: every figure is within the tolerance. The largest rises are heist_play g0 (+2.4 points), builder g1 (+2.2), heist_world g0 (+1.6) and heist_world c2 (+1.3). The largest falls are heist_close c2, the fox (−1.9), and heist_play c2 (−1.4).
-- Q11: unchanged everywhere.
+## Rounds 10 to 12 (M120)
+
+- **Round 10** (162278bf): a dark foot round every building (new test 6), stronger patches, steeper tinted risers.
+  - It went over budget. realm_home's world mesh rose past main's, because the paint raised `kit_ground`'s coarse LOD error, and the meadow's risers moved the meadow's LOD.
+  - The meadow's LOD change also hid the law decals in heist_play.
+- **Round 11** (a46dfd43, kept):
+  - the contact shade at 0.2 (was 0.22);
+  - main's riser tint brought back.
+  - The ground's LODs are main's again, and the decals show.
+  - kit_ground's LOD error is 1.920 against a limit of 2.012.
+- **Round 12** (not kept): the three well-band trials of item 2.
+
+Mask figures, round 11 against main 31c08ae5 (`audit.py compare before round11`):
+- `compare` flags only the budget lines, all lower.
 - band and panels: unchanged.
+- Q11: unchanged everywhere.
+- Q3: as in item 4.
 
-Budget, round 9 against main 2ca4e6d3. Every frame is at or under main's, with the same draw calls:
+Budget, round 11 against main 31c08ae5. The draw calls are the same:
 
-| Picture | Round 9: world mesh / frame | Main: world mesh / frame |
+| Picture | Round 11: world mesh / frame | Main: world mesh / frame |
 |---|---|---|
 | heist_play | 58628 / 162140, 144 draw calls | 59158 / 163174 |
 | heist_world | 58318 / 154686 | 58848 / 155720 |
 | heist_close | 53516 / 141690 | 54046 / 142724 |
 | heist_dusk | 58366 / 154734 | 58896 / 155768 |
 | realm_home | 22710 / 37811 | 22716 / 37817 |
-| builder | 31359 / 61830 | 31710 / 62169 |
-| universe_map, character | unchanged | |
+| builder | 31359 / 61826 | 31710 / 62169 |
 
-- One line is not lower: builder's shadow triangles are 21272, against main's 21260 (+12). The world (−351) and the whole frame (−339) are both lower. For the verifier to weigh under rule 6.
-- Round 8's mask figures and budget, against main 698f0edb, are in `round8/audit.json`.
+- One line is not lower: builder's shadow triangles are 21268, against main's 21260 (+8). The world (−351) and the whole frame (−343) are both lower.
+
+## Hazards for the lead (files I do not own)
+
+- **kit_ground's coarse LOD reacts unevenly to the ground paint.**
+  - `StageLod` builds LODs with `ImporterMesh.generate_lods`, whose simplifier counts colour error.
+  - Above about 2.01 m of error, realm_home draws the finer level, which costs about 1300 triangles.
+  - Anyone who changes `KitGround.paint()` must re-measure realm_home's budget.
+- **The meadow's LOD can hide the law decals.**
+  - In round 10, a change of the meadow's colour moved its LOD switch, and heist_play lost the teal pylon ring and the vault zone.
+  - The decals (`law_fx`) and `stage_lod` are not mine.
 
 ## Score (scoring sheet, lines 3 and 8; my own reading, and the verifier scores blind)
 
-- Line 3, grounding: 1 of 2.
-  - What it has: a worn patch of earth under every building and standing prop (test 5), and a soft dark contact ring where objects meet the grass.
-  - What's missing for 2: soft thrown shadows. Those are LL1's (3D1-LL1-light, paused). The figures still lean on their rings.
-- Line 8, ground: 1 of 2.
-  - What it has: broad patches of tone, worn patches, the trails and the Keeper's courtyard (from main), terraces and banks past the grid, boulders breaking the rim, flowers in drifts, and foam where the falls leave their pools.
-  - What's missing for 2: at play size, the patches and terraces read softly, not boldly. The outer meadow reads a little hazier and grayer than main's richer green; that is a risk in the blind comparison.
-  - My honest guess at the blind comparison: "slight" to "clear". The gain is in form, not in colour.
+- **Line 3, grounding: 1 of 2.**
+  - What it has:
+    - every building stands in a dark trodden foot with a fading contact ring (tests 5 and 6);
+    - a smaller worn patch under each standing prop;
+    - the shadow blobs.
+  - What's missing for 2: soft thrown shadows, which are LL1's (3D1-LL1-light).
+- **Line 8, ground: 1 of 2, close to 2.**
+  - What it has:
+    - broad patches of tone, with more contrast since round 10;
+    - worn patches and trodden feet;
+    - the trails between buildings and the Keeper's courtyard (from main);
+    - terraces and banks past the grid, boulders breaking the rim, flowers in drifts, and foam where the falls leave their pools.
+  - What's missing for 2: at play size the terraces still read softly, and the meadow is a little grayer than main's past the grid's edge.
+- My honest guess at the blind comparison: "clear" on heist_play, "slight" to "clear" on realm_home.
 
-## Code review (requesting-code-review, a reviewer subagent on the diff against main)
+## Earlier rounds (1 to 9) and the resync (M117)
 
-Nothing critical or important. Minor points, left for the verifier to weigh, not changed after the checks ran:
+Pictures are in `docs/art/3d-quality/audit/ground/roundN/`, at the same settings as the before set.
 
-- `kit_ground.gd` around line 285: the contact shade now comes from buildings' aprons and props' feet only. Blocked tiles, hedges and fences lose the old soft ring. The `occ` field is still filled but nothing reads it.
-- `kit_ground.gd` `near_box`: 34 cell lookups per painted vertex. This costs build time only, not frame time.
-- `tufts_on` and the patch noise are keyed to tile position, not the island's seed, as main's noise already is. So realms of the same size share their clump pattern.
-- `look_shore.gd` around line 49: the comment says "no worse than before", but the foam adds 20 triangles per fall. Each picture's total is still at or under main's (the budget table above), because other cuts pay for it.
-- `ground_tests.gd` `_clumps` tests `tufts_on`, not the tufts actually placed, which skip trail tiles. `_breakers`' "seated" check is true by construction.
-- Two done_when items have no new test here:
-  - Walkable tiles stay quiet (Q5): measured by the audit's figures, not by a unit test.
-  - The paths between linked buildings: already on main (4cdf9052).
-- `look_flora.gd:82` `n / 5` is integer division. It is meant that way and only warns.
+- Rounds 1 to 6, against old main (7e24cd6):
+  - lighter grass, then a return to main's luma;
+  - patches, worn patches and terraces;
+  - flowers in drifts, boulders at the rim, foam below the falls.
+- Round 7, on main 698f0edb:
+  - grayer grass on the grid only (`grid_grass`);
+  - a broad shade toward the grid's rim.
+- Round 8: the meadow carries the grid's rim shade on past the edge, so the grid has no frame, and the foam is within budget.
+- Round 9 (M117 resync), on main 2ca4e6d3:
+  - Both lines of world_model_tests.gd are kept.
+  - The budget is held by softer edge noise, wider tufts and 16-sided pools.
+  - The outflow stone is moved (test 13).
+
+## Code review (earlier, on round 9)
+
+Minor points, still true, for the verifier to weigh:
+- `near_box` costs 34 cell lookups per painted vertex, at build time only.
+- `tufts_on` and the patch noise are keyed to tile position, not to the island's seed, as main's noise is.
+- The foam adds 20 triangles per fall; it is paid for elsewhere.
+- `look_flora.gd:82` uses integer division on purpose.
+
+The review for M120 is below.
 
 ## Tried and failed
 
-- The resync's first budget fix: a wider worn foot (0.4) and a softer fall (0.07). It broke ground tests 3, 5 and 6, so it was dropped; the tests were not loosened.
-- Capping the tuft layer at three or four LOD levels, or a 50% threshold, in my own builder: the tufts still kept three levels. The wider tufts fixed it instead.
-
-- Lighter grass to make buildings stand off in gray (rounds 1 and 2). It made the tan crew and guards blend into the ground: heist_play c0's Q3 went from 0.129 (main) to 0.173, then 0.234. Commit b591ce2c's message says "Q3 down 3 to 7 points"; that was a misread of `compare`'s order (main's figure comes first) and is wrong.
-- A lighter middle instead of a darker rim: same Q3 problem.
-- A darker grass (#82A068): the open grass's value fell to 0.599, under test 3's floor. The test was not loosened.
-- Softer light patches to help the fox's Q3: made it worse (0.188), undone.
-- A desaturated palette for the whole island (round 7). It grayed the meadow. It was reverted in favour of grayer grass on the grid only (`grid_grass`).
-- Deleting or relaxing test 6, to get rid of round 7's frame. It was refused, and GR1-R3 was settled on its default: the test is kept. The frame came from the shade stopping at the grid's edge, not from the test.
-- `_banks` in test 8 first assumed the island's rim sits at the grid's edge; the island floats, so the test was rewritten to read the terrace steps past the grid.
+- In M120:
+  - `occ` shade at 0.06 with the contact at 0.22: the band got worse (0.916).
+  - The three round 12 trials (item 2).
+  - Round 10's stronger riser tint, which moved the meadow's LOD (above).
+- Earlier:
+  - lighter grass (rounds 1 and 2), which raised the crew's Q3;
+  - a darker grass (#82A068), which broke test 3;
+  - a desaturated palette for the whole island;
+  - deleting or relaxing the rim test (GR1-R3: kept).
 
 ## Requests
 
-- GR1-R3 (lead): settled on its default (test 6 unchanged). Nothing to answer.
-
-- GR1-R2 (lead): new file `client/world/look_shore.gd` (with its `.uid`), the rim boulders and the falls' foam split out of `island_builder.gd`, which had passed the linter's 1000-line limit. It is ground work in the pattern of `look_flora.gd`; default: it is mine, and the lead adds it to GR1's owned files at review.
-
-- GR1-R1 (lead): one line `GroundTests.new(check).run()` in `client/tests/world_model_tests.gd`, since `run.gd` is at its 1000-line limit. No answer in 45 minutes, so its default is applied on this branch; the lead grants or refuses it at review.
-
-- GR1-R4 (lead), granted in M112 and applied (one line, kit_tests.gd:164): kit_tests.gd:165 (21.1) expects the skirt to end in `colours["grass"]`. This branch's meadow turns to `KitGround.grid_grass(grass)` beside the grid, and the skirt ends in that colour. Ask: the expected colour becomes `KitGround.grid_grass(colours["grass"])`. Default, if there is no answer in 45 minutes: the skirt ends in the raw palette grass, as the test reads.
+- GR1-R1 (lead): one line `GroundTests.new(check).run()` in `client/tests/world_model_tests.gd`. Its default is applied; the lead grants or refuses it at review.
+- GR1-R2 (lead): `client/world/look_shore.gd` (with its `.uid`) treated as mine, split out of `island_builder.gd` for the 1000-line limit.
+- GR1-R3 (lead): settled on its default (the rim test kept).
+- GR1-R4 (lead): granted in M112 and applied (one line in `kit_tests.gd`).
