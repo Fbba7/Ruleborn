@@ -30,6 +30,8 @@ void fragment() {
 	n_up = dot(NORMAL, normalize((VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz));
 	face_on = 0.0;
 	creature_surface(c, body, 0.0, emit, UV, local_pos, NORMAL, VIEW, far_mix, ALBEDO, EMISSION);
+	// The sky's share of the lift (creature_look.gdshaderinc's look_figure_gain).
+	AO = look_figure_gain;
 	gloss_band = body ? 0.0 : flags.x / 0.45;
 	float fr = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 2.0);
 	ALPHA = clamp(COLOR.a + fr * 0.35, 0.0, 1.0);

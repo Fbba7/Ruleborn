@@ -462,7 +462,7 @@ func _fill_owner() -> void:
 	tree.root.remove_child(first)
 	var held := WorldLook.published_fill == next.fill
 	tree.root.remove_child(second)
-	var cleared := WorldLook.published_fill == Vector3.ONE
+	var cleared := WorldLook.published_fill == Vector3.ONE and WorldLook.published_figure_gain == 1.0
 	first.free()
 	second.free()
 	check.call("only a drawn world's look hands the toon light its sky fill, and it is taken back when that world leaves",

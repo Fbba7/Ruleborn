@@ -40,6 +40,12 @@ uniform float pastel_by_value : hint_range(0.0, 1.0) = 1.0;
 // The world's noon sun clips warm paint's red (Featherkin's gold went
 // orange-pink): characters take it a little softer.
 uniform float exposure : hint_range(0.5, 1.5) = 0.8;
+// The share of the realm's lifted light a figure takes, sun and sky alike
+// (WorldLook.FIGURE_EASE, handed out while a lifted world is drawn; 1
+// otherwise): at the whole lift the Heart's noon bloomed the crew's and the
+// guards' lit sides white (M107). The key light and the sheen are scaled in
+// light(); the sky's ambient, which light() cannot read, through AO.
+global uniform float look_figure_gain;
 // A character keeps its own colour under every realm's light (the Heart's
 // pink noon turned Featherkin's butter to salmon): the sun's hue is taken
 // this much toward its own grey on characters. The world keeps its light.
@@ -430,7 +436,7 @@ void light() {
 	lit = mix(lit, far_floor + lit * (1.0 - far_floor), far_mix * 0.85);
 	lit = mix(lit, 0.62 + lit * 0.38, flatten);
 	vec3 shade = mix(shade_tint.rgb, vec3(1.0), lit);
-	DIFFUSE_LIGHT += sun / PI * lit * shade * exposure;
+	DIFFUSE_LIGHT += sun / PI * lit * shade * exposure * look_figure_gain;
 	float rs = mix(ramp_soft, 0.16, hero);
 	// The sheen follows the lit tone, fill included: read from the sun alone it
 	// left a figure's camera-facing side dull, and a dusk guard sank toward the
@@ -439,11 +445,11 @@ void light() {
 	// Only light paint pales (a tone curve's shoulder); pupils and ink stay dark.
 	float value = smoothstep(0.12, 0.55, dot(ALBEDO, vec3(0.2126, 0.7152, 0.0722)));
 	SPECULAR_LIGHT += sun / PI * (sheen.rgb - ALBEDO * sheen.rgb) * top * lift * value
-		* mix(att, 1.0, 0.5 * low);
+		* mix(att, 1.0, 0.5 * low) * look_figure_gain;
 	if (gloss_band > 0.0) {
 		// Brass and clearcoat: one hard highlight band, not a physical lobe.
 		vec3 h = normalize(LIGHT + VIEW);
 		float s = smoothstep(0.9, 0.93, dot(NORMAL, h));
-		SPECULAR_LIGHT += sun / PI * s * gloss_band * 0.7 * ATTENUATION;
+		SPECULAR_LIGHT += sun / PI * s * gloss_band * 0.7 * ATTENUATION * look_figure_gain;
 	}
 }

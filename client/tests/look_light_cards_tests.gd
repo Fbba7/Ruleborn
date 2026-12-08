@@ -30,6 +30,7 @@ func run(view: WorldView) -> void:
 	_marks_eased(view)
 	_sky_up(view)
 	_second_isle(view)
+	_figure_ease(view)
 
 
 ## The kit's buildings, props and ground are shaded softly, in three tones
@@ -404,6 +405,41 @@ func _second_isle(view: WorldView) -> void:
 			str(second.strength) if second else "none"])
 	view.set_sky_hour(was)
 	isle.free()
+
+
+## The crew and the guards (creature models, creature_look.gdshaderinc) take
+## a share of the realm's lift too, sun and sky alike: at its whole lift the
+## Heart's noon bloomed their lit sides white in heist_close (M107). The look
+## publishes the share while its world is drawn (lift^-FIGURE_EASE) and hands
+## back 1 when it leaves; the figures' light scales its key light and sheen
+## by it, and their ambient through AO.
+func _figure_ease(view: WorldView) -> void:
+	var declared := ProjectSettings.has_setting("shader_globals/look_figure_gain")
+	var inc := FileAccess.get_file_as_string("res://world/creature_look.gdshaderinc")
+	var start := inc.find("void light()")
+	var body := inc.substr(start) if start >= 0 else ""
+	var uses := inc.find("global uniform float look_figure_gain;") >= 0 \
+		and RegEx.create_from_string("DIFFUSE_LIGHT \\+= [^;]*look_figure_gain;").search(body) != null \
+		and RegEx.create_from_string("SPECULAR_LIGHT \\+= [^;]*look_figure_gain[^;]*;").search_all(body).size() == 2
+	var sky := []
+	for f: String in ["creature", "creature_fur", "creature_glass"]:
+		if FileAccess.get_file_as_string("res://world/%s.gdshader" % f).find("AO = look_figure_gain;") < 0:
+			sky.append(f)
+	var wrong := []
+	var was := view.hour
+	for at: int in [12, 19]:
+		view.set_sky_hour(at)
+		var want := pow(WorldLook.lift_at(view.look.hour, view.look.realm), -WorldLook.FIGURE_EASE)
+		var has := WorldLook.published_figure_gain
+		if absf(has - want) > 0.001 or want >= 1.0:
+			wrong.append([at, has, want])
+	view.set_sky_hour(was)
+	# The headless renderer reads no global back: the look's own code sets it.
+	var look_code := FileAccess.get_file_as_string("res://world/world_look.gd")
+	uses = uses and look_code.count("RenderingServer.global_shader_parameter_set(\"look_figure_gain\"") == 2
+	check.call("the crew and the guards take a share of the realm's lift, sun, sheen and sky alike (M107's "
+			+ "white bloom in heist_close)", declared and uses and sky.is_empty() and wrong.is_empty(),
+		"declared %s light %s unlit sky %s wrong %s" % [declared, uses, sky, wrong])
 
 
 ## The home's buildings (StageTown, under the view's layers, not its

@@ -51,5 +51,7 @@ void fragment() {
 	n_up = dot(NORMAL, normalize((VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz));
 	face_on = 0.0;
 	creature_surface(c, true, 0.0, 0.0, UV, local_pos, NORMAL, VIEW, far_mix, ALBEDO, EMISSION);
+	// The sky's share of the lift (creature_look.gdshaderinc's look_figure_gain).
+	AO = look_figure_gain;
 	gloss_band = 0.0;
 }
