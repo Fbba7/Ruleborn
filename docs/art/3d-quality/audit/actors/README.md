@@ -5,8 +5,9 @@ Each round's four heist pictures (`heist_play`, `heist_world`, `heist_close`,
 heist_play,heist_world,heist_close,heist_dusk` at the same settings as
 `before/`. Rounds 1 to 4 were rendered against main fb5721bd; for round 5,
 `before/` was rendered again on main 698f0edb (D34: AC1 merges on today's
-main's light), and for rounds 6 to 15 again on main 30a56ff (the resync of
-M113 and M116; main has no render input changed since, up to 2baca5e). Each folder's `audit.json` holds the mask figures and the
+main's light), and for rounds 6 to 16 again on main 30a56ff (the resync of
+M113 and M116; main has no render input changed since, up to 208ad51).
+Each folder's `audit.json` holds the mask figures and the
 `budget:` line.
 
 The task is scored on lines 1 (outline), 3 (grounding) and 6 (accent) of the
@@ -258,7 +259,8 @@ scoring sheet in [`../../reference/README.md`](../../reference/README.md),
     red carpet's, so g1 got worse on play); a wider ink (the 1.5 px is a
     world rule, `client/tests/world_tests.gd`).
 - **Pictures:** `round15/` (the four heist pictures and `audit.json`,
-  rendered from the tree of 3a2d006); `round15/compare_play.jpg` (the play
+  rendered from the tree of 3a2d006; its `audit.json` names head 3d1684c,
+  the commit the render was run from, whose render inputs are 3a2d006's); `round15/compare_play.jpg` (the play
   shot's figures, main left, round 15 right); `round15/lost.jpg` and
   `before/lost_before.jpg` (each figure of the play shot, then the same
   with the pixels Q3 counts as lost in magenta, four times enlarged).
@@ -287,7 +289,8 @@ scoring sheet in [`../../reference/README.md`](../../reference/README.md),
     the red carpet;
   - in heist_close, g1's lantern sits behind c2's snout and moves c2's Q3.
 - **Heights and Q11** are the same as main's in all four pictures.
-- **Budget** (triangles / draw calls, shadow passes included):
+- **Budget** (heist triangles, mesh and outline passes / draw calls,
+  shadow passes included; the shadow triangles are counted apart, below):
 
   | shot | main 30a56ff | round 15 |
   |---|---|---|
@@ -296,8 +299,14 @@ scoring sheet in [`../../reference/README.md`](../../reference/README.md),
   | heist_close | 78076 / 82 | 77980 / 81 |
   | heist_dusk | 86310 / 90 | 85902 / 88 |
 
-  Fewer triangles and fewer calls than main's in every shot, with no
-  budget exception (M113).
+  Fewer heist triangles and fewer calls than main's in every shot, with
+  no budget exception (M113). Two counts rise, which this table does not
+  show (corrected at round 16, measured the same there): the outline
+  passes by 108 triangles (the welded scarves' rims; outline triangles are
+  not counted in the budget, plan line 234), and the shadow triangles by
+  216 (each welded scarf now casts with its body; the shadow cap is "none
+  set", plan line 235). In heist_close the whole frame is 120 triangles
+  over main's for those two; in the other three shots it is 192 under.
 - **Line 1: 1.** The rim reads as a dark line of each figure's own tone,
   and Q3 is about half of main's, but c1 and the guards stay near 10%.
 - **Line 3: 1.** Each figure has its shadow and ring, and the bodies hold
@@ -313,6 +322,80 @@ scoring sheet in [`../../reference/README.md`](../../reference/README.md),
   c0 and c2 in some. The options are in AC1-R-q3: the fringe left out of
   Q3's mask, the halo drawn out of the guard's seen mask, or opaque glass
   spikes, none of them in AC1's files.
+
+## Round 16 (review fixes, main 208ad51)
+
+- **Why:** the resync's own code review (requesting-code-review, before
+  the hand-off) found that the heist look leaked into the portraits, and
+  that a welded scarf and the glass floor could be rebuilt in the wrong
+  order. Fixed at 41d51f3, re-rendered at 377c725 with the same settings,
+  main merged in up to 208ad51 (docs only since 2baca5e; no render input
+  changed).
+- **What changed:**
+  - **the heist look stays in the heist.** A figure takes the scene look
+    only under a rig. The portraits (`stage_scout.gd`, `stage_hero.gd`)
+    keep main's look: the guard's red sash (#D63A40), main's guard ink
+    (#4A0A14 in a portrait, #2A0510 in the heist), a full-strength ink and
+    main's far value. The heist keeps the dark sash (#4C0A18,
+    `CreatureGear.HEIST_SASH`) and the tinted rim. A figure taken off its
+    rig goes back to the portrait look;
+  - **the glass floor and the weld:** the glass golem's floored glass is
+    built with the scarf unwelded, then the scarf is welded again, so
+    neither undoes the other, in either order;
+  - **the crew's ink** is set at every change of look, not only through
+    the cast's form;
+  - **rebuilt gear** keeps its node name (the old parts are taken out of
+    the tree before they are freed).
+  - **tests:** `actor_tests.gd` checks the portrait and the scene looks
+    apart (341, 342), and compares gear colours as stored (linear).
+- **Pictures:** `round16/` (the four heist pictures, `audit.json` and
+  `lost.jpg`). The main picture for the blind comparison is now
+  `round16/heist_play.jpg` against `before/heist_play.jpg`.
+- **Q3, main 30a56ff against round 16** (the card's goal is under 5%):
+
+  | figure | play main | play r16 | world main | world r16 | close main | close r16 | dusk main | dusk r16 |
+  |---|---|---|---|---|---|---|---|---|
+  | c0 | 0.138 | 0.061 | 0.124 | **0.046** | 0.141 | **0.034** | 0.050 | **0.039** |
+  | c1 | 0.153 | 0.080 | 0.177 | 0.143 | 0.179 | 0.115 | 0.141 | 0.115 |
+  | c2 | 0.148 | **0.029** | 0.140 | 0.069 | 0.128 | 0.085 | 0.183 | 0.068 |
+  | g0 | 0.245 | 0.098 | 0.243 | 0.096 | | | 0.290 | 0.136 |
+  | g1 | 0.190 | 0.077 | 0.137 | 0.114 | 0.155 | 0.115 | 0.142 | 0.125 |
+
+  The same as round 15 within half a point, except c1 and c2 at close
+  (0.111 to 0.115, 0.079 to 0.085: g1's lantern behind c2's snout). Every
+  figure is under main's in every picture. Heights (Q2) and the Q11 words
+  are the same as main's in all four pictures.
+- **Budget:**
+
+  | shot | heist triangles (mesh + outline), main | round 16 | calls, main | round 16 | shadow triangles, main | round 16 | frame, main | round 16 |
+  |---|---|---|---|---|---|---|---|---|
+  | heist_play | 86572 (59158 + 27414) | 86164 (58642 + 27522) | 91 | 89 | 66488 | 66704 | 163174 | 162982 |
+  | heist_world | 86262 (58848 + 27414) | 85854 (58332 + 27522) | 90 | 88 | 66488 | 66704 | 155720 | 155528 |
+  | heist_close | 78076 (54046 + 24030) | 77980 (53842 + 24138) | 82 | 81 | 61782 | 61998 | 142724 | 142844 |
+  | heist_dusk | 86310 (58896 + 27414) | 85902 (58380 + 27522) | 90 | 88 | 66488 | 66704 | 155768 | 155576 |
+
+  - **Under main's:** the heist triangles and the draw calls in every
+    shot, and the mesh triangles by 204 to 516. No budget exception
+    (M113).
+  - **Over main's:** the outline passes by 108 (not counted in the
+    budget, plan line 234), and the shadow triangles by 216 (cap "none
+    set", plan line 235). Both come from the welded scarves (M113): a
+    scarf welded into its body draws its rim and casts its shadow with the
+    body. In heist_close those two put the whole frame 120 triangles over
+    main's; it is 192 under in the other three. Taking the scarves out of
+    the shadow pass would need a draw call of their own, which is what
+    M113 sent back.
+- **Line 1: 1.** As round 15: the rim reads as a dark line of each
+  figure's own tone, Q3 about half of main's, c1 and the guards near 10%.
+- **Line 3: 1.** As round 15.
+- **Line 6: 2.** As round 15 in the heist. The portraits are main's again,
+  with the guard's red sash.
+- **Total: 4 of 6** (13 of 20 on the sheet's scale).
+- **Still missing:** Q3 under 5% on c1, g0 and g1 in every picture, and on
+  c0 and c2 in some. AC1-R-q3 is answered with its default (a) (lead,
+  cycle 283): AC1 stopped tuning Q3 at round 15 and hands off with these
+  per-figure tables; the verifier judges Q3 on them (every figure at or
+  under main's in every picture).
 
 ## The outline on and off (D16)
 
