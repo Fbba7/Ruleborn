@@ -70,6 +70,19 @@ Short clips join the set when the motion work starts: a sneak, a walk, a run, th
 
 ## Entries
 
+### 8 December 2026: the day's report (18:55Z)
+
+**In one line:** two components merged and changed the heist picture (the finished stealth marks with the alarm's cause and a capture, and the painted props); the buildings, ground, actors and light all went back at least once, so the scene's models, ground and light are still the old ones.
+
+- **Merged today:** 3D3-SM1-finish (4d361793, 07:12Z; blind clear on heist_play, nothing worse; review R5) and 3D1-KT1-props (7b5e9b8f, 09:45Z; blind clear at the play camera, wide, dusk and home, slight close up; review R6).
+- **Pictures, day 0 beside today:** heist_play [day 0](audit/2026-12-08/heist_play_day0.jpg) and [today](audit/2026-12-08/heist_play.jpg); heist_close [day 0](audit/2026-12-08/heist_close_day0.jpg) and [today](audit/2026-12-08/heist_close.jpg); realm_home [day 0](audit/2026-12-08/realm_home_day0.jpg) and [today](audit/2026-12-08/realm_home.jpg). Rendered from main at 21b9c9c3.
+- **What changed in the pictures:** the guard's zones and the order path on the ground, the alarm step's ping and pulse, the capture callout; fuller, painted trees, bushes and boulders. The red frame at an alarm step is new and loud (A7 takes it out).
+- **Hours:** 19 merged today (3 and 16), all of which changed a picture; about 65 hours of art tasks since day 0.
+- **The numbers that moved:** the heist frame from 155,798 to 163,174 triangles and from 140 to 144 draw calls (stealth overlay and props), within the budget. The overseer's whole-screen score: 7 of 20 (day 0: 3).
+- **Sent back or went wrong:** 3D1-LL1-light twice (slight, then worse than main; paused by D34, reopened on its three defects by D35); 3D3-SM1-finish once (merged on its second round); 3D1-WM1-buildings, 3D1-AC1-actors and 3D1-GR1-ground twice each. Lead cycle 287 stopped on a permission prompt with the merge lock held for two hours; cycle 288 cleared it. The overseer pushed once during a merge lock (10:22Z) and now checks `ledger.py pushable` before every push.
+- **What tomorrow's picture should show:** the sculpted buildings with the bigger vault (D38: the vault's 20 of 20 now holds the slice's exit, not the buildings' merge), then the light's review on them.
+- **The day's verdicts:** R5, better but not enough, the whole screen 4 and the marks 15 (A7, D36: 3D3-SM1-polish); R6, better but not enough, the whole screen 5 and the props 13 (A8, D37: 3D1-KT1-polish). The owner's whole screen rose from 4 to 5 for the first time since R2; the overseer's is 2 above it, inside D22's margin.
+
 ### 8 December 2026
 
 **Review R6, the props, 8 December 2026, 10:15Z** (asked in the chat at the overseer's check-in):
