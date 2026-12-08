@@ -4,27 +4,21 @@
   "branch": "claude/3d-actors",
   "model": "Opus 5.5",
   "effort": "high",
-  "agent_state": "waiting",
+  "agent_state": "active",
   "task_id": "3D1-AC1-actors",
-  "task_state": "ready",
-  "claimed_at": "2026-12-08T06:47:00Z",
-  "lease_until": "2026-12-08T09:47:00Z",
-  "updated_at": "2026-12-08T07:58:47Z",
-  "expected_next_update_by": "2026-12-08T08:43:47Z",
+  "task_state": "working",
+  "claimed_at": "2026-12-08T10:21:54Z",
+  "lease_until": "2026-12-08T13:21:54Z",
+  "updated_at": "2026-12-08T10:21:54Z",
+  "expected_next_update_by": "2026-12-08T11:06:54Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "579a6e1f52000d87ac0dd5d70c845efe2c04dafb",
-    "next_step": "Ready at 579a6e1f (D34, on main 698f0edb; main's later f5741a1 changes only docs/progress). Full checks PASS (07:57Z); owners diff: every changed path inside 3D1-AC1-actors' files (the granted exceptions M89, M93, M97, M98). Main picture heist_play: before/ vs round5/ in docs/art/3d-quality/audit/actors. Waiting for the lead's verifier."
+    "next_step": "Resync on M113+M116 (D35): main 5512c50 merged in. Next: the rim line in LL1's outline shader (AC1-R-rim), the scarves in fewer draws, Q3 under 5% on every figure."
   },
-  "precheck": {
-    "sha": "579a6e1f52000d87ac0dd5d70c845efe2c04dafb",
-    "state": "PASS",
-    "exit": 0,
-    "finished_at": "2026-12-08T07:57:15Z",
-    "summary": "All checks passed."
-  },
+  "precheck": null,
   "gate_request": null,
-  "ready_sha": "579a6e1f52000d87ac0dd5d70c845efe2c04dafb",
+  "ready_sha": null,
   "stop_at": "2026-12-08T21:00:00Z",
   "acks": [
     "M88",
@@ -32,7 +26,9 @@
     "M93",
     "M97",
     "M98",
-    "M103"
+    "M103",
+    "M113",
+    "M116"
   ],
   "requests": [
     {
@@ -216,5 +212,5 @@
       "answer": "granted (cycle 259, M98). Applied: heist_fx_tests.gd's crouch case expects \"sneak\" (line 290) and \"sneak\" joins the clips a figure may be played (line 294, the same check's condition, one line past 286-293 as the file stands); the check stays exact. A model without a sneak walks (CreatureModel.play), tested in actor_tests.gd"
     }
   ],
-  "next_step": "Ready at 579a6e1f (D34, on main 698f0edb; main's later f5741a1 changes only docs/progress). Full checks PASS (07:57Z); owners diff: every changed path inside 3D1-AC1-actors' files (the granted exceptions M89, M93, M97, M98). Main picture heist_play: before/ vs round5/ in docs/art/3d-quality/audit/actors. Waiting for the lead's verifier."
+  "next_step": "Resync on M113+M116 (D35): main 5512c50 merged in. Next: the rim line in LL1's outline shader (AC1-R-rim), the scarves in fewer draws, Q3 under 5% on every figure."
 }
