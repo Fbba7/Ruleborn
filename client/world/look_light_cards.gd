@@ -28,7 +28,9 @@ const NIGHT := 1.0
 ## How often what stands is looked over, in seconds.
 const EVERY := 0.25
 
-## A mesh's glows in its own space, by its RID: [middle, colour, count] per cell.
+## A mesh's glows in its own space, by its RID: [the mesh, held weakly, and
+## its [middle, colour, count] per cell]. A freed mesh's RID can be handed to
+## a new one, so an entry counts only while its own mesh still stands.
 static var _by_mesh := {}
 ## A shader's default glow_from_alpha, by its path.
 static var _glow_default := {}
@@ -201,7 +203,8 @@ static func glow_of(mi: MeshInstance3D) -> float:
 	return _glow_default[path]
 
 
-## Forgets the meshes read so far (a new island lays new ones).
+## Forgets the meshes read so far (a new island lays new ones), so the
+## cache holds no more than the island being drawn.
 static func forget() -> void:
 	_by_mesh.clear()
 
@@ -210,8 +213,8 @@ static func forget() -> void:
 ## per mesh: [middle, glow colour (its colour times one minus its alpha), count].
 static func _mesh_glows(mesh: Mesh) -> Array:
 	var id := mesh.get_rid().get_id()
-	if _by_mesh.has(id):
-		return _by_mesh[id]
+	if _by_mesh.has(id) and (_by_mesh[id][0] as WeakRef).get_ref() == mesh:
+		return _by_mesh[id][1]
 	var sums := {}
 	for s in mesh.get_surface_count():
 		var arrays := mesh.surface_get_arrays(s)
@@ -237,5 +240,5 @@ static func _mesh_glows(mesh: Mesh) -> Array:
 		var n: int = s[2]
 		var c: Vector3 = s[1] / n
 		out.append([s[0] / n, Color(c.x, c.y, c.z), n])
-	_by_mesh[id] = out
+	_by_mesh[id] = [weakref(mesh), out]
 	return out

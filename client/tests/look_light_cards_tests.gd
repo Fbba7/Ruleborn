@@ -31,6 +31,7 @@ func run(view: WorldView) -> void:
 	_sky_up(view)
 	_second_isle(view)
 	_figure_ease(view)
+	_rim_ease(view)
 
 
 ## The kit's buildings, props and ground are shaded softly, in three tones
@@ -372,8 +373,10 @@ func _sky_up(view: WorldView) -> void:
 	var code := FileAccess.get_file_as_string("res://world/toon_light.gdshaderinc")
 	var eases_sky := code.find("vec3 sky = sky_up.r < 0.0 ? look_fill : sky_up;") >= 0 \
 		and code.find("(max(given - taken, least) + sky * up)") >= 0
-	var eases_rim := RegEx.create_from_string("SPECULAR_LIGHT \\+= [^;]*rim_strength \\* light_gain;") \
-		.search(code) != null
+	# The rim takes the lesser of the piece's share and the look's rim share
+	# (M107): the ground's own share is the lesser, so it keeps it.
+	var eases_rim := RegEx.create_from_string("SPECULAR_LIGHT \\+= [^;]*rim_strength \\* min\\(light_gain, look_rim_gain\\);") \
+		.search(code) != null and WorldLook.RIM_EASE <= WorldLook.GROUND_EASE
 	check.call("an eased ground takes back the sky's own upward light (its hemisphere, at its strength and "
 			+ "the lift) and the same share of the rim, its tufts and flowers too (M101)",
 		wrong.is_empty() and multi > 0 and eases_sky and eases_rim,
@@ -441,6 +444,34 @@ func _figure_ease(view: WorldView) -> void:
 			+ "white bloom in heist_close)", declared and uses and sky.is_empty() and wrong.is_empty(),
 		"declared %s light %s unlit sky %s wrong %s" % [declared, uses, sky, wrong])
 
+
+## The toon light's rim (the pink edge light on the kit's sunlit sides and
+## roofs) takes the realm's lift back in full, as the figures do: scaled by
+## the kit's own share (lift^-KIT_EASE, about 0.85 at the Heart) under the
+## whole lift, it read about 1.5 times main's and sheened the roofs pink in
+## heist_close (M107). The look publishes lift^-RIM_EASE while its world is
+## drawn and hands back 1 when it leaves; the rim takes the lesser of it and
+## the piece's light_gain, so the eased ground keeps its own lower share.
+func _rim_ease(view: WorldView) -> void:
+	var declared := ProjectSettings.has_setting("shader_globals/look_rim_gain")
+	var inc := FileAccess.get_file_as_string("res://world/toon_light.gdshaderinc")
+	var uses := inc.find("global uniform float look_rim_gain;") >= 0 \
+		and RegEx.create_from_string("SPECULAR_LIGHT \\+= [^;]*rim_strength \\* min\\(light_gain, look_rim_gain\\);").search(inc) != null
+	var wrong := []
+	var was := view.hour
+	for at: int in [12, 19]:
+		view.set_sky_hour(at)
+		var lift := WorldLook.lift_at(view.look.hour, view.look.realm)
+		var want := pow(lift, -WorldLook.RIM_EASE)
+		var has := WorldLook.published_rim_gain
+		if absf(has - want) > 0.001 or want >= 1.0 or want > pow(lift, -WorldLook.KIT_EASE):
+			wrong.append([at, has, want])
+	view.set_sky_hour(was)
+	var look_code := FileAccess.get_file_as_string("res://world/world_look.gd")
+	uses = uses and look_code.count("RenderingServer.global_shader_parameter_set(\"look_rim_gain\"") == 2
+	check.call("the toon light's rim takes the realm's lift back, no more than the kit's own share (M107's "
+			+ "pink sheen on the roofs in heist_close)", declared and uses and wrong.is_empty(),
+		"declared %s rim %s wrong %s" % [declared, uses, wrong])
 
 ## The home's buildings (StageTown, under the view's layers, not its
 ## statics) take the kit's share of the lift too, when built and at each

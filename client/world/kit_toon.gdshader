@@ -54,10 +54,11 @@ void vertex() {
 
 void fragment() {
 	ALBEDO = saturated(COLOR.rgb * tint.rgb) * mix(0.7, 1.0, contact) * under;
-	// The kit carries no ink (3D1-LL1-light), and without it its props sank
-	// into the ground round them (the blind pick, by day and by night): a
-	// face turned from the eye darkens, a soft painted edge at the
-	// silhouette, light by day and deeper at night.
+	// A soft painted edge at the silhouette, under the kit's ink (D28 keeps
+	// the ink until each piece is replaced by its sculpted model): without
+	// it the props sank into the ground round them (the blind pick, by day
+	// and by night). A face turned from the eye darkens, light by day and
+	// deeper at night.
 	float rim = 1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0);
 	float day_edge = smoothstep(0.35, 0.8, rim);
 	float night_edge = smoothstep(0.15, 0.65, rim);

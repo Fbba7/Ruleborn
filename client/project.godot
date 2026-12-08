@@ -47,6 +47,10 @@ look_figure_gain={
 "type": "float",
 "value": 1.0
 }
+look_rim_gain={
+"type": "float",
+"value": 1.0
+}
 look_fill={
 "type": "vec3",
 "value": Vector3(1, 1, 1)

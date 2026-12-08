@@ -63,6 +63,8 @@ uniform vec4 bounce_colour : source_color = vec4(1.0, 0.9, 0.74, 1.0);
 // sets it with the realm and the hour). The ambient is added outside light(),
 // so the light cannot read it otherwise.
 global uniform vec3 look_fill;
+// The rim's share of the realm's lift (WorldLook.RIM_EASE), 1 off the world.
+global uniform float look_rim_gain;
 // The share of the realm's lifted light this material takes (1 = all of it).
 // WorldLook.ease_ground sets it on the meadow and the kit's ground, which
 // washed out to a pale flat sheet under the lift; it scales the key light and
@@ -245,7 +247,9 @@ void light() {
 	}
 	// A soft rim on the lit side. An eased ground takes the same share of it:
 	// on the realm view's far, slanting meadow the lifted rim was left whole
-	// and paled the island's outer band (M101).
+	// and paled the island's outer band (M101). The kit takes the look's rim
+	// share, which is less than its own: at the kit's share the rim sheened
+	// the Heart's roofs pink (M107).
 	float rim = pow(1.0 - clamp(dot(n, VIEW), 0.0, 1.0), 3.0) * step(0.0, ndl) * shade;
-	SPECULAR_LIGHT += LIGHT_COLOR / PI * rim_colour.rgb * rim * rim_strength * light_gain;
+	SPECULAR_LIGHT += LIGHT_COLOR / PI * rim_colour.rgb * rim * rim_strength * min(light_gain, look_rim_gain);
 }

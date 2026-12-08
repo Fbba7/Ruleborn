@@ -52,6 +52,11 @@ const KIT_EASE := 0.3
 ## lift^-FIGURE_EASE (the global look_figure_gain, creature_look.gdshaderinc):
 ## at the whole lift the Heart's noon bloomed their lit sides white (M107).
 const FIGURE_EASE := 1.0
+## The toon light's rim takes lift^-RIM_EASE (the global look_rim_gain,
+## toon_light.gdshaderinc), or the piece's own light_gain where that is
+## less: scaled by the kit's share alone under the whole lift, it read about
+## 1.5 times main's and sheened the Heart's roofs pink in heist_close (M107).
+const RIM_EASE := 1.0
 const LIFT_BY_HOUR := {"day": 1.0, "dusk": 0.7, "night": 0.2}
 ## Dawn keeps less of the lift than dusk: lifted as dusk is, its pale sun
 ## greyed Verdant, Crystalline and Tidehold at 7 in the blind pick.
@@ -91,6 +96,9 @@ static var published_sky_up := Vector3(-1.0, -1.0, -1.0)
 ## The figures' share of the lift now handed out (FIGURE_EASE; 1 while no
 ## lifted world is drawn).
 static var published_figure_gain := 1.0
+## The rim's share of the lift now handed out (RIM_EASE; 1 while no lifted
+## world is drawn).
+static var published_rim_gain := 1.0
 static var _marks: Array[WeakRef] = []
 
 var environment: Environment
@@ -358,6 +366,8 @@ func _hand_fill() -> void:
 	_publish_ease(pow(lift_at(hour, realm), -GROUND_EASE), sky_on_ground)
 	published_figure_gain = pow(lift_at(hour, realm), -FIGURE_EASE)
 	RenderingServer.global_shader_parameter_set("look_figure_gain", published_figure_gain)
+	published_rim_gain = pow(lift_at(hour, realm), -RIM_EASE)
+	RenderingServer.global_shader_parameter_set("look_rim_gain", published_rim_gain)
 
 
 ## Hands back the declared fill when this look's world leaves, unless another
@@ -371,6 +381,8 @@ func _take_back_fill() -> void:
 	_publish_ease(1.0, Vector3(-1.0, -1.0, -1.0))
 	published_figure_gain = 1.0
 	RenderingServer.global_shader_parameter_set("look_figure_gain", 1.0)
+	published_rim_gain = 1.0
+	RenderingServer.global_shader_parameter_set("look_rim_gain", 1.0)
 
 
 ## A see-through mark on the ground (a zone, a ring, the sight, a figure's
