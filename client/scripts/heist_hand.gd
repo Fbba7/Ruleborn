@@ -35,6 +35,9 @@ var host: Control
 var armed := 0
 ## The wheel while it is open (a full-screen scrim holding the card).
 var wheel: Control
+## The tray the hand stands in, set by HeistHud.slim at normal text, where
+## the hand's two orders may stand side by side (fit_tray()); null otherwise.
+var tray: Control
 var _sage := {}
 var _casts: Array = []
 var _cooling := 0.0
@@ -126,6 +129,40 @@ func show_state(sage: Dictionary, casts: Array, tick: int) -> void:
 		if pause is Control:
 			own[pause] = "parchment"
 		hc_plates(host, own)
+	fit_tray()
+
+
+## Cast's least width in points: narrower at normal text, so the hand's two
+## orders stand side by side beside the crew there (3D1-SC1-screen).
+static func cast_least() -> float:
+	return 76.0 if Settings.text_scale <= 100 else 92.0
+
+
+## The hand's two orders side by side beside the crew when the tray has the
+## width for them (with the Sage's disc when it shows), else one over the
+## other, as before (3D1-SC1-screen). Only in HeistHud.slim's layout.
+func fit_tray() -> void:
+	if tray == null or not (get_parent() is HBoxContainer):
+		return
+	var band := get_parent() as HBoxContainer
+	var sep := float(band.get_theme_constant("separation"))
+	var wide := 0.0
+	var shown := 0
+	for c in band.get_children():
+		if c == self or not (c as Control).visible:
+			continue
+		wide += (c as Control).get_combined_minimum_size().x
+		shown += 1
+	var count := 0
+	for c in get_children():
+		if (c as Control).visible:
+			wide += (c as Control).get_combined_minimum_size().x
+			count += 1
+	wide += float(get_theme_constant("separation")) * maxf(count - 1, 0) + sep * shown
+	var rim := tray.get_theme_stylebox("panel").get_minimum_size().x
+	var room := get_viewport_rect().size.x - 2.0 * UI.px(Tokens.number("size", "safe_side_points")) - rim
+	if vertical != (wide > room):
+		vertical = wide > room
 
 
 ## Cast is the main action, in gold, while a cast is left; with none left it

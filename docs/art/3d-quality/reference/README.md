@@ -116,6 +116,17 @@ Ten lines. Each scores 0, 1 or 2 on the picture being judged, at the size the pl
 
 **What the sheet cannot do.** It tells a flat box from a made object. It does not prove that a picture is as good as the owner's pictures. A picture can score 18 and still look dull. The owner's eye, once a day, is the last check.
 
+## Calibration: pictures the owner has scored
+
+The owner's own scores on whole pictures, given on the audit page (D22). The verifier looks at these pictures before it scores a whole picture, so its numbers stay in step with the owner's eye (D26). A score here is the owner's; it is never changed.
+
+| Picture | What it shows | The owner's score, whole screen | The overseer's | The verifier's |
+|---|---|---|---|---|
+| `audit/shadows/verifier-248/heist_play_after.jpg` | The heist at the play camera after the shadows (review R3, 2 December 2026) | **5 of 20** | 6 | 9 |
+
+- **What it says:** a sculpted vault, slimmer panels and grounded shadows on otherwise plain models and flat ground read as 5 of 20 to the owner. Plain models and flat paint earn 0 on materials, detail and ground, however tidy they are.
+- **The owner's score of a piece:** the shadows alone, 14 of 20 ("way better", but some too dark, stray shadows by the bushes, bushes' shadows odd).
+
 ## Where Ruleborn stood on day 0
 
 The overseer scored the heist picture of day 0 with the sheet: **3 of 20, far below.** Outline 1, three tones 0, grounding 0, materials 0, sizes of detail 0, accent 1, chunky form 1, ground 0, density 0, life and effects 0.

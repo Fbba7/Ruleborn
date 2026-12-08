@@ -166,6 +166,81 @@ func _init() -> void:
 	add_child(realm_panel)
 
 
+## Slimmer panels at normal text, so the world runs on between them
+## (3D1-SC1-screen, plan L8: the clear band at least 55% of a phone). The hint
+## reads under the law banner, in the room the clock's and the loot's columns
+## leave there; the gait, with a rehearsal's pause over it, stands as a narrow
+## column at the left edge over the tray, the world beside it; and the hand's
+## two orders stand side by side beside the crew when they fit
+## (HeistHand.fit_tray), so the tray is no taller than the portraits. The tray's
+## and the crew's well's rims are thinner up to 130% (HeistScreen._build).
+## The kit's pieces are the same; only where they stand changes.
+func slim_panels(column: VBoxContainer, foot: HBoxContainer, hint: PanelContainer, gait: Button, pause: Button,
+		hand: HeistHand, tray: Control) -> void:
+	if Settings.text_scale > 100:
+		return
+	# The hint stands under the laws and the clock, on one line as a tip
+	# says (heist_screen's _fit_hint), in a room kept for it under the alarm
+	# and widened left over the laws' foot. Its outlined words draw two
+	# batches a line, so wrapped in the laws' width it cost four draw calls
+	# more. It is drawn after the HUD's plates and words, as it was in the
+	# foot: drawn between them it broke their batches.
+	var left := find_child("Laws", true, false).get_parent() as Control
+	var room := Control.new()
+	room.name = "HintRoom"
+	room.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	clock_panel.get_parent().add_child(room)
+	var holder := Control.new()
+	holder.name = "HintHolder"
+	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	loot_panel.get_parent().add_child(holder)
+	hint.reparent(holder)
+	hint.custom_minimum_size.x = 0.0
+	var laws := find_child("Laws", true, false) as Control
+	var follow := func() -> void:
+		room.visible = hint.visible
+		# Before the columns have their widths the words would stand a letter
+		# a line, as tall as the phone.
+		if room.size.x <= 0.0:
+			return
+		# Under the alarm, or under the laws where more of them stand than
+		# the clock and the alarm are tall; the room grows by as much.
+		var top := room.global_position.y
+		var y := top
+		if laws.is_visible_in_tree():
+			y = maxf(y, laws.get_global_rect().end.y + float(UI.px(3)))
+		var from := left.global_position.x
+		hint.global_position = Vector2(from, y)
+		hint.size = Vector2(room.get_global_rect().end.x - from, 0.0)
+		room.custom_minimum_size.y = hint.get_combined_minimum_size().y + y - top
+	# The holder moves when the loot is built again (a row shorter once the
+	# Vault opens), and the laws grow and shrink as pylons stand and fall.
+	for moved: Signal in [room.item_rect_changed, left.item_rect_changed, item_rect_changed,
+			holder.item_rect_changed, laws.item_rect_changed, laws.visibility_changed,
+			hint.minimum_size_changed, hint.visibility_changed]:
+		moved.connect(func() -> void: follow.call_deferred())
+	# Its leather thinner top and bottom (as _tight has it for large text),
+	# so the HUD ends higher over the clear band.
+	var box := hint.get_theme_stylebox("panel").duplicate() as StyleBox
+	box.content_margin_top = UI.px(3)
+	box.content_margin_bottom = UI.px(3)
+	hint.add_theme_stylebox_override("panel", box)
+	var side := VBoxContainer.new()
+	side.name = "Side"
+	side.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	side.add_theme_constant_override("separation", UI.px(Tokens.number("size", "gap_points")))
+	side.size_flags_horizontal = Control.SIZE_SHRINK_END if Settings.left_handed else Control.SIZE_SHRINK_BEGIN
+	for b: Button in [pause, gait]:
+		if b != null:
+			b.reparent(side)
+			b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	column.add_child(side)
+	column.move_child(side, foot.get_index())
+	foot.free()
+	hand.tray = tray
+	hand.fit_tray()
+
+
 ## With §20.8's large text a panel's leather is thinner (3 points top and
 ## bottom, and 5 at the sides where `sides`), so the HUD's column keeps clear
 ## of the hand's tray and a law's two words keep one line beside the alarm.
@@ -185,8 +260,8 @@ static func _tight(p: PanelContainer, sides := true, side := 5.0) -> void:
 ## is too narrow for it whole (pt_BR's wider "Alarme" beside it), its size
 ## steps down, to 80% at most, rather than the name breaking in two and the
 ## banner standing a line taller, which pushed the loot into the tray (M26).
-static func _one_line(l: Label) -> void:
-	if l == null or Settings.text_scale <= 130:
+static func _one_line(l: Label, slim := false) -> void:
+	if l == null or (Settings.text_scale <= 130 and not slim):
 		return
 	# Measured afresh at each width the column gives it, so a narrow pass
 	# mid-layout leaves no name smaller than it needs; its face and full size
@@ -200,7 +275,8 @@ static func _one_line(l: Label) -> void:
 		var room := (l.size.x - l.get_theme_stylebox("normal").get_minimum_size().x) * 0.97
 		var px := full
 		if wide > room and room > 0.0:
-			px = maxi(int(full * 0.8), int(floorf(full * room / wide)))
+			# Never under §21.8's 13 points, which binds at normal text.
+			px = maxi(maxi(int(full * 0.8), int(floorf(full * room / wide))), ceili(13 * UI.PX_PER_POINT))
 		if px != l.get_theme_font_size("font_size"):
 			l.add_theme_font_size_override("font_size", px))
 
@@ -534,10 +610,11 @@ func _build_loot(rows: Array, bags: float, load_words: String, vault: Array) -> 
 	# the clock's, never the kit's gold, which says "act here" (AD-R62);
 	# baked, with §20.8's large text, in the numerals' white tinted cream.
 	_tight(piece, true, 10.0)
-	if beside_alarm():
+	if beside_alarm() or Settings.text_scale <= 100:
 		# "Load to 100%" keeps one line in the narrower column, as a law's
-		# name does beside the alarm.
-		_one_line(piece.find_child("Caption", true, false) as Label)
+		# name does beside the alarm; at 100% text too, where its second line
+		# would take a row of world from the clear band (3D1-SC1-screen, Q1).
+		_one_line(piece.find_child("Caption", true, false) as Label, Settings.text_scale <= 100)
 	var numbers: Array = piece.get_meta("numbers", []).duplicate()
 	_vault_count = _vault_words(piece, vault)
 	if _vault_count != null:

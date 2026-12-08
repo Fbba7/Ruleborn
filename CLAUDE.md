@@ -183,6 +183,69 @@ the status files, requests and scheduled-task prompts.
     [`docs/progress/lead.md`](docs/progress/lead.md), "The program's
     scheduled tasks and sessions".
 
+- **2 December 2026, about 10:20 UTC:** the owner ordered, in the chat
+  of the overseer session, after asking what a stop would cost: "Then
+  when stopping does not hurt our plan in terms of timing stop".
+  - **The clean point is the end of the lead's review of
+    3D3-SM1-orders** (its merge lock on candidate `ec8e2934`, until about
+    11:00 UTC): merged or sent back, its result is kept, and nothing
+    running is thrown away.
+  - **Until then** the lead starts no new task and merges nothing but
+    that candidate. The running builders keep working on their current
+    tasks, committing and pushing to their own branches as they go.
+  - **When that review ends, the program stops**, as a stop under this
+    section: every builder stops cleanly (below), the lead merges
+    nothing more, and the overseer disables every enabled scheduled
+    task. It stays stopped until the owner, in their own words, says
+    what comes next.
+
+- **2 December 2026, about 11:10 UTC: the program is stopped**, by the
+  owner's order of about 10:20 UTC above. The lead's review ended at
+  10:39 UTC: **3D3-SM1-orders merged** at `fd612638` (cycle 264, which
+  then ended, idle, merge lock cleared). The overseer disabled every
+  enabled scheduled task (the two launcher tasks, the watchdog, its own
+  two-hourly check-in and the daily report); none is enabled.
+  - **WM1** (3D1-WM1-buildings) stopped itself cleanly at 11:05 UTC
+    (`95faf879`, "Stopped here" in its handoff): built, full checks
+    passed on round 14, waiting for 3D1-LL1-light to merge.
+  - **LL1** (3D1-LL1-light, on its send-back of 08:25 UTC) was
+    interrupted by the overseer mid-round; its branch `claude/3d-light`
+    holds round 17, pushed at 10:59 UTC. **At a restart, resume LL1's
+    session (`session_01SNkKxrAWib4RWp1BpxhTPJ`) first**, so it commits
+    and pushes anything it had not pushed, before any fresh builder
+    takes the task.
+  - **Idle, their work on their branches:** AC1 (3D1-AC1-actors,
+    `claude/3d-actors`, waits for the light task), KT1 (3D1-KT1-props,
+    `claude/3d-kit`, built, waits for the light task) and SM1 (its task
+    merged).
+  - **Open for the restart:** 3D3-SM1-orders merged before its card
+    carried D30, so 3D3-SM1-finish (`phase3-tasks.md`) opens with the
+    owner's R4 asks; the lead's LEAD-OV13 (cycle 264) waits for the
+    overseer's answer; reviews R1 to R4 all have the owner's verdict.
+
+- **7 December 2026:** the owner restarted it, in the chat of the
+  overseer session. The owner shared a UI/UX audit of the overseer's
+  gameplay video ("This is an analysis on the video, it might help on the
+  3D world efforts plan. We need to return to it"), then chose "Restart
+  now, audit in plan". The program runs, with the models and efforts of
+  order 7, the Superpowers skills of order 8 and the cap of four builders
+  (order 3). Order 3's "keep working" applies again.
+  - **The work is the 3D quality plan,** with its fifth adjustment: the
+    audit is
+    [`docs/art/3d-quality/audit/video-audit-2026-12-03.md`](docs/art/3d-quality/audit/video-audit-2026-12-03.md),
+    and the plan's "Fifth adjustment" and decision D32 say which findings
+    it takes, where they go, and which findings came from the recording,
+    not the game. Its UI, onboarding and shop findings are not opened.
+  - **First, LL1:** the lead resumes LL1's session
+    (`session_01SNkKxrAWib4RWp1BpxhTPJ`) on 3D1-LL1-light before any
+    fresh builder takes that task, as the stop of 2 December says.
+    3D3-SM1-finish opens now (D32), with the audit's three world items.
+    Request OV-R15 in `docs/progress/requests.md` lists the lead's steps.
+  - **The launcher and the watchdog of 15 November** start the lead's
+    cycles again. Their IDs are in
+    [`docs/progress/lead.md`](docs/progress/lead.md), "The program's
+    scheduled tasks and sessions".
+
 A session that is in the middle of a turn when the program is stopped
 finishes cleanly, so no work is lost: commit and push what it has to its
 own branch (never to main), set `agent_state: stopped` in its status file,
@@ -239,10 +302,16 @@ be the logic."
 - **The cap is four UI builders.** On 12 November 2026, at about 20:00
   UTC, the owner ordered, in the chat of the overseer session: "Yes, raise
   it to 4 builders." This raises D13 (c)'s cap from three to four, to give
-  phase 2 slack before its 14 November stop. While the seven-day bar reads
-  `allowed_warning`, the cap drops back to three on its own: the lead
-  starts no fourth builder then, and lets a running fourth one finish its
-  task. The lead and the gate's short runs stay outside the cap.
+  phase 2 slack before its 14 November stop. The lead and the gate's
+  short runs stay outside the cap.
+- **`allowed_warning` no longer lowers the cap.** On 2 December 2026, at
+  about 00:00 UTC, the owner ordered, in the chat of the overseer session:
+  "I think we are stopped and we have some allowed_warning rule that is
+  limiting productivity, fix it". The cap stays at four builders whatever
+  the seven-day bar reads. Until then the cap dropped to three while the
+  bar read `allowed_warning`; that rule no longer applies, wherever a
+  document, a status file or a stored prompt still says it. If a hard
+  limit is reached, the next bullet applies.
 - **Phase 1 starts now, not after the reset.** The lead seeds phase 1's
   tasks, starts K1 on P0-K1-kitspec-3 and the other agents as their tasks
   open, and sets a new `stop_at` for phase 1. A wave's `stop_at` passing
@@ -475,6 +544,19 @@ than this in terms of quailty for the 3D". Orders 7 and 8 stand.
   - The owner's verdict and feedback are recorded under that day's
     entry, in their own words. The overseer then adjusts the plan, and
     the lead follows the adjusted plan.
+  - **One review per component, several a day.** On 1 December 2026 the
+    owner ordered, in the chat of the overseer session: "Let's make it so
+    the audit can support more than one response per day, you can ask me
+    as you go and then store each response evaluation and feedback
+    separately, I would do per each component you develop". The overseer
+    shows each component as soon as it is ready, as its own review on the
+    audit page (R1, R2, ...), and asks the owner in its chat. Each review
+    keeps its own verdict, edits and feedback, recorded apart in
+    `docs/art/3d-quality/audit/owner-verdicts.json`. The daily report
+    still sums up the day. The same day the owner agreed that each review
+    also asks for the owner's score from 0 to 20 ("Ok then do it. But only
+    for the future ones"): from R3 on, with the overseer's own score held
+    back until the owner has saved (the plan's section 12, D22).
 - **The overseer decides, and the owner's pictures are the bar.** On
   1 December 2026 the owner read the open decisions and ordered, in the
   chat of the overseer session: "Then you need to be the one deciding".

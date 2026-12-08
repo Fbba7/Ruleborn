@@ -4,6 +4,26 @@ Alerts and questions for the owner, newest first. The lead also sends each one
 as a direct message (work-order decision D-03). An entry is closed by
 recording the answer under it.
 
+## 2026-12-07 22:50Z: LL1's session needs resuming from the overseer's chat (cycle 265)
+
+- **What:** your restart says to resume LL1's session
+  (`session_01SNkKxrAWib4RWp1BpxhTPJ`) first, on 3D1-LL1-light. The lead
+  cannot: its message to that session was refused by the session's
+  credential, and a one-shot scheduled wake into it was refused by the
+  permission check. The session holds work it never pushed, so the lead
+  started no fresh builder. Everything else follows OV-R15: SM1 started
+  on 3D3-SM1-finish; WM1, KT1, AC1 and GR1 wait for the light task (D25).
+- **To fix (overseer):** resume LL1's session with message M105
+  (LEAD-OV14 in `docs/progress/requests.md`).
+- **Default:** if `claude/3d-light` has not moved by 8 December 2026,
+  12:00Z, a fresh LL1 starts from the branch as it stands, and the
+  unpushed work is lost.
+- **Action for the owner:** none, unless you want to resume that session
+  yourself.
+- **Closed (cycle 274, 8 December 2026):** LL1's session pushed its work
+  (rounds 20 to 22, ready at 52ea9929 in cycle 273); nothing was lost. A
+  fresh LL1 now works on the send-back M107.
+
 ## 2026-12-01 00:45Z: main's docs check fails until owner-audit.md exists (cycle 222)
 
 - **What:** `CLAUDE.md` order 9 (b0b7b229) links

@@ -21,6 +21,12 @@ void vertex() {
 	int kind = int(CUSTOM0.w + 0.5);
 	contact = (kind == 0 || kind == 1 || kind == 8) ? smoothstep(0.0, 0.32, VERTEX.y - CUSTOM0.y) : 1.0;
 	kit_move(VERTEX, NORMAL, CUSTOM0, TIME);
+	// Grass and reeds are lit as the ground they grow from: a thin blade
+	// turned from a side sun read as a dark mark, and a meadow of them as
+	// dark grit (3D1-LL1-shadows).
+	if (kind == 8) {
+		NORMAL = normalize(mix(NORMAL, vec3(0.0, 1.0, 0.0), 0.85));
+	}
 	breath = 0.82 + 0.18 * sin(TIME * 2.2 + VERTEX.x * 0.9 + VERTEX.z * 1.3);
 }
 

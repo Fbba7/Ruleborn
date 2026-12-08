@@ -9,6 +9,28 @@
 uniform vec4 shadow_tint : source_color = vec4(0.55, 0.47, 0.82, 1.0);
 uniform vec4 rim_colour : source_color = vec4(1.0, 0.86, 0.96, 1.0);
 uniform float rim_strength : hint_range(0.0, 1.0) = 0.28;
+// How deep a cast shadow reads (3D1-LL1-shadows). The sun is a small share
+// of the light beside the sky's fill, so its shadow alone took a lit face
+// down by barely a tenth and read as nothing at the play camera. A cast
+// shadow also takes back part of the fill, toward violet, on faces turned
+// to the sun: those are the ones a shadow falls across.
+uniform float shadow_depth : hint_range(0.0, 3.0) = 1.0;
+// Grass and flowers are lit as the ground they grow from, not by their own
+// thin blades: a blade turned from the sun read as a dark mark, and a meadow
+// of them as black speckles under a side light (3D1-LL1-shadows).
+uniform float lit_from_above : hint_range(0.0, 1.0) = 0.0;
+// The sun stands behind the camera and SUN_ROUND degrees round to its left
+// (WorldLook.set_hour), so a building's camera-facing wall on its right sits
+// in the sun's shade. Under a directional light on the camera's side a wall
+// (not a roof or the ground) is lit partway toward the view's facing, never
+// below the sun's own, so that wall stays readable as the middle tone and the
+// side away from both keeps the darkest. A light from behind the subject (a
+// studio's rim) gets none (3D1-LL1-shadows).
+uniform float front_fill : hint_range(0.0, 1.0) = 0.35;
+// The sky's fill on an upward face, linear and times its energy (WorldLook
+// sets it with the realm and the hour). The ambient is added outside light(),
+// so the light cannot read it otherwise.
+global uniform vec3 look_fill;
 
 vec3 saturated(vec3 c) {
 	float l = dot(c, vec3(0.299, 0.587, 0.114));
@@ -24,14 +46,112 @@ float toon_ramp(float ndl) {
 }
 
 void light() {
-	float ndl = dot(NORMAL, LIGHT);
-	// A soft-edged shadow: half a step of blur, so pieces sit on the ground.
-	float shade = smoothstep(0.2, 0.8, ATTENUATION);
+	vec3 n = NORMAL;
+	if (lit_from_above > 0.0) {
+		n = normalize(mix(NORMAL, (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz, lit_from_above));
+	}
+	// The sun's own facing: the cast shadow is read from it, not from the fill.
+	float sun_ndl = dot(n, LIGHT);
+	float ndl = sun_ndl;
+	if (LIGHT_IS_DIRECTIONAL && front_fill > 0.0) {
+		float wall = 1.0 - clamp(abs((INV_VIEW_MATRIX * vec4(n, 0.0)).y), 0.0, 1.0);
+		float facing = smoothstep(-0.1, 0.3, dot(LIGHT, VIEW));
+		ndl = max(ndl, mix(ndl, dot(n, VIEW), front_fill * wall * facing));
+	}
+	// How high the light stands (1 overhead, 0 on the horizon): a low sun
+	// stretches the shadow map's texels along its long shadows.
+	float height = LIGHT_IS_DIRECTIONAL ? (INV_VIEW_MATRIX * vec4(LIGHT, 0.0)).y : 1.0;
+	float low = 1.0 - smoothstep(0.2, 0.7, height);
+	// Dusk's sun is warm (RealmPalette.light_at blends the hour's amber in),
+	// and its shadows must lie as tinted shade, never as black blocks, even
+	// where the realm keeps the sun high (the heart at 19 stands at about
+	// 0.6, so `low` alone barely eases it). LIGHT_COLOR is linear: dusk's
+	// amber suns have blue at most 0.46 of red, every realm's day and night
+	// sun at least 0.60 (Emberreach's warm noon), so the edge lies between.
+	// It is read as a low sun.
+	if (LIGHT_IS_DIRECTIONAL) {
+		float warm = 1.0 - LIGHT_COLOR.b / max(LIGHT_COLOR.r, 0.001);
+		low = max(low, 0.7 * smoothstep(0.43, 0.52, warm));
+	}
+	// The moon is a dim light on a dim fill, and stands high, so `low` leaves
+	// it alone: its shadows took back nearly all of the fill under it and lay
+	// as black pools, with a tree's far side black beside them (Verdant at 23).
+	// A dim light is eased as a low one is, its edge softened and its shadowed
+	// step lifted. LIGHT_COLOR carries the light's energy times PI. Every
+	// realm's moon stands at most 0.15, every day and dusk sun at least 0.24,
+	// but Lantern Vale's, which is twilight at every hour (about 0.12).
+	float strength = max(LIGHT_COLOR.r, max(LIGHT_COLOR.g, LIGHT_COLOR.b)) / PI;
+	float dim = 1.0 - smoothstep(0.17, 0.23, strength);
+	if (!LIGHT_IS_DIRECTIONAL) {
+		dim = 0.0;
+	}
+	float ease = max(low, dim);
+	// The shadow map's own dark, or full shade for a piece that stands in
+	// for a cast shadow (LookShadowPatches: lit exactly as the shade it
+	// lies in, so it matches the realm's and hour's shade and never doubles
+	// a real shadow under it).
+	float att = ATTENUATION;
+#ifdef TOON_FULL_SHADE
+	if (LIGHT_IS_DIRECTIONAL) {
+		att = 0.0;
+	}
+#endif
+	// A soft-edged shadow: half a step of blur, so pieces sit on the ground;
+	// wider under a low sun, so its stretched edge reads soft, not ragged.
+	float shade = smoothstep(mix(0.2, 0.0, ease), mix(0.8, 1.0, ease), att);
+	// A face turned from the sun is in its own shade, which its facing already
+	// gives; the shadow map's dark there is that same shade, not a shadow cast
+	// on it, so the fill still lights it (a house's camera-facing wall).
+	if (LIGHT_IS_DIRECTIONAL) {
+		shade = max(shade, 1.0 - smoothstep(-0.12, 0.02, sun_ndl));
+	}
 	float lit = toon_ramp(mix(min(ndl, -0.12), ndl, shade));
+	// Under a low sun the shadowed step is lifted most of the way back toward
+	// the lit one: dusk's long shadows lie across open ground, and a full step
+	// down there read as dark holes (Emberreach at 19); less than this left
+	// the dusk guard's own shade and the patch behind him near the ground's
+	// gray (heist_dusk). A dim moon's is lifted less: night's shade lies as
+	// its violet, not as black, but lifted as far as dusk's a tree's shadow
+	// under the moon read fainter than before and lost the blind pick.
+	lit = mix(lit, toon_ramp(ndl), max(0.65 * low, 0.45 * dim));
 	// Shade falls toward violet, not toward black.
 	vec3 tint = mix(shadow_tint.rgb, vec3(1.0), lit);
-	DIFFUSE_LIGHT += LIGHT_COLOR / PI * lit * tint;
+	vec3 given = LIGHT_COLOR / PI * lit * tint;
+	vec3 taken = vec3(0.0);
+	if (LIGHT_IS_DIRECTIONAL) {
+		float cast = (1.0 - shade) * smoothstep(-0.05, 0.25, sun_ndl);
+		// A low sun's long shadows cover much of the frame: ease them to an
+		// eighth as the sun nears the horizon, so dusk stays readable and its
+		// shadows lie as soft pools, not dark holes (at a quarter the dusk
+		// guard's own shadow, under his lantern's clear halo, sank toward the
+		// ground's gray).
+		cast *= mix(1.0, 0.12, low);
+		// Under the moon the take-back is cut to half: the fill it takes from
+		// is night's own dim one, and the floor below keeps it from black (at
+		// a third a tree's shadow read too faint).
+		cast *= mix(1.0, 0.5, dim);
+		// Cool: the fill's blue is taken back least, so a shadow reads violet.
+		// A dusk sun is deep orange, and taking back its own hue left only the
+		// fill's blue (navy pools): under a low sun the light taken back is
+		// mostly its grey, and leans less toward violet, so the shadow keeps
+		// the ground's warmth.
+		vec3 take = mix(LIGHT_COLOR, vec3(dot(LIGHT_COLOR, vec3(0.299, 0.587, 0.114))), 0.8 * low);
+		taken = take / PI * cast * shadow_depth * (vec3(1.0) - shadow_tint.rgb * mix(0.9, 0.6, low));
+	}
+	// A light's own sum may go below nothing (its shadow takes back part of
+	// the fill), but never by more than a set share of that light: a face both
+	// turned from it and in its cast lost both, and went black.
+	vec3 least = -0.35 * LIGHT_COLOR / PI;
+	// Nor does a sun's cast shadow leave a face less than a share of what the
+	// sun and the sky give it: the take-back was set where the fill is about
+	// half the sun (Verdant at noon, whose shade keeps about that share),
+	// and where the fill is weak (the Heart at noon, Emberreach at dusk,
+	// Lantern Vale at every hour) it left nothing under the shadow.
+	if (LIGHT_IS_DIRECTIONAL) {
+		least = max(least, 0.22 * (look_fill + LIGHT_COLOR / PI * toon_ramp(ndl)) - look_fill);
+	}
+	DIFFUSE_LIGHT += max(given - taken, least);
 	// A soft rim on the lit side.
-	float rim = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0) * step(0.0, ndl) * shade;
+	float rim = pow(1.0 - clamp(dot(n, VIEW), 0.0, 1.0), 3.0) * step(0.0, ndl) * shade;
 	SPECULAR_LIGHT += LIGHT_COLOR / PI * rim_colour.rgb * rim * rim_strength;
 }

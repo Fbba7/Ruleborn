@@ -13,6 +13,10 @@ extends RefCounted
 ## and no fireflies or pools of light beyond the realm's signature.
 enum Detail { FULL, LIGHT }
 
+## Seen from above, how far round to the left of the default camera's back
+## the sun stands (set_hour).
+const SUN_ROUND := 70.0
+
 static var _sky: Shader = load("res://world/sky.gdshader")
 static var _toon: Shader = load("res://world/toon.gdshader")
 static var _ground: Shader = load("res://world/look_ground.gdshader")
@@ -25,6 +29,13 @@ static var _bird: Shader = load("res://world/look_bird.gdshader")
 static var _streak: Shader = load("res://world/look_streak.gdshader")
 static var _vignette: Shader = load("res://world/look_vignette.gdshader")
 static var _spark: Shader = load("res://world/look_spark.gdshader")
+## The fill the toon light was last handed, and by which look. The global is
+## the project's, and the universe map draws with the same toon light: only a
+## look whose world is drawn hands its fill on, and it hands back the declared
+## one (no floor) when that world leaves, so a stand-in look (UniverseClose's)
+## or a closed screen's never floors the map's shadows with its realm's sky.
+static var published_fill := Vector3.ONE
+static var _fill_from := 0
 
 var environment: Environment
 var sun: DirectionalLight3D
@@ -38,6 +49,12 @@ var vignette: ColorRect
 var sky_material: ShaderMaterial
 ## The ambient's hemisphere (look_hemi.gdshader).
 var hemi_material: ShaderMaterial
+## The sky's fill on an upward face, linear and times its energy: handed to
+## the toon light (the global look_fill), which cannot read the ambient, so a
+## sun's cast shadow never takes a face below a set share of the sun and sky
+## it gets (3D1-LL1-shadows).
+var fill := Vector3.ONE
+var _world: Node3D
 var _mists: Array[ShaderMaterial] = []
 var _clouds: ShaderMaterial
 ## What shows only after dark: its share by the hour.
@@ -45,11 +62,19 @@ var _night: Array[ShaderMaterial] = []
 var _night_glows: Array[ShaderMaterial] = []
 ## The haze under the world: where it starts and how strong (haze_under).
 var _haze := Vector2(0.6, 0.0)
+## The island's own standing scatter (trees, rocks, bushes) as footprints on
+## the ground, xz centre and radius, for the contact patches.
+var _standing: Array[Vector3] = []
+## The statics' grounding patches (LookShadowPatches), told where the sun is.
+var _patches: LookShadowPatches
 
 
 ## One warm sun with its shadow, a sky by the hour, ambient light from the
 ## sky so shade is violet, not black, fog and a vignette; added to `world`.
 func _init(world: Node3D) -> void:
+	_world = world
+	world.tree_entered.connect(_hand_fill)
+	world.tree_exiting.connect(_take_back_fill)
 	environment = Environment.new()
 	# The sky is a gradient over the whole screen, at the far plane.
 	environment.background_mode = Environment.BG_COLOR
@@ -87,13 +112,21 @@ func _init(world: Node3D) -> void:
 	world.add_child(env_node)
 	sun = DirectionalLight3D.new()
 	sun.shadow_enabled = true
-	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
-	# Shadows fitted to one island under the orthographic camera, soft
+	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
+	# Four splits, not one orthogonal map: over a 120 m reach one map's
+	# texels grow too coarse for a figure's shadow (3D1-LL1-shadows). The
+	# distance is measured from the camera, and the heist camera stands
+	# about 75 m from what it looks at, so it must reach past that and
+	# over the island; 48 left the whole heist without a shadow. Soft
 	# enough that pieces sit on the ground (§21.1's "toy-like").
-	sun.directional_shadow_max_distance = 48.0
-	sun.shadow_blur = 1.6
-	sun.shadow_bias = 0.04
-	sun.shadow_normal_bias = 1.2
+	sun.directional_shadow_max_distance = 120.0
+	# Faded only past the farthest heist ground (about 109 m at the widest zoom).
+	sun.directional_shadow_fade_start = 0.93
+	sun.shadow_blur = 2.4
+	# Enough bias that a round canopy under a low sun or the moon keeps no
+	# speckled self-shadow.
+	sun.shadow_bias = 0.08
+	sun.shadow_normal_bias = 2.2
 	world.add_child(sun)
 	var layer := CanvasLayer.new()
 	layer.layer = -1
@@ -134,8 +167,23 @@ func set_hour(new_hour: int) -> void:
 	var hemi := RealmPalette.hemisphere_at(hour, realm)
 	hemi_material.set_shader_parameter("above", hemi[0])
 	hemi_material.set_shader_parameter("below", hemi[1])
+	var above := (hemi[0] as Color).srgb_to_linear() * float(light[3])
+	fill = Vector3(above.r, above.g, above.b)
+	_hand_fill()
 	var at := RealmPalette.sun_from(hour, realm)
+	# The light comes from the camera's left and a little toward it: never
+	# from behind its shoulder, where the shadows hide behind their own
+	# casters, nor from beyond the scene, where they fall over the fronts of
+	# things toward the camera (3D1-LL1-shadows). The realm and the hour keep
+	# the sun's height; seen from above it stands SUN_ROUND degrees round to
+	# the left from the default heist and island camera's back (yaw 45°), so
+	# the shadows fall to the right and a little away.
+	var flat := Vector2(at.x, at.z).length()
+	var round_to := deg_to_rad(45.0 - SUN_ROUND)
+	at = Vector3(sin(round_to) * flat, at.y, cos(round_to) * flat)
 	sun.basis = Basis.looking_at(-at, Vector3.UP if absf(at.y) < 0.99 else Vector3.FORWARD)
+	if is_instance_valid(_patches):
+		_patches.sun = at
 	# The fog takes the sky's middle, lifted toward its horizon.
 	environment.fog_light_color = sky[1].lerp(sky[2], 0.45)
 	environment.fog_light_energy = 1.0
@@ -155,6 +203,25 @@ func set_hour(new_hour: int) -> void:
 	edge.a = 0.42
 	vm.set_shader_parameter("edge", edge)
 	_apply_haze(sky)
+
+
+## Hands the toon light this look's sky fill while its world is drawn.
+func _hand_fill() -> void:
+	if not (is_instance_valid(_world) and _world.is_inside_tree()):
+		return
+	_fill_from = get_instance_id()
+	published_fill = fill
+	RenderingServer.global_shader_parameter_set("look_fill", fill)
+
+
+## Hands back the declared fill when this look's world leaves, unless another
+## drawn look has handed its own since.
+func _take_back_fill() -> void:
+	if _fill_from != get_instance_id():
+		return
+	_fill_from = 0
+	published_fill = Vector3.ONE
+	RenderingServer.global_shader_parameter_set("look_fill", published_fill)
 
 
 ## A haze over the lower part of the world (look_vignette.gdshader), from
@@ -196,8 +263,10 @@ func island(statics: Node3D, grid: Vector2i, seed_from: int, colours: Dictionary
 	vines.set_shader_parameter("sway", 0.18)
 	vines.set_shader_parameter("sway_by_uv", true)
 	_add(statics, "Vines", _piece(roots[1], vines, false))
+	_standing.clear()
 	for part: Array in builder.scatter():
 		_add(statics, "Scatter", _scatter_part(part))
+		_keep_standing(part)
 	var mist_at: Array[Transform3D] = []
 	var mist_alpha: Array[float] = []
 	var falls := builder.waterfalls()
@@ -227,7 +296,9 @@ func island(statics: Node3D, grid: Vector2i, seed_from: int, colours: Dictionary
 					foot + Vector3((j - 1) * 0.5, j * 0.3, 0)))
 				mist_alpha.append(1.0)
 	var dressing := builder.sky_dressing()
-	_add(statics, "Islets", _piece(dressing[0], _painted(LookPaint.rock(), 0.0, 0.6), true))
+	# The islets lie in the far shadow split, where a cast shadow is coarse
+	# and black against the sky: they take none (3D1-LL1-shadows).
+	_add(statics, "Islets", _piece(dressing[0], _painted(LookPaint.rock(), 0.0, 0.6), false))
 	_add(statics, "Clouds", _clouds_of(dressing[1], seed_from))
 	# The cloud sea under the island: soft, wide and slow.
 	var r := builder.radius()
@@ -241,6 +312,15 @@ func island(statics: Node3D, grid: Vector2i, seed_from: int, colours: Dictionary
 			Vector3(cos(a) * d, -6.5 - rng.randf() * 3.0, sin(a) * d)))
 		mist_alpha.append(0.45)
 	_add(statics, "Mists", _mists_of(mist_at, mist_alpha))
+	# The view adds its buildings, trees and props after the island, and
+	# changes them as it goes: the patches watch what stands and follow it.
+	var old := statics.get_node_or_null(LookShadowPatches.NAME)
+	if old != null:
+		old.name = "Gone"
+		old.queue_free()
+	_patches = LookShadowPatches.new(statics, _standing)
+	statics.add_child(_patches)
+	# The hour's light and colours, the patches' sun among them.
 	set_hour(hour)
 
 
@@ -255,6 +335,9 @@ func _scatter_part(part: Array) -> MultiMeshInstance3D:
 		return _sparks_of(part, tag)
 	var mi := _scatter(part[0], part[1], part[2], part[3], part[4])
 	var m := mi.material_override as ShaderMaterial
+	# Grass and flowers (the swaying meadow scatter) are lit as the ground.
+	if tag == null and float(part[3]) > 0.0:
+		m.set_shader_parameter("lit_from_above", 0.85)
 	if tag is String:
 		match tag:
 			"twinkle":
@@ -452,3 +535,29 @@ static func _quad() -> ArrayMesh:
 	m.tri(a, b, c, Color.WHITE, Vector3.BACK, Vector2(0, 1), Vector2(1, 1), Vector2(1, 0))
 	m.tri(a, c, d, Color.WHITE, Vector3.BACK, Vector2(0, 1), Vector2(1, 0), Vector2(0, 0))
 	return m.mesh()
+
+
+func _keep_standing(part: Array) -> void:
+	var tag: Variant = part[5] if part.size() > 5 else null
+	if tag != null and not (tag is String and tag == "twinkle"):
+		return
+	var mesh := part[0] as Mesh
+	if mesh == null:
+		return
+	var box := mesh.get_aabb()
+	for t: Transform3D in part[1]:
+		var tall := (t.basis * Vector3(0, box.size.y, 0)).length()
+		# Grass tufts and flowers along the rim stay bare: a patch under each
+		# drew a dark ring round the island.
+		if tall < 0.9:
+			continue
+		var wide := maxf((t.basis * Vector3(box.size.x, 0, 0)).length(), (t.basis * Vector3(0, 0, box.size.z)).length())
+		var foot := t * Vector3(box.get_center().x, box.position.y, box.get_center().z)
+		_standing.append(Vector3(foot.x, foot.y, foot.z))
+		_standing.append(Vector3(wide * 0.5, tall, 0))
+
+
+## Where the view's standing pieces meet the ground, a tile at a time:
+## (x, ground height, z, how tall what stands there is).
+static func tile_patches(statics: Node3D) -> Array[Vector4]:
+	return LookShadowPatches.spots_of(statics, LookShadowPatches.pieces_of(statics))

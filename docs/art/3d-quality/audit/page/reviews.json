@@ -1,0 +1,576 @@
+[
+ {
+  "id": "R1",
+  "day": "2026-12-01",
+  "askedAt": "2026-12-01T12:20:00Z",
+  "component": "The vault (the hero piece)",
+  "task": "3D1-WM1-hero-piece",
+  "oneLine": "One building changed: the vault is now a sculpted, painted model. The rest of the scene still looks as before.",
+  "pairs": [
+   {
+    "label": "Play camera (the game's real view)",
+    "before": "audit/hero/round4/before_play.jpg",
+    "after": "audit/hero/round4/play.jpg"
+   },
+   {
+    "label": "Close zoom",
+    "before": "audit/hero/round4/before_close.jpg",
+    "after": "audit/hero/round4/close.jpg",
+    "crop": [
+     0,
+     0,
+     780,
+     960
+    ]
+   }
+  ],
+  "bar": {
+   "max": 20,
+   "marks": [
+    {
+     "at": 3,
+     "kind": "scene",
+     "label": "Day 0, the whole scene"
+    },
+    {
+     "at": 17,
+     "kind": "piece",
+     "label": "The vault alone, overseer: 12 of 14 on the seven lines that judge one building, scaled to 20"
+    },
+    {
+     "at": 18.6,
+     "kind": "piece",
+     "label": "The vault alone, verifier: 13 of 14, scaled to 20"
+    },
+    {
+     "at": 20,
+     "kind": "target",
+     "label": "Your target for the vault: 20 of 20"
+    }
+   ],
+   "note": "The whole scene has not been scored again since day 0: only one building changed. It is scored again once the slice's other buildings are in."
+  },
+  "sheet": {
+   "cols": [
+    "Day 0, whole scene",
+    "The vault, verifier"
+   ],
+   "rows": [
+    [
+     "Outline",
+     1,
+     2
+    ],
+    [
+     "Three tones",
+     0,
+     1
+    ],
+    [
+     "Grounding",
+     0,
+     2
+    ],
+    [
+     "Materials",
+     0,
+     2
+    ],
+    [
+     "Three sizes of detail",
+     0,
+     2
+    ],
+    [
+     "Accent",
+     1,
+     2
+    ],
+    [
+     "Chunky, bevelled form",
+     1,
+     2
+    ],
+    [
+     "Ground",
+     0,
+     null
+    ],
+    [
+     "Density",
+     0,
+     null
+    ],
+    [
+     "Life and effects",
+     0,
+     null
+    ]
+   ],
+   "note": "Lines 8 to 10 judge the scene, not one building."
+  },
+  "facts": [
+   [
+    "Merged",
+    "3D1-WM1-hero-piece (cec2fbe6)"
+   ],
+   [
+    "Blind test",
+    "Verifier chose the after picture in 4 of 4 pairs"
+   ],
+   [
+    "Gain",
+    "Clear at the play camera, large at the close zoom"
+   ],
+   [
+    "Verifier score",
+    "13 of 14 (scoring lines 1 to 7)"
+   ],
+   [
+    "Overseer score",
+    "12 of 14, about 17 of 20: near the bar"
+   ]
+  ],
+  "weak": [
+   "The dome's lit and shade sides are almost the same value (9 gray levels apart; the target is 40).",
+   "The dome's tiles blur at play size: detail reads close up, not yet in the game's own view.",
+   "The scene as a whole has not changed yet: one small building did."
+  ],
+  "notDone": [
+   "3D1-LL1-shadows: sent back, now redone on a stronger setting.",
+   "3D1-SC1-screen: sent back (home realm not framed; 125 draw calls against a budget of 120)."
+  ],
+  "decision": "The same method now spreads to the slice's other buildings and props, with four conditions: shade side at least 40 gray levels darker, detail that reads at the play camera first, the base standing off the grass, and one shared bake within the size budgets. You can overrule this with your verdict.",
+  "next": "Tomorrow's pictures should show the shadow pass and the first of the other buildings, if they pass review.",
+  "askScore": false
+ },
+ {
+  "id": "R2",
+  "day": "2026-12-01",
+  "askedAt": "2026-12-01T16:06:00Z",
+  "component": "The clear heist screen (slimmer panels)",
+  "task": "3D1-SC1-screen",
+  "oneLine": "A layout change, not new art: the panels on the heist screen are slimmer, so more of the island shows. The models, ground and light are the same as before.",
+  "pairs": [
+   {
+    "label": "Heist, sneak moment (the game's real view)",
+    "before": "audit/screen/before_heist_sneak.jpg",
+    "after": "audit/screen/after_heist_sneak.jpg"
+   },
+   {
+    "label": "Heist, alarm moment",
+    "before": "audit/screen/before_heist_alarm.jpg",
+    "after": "audit/screen/after_heist_alarm.jpg"
+   },
+   {
+    "label": "Your realm at home",
+    "before": "audit/screen/before_realm_home.jpg",
+    "after": "audit/screen/round3_realm_home.jpg"
+   }
+  ],
+  "sheet": {
+   "cols": [
+    "Day 0, whole scene",
+    "Whole scene now, overseer",
+    "This task, verifier"
+   ],
+   "rows": [
+    [
+     "Outline",
+     1,
+     1,
+     null
+    ],
+    [
+     "Three tones",
+     0,
+     0,
+     null
+    ],
+    [
+     "Grounding",
+     0,
+     0,
+     null
+    ],
+    [
+     "Materials",
+     0,
+     0,
+     null
+    ],
+    [
+     "Three sizes of detail",
+     0,
+     0,
+     null
+    ],
+    [
+     "Accent",
+     1,
+     1,
+     null
+    ],
+    [
+     "Chunky, bevelled form",
+     1,
+     1,
+     null
+    ],
+    [
+     "Ground",
+     0,
+     0,
+     null
+    ],
+    [
+     "Density",
+     0,
+     1,
+     1
+    ],
+    [
+     "Life and effects",
+     0,
+     0,
+     null
+    ]
+   ],
+   "note": "This task is judged on line 9 only. The whole scene moved from 3 to 4: the screen's layout does not change the models, ground or light."
+  },
+  "facts": [
+   [
+    "Merged",
+    "3D1-SC1-screen (ecdaf351), 15:50Z"
+   ],
+   [
+    "Blind test",
+    "Verifier chose the after picture in 5 of 6 pairs; none worse"
+   ],
+   [
+    "Gain",
+    "Clear on the heist screen at sneak, vault and alarm; slight to clear at home"
+   ],
+   [
+    "Clear world on the heist screen",
+    "39% of the screen before, 56% after"
+   ],
+   [
+    "Panels' share of the screen",
+    "37% before, 26% after"
+   ],
+   [
+    "Draw calls (heist, sneak)",
+    "120, the same as before"
+   ],
+   [
+    "Verifier score",
+    "Line 9 (density): 1 of 2, below the bar"
+   ],
+   [
+    "Whole scene, overseer",
+    "4 of 20, far below (day 0: 3)"
+   ]
+  ],
+  "weak": [
+   "The home realm's island is now whole, but smaller than before, with empty sky below the waterfalls: its buildings read less well.",
+   "On the heist screen the left column and the crew's portraits still sit over the island's lower-left edge.",
+   "The island itself still has few made things, not grouped: that is the slice's buildings, props and ground, still to come."
+  ],
+  "notDone": [
+   "3D1-LL1-shadows: on its second resync (sent back at 12:35Z).",
+   "3D1-GR1-ground: its checks pass; it waits for shadows and light to merge first."
+  ],
+  "decision": "Kept: the heist screen is clearly clearer, and that is the screen you play on. The smaller home island is a step back, and it is fixed in phase 4 (realm screens), unless you say it should be fixed now.",
+  "next": "The next review should be the shadow pass, once it passes review, then the first of the sculpted buildings, with the vault at its new size.",
+  "bar": {
+   "max": 20,
+   "marks": [
+    {
+     "at": 3,
+     "kind": "scene",
+     "label": "Day 0, the whole heist scene"
+    },
+    {
+     "at": 4,
+     "kind": "scene",
+     "label": "The whole heist scene now, overseer: the vault and the clearer screen, nothing else yet"
+    },
+    {
+     "at": 16,
+     "kind": "target",
+     "label": "Where the slice must end: 16 of 20, no line at 0 (your verdict on this review, D21)"
+    }
+   ],
+   "note": "Scored on all ten lines of the sheet, at the play camera. From now on every review shows this number."
+  },
+  "askScore": false,
+  "sceneScore": 4
+ },
+ {
+  "id": "R3",
+  "day": "2026-12-02",
+  "askedAt": "2026-12-02T01:14:00Z",
+  "component": "Shadows: every building, prop, tree and figure grounded",
+  "task": "3D1-LL1-shadows",
+  "askScore": true,
+  "sceneScore": 6,
+  "pieceLabel": "The shadows alone",
+  "pieceScore": 10,
+  "oneLine": "Every building, tree, prop and figure now has a soft dark patch under it and throws a shadow, at every hour and in every realm. Things stand on the ground instead of floating on it. The models, the ground's paint and the colours are as before.",
+  "pairs": [
+   {
+    "label": "Heist, play camera (the game's real view)",
+    "before": "audit/shadows/verifier-248/heist_play_before.jpg",
+    "after": "audit/shadows/verifier-248/heist_play_after.jpg"
+   },
+   {
+    "label": "Heist, close zoom",
+    "before": "audit/shadows/verifier-248/heist_close_before.jpg",
+    "after": "audit/shadows/verifier-248/heist_close_after.jpg"
+   },
+   {
+    "label": "Heist at dusk",
+    "before": "audit/shadows/verifier-248/heist_dusk_before.jpg",
+    "after": "audit/shadows/verifier-248/heist_dusk_after.jpg"
+   },
+   {
+    "label": "Your realm at home",
+    "before": "audit/shadows/verifier-248/realm_home_before.jpg",
+    "after": "audit/shadows/verifier-248/realm_home_after.jpg"
+   }
+  ],
+  "bar": {
+   "max": 20,
+   "marks": [
+    {
+     "at": 3,
+     "kind": "scene",
+     "label": "Day 0, the whole heist scene"
+    },
+    {
+     "at": 4,
+     "kind": "scene",
+     "label": "After the vault and the clearer screen (R2), overseer"
+    },
+    {
+     "at": 6,
+     "kind": "scene",
+     "label": "Now, with the shadows, overseer"
+    },
+    {
+     "at": 9,
+     "kind": "scene",
+     "label": "Now, with the shadows, verifier (scored more generously)"
+    },
+    {
+     "at": 16,
+     "kind": "target",
+     "label": "Where the slice must end: 16 of 20, no line at 0 (D21)"
+    }
+   ],
+   "note": "The whole heist picture at the play camera, on all ten lines of the scoring sheet."
+  },
+  "sheet": {
+   "cols": [
+    "Day 0, whole scene",
+    "Whole scene now, overseer",
+    "Whole scene now, verifier"
+   ],
+   "rows": [
+    [
+     "Outline",
+     1,
+     1,
+     1
+    ],
+    [
+     "Three tones",
+     0,
+     1,
+     1
+    ],
+    [
+     "Grounding",
+     0,
+     1,
+     1
+    ],
+    [
+     "Materials",
+     0,
+     0,
+     1
+    ],
+    [
+     "Three sizes of detail",
+     0,
+     0,
+     1
+    ],
+    [
+     "Accent",
+     1,
+     1,
+     1
+    ],
+    [
+     "Chunky, bevelled form",
+     1,
+     1,
+     1
+    ],
+    [
+     "Ground",
+     0,
+     0,
+     1
+    ],
+    [
+     "Density",
+     0,
+     1,
+     0
+    ],
+    [
+     "Life and effects",
+     0,
+     0,
+     1
+    ]
+   ],
+   "note": "The overseer scores more strictly than the verifier on materials, detail, ground and life: outside the vault, the models are still plain and the ground is still flat paint."
+  },
+  "facts": [
+   [
+    "Merged",
+    "3D1-LL1-shadows (b4cdf494), 2 December 01:00Z, after four send-backs"
+   ],
+   [
+    "Blind test",
+    "Verifier chose the after picture in 5 of 5 slice pairs; none worse"
+   ],
+   [
+    "Gain",
+    "Clear at the play camera, the world view, dusk and home; large at the close zoom"
+   ],
+   [
+    "Verifier score, shadows' own line (grounding)",
+    "1 of 2"
+   ],
+   [
+    "Verifier score, whole picture",
+    "9 of 20"
+   ],
+   [
+    "Overseer score, whole picture",
+    "6 of 20, far below the bar"
+   ],
+   [
+    "Draw calls (heist)",
+    "120 before, 139 after; the budget is 150"
+   ]
+  ],
+  "weak": [
+   "The house's shade side is a heavy, saturated indigo, and faces turned away from the sun can go nearly black: there is no bounced, warm light in the shade yet.",
+   "Dark, muddy patches sit under the grass clumps.",
+   "The crew's own shadows hide under their selection rings, and small props and lamps have little darkening where they touch the ground.",
+   "At night and dusk in two other realms the shadows are still too dark and hard; the light task must fix that before it merges (D24).",
+   "Your home realm's screen now costs 164 draw calls, over the phone budget of 150."
+  ],
+  "notDone": [
+   "3D1-LL1-light (the light task) started: it owns bounced light, the hour's tint and the night shadows.",
+   "3D1-WM1-buildings started at 00:23Z (the vault bigger and at 20 of 20); 3D1-KT1-props started (D25)."
+  ],
+  "decision": "Kept: the scene clearly stands on the ground now. The weak points above all belong to the light task, which started at once on the same seat and cannot merge until the night and dusk shadows are fixed.",
+  "next": "The light task (shade faces with bounced warmth, each hour looking different, lit windows), then the first sculpted buildings with the bigger vault."
+ },
+ {
+  "id": "R4",
+  "day": "2026-12-02",
+  "askedAt": "2026-12-02T04:20:00Z",
+  "component": "Stealth marks: what each guard sees",
+  "task": "3D3-SM1-stealth",
+  "askScore": true,
+  "sceneScore": 6,
+  "pieceLabel": "The stealth marks alone",
+  "pieceScore": 9,
+  "oneLine": "The chosen guard now shows three zones on the ground (near, mid, far) told apart by tone, each guard carries one meter and one state icon, and hiding places are marked inside the zones. The pictures were taken before the shadows merged, so the scene behind the marks is as it was.",
+  "pairs": [
+   {
+    "label": "Heist, close zoom",
+    "before": "audit/3D3-SM1-stealth/before_heist_close.jpg",
+    "after": "audit/3D3-SM1-stealth/after_heist_close.jpg"
+   },
+   {
+    "label": "Heist, play camera (the game's real view)",
+    "before": "audit/3D3-SM1-stealth/before_heist_play.jpg",
+    "after": "audit/3D3-SM1-stealth/after_heist_play.jpg"
+   },
+   {
+    "label": "Hiding places inside a zone (close)",
+    "before": "audit/3D3-SM1-stealth/zones_flat.jpg",
+    "after": "audit/3D3-SM1-stealth/zones_hide_bit4_close.jpg"
+   }
+  ],
+  "bar": {
+   "max": 20,
+   "marks": [
+    {
+     "at": 5,
+     "kind": "scene",
+     "label": "Your score of the whole screen at R3"
+    },
+    {
+     "at": 6,
+     "kind": "scene",
+     "label": "The whole screen now, overseer (the marks do not change the models, ground or light)"
+    },
+    {
+     "at": 16,
+     "kind": "target",
+     "label": "Where the slice must end: 16 of 20 (D21)"
+    }
+   ],
+   "note": "The whole heist picture at the play camera, on all ten lines."
+  },
+  "facts": [
+   [
+    "Merged",
+    "3D3-SM1-stealth (9cbd538a), 2 December 02:26Z, phase 3"
+   ],
+   [
+    "Blind test",
+    "Clear at the close zoom, borderline clear at the play camera; none worse"
+   ],
+   [
+    "Verifier score, density (line 9)",
+    "1 of 2"
+   ],
+   [
+    "Verifier score, whole picture",
+    "6 of 20 (calibrated on your 5)"
+   ],
+   [
+    "Overseer score, the marks alone",
+    "9 of 20: they read, but the zones look like square debug tiles"
+   ],
+   [
+    "Clear world on screen",
+    "55.6%, unchanged"
+   ]
+  ],
+  "weak": [
+   "The zones are hard-edged square tiles with red outlines: they read as a debug overlay, not as marks painted on the ground.",
+   "The pale-green hide ring looks like the 'heard' ripples at close zoom.",
+   "The open and closed eye icons are the hardest pair to tell apart in gray at play size.",
+   "At the play camera the marks are small; most of the gain shows close up."
+  ],
+  "notDone": [
+   "3D3-SM1-orders (order previews) starts now and also brings these zones to a finished look (D27).",
+   "3D1-AC1-actors (the characters) starts now beside the light, buildings and props tasks (D27)."
+  ],
+  "decision": "Kept: the guards' sight now reads on the ground. The order-preview task, which starts now, must give every ground mark, these zones included, soft edges that follow the ground, and fix the ring and icon confusions.",
+  "next": "The light task's review, then the first sculpted buildings with the bigger vault; the order previews after that."
+ }
+]
