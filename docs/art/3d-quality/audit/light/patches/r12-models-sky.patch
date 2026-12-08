@@ -1,0 +1,121 @@
+diff --git a/client/tests/look_light_cards_tests.gd b/client/tests/look_light_cards_tests.gd
+index 2e3b0ee94..b10846544 100644
+--- a/client/tests/look_light_cards_tests.gd
++++ b/client/tests/look_light_cards_tests.gd
+@@ -41,6 +41,7 @@ func run(view: WorldView) -> void:
+ 	_models_eased(view)
+ 	_models_eased_at_build(view)
+ 	_batch_eased(view)
++	_models_sky(view)
+ 	_marks_eased(view)
+ 	_sky_up(view)
+ 	_second_isle(view)
+@@ -474,6 +475,41 @@ func _batch_eased(view: WorldView) -> void:
+ 			+ "world and at each hour (3D1-WM1-buildings, M118)", wrong.is_empty(), "%s" % [wrong.slice(0, 4)])
+ 
+ 
++## The sculpted models take the models' share of the lifted sky as the
++## figures take theirs: through their AO, on a model marked as standing in the
++## lifted world (look_lifted). Their tints carried only the sun's share, and the
++## renderer's ambient reached them at the whole lift, so the Heart's rocks
++## stayed a touch pale (LL1-R12). Marked as the hour eases the world, and as
++## a batch joins it after that pass.
++func _models_sky(view: WorldView) -> void:
++	var code_ok := []
++	for shader: Shader in [WORLD_MODEL, WORLD_MODEL_BATCH]:
++		code_ok.append(shader.code.contains("AO = model_sky_gain();"))
++	view.set_sky_hour(view.hour)
++	var unmarked := []
++	var seen := 0
++	for n: Node in view.world.find_children("*", "GeometryInstance3D", true, false):
++		var m := (n as GeometryInstance3D).material_override as ShaderMaterial
++		if not WorldLook._is_model(m):
++			continue
++		seen += 1
++		var v: Variant = (n as GeometryInstance3D).get_instance_shader_parameter("look_lifted")
++		if v == null or float(v) != 1.0:
++			unmarked.append(n.name)
++	var batch := MeshInstance3D.new()
++	var mat := ShaderMaterial.new()
++	mat.shader = WORLD_MODEL_BATCH
++	batch.material_override = mat
++	view.world.add_child(batch)
++	var late: Variant = batch.get_instance_shader_parameter("look_lifted")
++	view.world.remove_child(batch)
++	batch.free()
++	check.call("the sculpted models take the models' share of the lifted sky through their AO, "
++			+ "marked as the hour eases the world and as a batch joins it (LL1-R12)",
++		code_ok == [true, true] and seen >= 4 and unmarked.is_empty() and late != null and float(late) == 1.0,
++		"code %s, seen %d, unmarked %s, late %s" % [code_ok, seen, unmarked.slice(0, 4), late])
++
++
+ ## The see-through marks on the ground (the realm view's zones, rings,
+ ## sight, a figure's shadow blob) take the ground's share of the lift, as the
+ ## meadow under them does: left at the whole lift, the Heart's vault zone and
+diff --git a/client/world/world_look.gd b/client/world/world_look.gd
+index b04e56d33..5b6f8ecd8 100644
+--- a/client/world/world_look.gd
++++ b/client/world/world_look.gd
+@@ -417,8 +417,10 @@ func ease_ground(root: Node) -> void:
+ 			# The sculpted models light their paint by the sun through their
+ 			# tints, with no share of their own: left at the whole lift, the
+ 			# Heart's canopies blew to white and its rocks and bushes glowed
+-			# pale beside main's (M118). Their tints carry the ease.
++			# pale beside main's (M118). Their tints carry the ease; the sky's
++			# share goes through their AO (LL1-R12).
+ 			ease_model(sm, model_g)
++			(n as GeometryInstance3D).set_instance_shader_parameter("look_lifted", 1.0)
+ 
+ 
+ ## A shader's own colour for a uniform (its default, as written in the file),
+@@ -538,6 +540,7 @@ func _ease_added_model(node: Node) -> void:
+ 		up = up.get_parent()
+ 	if up == _world:
+ 		ease_model(sm, pow(lift_at(hour, realm), -MODEL_EASE))
++		(node as GeometryInstance3D).set_instance_shader_parameter("look_lifted", 1.0)
+ 
+ 
+ ## Hands back the declared fill when this look's world leaves, unless another
+diff --git a/client/world/world_model.gdshader b/client/world/world_model.gdshader
+index dc62aac42..4cc34a32c 100644
+--- a/client/world/world_model.gdshader
++++ b/client/world/world_model.gdshader
+@@ -52,4 +52,5 @@ void fragment() {
+ 	trim_amount = m.b;
+ 	trim_albedo = c;
+ 	EMISSION = c * m.a * glow * (1.0 + 1.6 * night);
++	AO = model_sky_gain();
+ }
+diff --git a/client/world/world_model.gdshaderinc b/client/world/world_model.gdshaderinc
+index 0c7af0abf..d773b2256 100644
+--- a/client/world/world_model.gdshaderinc
++++ b/client/world/world_model.gdshaderinc
+@@ -25,6 +25,18 @@ uniform float sky_rim : hint_range(0.0, 2.0) = 1.6;
+ // The sky's fill on an upward face, linear and times its energy (WorldLook
+ // hands it out with the realm and the hour).
+ global uniform vec3 look_fill;
++// The models' share of the lifted sky, as the figures take theirs
++// (creature_look.gdshaderinc, WorldLook.FIGURE_EASE; MODEL_EASE is the same
++// share): their tints carry the sun's share, but the renderer's ambient
++// reached them at the whole lift, so the Heart's rocks stayed a touch pale
++// (LL1-R12). Taken back through AO, on a model WorldLook marks as standing in
++// its lifted world (look_lifted); 1 elsewhere.
++global uniform float look_figure_sky_gain;
++instance uniform float look_lifted = 0.0;
++
++float model_sky_gain() {
++	return mix(1.0, look_figure_sky_gain, look_lifted);
++}
+ 
+ // The gold trim's glint (task 5, the vault's sheet line 4: gold that reads
+ // as metal). The trim channel of the mask carries it from the fragment to
+diff --git a/client/world/world_model_batch.gdshader b/client/world/world_model_batch.gdshader
+index 3459be62b..11c423f2c 100644
+--- a/client/world/world_model_batch.gdshader
++++ b/client/world/world_model_batch.gdshader
+@@ -45,4 +45,5 @@ void fragment() {
+ 	trim_amount = m.b;
+ 	trim_albedo = c;
+ 	EMISSION = c * m.a * glow * (1.0 + 1.6 * night);
++	AO = model_sky_gain();
+ }

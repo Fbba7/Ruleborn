@@ -16,7 +16,7 @@
   2. Re-render the pictures and re-run the blind pick.
   3. Run the full checks.
   4. Hand off.
-- Blocked by: 3D1-WM1-buildings, which must merge before the review. LL1-R9 (`client/project.godot` as an exception) must be granted at the merge. LL1-R12 asks for two lines in WM1's `world_model.gdshader`; it does not block.
+- Blocked by: 3D1-WM1-buildings, which must merge before the review. LL1-R9 (`client/project.godot` as an exception) must be granted at the merge. LL1-R12 asks for two lines in WM1's `world_model.gdshader`; it does not block. LL1-R13: R12's patch is ready but left out (default: leave it out).
 - Owner decision needed: none.
 
 | Deliverable | Weight (h) | Status | Evidence |
@@ -52,6 +52,9 @@ Not yet handed off: the review waits until 3D1-WM1-buildings merges, and then I 
 - **Not like M107's attempt:** M107 had tried a tint ease on these models and removed it ("little effect"). At that time main had no sculpted props: only the vault drew with this shader.
 - **Test:** `_models_eased` failed before the fix (the tints were unset on the props and the vault) and passes after, at 12, 19 and 12.
 - **What is left:** the renderer's ambient still reaches these models at the whole lift, so the rocks stay a touch pale. The exact fix is two lines in `world_model.gdshader` (`AO` from `look_figure_sky_gain`, as the figures do). That file is WM1's, so **LL1-R12** asks for it. Its default: the shader is left alone this round.
+- **After WM1 merges** (both built and tested on a trial merge with `claude/3d-world-models`; `docs/art/3d-quality/audit/light/patches/README.md`):
+  - `wm1-followup.patch` is **part of the candidate**. WM1 moved the models' tints into `world_model.gdshaderinc` and added `world_model_batch.gdshader`, so my ease read white and missed the batch: 5 checks failed on the trial merge without it, 63 ok with it, and the colour test passes.
+  - `r12-models-sky.patch` (LL1-R12's sky share, through the models' `AO`) is **left out** (**LL1-R13**): test first it works, but it is look tuning and darkens WM1's houses 4 to 12% beside main, which D38 forbids. Default: leave it out.
 - **Second blind pick, against main** (a fresh shuffle):
 
   | Shot | Before the model fix | After it |

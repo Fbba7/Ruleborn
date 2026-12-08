@@ -1,0 +1,141 @@
+From 6de0cd5422389dc3df7f58b214ba077308608acc Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 8 Dec 2026 18:50:13 +0000
+Subject: [PATCH] scratch: wm1 follow-up
+
+---
+ client/tests/look_light_cards_tests.gd | 49 ++++++++++++++++++++++----
+ client/world/world_look.gd             | 28 +++++++++++++--
+ 2 files changed, 68 insertions(+), 9 deletions(-)
+
+diff --git a/client/tests/look_light_cards_tests.gd b/client/tests/look_light_cards_tests.gd
+index 4da5bdf80..2e3b0ee94 100644
+--- a/client/tests/look_light_cards_tests.gd
++++ b/client/tests/look_light_cards_tests.gd
+@@ -9,6 +9,7 @@ const KIT_TOON: Shader = preload("res://world/kit_toon.gdshader")
+ const KIT_GROUND: Shader = preload("res://world/kit_ground.gdshader")
+ const LOOK_GROUND: Shader = preload("res://world/look_ground.gdshader")
+ const WORLD_MODEL: Shader = preload("res://world/world_model.gdshader")
++const WORLD_MODEL_BATCH: Shader = preload("res://world/world_model_batch.gdshader")
+ ## world_model.gdshader's sun tints as written in the file, so the ease is
+ ## measured against fixed colours, not read back through the code it tests.
+ const MODEL_TINTS := {
+@@ -39,6 +40,7 @@ func run(view: WorldView) -> void:
+ 	_water_eased(view)
+ 	_models_eased(view)
+ 	_models_eased_at_build(view)
++	_batch_eased(view)
+ 	_marks_eased(view)
+ 	_sky_up(view)
+ 	_second_isle(view)
+@@ -370,12 +372,16 @@ func _water_eased(view: WorldView) -> void:
+ ## main's (the M118 blind pick of heist_play). Each takes the models' share
+ ## of the lift through its sun tints, at each hour, from its own colours.
+ func _models_eased(view: WorldView) -> void:
+-	var own := []
+-	for tint: String in MODEL_TINTS:
+-		own.append(WorldLook.shader_colour(WORLD_MODEL, tint))
+-	check.call("WorldLook reads world_model.gdshader's own sun tints, the colours it eases from",
+-		own[0].is_equal_approx(MODEL_TINTS["shadow_tint"]) and own[1].is_equal_approx(MODEL_TINTS["lit_tint"])
+-				and own[2].is_equal_approx(MODEL_TINTS["rim_colour"]), str(own))
++	# The tints sit in world_model.gdshaderinc, which the single and the
++	# batched models both include (3D1-WM1-buildings).
++	for shader: Shader in [WORLD_MODEL, WORLD_MODEL_BATCH]:
++		var own := []
++		for tint: String in MODEL_TINTS:
++			own.append(WorldLook.shader_colour(shader, tint))
++		check.call("WorldLook reads %s's own sun tints, the colours it eases from"
++				% shader.resource_path.get_file(),
++			own[0].is_equal_approx(MODEL_TINTS["shadow_tint"]) and own[1].is_equal_approx(MODEL_TINTS["lit_tint"])
++					and own[2].is_equal_approx(MODEL_TINTS["rim_colour"]), str(own))
+ 	var wrong := []
+ 	var seen := 0
+ 	var was := view.hour
+@@ -437,6 +443,37 @@ func _models_eased_at_build(view: WorldView) -> void:
+ 		seen >= 1 and wrong.is_empty(), "seen %d, %s" % [seen, wrong.slice(0, 4)])
+ 
+ 
++## A place's batch of sculpted models (WorldModel.batch, joined once the
++## frame is over) takes the models' share of the lift as it joins the world
++## and at each change of hour, as the single models do: left out, a town's
++## batched buildings kept the whole lift (3D1-WM1-buildings, M118).
++func _batch_eased(view: WorldView) -> void:
++	var batch := MeshInstance3D.new()
++	batch.name = "TestModelBatch"
++	var mat := ShaderMaterial.new()
++	mat.shader = WORLD_MODEL_BATCH
++	batch.material_override = mat
++	var was := view.hour
++	var wrong := []
++	view.world.add_child(batch)
++	for at: int in [-1, 19, 12]:
++		if at >= 0:
++			view.set_sky_hour(at)
++		var want := pow(WorldLook.lift_at(view.look.hour, view.look.realm), -WorldLook.MODEL_EASE)
++		for tint: String in MODEL_TINTS:
++			var base := (MODEL_TINTS[tint] as Color).srgb_to_linear()
++			var got: Variant = mat.get_shader_parameter(tint)
++			var lin := (got as Color).srgb_to_linear() if got is Color else Color(-1, -1, -1)
++			if absf(lin.r - base.r * want) > 0.004 or absf(lin.g - base.g * want) > 0.004 \
++					or absf(lin.b - base.b * want) > 0.004:
++				wrong.append([at, tint, got, want])
++	view.set_sky_hour(was)
++	view.world.remove_child(batch)
++	batch.free()
++	check.call("a batch of sculpted models takes the models' share of the lift as it joins the "
++			+ "world and at each hour (3D1-WM1-buildings, M118)", wrong.is_empty(), "%s" % [wrong.slice(0, 4)])
++
++
+ ## The see-through marks on the ground (the realm view's zones, rings,
+ ## sight, a figure's shadow blob) take the ground's share of the lift, as the
+ ## meadow under them does: left at the whole lift, the Heart's vault zone and
+diff --git a/client/world/world_look.gd b/client/world/world_look.gd
+index b8234be01..b04e56d33 100644
+--- a/client/world/world_look.gd
++++ b/client/world/world_look.gd
+@@ -429,8 +429,7 @@ static func shader_colour(shader: Shader, uniform: String) -> Color:
+ 	var key := "%d|%s" % [shader.get_instance_id(), uniform]
+ 	if _shader_colours.has(key):
+ 		return _shader_colours[key]
+-	var found := RegEx.create_from_string(
+-			"uniform\\s+vec[34]\\s+" + uniform + "\\b[^=;]*=\\s*vec[34]\\(([^)]*)\\)").search(shader.code)
++	var found := _colour_in(shader.code, uniform, 0)
+ 	var c := Color.WHITE
+ 	if found == null:
+ 		push_warning("WorldLook: no colour for %s in %s" % [uniform, shader.resource_path])
+@@ -456,8 +455,31 @@ static func ease_model(sm: ShaderMaterial, gain: float) -> void:
+ 		sm.set_shader_parameter(tint, c.linear_to_srgb())
+ 
+ 
++## Where `code`, or a file it includes, gives `uniform` its colour: the
++## sculpted models' tints sit in world_model.gdshaderinc, shared by the
++## single and the batched models (3D1-WM1-buildings).
++static func _colour_in(code: String, uniform: String, depth: int) -> RegExMatch:
++	var found := RegEx.create_from_string(
++			"uniform\\s+vec[34]\\s+" + uniform + "\\b[^=;]*=\\s*vec[34]\\(([^)]*)\\)").search(code)
++	if found != null or depth > 3:
++		return found
++	for inc: RegExMatch in RegEx.create_from_string("#include\\s+\"([^\"]+)\"").search_all(code):
++		var part := load(inc.get_string(1)) as ShaderInclude
++		if part != null:
++			found = _colour_in(part.code, uniform, depth + 1)
++			if found != null:
++				return found
++	return null
++
++
++## A sculpted world model's material: one model's, or a place's batch of
++## them (world_model_batch.gdshader, WorldModel.batch), which takes the same
++## tints from the same shared code.
+ static func _is_model(sm: ShaderMaterial) -> bool:
+-	return sm != null and sm.shader != null and sm.shader.resource_path.ends_with("world_model.gdshader")
++	if sm == null or sm.shader == null:
++		return false
++	var path := sm.shader.resource_path
++	return path.ends_with("world_model.gdshader") or path.ends_with("world_model_batch.gdshader")
+ 
+ 
+ ## Hands the toon light this look's sky fill while its world is drawn.
+-- 
+2.43.0
+
