@@ -8,13 +8,13 @@
   "task_id": "3D1-AC1-actors",
   "task_state": "working",
   "claimed_at": "2026-12-08T10:21:54Z",
-  "lease_until": "2026-12-08T13:21:54Z",
-  "updated_at": "2026-12-08T11:35:29Z",
-  "expected_next_update_by": "2026-12-08T12:20:29Z",
+  "lease_until": "2026-12-08T14:54:46Z",
+  "updated_at": "2026-12-08T11:54:46Z",
+  "expected_next_update_by": "2026-12-08T12:39:46Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "579a6e1f52000d87ac0dd5d70c845efe2c04dafb",
-    "next_step": "Round 15 at 3a2d006 (reverts f07ff29: the halo rename cut the guards' Q2 height to 34.4, past 38 within 8%; heights now match main). Budget below main: play 89, world 88, close 81, dusk 88 draw calls (main 91, 90, 82, 90). Q3 (main 30a56ff in brackets) play c0 .063 (.138) c1 .080 (.153) c2 .030 (.148) g0 .098 (.245) g1 .077 (.190); world c0 .046 (.124) c1 .144 (.177) c2 .070 (.140) g0 .096 (.243) g1 .114 (.137); close c0 .033 (.141) c1 .111 (.179) c2 .079 (.128) g1 .119 (.155); dusk c0 .041 (.050) c1 .115 (.141) c2 .068 (.183) g0 .135 (.290) g1 .125 (.142). Tuning stopped (AC1-R-q3). Next: round15 pictures and README committed, full checks, owners diff, review, handoff, ready."
+    "next_step": "Full checks on 0b8c193 failed on lint (creature_model.gd had 24 public methods, cap 20); fixed at 54d2f07 (gdlint clean). Own verifier (receiving-code-review) sent round 15 back; working through it: scope the rim tint and the guard look to scene figures, fix _scene_glass's order and the reset on leaving the rig, restore the sneak clip after its test, fix the guard-lift test, add tests, and answer the budget (shadow +216 and outline +108 from M113's welded scarves). Then round 16 pictures and full checks."
   },
   "precheck": null,
   "gate_request": null,
@@ -238,5 +238,5 @@
       "answer": "granted (cycle 259, M98). Applied: heist_fx_tests.gd's crouch case expects \"sneak\" (line 290) and \"sneak\" joins the clips a figure may be played (line 294, the same check's condition, one line past 286-293 as the file stands); the check stays exact. A model without a sneak walks (CreatureModel.play), tested in actor_tests.gd"
     }
   ],
-  "next_step": "Round 15 at 3a2d006 (reverts f07ff29: the halo rename cut the guards' Q2 height to 34.4, past 38 within 8%; heights now match main). Budget below main: play 89, world 88, close 81, dusk 88 draw calls (main 91, 90, 82, 90). Q3 (main 30a56ff in brackets) play c0 .063 (.138) c1 .080 (.153) c2 .030 (.148) g0 .098 (.245) g1 .077 (.190); world c0 .046 (.124) c1 .144 (.177) c2 .070 (.140) g0 .096 (.243) g1 .114 (.137); close c0 .033 (.141) c1 .111 (.179) c2 .079 (.128) g1 .119 (.155); dusk c0 .041 (.050) c1 .115 (.141) c2 .068 (.183) g0 .135 (.290) g1 .125 (.142). Tuning stopped (AC1-R-q3). Next: round15 pictures and README committed, full checks, owners diff, review, handoff, ready."
+  "next_step": "Full checks on 0b8c193 failed on lint (creature_model.gd had 24 public methods, cap 20); fixed at 54d2f07 (gdlint clean). Own verifier (receiving-code-review) sent round 15 back; working through it: scope the rim tint and the guard look to scene figures, fix _scene_glass's order and the reset on leaving the rig, restore the sneak clip after its test, fix the guard-lift test, add tests, and answer the budget (shadow +216 and outline +108 from M113's welded scarves). Then round 16 pictures and full checks."
 }
