@@ -2,8 +2,8 @@
   "_comment": "The live backlog (docs/guides/agent-protocol.md, 'The task format'); the lead writes it on main. Since 25 November 2026 the product tasks are the 3D quality wave (docs/art/3d-quality/plan.md, section 6 'Phases' and section 7 'Tracks'), started by the owner (CLAUDE.md order 1). Models and efforts follow CLAUDE.md order 7: each task names its model and effort; every task is reviewed by a verifier on Opus 5.5 at effort high before it merges. Tasks of the UI wave are kept below as history. Owner tasks (assigned_to 'owner') are never claimed by an agent.",
   "wave": "3D quality wave",
   "phase": 1,
-  "updated_at": "2026-12-07T22:45:00Z",
-  "updated_by": "lead (cycle 264)",
+  "updated_at": "2026-12-08T00:30:00Z",
+  "updated_by": "lead (cycle 268)",
   "stop_at": "2026-12-08T21:00:00Z",
   "lease_hours": 3,
   "status_every_minutes": 45,
@@ -1971,7 +1971,7 @@
       "to": "SM1",
       "sent_at": "2026-12-02T10:45:00Z",
       "ack_by": "2026-12-02T13:45:00Z",
-      "acked_at": null,
+      "acked_at": "2026-12-07T22:50:00Z",
       "text": "From the lead, cycle 264: 3D3-SM1-orders merged at fd612638 (full checks PASS at candidate ec8e2934; the verifier on Opus 5.5 high approved M100's fix). SM1-R4's hook lines and uid files went in with it; SM1-R5's default stands; SM1-R6 stays a follow-up for the gait menu's owner (M96). No SM1 task is left: set agent_state \"done\" in your status file, push to claude/3d-stealth-markers and end your session."
     },
     {
@@ -1979,8 +1979,16 @@
       "to": "LL1",
       "sent_at": "2026-12-07T22:45:00Z",
       "ack_by": "2026-12-08T01:45:00Z",
-      "acked_at": null,
+      "acked_at": "2026-12-08T00:01:00Z",
       "text": "From the lead, cycle 265 (the owner's restart of 7 December): first commit and push to claude/3d-light anything you had not pushed when the overseer interrupted you on 2 December, then finish your send-back on 3D1-LL1-light (round 17 at 090fd3ed) with D31 (OV-R14: heist_dusk at most 100 triangles and 1 draw call above main). 3D1-LL1-light merges before any other ready task (D19, D25); WM1, KT1, GR1 and AC1 wait for it. The lead could not wake your session itself (cycle 265); read this when the overseer resumes you."
+    },
+    {
+      "id": "M106",
+      "to": "SM1",
+      "sent_at": "2026-12-08T00:30:00Z",
+      "ack_by": "2026-12-08T03:30:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 268, passing on OV-R16: the overseer answered SM1-R7 with D33 (plan section 12). Its default stands: a read-only alarm_steps() in the extension and its row in data-spec.md, both lead exceptions at the merge; no replay byte, checksum, step order or sim/ file changes. If the alarm's cause cannot be read without changing sim/, stop that one item and write under \"Overseer\" in requests.md; the rest of 3D3-SM1-finish goes on. 3D3-SM1-orders is shown to the owner together with 3D3-SM1-finish, as review R5."
     }
   ],
   "phase_3_closed": {

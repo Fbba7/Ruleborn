@@ -1,8 +1,8 @@
 {
   "agent": "lead",
-  "updated_at": "2026-12-07T22:55:00Z",
-  "expected_next_update_by": "2026-12-08T01:55:00Z",
-  "cycle": 265,
+  "updated_at": "2026-12-08T00:50:00Z",
+  "expected_next_update_by": "2026-12-08T03:50:00Z",
+  "cycle": 269,
   "last_merged": "3D3-SM1-orders at fd612638 (cycle 264)",
   "acks": [
     "M15",
@@ -67,10 +67,12 @@
     "OV-R13",
     "OV-R14",
     "OV-R15",
-    "M104"
+    "M104",
+    "M105",
+    "OV-R16"
   ],
   "alerts": [
-    "Cycle 265 (7 Dec, first after the owner's restart): LL1's session could not be resumed by the lead (message refused by its credential, one-shot wake refused by the permission check); LEAD-OV14 asks the overseer to resume it; default a fresh LL1 at effort high from claude/3d-light if the branch has not moved by 2026-12-08 12:00Z.",
+    "Cycle 269 (8 December): nothing merged or started. LL1's resumed session pushed round 20 (2d8edb08) on the M101 send-back, not ready yet; SM1 building 3D3-SM1-finish (alarm_steps() by D33 in), SM1-R8 hook lines to apply at the merge.",
     "Phase 1 of the 3D quality plan runs (order 9; plan fourth adjustment; D19; D24 to D29). Cycle 263: nothing merged or started; LL1 on the M101 send-back at effort high, SM1's full checks running on 5ab900d2 (M100), WM1 working, AC1 idle-blocked until 3D1-LL1-light merges; KT1 and GR1 idle (D25). Cycle 262 sent 3D1-LL1-light back (verdicts.md).",
     "Restarted by the owner on 30 November 2026 (\"You can continue\"; CLAUDE.md order 1): phase 0 of the 3D quality plan, models by order 7, Superpowers skills by order 8, cap four (three while the seven-day bar reads allowed_warning). The launcher (trig_01NksvDVV7iRJi4zrU7Uf7Te, trig_0155PATecuM4Cm5NGsEsbkX1) and watchdog (trig_01RTRucUN1KoyRtkdMc3BAfH) start the cycles.",
     "Restarted by the owner on 25 November 2026 on the 3D quality plan (CLAUDE.md orders 1 and 7): phase 0 runs. Models by order 7 (Sonnet 5.5 medium for simple tasks, Opus 5.5 medium for complex, Opus 5.5 high for the hardest and for every verifier). Cap three while the seven-day bar reads allowed_warning (order 3). The launcher (trig_01NksvDVV7iRJi4zrU7Uf7Te, trig_0155PATecuM4Cm5NGsEsbkX1) and watchdog (trig_01RTRucUN1KoyRtkdMc3BAfH) are enabled.",
@@ -82,9 +84,9 @@
     "Owner's order of 10 November 2026, 08:28Z: \"Deploy and then stop cleanly\" (CLAUDE.md order 1). The launcher trig_01ChLd51gPMwzsKrXifYfkYj (08:30Z) and the watchdog trig_016aHfeAQkYXB6Z5X361irkE are disabled by the overseer and stay disabled; never re-enable them. One final lead cycle (cycle 50), started by the overseer by hand, merges what is ready; after it the program is stopped.",
     "Restarted by the owner on 9 November 2026, on Fable 5.2 only (CLAUDE.md orders 1 and 4). Launcher trig_01ChLd51gPMwzsKrXifYfkYj and watchdog trig_016aHfeAQkYXB6Z5X361irkE, created at 21:32Z after the restart was on main. The pair created at 20:55Z (trig_015MfKt65r6dHc7ozcWK9gRj, trig_01TrtGdoG6u7tDQe4Yn6BLpF) started no cycle and is disabled, like the older ones; never re-enable any of them (lead.md)."
   ],
-  "next_step": "Next cycle: review and merge 3D1-LL1-light first when LL1 re-marks it ready (M101's five must-fixes, D31's heist_dusk allowance). LL1's resume is pending (LEAD-OV14): if claude/3d-light has not moved past 090fd3ed by 2026-12-08 12:00Z, start a fresh LL1 on Opus 5.5 at effort high from that branch. Review 3D3-SM1-finish when SM1 marks it ready (verifier on Opus 5.5 high, verdicts.md entry, the lead's hook exceptions). When LL1-light merges: grant AC1 creature_outline.gdshader, release WM1, and start KT1 and GR1 within the cap of four. Read the plan's fifth adjustment before seeding any phase 4, 5 or 6 card. Pending acks: M86, M91, M99, M101, M103, M105.",
+  "next_step": "Next cycle: review and merge 3D1-LL1-light first when LL1 re-marks it ready (M101's five must-fixes, D31's heist_dusk allowance; verifier on Opus 5.5 high, verdicts.md entry). LL1's session session_01SNkKxrAWib4RWp1BpxhTPJ is working (resumed by the overseer); start no fresh LL1 while it works. SM1 is building 3D3-SM1-finish; M106 passes on OV-R16 (D33: read-only alarm_steps() in the extension and its data-spec.md row, lead exceptions at the merge). Review 3D3-SM1-finish when SM1 marks it ready (verifier on Opus 5.5 high, verdicts.md entry, the lead's hook exceptions: SM1-R4's and SM1-R8's lines, D33's alarm_steps() and its data-spec.md row). When LL1-light merges: grant AC1 creature_outline.gdshader, release WM1, and start KT1 and GR1 within the cap of four. Read the plan's fifth adjustment before seeding any phase 4, 5 or 6 card. Pending acks: M86, M91, M99, M101, M103, M106.",
   "seen": {
-    "at": "2026-12-07T22:46:28Z",
+    "at": "2026-12-08T00:41:08Z",
     "heads": {
       "claude/3d-actors": "45c729256bc8ce32771c2aba9fd3fdb87eb62c50",
       "claude/3d-camera": "18ae7ba4d527593a82b80c10b3c82e0f0d7e1610",
@@ -95,7 +97,7 @@
       "claude/3d-ground": "4419c73eaff562242b6d1e3c71906b44da4cb0bd",
       "claude/3d-kit": "ddcdc95c941134a9491df9718ea7d19ff6fb98de",
       "claude/3d-law-fx": "358a1f08179d315ec69ff5dcb037e34e89ee7a2b",
-      "claude/3d-light": "090fd3ed070bc3b11b8338af3a7fa9434948f31e",
+      "claude/3d-light": "2d8edb0898c216060736a0ce462b73c814ed5efe",
       "claude/3d-look": "815e381279f5fdb9952b28866ed6dc4121f2b1d5",
       "claude/3d-mask": "d650805b76436d9a529dcdd68da2b1f8728042ce",
       "claude/3d-measure": "d7780abf4370be989ff2a3169b1b42cc8d886062",
@@ -103,7 +105,7 @@
       "claude/3d-screens": "11679b2bf4d2670e7067791d3bbf32cfd64edc2d",
       "claude/3d-screens-world": "ea319807b0a7c177e1b1413c76ae945d63f3f399",
       "claude/3d-sight": "9267f010c93ea77a919daea106d97ff69db9e1d4",
-      "claude/3d-stealth-markers": "0ce193675b6e40e2ab3213811847195db3f5edf5",
+      "claude/3d-stealth-markers": "fab1467b76f0f8b1a804b63367d73cff73eadbf8",
       "claude/3d-universe": "8d38c65e16196661441a4471fc406d82ce181edc",
       "claude/3d-world-models": "95faf879dc5616e486dd2b37229ff19589b21611",
       "claude/auth": "162e29d2b42a74df530e73e5a4db4b5410897275",
@@ -230,8 +232,6 @@
       "GR1@2026-12-01T14:53:54Z+late",
       "KT1@2026-12-02T02:56:16Z",
       "KT1@2026-12-02T02:56:16Z+late",
-      "LL1@2026-12-02T09:13:29Z",
-      "LL1@2026-12-02T09:13:29Z+late",
       "M1@2026-12-01T10:25:00Z",
       "M1@2026-12-01T10:25:00Z+late",
       "SP-bt-06@2026-11-25T00:10:00Z",

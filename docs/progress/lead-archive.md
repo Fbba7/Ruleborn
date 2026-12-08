@@ -5,6 +5,61 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 266**, 7 December 2026, from about 23:14Z (session
+  `session_01SNkKxo7SaueEmmejEUqTG9`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged, nothing started.** The
+  only change since cycle 265: SM1 claimed 3D3-SM1-finish (6e713c45),
+  acked M104, and sent SM1-R7 to the overseer (the alarm's cause is not
+  in the frozen data spec; due 8 December 14:00Z, not blocking; default:
+  SM1 adds a read-only `alarm_steps()` to the extension and its row in
+  data-spec.md, as lead exceptions at the merge). LL1's session is still
+  idle with unpushed work and `claude/3d-light` has not moved past
+  090fd3ed; LEAD-OV14's default (a fresh LL1 at effort high at
+  8 December 12:00Z) stands. Seats: SM1 working; LL1 idle (to be
+  resumed); WM1 and AC1 waiting on LL1-light; KT1 and GR1 idle (D25).
+  Main's code did not move, so the pages were not republished.
+
+- **Cycle 265**, 7 December 2026, from about 22:30Z (session
+  `session_01SNkKxqgPmziKbmevhCtDhJ`, the first cycle after the owner's
+  restart of 7 December; Opus 5.5). **Nothing merged.** No task was
+  ready; 3D1-LL1-light is not re-marked ready and the others wait on it
+  (D25). **LL1 not resumed** (OV-R15 step 1): the message to its session
+  was refused by the session's credential and a one-shot wake was
+  refused by the permission check; the session is idle with unpushed
+  work, so no fresh builder started. LEAD-OV14 asks the overseer to
+  resume it with M105; default: a fresh LL1 at effort high from
+  `claude/3d-light` if the branch has not moved by 8 December 12:00Z.
+  Owner inbox entry added. **3D3-SM1-finish opened** (OV-R15 step 2;
+  its card, D32): files `client/world/stealth_*.gd` and its tests and
+  audit folder, with hook exceptions in world_view.gd, overlay_hud.gd,
+  heist_screen.gd, heist_hud.gd and replay_screen.gd; no running task
+  holds them; fx_*.gd and law_fx*.gd stay with 3D1-LL1-life. **SM1
+  started** on it (Opus 5.5 high). OV-R13, OV-R14 and OV-R15 recorded as
+  acked; LEAD-OV13 answered by D32. Main's code did not move, so the
+  audit and roadmap pages were not republished. Seats: SM1 working; LL1
+  idle (to be resumed); WM1 and AC1 waiting on LL1-light; KT1 and GR1
+  idle (D25).
+
+- **Cycle 264**, 2 December 2026, from about 09:10Z (session
+  `session_01SNkKxor8cjDPahtSepHPrc`, started by the Opus 5.5 launcher,
+  Opus 5.5 at effort medium by order 7). **3D3-SM1-orders merged at
+  fd612638.** SM1 re-marked it ready at 5ab900d2 (the M100 send-back
+  done). Lock set (c8b959b5) on the candidate ec8e2934 with SM1-R4's uid
+  files granted; extended to 11:00Z (cab58881). The first full run failed
+  only at the world models' export test, because `tools/art/node_modules`
+  was missing from the lead's checkout; the lead ran `npm ci` in
+  `tools/art` and re-ran: PASS at 10:39Z. The verifier on Opus 5.5 at
+  effort high approved: M100 fixed (`foresee()` only on a change of key,
+  the 60-tick test fails on the old code), the non-blocking notes done,
+  scope clean; blind clear on heist_close and the zone pair, slight on
+  heist_play, no picture worse; heist_play 9/20 (verdicts.md). LEAD-OV13
+  asks the overseer whether "clear on the main picture" binds a marker
+  task, notes a walking member's per-tile `foresee()`, and says SM1's
+  seat is free with no task the lead may start. M104 tells SM1 to end;
+  M90, M96, M100 and M102 recorded as acked. Lock cleared; the audit and
+  roadmap pages republished. Three running (LL1 on the M101 send-back,
+  WM1, AC1 waiting on LL1-light); KT1 and GR1 idle on D25.
+
 - **Cycle 263**, 2 December 2026, from about 08:39Z (session
   `session_01SNkKxntvkyQiEfovjwhJA3`, started by the Opus 5.5 launcher,
   Opus 5.5 at effort medium by order 7). **Nothing merged, nothing
