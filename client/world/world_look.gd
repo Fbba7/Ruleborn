@@ -58,6 +58,8 @@ const DAWN_SUN_SHARE := 0.35
 ## realm's dusk.
 const DAWN_SKY: Array[Color] = [Color("#86AEE6"), Color("#F4C6D8"), Color("#FFF0D6"), Color("#FFE6C4")]
 const DAWN_SUN := Color("#FFE0CE")
+## How many entries the list of marks holds before it drops its dead ones.
+const MARKS_SLACK := 64
 
 static var _sky: Shader = load("res://world/sky.gdshader")
 static var _toon: Shader = load("res://world/toon.gdshader")
@@ -83,8 +85,6 @@ static var _fill_from := 0
 static var published_gain := 1.0
 static var published_sky_up := Vector3(-1.0, -1.0, -1.0)
 static var _marks: Array[WeakRef] = []
-## How many entries the list of marks holds before it drops its dead ones.
-const MARKS_SLACK := 64
 
 var environment: Environment
 var sun: DirectionalLight3D
@@ -103,6 +103,9 @@ var hemi_material: ShaderMaterial
 ## sun's cast shadow never takes a face below a set share of the sun and sky
 ## it gets (3D1-LL1-shadows).
 var fill := Vector3.ONE
+## The sky's light on an upward face (set_hour), linear: the share of it an
+## eased ground gives back (toon_light's sky_up).
+var sky_on_ground := Vector3.ZERO
 var _world: Node3D
 var _mists: Array[ShaderMaterial] = []
 var _clouds: ShaderMaterial
@@ -117,9 +120,6 @@ var _standing: Array[Vector3] = []
 ## The statics' grounding patches (LookShadowPatches), told where the sun is.
 var _patches: LookShadowPatches
 var _cards: LookLightCards
-## The sky's light on an upward face (set_hour), linear: the share of it an
-## eased ground gives back (toon_light's sky_up).
-var sky_on_ground := Vector3.ZERO
 ## Every island this look has built (StagePlan's outer isles share the
 ## view's look), so each one's cards and ground follow the hour.
 var _isles: Array[Node3D] = []

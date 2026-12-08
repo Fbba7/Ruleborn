@@ -413,7 +413,8 @@ func _dark_side() -> void:
 		worst = maxf(worst, darkest)
 		worst_thrown = maxf(worst_thrown, thrown)
 		least_thrown = minf(least_thrown, thrown)
-		lines.append("%s at noon: the darkest wall %.2f of the lit top's gray; a sunward wall in a thrown shadow %.2f of its gray in sun"
+		lines.append(("%s at noon: the darkest wall %.2f of the lit top's gray; a sunward wall in a "
+				+ "thrown shadow %.2f of its gray in sun")
 			% [realm, darkest, thrown])
 	for line in lines:
 		print("  ", line)

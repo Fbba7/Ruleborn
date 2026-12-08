@@ -6,6 +6,8 @@ extends RefCounted
 
 const TOON: Shader = preload("res://world/toon.gdshader")
 const KIT_TOON: Shader = preload("res://world/kit_toon.gdshader")
+const KIT_GROUND: Shader = preload("res://world/kit_ground.gdshader")
+const LOOK_GROUND: Shader = preload("res://world/look_ground.gdshader")
 
 var tree: SceneTree
 var check: Callable
@@ -75,7 +77,7 @@ func _soft() -> void:
 	var figure := TOON.code
 	var stepped := figure.find("#define TOON_STEPPED")
 	var kit_soft := true
-	for path: String in [KIT_TOON.resource_path, "res://world/kit_ground.gdshader", "res://world/look_ground.gdshader"]:
+	for path: String in [KIT_TOON.resource_path, KIT_GROUND.resource_path, LOOK_GROUND.resource_path]:
 		var src := FileAccess.get_file_as_string(path)
 		kit_soft = kit_soft and not src.contains("TOON_STEPPED") and src.contains("toon_light.gdshaderinc")
 	check.call("the figures keep the four hard steps; the kit, its ground and the look ground take the soft ramp",
@@ -102,7 +104,8 @@ func _far_side() -> void:
 	var tops := code.contains("sky_face = smoothstep(") \
 		and code.contains("(MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz).y);")
 	var keeps_sun := code.contains("AO_LIGHT_AFFECT = 0.0;")
-	check.call("a kit wall keeps part of the sky's ambient by day, all of its sun, and the whole sky at night; a top keeps the whole sky",
+	check.call("a kit wall keeps part of the sky's ambient by day, all of its sun, and the whole sky "
+			+ "at night; a top keeps the whole sky",
 		share >= 0.4 and share <= 0.75 and eased and tops and keeps_sun,
 		"side_sky %.2f, eased by night %s, tops spared %s, sun kept %s" % [share, eased, tops, keeps_sun])
 
@@ -122,7 +125,8 @@ func _tinted_floor() -> void:
 	var floors := RegEx.create_from_string("uniform float wall_floor[^=]*= ([0-9.]+);").search_all(code)
 	check.call("a kit piece's floor under a thrown shadow keeps its gray and is made up in the shade's violet",
 		kit >= 0 and gray > kit and violet > kit and added and floors.size() == 1,
-		"kit block %s, gray %s, violet %s, added %s, wall_floor declared %d" % [kit >= 0, gray > kit, violet > kit, added, floors.size()])
+		"kit block %s, gray %s, violet %s, added %s, wall_floor declared %d"
+				% [kit >= 0, gray > kit, violet > kit, added, floors.size()])
 
 
 ## Where nothing glows (a bare island), the cards make no MultiMesh at all,
@@ -255,7 +259,7 @@ func _ink(view: WorldView) -> void:
 ## whole lift the realm view's pale barn and house read pastel and washed out
 ## beside main's (M101, the blind pick of realm_home).
 func _ground_ease(view: WorldView) -> void:
-	var grounds := [load("res://world/kit_ground.gdshader"), load("res://world/look_ground.gdshader")]
+	var grounds := [KIT_GROUND, LOOK_GROUND]
 	var kit := KIT_TOON
 	var wrong := []
 	var by_hour := {}
@@ -339,7 +343,7 @@ func _marks_bounded() -> void:
 ## is eased by the same share. The meadow's tufts, flowers and pebbles are
 ## MultiMeshes, and they are eased as the meadow is.
 func _sky_up(view: WorldView) -> void:
-	var grounds := [load("res://world/kit_ground.gdshader"), load("res://world/look_ground.gdshader")]
+	var grounds := [KIT_GROUND, LOOK_GROUND]
 	var wrong := []
 	var multi := 0
 	var was := view.hour
