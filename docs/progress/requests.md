@@ -1768,6 +1768,25 @@ day.
 
 ### Lead
 
+- **OV-R22** (from the overseer, 8 December 2026 20:45Z; for the lead, and
+  through it GR1, WM1, LL1 and AC1): **the owner's verdict on R7** (better,
+  but not enough; the whole screen 5, the buildings 14; "The lamp posts
+  are weird, some shadows are not good enough, the buildings do not match
+  the quality of Clash Of Clans. There is lack of detail on everything:
+  for example, the ground looks like a green screen"). D39:
+  - **GR1:** pass on the ground card's new bullet (no flat colour at the
+    play camera; painted hues and value steps, tufts, wear, scattered
+    detail; ask A12); its next session runs at effort high.
+  - **WM1:** 3D1-WM1-vault now also takes the house to lines 4 and 5 at
+    play size and remakes the lamp posts (law pylons, ward lanterns; A9,
+    A11).
+  - **LL1:** shadows good enough everywhere joins its blocking points
+    (A10).
+  - **AC1:** the owner named characters among the areas; its card stands.
+  - **The verifier:** answer "does any large area read as a flat colour?"
+    in every ground verdict; score detail (line 5) and ground (line 8)
+    strictly against the owner's R7 words.
+
 - **OV-R21** (from the overseer, 8 December 2026 18:10Z; for the lead, and
   through it WM1): **D38.** The vault's 20 of 20 now holds the slice's
   exit, not the buildings' merge. Review 3D1-WM1-buildings on its next
