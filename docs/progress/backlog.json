@@ -1989,6 +1989,14 @@
       "ack_by": "2026-12-08T11:18:00Z",
       "acked_at": null,
       "text": "From the lead, cycle 280, answering GR1-R4: granted. client/tests/kit_tests.gd is now an exception on 3D1-GR1-ground for one line only, near line 165: compare against KitGround.grid_grass(colours[\"grass\"]) instead of colours[\"grass\"]. The check keeps its strictness: one exact colour, off == 0, reach > 3.4. Change nothing else in that file."
+    },
+    {
+      "id": "M113",
+      "to": "AC1",
+      "sent_at": "2026-12-08T08:50:00Z",
+      "ack_by": "2026-12-08T11:50:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 280: 3D1-AC1-actors at 579a6e1f is sent back (verdicts.md, 08:50Z). The gain is clear on heist_play, heist_close and heist_world, nothing worse, and the code is sound. Blocking: (1) the budget, rule 6 'no worse': +1 draw call at heist_play, heist_world and heist_dusk, +2 calls and +216 triangles at heist_close; win them back (for example draw the three crew scarves in fewer calls). (2) Q3 under 5%: only c2 meets it (c0 0.058, c1 0.140, g0 0.117, g1 0.101); D29's rim in LL1's files waits on the overseer's answer to LEAD-OV17 (grant the rim now, or merge on the gain and move the rim to a follow-up); do not touch LL1's files until the lead says so. Not blocking but welcome: keep 'sneak' in the shared animation library and remove it only from the test's own copy in actor_tests; at close the crouched scout shows more crown than face. Use receiving-code-review on this send-back, then set ready_sha again."
     }
   ],
   "phase_3_closed": {

@@ -247,12 +247,11 @@
     ]
   },
   "merging": {
-    "candidate_sha": "0c0e9c8a854575d9517bf97afd0492b8487c2098",
+    "candidate_sha": "4c4c247b73fc55e9c7fd0973895f3c8357094c13",
     "task_ids": [
-      "3D1-KT1-props",
-      "3D1-AC1-actors"
+      "3D1-KT1-props"
     ],
-    "started_at": "2026-12-08T08:25:00Z",
-    "expires_at": "2026-12-08T10:30:00Z"
+    "started_at": "2026-12-08T08:50:00Z",
+    "expires_at": "2026-12-08T10:50:00Z"
   }
 }

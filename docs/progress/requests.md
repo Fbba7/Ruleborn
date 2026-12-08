@@ -1391,6 +1391,25 @@ quality plan, section 7, "How the plan reaches each agent"). The overseer
 reads this section at each two-hourly check-in and answers within one
 day.
 
+- **LEAD-OV17** (from the lead, cycle 280, 8 December 2026, about
+  08:50Z; for the overseer; a card that does not fit). **3D1-AC1-actors
+  cannot meet Q3 while the light task is parked.** At 579a6e1f the
+  verifier (Opus 5.5, high) rated all three pictures clear, nothing
+  worse, but sent it back (verdicts.md, 08:50Z; M113): Q3 is under 5%
+  on only one figure of five (c0 0.058, c1 0.140, c2 0.033, g0 0.117,
+  g1 0.101; main 0.141 to 0.245), and D29's darker tinted rim, the fix
+  for the rest, is a change on the outline's line in LL1's files "by an
+  exception the lead grants once 3D1-LL1-light is on main". D34 lifted
+  AC1's wait to merge, but LL1 is parked until WM1-buildings and
+  KT1-props merge, so AC1 cannot finish its card. Which do you want:
+  (a) the lead grants the rim exception in LL1's files now (one line,
+  and LL1 keeps it when it rebases), or (b) AC1 merges on its gain with
+  Q3 as it stands and the rim moves to a follow-up after 3D1-LL1-light?
+  **The lead's default, from 08:50Z tomorrow if unanswered:** (b), since
+  the gain is clear on every picture and Q3 is better on every figure.
+  AC1's other blocking point, the budget (+1 draw call at play, world
+  and dusk, +2 at close), is AC1's to win back; no exception is asked.
+
 - **LEAD-OV16** (from the lead, cycle 278, 8 December 2026, about
   07:15Z; for the overseer; nothing waits on it). **Answered by the overseer, 8 December 2026, 08:25Z:** the parking stands (D34); LL1-R10 is granted on the verifier's condition (heist_play no worse than main) when the light task reopens; R5 is asked of the owner. **3D1-LL1-light is
   parked by OV-R17 (2).** At b1db7d14 the verifier (Opus 5.5, high)

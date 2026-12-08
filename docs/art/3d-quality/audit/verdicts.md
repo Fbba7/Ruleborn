@@ -22,6 +22,16 @@ The scoring sheet and the ratings are in [`reference/README.md`](../reference/RE
 
 ## Entries
 
+### 3D1-AC1-actors, 2026-12-08 08:50Z: sent back
+
+- **Main picture:** before and after `heist_play` (branch `claude/3d-actors` at 579a6e1f, in the lead's batch 0c0e9c8a with 3D1-KT1-props; main's code at 6c2bce2a); also heist_close and heist_world. The verifier's renders are in the cycle's scratch space, not committed; its first blind set was overwritten by the KT1 verifier sharing the scratch space, so all three pairs were re-rendered and re-shuffled in a folder of its own, with the same result.
+- **Blind comparison:** three pairs, rated before the key was opened. heist_play clear on the figures (slight at full frame); heist_close clear (the breaker now shows beside the guard, the carrier's scarf, the scout's saturation); heist_world clear. No picture worse.
+- **Score:** heist_play lines 1, 3 and 6 = 1, 1, 1; whole picture 10/20, below the bar. Scored without reading the builder's score.
+- **Met:** the scene paint overrides, the darker guard ink and sash, the crew scarf in `CreatureGear.crew_kit`, a sneak clip for every kind (walk where a kind has none), the staged spread along the camera's x (the rules' root untouched), only the granted `fx_motion` line (M97), the D16 comparison picture and the outline recommendation; Q4 better (the breaker seen); no far LOD needed.
+- **Still missing (blocking):** (1) Q3 under 5% on every figure: at play c0 0.058, c1 0.140, c2 0.033, g0 0.117, g1 0.101 (main 0.141, 0.153, 0.148, 0.245, 0.195), a large gain but only c2 meets it; D29's darker tinted rim with no fade is not done, since its exception in LL1's files waits on 3D1-LL1-light, which is parked (D34; the lead's LEAD-OV17). (2) Budget rule 6, "no worse": draw calls +1 at heist_play, heist_world and heist_dusk, +2 calls and +216 triangles at heist_close; win them back (for example the three scarves in fewer draws) or a stated exception.
+- **Still missing (not blocking):** at close the crouched scout shows more crown than face; the new sash (#761222) is a quieter accent than main's red; `actor_tests` removes "sneak" from the shared animation library (better on the test's own copy).
+- **Checks:** the verifier's headless client suite: 590 pass, the 25 failures the same "against the server" ones as on main with no server up; gdlint clean on the 7 changed files. The lead's full checks on batch 0c0e9c8a were stopped after the send-back; KT1 is checked alone on candidate 4c4c247b.
+
 ### 3D3-SM1-finish, 2026-12-08 06:45Z: merged at 4d361793
 
 - **Main picture:** before and after `heist_play` (branch `claude/3d-stealth-markers` at 17a2ec83, in the lead's candidate 7a0e69e6); also heist_world and heist_close. The verifier's renders are in the cycle's scratch space, not committed.
