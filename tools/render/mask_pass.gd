@@ -53,8 +53,8 @@ const COVER := [
 	RealmKit.F.STAIRS,
 ]
 
-## The kit's own materials: buildings and dressing.
-const KIT := ["kit_toon.gdshader", "kit_clear.gdshader"]
+## The kit's own materials: buildings and dressing (and WorldModel's; its ground patch is ground).
+const KIT := ["kit_toon.gdshader", "kit_clear.gdshader", "world_model.gdshader"]
 const TINTS := ["look_cloud.gdshader", "look_mist.gdshader", "law_fx_tint.gdshader"]
 
 const SHADER := """
@@ -410,11 +410,12 @@ func _classify(g: GeometryInstance3D) -> void:
 		var m := g.material_override as ShaderMaterial
 		if m != null and m.shader != null:
 			shader_path = m.shader.resource_path
-		if g == view._vault:
+		if shader_path.get_file() == "world_model_ground.gdshader": mode = 1
+		elif g == view._vault or (view._vault and view._vault.is_ancestor_of(g)):
 			cls = Vector3(VAULT, 0, 0)
 		elif g == view._skiff:
 			cls = Vector3(EXIT, 0, 0)
-		elif g == view._pieces or g == view._walls:
+		elif g in [view._pieces, view._walls] or (view._pieces and view._pieces.is_ancestor_of(g)):
 			cls = Vector3(PIECE, 0, 0)
 		elif (
 			g == view.overlay
@@ -429,9 +430,8 @@ func _classify(g: GeometryInstance3D) -> void:
 			_marks3d.append(g)
 			g.visible = false
 			return
-		elif _town_building(g):
-			# The town's houses (StageTown) stand on open tiles round the
-			# island: buildings by what they are, not by the tile below.
+		elif _town_building(g) or (WorldModel.is_model(g) and _in_layers(g)):
+			# The town's houses and sculpted buildings: by what they are, not the tile below.
 			cls = Vector3(BUILDING, 0, 0)
 		elif _town_figure(g):
 			# The town's residents and workers (StageTown): life in the

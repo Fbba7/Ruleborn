@@ -50,6 +50,7 @@ func run() -> void:
 	await _sky_hour()
 	await _home_sky_hour()
 	await _rings_show_through()
+	await _mask_classes()
 
 
 ## The loaded model under a view's vault (or the vault itself), or null.
@@ -665,3 +666,90 @@ static func _models_under(root: Node) -> Array[MeshInstance3D]:
 		if WorldModel.is_model(n) and not n.is_queued_for_deletion():
 			out.append(n as MeshInstance3D)
 	return out
+
+
+## The mask pass (tools/render/mask_pass.gd) classes the sculpted models as
+## what they are (the review of c37dbc48, M119's third item): a building on
+## the statics as a kit piece (mode 2: BUILDING on its tile), a ward or pylon
+## under the pieces as PIECE, the vault and its parts as VAULT, a model's
+## ground patch as ground (mode 1), and the home town's models as BUILDING,
+## not hidden as a screen's layer.
+func _mask_classes() -> void:
+	var mp: RefCounted = load(ProjectSettings.globalize_path("res://").path_join("../tools/render/mask_pass.gd")).new()
+	var replay := RulebornReplay.new()
+	replay.start("7", 4500, 3, WorldTests.island())
+	var view := WorldView.new()
+	view.size = Vector2(540, 1170)
+	tree.root.add_child(view)
+	view.show_replay(replay)
+	await tree.process_frame
+	_mask_ready(mp, view)
+	var building: MeshInstance3D = null
+	var piece: MeshInstance3D = null
+	for n: Node in view.statics.find_children("*", "MeshInstance3D", true, false):
+		if not WorldModel.is_model(n) or n == view._vault:
+			continue
+		if view._pieces.is_ancestor_of(n):
+			piece = n if piece == null else piece
+		elif building == null:
+			building = n
+	var got := {}
+	var want := {
+		"building": [2, -1], "building ground": [1, -1], "piece": [0, mp.PIECE],
+		"piece ground": [1, -1], "vault": [0, mp.VAULT], "vault ground": [1, -1],
+	}
+	var nodes := {
+		"building": building, "piece": piece, "vault": view._vault,
+		"building ground": building.get_node_or_null("Ground") if building != null else null,
+		"piece ground": piece.get_node_or_null("Ground") if piece != null else null,
+		"vault ground": view._vault.get_node_or_null("Ground") if view._vault != null else null,
+	}
+	for k: String in nodes:
+		got[k] = _mask_of(mp, nodes[k])
+	view.queue_free()
+	await tree.process_frame
+	var stage := StageView.new()
+	stage.size = Vector2(540, 960)
+	tree.root.add_child(stage)
+	stage.show_replay(StageRealm.replay_of(StageRealm.blank(3)))
+	var town := StageTown.new(stage)
+	var one: Array[Dictionary] = [{"kind": "hearth", "at": Vector2i(3, 3), "side": 2, "level": 2}]
+	town.build(one, RealmPalette.of(stage.realm_type), [], {})
+	await tree.process_frame
+	_mask_ready(mp, stage)
+	var house: MeshInstance3D = _town_models(town)[0] if _town_models(town).size() > 0 else null
+	want["town house"] = [0, mp.BUILDING]
+	want["town ground"] = [1, -1]
+	got["town house"] = _mask_of(mp, house)
+	got["town ground"] = _mask_of(mp, house.get_node_or_null("Ground") if house != null else null)
+	stage.queue_free()
+	await tree.process_frame
+	var ok := true
+	for k: String in want:
+		ok = ok and got[k].size() == 2 and got[k][0] == want[k][0] and (want[k][1] < 0 or got[k][1] == want[k][1])
+	check.call("the mask pass classes the sculpted models as what they are: a building as a kit piece, a ward "
+			+ "or pylon as PIECE, the vault as VAULT, their ground patches as ground, the home town's houses as "
+			+ "BUILDING (3D1-WM1-buildings, the review of c37dbc48)", ok,
+			"want [mode, class] %s got %s" % [want, got])
+
+
+func _mask_ready(mp: RefCounted, view: WorldView) -> void:
+	mp.set("tree", tree)
+	mp.set("view", view)
+	mp.set("holder", view)
+	var sh := Shader.new()
+	sh.code = mp.SHADER
+	mp.set("_shader", sh)
+	mp.call("_tile_texture")
+
+
+## The [mode, class] the mask pass gives `g`, or [] when it hid `g` or left
+## its material as it was.
+func _mask_of(mp: RefCounted, g: GeometryInstance3D) -> Array:
+	if g == null:
+		return []
+	mp.call("_classify", g)
+	var m := g.material_override as ShaderMaterial
+	if not g.visible or m == null or m.shader != mp.get("_shader"):
+		return []
+	return [int(m.get_shader_parameter("mode")), int(Vector3(m.get_shader_parameter("code")).x)]
