@@ -275,7 +275,7 @@ static func _instance(mesh: ArrayMesh, mat: Material, shadows := true) -> MeshIn
 
 func show_replay(r: RulebornReplay) -> void:
 	super.show_replay(r)
-	var key := "%s|%s|%s|%s|%s" % [_size, hash(_features), hash(_heights), hash(_surfaces), realm_type]
+	var key := "%s|%s|%s|%s|%s|%s" % [_size, hash(_features), hash(_heights), hash(_surfaces), realm_type, hash(aprons)]
 	if key != _static_key:
 		_static_key = key
 		_build_statics()

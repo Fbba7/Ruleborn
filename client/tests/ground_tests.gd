@@ -237,9 +237,20 @@ func _worn(kit: RealmKit) -> void:
 ## The bar, 0.85 of the open grass, is the audit's own shadowed-building
 ## bar (Q12, M120 and M123), and at least one building must meet it; before
 ## this test the feet read 1.01 to 1.08.
+func _grounded(kit: RealmKit) -> void:
+	var feet := []
+	for b: Array in kit.buildings:
+		feet.append([b[0], int(b[1]), int(b[2]), 3 if str(b[0]) == "keeper_s_spire" else int(b[3])])
+	var r := _foot_ratios(kit, feet)
+	check.call("every building stands in a soft dark patch: its foot is darker than the open grass (3D1-GR1-ground)",
+		kit.buildings.size() > 3 and int(r[0]) >= 1 and (r[1] as Array).is_empty(),
+		"%d buildings, %d shaded; too light: %s" % [kit.buildings.size(), r[0], r[1]])
+
+
 ## A screen that draws its own buildings lifts them off the replay
 ## (`StageRealm.without_buildings`) and passes their footprints as
-## `RealmKit.aprons`: the ground must still wear dark earth at their feet.
+## `RealmKit.aprons`: the ground must still wear dark earth at their feet,
+## by the same band and bar as `_grounded`.
 func _lifted_feet() -> void:
 	var ex := RulebornIsland.new()
 	ex.reset(9)
@@ -249,13 +260,23 @@ func _lifted_feet() -> void:
 	var replay := RulebornReplay.new()
 	replay.start("7", 4500, 3, StageRealm.without_buildings(ex))
 	var kit := RealmKit.new(replay, RealmPalette.of("heart"))
-	var foots := []
+	var feet := []
 	for b: Array in ex.buildings():
 		kit.aprons.append([int(b[1]), int(b[2]), int(b[3])])
-		foots.append([b[0], int(b[1]), int(b[2]), int(b[3])])
+		feet.append([b[0], int(b[1]), int(b[2]), int(b[3])])
 	kit.island_seed = 7
 	kit.detail = BuildingKit.FULL
 	kit.build()
+	var r := _foot_ratios(kit, feet)
+	check.call("buildings a screen lifts off the replay still stand in dark earth, from RealmKit.aprons (3D1-GR1-ground)",
+		feet.size() > 3 and kit.buildings.is_empty() and int(r[0]) >= 1 and (r[1] as Array).is_empty(),
+		"%d footprints, %d shaded; too light: %s" % [feet.size(), r[0], r[1]])
+
+
+## Each foot's ground luma over the open grass's, in the band 0 < d < 0.35
+## just outside its square (`feet` holds [name, x, y, side]). Returns how
+## many read at or under 0.85, and the names and ratios of those that do not.
+func _foot_ratios(kit: RealmKit, feet: Array) -> Array:
 	var a := _arrays(kit)
 	var verts: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
 	var cols: PackedColorArray = a[Mesh.ARRAY_COLOR]
@@ -267,7 +288,7 @@ func _lifted_feet() -> void:
 	grass /= maxf(1.0, g.size())
 	var light := []
 	var shaded := 0
-	for f: Array in foots:
+	for f: Array in feet:
 		var o := Vector2(int(f[1]), int(f[2]))
 		var side := int(f[3])
 		var lum := 0.0
@@ -286,45 +307,7 @@ func _lifted_feet() -> void:
 			light.append("%s %.2f" % [f[0], ratio])
 		else:
 			shaded += 1
-	check.call("buildings a screen lifts off the replay still stand in dark earth, from RealmKit.aprons (3D1-GR1-ground)",
-		foots.size() > 3 and kit.buildings.is_empty() and shaded >= 1 and light.is_empty(),
-		"%d footprints, %d shaded; too light: %s" % [foots.size(), shaded, light])
-
-
-func _grounded(kit: RealmKit) -> void:
-	var a := _arrays(kit)
-	var verts: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
-	var cols: PackedColorArray = a[Mesh.ARRAY_COLOR]
-	var nrms: PackedVector3Array = a[Mesh.ARRAY_NORMAL]
-	var grass := 0.0
-	var g := _open_grass(kit)
-	for e: Array in g:
-		grass += (e[1] as Color).get_luminance()
-	grass /= maxf(1.0, g.size())
-	var light := []
-	var shaded := 0
-	for b: Array in kit.buildings:
-		var side := 3 if str(b[0]) == "keeper_s_spire" else int(b[3])
-		var o := Vector2(int(b[1]), int(b[2]))
-		var lum := 0.0
-		var k := 0
-		for i in verts.size():
-			if nrms[i].y < 0.99:
-				continue
-			var u := verts[i].x + kit.size.x / 2.0
-			var v := verts[i].z + kit.size.y / 2.0
-			var d := maxf(maxf(maxf(o.x - u, u - (o.x + side)), 0.0), maxf(maxf(o.y - v, v - (o.y + side)), 0.0))
-			if d > 0.0 and d < 0.35:
-				lum += cols[i].get_luminance()
-				k += 1
-		var ratio := lum / maxf(1, k) / maxf(0.001, grass)
-		if k == 0 or ratio > 0.85:
-			light.append("%s %.2f" % [b[0], ratio])
-		else:
-			shaded += 1
-	check.call("every building stands in a soft dark patch: its foot is darker than the open grass (3D1-GR1-ground)",
-		kit.buildings.size() > 3 and shaded >= 1 and light.is_empty(),
-		"%d buildings, %d shaded; too light: %s" % [kit.buildings.size(), shaded, light])
+	return [shaded, light]
 
 
 ## How far toward bare earth a set of colours leans: red over green, and
