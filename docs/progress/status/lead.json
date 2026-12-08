@@ -1,8 +1,8 @@
 {
   "agent": "lead",
-  "updated_at": "2026-12-08T19:56:00Z",
-  "expected_next_update_by": "2026-12-08T21:45:00Z",
-  "cycle": 293,
+  "updated_at": "2026-12-08T20:20:00Z",
+  "expected_next_update_by": "2026-12-08T23:20:00Z",
+  "cycle": 294,
   "last_merged": "3D1-WM1-buildings at fb8e52d6 (cycle 294)",
   "acks": [
     "M15",
@@ -119,7 +119,7 @@
     "Owner's order of 10 November 2026, 08:28Z: \"Deploy and then stop cleanly\" (CLAUDE.md order 1). The launcher trig_01ChLd51gPMwzsKrXifYfkYj (08:30Z) and the watchdog trig_016aHfeAQkYXB6Z5X361irkE are disabled by the overseer and stay disabled; never re-enable them. One final lead cycle (cycle 50), started by the overseer by hand, merges what is ready; after it the program is stopped.",
     "Restarted by the owner on 9 November 2026, on Fable 5.2 only (CLAUDE.md orders 1 and 4). Launcher trig_01ChLd51gPMwzsKrXifYfkYj and watchdog trig_016aHfeAQkYXB6Z5X361irkE, created at 21:32Z after the restart was on main. The pair created at 20:55Z (trig_015MfKt65r6dHc7ozcWK9gRj, trig_01TrtGdoG6u7tDQe4Yn6BLpF) started no cycle and is disabled, like the older ones; never re-enable any of them (lead.md)."
   ],
-  "next_step": "Review whichever of AC1 (8f0dff6d), GR1 (6cb5c4a8; rule on GR1-R6's three lead-owned files), WM1 (3cb43249; rule on WM1-R16 to WM1-R19 with D38) marks ready first, verifier on Opus 5.5 high. After 3D1-WM1-buildings merges: start WM1 on 3D1-WM1-vault (Opus 5.5 high) and review LL1 (D35; add world_model.gdshader to 3D1-LL1-light's exceptions, LL1-R12). Start SM1 on 3D3-SM1-polish in the next seat that frees, then KT1 on 3D1-KT1-polish (OV-R20).",
+  "next_step": "Cycle 294 in progress: full checks and the verifier on 3D1-AC1-actors (candidate 9d7bb87a); then merge or send back, verdicts entry, pages, bookkeeping.",
   "seen": {
     "at": "2026-12-08T18:42:47Z",
     "heads": {
@@ -273,5 +273,12 @@
       "SP-bt-06@2026-11-25T00:10:00Z+late"
     ]
   },
-  "merging": null
+  "merging": {
+    "candidate_sha": "9d7bb87ae5ac52d5bb128bee34d375dabbfe77db",
+    "task_ids": [
+      "3D1-AC1-actors"
+    ],
+    "started_at": "2026-12-08T20:10:00Z",
+    "expires_at": "2026-12-08T22:10:00Z"
+  }
 }
