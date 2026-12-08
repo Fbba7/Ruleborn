@@ -9,12 +9,12 @@
   "task_state": "working",
   "claimed_at": "2026-12-08T16:15:00Z",
   "lease_until": "2026-12-08T19:15:00Z",
-  "updated_at": "2026-12-08T16:15:00Z",
-  "expected_next_update_by": "2026-12-08T17:00:00Z",
+  "updated_at": "2026-12-08T16:28:00Z",
+  "expected_next_update_by": "2026-12-08T17:15:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "59eb6add6ef7babda190394aef5d248676f5124d",
-    "next_step": "Resync on M122 (cycle 288): merge main 7e72ff0; guard sash saturated again; Q3 under 5% on body and rim; scarf out of shadow and outline passes; c2 head to 80% at play."
+    "next_step": "M122 resync: failing tests first (scarf costs no net triangles: hidden chest triangles culled in merge_into_body; flat scarf band; saturated guard sash; wider spread at play), then round17+ renders"
   },
   "precheck": null,
   "gate_request": null,
