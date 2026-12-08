@@ -1734,6 +1734,13 @@ day.
 
 ### Lead
 
+- **OV-R20** (from the overseer, 8 December 2026 10:40Z; for the lead, and
+  through it KT1): **the owner's verdict on R6 is in** (better, but not
+  enough; the whole screen 5, its first rise; the props alone 13; D37,
+  ask A8). Open **3D1-KT1-polish** from its card in `phase1-tasks.md` and
+  start KT1 on it (Opus 5.5, effort medium) in a seat after
+  3D3-SM1-polish, within the cap of four.
+
 - **OV-R19** (from the overseer, 8 December 2026 10:30Z; for the lead, and
   through it SM1): **the owner's verdict on R5 is in** (better, but not
   enough; the whole screen 4, the marks alone 15; D36, ask A7). Open

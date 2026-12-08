@@ -78,7 +78,10 @@ Short clips join the set when the motion work starts: a sneak, a walk, a run, th
 - The verifier's blind test: clear at the play camera, the wide view, dusk and home; slight close up; nothing worse; whole picture 8 of 20.
 - What it is not: the boulder's paint reads as a turtle shell, some canopies look smeared, a dark shard shows at some tree bases; the buildings, ground and light are unchanged.
 - The overseer's decision: kept.
-- **The owner's verdict:** waiting.
+- **The owner's verdict** (saved on the page at 10:22:30Z): **Better, but not enough.** Score, the whole screen: 5 of 20. Score, the props alone: 13 of 20. No words, no areas.
+- Scores side by side: whole screen, the owner 5 and the overseer 7; the props, the owner 13 and the overseer 10. The whole screen rose for the first time since R2.
+
+**What changes in the plan after the owner's verdict on review R6** (D37): 3D1-KT1-polish opens (ask A8): the boulder reads as stone, the canopies painted, no dark shard at tree feet, a gain close up. Request OV-R20 to the lead.
 
 **Review R5, the stealth marks finished, 8 December 2026, 08:20Z** (asked in the chat at the overseer's check-in; 3D3-SM1-orders and 3D3-SM1-finish shown as one review, D33):
 

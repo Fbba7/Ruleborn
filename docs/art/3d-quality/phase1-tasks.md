@@ -151,6 +151,14 @@ The realm is the one `screen_heist` shows ([`baseline.md`](baseline.md)). Task 1
 
 **Files.** KT1 holds the `props/` folders under `tools/art/world/` and `client/art/world/`. WM1 holds the rest of those two folders: the shared sculpting and export code, and the loader. KT1 uses them as they are and asks for any change in its hand-off.
 
+### 3D1-KT1-polish (after task 6; D37)
+
+**Opened by D37** (the owner's verdict on review R6, 8 December 2026: "Better, but not enough", the props alone 13 of 20; ask A8). Takes a seat after 3D3-SM1-polish; Opus 5.5 at effort medium (a look task in one track's files, order 7).
+
+**Files.** As 3D1-KT1-props: the `props/` folders under `tools/art/world/` and `client/art/world/`.
+
+**Done when:** the boulder's paint reads as stone at the play camera and close up; the blossom-tree canopies read as painted leaves, not a smear; no dark inked shard shows at the foot of any tree; the blind before-and-after on heist_close reads "clear" or "large" and heist_play is no worse (plan section 8); the budget holds (rule 6); the props' tests pass.
+
 ### 3D1-AC1-actors (task 7)
 
 | Field | Value |

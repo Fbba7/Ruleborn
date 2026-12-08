@@ -100,6 +100,21 @@
    "source": "page",
    "recordedAt": "2026-12-08T10:30:00Z",
    "note": "No words; the owner chose the areas light and shadow, animation and effects, screen and UI. The overseer read them as asks for the marks' effects (A7), and light and shadow as the scene's light, already the light task's (A4, A5)."
+  },
+  {
+   "id": "V7",
+   "review": "R6",
+   "day": "2026-12-08",
+   "at": "2026-12-08T10:22:30Z",
+   "kind": "first",
+   "verdict": "notenough",
+   "areas": [],
+   "scene": 5,
+   "piece": 13,
+   "feedback": "",
+   "source": "page",
+   "recordedAt": "2026-12-08T10:40:00Z",
+   "note": "No words and no areas. The whole screen rose from 4 to 5, the first rise since R2. The overseer read the verdict as the weak points it named on R6 (A8)."
   }
  ],
  "asks": [
@@ -361,6 +376,36 @@
      "status": "lead",
      "at": "2026-12-08T10:30:00Z",
      "note": "Request OV-R19 to the lead, for SM1 when a seat frees."
+    }
+   ]
+  },
+  {
+   "id": "A8",
+   "day": "2026-12-08",
+   "title": "The props' finish, closer up",
+   "from": [
+    "V7"
+   ],
+   "means": "Read from a verdict with no words and no areas, as the weak points the overseer named on R6: the boulder's paint must read as stone, not a turtle shell; the blossom-tree canopies painted, not smeared; no dark inked shard at the foot of a tree; and the props must gain close up, not only at the play camera (the props alone 13 of 20 on the owner's score).",
+   "decision": "D37",
+   "request": "OV-R20",
+   "task": "3D1-KT1-polish",
+   "status": "lead",
+   "steps": [
+    {
+     "status": "recorded",
+     "at": "2026-12-08T10:40:00Z",
+     "note": "Written under review R6 in owner-audit.md, with the owner's scores (5 and 13); no words, no areas."
+    },
+    {
+     "status": "planned",
+     "at": "2026-12-08T10:40:00Z",
+     "note": "Plan section 12, decision D37; the card of 3D1-KT1-polish in phase1-tasks.md."
+    },
+    {
+     "status": "lead",
+     "at": "2026-12-08T10:40:00Z",
+     "note": "Request OV-R20 to the lead, for KT1 when a seat frees."
     }
    ]
   }
