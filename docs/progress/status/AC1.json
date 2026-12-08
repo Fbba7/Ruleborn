@@ -4,27 +4,21 @@
   "branch": "claude/3d-actors",
   "model": "Opus 5.5",
   "effort": "high",
-  "agent_state": "waiting",
+  "agent_state": "active",
   "task_id": "3D1-AC1-actors",
-  "task_state": "ready",
-  "claimed_at": "2026-12-08T10:21:54Z",
-  "lease_until": "2026-12-08T17:09:00Z",
-  "updated_at": "2026-12-08T14:09:00Z",
-  "expected_next_update_by": "2026-12-08T15:09:00Z",
+  "task_state": "working",
+  "claimed_at": "2026-12-08T16:15:00Z",
+  "lease_until": "2026-12-08T19:15:00Z",
+  "updated_at": "2026-12-08T16:15:00Z",
+  "expected_next_update_by": "2026-12-08T17:00:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "59eb6add6ef7babda190394aef5d248676f5124d",
-    "next_step": "Ready at 59eb6ad: round 16 (377c725) plus the code review's fix; full checks PASS (14:08Z), main 208ad51 contained. Waiting for the lead's verifier."
+    "next_step": "Resync on M122 (cycle 288): merge main 7e72ff0; guard sash saturated again; Q3 under 5% on body and rim; scarf out of shadow and outline passes; c2 head to 80% at play."
   },
-  "precheck": {
-    "sha": "59eb6add6ef7babda190394aef5d248676f5124d",
-    "state": "PASS",
-    "exit": 0,
-    "finished_at": "2026-12-08T14:08:23Z",
-    "summary": "All checks passed."
-  },
+  "precheck": null,
   "gate_request": null,
-  "ready_sha": "59eb6add6ef7babda190394aef5d248676f5124d",
+  "ready_sha": null,
   "stop_at": "2026-12-08T21:00:00Z",
   "acks": [
     "M88",
@@ -34,7 +28,8 @@
     "M98",
     "M103",
     "M113",
-    "M116"
+    "M116",
+    "M122"
   ],
   "requests": [
     {
