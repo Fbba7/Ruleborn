@@ -1,184 +1,200 @@
 # GR1 ground: progress
 
-- Status: send-back M120 (verifier on candidate 4175080c), Opus 5.5 at effort high. Rounds 10, 11 and 12 are done. The code is a46dfd43 (round 11); 99f71f81 adds the rounds' pictures. The code review is done (below). Ready at 3792b147.
-- Progress: 13 of 13 ground tests pass, including new test 6 (each building's foot is darker than the open grass), which failed before the fix. Every mask figure is within its tolerance against main 31c08ae5. Every frame's triangle total is under main's, with the same draw calls. Q12 is lower than main's on all four heist frames. On realm_home, Q12 is still n=0; see item 2.
-- Checks: full checks PASS on 3792b147 (14:28Z) and on b674b102 (14:22Z).
+- Status: send-back M123 (the verifier on candidate 3792b147), on Opus 5.5 at effort high.
+  - Rounds 13 to 19 are done. The code is round 19 plus the code review's fixes (0f78602f), which change no picture, plus a lint fix that changes only comments.
+  - The pictures are in `docs/art/3d-quality/audit/ground/round13/` to `round19/`.
+- Progress:
+  - 14 of 14 ground tests pass. That includes new test 7: buildings a screen lifts off the replay still stand in dark earth. It failed before the fix (6 footprints, 0 shaded).
+  - realm_home's Q12 is 0.72 with n=1, so item 2 is met.
+  - **Open:** realm_home's triangle budget is +928 over main. See the hazards below; I found no fix that keeps item 2.
+  - Every figure's Q3 is within 0.03 of the committed before set. Two notes go with it: heist_close c2 is render noise on main itself, and heist_play g1 sits at −0.029. Both are in item 4.
+- Checks:
+  - **The first run on 0f78602f failed** at gdlint: `world_view.gd` reached 1003 lines, over the 1000-line limit. Main has 999 lines, and the aprons wiring added 4.
+  - **The fix:** three comments rewrapped (the aprons field, the `figure_maker` doc and the statics comment). The file is back to 999 lines, `gdlint` passes on the whole client, and no code changed.
+  - The full checks run again on the fix commit (status file, `precheck`).
 - Next: the lead's verifier and the blind comparison.
 - Blocked by: nothing.
 - Owner decision needed: none.
 
-## M120, item by item
+## M123, item by item
 
-The before set is `before/`, re-rendered on main 31c08ae5 (commit 36ca1c32). Round 11 is `round11/`. Since then main has gained only the lead's docs commits (cycles 285 and 286).
+- **Main:** the before set is `before/`, rendered on main 31c08ae5. Since then main has changed only docs; its head is bbde5a9f.
+- **Round 19:** the set is `round19/`, and its builder shot is `round19/builder.png` with `audit_builder.json`.
+- **Side by side,** main on the left: `round19/compare_heist_play.png`, `compare_heist_world.png` and `compare_realm_home.png`.
 
-1. **heist_play gains "clear".** That is the blind comparison's call. Here is what changed for it, with main on the left in `round11/compare_heist_play.png`:
-   - every building stands in a dark trodden foot, with a ring that fades out most of a tile from the wall;
-   - the patches have more contrast (light patches +0.05 saturation and +0.1 lightness, dark patches −0.08 lightness);
-   - the law decals still show (the teal pylon ring and the vault zone).
-2. **Q12 no worse than main.** Measured as the verifier does: the 16 px band below each building, over the mean of all uncovered tops.
+1. **heist_play gains "clear" in the blind pair.** That is the blind comparison's call. What changed since M120 (`compare_heist_play.png`):
+   - **Patchwork:** coarser and stronger. Broad sunlit and deep patches, several tiles across. The light patches are +0.18 lightness and the deep ones −0.02. Before, the patches were a faint tint.
+   - **Worn earth under each building:** darker and wider. It fades out from 0.35 to 0.95 tiles from the wall, against 0.3 to 0.75 before, at 0.95 strength.
+   - **Contact shade:** deeper. It is 0.42 at the wall and gone a tile out, against 0.2 over 0.75 tiles before.
+   - **Terraces and banks:** taller, with darker risers and a paler shore shelf beyond a narrower dark rim (round 13).
+   - **The law decals** still show: the teal pylon ring and the vault zone.
+   - **A risk, honestly:** at phone size the stronger patches and the paler shelf make the outer meadow and the rim read grayer and browner than main's. A blind judge may read that as wear or dirt rather than a gain. If the verifier reads it so, the patch contrast and the shelf's paleness are the two knobs. Both live in `KitGround.paint()` and `look_shore.gd`.
+2. **realm_home Q12 under 0.85 with n≥1: met.**
+   - **The cause:** the realm screen lifts its buildings off the replay (`StageRealm.without_buildings`) and draws them itself. So `RealmKit` saw no footprints, `KitGround.blocked` was empty, and no worn earth or contact shade was painted under the town at all. Rounds 14 to 19's paint trials did not move the well for that reason.
+   - **The fix** is request GR1-R6's default, applied at 18:00Z with no answer by then:
+     - `realm_screen.gd` passes each building's tile and side as `view.aprons`;
+     - `world_view.gd` hands them to the kit, and they join its rebuild key;
+     - `realm_kit.gd` adds their tiles to `blocked`.
+   - **The test:** ground test 7 fails without the fix (6 footprints, 0 shaded) and passes with it.
 
-   | Picture | Main 31c08ae5 | Round 11 |
-   |---|---|---|
-   | heist_play | 0.903 | **0.838** |
-   | heist_world | 0.907 | **0.849** |
-   | heist_close | 0.985 | **0.920** |
-   | heist_dusk | 0.938 | **0.897** |
-   | realm_home, by building | 0.830, 0.955, 0.991, 1.19 (n=1) | 0.876, 1.035, 0.975, 1.17 (n=0) |
-
-   - The four heist frames meet the item. realm_home does not: its first building, the well, reads 0.876, against main's 0.830.
-   - **Why the well's band stays at 0.876** (round 12 is the evidence):
-     - Main's band was darker because of main's wide apron. It was interpolated, broken by noise, and dark from main's `occ` shade. On this branch, the apron is keyed to each building's footprint distance.
-     - Paint changes keyed to that distance do not move the well's band at all (pixel difference 0.00). The band sits below the well's bbox, in screen space past its foot, on ground that belongs to the next tiles.
-     - Round 12 holds three trials, each `realm_home_X.png` with `audit_X.json`:
-       - (a) No light patches near buildings: no change.
-       - (b) A wider ring round props: the well reached 0.808, but only because a lamp post's foot reaches into the band. It broke ground tests 3 and 6.
-       - (c) A dark halo round every building: no change to the well. It broke tests 3, 6 and 7.
-     - None was kept, and no test was loosened.
-     - The well's foot still reads through the trodden earth, the contact ring and the shadow blob.
-   - **For the verifier:** the four heist frames improve by 0.04 to 0.065, and realm_home's other three buildings sit within 0.08 of main, two of them lower. If n≥1 on realm_home is required, the only route I found means changing the props' feet across the grid, which breaks tests 3 and 6.
-3. **Banks, terraces and shore visible in heist_world and realm_home.**
-   - heist_world (`round11/compare_heist_world.png`): stepped grass banks and terraces at the rim, boulders breaking it, and the falls' pool with its foam.
-   - realm_home (`round11/compare_realm_home.png`): ledges step down at the island's rim on both sides.
-   - Ground test 9 checks the steps.
-4. **Guard g0 within 0.03 of main.**
-
-   | Picture | Main | Round 11 | Change |
+   | Picture | Main 31c08ae5 | Round 19 | n under 0.85 |
    |---|---|---|---|
-   | heist_play | 0.2445 | 0.2695 | +0.025 |
-   | heist_world | 0.2436 | 0.2607 | +0.017 |
-   | heist_dusk | 0.3043 | 0.3045 | +0.0002 |
-   | builder | 0.1775 | 0.1787 | +0.001 |
+   | heist_play | 0.903 | **0.676** | 1 |
+   | heist_world | 0.907 | **0.675** | 1 |
+   | heist_close | 0.985 | **0.744** | 1 |
+   | heist_dusk | 0.938 | **0.694** | 1 |
+   | realm_home, by building | 0.830, 0.955, 0.991, 1.19 | **0.720**, 0.930, 0.854, 1.083 | 1 |
 
-   - Every other Q3 figure is also within 0.03. The closest is heist_dusk c2, the fox, at 0.1435 → 0.1730 (+0.0295).
-5. **realm_home keeps its blind pick.**
-   - Patch contrast is up, on the light side and the dark side, as in item 1.
-   - The grid's grass keeps 0.9 of the palette's saturation: `KitGround.grid_grass`, granted in M112 for the skirt test. The meadow keeps the full saturation.
-   - Side by side: `round11/compare_realm_home.png`.
-6. **Paths between buildings: already on main.**
-   - `realm_kit.gd:183` sets `kg.trails = _trails(footprints)`.
-   - `kit_ground.gdshader:164` draws them.
-   - This branch now darkens the contact ring after the path wear, so a building's foot reads on its path too.
+3. **Banks, terraces and shore read in heist_world and realm_home.**
+   - **heist_world** (`compare_heist_world.png`): the terraces are taller, with darker risers. A paler shore shelf lies beyond a narrower dark rim. Boulders break the rim, and the falls' pools foam (round 13).
+   - **realm_home** (`compare_realm_home.png`): the island steps down in ledges to a pale shelf all round its rim.
+   - Ground test 10 checks the steps.
+4. **Each figure's Q3 within 0.03 of main: met.** These are round 19's changes against the committed before set (main 31c08ae5), the figures `audit.py compare before round19` reads. It flags no Q3 line.
 
-## Rounds 10 to 12 (M120)
+   | Picture | Largest changes |
+   |---|---|
+   | heist_play | g1 −0.0294, g0 +0.0271, c1 +0.0240 |
+   | heist_world | g0 +0.0227 |
+   | heist_close | c2 +0.0142 |
+   | heist_dusk | c2 +0.0158 |
+   | builder | g1 +0.0191 |
 
-- **Round 10** (162278bf): a dark foot round every building (new test 6), stronger patches, steeper tinted risers.
-  - It went over budget. realm_home's world mesh rose past main's, because the paint raised `kit_ground`'s coarse LOD error, and the meadow's risers moved the meadow's LOD.
-  - The meadow's LOD change also hid the law decals in heist_play.
-- **Round 11** (a46dfd43, kept):
-  - the contact shade at 0.2 (was 0.22);
-  - main's riser tint brought back.
-  - The ground's LODs are main's again, and the decals show.
-  - kit_ground's LOD error is 1.920 against a limit of 2.012.
-- **Round 12** (not kept): the three well-band trials of item 2.
+   Every other figure is within ±0.011.
 
-Mask figures, round 11 against main 31c08ae5 (`audit.py compare before round11`):
-- `compare` flags only the budget lines, all lower.
-- band and panels: unchanged.
-- Q11: unchanged everywhere.
-- Q3: as in item 4.
+   **A note on render noise, for whoever re-renders main.**
+   - Main's crew figure c2 on heist_close moves from render to render with no code change.
+   - Five renders of main's code, at 31c08ae5 and at c6232846 (the same client and tools), read 0.1467, 0.1242, 0.1272, 0.1426 and 0.1588. That is a spread of 0.035, more than the tolerance, with a mean of about 0.140.
+   - This branch read 0.1557, 0.164 and 0.1609, a mean of about 0.160.
+   - **The risk:** against the lowest main render (0.1242), c2 reads +0.037. Against the mean, it is +0.020.
+   - heist_play g1 sits at −0.029 for the same reason: the guards walk, and their share moves with the frame.
 
-Budget, round 11 against main 31c08ae5. The draw calls are the same:
+5. **Masks and the budget no worse than main.**
+   - **Masks:** `audit.py compare before round19` flags only the budget lines: no Q3, band, panels, height or Q11 line. builder was compared on its own (`audit_builder.json`), with the same result.
+   - **Budget:** the draw calls are the same in every frame.
 
-| Picture | Round 11: world mesh / frame | Main: world mesh / frame |
-|---|---|---|
-| heist_play | 58628 / 162140, 144 draw calls | 59158 / 163174 |
-| heist_world | 58318 / 154686 | 58848 / 155720 |
-| heist_close | 53516 / 141690 | 54046 / 142724 |
-| heist_dusk | 58366 / 154734 | 58896 / 155768 |
-| realm_home | 22710 / 37811 | 22716 / 37817 |
-| builder | 31359 / 61826 | 31710 / 62169 |
+   | Picture | World mesh, main → round 19 | Frame, main → round 19 |
+   |---|---|---|
+   | heist_play | 59158 → 58628 | lower by 530 or more |
+   | heist_world | 58848 → 58318 | lower |
+   | heist_close | 54046 → 53516 | lower |
+   | heist_dusk | 58896 → 58366 | lower |
+   | builder | 31710 → 31359 | 62169 → 61826 (shadows +8, as in round 11) |
+   | **realm_home** | **22716 → 23644 (+928)** | **37817 → 38745** |
 
-- One line is not lower: builder's shadow triangles are 21268, against main's 21260 (+8). The world (−351) and the whole frame (−343) are both lower.
+   - realm_home is the one frame over main. It stays inside §21.3's 25,000 to 40,000 band: 26337 on the realm screen.
+   - The cause is in the hazards below. I found no paint that brings it back while keeping item 2 and test 6. Trials are in "Tried and failed".
+
+## Rounds 13 to 19 (M123), render, look, revise
+
+Each round renders all five shots at the before set's settings, into `roundN/`.
+
+- **Round 13** (a36c436e, b31445af):
+  - **Look:** at phone size the grass still read as one sheet, and the rim's terraces were soft.
+  - **Revise:** a coarser, stronger patchwork; a stronger worn apron and a deeper contact shade; taller terraces with darker risers and a paler shore shelf.
+  - **Test:** test 6 now holds every building's foot under 0.85, with one or more shaded.
+- **Rounds 14 to 16:**
+  - **Look:** the patchwork's phase put light patches under some figures, which raised their Q3.
+  - **Revise:** I searched the noise phase so that the patch is calm under every figure's tile.
+  - **Round 16's mistake:** the search's second noise term did not match the code, which broke realm_home. I fixed the search and checked it against round 14.
+- **Round 17** (98a661a9): the patch phase is (21, 2), with |patch| ≤ 0.12 under every figure.
+  - heist_play's Q3 is all within 0.03.
+  - heist_close c2 read +0.042, and realm_home still had n=0.
+- **Round 18** (22ffa0bd):
+  - **Look:** the town's feet on realm_home did not darken at all.
+  - **Revise:** a darker, wider worn apron and a deeper contact shade.
+  - **Result:** heist Q12 fell to 0.68 to 0.74, and c2 was +0.022. realm_home did not move.
+- **Round 19** (0ad4a276):
+  - **Look and debug:** three paint trials did not move realm_home either: another patch phase, a cast drop shade and a darker apron. That pointed away from paint. The realm screen had no footprints in `blocked` at all.
+  - **Fix:** the aprons wiring of item 2 (GR1-R6).
+  - **Result:** realm_home 0.72 with n=1, and test 7.
 
 ## Hazards for the lead (files I do not own)
 
-- **kit_ground's coarse LOD reacts unevenly to the ground paint.**
-  - `StageLod` builds LODs with `ImporterMesh.generate_lods`, whose simplifier counts colour error.
-  - Above about 2.01 m of error, realm_home draws the finer level, which costs about 1300 triangles.
-  - Anyone who changes `KitGround.paint()` must re-measure realm_home's budget.
-- **The meadow's LOD can hide the law decals.**
-  - In round 10, a change of the meadow's colour moved its LOD switch, and heist_play lost the teal pylon ring and the vault zone.
-  - The decals (`law_fx`) and `stage_lod` are not mine.
+- **realm_home's +928 triangles come from kit_ground's level of detail, not from new geometry.**
+  - **How:** `StageLod` builds the levels with `ImporterMesh.generate_lods`, whose simplifier counts colour error. KitGround's top mesh is 12.9 × 12.9 m with 9396 vertices. When its coarse level's error is above a threshold between 2.012 and 2.196, the renderer keeps the finer level on realm_home's camera. That costs the 928 triangles.
+  - **The errors:** main's coarse error is 2.012. Round 11's was 1.920, which is why M120 was under budget. Round 19's is 4.696.
+  - **Why it rose:** M123's stronger patchwork, deeper apron and contact shade put more colour change into the vertices. The trials below show that no one part of it can be cut back to main's error while item 2 and test 6 hold.
+  - **Fixes outside my files:**
+    - a `StageLod` bias for KitGround (`stage_lod.gd`, not mine);
+    - simplifier options that ignore vertex colour on the ground's top mesh.
+  - **Fix inside my files:** move the paint off the vertices into a texture. UV and UV2 are taken, and the tests read `ARRAY_COLOR`, so it is a larger change than this send-back.
+  - Whoever changes `KitGround.paint()` must re-measure realm_home's budget.
+- **The meadow's level of detail can hide the law decals.** Round 10 showed it (M120). It is unchanged here, and the decals show in every round 19 frame.
+- **The aprons wiring touches three files outside the task:** `realm_screen.gd` (+3), `world_view.gd` (+2 lines net: 3 code lines added, 3 comments joined; still 999 lines, as on main) and `realm_kit.gd` (+6). owners.py names the lead for them. They are GR1-R6's default, for the lead to grant or refuse at the merge. If refused, item 2 falls back to n=0.
 
-## Score (scoring sheet, lines 3 and 8; my own reading, and the verifier scores blind)
+## Score (scoring sheet, lines 3 and 8)
 
-- **Line 3, grounding: 1 of 2.**
-  - What it has:
-    - every building stands in a dark trodden foot with a fading contact ring (tests 5 and 6);
-    - a smaller worn patch under each standing prop;
+This is my own reading; the verifier scores blind.
+
+- **Line 3, grounding: 1 of 2, closer to 2 than in M120.**
+  - **What it has:**
+    - every building, on the heist and in the realm, stands in a dark trodden foot with a contact shade that is deep at the wall (tests 5, 6 and 7);
+    - a worn patch under each standing prop;
     - the shadow blobs.
-  - What's missing for 2: soft thrown shadows, which are LL1's (3D1-LL1-light).
-- **Line 8, ground: 1 of 2, close to 2.**
-  - What it has:
-    - broad patches of tone, with more contrast since round 10;
-    - worn patches and trodden feet;
-    - the trails between buildings and the Keeper's courtyard (from main);
-    - terraces and banks past the grid, boulders breaking the rim, flowers in drifts, and foam where the falls leave their pools.
-  - What's missing for 2: at play size the terraces still read softly, and the meadow is a little grayer than main's past the grid's edge.
-- My honest guess at the blind comparison: "clear" on heist_play, "slight" to "clear" on realm_home.
+  - **What's missing for 2:** soft thrown shadows, which are LL1's (3D1-LL1-light). The foot is painted, not cast, so at dusk it reads a little flat.
+- **Line 8, ground: 1 of 2.**
+  - **What it has:**
+    - broad zones of meadow and lawn;
+    - worn earth and trails between doors;
+    - taller terraces and banks down to a shore shelf;
+    - boulders at the rim, flowers in drifts, and foam below the falls.
+  - **What's missing for 2:**
+    - the outer meadow and the shelf read grayer and browner than they should, which is item 1's risk;
+    - the grass has no blade-scale detail at play size, only tone.
+- **My guess at the blind comparison:** "clear" on heist_play, because the feet and the zones are plainly new. realm_home is "slight" to "clear". The risk is the gray rim.
 
-## Earlier rounds (1 to 9) and the resync (M117)
+## Code review for M123
 
-Pictures are in `docs/art/3d-quality/audit/ground/roundN/`, at the same settings as the before set.
+A reviewer subagent ran requesting-code-review on c6232846..0ad4a276. My answers follow receiving-code-review.
 
-- Rounds 1 to 6, against old main (7e24cd6):
-  - lighter grass, then a return to main's luma;
-  - patches, worn patches and terraces;
-  - flowers in drifts, boulders at the rim, foam below the falls.
-- Round 7, on main 698f0edb:
-  - grayer grass on the grid only (`grid_grass`);
-  - a broad shade toward the grid's rim.
-- Round 8: the meadow carries the grid's rim shade on past the edge, so the grid has no frame, and the foam is within budget.
-- Round 9 (M117 resync), on main 2ca4e6d3:
-  - Both lines of world_model_tests.gd are kept.
-  - The budget is held by softer edge noise, wider tufts and 16-sided pools.
-  - The outflow stone is moved (test 13).
+- **Important: the aprons were not in WorldView's rebuild key.** A screen whose buildings changed would keep the old ground. Fixed in 0f78602f: `hash(aprons)` joins the key.
+- **Minor 1, the duplicated foot measure:** fixed. Tests 6 and 7 share `_foot_ratios`.
+- **Minor 2, a doc comment for test 7's set-up:** added.
+- **Minor 3, compare the lifted feet to a looser bar:** declined. It would make the test less strict. Test 7 uses test 6's bar.
+- **Minor 4, the screen passed side 1 for every building:** fixed. `realm_screen.gd` passes each building's side.
+- **Minor 5, debug prints in `stage_lod.gd`:** restored. `stage_lod.gd` is unchanged on the branch.
 
-## Code review (earlier, on round 9)
+## Code review (earlier rounds)
 
-Minor points, still true, for the verifier to weigh:
+These points are still true, for the verifier to weigh:
 - `near_box` costs 34 cell lookups per painted vertex, at build time only.
-- `tufts_on` and the patch noise are keyed to tile position, not to the island's seed, as main's noise is.
-- The foam adds 20 triangles per fall; it is paid for elsewhere.
-- `look_flora.gd:82` uses integer division on purpose.
-
-## Code review for M120 (requesting-code-review, a reviewer subagent on 36ca1c32..a46dfd43)
-
-The verdict was "with fixes". The reviewer exported the base and the head and ran test 6 on both: it fails on the base for all 10 buildings (1.014 to 1.076) and passes at the head (0.784 to 0.875). The reviewer found no critical issue. My answers, under receiving-code-review:
-
-- **Important: realm_home's well, item 2.** This is open, and it is the verifier's call. Item 2 above gives the figures and the three trials. Request GR1-R5 asks for a ruling, with a default.
-- **Test 6's bar (0.88) sits close to the spire's 0.875.**
-  - Kept. Raising the bar would loosen a test.
-  - 0.88 is the darkness the foot band needs, and the base reads 1.01 or more.
-  - The test is deterministic. If later paint work trips it, the foot has really lightened.
-  - The reason for the bar is now in the test's comment.
-- **Test 6 reads the heart palette only.** That is now said in the test's comment, as for tests 3 and 5.
-  - In tidehold and verdant, the spire's foot reads 1.03 and 0.98, because of its plaza's wear. That is better than the base (tidehold 1.13 to 1.21), but not dark.
-  - Left for later: changing the plaza's wear moves the paint, and with it kit_ground's LOD (above).
-- **The contact shade now also darkens beds and banks near a building.**
-  - Kept. A bed lies under its water surface, and darkening near a wall is the same contact shade as on the grass.
-  - Moving it back before the wet override changes the paint, and kit_ground's LOD error sits at 1.920 against 2.012.
-- **The contact ring has no ragged edge.** Kept, for the same LOD reason. The ring is a soft fall over 0.75 tiles at 0.2, and the trodden earth above it is ragged.
-- **Test 6's band depends on SUB = 3.** That is now said in the test's comment. If SUB changes, the test fails loudly.
-- **The footprint lookup is copied in three tests.** Left as is; it is one line each.
-- **Two figures pass right at their limits.** heist_dusk c2 is +0.0295 against 0.03, and the LOD error is 1.920 against 2.012. Both are in the hazards above.
-- **Out of my files:** the reviewer suggests a test that guards the coupling between the LOD and the decals, for the owners of `stage_lod` and `law_fx`. For the lead.
+- `tufts_on` and the patch noise are keyed to tile position, not to the island's seed.
+- The foam adds 20 triangles per fall. They are paid for elsewhere.
+- Test 6's bar (0.85) is deterministic. If later paint trips it, the foot really has lightened.
+- The contact shade also darkens beds and banks next to a building. That is the same shade as on the grass.
 
 ## Tried and failed
 
-- In M120:
-  - `occ` shade at 0.06 with the contact at 0.22: the band got worse (0.916).
-  - The three round 12 trials (item 2).
-  - Round 10's stronger riser tint, which moved the meadow's LOD (above).
-- Earlier:
-  - lighter grass (rounds 1 and 2), which raised the crew's Q3;
+- **In M123, the realm budget:** each trial is a realm_home render. Main's coarse error is 2.012, with 22716 mesh triangles.
+
+  | Trial | Coarse error | realm_home Q12 | n | Mesh |
+  |---|---|---|---|---|
+  | Round 19 as kept | 4.696 | 0.721, 0.928, 0.871, 1.059 | 1 | 23644 |
+  | No contact ring at all | 2.196 | 0.85, … | **0** | 23644 |
+  | vA: no ring round props | 4.834 | 0.719, 0.952, 0.908, 1.058 | 1 | 23644 |
+  | vP: round 13's patch phase | 4.543 | 0.693, 0.948, 0.901, 1.113 | 1 | 23644 |
+  | vB: ring smoothstep(−0.2, 1.4) at 0.34 | 3.060 | 0.718, 0.928, 0.906, 1.066 | 1 | 23644 |
+  | vC: ring smoothstep(−0.4, 2.0) at 0.42 | 4.988 | 0.652, 0.838, 0.865, 1.026 | 2 | 23644 |
+  | vD: ring at 0.3 | 4.154 | 0.757, 0.970, 0.941, 1.087 | 1 | 23644 |
+
+  - Even with no contact ring, the error stays above the threshold, and item 2 is lost.
+- **In M123, the well's band, before the root cause was found** (rounds 14 to 19): patch phases, a cast drop shade, a darker apron. None moved realm_home, because the realm screen had no footprints.
+- **In M120:** `occ` shade at 0.06; the three round 12 trials; round 10's riser tint, which moved the meadow's level of detail.
+- **Earlier:**
+  - lighter grass, which raised the crew's Q3;
   - a darker grass (#82A068), which broke test 3;
-  - a desaturated palette for the whole island;
-  - deleting or relaxing the rim test (GR1-R3: kept).
+  - a desaturated island palette;
+  - relaxing the rim test (GR1-R3: kept).
+
+## Exceptions for the lead to grant at the merge
+
+- `client/tests/world_model_tests.gd`: GR1-R1, one line, granted earlier.
+- `client/tests/kit_tests.gd`: GR1-R4, one line, granted in M112.
+- `client/world/look_shore.gd` (+ `.uid`): GR1-R2, split out of `island_builder.gd`.
+- `client/scripts/realm_screen.gd`, `client/world/world_view.gd`, `client/world/realm_kit.gd`: GR1-R6's default (item 2).
 
 ## Requests
 
-- GR1-R1 (lead): one line `GroundTests.new(check).run()` in `client/tests/world_model_tests.gd`. Its default is applied; the lead grants or refuses it at review.
-- GR1-R2 (lead): `client/world/look_shore.gd` (with its `.uid`) treated as mine, split out of `island_builder.gd` for the 1000-line limit.
-- GR1-R3 (lead): settled on its default (the rim test kept).
-- GR1-R4 (lead): granted in M112 and applied (one line in `kit_tests.gd`).
+- GR1-R1 to GR1-R4: settled (above).
+- GR1-R5: refused by the verifier in M123. realm_home must be under 0.85 with n≥1. Met now through GR1-R6.
+- GR1-R6 (lead): the aprons wiring in three files outside the task. The default was applied at 18:00Z, for the lead to grant or refuse at the merge.

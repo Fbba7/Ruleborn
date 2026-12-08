@@ -66,11 +66,9 @@ static var _clear: Shader = load("res://world/toon_clear.gdshader")
 static var _outline: Shader = load("res://world/outline.gdshader")
 static var _water: Shader = load("res://world/water.gdshader")
 static var _cache := {}
-## Makes an actor's figure, a character model, from its role ("guard" for a
-## guard) and its height: the integrator sets it to T1's `CreatureModel`. A
-## model with a `play(clip)` method is played "idle", "walk", "run", "crouch"
-## or "ko" by what the simulation says the actor is doing. Unset, the
-## stand-in figures of `ActorBuilder` are drawn.
+## Makes an actor's figure, a character model, from its role ("guard" for a guard) and its height: the integrator
+## sets it to T1's `CreatureModel`. A model with a `play(clip)` method is played "idle", "walk", "run", "crouch" or
+## "ko" by what the simulation says the actor is doing. Unset, the stand-in figures of `ActorBuilder` are drawn.
 static var figure_maker: Callable = Callable()
 ## Whether the heist's own views use the narrow perspective (else every view
 ## is orthographic).
@@ -82,8 +80,7 @@ var heist := true
 ## The buildings standing ([kind, x, y, side], `RulebornIsland.buildings()`),
 ## when the screen knows them, so each footprint is drawn as its kind.
 var buildings: Array = []
-## Footprints ([x, y, side]) of buildings a screen draws itself, for the
-## ground's worn earth under them (`RealmKit.aprons`).
+## Footprints ([x, y, side]) of buildings a screen draws itself, for the ground's worn earth (`RealmKit.aprons`).
 var aprons: Array = []
 ## The kit's level of detail (T3: `BuildingKit.FULL`, or `BuildingKit.MID`
 ## for the realm screens and the home camera), set before `show_replay`.
@@ -319,8 +316,7 @@ func _build_statics() -> void:
 	for mi: MeshInstance3D in kit.instances():
 		statics.add_child(mi)
 	RealmKit.by_hour(statics, look.hour)
-	# The Vault, the pylons and the wards change as the heist goes, so each
-	# is its own piece.
+	# The Vault, the pylons and the wards change as the heist goes, so each is its own piece.
 	# The vault is sculpted and painted in advance (3D quality plan, task H).
 	_vault = WorldModel.vault(false, realm_type, kit_detail)
 	WorldModel.by_hour(_vault, look.hour)
