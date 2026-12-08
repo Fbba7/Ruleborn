@@ -1,6 +1,6 @@
 # 3D1-LL1-light: three tones and the key light (audit)
 
-Branch `claude/3d-light`, against main `e56abaf1` (the D28 round; earlier rounds against `92601443`). The card is in
+Branch `claude/3d-light`, last against main `d37a8067` (section "Restart, cycle 294"); against main `e56abaf1` in the D28 round (earlier rounds against `92601443`). The card is in
 `docs/art/3d-quality/phase1-tasks.md` (3D1-LL1-light). The pictures in each
 round's folder are the audit set (`tools/render/audit.py`) and the realm
 sheets: one column, rows top to bottom heart, skyfield, crystalline,
@@ -206,6 +206,46 @@ The headless suites (`LookLightShadowsTests`, which runs `LookLightCardsTests`):
 - `main-vs-m107-heist_close.jpg`, `-heist_play.jpg`, `-heist_dusk.jpg`, `-heist_world.jpg`, `-realm_home.jpg`: half size.
 - `main-vs-m107-heist_play-crop.jpg`: the house and the vault at full size.
 - `main-vs-m107-house-crop.jpg`: the house's foot, for the contact ring.
+
+## Restart, cycle 294: re-rendered on main `d37a8067` (8 December 2026)
+
+3D1-WM1-buildings is merged. The branch holds main `d37a8067` (merge `f59c1a04`), with WM1's follow-up (`patches/wm1-followup.patch`: the ease reads `world_model.gdshaderinc` and covers `world_model_batch.gdshader`). Both sides were rendered with `tools/render/audit.py` on the same main: main at `d37a8067`, the branch at `f59c1a04`. The pictures are in `restart/` (main on the left). No look was tuned in this round.
+
+**Blind pick against main** (one judge, a fresh shuffle, sides shuffled per pair, 2x zooms; decoded afterwards):
+
+| Shot | Pick | Size |
+|---|---|---|
+| heist_play | main | slight |
+| heist_world | main | slight |
+| heist_close | branch | slight |
+| heist_dusk | main | slight |
+| realm_home | branch | close to clear |
+
+What the judge saw:
+- Main has more contrast, deeper tree and rock shadows, and the pond's ripples stand out more.
+- The branch is brighter and flatter. Its figures in heist_close read more cleanly, with a tighter lantern glow and no white bloom on the guard. realm_home is brighter on the branch, and its buildings stand off the ground.
+- The judge called the branch's pond "pale cyan". Sampled, it is darker than main's: mean RGB 30/134/160 against 36/139/176 in heist_play. Its ripples have a little less contrast.
+- Stray grounding marks show on both sides: a dark blob under the grass tufts south of the house on main, and a fine stipple on the branch.
+
+**heist_play scores** (the judge's own, blind; the owner's calibration of 5/20 in mind):
+- Both sides scored 8/20, on lines 1–10 of `reference/README.md`.
+- On this task's lines (2 three tones, 3 grounding, 6 accent), each side scored 1, 1, 1: 3 of 6, which is 10/20 when scaled.
+
+**Measures** (`audit.json`, `work/<shot>/measure.json`):
+
+| Shot | Q12 foot ratio, main | Q12, branch | Q3 worst figure, main | Q3, branch | Draw calls, main / branch | Mesh triangles, main / branch |
+|---|---|---|---:|---:|---|---|
+| heist_play | 0.882 | 0.911 | 0.245 | 0.239 | 90 / 90 | 58718 / 58712 |
+| heist_world | 0.885 | 0.920 | 0.243 | 0.239 | 89 / 89 | 58408 / 58402 |
+| heist_close | 0.933 | 0.942 | 0.182 | 0.173 | 81 / 81 | 53606 / 53600 |
+| heist_dusk | 0.899 | 0.908 | 0.302 | 0.283 | 89 / 90 | 58504 / 58504 |
+| realm_home | 0.862, 1.021, 0.975, 1.116 | 0.767, 1.015, 0.757, 1.049 | no figures | no figures | 95 / 95 | 23885 / 23877 |
+
+- **heist_dusk's extra draw call is the light cards.** They are this task's dusk and night windows and lamps: one MultiMesh, hidden by day, inside D31.
+- **The mask pass counts the cards as ground** (`tools/render/mask_pass.gd` classes anything under `statics` as ground). That is why figure c0 shows 750 pixels at dusk on the branch against 2291 on main: its solo mask is the same 2830 pixels on both sides, and in the beauty pass c0 looks the same on both sides. It is a measuring artifact in a file outside this task. LL1-R14 asks for it; its default is to leave it.
+- **R17, realm_home's feet:**
+  - On main, none of realm_home's four buildings is shadowed (Q12 under 0.85).
+  - On the branch, two are (0.767 and 0.757), because the models' tint ease darkens their feet. `MODEL_UNDER` is left at 1.05: widening it would be a look change, so any more is left for 3D1-LL1-life.
 
 ## M118: M109's three defects, against main `2ca4e6d3`
 

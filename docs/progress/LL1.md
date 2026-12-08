@@ -1,31 +1,48 @@
 # LL1 light and look track: progress
 
-- Status: Amber. 3D1-LL1-light is reopened for M118, which covers M109's three defects. All three are fixed, each with a test that fails before the fix. A fourth piece that took no ease is also fixed: the sculpted world models. The task is not yet handed off, because its review waits until 3D1-WM1-buildings merges.
-- Progress: 1 of 3 tasks merged (3D1-LL1-shadows, at b4cdf494). 3D1-LL1-light is in progress: M118's fixes are pushed, and the merge of main and the full checks are still to do. 3D1-LL1-life is not started.
+- Status: Green. 3D1-LL1-light is ready for the verifier (cycle 294's restart): main `d37a8067` merged, before and after re-rendered on it, full checks passed.
+- Progress: 1 of 3 tasks merged (3D1-LL1-shadows, at b4cdf494). 3D1-LL1-light is ready. 3D1-LL1-life is not started.
 - Done:
   - the colour fix, three soft tones, D26's shade floor, light cards, undersides and the ground ease;
   - the kit's ink, kept (D28);
   - M101's five points and M107;
-  - M118:
-    - the grounding patches eased, so the house walls have no halo;
-    - the figures' sky share, so the figures have no white bloom;
-    - the water eased, so the pond has no pale diamond;
-    - the world models' sun tints eased.
-- Next:
-  1. When 3D1-WM1-buildings merges, merge main.
-  2. Re-render the pictures and re-run the blind pick.
-  3. Run the full checks.
-  4. Hand off.
-- Blocked by: 3D1-WM1-buildings, which must merge before the review. LL1-R9 (`client/project.godot` as an exception) must be granted at the merge. LL1-R12 asks for two lines in WM1's `world_model.gdshader`; it does not block. LL1-R13: R12's patch is ready but left out (default: leave it out).
+  - M118: grounding patches, figures' sky share, water and the world models' sun tints, all eased;
+  - cycle 294: main `d37a8067` merged (`f59c1a04`), re-rendered with `tools/render/audit.py`, R17 checked.
+- Next: the verifier's review.
+- Blocked by: none. LL1-R9 (`client/project.godot` as an exception) must be granted at the merge. LL1-R13 and LL1-R14 are open with defaults; neither blocks.
 - Owner decision needed: none.
 
 | Deliverable | Weight (h) | Status | Evidence |
 |---|---:|---|---|
 | 3D1-LL1-shadows: shadows and grounding (F1) | | merged (b4cdf494) | docs/art/3d-quality/audit/shadows/README.md |
-| 3D1-LL1-light: three tones, key light | | in progress: M118 fixed, waiting for WM1 to merge | docs/art/3d-quality/audit/light/README.md |
+| 3D1-LL1-light: three tones, key light | | ready (see the handoff, cycle 294) | docs/art/3d-quality/audit/light/README.md |
 | 3D1-LL1-life: glow and life | | not started | |
 
 ## Handoff
+
+### 3D1-LL1-light, restart cycle 294: ready (8 December 2026)
+
+**State:** ready for the verifier. The code is the merge `f59c1a04` (main `d37a8067` into the branch, after 3D1-WM1-buildings merged at fb8e52d6); later commits touch only docs and this status.
+
+**What was done this round:**
+1. Merged main `d37a8067`. No conflict in owned code; WM1's follow-up (the ease read by `world_model.gdshaderinc` and `world_model_batch.gdshader`, LL1-R12's grant) is in.
+2. Re-rendered before (main `d37a8067`) and after (branch `f59c1a04`) with `tools/render/audit.py`, same main, same shots. Pictures, main on the left: `docs/art/3d-quality/audit/light/restart/main-vs-branch-{heist_play,heist_world,heist_close,heist_dusk,realm_home}.jpg`. Full write-up: `docs/art/3d-quality/audit/light/README.md`, section "Restart, cycle 294".
+3. Ran the full checks (`tools/run_checks.sh`) on `f59c1a04`: see "Checks" below.
+4. No look was tuned (M118 kept the scope to its three defects).
+
+**Blind pick against main** (one judge, fresh shuffle, sides shuffled, decoded afterwards): heist_play main, slight; heist_world main, slight; heist_close branch, slight; heist_dusk main, slight; realm_home branch, close to clear. Main keeps deeper cast shadows and more contrast; the branch is brighter and cleaner on figures (no white bloom, tighter lantern glow) and lifts realm_home's buildings off the ground. The judge's "pale pond" was sampled and is wrong: the branch's pond is darker (RGB 30/134/160 against 36/139/176).
+
+**Score** (scoring sheet, judge blind, heist_play, D21 whole picture): main 8/20, branch 8/20, no line at 0. This task's lines 2 (three tones), 3 (grounding), 6 (accent): main 1/1/1, branch 1/1/1, 10/20 scaled each. The gain is not "clear" on heist_play; the verifier rates it under the plan's section 8.
+
+**Measures:** Q12 foot ratio better on every heist shot (heist_play 0.882 to 0.911, heist_world 0.885 to 0.920, heist_close 0.933 to 0.942, heist_dusk 0.899 to 0.908). Q3 worst figure 0.245 to 0.239 (heist_play). Draw calls equal but heist_dusk +1 (the light cards, one MultiMesh, inside D31); triangles equal or 6 fewer.
+
+**R17 (realm_home's `MODEL_UNDER`):** left for 3D1-LL1-life. On main none of realm_home's four buildings is shadowed (Q12 under 0.85); on the branch two are (0.767, 0.757) through the models' tint ease. `MODEL_UNDER` stays 1.05: widening it is a look change, outside M118's scope.
+
+**Dusk c0 Q3 (750 against 2291 pixels):** a measuring artifact. `tools/render/mask_pass.gd` (not mine) classes everything under `statics` as ground, so the light cards cover c0 in id.png; c0's solo mask is 2830 pixels on both sides and it looks the same in the beauty pass. Filed as LL1-R14 (default: leave it).
+
+**Open requests:** LL1-R9 (`client/project.godot`: three shader globals, an exception at the merge; `owners.py diff` shows only that file outside my paths), LL1-R13 (R12's sky-share patch left out, default leave it), LL1-R14 (mask pass, default leave it). LL1-R12 is granted and done.
+
+**Kept:** D35's rim, D26's shade floor, D28's ink, D31's budget.
 
 ### 3D1-LL1-light, M118: M109's three defects (8 December 2026)
 

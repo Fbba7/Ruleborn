@@ -9,12 +9,12 @@
   "task_state": "in_progress",
   "claimed_at": "2026-12-08T10:22:17Z",
   "lease_until": "2026-12-08T23:05:00Z",
-  "updated_at": "2026-12-08T20:05:00Z",
-  "expected_next_update_by": "2026-12-08T20:50:00Z",
+  "updated_at": "2026-12-08T21:05:00Z",
+  "expected_next_update_by": "2026-12-08T21:50:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "b1db7d14",
-    "next_step": "Rebased on main 552905b2f (3D1-WM1-buildings merged at fb8e52d6): claude/3d-light is 9dbc27061, with the follow-up that eases WM1's models through their shared include and batch shader (test first: 3 checks failed without it, 0 with it) and the colour test's halo line wrapped to 120 columns. Full checks running on 2e33c1102, whose client, sim, server and tools trees are identical to 9dbc27061's (only main's docs differ). Renders of the branch and main for the blind pick are running; then the pictures and score, then record and ready. LL1-R12 stays out (LL1-R13): no look tuning this round."
+    "next_step": "Merged main d37a8067 (cycle 294) at f59c1a04; before (main d37a8067) and after (f59c1a04) re-rendered with tools/render/audit.py, pictures in docs/art/3d-quality/audit/light/restart/; full checks running on f59c1a04; then ready."
   },
   "precheck": null,
   "gate_request": null,
@@ -156,6 +156,11 @@
       "id": "M118",
       "state": "acknowledged: defects only, no look tuning; AC1's rim line kept (M116); review waits for 3D1-WM1-buildings and a rebase on that main",
       "at": "2026-12-08T10:22:17Z"
+    },
+    {
+      "id": "cycle-294-launch",
+      "state": "acknowledged: merge main, re-render before and after on it (tools/render/audit.py), full checks, ready; R17 left for 3D1-LL1-life (handoff)",
+      "at": "2026-12-08T20:10:00Z"
     }
   ],
   "requests": [
@@ -344,9 +349,23 @@
       "due": "2026-12-09T00:51:50Z",
       "default": "Leave it out; the patch stays in docs/art/3d-quality/audit/light/patches/ for a later look task.",
       "escalate_to": "overseer"
+    },
+    {
+      "id": "LL1-R14",
+      "from": "LL1",
+      "to": "lead",
+      "ask": "The mask pass classes everything under the view's statics as ground, so LookLightCards (one MultiMesh, dusk and night only) covers figure c0 in heist_dusk's id.png: c0 measures 750 pixels on the branch against 2291 on main, though its solo mask is 2830 on both sides and it looks the same in the beauty pass. Ask: have the owner of tools/render/mask_pass.gd class LookLightCards as hidden (or a marker) in _classify, so Q3 at dusk measures the figure, not the cards.",
+      "files": [
+        "tools/render/mask_pass.gd"
+      ],
+      "blocking": false,
+      "created_at": "2026-12-08T21:05:00Z",
+      "due": "2026-12-09T03:05:00Z",
+      "default": "Leave it; it affects only heist_dusk's Q3 for c0, and the README records it as a measuring artifact.",
+      "escalate_to": "lead"
     }
   ],
   "answers": [],
   "notes": "3D1-LL1-light reopened by D35/M118 on M109's three defects only. Fresh session, Opus 5.5 at effort high. Superpowers skills read from docs/process/superpowers/.",
-  "next_step": "Rebased on main 552905b2f (3D1-WM1-buildings merged at fb8e52d6): claude/3d-light is 9dbc27061, with the follow-up that eases WM1's models through their shared include and batch shader (test first: 3 checks failed without it, 0 with it) and the colour test's halo line wrapped to 120 columns. Full checks running on 2e33c1102, whose client, sim, server and tools trees are identical to 9dbc27061's (only main's docs differ). Renders of the branch and main for the blind pick are running; then the pictures and score, then record and ready. LL1-R12 stays out (LL1-R13): no look tuning this round."
+  "next_step": "Merged main d37a8067 (cycle 294) at f59c1a04; before (main d37a8067) and after (f59c1a04) re-rendered with tools/render/audit.py, pictures in docs/art/3d-quality/audit/light/restart/; full checks running on f59c1a04; then ready."
 }
