@@ -9,12 +9,12 @@
   "task_state": "working",
   "claimed_at": "2026-12-08T06:46:28Z",
   "lease_until": "2026-12-08T10:00:32Z",
-  "updated_at": "2026-12-08T07:00:32Z",
-  "expected_next_update_by": "2026-12-08T07:45:32Z",
+  "updated_at": "2026-12-08T07:26:35Z",
+  "expected_next_update_by": "2026-12-08T08:11:35Z",
   "long_run": null,
   "progress_marker": {
-    "last_green_sha": "f2fc12b4cb51cc96e6a68cc08c3f76a34f765151",
-    "next_step": "WM1-R8 and WM1-R9 applied with the _home_town test (f2fc12b4; 549 ok, 25 server-bound). Rendering the audit set before (main 0d9d61a7) and after (branch); then compare, blind re-score, full checks, code review, ready."
+    "last_green_sha": "eb7a68e0899f83774ec8fcfe29fd2b4887182ce6",
+    "next_step": "eb7a68e0: sky hour relights the models, heist pieces at MID (550 ok, 25 server-bound). Audit set re-rendered on main 0d9d61a7 and the branch (final/); blind comparison and code review running; then full checks, handoff, ready."
   },
   "precheck": null,
   "gate_request": null,
@@ -116,6 +116,20 @@
       "ask": "For the overseer (D28). Measured at the play camera (WM1.md, Handoff): the vault covers 0.94x the guardian post, 0.97x the star well, 1.09x the storehouse, 1.26x the hearth and 1.68x the garden. 1.5x every sculpted kind needs the vault about 1.26x bigger; in the sneak still that hides crew c0's head (30% seen, Q4 needs 80%; it fails past about 1.17x), puts its foot past its tile and makes it about 2x the hero piece's size, against D28's 'about 1.6 times'. 1.5x the kit's keeper's spire (side 3) would need about 1.67x. Which should give way? Round 14 applied the default: 1.50x the hearth, 2.00x the garden, 1.29x the storehouse; the storehouse's 1.5x is stopped by the heist test's 3.0 m width, not by Q4 (c0 0.945).",
       "default": "the spires (star well, guardian post) and the kit's kinds stay out of the area comparison, as they are out of the height one; the vault's upper part (drum top and dome, foot unchanged) grows until it covers 1.5x every broad building (storehouse, hearth, garden), as long as every head by it stays at least 80% seen; if Q4 stops it first, it stops there and the handoff gives the ratio reached",
       "answer": "answered by D29 (LEAD-OV12, OV-R12, M102, cycle 262): the second reading; round 14 meets it"
+    },
+    {
+      "id": "WM1-R12",
+      "to": "lead (for the overseer, as D31 was)",
+      "ask": "a stated budget exception for 3D1-WM1-buildings' draw calls (plan section 8, rule 6): each sculpted model is two draws, its body and its 'Ground' contact patch, which LL1's shadow code reads, so they cannot be merged. Against main 0d9d61a7: heist_play and heist_dusk 93 calls (main 89, +4), heist_close 81 (=), realm_home 103 (93, +10), builder 100 (88, +12). Triangles: heist 83,260 in all (main 84,624, -1,364), its mesh 57,641 (56,820, +821; within section 21.3's 60,000 shared with KT1-props), realm_home 28,107 (27,587, +520), builder 37,669 (35,500, +2,169). Every frame stays far inside its 150 calls.",
+      "default": "granted as stated at merge, as D31 was for the light task; if refused, I merge each screen's ground patches into one draw per layer (about one round)",
+      "answer": null
+    },
+    {
+      "id": "WM1-R13",
+      "to": "lead",
+      "ask": "extend WM1-R5's world_view.gd exception by one line in set_sky_hour: RealmKit.by_hour(statics, look.hour) becomes WorldModel.relight(statics, look.hour), the fix for the code review's finding that the sky hour did not relight the sculpted models. world_view.gd's diff against main is now three one-line hooks (build, stand, relight) and the file stays at 1000 lines",
+      "default": "granted at merge, as WM1-R5 was",
+      "answer": null
     }
   ],
   "answers": [],
