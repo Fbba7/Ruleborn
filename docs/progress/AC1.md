@@ -1,34 +1,40 @@
 # AC1 actors track: progress
 
-- Status: Yellow, blocked on 3D1-LL1-light (the card's merge order); the session waits. 3D1-AC1-actors: rounds 1 to 4 and the outline picture (D16) are on `claude/3d-actors`. The sneak is played in the scene (AC1-R6 and AC1-R8, M97 and M98).
+- Status: Green. 3D1-AC1-actors merges on today's main's light (D34); main 698f0edb is merged in, the pictures are rendered on it, and the full checks run on the branch's head.
 - Progress: 0 of 1 task merged.
 - Done:
   - each crew member wears a scarf that spreads into a collar, in its role's colour with an ink rim;
+  - a guard wears a deep red sash under a gold trim and carries a lantern;
   - figures take their own paint in the scene;
   - figures sharing a tile are drawn apart;
   - each of the slice's cast has a sneak clip, played for the crouch gait;
-  - Q3 is lower on every figure.
-- Next: when 3D1-LL1-light is on main, merge main in, re-render every picture (the outline picture too) on its world, then run the full checks and the owners diff, and set `ready_sha`.
-- Blocked by: 3D1-LL1-light (the card's merge order). AC1-R7 (LEAD-OV11, the outline's seam) is with the overseer, and the default applies meanwhile.
+  - Q3 is lower than main's on every figure, in every picture.
+- Next: the full checks and the owners diff, then `ready_sha` for the lead's verifier.
+- Blocked by: nothing. AC1-R7 (LEAD-OV11, Q3 under 5%) is with the overseer, and the default applies.
 - Owner decision needed: none.
 
 | Deliverable | Weight (h) | Status | Evidence |
 |---|---:|---|---|
-| 3D1-AC1-actors: characters in the scene (L5), the sneak (L6) | | claimed; rounds 1 to 4 done, waiting on 3D1-LL1-light | docs/art/3d-quality/audit/actors/README.md |
+| 3D1-AC1-actors: characters in the scene (L5), the sneak (L6) | | rounds 1 to 5 done, on main 698f0edb | docs/art/3d-quality/audit/actors/README.md |
 
 ## Handoff
 
 ### Where it stands
-Branch `claude/3d-actors`, started on main fb5721bd. The pictures, tables and
-scores of every round are in `docs/art/3d-quality/audit/actors/README.md`:
-- `before/`;
-- `round1/` to `round4/` (the four heist audit pictures and `audit.json` in each);
-- `round3/gaits.jpg`;
-- `round4/collar.jpg`;
-- `outline-d16.jpg`.
+Branch `claude/3d-actors`, started on main fb5721bd, with main 698f0edb
+merged in (no rebase). D34: AC1 merges on today's main's light while
+3D1-LL1-light is parked, rated by its own blind comparison.
 
-All the pictures are rendered on today's main, before 3D1-LL1-light. They are
-rendered again on LL1's world before the task is marked ready.
+The pictures, tables and scores of every round are in
+`docs/art/3d-quality/audit/actors/README.md`:
+- `before/`: main 698f0edb, the four heist audit pictures, `audit.json` and
+  `lost_before.jpg`;
+- `round5/`: the after pictures, same settings, `audit.json`, `lost.jpg` and
+  `compare_play.jpg` (before left, after right);
+- `round1/` to `round4/`, `round3/gaits.jpg`, `round4/collar.jpg` and
+  `outline-d16.jpg`: the earlier rounds, on main fb5721bd.
+
+The main picture for the blind comparison is `heist_play`
+(`before/heist_play.jpg` against `round5/heist_play.jpg`).
 
 ### Scores (lines 1, 3 and 6 of the scoring sheet)
 | | Line 1 outline | Line 3 grounding | Line 6 accent | Total |
@@ -38,66 +44,76 @@ rendered again on LL1's world before the task is marked ready.
 | round 2 | 1 | 1 | 1 | 3 of 6, 10 of 20 |
 | round 3 | 1 | 1 | 1-2 | 3-4 of 6, 10-11 of 20 |
 | round 4 | 1 | 1 | 2 | 4 of 6, 12 of 20 |
+| round 5 | 1 | 1 | 2 | 4 of 6, 12 of 20 |
 
-### Q3 per figure (the play shot; the card's goal is under 5%)
-| figure | before | round 3 | round 4 |
-|---|---|---|---|
-| c0 | 0.124 | 0.067 | 0.053 |
-| c1 | 0.185 | 0.154 | 0.127 |
-| c2 | 0.149 | 0.108 | 0.090 |
-| g0 | 0.243 | 0.121 | 0.121 |
-| g1 | (not measured) | 0.135 | 0.134 |
+**What is missing for a higher score:**
+- line 1: Q3 under 5% on every figure. Only c0 is under 5% (close 0.049,
+  dusk 0.046) and c2 in the play shot (0.033). c1 and the guards stay
+  over 10%;
+- line 3: the guards' pale glass still reads light against the lit grass.
 
-- c0 is under 5% in the close shot (0.049) and at dusk (0.046).
-- No other figure is under 5% yet. What is left is mostly the mid-gray seam
-  where the outline's soft edge meets the paint (AC1-R7, sent to the
-  overseer as LEAD-OV11).
-- That seam belongs to `creature_outline.gdshader` and `creature_look.gdshaderinc`,
-  which are not AC1's files. The default applies: best effort, numbers per
-  figure here, and the verifier judges the result with the outline picture.
+### Q3 per figure (main 698f0edb -> round 5; the card's goal is under 5%)
+| figure | play | world | close | dusk |
+|---|---|---|---|---|
+| c0 | 0.138 -> 0.055 | 0.123 -> 0.055 | 0.142 -> 0.049 | 0.048 -> 0.046 |
+| c1 | 0.153 -> 0.140 | 0.182 -> 0.136 | 0.186 -> 0.112 | 0.142 -> 0.112 |
+| c2 | 0.148 -> 0.033 | 0.157 -> 0.091 | 0.136 -> 0.092 | 0.158 -> 0.083 |
+| g0 | 0.245 -> 0.117 | 0.243 -> 0.117 | (not in shot) | 0.302 -> 0.157 |
+| g1 | 0.197 -> 0.106 | 0.135 -> 0.133 | 0.150 -> 0.136 | 0.142 -> 0.136 |
+
+- Most of what is left lies inside the figure, where the body paint's
+  value is near the lit grass's. The outline's edge ring holds about 20 to
+  25% of it. Bringing every figure under 5% needs the value decision of
+  AC1-R7 (LEAD-OV11, D29). The default applies: best effort, the numbers
+  per figure here, and the verifier judges it with the pictures.
+- Heights (Q2) and the Q11 words are the same as main's in all four
+  pictures.
 
 ### The card's done-when, item by item
-- **Own shadow:** each figure keeps its own shadow and ground ring. This is
-  unchanged from main, and LL1-shadows' blob is kept.
-- **Q3 under 5%:** met for c0 only (above). The rest waits on AC1-R7.
+- **Own shadow:** each figure keeps its own shadow and ground ring.
+  Shadow triangles are the same as main's in every shot.
+- **Q3 under 5%:** met for c0 in the close and dusk shots, and for c2 in
+  the play shot. Every other figure is under main's, but over 5% (above).
 - **Crew told from guards at a glance:**
   - each crew member has a collar of its role's colour, edged in ink, round
     its neck, and a guard has none;
-  - a guard carries a deep red sash under a gold trim, and a lantern;
-  - in round 3, the guard's gear became one mesh (`guard_gear`).
+  - a guard carries a deep red sash (#761222) under a gold trim, and a
+    lantern, as one mesh (`guard_gear`).
 - **The sneak:**
   - each of the slice's cast has a sneak clip, made from its walk: slower,
     low on its legs and leaning in (`round3/gaits.jpg`, rows walk, sneak,
     run);
   - `FxMotion.model_clip` returns "sneak" for the crouch gait (M97), and
     `heist_fx_tests.gd` expects it (M98);
-  - a model without a sneak walks;
-  - the crouch speed line (0.6) is main's, so a sneak plays slower than its
-    clip's own pace. It is still told apart from the walk, and the feet are
-    not readable at 40 px.
-- **Outline on and off (D16):** see `outline-d16.jpg`. **Recommendation:**
-  - keep the thin outline on the figures, at 1.5 px, dark in the figure's
-    own tone;
-  - drop it from the world, as D16 says;
-  - without it, at the play camera, the featherkin melts into its ring and
-    the guards read as smudges.
-- **Shared tiles (Q4):**
-  - `ActorBuilder.spread` draws the figures on one tile apart, sideways on
-    the screen;
-  - the spread is capped and deterministic, and the rules' positions (the
-    actors' roots) are unchanged;
-  - the emberling, which stood behind the guard by the vault, now shows
-    beside it, its head clear.
-- **A simpler figure at distance:** not needed. The triangles are under
-  main's in every shot (84598 against 84694 on heist_play).
+  - a model without a sneak walks.
+- **Outline on and off (D16):** see `outline-d16.jpg` (round-3 figures; the
+  outline has not changed since). **Recommendation:** keep the thin outline
+  on the figures, at 1.5 px, dark in the figure's own tone; drop it from
+  the world, as D16 says.
+- **Shared tiles (Q4):** `ActorBuilder.spread` draws the figures on one tile
+  apart, sideways on the screen, capped and deterministic; the actors'
+  rule positions are unchanged.
+- **A simpler figure at distance:** not needed (triangles under main's in
+  play, world and dusk).
 - **art/design/:** not edited.
 
-### Budget
-- heist_play has 84598 triangles against main's 84694, and 90 draw calls
-  against main's 89.
-- The one extra call is the crew's scarves, sharing one material. This is
-  AC1-R5 way (a), granted under M93.
-- The guard's gear adds no call.
+### Budget (M93: stated, not hidden)
+| shot | main 698f0edb (triangles / calls) | round 5 |
+|---|---|---|
+| heist_play | 84934 / 90 | 84838 / 91 |
+| heist_world | 84624 / 89 | 84528 / 90 |
+| heist_close | 76438 / 81 | 76654 / 83 |
+| heist_dusk | 84672 / 89 | 84576 / 90 |
+
+- Each crew member's scarf is one draw call (three). The guard's sash and
+  lantern are one mesh, one call fewer per guard seen (AC1-R5 way (a),
+  M93). The net is +1 call where both guards are seen, and +2 calls and
+  +216 triangles in the close shot, where only g1 is seen. Round 4 was the
+  same.
+- Triangles are under main's in play, world and dusk. Shadow triangles are
+  equal everywhere. The frame stays far inside the heist's 150 calls.
+- The guards' glass ink (AC1-R10) was dropped: it cost +4 calls and +1440
+  triangles on heist_play.
 
 ### Files outside the owned list (granted)
 - `client/tests/creature_tests.gd`: the chain to ActorTests (M89) and
@@ -109,9 +125,8 @@ rendered again on LL1's world before the task is marked ready.
   exact.
 - `client/tests/run.gd` equals main's.
 
-### Before ready
-1. 3D1-LL1-light is on main. Merge main in (no rebase).
-2. Re-render `before`-matched after pictures and `outline-d16.jpg` on that
-   main. Check the Q3, Q4, Q11 and budget lines against that main.
-3. Run `bash tools/run_checks.sh` (start, wait, result, record), then the
-   owners diff. Set `ready_sha`.
+### Withdrawn requests
+- AC1-R9 (the outline's shader): withdrawn. The edge ring holds only about
+  20 to 25% of the lost pixels, so it would not bring the figures under 5%.
+- AC1-R10 (the guards' glass ink): withdrawn; its default applied (code and
+  test removed, budget back under main's triangles).

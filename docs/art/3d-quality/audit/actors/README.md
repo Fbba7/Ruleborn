@@ -3,14 +3,16 @@
 Each round's four heist pictures (`heist_play`, `heist_world`, `heist_close`,
 `heist_dusk`), rendered with `python3 tools/render/audit.py <dir> --only
 heist_play,heist_world,heist_close,heist_dusk` at the same settings as
-`before/` (main fb5721bd). Each folder's `audit.json` holds the mask figures
-and the `budget:` line.
+`before/`. Rounds 1 to 4 were rendered against main fb5721bd; for round 5,
+`before/` was rendered again on main 698f0edb (D34: AC1 merges on today's
+main's light). Each folder's `audit.json` holds the mask figures and the
+`budget:` line.
 
 The task is scored on lines 1 (outline), 3 (grounding) and 6 (accent) of the
 scoring sheet in [`../../reference/README.md`](../../reference/README.md),
 0 to 2 each, scaled to 20.
 
-## Before (main fb5721bd)
+## Before (main fb5721bd; `before/` now holds main 698f0edb)
 
 - **Line 1, outline: 1.** Each figure has its ink line, but at play size a
   dark kind (the emberling) sinks into the carpet and the guard by the vault
@@ -152,6 +154,76 @@ scoring sheet in [`../../reference/README.md`](../../reference/README.md),
   - Q3 under 5% on every figure (AC1-R7);
   - the sneak played in the scene (AC1-R8);
   - the pictures re-rendered on LL1's world before ready.
+
+## Round 5 (on main 698f0edb, D34)
+
+- **Why:** 3D1-LL1-light is parked (D34), so AC1 merges on today's main's
+  light. Main was merged in (no rebase) and `before/` was rendered again on
+  it with the same settings.
+- **What changed:**
+  - the guard's sash is a deeper red (#761222), so its value sits well under
+    the grass's;
+  - each figure's far floor is 0.72, so the shaded side of the body does not
+    sink to the ground's mid gray;
+  - **tried and reverted:** naming the guard's halo as a blob cut the guards'
+    Q2 height from 39 to 34 points, past the 8% tolerance;
+  - **tried and dropped:** an ink pass on the guard's glass body (AC1-R10).
+    It took g0 and g1 down about one point more, but cost one outline pass
+    per guard (+4 draw calls and +1440 triangles on heist_play), so the
+    budget went past main's. Without a grant before the full checks, the
+    default applied: the code and its test were removed.
+- **Pictures:** `round5/` (the four heist pictures and `audit.json`, main
+  698f0edb); `round5/compare_play.jpg` (the play shot's middle, before left,
+  round 5 right); `round5/lost.jpg` and `before/lost_before.jpg` (the
+  figure pixels Q3 counts as lost, in red).
+- **Q3 against the new `before/`** (main 698f0edb; the card's goal is under
+  5%):
+
+  | figure | play before | play r5 | world before | world r5 | close before | close r5 | dusk before | dusk r5 |
+  |---|---|---|---|---|---|---|---|---|
+  | c0 | 0.138 | 0.055 | 0.123 | 0.055 | 0.142 | **0.049** | 0.048 | **0.046** |
+  | c1 | 0.153 | 0.140 | 0.182 | 0.136 | 0.186 | 0.112 | 0.142 | 0.112 |
+  | c2 | 0.148 | **0.033** | 0.157 | 0.091 | 0.136 | 0.092 | 0.158 | 0.083 |
+  | g0 | 0.245 | 0.117 | 0.243 | 0.117 | | | 0.302 | 0.157 |
+  | g1 | 0.197 | 0.106 | 0.135 | 0.133 | 0.150 | 0.136 | 0.142 | 0.136 |
+
+  Every figure is at or under main's in every picture. g0 is out of the
+  close shot.
+- **Where the rest of Q3 is.** The lost pixels (`round5/lost.jpg`) lie
+  mostly inside the figure, where the body paint's own value is near the
+  lit grass's (the tidewalker's mint, the guard's pale glass). The
+  outline's edge ring holds about 20 to 25% of them. A darker rim alone
+  (AC1-R9, withdrawn) would not bring c1, g0 or g1 under 5%: that needs
+  the value decision of AC1-R7 (LEAD-OV11, D29).
+- **Heights and Q11** are the same as main's in all four pictures.
+- **Budget** (triangles / draw calls, shadow passes included):
+
+  | shot | main 698f0edb | round 5 |
+  |---|---|---|
+  | heist_play | 84934 / 90 | 84838 / 91 |
+  | heist_world | 84624 / 89 | 84528 / 90 |
+  | heist_close | 76438 / 81 | 76654 / 83 |
+  | heist_dusk | 84672 / 89 | 84576 / 90 |
+
+  - Shadow triangles are the same as main's in every shot.
+  - Each crew member's scarf is its own draw call (three); the guard's sash
+    and lantern are one mesh (`guard_gear`), one call fewer per guard seen.
+    The net is +1 call where both guards are seen (play, world, dusk), and
+    +2 calls and +216 triangles in the close shot, where only g1 is seen.
+    This was so in round 4 too (M93, AC1-R5 way (a)).
+  - The frame stays far inside the heist's 150 calls.
+- **Line 1: 1.** Q3 is roughly halved on most figures, and c0 and c2 are
+  at or near 5% in one shot or more, but c1 and the guards stay over 10%.
+- **Line 3: 1.** Each figure has its shadow and ring, and the bodies no
+  longer read washed pale; the guards are still pale against the lit grass.
+- **Line 6: 2.** As round 4: the crew's collars, and the guards' deeper
+  sash under its gold trim.
+- **Total: 4 of 6, 12 of 20.**
+- **Still missing:** Q3 under 5% on every figure (AC1-R7).
+- **The outline picture** (`outline-d16.jpg`) shows round-3 figures on main
+  fb5721bd. The outline itself has not changed since (AC1 does not own its
+  shader), so its recommendation stands; it is not rendered again, because
+  LL1's soft world it was to be rendered on is parked (D34).
 
 ## The outline on and off (D16)
 

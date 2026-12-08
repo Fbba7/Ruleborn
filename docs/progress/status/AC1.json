@@ -9,12 +9,12 @@
   "task_state": "working",
   "claimed_at": "2026-12-08T06:47:00Z",
   "lease_until": "2026-12-08T09:47:00Z",
-  "updated_at": "2026-12-08T07:16:00Z",
-  "expected_next_update_by": "2026-12-08T08:00:00Z",
+  "updated_at": "2026-12-08T07:27:13Z",
+  "expected_next_update_by": "2026-12-08T08:07:13Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "0a1a432f500fe9efd9305f736969aa1b13c64a8d",
-    "next_step": "D34: on today's main (0d9d61a). Round 5 rendered (scratch): guards' glass ink (AC1-R10), a deeper sash (#761222), far floor 0.72; the halo-as-blob rename reverted (it cut the guards' Q2 height 39 -> 34 pt, past the 8% tolerance). Q3 play: c0 .052 c1 .132 c2 .087 g0 .112 g1 .124 (main .127 .178 .129 .243 .135). Next: copy round5 and a refreshed before/ into the audit folder, README and handoff, AC1-R9 if granted, full checks by 19:00Z, owners diff, ready_sha"
+    "next_step": "D34: main 698f0edb merged in; round 5 in docs/art/3d-quality/audit/actors/round5 against a refreshed before/. Q3 play: c0 .055 c1 .140 c2 .033 g0 .117 g1 .106 (main .138 .153 .148 .245 .197); heights and Q11 equal main's; budget play 84838/91 vs 84934/90, close 76654/83 vs 76438/81 (scarves, M93). AC1-R9 and AC1-R10 withdrawn (glass ink removed). Next: full checks, owners diff, ready_sha"
   },
   "precheck": null,
   "gate_request": null,
@@ -152,7 +152,10 @@
       "created_at": "2026-12-08T07:00:00Z",
       "due": "2026-12-08T13:00:00Z",
       "default": "AC1 changes only the outline's edge in creature_outline.gdshader (the ink and width uniforms and the fragment's colour), names each line in its handoff and the owners diff, and the lead adds the file to the exceptions at the merge as D29 intends; creature_look.gdshaderinc stays as main's",
-      "escalate_to": "lead"
+      "escalate_to": "lead",
+      "state": "withdrawn",
+      "withdrawn_at": "2026-12-08T07:27:13Z",
+      "withdrawn_why": "the outline edge ring holds only about 20-25% of the Q3 losses (round5/lost.jpg); a darker rim would not bring c1, g0 or g1 under 5%. Nothing of creature_outline.gdshader or creature_look.gdshaderinc is changed"
     },
     {
       "id": "AC1-R10",
@@ -167,7 +170,10 @@
       "due": "2026-12-08T13:30:00Z",
       "default": "Unless granted before AC1's full checks (no later than 19:00Z), AC1 ships without the glass ink (_ink_glass removed, its test lines with it): the budget then stays at main's triangles or under on heist_play, with the one scarf call under M93, and the handoff gives both Q3 tables",
       "escalate_to": "lead",
-      "updated_at": "2026-12-08T07:16:00Z"
+      "updated_at": "2026-12-08T07:16:00Z",
+      "state": "withdrawn",
+      "withdrawn_at": "2026-12-08T07:27:13Z",
+      "withdrawn_why": "its default applied: _ink_glass and its test _guard_edge removed; budget back under main triangles on play, world and dusk (+1 call, the scarves under M93)"
     }
   ],
   "answers": [
@@ -204,5 +210,5 @@
       "answer": "granted (cycle 259, M98). Applied: heist_fx_tests.gd's crouch case expects \"sneak\" (line 290) and \"sneak\" joins the clips a figure may be played (line 294, the same check's condition, one line past 286-293 as the file stands); the check stays exact. A model without a sneak walks (CreatureModel.play), tested in actor_tests.gd"
     }
   ],
-  "next_step": "D34: on today's main (0d9d61a). Round 5 rendered (scratch): guards' glass ink (AC1-R10), a deeper sash (#761222), far floor 0.72; the halo-as-blob rename reverted (it cut the guards' Q2 height 39 -> 34 pt, past the 8% tolerance). Q3 play: c0 .052 c1 .132 c2 .087 g0 .112 g1 .124 (main .127 .178 .129 .243 .135). Next: copy round5 and a refreshed before/ into the audit folder, README and handoff, AC1-R9 if granted, full checks by 19:00Z, owners diff, ready_sha"
+  "next_step": "D34: main 698f0edb merged in; round 5 in docs/art/3d-quality/audit/actors/round5 against a refreshed before/. Q3 play: c0 .055 c1 .140 c2 .033 g0 .117 g1 .106 (main .138 .153 .148 .245 .197); heights and Q11 equal main's; budget play 84838/91 vs 84934/90, close 76654/83 vs 76438/81 (scarves, M93). AC1-R9 and AC1-R10 withdrawn (glass ink removed). Next: full checks, owners diff, ready_sha"
 }
