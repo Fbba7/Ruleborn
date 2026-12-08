@@ -97,6 +97,9 @@ func build(buildings: Array[Dictionary], colours: Dictionary, producers: Array, 
 	for m: MeshInstance3D in WorldModel.placed(g, BuildingKit.MID):
 		WorldModel.by_hour(m, view.look.hour, WorldModel.sun_of(view))
 		add_child(m)
+	# The town's sculpted buildings join the view's one batch (M119: no more
+	# draws than main).
+	WorldModel.rebatch(view.world)
 	for p: Dictionary in producers:
 		var home := _find(str(p["kind"]))
 		if home.is_empty():

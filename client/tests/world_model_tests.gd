@@ -46,11 +46,13 @@ func run() -> void:
 	_shadow_turns_not()
 	_pieces()
 	await _heist_pieces()
+	await _heist_buildings()
 	await _home_town()
 	await _sky_hour()
 	await _home_sky_hour()
 	await _rings_show_through()
 	await _mask_classes()
+	await _one_batch()
 
 
 ## The loaded model under a view's vault (or the vault itself), or null.
@@ -403,14 +405,18 @@ func _dress_kept() -> void:
 ## kit (the look's global `look_fill`).
 func _form_shade() -> void:
 	var shader: Shader = WorldModel.SHADER
-	var code := shader.code
+	# The sculpted look is one include, shared by a model's own shader and the batch's.
+	const INC := "res://world/world_model.gdshaderinc"
+	var both: bool = shader.code.contains('#include "%s"' % INC) \
+		and (WorldModel.BATCH_SHADER as Shader).code.contains('#include "%s"' % INC)
+	var code := shader.code + FileAccess.get_file_as_string(INC)
 	# Read from the source: the headless renderer gives no uniform defaults.
 	var found := -1.0
 	var re := RegEx.create_from_string("uniform float form_shade[^=;]*=\\s*([0-9.]+)")
 	var hit := re.search(code)
 	if hit != null:
 		found = hit.get_string(1).to_float()
-	var ok := found >= 0.5 and code.contains("global uniform vec3 look_fill") \
+	var ok := both and found >= 0.5 and code.contains("global uniform vec3 look_fill") \
 		and code.contains("DIFFUSE_LIGHT -=")
 	check.call("the sculpted buildings take part of the sky fill back on sides turned from the sun "
 			+ "(form_shade %.2f), so a main form's shade side reads darker than its lit side "
@@ -614,6 +620,18 @@ func _rings_show_through() -> void:
 			"stencil %s" % [str([through.stencil_mode, through.stencil_flags, through.stencil_compare,
 				through.stencil_reference]) if through != null else "none"])
 	view.queue_free()
+	# The home screens (MID) stand no crew behind a building: no second pass,
+	# one draw call fewer (M119's second item).
+	var home := StageView.new()
+	home.size = Vector2(540, 960)
+	tree.root.add_child(home)
+	home.show_replay(StageRealm.replay_of(StageRealm.blank(3)))
+	await tree.process_frame
+	var hm := home._rings.material_override
+	check.call("the home screens' rings draw no show-through pass: no crew stands behind their buildings "
+			+ "(3D1-WM1-buildings, M119's draw calls)", hm != null and hm.next_pass == null,
+			"next pass %s" % [str(hm.next_pass) if hm != null else "no material"])
+	home.queue_free()
 	await tree.process_frame
 
 
@@ -733,6 +751,56 @@ func _mask_classes() -> void:
 			"want [mode, class] %s got %s" % [want, got])
 
 
+## The home screen draws its sculpted models in one batch (M119's draw calls):
+## the town's buildings and the vault in one draw under the world, its models
+## kept for what reads them but not drawn (layers 0); a hidden vault leaves
+## the batch; the mask pass draws the models again, each its own class.
+func _one_batch() -> void:
+	var stage := StageView.new()
+	stage.size = Vector2(540, 960)
+	tree.root.add_child(stage)
+	stage.show_replay(StageRealm.replay_of(StageRealm.blank(3)))
+	var town := StageTown.new(stage)
+	var one: Array[Dictionary] = [{"kind": "hearth", "at": Vector2i(3, 3), "side": 2, "level": 2}]
+	town.build(one, RealmPalette.of(stage.realm_type), [], {})
+	await tree.process_frame
+	var house: MeshInstance3D = _town_models(town)[0] if _town_models(town).size() > 0 else null
+	var batches := _batches(stage)
+	var held: Array = batches[0].get_meta(WorldModel.BATCH) if batches.size() == 1 else []
+	var ok := batches.size() == 1 and batches[0].get_parent() == stage.world and house in held \
+		and stage._vault in held and house.layers == 0 and stage._vault.layers == 0
+	var detail := "batches %d, holds house %s vault %s, layers %s %s" % [batches.size(), house in held,
+		stage._vault in held, house.layers if house else -1, stage._vault.layers]
+	stage.show_vault(false)
+	await tree.process_frame
+	batches = _batches(stage)
+	held = batches[0].get_meta(WorldModel.BATCH) if batches.size() == 1 else []
+	ok = ok and batches.size() == 1 and house in held and not stage._vault in held
+	detail += "; vault hidden: batches %d, holds vault %s" % [batches.size(), stage._vault in held]
+	stage.show_vault(true)
+	await tree.process_frame
+	var mp: RefCounted = load(ProjectSettings.globalize_path("res://").path_join("../tools/render/mask_pass.gd")).new()
+	_mask_ready(mp, stage)
+	mp.call("_unbatch")
+	batches = _batches(stage)
+	ok = ok and batches.size() == 1 and not batches[0].visible and house.layers == 1 and stage._vault.layers == 1
+	detail += "; mask pass: batch shown %s, layers %s %s" % [str(batches[0].visible) if batches.size() == 1 else "none",
+		house.layers if house else -1, stage._vault.layers]
+	check.call("the home screen draws its town's sculpted buildings and its vault in one batch under the world, "
+			+ "a hidden vault left out, and the mask pass draws each model again (3D1-WM1-buildings, M119's "
+			+ "draw calls)", ok, detail)
+	stage.queue_free()
+	await tree.process_frame
+
+
+func _batches(view: WorldView) -> Array[MeshInstance3D]:
+	var out: Array[MeshInstance3D] = []
+	for n: Node in view.world.find_children("*", "MeshInstance3D", true, false):
+		if n.has_meta(WorldModel.BATCH) and not n.is_queued_for_deletion():
+			out.append(n as MeshInstance3D)
+	return out
+
+
 func _mask_ready(mp: RefCounted, view: WorldView) -> void:
 	mp.set("tree", tree)
 	mp.set("view", view)
@@ -753,3 +821,29 @@ func _mask_of(mp: RefCounted, g: GeometryInstance3D) -> Array:
 	if not g.visible or m == null or m.shader != mp.get("_shader"):
 		return []
 	return [int(m.get_shader_parameter("mode")), int(Vector3(m.get_shader_parameter("code")).x)]
+
+
+## The heist's sculpted buildings stand at MID, as its pieces do, and draw in
+## their one batch (M119's second item: the heist's triangles and draw calls
+## no worse than main's).
+func _heist_buildings() -> void:
+	var replay := RulebornReplay.new()
+	replay.start("7", 4500, 3, WorldTests.island())
+	var view := WorldView.new()
+	view.size = Vector2(540, 1170)
+	tree.root.add_child(view)
+	view.show_replay(replay)
+	await tree.process_frame
+	await tree.process_frame
+	var got: Array = []
+	for n: Node in view.statics.get_children():
+		if WorldModel.is_model(n) and str(n.get_meta("kind", "")) in WorldModel.KINDS:
+			got.append([n.name, int(n.get_meta("detail")), (n as MeshInstance3D).layers])
+	var batches := view.world.find_children("ModelBatch", "MeshInstance3D", true, false)
+	var ok := got.size() > 0 and batches.size() == 1
+	for g: Array in got:
+		ok = ok and g[1] == BuildingKit.MID and g[2] == 0
+	check.call("the heist's sculpted buildings stand at MID, as its pieces do, and draw in their one batch "
+			+ "(3D1-WM1-buildings, M119's triangles and draw calls)", ok, "got %s batches %d" % [got, batches.size()])
+	view.queue_free()
+	await tree.process_frame

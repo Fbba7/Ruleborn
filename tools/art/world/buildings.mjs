@@ -53,14 +53,16 @@ export const BUILDINGS = {
     tris: { full: { Body: 1780 }, mid: { Body: 690 } },
   },
   // The slice's pieces (fx_ground.gd's pieces()): built at twice their size
-  // in metres (their module's PS), each one draw with its moving part.
+  // in metres (their module's PS), each one draw with its moving part. They
+  // stand a tile wide at half scale, so their MID takes about 420 triangles:
+  // the heist draws them beside the vault within main's triangles (M119).
   pylon_life: {
     module: './pylon_life.mjs',
     parts: {
       Body: { cell: 0.01, underside: 0.006, crease: 50 },
       Crest: { cell: 0.008, crease: 50 },
     },
-    tris: { full: { Body: 1500, Crest: 280 }, mid: { Body: 560, Crest: 130 } },
+    tris: { full: { Body: 1500, Crest: 280 }, mid: { Body: 340, Crest: 80 } },
   },
   ward_static_coil: {
     module: './ward_static_coil.mjs',
@@ -68,7 +70,7 @@ export const BUILDINGS = {
       Body: { cell: 0.008, underside: 0.006, crease: 50 },
       Orb: { cell: 0.008, crease: 50 },
     },
-    tris: { full: { Body: 1560, Orb: 220 }, mid: { Body: 580, Orb: 110 } },
+    tris: { full: { Body: 1560, Orb: 220 }, mid: { Body: 350, Orb: 70 } },
   },
   ward_lantern_glare: {
     module: './ward_lantern_glare.mjs',
@@ -76,7 +78,7 @@ export const BUILDINGS = {
       Body: { cell: 0.008, underside: 0.006, crease: 50 },
       Lantern: { cell: 0.007, crease: 50 },
     },
-    tris: { full: { Body: 1420, Lantern: 360 }, mid: { Body: 540, Lantern: 150 } },
+    tris: { full: { Body: 1420, Lantern: 360 }, mid: { Body: 330, Lantern: 90 } },
   },
 };
 

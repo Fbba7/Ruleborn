@@ -8,13 +8,13 @@
   "task_id": "3D1-WM1-buildings",
   "task_state": "working",
   "claimed_at": "2026-12-08T10:45:00Z",
-  "lease_until": "2026-12-08T13:45:00Z",
-  "updated_at": "2026-12-08T11:52:00Z",
-  "expected_next_update_by": "2026-12-08T12:37:00Z",
+  "lease_until": "2026-12-08T15:00:00Z",
+  "updated_at": "2026-12-08T12:05:00Z",
+  "expected_next_update_by": "2026-12-08T12:50:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "7abbe141b167828ff441d0f6e1ed6229b11e6859",
-    "next_step": "Item 3 done (fe142bc3). Item 2: the sculpted models, the vault and the home town's buildings now draw as one batch per view (rebuilt after a show, hide or move), and the mask pass draws each model again before classing (test first). Full tests running; then measure realm_home (main 95) and heist_play (main 91 calls, 59,158 triangles), cut triangles, then item 1 (the vault at 20/20) and item 4."
+    "next_step": "Item 3 done (fe142bc3). Item 2 done on the branch, measured with the full panels: heist_play 58,713 mesh triangles and 89 calls (main 59,158 and 91), heist_world 58,403/88 (main 58,848/90), heist_dusk 58,499/88 (main 58,896/90), realm_home 94 calls (main 95). How: the sculpted models draw in one batch per view with the heist's pieces (the hearth stands at MID there as the pieces do), the pieces' MID meshes cut to about 415 triangles, the rings' show-through dropped on the home screens (WM1-R15). Next: full tests, then item 1 (the vault at 20/20, within about 400 triangles of headroom) and item 4."
   },
   "precheck": {
     "sha": "7abbe141b167828ff441d0f6e1ed6229b11e6859",
@@ -160,7 +160,7 @@
     {
       "id": "WM1-R15",
       "to": "lead",
-      "ask": "extend WM1-R14's world_view.gd exception by two lines in _build_statics: when kit_detail is not FULL (the home screens), the rings' material drops its show-through next pass. No crew stands behind a home building, so the pass draws nothing there and costs one draw call at realm_home and builder (M119's second item). A test covers it (world_model_tests.gd, _rings_show_through)",
+      "ask": "extend WM1-R14's world_view.gd exception in _build_statics: (a) the WM1-R5 stand line passes BuildingKit.MID instead of kit_detail, so the heist's sculpted buildings join its pieces' one batch (M119's triangles and draw calls; test _heist_buildings); (b) two lines: when kit_detail is not FULL (the home screens), the rings' material drops its show-through next pass, since no crew stands behind a home building and the pass costs one draw call at realm_home and builder (test _rings_show_through). Two comments were folded to keep the file at 1,000 lines",
       "default": "granted at merge, as WM1-R14 was",
       "due": "2026-12-09T12:00:00Z"
     }

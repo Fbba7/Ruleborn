@@ -17,6 +17,16 @@ class_name WorldModel
 
 const SHADER := preload("res://world/world_model.gdshader")
 const GROUND := preload("res://world/world_model_ground.gdshader")
+const BATCH_SHADER := preload("res://world/world_model_batch.gdshader")
+## The most models one batch joins (world_model_batch.gdshader's arrays).
+const BATCH_MAX := 32
+## The meta a batch carries (`batch`), in place of "model".
+const BATCH := "model_batch"
+## The meta a batch keeps of what it joined (WorldModel.batch), and the one a
+## root carries while a batch is due (rebatch) and a model once it calls for
+## one when shown or hidden.
+const BATCH_KEY := "model_batch_key"
+const BATCH_DUE := "model_batch_due"
 ## The stencil value a sculpted body writes (world_model.gdshader): the
 ## markers' show-through pass draws only where it is set.
 const STENCIL_REF := 1
@@ -65,6 +75,7 @@ const PIECE_SCALE := 2.0
 static var _meshes: Dictionary = {}
 static var _maps: Dictionary = {}
 static var _tops: Dictionary = {}
+static var _arrays: Dictionary = {}
 
 
 ## The model's files at a level: "vault" -> res://art/world/vault.glb (FULL)
@@ -216,6 +227,8 @@ static func relight(view: WorldView, hour: int) -> void:
 	for n: Node in view.find_children("*", "MeshInstance3D", true, false):
 		if is_model(n):
 			by_hour(n as MeshInstance3D, hour, sun)
+		elif n.has_meta(BATCH):
+			by_hour(n as MeshInstance3D, hour)
 
 
 ## The sun the view's shadow patches throw from (WorldLook.set_hour turns
@@ -266,6 +279,222 @@ static func building(kind: String, realm_type := "heart", detail := BuildingKit.
 	b.add_child(_ground(float(spec["height"]), float(spec["radius"])))
 	by_hour(b, 12)
 	return b
+
+
+## Joins the sculpted models under `root` (a view's world) at the mid level
+## into one draw: every shown one, the town's, the pieces' and the vault's
+## alike, one mesh in the root's space, each model's paint and mask a layer of
+## two texture arrays, its tint and motion carried along (world_model_batch.
+## gdshader). The models stay, each with its ground piece, for what reads
+## them (the shadow patches, the audit's tools), but the camera no longer
+## draws them (layers 0): the batch draws them all, and the shadow patches'
+## contact and thrown patches stand for their ground pieces. A root with
+## none keeps no batch; one whose models are as they were keeps its batch.
+## Returns the batch, or null.
+static func batch(root: Node3D) -> MeshInstance3D:
+	var models: Array[MeshInstance3D] = []
+	var places: Array[Transform3D] = []
+	for n: Node in root.find_children("*", "MeshInstance3D", true, false):
+		if models.size() < BATCH_MAX and is_model(n) and int(n.get_meta("detail")) == BuildingKit.MID \
+				and not _going(n, root) and (n as MeshInstance3D).mesh != null:
+			models.append(n as MeshInstance3D)
+			places.append(_in(n as Node3D, root))
+			if not n.has_meta(BATCH_DUE):
+				n.set_meta(BATCH_DUE, true)
+				n.visibility_changed.connect(rebatch.bind(root))
+	var old: MeshInstance3D = null
+	for c: Node in root.get_children():
+		if c.has_meta(BATCH) and not c.is_queued_for_deletion():
+			old = c as MeshInstance3D
+	var shown: Array[MeshInstance3D] = []
+	var key := []
+	for i in models.size():
+		if models[i].is_visible_in_tree():
+			shown.append(models[i])
+			key.append_array([models[i], models[i].mesh.get_rid(), places[i]])
+	if old != null and old.get_meta(BATCH_KEY, []) == key:
+		return old
+	if old != null:
+		root.remove_child(old)
+		old.queue_free()
+	for b: MeshInstance3D in models:
+		_drawn(b, 1)
+	if shown.is_empty():
+		return null
+	models = shown
+	var sources: Array[String] = []
+	for b: MeshInstance3D in models:
+		if not str(b.get_meta("model")) in sources:
+			sources.append(str(b.get_meta("model")))
+	var maps := _layers(sources)
+	if maps.is_empty():
+		return null
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	var verts := PackedVector3Array()
+	var normals := PackedVector3Array()
+	var tangents := PackedFloat32Array()
+	var colours := PackedColorArray()
+	var uvs := PackedVector2Array()
+	var uv2s := PackedVector2Array()
+	var origins := PackedFloat32Array()
+	var motions := PackedFloat32Array()
+	var index := PackedInt32Array()
+	var wall_k := PackedColorArray()
+	var roof_k := PackedColorArray()
+	var glow_k := PackedColorArray()
+	for i in models.size():
+		var b := models[i]
+		var src: Array = b.mesh.surface_get_arrays(0)
+		var at := _in(b, root)
+		var turn := at.basis.inverse().transposed()
+		var start := verts.size()
+		var s := at.basis.get_scale().x
+		var m := surface_material(b)
+		var motion: Vector4 = m.get_shader_parameter("motion") if m.get_shader_parameter("motion") != null \
+			else Vector4.ZERO
+		var pos: PackedVector3Array = src[Mesh.ARRAY_VERTEX]
+		var nor: PackedVector3Array = src[Mesh.ARRAY_NORMAL]
+		var uv: PackedVector2Array = src[Mesh.ARRAY_TEX_UV]
+		var col: Variant = src[Mesh.ARRAY_COLOR]
+		var src_tan: Variant = src[Mesh.ARRAY_TANGENT]
+		for k in pos.size():
+			verts.append(at * pos[k])
+			normals.append((turn * nor[k]).normalized())
+			uvs.append(uv[k])
+			uv2s.append(Vector2(sources.find(str(b.get_meta("model"))), i))
+			colours.append((col as PackedColorArray)[k] if col is PackedColorArray else Color.BLACK)
+			if src_tan is PackedFloat32Array:
+				var t := at.basis * Vector3(src_tan[k * 4], src_tan[k * 4 + 1], src_tan[k * 4 + 2])
+				t = t.normalized()
+				tangents.append_array([t.x, t.y, t.z, src_tan[k * 4 + 3]])
+			else:
+				tangents.append_array([1.0, 0.0, 0.0, 1.0])
+			origins.append_array([at.origin.x, at.origin.y, at.origin.z, s])
+			motions.append_array([motion.x, motion.y, motion.z, motion.w])
+		var idx: Variant = src[Mesh.ARRAY_INDEX]
+		if idx is PackedInt32Array and not (idx as PackedInt32Array).is_empty():
+			for k: int in idx as PackedInt32Array:
+				index.append(start + k)
+		else:
+			for k in pos.size():
+				index.append(start + k)
+		wall_k.append(_ratio(m, "wall"))
+		roof_k.append(_ratio(m, "roof"))
+		glow_k.append(_ratio(m, "glow_colour", "glow_ref"))
+	arrays[Mesh.ARRAY_VERTEX] = verts
+	arrays[Mesh.ARRAY_NORMAL] = normals
+	arrays[Mesh.ARRAY_TANGENT] = tangents
+	arrays[Mesh.ARRAY_COLOR] = colours
+	arrays[Mesh.ARRAY_TEX_UV] = uvs
+	arrays[Mesh.ARRAY_TEX_UV2] = uv2s
+	arrays[Mesh.ARRAY_CUSTOM0] = origins
+	arrays[Mesh.ARRAY_CUSTOM1] = motions
+	arrays[Mesh.ARRAY_INDEX] = index
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {},
+		(Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT)
+		| (Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM1_SHIFT))
+	var mat := ShaderMaterial.new()
+	mat.shader = BATCH_SHADER
+	mat.set_shader_parameter("paint", maps[0])
+	mat.set_shader_parameter("mask", maps[1])
+	mat.set_shader_parameter("wall_k", wall_k)
+	mat.set_shader_parameter("roof_k", roof_k)
+	mat.set_shader_parameter("glow_k", glow_k)
+	mat.set_shader_parameter("night", surface_material(models[0]).get_shader_parameter("night"))
+	var out := MeshInstance3D.new()
+	out.name = "ModelBatch"
+	out.set_meta(BATCH, models)
+	out.set_meta(BATCH_KEY, key)
+	out.mesh = mesh
+	out.material_override = mat
+	out.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	root.add_child(out)
+	for b: MeshInstance3D in models:
+		_drawn(b, 0)
+	return out
+
+
+## Joins `root`'s models again once this frame is over (batch), however many
+## times it is asked: when a place's models change, or one is shown or hidden.
+static func rebatch(root: Node3D) -> void:
+	if not is_instance_valid(root) or root.has_meta(BATCH_DUE):
+		return
+	root.set_meta(BATCH_DUE, true)
+	(func() -> void:
+		if is_instance_valid(root):
+			root.remove_meta(BATCH_DUE)
+			batch(root)).call_deferred()
+
+
+## Whether the camera draws model `b` and its ground piece (`layers` 1) or
+## only its batch does (0).
+static func _drawn(b: MeshInstance3D, layers: int) -> void:
+	b.layers = layers
+	var ground := b.get_node_or_null("Ground") as MeshInstance3D
+	if ground != null:
+		ground.layers = layers
+
+
+## Whether `n`, or what holds it under `root`, is on its way out.
+static func _going(n: Node, root: Node) -> bool:
+	while n != null and n != root:
+		if n.is_queued_for_deletion():
+			return true
+		n = n.get_parent()
+	return false
+
+
+## Where `n` stands in `root`'s space, whether or not the two are in a tree.
+static func _in(n: Node3D, root: Node3D) -> Transform3D:
+	var at := n.transform
+	var p := n.get_parent() as Node3D
+	while p != null and p != root:
+		at = p.transform * at
+		p = p.get_parent() as Node3D
+	return at
+
+
+## The ratio of material `m`'s colour `to` to its painted colour (`from`,
+## `to` + "_ref" by default), in linear light, as world_model.gdshader's
+## retint takes it.
+static func _ratio(m: ShaderMaterial, to: String, from := "") -> Color:
+	var a := Color(m.get_shader_parameter(to)).srgb_to_linear()
+	var b := Color(m.get_shader_parameter(from if from != "" else to + "_ref")).srgb_to_linear()
+	return Color(a.r / maxf(b.r, 0.02), a.g / maxf(b.g, 0.02), a.b / maxf(b.b, 0.02), 1.0)
+
+
+## The paint and mask texture arrays of `sources` (model files), a layer
+## each in that order, made once; empty when their maps do not match in size
+## and format (the batch then is not made).
+static func _layers(sources: Array[String]) -> Array:
+	var key := ",".join(sources)
+	if _arrays.has(key):
+		return _arrays[key]
+	var out := []
+	for suffix: String in ["_paint.jpg", "_mask.png"]:
+		var images: Array[Image] = []
+		for src: String in sources:
+			var tex := _map(src.get_basename() + suffix)
+			var img := tex.get_image() if tex != null else null
+			if img == null or (not images.is_empty() and (img.get_size() != images[0].get_size()
+					or img.get_format() != images[0].get_format())):
+				push_warning("WorldModel: the maps of %s do not join into one batch" % key)
+				_arrays[key] = []
+				return []
+			images.append(img)
+		# The vault's maps carry mipmaps and the others' do not: the layers go without (get_image is a copy).
+		if images.any(func(i: Image) -> bool: return not i.has_mipmaps()):
+			for img: Image in images:
+				img.clear_mipmaps()
+		var arr := Texture2DArray.new()
+		if arr.create_from_images(images) != OK:
+			_arrays[key] = []
+			return []
+		out.append(arr)
+	_arrays[key] = out
+	return out
 
 
 ## The model file of a standing pylon of `school` ("pylon_life"), or "" when

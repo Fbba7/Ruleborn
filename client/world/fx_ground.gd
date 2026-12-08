@@ -196,6 +196,9 @@ static func order_goal(view: WorldView, i: int) -> Vector2:
 static func pieces(view: WorldView) -> void:
 	if view._pieces == null:
 		return
+	# The sculpted ones, with the vault and any town, in one draw once this
+	# frame is over (M119: no more draws than main); the vault may have moved.
+	WorldModel.rebatch(view.world)
 	var pylons := view.replay.pylons()
 	var wards := view.replay.wards()
 	var key := ",".join(pylons.map(func(p: Dictionary) -> String: return str(p["standing"]))) + "|" \

@@ -372,17 +372,24 @@ func _flatten() -> void:
 	for n in view.world.find_children("*", "GeometryInstance3D", true, false):
 		var g := n as GeometryInstance3D
 		var m := g.material_override as ShaderMaterial
-		if (
-			m != null
-			and m.shader != null
-			and m.shader.resource_path.ends_with("kit_ground.gdshader")
-		):
+		if m != null and m.shader != null and m.shader.resource_path.ends_with("kit_ground.gdshader"):
 			var lanes: Variant = m.get_shader_parameter("lanes")
 			var count: Variant = m.get_shader_parameter("lane_count")
 			_lanes = lanes if lanes != null else _lanes
 			_lane_count = int(count) if count != null else 0
+	_unbatch()
 	for n in view.world.find_children("*", "GeometryInstance3D", true, false):
 		_classify(n as GeometryInstance3D)
+
+
+## WorldModel.batch's one draw hidden, each model in it drawn again, to be classed.
+func _unbatch() -> void:
+	view.world.set_meta(WorldModel.BATCH_DUE, true)  # and not built again while the pass draws
+	for n in view.world.find_children("*", "MeshInstance3D", true, false):
+		if n.has_meta(WorldModel.BATCH):
+			n.visible = false
+			for b: MeshInstance3D in n.get_meta(WorldModel.BATCH):
+				WorldModel._drawn(b, 1)
 
 
 ## A woven law's signature (LawFx), which a stage view hangs under its
@@ -497,11 +504,7 @@ func _town_figure(g: Node) -> bool:
 	while n != null and n != view.get("layers"):
 		if n.get_script() != null and str(n.get_script().get_global_name()) == "StageTown":
 			break
-		if (
-			n.has_meta("model")
-			or n.name == &"Body"
-			or n.find_child("Skeleton3D", true, false) != null
-		):
+		if n.has_meta("model") or n.name == &"Body" or n.find_child("Skeleton3D", true, false) != null:
 			return true
 		n = n.get_parent()
 	return false
@@ -888,11 +891,7 @@ func _classify_stage(g: GeometryInstance3D) -> void:
 		if fig == g or fig.is_ancestor_of(g):
 			figure = true
 			cls = Vector3(SHADOW if _is_shadow(fig, g) else CREW, k, 0)
-		elif (
-			g.get_parent() == table
-			and g is MeshInstance3D
-			and (g as MeshInstance3D).mesh is PlaneMesh
-		):
+		elif g.get_parent() == table and g is MeshInstance3D and (g as MeshInstance3D).mesh is PlaneMesh:
 			# The stage's shadow disc (StageHeroFigure.shadow_disc): a quad
 			# whose radial fade is near clear past 0.4 of its size; drawn
 			# flat as the disc that shows.

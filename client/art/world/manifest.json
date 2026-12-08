@@ -109,14 +109,14 @@
         "mid": {
           "size": 256,
           "tris": {
-            "body": 680
+            "body": 418
           },
           "files": [
             "pylon_life_mid.glb",
             "pylon_life_mid_mask.png",
             "pylon_life_mid_paint.jpg"
           ],
-          "bytes": 114813
+          "bytes": 84735
         }
       },
       "source": "tools/art/world/pylon_life.mjs",
@@ -231,14 +231,14 @@
         "mid": {
           "size": 256,
           "tris": {
-            "body": 680
+            "body": 416
           },
           "files": [
             "ward_lantern_glare_mid.glb",
             "ward_lantern_glare_mid_mask.png",
             "ward_lantern_glare_mid_paint.jpg"
           ],
-          "bytes": 103278
+          "bytes": 79617
         }
       },
       "source": "tools/art/world/ward_lantern_glare.mjs",
@@ -261,14 +261,14 @@
         "mid": {
           "size": 256,
           "tris": {
-            "body": 688
+            "body": 413
           },
           "files": [
             "ward_static_coil_mid.glb",
             "ward_static_coil_mid_mask.png",
             "ward_static_coil_mid_paint.jpg"
           ],
-          "bytes": 114582
+          "bytes": 87536
         }
       },
       "source": "tools/art/world/ward_static_coil.mjs",

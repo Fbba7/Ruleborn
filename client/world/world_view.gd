@@ -315,10 +315,11 @@ func _build_statics() -> void:
 	for mi: MeshInstance3D in kit.instances():
 		statics.add_child(mi)
 	RealmKit.by_hour(statics, look.hour)
-	WorldModel.stand(statics, kit, kit_detail, look.hour)
-	# The Vault, the pylons and the wards change as the heist goes, so each
-	# is its own piece.
-	# The vault is sculpted and painted in advance (3D quality plan, task H).
+	# Sculpted buildings at MID on every screen, in the pieces' one batch; the rings show through only at the heist.
+	WorldModel.stand(statics, kit, BuildingKit.MID, look.hour)
+	if kit_detail != BuildingKit.FULL:
+		(_rings.material_override as Material).next_pass = null
+	# The Vault, pylons and wards change as the heist goes, each its own piece; the vault is sculpted (task H).
 	_vault = WorldModel.vault(false, realm_type, kit_detail)
 	WorldModel.by_hour(_vault, look.hour)
 	statics.add_child(_vault)
@@ -336,8 +337,7 @@ func _build_statics() -> void:
 		if not woven.has(str(p.get("law", ""))):
 			woven.append(str(p.get("law", "")))
 	gait = LawFxGait.blend(woven)
-	# The laws' world signatures are T8's `LawFx`, one system for every
-	# screen, under `effects`; drawn where a 3D renderer is.
+	# The laws' world signatures are T8's `LawFx`, one system for every screen, under `effects` (3D only).
 	if law_fx != null:
 		law_fx.queue_free()
 		law_fx = null
