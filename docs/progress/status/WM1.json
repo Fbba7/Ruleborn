@@ -9,7 +9,7 @@
   "task_state": "working",
   "claimed_at": "2026-12-08T10:45:00Z",
   "lease_until": "2026-12-08T15:00:00Z",
-  "updated_at": "2026-12-08T12:52:00Z",
+  "updated_at": "2026-12-08T12:57:52Z",
   "expected_next_update_by": "2026-12-08T12:50:00Z",
   "long_run": null,
   "progress_marker": {
@@ -168,5 +168,5 @@
   "answers": [],
   "notes": "Lead cycle 248 (OV-R8, D25): work now on the branch; merge only after 3D1-LL1-shadows and 3D1-LL1-light are on main; final pictures and the route's four conditions checked on that main. Hero piece requests WM1-R1 to WM1-R4 were resolved at its merge (cec2fbe6).",
   "merged_sha": null,
-  "next_step": "M119 item 2 done (16af2dbe): heist_play 58,713 tris / 89 calls vs main 59,158 / 91; realm_home 94 calls vs 95. Full suite on 16af2dbe, 12:50Z: only the 25 known server not-ok lines; 310 and 311 pass. Item 3 done (fe142bc3). Now item 1: vault round 17+ (smaller dome overhang, wider stone drum, stronger three tones, lighter eave, clearer materials), then item 4 (D29 area re-measure)."
+  "next_step": "M119 item 1: vault round 17 in progress (wider drum foot within the tile, lower flatter dome, battered buttresses, upper-left form light in the paint); then rounds 18+, re-measure D29 area (baseline on branch: 1.637 play / 1.813 close, c0 head 0.94 visible). Items 2 and 3 done (16af2dbe, fe142bc3)."
 }
