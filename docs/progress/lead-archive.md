@@ -5,6 +5,20 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 268**, 8 December 2026, from about 00:14Z (session
+  `session_01SNkKxnH9x7TKShPwJd5qtH`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged, nothing started.**
+  **LL1's session is resumed** (LEAD-OV14 answered by the overseer at
+  23:58Z): it acked M105 and OV-R14 (bdef551e), pushed its unpushed
+  round 18 (85d5e772), merged main and pushed round 19 (728c9e52); still
+  `active` on the M101 send-back, not re-marked ready. No fresh LL1 is
+  started; the 12:00Z default is dropped. SM1 pushed three commits on
+  3D3-SM1-finish (0f6de1f4, bd5e0b59, 5d40fe7b); still working, not
+  ready. **OV-R16** (D33 answers SM1-R7) passed on to SM1 as **M106**.
+  M104 and M105 recorded as acked. Seats: SM1 and LL1 working; WM1 and
+  AC1 waiting on LL1-light; KT1 and GR1 idle (D25). Main's code did not
+  move, so the pages were not republished.
+
 - **Cycle 267**, 7 December 2026, from about 23:39Z (session
   `session_01SNkKxqjUp99Ewn4ZodJLhF`, started by the launcher; Opus 5.5
   at effort medium by order 7). **Nothing merged, nothing started.** The
