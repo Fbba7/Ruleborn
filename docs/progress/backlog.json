@@ -690,18 +690,21 @@
       "estimate_h": 18,
       "tier": 2,
       "critical": false,
-      "state": "open",
+      "state": "resync",
       "claim": null,
       "prior_branch": "claude/3d-ground",
-      "prior_sha": "d3fcceab155e96d8868bc569526b6c27421b0aea",
+      "prior_sha": "6cb5c4a8270253b554ef63f8311d3ff0e35332a0",
       "ready_sha": null,
       "merged_sha": null,
       "exceptions": [
         "client/tests/world_model_tests.gd",
-        "client/tests/kit_tests.gd"
+        "client/tests/kit_tests.gd",
+        "client/scripts/realm_screen.gd",
+        "client/world/world_view.gd",
+        "client/world/realm_kit.gd"
       ],
-      "updated_at": "2026-12-08T16:10:00Z",
-      "updated_by": "lead (cycle 288)"
+      "updated_at": "2026-12-08T20:10:00Z",
+      "updated_by": "lead (cycle 294)"
     },
     {
       "id": "3D1-WM1-buildings",
@@ -902,19 +905,20 @@
       "estimate_h": 16,
       "tier": 3,
       "critical": false,
-      "state": "resync",
+      "state": "ready",
       "claim": null,
       "prior_branch": null,
       "prior_sha": null,
-      "ready_sha": null,
+      "ready_sha": "8f0dff6dc958a9b4f67260778262c3ef8176472a",
       "merged_sha": null,
       "exceptions": [
         "client/tests/creature_tests.gd",
         "client/world/fx_motion.gd",
-        "client/tests/heist_fx_tests.gd"
+        "client/tests/heist_fx_tests.gd",
+        "client/world/creature_outline.gdshader"
       ],
-      "updated_at": "2026-12-02T07:00:00Z",
-      "updated_by": "lead (cycle 259)"
+      "updated_at": "2026-12-08T20:10:00Z",
+      "updated_by": "lead (cycle 294)"
     },
     {
       "id": "3D1-LL1-life",
