@@ -129,6 +129,84 @@ Both judges said main's contact shadows on heist_play are firmer. Round 23 (`KIT
 - `main-vs-r22-heist_play-crop.jpg`, `main-vs-r22-realm_home-crop.jpg`: the walls at full size.
 - `realms-r22.jpg`: every realm at round 22.
 
+## The M107 send-back (rounds 24 to 27), against main `eb335d09`
+
+Main's pictures were rendered at `eb335d09` (cycle 273; its client is the client of main `e5208678`). The branch's at `6e1fd9ae`. The pictures are in `m107/`, main on the left.
+
+| Round | Commit | What changed | For M107 |
+|---|---|---|---|
+| 24 | `43a9c838` | Crew and guards take back the lift with `lift^-FIGURE_EASE` (1.0) through the shader global `look_figure_gain` | (2) no white bloom on the crew and the guard in heist_close |
+| 25 | `d8548dbe` | A building's ground patch keeps a contact ring at its walls: darkest at the wall, lighter 0.35 m out | (2) contact under the buildings |
+| 26 | `917bb50c` | The toon rim takes back the lift with `lift^-RIM_EASE` (1.0) through `look_rim_gain`; the kit_toon comment follows D28; the cards' mesh cache checks its mesh (`_by_mesh` forget) | (2) no pink sheen on the roofs' rims; the review notes |
+| 27 | `6e1fd9ae` | `KIT_EASE` 0.3 to 0.85; a wall turned from the sun keeps 0.45 of the sky (`side_sky`, was 0.6) | (2) the roofs back to main's brightness; (1) a stronger lit-against-shade split |
+| — | not kept | `side_sky` 0.4 | no measurable change from 0.45; reverted |
+| — | not kept | A tint ease on the sculpted models in `ease_ground` | little effect, and it reached into WM1's `world_model.gdshader`; removed |
+
+**heist_close (M107 point 2): met.** In the blind pick both judges preferred the branch, each with "slight". They praised the vault's dome, the cleaner green ground and the warm windows, and said main's cast shadows are a little deeper. The crew and the guard have no white bloom. The roofs are main's brightness, with no pink sheen. The colour test's new `contact` line passes: a building's patch at its wall is 0.60 to 0.80 of the lit ground's gray (0.62 to 0.73), and 0.13 lighter 0.35 m beyond it.
+
+**heist_play (M107 point 1): not met.** Both judges preferred the branch, but each said "slight", not "clear". The house-and-vault crop, in lightness (0 to 255):
+
+| Render | Mean | p10 | p90 |
+|---|---:|---:|---:|
+| main | 104 | 57 | 142 |
+| round 27 | 106 | 73 | 146 |
+
+The house's shade wall reads [82, 45, 68] against main's [70, 41, 59], about 10 levels lighter. Two things hold the gain back, and neither is in this task's files:
+- **D26's floor.** Every thrown shadow must stay at least 60% of the lit ground's gray. The worst is 0.62, already at the floor, and those shadows set the crop's darks (p10 73 against 57).
+- **The vault's own shader.** The vault is a sculpted model (`world_model.gdshader`, WM1's file). It has no AO, so it takes the whole lifted sky, and no change here gives it a shade side. WM1's branch adds a form shade (`form_shade` 0.95), a lit floor and a metal glint to that shader. Those give the vault its split once 3D1-WM1-buildings merges.
+
+`side_sky` below 0.45 made no measurable change: the shade wall's light is mostly the sun's bounce and the violet `lack` term, not the sky. A stronger `KIT_EASE` (0.15, round 23) had already lost heist_play to main.
+
+**Blind pick, round 27 against main** (two judges, fresh shuffle, the pair's sides shuffled; the key is in the scratch run, not kept):
+
+| Scene | Judge 1 | Judge 2 |
+|---|---|---|
+| heist_close | round 27, slight | round 27, slight |
+| heist_play | round 27, slight | round 27, slight |
+| heist_dusk | round 27, slight | round 27, clear |
+| heist_world | round 27, slight | round 27, clear |
+| realm_home | round 27, slight | round 27, slight |
+
+**Budgets** (triangles / draw calls):
+
+| Scene | main | round 27 |
+|---|---:|---:|
+| heist_close | | 76434 / 81 |
+| heist_play | | 84620 / 89 |
+| heist_dusk | 84672 / 89 | 84738 / 90 |
+| realm_home | | 27583 / 93 |
+
+heist_dusk is 66 triangles and 1 draw call above main, inside D31's 100 and 1.
+
+**What M107 kept:** `wall_floor` 0.25 and `shade_floor` 0.5; the meadow's saturation; D26 (every thrown shadow at least 0.60, worst 0.62); D31.
+
+**The colour test under `xvfb-run`, at round 27** (exit 0, 9 lines):
+
+```
+PASS colour: every patch within 16 of its design colour (worst 6)
+PASS noon: every realm's lit top within 0.12 of its design brightness (worst 0.05)
+PASS noon hue: every lit top's channels within 16 of the design's (worst 13)
+PASS shade: every thrown shadow at least 0.60 of the lit ground's gray (worst 0.62)
+PASS patch: every grounding patch at least 0.60 of the lit ground's gray (worst 0.72)
+PASS contact: a building's patch at its wall 0.60 to 0.80 of the lit ground's gray (0.62 to 0.73), and 0.13 lighter 0.35 m beyond it (at least 0.08)
+PASS night edge: the kit's props darken their silhouette, by day to at most 0.85 of the middle and at night by at least 0.15 more (day 0.74, drop 0.20)
+PASS dark side: every realm's wall turned from the sun at most 0.70 of its lit top (worst 0.53)
+PASS thrown wall: every realm's sunward wall in a thrown shadow 0.25 to 0.50 of its gray in sun (0.29 to 0.48)
+```
+
+The headless suites (`LookLightShadowsTests`, which runs `LookLightCardsTests`): 55 checks, 0 failed.
+
+**New or changed tests, each failing first:**
+- `contact` (colour test): the contact ring at a building's walls.
+- `_figure_ease` and `_rim_ease` (`look_light_cards_tests.gd`): the two globals are declared, the shaders use them, and the look publishes `lift^-FIGURE_EASE` and `lift^-RIM_EASE` at 12 and 19.
+- `_sky_up`: the rim regex now pins `rim_strength * min(light_gain, look_rim_gain)`, and holds `RIM_EASE` at or below `GROUND_EASE`.
+- No test: the cards' `_by_mesh` cache now holds each mesh weakly and counts an entry only while its own mesh stands (a freed mesh's RID can be handed to a new one). A reused RID cannot be forced from a headless test; the change is three lines in `look_light_cards.gd`.
+
+**Pictures in `m107/`:**
+- `main-vs-m107-heist_close.jpg`, `-heist_play.jpg`, `-heist_dusk.jpg`, `-heist_world.jpg`, `-realm_home.jpg`: half size.
+- `main-vs-m107-heist_play-crop.jpg`: the house and the vault at full size.
+- `main-vs-m107-house-crop.jpg`: the house's foot, for the contact ring.
+
 ## Notes for the verifier and later tasks
 
 - The `toon_light` changes also reach the universe map and the water, which include it.
@@ -138,7 +216,7 @@ Both judges said main's contact shadows on heist_play are firmer. Round 23 (`KIT
 - D26's shade floor is in 1c77616a.
 - heist_play guard g1's Q3 was 0.186 against main's 0.138 in an early round; in round 4 it is 0.130.
 - The ground ease applies only to directional lights. Lamps and cards light the ground in full.
-- The kit's ease (`KIT_EASE` 0.3) also applies only to directional lights. `set_sky_hour` eases the whole world, StageTown eases itself when built, and the look's hour loop eases its islands. A new layer of kit pieces built outside these takes the whole lift until the next hour.
+- The kit's ease (`KIT_EASE` 0.85 since M107; 0.3 at round 22) also applies only to directional lights. `set_sky_hour` eases the whole world, StageTown eases itself when built, and the look's hour loop eases its islands. A new layer of kit pieces built outside these takes the whole lift until the next hour.
 - The "no black under the moon" test pins the line `DIFFUSE_LIGHT += max(given - taken, least)`. The ease is a separate subtraction after it, so the test is unchanged.
 - Rounds 1 to 3 in this folder are the earlier pictures of this task (light cards; undersides).
 

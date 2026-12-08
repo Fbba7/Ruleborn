@@ -1,22 +1,70 @@
 # LL1 light and look track: progress
 
-- Status: Green. 3D1-LL1-light is handed off again after the M101 send-back (rounds 18 to 22).
+- Status: Amber. 3D1-LL1-light is handed off again after the M107 send-back (rounds 24 to 27). heist_close is met; heist_play is rated "slight", not the "clear" M107 asks.
 - Progress: 1 of 3 tasks merged (3D1-LL1-shadows at b4cdf494). 3D1-LL1-light is handed off at the `ready_sha` in `docs/progress/status/LL1.json`; 3D1-LL1-life is not started.
 - Done:
   - the colour fix, three soft tones, D26's shade floor, light cards, undersides and the ground ease;
   - the kit's ink kept (D28);
-  - M101's five points: the kit's dark side, the meadows at main's colour, a blind win on heist_play, heist_dusk inside D31, and the colour test run under xvfb.
+  - M101's five points;
+  - M107: heist_close (contact ring, no bloom on the figures, no pink roof sheen), a stronger split on the kit, and the review notes.
 - Next: the verifier's review.
-- Blocked by: none. LL1-R8 (the colour test in CI) is not blocking.
+- Blocked by: none. LL1-R9 (`client/project.godot` as an exception) must be granted at the merge; LL1-R10 asks how heist_play is judged.
 - Owner decision needed: none.
 
 | Deliverable | Weight (h) | Status | Evidence |
 |---|---:|---|---|
 | 3D1-LL1-shadows: shadows and grounding (F1) | | merged (b4cdf494) | docs/art/3d-quality/audit/shadows/README.md |
-| 3D1-LL1-light: three tones, key light | | ready (see LL1.json `ready_sha`) | docs/art/3d-quality/audit/light/README.md |
+| 3D1-LL1-light: three tones, key light | | ready again after M107 (see LL1.json `ready_sha`) | docs/art/3d-quality/audit/light/README.md |
 | 3D1-LL1-life: glow and life | | not started | |
 
 ## Handoff
+
+### 3D1-LL1-light, the M107 send-back (8 December 2026)
+
+Ready at the `ready_sha` in `docs/progress/status/LL1.json`, where the full checks are recorded. The branch contains main `e5208678` (cycle 275). Round 27's pictures were rendered at `6e1fd9ae`, against main `eb335d09` (the same client as `e5208678`). Rounds, tables, the blind pick, the colour test's lines and the pictures are in `docs/art/3d-quality/audit/light/README.md`, section "The M107 send-back".
+
+**M107, point by point:**
+1. **heist_play: not met.** Both judges preferred round 27, each with "slight", not "clear". Round 27 deepens a wall turned from the sun (`side_sky` 0.6 to 0.45) and brings the roofs back to main's brightness (`KIT_EASE` 0.3 to 0.85). Two limits are outside this task's files:
+   - **D26's floor holds the darks.** Every thrown shadow must stay at least 0.60 of the lit ground's gray. The worst is 0.62, and those shadows set the crop's darks (p10 73 against main's 57).
+   - **The vault is WM1's.** The sculpted vault uses `world_model.gdshader`, which has no AO, so it takes the whole lifted sky and shows no shade side. WM1's branch gives that shader a form shade, a lit floor and a metal glint, so the vault's split comes with 3D1-WM1-buildings.
+
+   `side_sky` 0.4 made no measurable change, and a stronger `KIT_EASE` (0.15, round 23) had lost heist_play to main. I have no further change in my files that makes the gain "clear". LL1-R10 asks how the verifier should judge it.
+2. **heist_close: met.** Both judges preferred round 27, each with "slight", so it is at least "none".
+   - **Contact under the buildings** (`d8548dbe`): a building's patch is darkest at its wall and fades out. Colour test `contact`: 0.62 to 0.73 of the lit ground's gray at the wall, 0.13 lighter 0.35 m out.
+   - **No white bloom on the crew and the guard** (`43a9c838`): the figures take `lift^-FIGURE_EASE` through the global `look_figure_gain`.
+   - **No pink roof sheen** (`917bb50c` and `6e1fd9ae`): the rim takes `lift^-RIM_EASE` through `look_rim_gain`, and `KIT_EASE` 0.85 brings the roofs to main's brightness.
+
+**Kept from M101:** `wall_floor` 0.25 and `shade_floor` 0.5; the meadow's saturation; D26 (worst 0.62); D31 (heist_dusk 84738 triangles and 90 calls against main's 84672 and 89: +66 and +1). The colour test passes all 9 lines under `xvfb-run`, exit 0, at round 27. The headless suites: 55 checks, 0 failed.
+
+**The non-blocking notes:**
+- The kit_toon comment follows D28 (`917bb50c`).
+- The cards' `_by_mesh` cache holds each mesh weakly and counts an entry only while its own mesh stands (`917bb50c`). It has no test, because a reused RID cannot be forced from a headless test.
+- **Every `ease_ground` call (LEAD-OV15):**
+  - `client/world/world_view.gd:229`: `look.ease_ground(world)` in `set_sky_hour`, the whole world, StageTown's houses included;
+  - `client/world/world_view.gd:320`: `look.ease_ground(statics)`, when the statics are built;
+  - `client/world/stage_town.gd:94`: `view.look.ease_ground(self)`, when the realm view's town is built.
+  WorldLook's hour loop also eases each island it built (`world_look.gd`).
+- **The `client/world/realm_kit.gd` exception is unused.** The branch does not change that file: D28 put its ink back as main has it.
+
+**A file outside the task's list:** `client/project.godot` gains two shader globals, `look_figure_gain` and `look_rim_gain`, each `float` with default 1.0, next to main's `look_fill`. A global uniform must be declared there, or the shaders that read it do not compile. `tools/coord/owners.py diff` reports it, so LL1-R9 asks the lead to grant it at the merge.
+
+**Score** (scoring sheet, LL1's lines; my own, the verifier scores without it):
+
+| Line | main | round 27 |
+|---|---:|---:|
+| 2. Three tones | 1 | 2 |
+| 3. Grounding | 1 | 1 |
+| 6. Accent | 1 | 1 |
+| Total, scaled to 20 | 10 | 13 |
+
+Grounding stays at 1. The contact ring is back, but main's cast shadows still read a little deeper, because D26 holds them at 0.60. Accent stays at 1: the vault's accent needs WM1's shader.
+
+**New or changed tests, each failing first:** `contact` (colour test), `_figure_ease`, `_rim_ease`, and `_sky_up`'s rim line.
+
+**Files changed since 52ea9929:**
+- `world_look.gd`, `toon_light.gdshaderinc`, `kit_toon.gdshader`, `creature_look.gdshaderinc`, `creature.gdshader`, `creature_fur.gdshader`, `creature_glass.gdshader`, `look_shadow_patches.gd` and `look_light_cards.gd`;
+- the `look_light*` tests;
+- `client/project.godot` (LL1-R9).
 
 ### 3D1-LL1-light, the M101 send-back (8 December 2026, M105)
 
