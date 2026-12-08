@@ -279,7 +279,7 @@ func paint(u: float, v: float, lvl: int, on_wet: bool) -> Array:
 	var da := near_box("apron", u, v)
 	var apron := 1.0 - smoothstep(0.35, 0.95, da + ragged)
 	# Trodden earth, darker than the grass, so the patch reads as a foot.
-	c = c.lerp(dirt.lerp(soil, 0.65), apron * 0.95)
+	c = c.lerp(dirt.lerp(soil, 0.8), apron * 0.95)
 	# A smaller worn patch under each standing prop (trees, statues, posts).
 	var df := near_box("foot", u, v, 1)
 	var foot := 1.0 - smoothstep(0.2, 0.6, df + ragged)
@@ -313,7 +313,7 @@ func paint(u: float, v: float, lvl: int, on_wet: bool) -> Array:
 	# deep at a building's wall and gone most of a tile out, lighter round
 	# a prop.
 	var contact := maxf(1.0 - smoothstep(0.0, 1.0, da), (1.0 - smoothstep(0.0, 0.3, df)) * 0.5)
-	c = c.darkened(0.3 * contact)
+	c = c.darkened(0.42 * contact)
 	return [c, Vector4(path, lush, 0.0, stone)]
 
 
