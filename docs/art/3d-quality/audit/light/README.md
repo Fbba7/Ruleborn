@@ -316,6 +316,56 @@ PASS figures: only a flagged figure takes the gain, on its sun before the dusk b
 - `pond-main-before-after-heist_world.jpg`: the pond, shown as main, the branch before `d664ad54` and the branch after it (M109 point 3).
   - After the fix, a faint square still shows round the pond's bank, as it does on main. That square is the ground under the bank, not the water.
 
+## M118 after the rebase, against main `552905b2f` (3D1-WM1-buildings merged)
+
+3D1-WM1-buildings merged at `fb8e52d6b`. That merge is the candidate `e8893989` plus docs only. I merged main `552905b2f` into the light (`bc4836179`). The merge kept these:
+- `wm1-followup.patch` (`e16e1626d`);
+- the stage_town.gd resolution, which eases the town's ground and then rebatches;
+- a one-line wrap of the colour test's `halo` print (`2e33c1102`), for gdlint.
+
+LL1-R12's patch stays out (LL1-R13). The code tree of the final branch equals `2e33c1102`'s.
+
+The pictures were rendered with `tools/render/audit.py`, main at `e8893989` (the same code as `552905b2f`) and the branch at `e16e1626d` (the same code, without that print wrap). They are in `m118-rebased/`, with main on the left:
+- `main-vs-branch-heist_play.jpg`, `-heist_close.jpg`, `-heist_world.jpg`, `-heist_dusk.jpg` and `-realm_home.jpg`, at half size.
+- `pond-dusk-oldmain-main-trial-branch.jpg`: the pond in heist_dusk at 2×, in four builds, from left to right:
+  - old main `2ca4e6d3`;
+  - main;
+  - the trial merge without R12 (`5de777c0`);
+  - the branch.
+
+**Blind picks against main.** Two judges ran, each on a fresh shuffle with the sides shuffled:
+
+| Shot | First pick (5 shots) | Second pick (3 heist shots) |
+|---|---|---|
+| heist_play | main, slight | branch, slight |
+| heist_close | main, slight | main, slight |
+| heist_world | even | — |
+| heist_dusk | main, slight | branch, slight |
+| realm_home | branch, slight | — |
+
+- **heist_play and heist_dusk** split one pick each way, at "slight". I read that as a tie within the judges' noise.
+- **heist_close** went to main twice, at "slight". The judge read the branch's ponds as paler cyan and the top tree's crown as paler.
+- **Neither judge saw a defect of M109's kinds on the branch:** no pale ring at a building's foot, no white bloom on a figure, no pale diamond on a pond.
+- **The pale yellow disc at the house's front corner in heist_close** is the door lamp's light pool. It is in both builds.
+
+**The pond (M109, 3).** In the 2× crop there is no diamond on the branch's water.
+- The pale diagonal band at its top left is the water shader's own sky streak. It is also on main.
+- The branch's water is teal where main's is blue. That is the light task's colour fix and ease, which main does not have yet: the trial merge `5de777c0` shows the same teal. It is not a change of this round.
+
+**Mean gray, heist_play:** main 89.2, branch 89.4.
+
+**Budgets** (triangles / draw calls):
+
+| Scene | main `552905b2f` | branch |
+|---|---:|---:|
+| heist_play | 83993 / 90 | 83987 / 90 |
+| heist_world | 83683 / 89 | 83677 / 89 |
+| heist_close | 75497 / 81 | 75491 / 81 |
+| heist_dusk | 83779 / 89 | 83779 / 90 |
+| realm_home | 25639 / 95 | 25631 / 95 |
+
+heist_dusk is 1 draw call above main, inside D31's limit of 100 triangles and 1 draw call.
+
 ## Code review of the M118 answer (before the handoff)
 
 A review of `git diff 585d8657..1ce5e9b3 -- client/` (requesting-code-review) returned "with fixes": two blocking points and three minor ones. Both blocking points are fixed in the commit after `1ce5e9b3`, each with a test that failed first.

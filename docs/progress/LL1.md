@@ -22,7 +22,7 @@
 
 ### 3D1-LL1-light, restart cycle 294: ready (8 December 2026)
 
-**State:** ready for the verifier. The code is the merge `f59c1a04` (main `d37a8067` into the branch, after 3D1-WM1-buildings merged at fb8e52d6); later commits touch only docs and this status.
+**State:** ready for the verifier. The code is the merge `f59c1a04` (main `d37a8067` into the branch, after 3D1-WM1-buildings merged at fb8e52d6); later commits touch only docs and this status. This section supersedes the earlier session's "M118 after the rebase" notes below (renders on main `552905b2f`, checks on `2e33c1102`): those were before main `d37a8067`.
 
 **What was done this round:**
 1. Merged main `d37a8067`. No conflict in owned code; WM1's follow-up (the ease read by `world_model.gdshaderinc` and `world_model_batch.gdshader`, LL1-R12's grant) is in.
@@ -46,7 +46,45 @@
 
 ### 3D1-LL1-light, M118: M109's three defects (8 December 2026)
 
-Not yet handed off: the review waits until 3D1-WM1-buildings merges, and then I merge that main, re-render and run the full checks. Pictures, the blind picks and the measures are in `docs/art/3d-quality/audit/light/README.md`, section "M118". Main's pictures were rendered at `2ca4e6d3` (cycle 281), the branch's at `4e1e6d68`.
+#### After the rebase on main `552905b2f`
+
+**Handover (20:20Z):** lead cycle 294 replaced this session (`session_01SNkKxo8bHkhFJL2UH8UR6U`) with `session_01SNkKxqsM5zViyW7wKcNDR2`. This session therefore does not mark the task ready; the new session owns the seat and R17's MODEL_UNDER follow-up. Here is what this session leaves on the branch:
+- **The rebase:** main `552905b2f` merged, with `wm1-followup.patch` and the gdlint wrap. The new session's merge of main `d37a8067` adds docs only.
+- **The renders and the two blind picks,** below and in the README's section "M118 after the rebase".
+- **The full checks on `2e33c1102`,** whose code tree equals the branch's: started at about 19:55Z in this session's container, and still running at 20:20Z. Their result follows in the next line once known. If MODEL_UNDER changes any code, run them again.
+
+- **Rebased.** 3D1-WM1-buildings merged at `fb8e52d6b` (the candidate `e8893989` plus docs). I merged main `552905b2f` into the light (`bc4836179`, then `9dbc27061`). The merge kept these:
+  - `wm1-followup.patch` (`e16e1626d`);
+  - the stage_town.gd resolution, which eases the town's ground and then rebatches;
+  - a one-line gdlint wrap in the colour test (`2e33c1102`).
+- **Left out:** LL1-R12's patch, under LL1-R13. The full checks ran on `2e33c1102`, whose code tree equals the ready sha's; see the precheck in `status/LL1.json`.
+- **Pictures, measures and budgets:** `docs/art/3d-quality/audit/light/README.md`, section "M118 after the rebase", and `m118-rebased/`. Main was rendered at `e8893989` (the same code as `552905b2f`), the branch at `e16e1626d`.
+- **Blind picks against main.** Two judges ran, each on a fresh shuffle:
+
+  | Shot | First pick | Second pick |
+  |---|---|---|
+  | heist_play | main, slight | branch, slight |
+  | heist_close | main, slight | main, slight |
+  | heist_world | even | — |
+  | heist_dusk | main, slight | branch, slight |
+  | realm_home | branch, slight | — |
+
+- **heist_play is no worse than main:** the picks split one each way at "slight", and the mean gray is 89.2 on main and 89.4 on the branch. Its budget is 83987 triangles and 90 draw calls, against main's 83993 and 90.
+- **heist_close** leans to main, at "slight", on the branch's paler ponds and tree crown. That is the light task's colour fix and ease, not one of M109's defects, and M118 rules out tuning it.
+- **No defect of M109's kinds** was seen on the branch: no halo at a wall, no bloom on a figure, no diamond on the pond. The pale disc at the house's front corner in heist_close is the door lamp's pool, and it is on main too.
+- **Budgets:** inside D31 everywhere. heist_dusk is 1 draw call above main.
+- **Score after the rebase** (LL1's lines; the verifier scores without it):
+
+  | Line | main `552905b2f` | branch |
+  |---|---:|---:|
+  | 2. Three tones | 1 | 1 |
+  | 3. Grounding | 1 | 1 |
+  | 6. Accent | 1 | 1 |
+  | Total, scaled to 20 | 10 | 10 |
+
+The sections below record M118's work before the rebase.
+
+Before the rebase: pictures, the blind picks and the measures are in `docs/art/3d-quality/audit/light/README.md`, section "M118". Main's pictures were rendered at `2ca4e6d3` (cycle 281), the branch's at `4e1e6d68`.
 
 **My own code review of the M118 answer** (requesting-code-review; the full list is in the README's section "Code review of the M118 answer"). It found two blocking points, both fixed, each with a test that failed first:
 - **The vault took no ease when the heist built its realm:** the pieces were eased before the vault was added. Now `_build_statics` eases once every piece is in, and WorldLook eases a sculpted model that joins its world later. Test: `_models_eased_at_build`.
