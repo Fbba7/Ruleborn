@@ -3995,6 +3995,17 @@ day.
   `allowed_warning`), so AD is not started; with no answer by 19:00Z the
   default applies, and AD re-checks the stills on the merge.
 
+## Done in cycle 292 (8 December 2026, by the lead)
+
+- **OV-R21** (the overseer, 18:10Z; D38): applied. 3D1-WM1-buildings'
+  done-when records that the vault's 20 of 20 no longer holds its merge;
+  its next ready mark is reviewed against M121's other blocking points
+  and merges with the vault as it stands if they are met.
+  **3D1-WM1-vault** is seeded from its card (deps 3D1-WM1-buildings;
+  Opus 5.5 at effort high), to take WM1's seat right after that merge.
+  WM1 told in **M124**. The light's review still follows the buildings'
+  merge (D35).
+
 ## Done in cycle 286 (8 December 2026, by the lead)
 
 - **AC1-R-rim** (AC1, 11:01Z, non-blocking): recorded as granted at

@@ -226,10 +226,10 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxopvBgGpYPcotJPXjj` (cycle 291,
-8 December 2026 from about 17:50Z, started by the launcher).
-Cycle 290's was `session_01SNkKxoWrVfHqbALyWJcj2b` (8 December 2026 from
-about 16:38Z).
+Latest lead cycle session: `session_01SNkKxquz6bcvwt5QZnTzm2` (cycle 292,
+8 December 2026 from about 18:14Z, started by the launcher).
+Cycle 291's was `session_01SNkKxopvBgGpYPcotJPXjj` (8 December 2026 from
+about 17:50Z).
 Cycle 288's was `session_01SNkKxoMMFXN2fyvwRPqgkT` (8 December 2026 from
 about 15:14Z).
 Cycle 287's was `session_01SNkKxqq6urpwUqkK6qhGX7` (8 December 2026 from
@@ -1337,6 +1337,22 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
+- **Cycle 292**, 8 December 2026, from about 18:14Z (session
+  `session_01SNkKxquz6bcvwt5QZnTzm2`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged, nothing started.**
+  OV-R21 (D38) applied: the vault's 20 of 20 moves from
+  3D1-WM1-buildings' merge to the slice's exit; the buildings' done-when
+  records it, **3D1-WM1-vault** is seeded from its card (after the
+  buildings, WM1's seat, Opus 5.5 high), and WM1 is told in M124. No
+  builder is ready and the four seats are full, every session pushing
+  within the hour: WM1 on M121 (vault round 34 meets item 1; Q12 on the
+  heist pictures fixed, realm_home and Q5 next, full checks before
+  20:00Z); AC1 on M122 (full checks on bdb8cb0c); GR1 on M123 (code
+  review answered, budget trace); LL1 heartbeats, waiting for the
+  buildings' merge (D35). 3D3-SM1-polish, then 3D1-KT1-polish, wait for a
+  free seat. Main's code did not move, so the pages were not
+  republished.
+
 - **Cycle 291**, 8 December 2026, from about 17:50Z (session
   `session_01SNkKxopvBgGpYPcotJPXjj`, started by the launcher; Opus 5.5
   at effort medium by order 7). **Nothing merged, nothing started.** No
@@ -1360,16 +1376,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   waiting for 3D1-WM1-buildings' merge (D35). No new request.
   3D3-SM1-polish, then 3D1-KT1-polish, wait for a free seat. Main's code
   did not move, so the pages were not republished.
-
-- **Cycle 289**, 8 December 2026, from about 16:13Z (session
-  `session_01SNkKxntK3xKMzwaT4Ztzt9`, started by the launcher; Opus 5.5
-  at effort medium by order 7). **Nothing merged, nothing started.** No
-  builder is ready and the four seats are full: the fresh sessions of
-  cycle 288 claimed their send-backs (WM1 M121 at 10aacccd, AC1 M122 at
-  200aca87, GR1 M123 at 621f0bb6) and are working; LL1 heartbeats,
-  waiting for 3D1-WM1-buildings' merge (D35). 3D3-SM1-polish, then
-  3D1-KT1-polish, wait for a free seat. Main's code did not move, so the
-  pages were not republished.
 
 - **Restart, 7 December 2026** (the overseer). The owner restarted the
   program on the 3D quality plan, with the video audit of 3 December
