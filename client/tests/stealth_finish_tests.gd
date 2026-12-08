@@ -69,6 +69,7 @@ func _capture() -> void:
 	check.call("a member caught stays in the world and the camera does not jump (audit D7-S31-08)",
 		view._crew[0].visible and view._follow_point().distance_to(aim) < 0.05,
 		"visible %s, aim %s -> %s" % [view._crew[0].visible, aim, view._follow_point()])
+	_callout_clear(view, a, mine, spot, view.world_at(mem["at"]).y)
 	# Under a HUD panel the burst and its callout step into the playfield
 	# (audit D4-S23-02); the spot itself is still where it was caught.
 	var panel := Rect2(spot - Vector2(120, 140), Vector2(240, 280))
@@ -94,6 +95,42 @@ func _capture() -> void:
 		ring_done and gone and StealthEvents.BURST >= 0.25 and StealthEvents.BURST <= 0.35, str(after))
 	view.queue_free()
 	await tree.process_frame
+
+
+## The capture's callout never covers a figure or a chip (look round 3,
+## scoring-sheet line 9): a guard standing where the callout would hang pushes
+## it clear, still beside the spot and on screen.
+func _callout_clear(view: WorldView, a: StealthAnchors, mine: Array, spot: Vector2, ground: float) -> void:
+	if mine.size() != 1 or view._guards.is_empty():
+		check.call("the capture's callout steps clear of a guard standing where it would hang (look round 3)",
+			false, "captures %s, guards %d" % [str(mine), view._guards.size()])
+		return
+	var first: Rect2 = mine[0]["box"]
+	var g: Node3D = view._guards[0]
+	var was := g.position
+	var cam := a._cam()
+	var foot := Vector2(first.get_center().x, first.end.y)
+	var o := cam.project_ray_origin(foot)
+	var d := cam.project_ray_normal(foot)
+	g.position = o + d * ((ground - o.y) / d.y)
+	var moved := a.capture_marks(a._metre(), false).filter(func(k: Dictionary) -> bool: return int(k["i"]) == 0)
+	var feet := cam.unproject_position(g.position)
+	var head := cam.unproject_position(g.position + Vector3(0, float(g.get_meta("head", 1.2)), 0))
+	g.position = was
+	var tall := feet.y - head.y
+	var body := Rect2(Vector2(feet.x - tall * 0.3, head.y), Vector2(tall * 0.6, tall))
+	var shapes: Array[Rect2] = [body]
+	for mk: Dictionary in a.guard_marks + a.crew_marks:
+		shapes.append(mk["bounds"])
+	var box: Rect2 = moved[0]["box"] if moved.size() == 1 else Rect2()
+	var free := moved.size() == 1 and first.intersects(body)
+	for r in shapes:
+		free = free and not box.intersects(r)
+	var near := box.get_center().distance_to(spot) < a._metre() * 3.0
+	check.call("the capture's callout steps clear of a guard standing where it would hang, and of every chip, "
+			+ "still beside the spot and on screen (look round 3)",
+		free and near and Rect2(Vector2.ZERO, view.size).encloses(box),
+		"was %s, now %s, body %s, chips %s, spot %s" % [first, box, body, shapes.slice(1), spot])
 
 
 ## No world mark draws over the HUD's panels (audit D4-S23-02): a guard's chip

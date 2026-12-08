@@ -105,6 +105,7 @@ func capture_marks(m: float, calm: bool) -> Array[Dictionary]:
 		# kept on screen and off the panels.
 		var box := Rect2(at + Vector2(-w * 0.5, m * 0.45), Vector2(w, px * 1.35))
 		box.position = box.position.clamp(Vector2(8, 8), size - box.size - Vector2(8, 8))
+		box = _clear_of_figures(box, px)
 		box = _off_panels(box, px)
 		box.position += into_playfield(box)
 		# The ring at its widest, stepped clear of the panels (D4-S23-02).
@@ -114,6 +115,52 @@ func capture_marks(m: float, calm: bool) -> Array[Dictionary]:
 		out.append({"i": int(k["i"]), "at": at, "ring_at": ring_at, "reach": reach, "ring": ring, "words": words,
 			"box": box, "px": px, "alpha": clampf(fade / 0.4, 0.0, 1.0),
 			"burst": 1.0 - clampf(age / StealthEvents.BURST, 0.0, 1.0)})
+	return out
+
+
+## `box` stepped clear of every figure standing on screen (feet to head) and
+## every chip drawn this frame, so the play area keeps its figures readable
+## (look round 3, scoring-sheet line 9): below all it covers, or above them
+## where below leaves the screen or covers a panel. A few steps at most.
+func _clear_of_figures(box: Rect2, px: float) -> Rect2:
+	var shapes := figure_bounds()
+	for mk: Dictionary in guard_marks + crew_marks:
+		shapes.append(mk["bounds"])
+	var gap := px * 0.25
+	var fits := func(b: Rect2) -> bool:
+		return b.position.y >= 8.0 and b.end.y <= size.y - 8.0 and not _covers_panel(b, px)
+	for step in 4:
+		var hit := Rect2()
+		for r in shapes:
+			if box.intersects(r):
+				hit = r if hit.size == Vector2.ZERO else hit.merge(r)
+		if hit.size == Vector2.ZERO:
+			break
+		var down := Rect2(Vector2(box.position.x, hit.end.y + gap), box.size)
+		var up := Rect2(Vector2(box.position.x, hit.position.y - gap - box.size.y), box.size)
+		box = down if fits.call(down) or not fits.call(up) else up
+	return box
+
+
+## Each figure shown, guard or crew, as its box on screen from its feet to its
+## head, a little wider than the body and a little below the feet.
+func figure_bounds() -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	var cam := _cam()
+	if view == null or cam == null:
+		return out
+	var nodes: Array[Node3D] = []
+	nodes.append_array(view._guards)
+	nodes.append_array(view._crew)
+	for n in nodes:
+		if not n.visible or cam.is_position_behind(n.position):
+			continue
+		var feet := cam.unproject_position(n.position)
+		var head := cam.unproject_position(n.position + Vector3(0, float(n.get_meta("head", 1.2)), 0))
+		var tall := feet.y - head.y
+		if tall <= 0.0:
+			continue
+		out.append(Rect2(Vector2(feet.x - tall * 0.35, head.y), Vector2(tall * 0.7, tall * 1.15)))
 	return out
 
 
