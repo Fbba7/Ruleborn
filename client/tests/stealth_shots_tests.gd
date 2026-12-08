@@ -158,7 +158,11 @@ func _go() -> void:
 func _belled(bytes: PackedByteArray) -> Array:
 	var base := RulebornReplay.new()
 	base.start("7", RulebornReplay.ticks_per_second() * 90, 3, bytes)
-	var s: Vector2i = base.reaching()[0]
+	var reach: Array = base.reaching()
+	if reach.is_empty():
+		push_error("BELL: the replay reaches no landing tile")
+		return [bytes, Vector2i(-1, -1), Vector2i(-1, -1)]
+	var s: Vector2i = reach[0]
 	var isle := RulebornIsland.new()
 	isle.read(bytes)
 	for d: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
