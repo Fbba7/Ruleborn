@@ -641,7 +641,7 @@
       "claim": null,
       "prior_branch": "claude/3d-light",
       "prior_sha": "52ea99294aff20b44ab11c3fa4684a0a7c4bfb5c",
-      "ready_sha": null,
+      "ready_sha": "b1db7d14220c3a1d3c5ae33ceddf39119e493c90",
       "merged_sha": null,
       "exceptions": [
         "client/world/world_view.gd",
