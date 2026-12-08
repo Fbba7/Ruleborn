@@ -31,7 +31,7 @@ export const PAD = 0, PLINTH = 1, STONE = 2, BRASS = 3, GOLD = 4, IRON = 5, ROOF
 
 // The growth above the plinth (D20): the carving space's DRUM_Y1 is drawn
 // at TOP, the lid's foot.
-export const KX_DRUM = 1.42, KX_DRUM_TOP = 2.34, KY_DRUM = 2.565, KX_LID = 2.27, KY_LID = 2.052;
+export const KX_DRUM = 1.5, KX_DRUM_TOP = 2.12, KY_DRUM = 2.72, KX_LID = 2.06, KY_LID = 1.92;
 const Y0 = 0.185;
 export const TOP = Y0 + (0.75 - Y0) * KY_DRUM;
 export const PIVOT = [0, TOP, -0.6 * KX_LID];
@@ -89,7 +89,7 @@ function padTop(x, z) {
 
 function padSdf(x, y, z) {
   const a = Math.atan2(z, x);
-  const R = 0.9 + 0.028 * noise3(Math.cos(a) * 2.2, Math.sin(a) * 2.2, 7.1) + 0.012 * noise3(Math.cos(a) * 7, Math.sin(a) * 7, 2.3);
+  const R = 0.93 + 0.028 * noise3(Math.cos(a) * 2.2, Math.sin(a) * 2.2, 7.1) + 0.012 * noise3(Math.cos(a) * 7, Math.sin(a) * 7, 2.3);
   const r = len2(x, z) - R;
   if (r > 0.05 || y > 0.08) return Math.max(r, y - 0.05, -y);
   const top = padTop(x, z) - smoothstep(-0.05, 0.0, r) * 0.012;
@@ -110,10 +110,10 @@ function radialJoint(x, z, step, start) {
 }
 
 function plinthSdf(x, y, z) {
-  const low = octPrism(x, y, z, 0.88, 0.0, 0.1, 0.02);
+  const low = octPrism(x, y, z, 0.92, 0.0, 0.1, 0.02);
   // The upper course reaches down into the lower one, so their seam leaves
   // no hidden sliver of air inside the plinth.
-  const up = octPrism(x, y, z, 0.81, 0.05, 0.185, 0.018);
+  const up = octPrism(x, y, z, 0.87, 0.05, 0.185, 0.018);
   let d = Math.min(low, up);
   if (d > 0.03) return d;
   // Dressed blocks: joints at each corner and at each face's middle,
@@ -184,19 +184,28 @@ function rivets(x, y, z) {
   return d;
 }
 
-const STRAPS = [Math.PI / 4, -Math.PI / 4, (3 * Math.PI) / 4, (-3 * Math.PI) / 4];
-function straps(x, y, z) {
-  if (y < 0.22 || y > 0.72 || len2(x, z) < 0.5) return 1e9;
-  let d = 1e9;
-  for (const s of STRAPS) {
-    const c = Math.cos(s), sn = Math.sin(s);
-    const lx = x * c - z * sn; // across the strap
-    const lz = x * sn + z * c; // outwards
-    if (lz < 0.3) continue;
-    d = Math.min(d, roundBox(lx, y - 0.47, lz - 0.565, 0.03, 0.235, 0.016, 0.008));
-    for (const yc of [0.33, 0.47, 0.61]) d = Math.min(d, sphere(lx, y - yc, lz - 0.585, 0.013));
+// Four battered buttresses, two framing the door and two behind, each
+// wider and deeper at its foot so the drum stands braced on its plinth
+// (sheet lines 3 and 7), a brass shoe at its foot and rivets up its face.
+const BUTTRESSES = [Math.PI / 3, -Math.PI / 3, (2 * Math.PI) / 3, (-2 * Math.PI) / 3];
+function buttressFrame(x, z, s) {
+  const c = Math.cos(s), sn = Math.sin(s);
+  return [x * c - z * sn, x * sn + z * c]; // across, outwards
+}
+function buttressOuter(y) {
+  return 0.675 - 0.085 * clamp((y - 0.17) / 0.55, 0, 1);
+}
+function buttresses(x, y, z) {
+  if (y < 0.1 || y > 0.74 || len2(x, z) < 0.45) return;
+  for (const s of BUTTRESSES) {
+    const [lx, lz] = buttressFrame(x, z, s);
+    if (lz < 0.3 || Math.abs(lx) > 0.12) continue;
+    const f = clamp((y - 0.17) / 0.55, 0, 1);
+    const outer = buttressOuter(y), hw = 0.062 - 0.016 * f;
+    U(roundBox(lx, y - 0.42, lz - (0.48 + outer) / 2, hw, 0.32, (outer - 0.48) / 2, 0.016) * 0.9, STONE);
+    U(roundBox(lx, y - 0.21, lz - (0.48 + outer) / 2 - 0.006, hw + 0.012, 0.03, (outer - 0.48) / 2 + 0.006, 0.01), BRASS);
+    for (const yc of [0.36, 0.48, 0.6]) U(sphere(lx, y - yc, lz - buttressOuter(yc) - 0.004, 0.015), BRASS);
   }
-  return d;
 }
 
 function door(x, y, z) {
@@ -264,7 +273,7 @@ function brazier(x, y, z) {
 // A point of the grown drum's space, in the space it is carved in.
 function drumSpace(x, y, z) {
   const t = clamp((y - Y0) / (TOP - Y0), 0, 1);
-  const k = KX_DRUM + (KX_DRUM_TOP - KX_DRUM) * t * t * t;
+  const k = KX_DRUM + (KX_DRUM_TOP - KX_DRUM) * Math.pow(t, 1.6);
   return [x / k, Y0 + (y - Y0) / KY_DRUM, z / k];
 }
 
@@ -273,7 +282,7 @@ export function base(wx, wy, wz) {
   M = PAD;
   SCL = 1;
   U(padSdf(wx, wy, wz), PAD);
-  if (len2(wx, wz) < 0.94 && wy < 0.25) U(plinthSdf(wx, wy, wz), PLINTH);
+  if (len2(wx, wz) < 1.0 && wy < 0.25) U(plinthSdf(wx, wy, wz), PLINTH);
   const [x, y, z] = drumSpace(wx, wy, wz);
   SCL = Math.min(KX_DRUM, KY_DRUM);
   if (y > 0.12 && y < 0.82 && len2(x, z) < 0.66) {
@@ -281,7 +290,7 @@ export function base(wx, wy, wz) {
     U(stone, STONE);
     U(bands(x, y, z), BRASS);
     U(rivets(x, y, z), BRASS);
-    U(straps(x, y, z), BRASS);
+    buttresses(x, y, z);
     door(x, y, z);
     // The cavity the hoard sits in, carved last through stone and bands.
     const cav = cylY(x, y, z, CAV_R, CAV_Y, 1.2, 0.015);
@@ -388,11 +397,16 @@ export function lid(wx, wy, wz) {
     U(torusY(x, y - 1.2, z, 0.13, 0.022), GOLD);
     U(cylY(x, y, z, 0.045, 1.24, 1.34, 0.01), GOLD);
     U(sphere(x, y - 1.33, z, 0.058), GOLD);
-    const gy = y - 1.5;
-    if (Math.abs(x) < 0.2 && Math.abs(gy) < 0.2 && Math.abs(z) < 0.1) {
-      const s = star5(x, gy, 0.165, 0.48);
-      const g = (s + Math.abs(z) * 1.5) / Math.sqrt(1 + 1.5 * 1.5);
-      U(smax(g, Math.abs(z) - 0.06, 0.004), GEM);
+    // The star, larger and tipped back toward the play camera (which looks
+    // down at about 45 degrees), so its face, not its edge, is what the
+    // camera sees: the one accent (sheet line 6).
+    const gy = y - 1.52;
+    if (Math.abs(x) < 0.25 && Math.abs(gy) < 0.25 && Math.abs(z) < 0.2) {
+      const ca = 0.82, sa = 0.57; // tipped back 35 degrees
+      const ly = gy * ca - z * sa, lz = gy * sa + z * ca;
+      const s = star5(x, ly, 0.205, 0.48);
+      const g = (s + Math.abs(lz) * 1.5) / Math.sqrt(1 + 1.5 * 1.5);
+      U(smax(g, Math.abs(lz) - 0.075, 0.004), GEM);
     }
   }
   SCL = 1;
@@ -501,9 +515,9 @@ const PAL = {
   [STONE]: [hex('#FFF0D2'), hex('#F0CC9C'), hex('#A87462')],
   [BRASS]: [hex('#FFE59A'), hex('#E0A63E'), hex('#8E4F22')],
   [GOLD]: [hex('#FFF6BE'), hex('#FFC531'), hex('#B4621A')],
-  [IRON]: [hex('#9E95C0'), hex('#5A5070'), hex('#2C2440')],
+  [IRON]: [hex('#B0A8D2'), hex('#6A6088'), hex('#2C2440')],
   // A deep plum, quieter than the gem, so the star is the one accent.
-  [ROOF]: [hex('#A84E8E'), hex('#6A2660'), hex('#2C0A30')],
+  [ROOF]: [hex('#B4589A'), hex('#6A2660'), hex('#2C0A30')],
   [GEM]: [hex('#FFE0F6'), hex('#FF5ECB'), hex('#9A1880')],
   [FIRE]: [hex('#FFF7C0'), hex('#FFB23A'), hex('#FF5A1E')],
   [DARK]: [hex('#5A4A6E'), hex('#3A2E4C'), hex('#1E1628')],
@@ -532,6 +546,14 @@ const SHADE = hex('#5C4A9C'); // the violet of the toon ramp's shadow
 const LX = -6.1, LY = 20, LZ = 13.1; // normalised below
 const LL = len3(LX, LY, LZ);
 const VX = 0, VY = 0.72, VZ = 0.69; // the play camera's view, from above and in front
+// The form light the painter shades by (sheet line 2: three tones from one
+// light at the upper left). The sun stands nearly behind the play camera, so
+// shading by it alone leaves the vault's seen side all lit and its shade
+// side only a sliver at the right; the painter's light keeps the sun's side
+// (left) but stands lower and further round, so the right third of the
+// dome and drum turns to shade. The metals' highlight stays on the sun.
+const FX = -0.7, FY = 0.6, FZ = 0.39;
+const FL = len3(FX, FY, FZ);
 
 // What the paint knows about a surface point.
 //   m: material, (x,y,z) point, (nx,ny,nz) normal, ao in [0,1] (1 open),
@@ -573,7 +595,7 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx, ox = x, oy = y, oz = z) {
   const pal = PAL[m] || PAL[STONE];
   // The grown parts' patterns follow their carving space (D20).
   const [dx, dy, dz] = drumSpace(x, y, z);
-  const ndl = (nx * LX + ny * LY + nz * LZ) / LL;
+  const ndl = (nx * FX + ny * FY + nz * FZ) / FL;
   // A soft wrap light, never black: the painter's form shading.
   let t = clamp(0.5 + 0.5 * ndl, 0, 1);
   // Broad brush blotches.
@@ -611,12 +633,13 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx, ox = x, oy = y, oz = z) {
       if (m === STONE) {
         const b = drumBlock(dx, dy, dz);
         // Bold enough to read at the play camera, where the drum is small.
-        base = lerp3(base, b.id > 0.5 ? pal[0] : pal[2], Math.abs(b.id - 0.5) * 0.8);
-        base = lerp3(base, pal[0], smoothstep(0.02, 0.06, b.e) * 0.3);
-        const joint = 1 - smoothstep(0.007, 0.022, b.e);
-        base = lerp3(base, [pal[2][0] * 0.62, pal[2][1] * 0.55, pal[2][2] * 0.6], joint * 0.8);
+        base = lerp3(base, b.id > 0.5 ? pal[0] : pal[2], Math.abs(b.id - 0.5) * 0.9);
+        base = lerp3(base, pal[0], smoothstep(0.025, 0.07, b.e) * 0.5);
+        // Joints wide and deep enough to survive the game's shade side.
+        const joint = 1 - smoothstep(0.012, 0.03, b.e);
+        base = lerp3(base, [pal[2][0] * 0.45, pal[2][1] * 0.38, pal[2][2] * 0.45], joint * 0.9);
         // The drum's foot sits in its own shadow where it meets the plinth.
-        base = lerp3(base, pal[2], (1 - smoothstep(0.24, 0.36, dy)) * 0.5);
+        base = lerp3(base, pal[2], (1 - smoothstep(0.24, 0.36, dy)) * 0.3);
       } else {
         const blk = hash3(Math.floor(Math.atan2(x, z) * 1.9 + 7), Math.floor(y * 15.8), 3);
         base = lerp3(base, blk > 0.5 ? pal[0] : pal[2], Math.abs(blk - 0.5) * 0.5);
@@ -699,20 +722,26 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx, ox = x, oy = y, oz = z) {
     // Roof and stone carry a wider range, so their form reads at the play camera.
     const form = m === ROOF || m === STONE || m === PLINTH;
     // The dome's scales are told apart by their lips, so its own light and
-    // dark stay smaller than its form's: its shade side is the darkest.
-    const floor = m === ROOF ? 0.16 : 0.3;
+    // dark stay smaller than its form's: its shade side is the darkest. The
+    // drum's seen side is the one the game's sun leaves in shade, and the
+    // game's light shades it again, so its stone keeps most of its value
+    // here (a higher floor, less violet) and its blocks still read there.
+    const floor = m === ROOF ? 0.16 : m === STONE ? 0.8 : 0.3;
     const lit = form ? floor + (1.16 - floor) * t * t * (3 - 2 * t) : 0.72 + 0.4 * t;
     col = [col[0] * lit, col[1] * lit, col[2] * lit];
     // The big forms' shade side turns cool, toward the toon ramp's violet,
     // so lit and shade part clearly at the play camera (scoring line 2).
     if (form) {
-      const away = (1 - smoothstep(0.25, 0.6, t)) * (m === ROOF ? 0.7 : 0.5);
+      const away = (1 - smoothstep(0.25, 0.6, t)) * (m === ROOF ? 0.7 : m === STONE ? 0.25 : 0.5);
       col = lerp3(col, [col[0] * SHADE[0] * 1.5, col[1] * SHADE[1] * 1.5, col[2] * SHADE[2] * 1.5], away);
     }
     col = lerp3(col, m === ROOF ? PAL[ROOF][0] : [col[0] * 1.15, col[1] * 1.12, col[2] * 1.05], clamp(blot, 0, 1) * 0.35);
     col = lerp3(col, [col[0] * 0.9, col[1] * 0.86, col[2] * 0.92], clamp(-blot, 0, 1) * 0.6);
     const occ = 1 - ao;
-    col = lerp3(col, [col[0] * SHADE[0] * 1.2, col[1] * SHADE[1] * 1.2, col[2] * SHADE[2] * 1.2], clamp(occ * 1.3, 0, 0.72));
+    // Under the dome's eaves the drum keeps its stone (sheet line 4): the
+    // eaves darken it less than a deep crevice.
+    const occMax = m === STONE ? 0.42 : 0.72;
+    col = lerp3(col, [col[0] * SHADE[0] * 1.2, col[1] * SHADE[1] * 1.2, col[2] * SHADE[2] * 1.2], clamp(occ * 1.3, 0, occMax));
     const edge = smoothstep(0.25, 0.75, cx);
     col = lerp3(col, [Math.min(1, col[0] * 1.25 + 0.08), Math.min(1, col[1] * 1.22 + 0.07), Math.min(1, col[2] * 1.15 + 0.05)], edge * 0.7);
     // Sky light: what faces up takes a cool lift from the open sky.

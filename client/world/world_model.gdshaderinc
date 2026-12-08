@@ -17,6 +17,11 @@ uniform float rim_strength : hint_range(0.0, 1.0) = 0.22;
 // toon light does for the kit, part of the fill is taken back there, toward
 // violet, so a main form's shade side reads clearly darker.
 uniform float form_shade : hint_range(0.0, 1.0) = 0.95;
+// The sky's rim on a side turned from the sun (the vault's sheet line 1:
+// its outline weak against the grass, where its shade side met its own
+// shadow). Only the grazing edge takes it, so the middle of the shade side
+// stays as dark as form_shade makes it and the three tones hold.
+uniform float sky_rim : hint_range(0.0, 2.0) = 1.6;
 // The sky's fill on an upward face, linear and times its energy (WorldLook
 // hands it out with the realm and the hour).
 global uniform vec3 look_fill;
@@ -68,6 +73,10 @@ void light() {
 		float strength = max(LIGHT_COLOR.r, max(LIGHT_COLOR.g, LIGHT_COLOR.b)) / PI;
 		float dim = 1.0 - smoothstep(0.17, 0.23, strength);
 		DIFFUSE_LIGHT -= look_fill * form_shade * away * mix(1.0, 0.5, dim) * (vec3(1.0) - shadow_tint.rgb * 0.45);
+		// The shade side's edge: a cool line of the sky's own light, which
+		// parts the form from its shadow on the ground.
+		float sky_edge = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0) * (1.0 - smoothstep(-0.2, 0.35, ndl));
+		DIFFUSE_LIGHT += look_fill * sky_edge * sky_rim * mix(1.0, 0.5, dim);
 	}
 	float rim = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0) * step(0.0, ndl) * shade;
 	SPECULAR_LIGHT += LIGHT_COLOR / PI * rim_colour.rgb * rim * rim_strength;

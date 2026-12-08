@@ -43,6 +43,7 @@ func run() -> void:
 	_hand_over()
 	_dress_kept()
 	_form_shade()
+	_sky_rim()
 	_shadow_turns_not()
 	_pieces()
 	await _heist_pieces()
@@ -398,6 +399,27 @@ func _dress_kept() -> void:
 	check.call("a sculpted hearth keeps the kit's lamp post and warm light by its door, its chimney's smoke and, "
 			+ "from level 3, its roof flag, turned with it (3D1-WM1-buildings)", ok, str(r))
 
+
+## The vault's sheet line 1 (the review of c37dbc48: its outline weak
+## against the grass on the shade side): a sculpted model's edge turned from
+## the sun takes a cool rim of the sky's light, only at the grazing edge, so
+## its outline holds against its own shadow on the grass while the middle of
+## the shade side stays as dark as form_shade makes it.
+func _sky_rim() -> void:
+	var code := FileAccess.get_file_as_string("res://world/world_model.gdshaderinc")
+	var found := -1.0
+	var re := RegEx.create_from_string("uniform float sky_rim[^=;]*=\\s*([0-9.]+)")
+	var hit := re.search(code)
+	if hit != null:
+		found = hit.get_string(1).to_float()
+	# Grazing only (a fresnel power of 3 or more), on the side turned from the
+	# sun only, from the sky's own fill.
+	var edge := RegEx.create_from_string("sky_edge\\s*=\\s*pow\\(1\\.0 - clamp\\(dot\\(NORMAL, VIEW\\)[^;]*\\),\\s*[3-9]")
+	var ok := found >= 0.1 and found <= 2.0 and edge.search(code) != null \
+		and code.contains("(1.0 - smoothstep(-0.2, 0.35, ndl))") and code.contains("look_fill * sky_edge")
+	check.call("a sculpted model's edge turned from the sun takes a cool rim of the sky (sky_rim %.2f), "
+			% found + "grazing only, so its outline holds against its shadow on the grass "
+			+ "(3D1-WM1-buildings, the review of c37dbc48)", ok, "sky_rim %.2f" % found)
 
 ## The route's first condition: a main form's side turned from the sun reads
 ## clearly darker than its lit side, so the sky's fill (which lights every
