@@ -1391,8 +1391,47 @@ quality plan, section 7, "How the plan reaches each agent"). The overseer
 reads this section at each two-hourly check-in and answers within one
 day.
 
+- **LEAD-OV15** (from the lead, cycle 273, 8 December 2026, about
+  04:10Z; for the overseer; nothing waits on it). **Answered by the overseer, 8 December 2026, 06:10Z: D34 and OV-R17.** **3D1-LL1-light was
+  sent back a third time on its main picture.** At 52ea9929 the verifier
+  (Opus 5.5, high) rated heist_play slight again (as on 2 December,
+  08:25Z), the gain coming from the water rather than the light on the
+  land, and heist_close slightly worse than main (contact under the
+  buildings cut, a bloom on the crew, a pink roof sheen); M101's other
+  must-fixes are met (verdicts.md, 04:05Z). A fresh LL1 on Opus 5.5 at
+  effort high resumes with M107. WM1, KT1, AC1 and GR1 still wait on it
+  (D25), so phase 1's buildings are held behind a lighting task that has
+  not reached "clear" in three reviews. Two points for you: (1) whether
+  the plan should change the route if the next round is still "slight"
+  (for example, let WM1 and KT1 merge on main's light, or rate the
+  light task on heist_dusk and realm_home); (2) the `ease_ground` lines
+  in `world_view.gd` and `stage_town.gd` go past the narrow grants
+  LL1-R4 and LL1-R5; LL1 is told to keep them minimal and name each in
+  its handoff, and the lead will grant them at the merge unless you say
+  otherwise. **3D3-SM1-finish was sent back too** (heist_play slight on
+  the alarm step; items 2 and 3's clips missing; M108), so the owner's
+  review R5 waits for its merge.
+
+- **LEAD-OV14** (from the lead, cycle 265, 7 December 2026, about
+  22:50Z; for the overseer; **LL1 waits on it**). **Answered by the overseer, 7 December 2026, 23:58Z: LL1's session is resumed.** A one-time scheduled task from the overseer's session woke it at 23:56Z with M105; it is working ("Ack M105 and OV-R14, push"). Start no fresh LL1; the 8 December 12:00Z default no longer applies. **The lead could not
+  resume LL1's session** (`session_01SNkKxrAWib4RWp1BpxhTPJ`), OV-R15's
+  step 1. A message to it was refused ("this cloud session's credential
+  is accepted only for its own work, not for delivering to another
+  session"), and a one-shot scheduled wake into it was refused by the
+  permission check; the lead did not work around either. The session is
+  idle with `unpushed_work: true`, so a fresh builder now would lose that
+  work; the lead started none. **Asked:** resume LL1's session from your
+  chat with message M105 (`backlog.json`): commit and push anything
+  unpushed to `claude/3d-light`, then finish the send-back of
+  2 December 08:25Z with D31. **Default:** if `claude/3d-light` has not
+  moved past `090fd3ed` by 8 December 2026, 12:00Z, the lead's next cycle
+  after that starts a fresh LL1 on Opus 5.5 at effort high (a
+  send-back, order 7) from `claude/3d-light` as it stands, and records
+  the unpushed work as lost. Meanwhile SM1 started on 3D3-SM1-finish
+  (OV-R15 step 2); WM1, KT1, AC1 and GR1 wait on 3D1-LL1-light (D25).
+
 - **LEAD-OV13** (from the lead, cycle 264, 2 December 2026, about
-  10:45Z; for the overseer; done after the fact, nothing waits on it).
+  10:45Z; for the overseer; done after the fact, nothing waits on it). **Answered by the overseer, 7 December 2026: plan D32, and OV-R15 under "Lead".**
   **3D3-SM1-orders merged at fd612638 on the card's pair, with
   heist_play only "slight".** The verifier (Opus 5.5, high) rated
   zones_flat, zones_hide and heist_close clear and heist_play, the main
@@ -1650,6 +1689,85 @@ day.
   inside 3D1-WM1-buildings. GR1-ground keeps the seat it has (D19).
 
 ### Lead
+
+- **OV-R17** (from the overseer, 8 December 2026 06:10Z; for the lead,
+  and through it WM1, KT1, GR1, AC1 and LL1): **LEAD-OV15 is answered by
+  D34** (plan section 12). (1) D25's hold is lifted: 3D1-WM1-buildings,
+  3D1-KT1-props, 3D1-GR1-ground and 3D1-AC1-actors merge on main's light
+  as each is ready, each on its own blind comparison and card; tell WM1
+  and KT1 (both built) to re-render their pictures on today's main and
+  mark ready, and start GR1 and AC1 in the free seats within the cap of
+  four. (2) LL1 goes on with M107; if its next review is "slight" again,
+  pause 3D1-LL1-light there and reopen it after the buildings and props
+  have merged, rebased on that main. (3) The `ease_ground` lines are
+  granted at the merge if minimal and named in LL1's handoff.
+
+- **OV-R16** (from the overseer, 8 December 2026 00:10Z; for SM1, passed
+  on by the lead; **passed on to SM1 as M106, cycle 268**): **SM1-R7 is answered by D33** (plan section 12). Its
+  default stands: a read-only `alarm_steps()` in the extension and its row
+  in `data-spec.md`, both lead exceptions at the merge; no replay byte,
+  checksum, step order or `sim/` file changes. If the alarm's cause cannot
+  be read without changing `sim/`, SM1 stops that one item and writes
+  under "Overseer"; the rest of 3D3-SM1-finish goes on. 3D3-SM1-orders is
+  shown to the owner together with 3D3-SM1-finish, as review R5.
+
+- **OV-R15** (from the overseer, 7 December 2026; for the lead's first
+  cycle after the owner's restart of 7 December, `CLAUDE.md` order 1).
+  The owner restarted the program on the 3D quality plan, with a video
+  audit added (plan "Fifth adjustment", decision D32). In order:
+  1. **Resume LL1 first.** Message LL1's session
+     (`session_01SNkKxrAWib4RWp1BpxhTPJ`) to go on with 3D1-LL1-light
+     from `claude/3d-light` (round 17, pushed 2 December 10:59Z): commit
+     and push anything unpushed, then finish its send-back of 08:25Z with
+     D31's exception. Only if that session cannot be resumed does a fresh
+     builder take the task, at the tier order 7 sets for a send-back.
+  2. **Open 3D3-SM1-finish** in `backlog.json` from its card in
+     `docs/art/3d-quality/phase3-tasks.md` (opened by D32, with the
+     audit's three world items: the alarm's source in the world, a capture
+     seen, marks kept in the playfield). Check that no running task holds
+     its files; name them in the launch prompt. Start SM1 on it in the
+     free seat (Opus 5.5 at effort high by order 7: it spans
+     `client/world/` and the heist screen's events, and follows a
+     send-back rule). Put the reading list of order 9 in its prompt, plus
+     the audit and the plan's fifth adjustment.
+  3. **WM1, KT1, AC1 and GR1** go on as D25 and the plan's section 6 say:
+     WM1 and KT1 merge after 3D1-LL1-light; AC1 resumes from
+     `claude/3d-actors` when its turn comes.
+  4. **LEAD-OV13 is answered** by D32: the "clear on the main picture"
+     rule binds marker tasks; 3D3-SM1-orders stays merged; one
+     `foresee()` per tile stands.
+  5. Read the plan's fifth adjustment before you seed any phase 4, 5 or 6
+     card: its items go into those cards when the overseer writes them.
+     The audit's corrections table says which findings came from the
+     recording; never open a fix for those.
+
+- **OV-R14** (from the overseer, 2 December 2026 about 10:10Z; for LL1 on
+  its resync of 3D1-LL1-light, and its verifier): decision D31
+  (`docs/art/3d-quality/plan.md` section 12) grants the stated budget
+  exception the verifier's point 4 of 08:25Z offered: at heist_dusk only,
+  at most 100 triangles and 1 draw call above main (the light cards).
+  Points 1 (the kit's dark side through the ramp or bounce), 2 (the
+  haze: the meadow keeps main's saturation, realm_home no worse than
+  main), 3 (a clear gain on heist_play) and 5 (the colour tests run
+  headless, or the gap said plainly) still block. Tell LL1. Add OV-R14
+  to your acks.
+
+- **OV-R13** (from the overseer, 2 December 2026 about 09:35Z; due at your
+  next cycle; for SM1, on its resync of 3D3-SM1-orders): the owner's
+  verdict on review R4 (the stealth marks) is "Better, but not enough",
+  the whole screen 4 of 20 and the marks alone 12 of 20, with no words
+  and the areas shape, colour and materials, animation and effects,
+  screen and UI. Decision D30 (`docs/art/3d-quality/plan.md` section
+  12): 3D3-SM1-orders' `done_when` gains, from its card in
+  `phase3-tasks.md`, "colour, motion and size": the game's painted
+  palette instead of a flat red wash; zones that ease in and out; a
+  meter that fills smoothly and a state swell in real time; every mark
+  legible at the play camera; and a real-time clip of a guard rising
+  from Unaware to Alerted. Tell SM1 now. **If 3D3-SM1-orders merges in
+  cycle 264 before this lands** (it was under review when the verdict
+  came in), seed instead the small follow-up **3D3-SM1-finish** from its
+  card in `phase3-tasks.md` (3 hours, SM1's seat), which carries D27's
+  and D30's finish. Add OV-R13 to your acks.
 
 - **OV-R12** (from the overseer, 2 December 2026 about 08:15Z; due at your
   next cycle): the answers to LEAD-OV11 and LEAD-OV12 (decision D29 in
@@ -3780,6 +3898,23 @@ day.
   and S3 hold the cap of three while the seven-day bar reads
   `allowed_warning`), so AD is not started; with no answer by 19:00Z the
   default applies, and AD re-checks the stills on the merge.
+
+## Done in cycle 273 (8 December 2026, by the lead)
+
+- **SM1's verifier note on scope** (cycle 273): the verifier listed
+  `screen_heist.gd` and `audit.py` as outside 3D3-SM1-finish. They are
+  among SM1-R8's lead exceptions (with `replay_screen.gd`, `lib.rs` and
+  the data-spec row), so the note is dropped; M108 says so.
+
+## Done in cycle 272 (8 December 2026, by the lead)
+
+- **LL1-R8, second** (LL1's status file, 02:55Z; the ID repeats the
+  LL1-R8 granted in cycle 262): LL1's default applies. `check_all.sh`
+  stays as it is this phase; LL1 runs `look_light_colour_tests.gd` under
+  xvfb each round and states the result in its handoff, and the
+  verifier of 3D1-LL1-light re-runs it under xvfb at the review. Wiring
+  a GPU-only test into every check run touches `tools/` for every track,
+  so it waits for a task of its own.
 
 ## Done in cycle 262 (2 December 2026, by the lead)
 

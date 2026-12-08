@@ -99,7 +99,10 @@ Short clips join the set when the motion work starts: a sneak, a walk, a run, th
 - Still weak: the zones are hard-edged square tiles with red outlines, a debug look; the hide ring looks like the heard ripples; the open and closed eye icons are hard to tell apart in gray; the marks are small at the play camera.
 - The overseer's decision (D27): kept. 3D3-SM1-orders, which starts now, brings every ground mark, these zones included, to soft edges that follow the ground, and fixes the ring and icon confusions. The other free seat takes 3D1-AC1-actors now, merging after the light task.
 - The scores (held back on the page until the owner saves): the overseer's in `audit/page/reviews.json`.
-- **The owner's verdict and score:** waiting.
+- **The owner's verdict** (saved on the page at 09:27:36Z): **Better, but not enough.** Score: the whole screen **4 of 20**; the marks alone **12 of 20**. About: shape, colour and materials, animation and effects, screen and UI. No words.
+- **The scores side by side:** the whole screen, the owner 4, the overseer 6, the verifier 6; the marks alone, the owner 12, the overseer 9. The owner is 2 below the overseer on the whole screen (D22 asks for a stricter re-score from 3). R4's pictures were taken before the shadows merged.
+
+**What changes in the plan after the owner's verdict on review R4** (plan, section 12, D30): the areas are read as asks for the marks (ask A6): soft edges, the game's painted palette, zones that ease in and out, a smooth meter and a real-time state swell, marks legible at the play camera. 3D3-SM1-orders carries them; the lead has request OV-R13.
 
 Also started in the night: 3D1-WM1-buildings at 00:23Z (the vault bigger and at 20 of 20; asks A1 and A2 are now "being built") and 3D1-KT1-props, by D25; 3D1-LL1-light on LL1's seat. 3D3-DT1-cover merged with the shadows (data only, no picture).
 
