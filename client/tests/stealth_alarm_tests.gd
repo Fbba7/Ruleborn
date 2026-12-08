@@ -22,6 +22,7 @@ func run() -> void:
 	await _ring_flat_under_panel()
 	await _glow_hollow()
 	await _glow_hugs_panel()
+	await _ripple_tapers()
 	await _placed_step()
 	await _placed_in_playfield()
 	await _calm_and_restart()
@@ -286,6 +287,33 @@ func _glow_hugs_panel() -> void:
 		"%d points, farthest %.1f px past the panel, most allowed %.1f" % [seen, farthest, m * 0.3])
 	view.queue_free()
 	await tree.process_frame
+
+
+## A step's ripple from the panel tapers to nothing at its ends, so it reads
+## as a crescent under the panels rather than a line running on behind them; a
+## placed step's ring keeps one width all round (look round 7, line 9).
+func _ripple_tapers() -> void:
+	var widths := func(mk: Dictionary) -> Vector2:
+		var band := StealthAlarm.band_of(mk, false)
+		var n := band.size() / 2
+		var at_end := band[0].distance_to(band[band.size() - 1])
+		var mid := n / 2
+		return Vector2(at_end, band[mid].distance_to(band[band.size() - 1 - mid]))
+	var flat := {"at": Vector2(300, 100), "r": 120.0, "ry": 20.0, "w": 6.0, "from": 0.0, "to": 180.0,
+		"from_panel": true}
+	var cut := flat.duplicate()
+	cut["from"] = 30.0
+	cut["to"] = 150.0
+	var round_ring := {"at": Vector2(300, 400), "r": 60.0, "ry": 60.0, "w": 6.0, "from": 0.0, "to": 360.0,
+		"from_panel": false}
+	var f: Vector2 = widths.call(flat)
+	var c: Vector2 = widths.call(cut)
+	var o: Vector2 = widths.call(round_ring)
+	check.call("an alarm step's ripple from the panel tapers to nothing at its ends, cut or whole, while a placed "
+			+ "step's ring keeps its width (look round 7, line 9)",
+		f.x <= f.y * 0.2 and c.x <= c.y * 0.2 and f.y >= 10.0 and absf(o.x - o.y) <= 0.5,
+		"whole ripple %.1f px at its end, %.1f at its middle; cut %.1f, %.1f; placed ring %.1f, %.1f"
+			% [f.x, f.y, c.x, c.y, o.x, o.y])
 
 
 ## A step the extension gives a place (a found body, a bumped bell post) pings

@@ -156,9 +156,12 @@ func marks(anchors: StealthAnchors, m: float, calm: bool) -> Array[Dictionary]:
 
 
 ## The band a mark of marks() is drawn as, in the anchors' pixels: its ring
-## (`edge` false) or its dark edge under it (`edge` true).
+## (`edge` false) or its dark edge under it (`edge` true). A step's ripple from
+## the panel tapers to nothing at both ends of its arc (look round 7), so it
+## reads as a crescent under the panels, not a line running on behind them.
 static func band_of(mk: Dictionary, edge: bool) -> PackedVector2Array:
-	var w := float(mk["w"]) * (1.6 if edge else 1.0)
+	var w0 := float(mk["w"]) * (1.6 if edge else 1.0)
+	var taper := bool(mk.get("from_panel", false))
 	var c: Vector2 = mk["at"]
 	var r := float(mk["r"])
 	var ry := float(mk.get("ry", r))
@@ -170,6 +173,7 @@ static func band_of(mk: Dictionary, edge: bool) -> PackedVector2Array:
 	for k in n + 1:
 		var d := Vector2.from_angle(deg_to_rad(lerpf(from, to, float(k) / n)))
 		var p := c + Vector2(d.x * r, d.y * ry)
+		var w := w0 * sin(PI * float(k) / n) if taper else w0
 		outer.append(p + d * w)
 		inner.append(p - d * w)
 	inner.reverse()
