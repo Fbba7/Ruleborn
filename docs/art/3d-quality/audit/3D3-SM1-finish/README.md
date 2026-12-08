@@ -217,7 +217,7 @@ in other places. Rendered at main's moment, the picture matches main
 | | Before (main) | After (this branch) |
 |---|---|---|
 | heist_play, heist | 84624 triangles (56820 mesh), 89 draw calls | 84934 triangles (57130 mesh), 90 draw calls |
-| heist_play, frame | 155802 triangles, 139 draw calls | FRAME_AFTER |
+| heist_play, frame | 155802 triangles, 139 draw calls | 156862 triangles, 142 draw calls |
 | heist_play, band / panels | 0.5564 / 0.2645 | 0.5564 / 0.2645 |
 | Q11, all four pictures | clear (heist_close's guard g0 is off the frame) | the same |
 

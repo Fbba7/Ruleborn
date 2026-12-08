@@ -1,6 +1,6 @@
 {
- "main": "712a4ae1a3c27c12c1d1f989a213626d2e9cf5ff",
- "head": "5b47d07e2b38c600b5bf9e976b95bbfeee361be9",
+ "main": "c7aa80a978af4c3e4a6a89cc96693d252d009787",
+ "head": "347a98676f81984cca180f55a0dc0cba2161abe0",
  "size": [
   1080,
   2340
@@ -18,7 +18,7 @@
    },
    "for": "the picture the player sees",
    "still": "heist_play.png",
-   "budget": "budget: heist: 84934 triangles (57130 mesh + 27804 outline passes); 62932 triangles in shadows; 90 draw calls, shadow passes included; 8822 triangles and 52 draw calls in other views; frame 156688 triangles, 142 draw calls",
+   "budget": "budget: heist: 84934 triangles (57130 mesh + 27804 outline passes); 62932 triangles in shadows; 90 draw calls, shadow passes included; 8996 triangles and 52 draw calls in other views; frame 156862 triangles, 142 draw calls",
    "measure": {
     "band": 0.5564,
     "panels": 0.2645,
@@ -30,11 +30,11 @@
      "g1": 40.0
     },
     "q3": {
-     "c0": 0.1416,
-     "c1": 0.1509,
+     "c0": 0.1376,
+     "c1": 0.1514,
      "c2": 0.1485,
-     "g0": 0.2451,
-     "g1": 0.202
+     "g0": 0.245,
+     "g1": 0.2014
     },
     "q11": {
      "chosen": "clear",
@@ -68,11 +68,11 @@
      "g1": 39.6
     },
     "q3": {
-     "c0": 0.124,
-     "c1": 0.1798,
-     "c2": 0.1379,
+     "c0": 0.1229,
+     "c1": 0.1768,
+     "c2": 0.138,
      "g0": 0.2431,
-     "g1": 0.1371
+     "g1": 0.1378
     },
     "q11": {
      "chosen": "clear",
@@ -106,9 +106,9 @@
     },
     "q3": {
      "c0": 0.141,
-     "c1": 0.1819,
-     "c2": 0.1456,
-     "g1": 0.1515
+     "c1": 0.1795,
+     "c2": 0.1453,
+     "g1": 0.1578
     },
     "q11": {
      "chosen": "clear",
@@ -142,10 +142,10 @@
      "g1": 39.6
     },
     "q3": {
-     "c0": 0.0504,
-     "c1": 0.1447,
-     "c2": 0.1641,
-     "g0": 0.3012,
+     "c0": 0.0508,
+     "c1": 0.133,
+     "c2": 0.1713,
+     "g0": 0.2918,
      "g1": 0.1417
     },
     "q11": {
