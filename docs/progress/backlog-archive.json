@@ -8807,6 +8807,55 @@
       ],
       "updated_at": "2026-12-02T02:30:00Z",
       "updated_by": "lead (cycle 250)"
+    },
+    {
+      "id": "3D3-SM1-finish",
+      "title": "Stealth marks finished (D27, D30) and the audit's three world items: the alarm's visible cause, a capture seen, marks kept in the playfield",
+      "phase": 3,
+      "role": "SM1",
+      "model": "Opus 5.5",
+      "effort": "high",
+      "assigned_to": "SM1",
+      "files": [
+        "client/world/stealth_*.gd",
+        "client/world/stealth_*.gd.uid",
+        "client/tests/stealth*_tests.gd*",
+        "docs/art/3d-quality/audit/3D3-SM1-finish/**"
+      ],
+      "deps": [
+        "3D3-SM1-orders"
+      ],
+      "done_when": [
+        "The bullets 'one finish for every mark on the ground' (D27) and 'colour, motion and size' (D30) of 3D3-SM1-orders hold for every mark the two stealth tasks draw, with the pictures and the real-time clip that card names",
+        "The alarm has a visible cause (audit L-D4-S31-05): each alarm step plays a ping in the world at its source (the guard who saw, the ward that rang), readable at today's camera in a real-time clip, and the alarm panel pulses with the step",
+        "A capture is seen (audit D7-S31-08): a caught member is shown being caught at its spot, with a short burst and a callout there; it does not just vanish, and the camera does not jump",
+        "Marks stay in the playfield (audit D4-S23-02): no world mark draws over the HUD's panels, in the heist or the replay, shown in a picture of each",
+        "heist_play, the main picture, shows an aimed order and an alarm step, and its blind before-and-after reads 'clear' or 'large' (plan D32)",
+        "Q1, Q4 and Q6 still pass; rules 4 and 5 of docs/art/3d-quality/phase3-tasks.md (and rules 1 to 6 as for 3D3-SM1-orders: data-spec.md frozen, the simulation's results unchanged, the Superpowers skills and the verifier of orders 7 and 8)",
+        "Files (cycle 265, the card's 'one holder per file'): new files of its own under client/world/stealth_*.gd (the alarm ping and the capture burst live there, not in fx_*.gd or law_fx*.gd, which 3D1-LL1-life holds); hook calls in client/world/world_view.gd, client/world/overlay_hud.gd, client/scripts/heist_screen.gd, client/scripts/heist_hud.gd (the alarm panel's pulse) and client/scripts/replay_screen.gd are lead exceptions at the merge, kept to a few lines and listed in its status file; no running task holds any of them (checked in cycle 265)",
+        "Done-when from the overseer's card in docs/art/3d-quality/phase3-tasks.md (opened 7 December 2026, D32, OV-R15; seeded in cycle 265); where this list and the card differ, the card wins",
+        "The lead writes the verifier's result in docs/art/3d-quality/audit/verdicts.md in the cycle of the review"
+      ],
+      "gate_items": [],
+      "attempts": 1,
+      "estimate_h": 3,
+      "tier": 2,
+      "critical": false,
+      "state": "merged",
+      "claim": null,
+      "prior_branch": "claude/3d-stealth-markers",
+      "prior_sha": "c32f09891ccf49f038b15d7db89083d8db13b94f",
+      "ready_sha": null,
+      "merged_sha": "4d3617938203313301f4708946fcbdda498f3127",
+      "exceptions": [
+        "client/world/world_view.gd",
+        "client/world/overlay_hud.gd",
+        "client/scripts/heist_screen.gd",
+        "client/scripts/heist_hud.gd",
+        "client/scripts/replay_screen.gd"
+      ],
+      "updated_at": "2026-12-08T04:05:00Z",
+      "updated_by": "lead (cycle 278)"
     }
   ],
   "idle_queue": [

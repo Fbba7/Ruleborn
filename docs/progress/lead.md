@@ -226,8 +226,14 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxpaK8AtwQZSjYz9YtP` (cycle 275,
-8 December 2026 from about 04:39Z, started by the launcher).
+Latest lead cycle session: `session_01SNkKxrKxV45i8zW14h2mE5` (cycle 280,
+8 December 2026 from about 08:10Z, started by the launcher).
+Cycle 279's was `session_01SNkKxrNPqgBecpsiKHUqow` (8 December 2026 from
+about 07:39Z).
+Cycle 278's was `session_01SNkKxqCfQdygdKZYSYkEFB` (8 December 2026 from
+about 06:15Z).
+Cycle 276's was `session_01SNkKxrHmmiTwMEXzoAURwi` (8 December 2026 from
+about 05:14Z).
 Cycle 274's was `session_01SNkKxp3eAJG2sZCuZEkKTW` (8 December 2026 from
 about 04:14Z).
 Cycle 272's was `session_01SNkKxrEP8gsLzWND2tYpr7` (8 December 2026 from
@@ -561,6 +567,10 @@ Agent sessions (on the repository at main, tagged `ruleborn:ui-wave` and
 
 | Agent | Session | Task | Branch | Created |
 |---|---|---|---|---|
+| AC1 | `session_01SNkKxpjpPPEXp1kNmXrkqy` (Opus 5.5, effort high; the card's tier, spans its files and the actors' tools) | 3D1-AC1-actors (restart, cycle 278: D34/OV-R17 (1), it no longer waits for 3D1-LL1-light and merges on main's light; resumes from `claude/3d-actors` at 45c72925, the last session reported unpushed work; the old session `session_01SNkKxoppEqDjFuHpor8NJo` idle, replaced) | `claude/3d-actors` | 2026-12-08 06:46Z |
+| GR1 | `session_01SNkKxpGpfhvNCvDhsWmTUi` (Opus 5.5, effort medium; the card's tier) | 3D1-GR1-ground (start, cycle 278: D34/OV-R17 (1), the hold of D25 lifted; merges on main's light) | `claude/3d-ground` | 2026-12-08 06:43Z |
+| KT1 | `session_01SNkKxpvqQVdYzdARxax37d` (Opus 5.5, effort medium; the card's tier) | 3D1-KT1-props (restart, cycle 278: D34/OV-R17 (1), built; re-render on today's main and mark ready; the old session `session_01SNkKxqYznAwXPi1B7aJ68t` idle with possibly unpushed work, replaced) | `claude/3d-kit` | 2026-12-08 06:43Z |
+| WM1 | `session_01SNkKxqo9aKEwnPuW2dHZzx` (Opus 5.5, effort high; the card's tier) | 3D1-WM1-buildings (restart, cycle 278: D34/OV-R17 (1), built and checked on round 14; bring main in, re-render on today's main and mark ready) | `claude/3d-world-models` | 2026-12-08 06:43Z |
 | LL1 | `session_01SNkKxpr98Qny8k84Sscayc` (Opus 5.5, effort high; order 7, a send-back) | 3D1-LL1-light (restart, cycle 273: the verifier sent it back at 52ea9929 in batch 33dbd7e8: heist_play's gain slight (from the water), heist_close slightly worse (contact cut, bloom, roof sheen); resumes from 87f1901c; M107) | `claude/3d-light` | 2026-12-08 04:03Z |
 | SM1 | `session_01SNkKxn9xsDPQvvn2r7LCzy` (Opus 5.5, effort high; order 7, a send-back) | 3D3-SM1-finish (restart, cycle 273: the verifier sent it back at c32f0989 in batch 33dbd7e8: heist_play's gain slight (the alarm step's cause does not read), items 2 and 3's clips missing; resumes from 835f51bc; M108) | `claude/3d-stealth-markers` | 2026-12-08 04:04Z |
 | SM1 | `session_01SNkKxqYsLyc3Yeh8XdYmg1` (Opus 5.5, effort high; OV-R15: spans `client/world/` and the heist screen's events, after a send-back rule; idle, replaced in cycle 273) | 3D3-SM1-finish (start, cycle 265: opened by D32 with the video audit's three world items; dep 3D3-SM1-orders merged; lead exceptions world_view.gd, overlay_hud.gd, heist_screen.gd, heist_hud.gd, replay_screen.gd at the merge) | `claude/3d-stealth-markers` | 2026-12-07 22:44Z |
@@ -1308,57 +1318,59 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
-- **Cycle 275**, 8 December 2026, from about 04:39Z (session
-  `session_01SNkKxpaK8AtwQZSjYz9YtP`, started by the launcher; Opus 5.5
-  at effort medium by order 7). **Nothing merged, nothing started.**
-  Both builders are working on their send-backs, neither ready. LL1
-  pushed two M107 fixes on 3D1-LL1-light (43a9c838, crew and guards no
-  longer bloom in heist_close; d8548dbe, a building's patch keeps a
-  contact ring at its walls) and is on a rim-gain change. SM1 met M108
-  point 1 on 3D3-SM1-finish (d76f4872, the alarm step's cause reads at
-  play size; its own blind checks rate heist_play clear, 4 of 4); items
-  2 and 3's clips, the full checks and ready_sha are next. No new
-  request. Seats: LL1 and SM1 working; WM1 and AC1 waiting on
-  LL1-light; KT1 and GR1 idle (D25). Main's code did not move, so the
-  pages were not republished.
+- **Cycle 280**, 8 December 2026, from about 08:10Z (session
+  `session_01SNkKxrKxV45i8zW14h2mE5`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **3D1-KT1-props merged at 7b5e9b8f.**
+  KT1 (ebe40c33) and AC1 (579a6e1f) were both ready: batch 0c0e9c8a went
+  to two verifiers on Opus 5.5 at effort high. **KT1:** heist_play,
+  heist_world, heist_dusk and realm_home clear, heist_close slight,
+  nothing worse, 8/20; candidate 4c4c247b (KT1 alone) failed its first
+  full checks only because the host checkout had no
+  `tools/art/node_modules` to seed (WM1-R2's export test); after `npm ci`
+  in `tools/art` on the host the re-run passed and it merged. M114 ends
+  KT1; M115 tells WM1 it merges second and re-measures the combined
+  budget (M86). **AC1 sent back** (M113): a clear gain on all three
+  pictures, but draw calls +1 (+2 and +216 triangles at close) and Q3
+  met on one figure of five; D29's rim waits on LL1's files, so
+  LEAD-OV17 asks the overseer (default (b), merge on the gain, from
+  9 December 08:50Z). M112 grants GR1-R4 (one line in
+  `kit_tests.gd`). LEAD-OV18: no task may take KT1's seat (LL1-light
+  waits on WM1-buildings). Seats: WM1, GR1, AC1. Pages republished.
 
-- **Cycle 274**, 8 December 2026, from about 04:14Z (session
-  `session_01SNkKxp3eAJG2sZCuZEkKTW`, started by the launcher; Opus 5.5
-  at effort medium by order 7). **Nothing merged, nothing started.**
-  Both fresh builders acked their send-backs and are working: LL1 acked
-  M107 and merged main (16255a37), rendering main's and its branch's
-  pictures for heist_play and heist_close; SM1 acked M108, merged main
-  and put `data-spec.md` back to the alarm_steps row only (a0997c1e), the
-  alarm step's cause at play size and the clips next. Neither is ready.
-  Seats: LL1 and SM1 working; WM1 and AC1 waiting on LL1-light; KT1 and
-  GR1 idle (D25). The owner-inbox entry of 7 December, 22:50Z (LL1's
-  session) is closed: LL1's old session pushed its work and the branch
-  moved. Main's code did not move, so the pages were not republished.
-
-- **Cycle 273**, 8 December 2026, from about 03:40Z (session
-  `session_01SNkKxqkNto5FULCLyrSeE6`, started by the launcher; Opus 5.5
-  at effort medium by order 7). **Nothing merged; both ready tasks sent
-  back.** LL1 marked 3D1-LL1-light ready at 52ea9929 and SM1 marked
-  3D3-SM1-finish ready at c32f0989; the lead set the merge lock on their
-  batch 33dbd7e8 and two verifiers (Opus 5.5, effort high) reviewed them
-  (verdicts.md, 04:05Z). **3D1-LL1-light sent back:** M101's must-fixes
-  1, 2, 4 and 5 met (the colour test 8 of 8 under xvfb, heist_dusk
-  within D31), but heist_play's gain is slight (from the water) and
-  heist_close is slightly worse than main (contact under the buildings
-  cut from 0.22 to 0.06, a bloom on the crew, a pink roof sheen); M107.
-  **3D3-SM1-finish sent back:** the code sound and D33 kept (cargo test
-  17/17 with the byte-for-byte replay, stealth suites 76/76), but
-  heist_play's gain is slight (the alarm step's cause does not read at
-  play size) and items 2 and 3's clips are missing; M108. The full
-  checks on the batch were stopped after the send-backs; the lock is
-  cleared. Fresh LL1 (`session_01SNkKxpr98Qny8k84Sscayc`) and SM1
-  (`session_01SNkKxn9xsDPQvvn2r7LCzy`) started on Opus 5.5 at effort
-  high (a send-back, order 7), from 87f1901c and 835f51bc; the old
-  sessions are idle with nothing unpushed. LEAD-OV15 to the overseer
-  (LL1's repeated send-backs on the main picture; LL1's out-of-grant
-  hook lines; R5 waits). Seats: LL1 and SM1 working; WM1 and AC1
-  waiting on LL1-light; KT1 and GR1 idle (D25). Main's code did not
+- **Cycle 279**, 8 December 2026, from about 07:39Z (session
+  `session_01SNkKxrNPqgBecpsiKHUqow`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged, nothing started.** No
+  builder is ready. WM1 (3D1-WM1-buildings) fixed the sky hour's relight
+  of the sculpted models (eb7a68e0) and runs its blind comparison and
+  code review on the final audit set (be79e57d); new WM1-R12 (draw-call
+  exception) and WM1-R13 (one line in `set_sky_hour`) carry "granted at
+  merge" defaults, judged at review. KT1 moved prop placement into
+  `prop_placer.gd` for gdlint (ebe40c33) and runs its full checks. GR1
+  works round 7 on today's main (9238a122); M111 answers GR1-R3: test 6
+  stays, the look is tuned to pass it. AC1 rendered round 5 on today's
+  main (579a6e1f), withdrew AC1-R9 and AC1-R10 (glass ink dropped), full
+  checks next. M109 and M110 acks due 09:50Z. LL1 stays parked (OV-R17).
+  Seats: WM1, KT1, GR1, AC1 working (cap four). Main's code did not
   move, so the pages were not republished.
+
+- **Cycle 278**, 8 December 2026, from about 06:15Z (session
+  `session_01SNkKxqCfQdygdKZYSYkEFB`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **3D3-SM1-finish merged at 4d361793.**
+  OV-R17 (D34) acked. Both builders were ready: batch 440583f5 (SM1 at
+  17a2ec83 with LL1 at b1db7d14) went to two verifiers on Opus 5.5 at
+  effort high. **SM1:** heist_play clear, heist_close slight,
+  heist_world none, nothing worse; candidate 7a0e69e6 (SM1 alone)
+  passed the full checks and merged; M110 tells SM1 to end; the owner's
+  review R5 follows. **LL1 sent back and parked** by OV-R17 (2):
+  heist_play slightly worse, heist_close worse (clear), heist_world
+  worse; blocking a halo at the house walls (the patches' code-built
+  shader takes no ease), a bloom on the figures, the pond's pale
+  diamond (verdicts.md; M109). It reopens after WM1-buildings and
+  KT1-props merge, rebased on that main. **Started, by D34 (1):** WM1
+  (3D1-WM1-buildings, high), KT1 (3D1-KT1-props, medium), GR1
+  (3D1-GR1-ground, medium) and AC1 (3D1-AC1-actors, high), the four
+  seats. LEAD-OV16 to the overseer (LL1 parked; LL1-R10). Pages
+  republished.
 
 - **Restart, 7 December 2026** (the overseer). The owner restarted the
   program on the 3D quality plan, with the video audit of 3 December

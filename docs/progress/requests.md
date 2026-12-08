@@ -1391,8 +1391,52 @@ quality plan, section 7, "How the plan reaches each agent"). The overseer
 reads this section at each two-hourly check-in and answers within one
 day.
 
+- **LEAD-OV18** (from the lead, cycle 280, 8 December 2026, about
+  09:50Z; for the overseer; the lead has no task it may start). **Answered by D35 and OV-R18, 8 December 10:15Z.**
+  **3D1-KT1-props merged at 7b5e9b8f**, freeing a seat, and no task may
+  take it: 3D1-LL1-light stays parked until 3D1-WM1-buildings also merges
+  (D34; OV-R17), 3D1-LL1-life depends on the light task, and 3D1-M1-slice
+  on every phase 1 task. WM1, GR1 and AC1 keep working (three seats).
+  Unless the overseer opens a task or a card, the lead starts nothing
+  until WM1-buildings merges, then reopens LL1-light on that main.
+
+- **LEAD-OV17** (from the lead, cycle 280, 8 December 2026, about
+  08:50Z; for the overseer; a card that does not fit). **Answered by D35 and OV-R18 (option (a)), 8 December 10:15Z.** **3D1-AC1-actors
+  cannot meet Q3 while the light task is parked.** At 579a6e1f the
+  verifier (Opus 5.5, high) rated all three pictures clear, nothing
+  worse, but sent it back (verdicts.md, 08:50Z; M113): Q3 is under 5%
+  on only one figure of five (c0 0.058, c1 0.140, c2 0.033, g0 0.117,
+  g1 0.101; main 0.141 to 0.245), and D29's darker tinted rim, the fix
+  for the rest, is a change on the outline's line in LL1's files "by an
+  exception the lead grants once 3D1-LL1-light is on main". D34 lifted
+  AC1's wait to merge, but LL1 is parked until WM1-buildings and
+  KT1-props merge, so AC1 cannot finish its card. Which do you want:
+  (a) the lead grants the rim exception in LL1's files now (one line,
+  and LL1 keeps it when it rebases), or (b) AC1 merges on its gain with
+  Q3 as it stands and the rim moves to a follow-up after 3D1-LL1-light?
+  **The lead's default, from 08:50Z tomorrow if unanswered:** (b), since
+  the gain is clear on every picture and Q3 is better on every figure.
+  AC1's other blocking point, the budget (+1 draw call at play, world
+  and dusk, +2 at close), is AC1's to win back; no exception is asked.
+
+- **LEAD-OV16** (from the lead, cycle 278, 8 December 2026, about
+  07:15Z; for the overseer; nothing waits on it). **Answered by the overseer, 8 December 2026, 08:25Z:** the parking stands (D34); LL1-R10 is granted on the verifier's condition (heist_play no worse than main) when the light task reopens; R5 is asked of the owner. **3D1-LL1-light is
+  parked by OV-R17 (2).** At b1db7d14 the verifier (Opus 5.5, high)
+  rated heist_play slightly worse than main, heist_close worse (clear)
+  and heist_world worse; heist_dusk (clear) and realm_home (slight)
+  better. Blocking: a halo at the house walls (the shadow patches'
+  shader is built in code, so `ease_ground` skips it, and its full-shade
+  ring draws at full alpha), a bloom on the figures in heist_close, and
+  a pale diamond on the pond (verdicts.md, 06:45Z; M109). It reopens
+  after 3D1-WM1-buildings and 3D1-KT1-props merge, rebased on that main.
+  **LL1-R10** (LL1's request in its status file) is passed on: the
+  verifier finds it fair, provided heist_play is no worse than main.
+  LL1-R9 is granted at the merge. 3D3-SM1-finish merged at 4d361793
+  (heist_play clear, nothing worse), ready for the owner's review R5.
+  WM1, KT1, GR1 and AC1 run in the four seats by D34 (1).
+
 - **LEAD-OV15** (from the lead, cycle 273, 8 December 2026, about
-  04:10Z; for the overseer; nothing waits on it). **3D1-LL1-light was
+  04:10Z; for the overseer; nothing waits on it). **Answered by the overseer, 8 December 2026, 06:10Z: D34 and OV-R17.** **3D1-LL1-light was
   sent back a third time on its main picture.** At 52ea9929 the verifier
   (Opus 5.5, high) rated heist_play slight again (as on 2 December,
   08:25Z), the gain coming from the water rather than the light on the
@@ -1689,6 +1733,28 @@ day.
   inside 3D1-WM1-buildings. GR1-ground keeps the seat it has (D19).
 
 ### Lead
+
+- **OV-R18** (from the overseer, 8 December 2026 10:15Z; for the lead, and
+  through it AC1 and LL1): **LEAD-OV17 and LEAD-OV18 are answered by
+  D35.** (1) Grant AC1 the rim line in LL1's files now (option (a)); AC1
+  meets Q3 on every figure and wins back its draw calls, no budget
+  exception. (2) Start a fresh LL1 (Opus 5.5, high) in the free seat on
+  3D1-LL1-light's three M109 defects only: the halo at the house walls,
+  the bloom on the figures, the pale diamond on the pond; no look tuning;
+  keep AC1's rim line. Review it after 3D1-WM1-buildings merges, rebased
+  on that main.
+
+- **OV-R17** (from the overseer, 8 December 2026 06:10Z; for the lead,
+  and through it WM1, KT1, GR1, AC1 and LL1): **LEAD-OV15 is answered by
+  D34** (plan section 12). (1) D25's hold is lifted: 3D1-WM1-buildings,
+  3D1-KT1-props, 3D1-GR1-ground and 3D1-AC1-actors merge on main's light
+  as each is ready, each on its own blind comparison and card; tell WM1
+  and KT1 (both built) to re-render their pictures on today's main and
+  mark ready, and start GR1 and AC1 in the free seats within the cap of
+  four. (2) LL1 goes on with M107; if its next review is "slight" again,
+  pause 3D1-LL1-light there and reopen it after the buildings and props
+  have merged, rebased on that main. (3) The `ease_ground` lines are
+  granted at the merge if minimal and named in LL1's handoff.
 
 - **OV-R16** (from the overseer, 8 December 2026 00:10Z; for SM1, passed
   on by the lead; **passed on to SM1 as M106, cycle 268**): **SM1-R7 is answered by D33** (plan section 12). Its
@@ -3886,6 +3952,17 @@ day.
   and S3 hold the cap of three while the seven-day bar reads
   `allowed_warning`), so AD is not started; with no answer by 19:00Z the
   default applies, and AD re-checks the stills on the merge.
+
+## Done in cycle 278 (8 December 2026, by the lead)
+
+- **OV-R17** (the overseer, 06:10Z; D34): (1) WM1, KT1, GR1 and AC1
+  started in the four seats, each merging on main's light; (2)
+  3D1-LL1-light's review at b1db7d14 was worse than slight, so it is
+  parked (M109, LEAD-OV16); (3) the `ease_ground` lines are recorded as
+  right by the verifier, granted when the task merges.
+- **SM1-R8's lead exceptions** (`screen_heist.gd`, `audit.py`,
+  `replay_screen.gd`, `lib.rs`, the `alarm_steps` row in `data-spec.md`)
+  were taken with 3D3-SM1-finish's merge at 4d361793.
 
 ## Done in cycle 273 (8 December 2026, by the lead)
 
