@@ -103,6 +103,10 @@ static func vault(open: bool, realm_type := "heart", detail := BuildingKit.FULL)
 	return v
 
 
+## The meta a show-through material keeps its pass in (show_through).
+const THROUGH := "show_through"
+
+
 ## The crew's rings and the chosen crew's route, shown through what stands in
 ## front of them (the card: markers by the vault at least 80% visible): `m`
 ## gets a fainter second pass, drawn only where the ring is hidden (its depth
@@ -122,6 +126,7 @@ static func show_through(m: Material, opacity := 0.55) -> Material:
 	t.stencil_compare = BaseMaterial3D.STENCIL_COMPARE_EQUAL
 	t.stencil_reference = STENCIL_REF
 	m.next_pass = t
+	m.set_meta(THROUGH, t)  # kept, for a screen that drops the pass and takes it back
 	return m
 
 
@@ -295,7 +300,7 @@ static func batch(root: Node3D) -> MeshInstance3D:
 	var models: Array[MeshInstance3D] = []
 	var places: Array[Transform3D] = []
 	for n: Node in root.find_children("*", "MeshInstance3D", true, false):
-		if models.size() < BATCH_MAX and is_model(n) and int(n.get_meta("detail")) == BuildingKit.MID \
+		if is_model(n) and int(n.get_meta("detail")) == BuildingKit.MID \
 				and not _going(n, root) and (n as MeshInstance3D).mesh != null:
 			models.append(n as MeshInstance3D)
 			places.append(_in(n as Node3D, root))
@@ -308,11 +313,16 @@ static func batch(root: Node3D) -> MeshInstance3D:
 			old = c as MeshInstance3D
 	var shown: Array[MeshInstance3D] = []
 	var key := []
+	# Only the first BATCH_MAX shown models are held; a hidden one takes no
+	# place, and every model the batch does not hold is drawn on its own.
 	for i in models.size():
-		if models[i].is_visible_in_tree():
+		if shown.size() < BATCH_MAX and models[i].is_visible_in_tree():
 			shown.append(models[i])
 			key.append_array([models[i], models[i].mesh.get_rid(), places[i]])
 	if old != null and old.get_meta(BATCH_KEY, []) == key:
+		for b: MeshInstance3D in models:
+			if not b in shown:
+				_drawn(b, 1)
 		return old
 	if old != null:
 		root.remove_child(old)

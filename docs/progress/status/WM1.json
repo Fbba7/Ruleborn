@@ -9,12 +9,12 @@
   "task_state": "working",
   "claimed_at": "2026-12-08T10:45:00Z",
   "lease_until": "2026-12-08T21:00:00Z",
-  "updated_at": "2026-12-08T14:20:00Z",
-  "expected_next_update_by": "2026-12-08T15:05:00Z",
+  "updated_at": "2026-12-08T14:12:00Z",
+  "expected_next_update_by": "2026-12-08T14:57:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "7abbe141b167828ff441d0f6e1ed6229b11e6859",
-    "next_step": "Handoff for the send-back drafted in WM1.md (placeholders for the last figures). Full client suite (595 ok, no non-server failure so far), code review, and builder/heist_world/heist_dusk budget audits on main and branch running; then full checks, owners diff and ready."
+    "next_step": "Code review of the send-back (ready with fixes) applied with failing tests first: the batch caps the shown models, not all (a model past 32 was left unseen); a sync rebatches only when the pieces change or the vault moves or opens; the rings' show-through pass comes back on a FULL rebuild; mask_pass skips the hidden batch. Full client suite and integration-branch budget audits running; then full checks, owners diff and ready."
   },
   "precheck": {
     "sha": "7abbe141b167828ff441d0f6e1ed6229b11e6859",
@@ -160,7 +160,7 @@
     {
       "id": "WM1-R15",
       "to": "lead",
-      "ask": "extend WM1-R14's world_view.gd exception in _build_statics: (a) the WM1-R5 stand line passes BuildingKit.MID instead of kit_detail, so the heist's sculpted buildings join its pieces' one batch (M119's triangles and draw calls; test _heist_buildings); (b) two lines: when kit_detail is not FULL (the home screens), the rings' material drops its show-through next pass, since no crew stands behind a home building and the pass costs one draw call at realm_home and builder (test _rings_show_through). Two comments were folded to keep the file at 1,000 lines",
+      "ask": "extend WM1-R14's world_view.gd exception in _build_statics: (a) the WM1-R5 stand line passes BuildingKit.MID instead of kit_detail, so the heist's sculpted buildings join its pieces' one batch (M119's triangles and draw calls; test _heist_buildings); (b) two lines: the rings' material keeps its show-through pass only when kit_detail is FULL (the heist) and drops it otherwise (the home screens), taking it back on a FULL rebuild (code review), since no crew stands behind a home building and the pass costs one draw call at realm_home and builder (test _rings_show_through). Two comments were folded to keep the file at 1,000 lines",
       "default": "granted at merge, as WM1-R14 was",
       "due": "2026-12-09T12:00:00Z"
     }

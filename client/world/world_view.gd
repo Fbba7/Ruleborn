@@ -317,8 +317,8 @@ func _build_statics() -> void:
 	RealmKit.by_hour(statics, look.hour)
 	# Sculpted buildings at MID on every screen, in the pieces' one batch; the rings show through only at the heist.
 	WorldModel.stand(statics, kit, BuildingKit.MID, look.hour)
-	if kit_detail != BuildingKit.FULL:
-		(_rings.material_override as Material).next_pass = null
+	var rings := _rings.material_override as Material
+	rings.next_pass = rings.get_meta(WorldModel.THROUGH) if kit_detail == BuildingKit.FULL else null
 	# The Vault, pylons and wards change as the heist goes, each its own piece; the vault is sculpted (task H).
 	_vault = WorldModel.vault(false, realm_type, kit_detail)
 	WorldModel.by_hour(_vault, look.hour)

@@ -191,18 +191,29 @@ static func order_goal(view: WorldView, i: int) -> Vector2:
 	return Vector2(-1, -1)
 
 
+## The meta the vault keeps of where it stood and whether it was open when
+## its batch was last asked for (pieces).
+const BATCHED_AS := "batched_as"
+
+
 ## The pylons, each standing or broken, and the wards, each live or down, as
 ## one mesh, built again only when one of them changes.
 static func pieces(view: WorldView) -> void:
 	if view._pieces == null:
 		return
-	# The sculpted ones, with the vault and any town, in one draw once this
-	# frame is over (M119: no more draws than main); the vault may have moved.
-	WorldModel.rebatch(view.world)
 	var pylons := view.replay.pylons()
 	var wards := view.replay.wards()
 	var key := ",".join(pylons.map(func(p: Dictionary) -> String: return str(p["standing"]))) + "|" \
 		+ ",".join(wards.map(func(w: Dictionary) -> String: return str(w["live"])))
+	# The sculpted ones, with the vault and any town, in one draw once this
+	# frame is over (M119: no more draws than main), asked for only when the
+	# pieces change or the vault moves or opens, not at every sync.
+	var v := view._vault
+	var vault_now := [v.position, v.get_meta("open", false)] if v != null else []
+	if key != view._piece_key or (v != null and v.get_meta(BATCHED_AS, []) != vault_now):
+		if v != null:
+			v.set_meta(BATCHED_AS, vault_now)
+		WorldModel.rebatch(view.world)
 	if key == view._piece_key:
 		return
 	view._piece_key = key

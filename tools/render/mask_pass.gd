@@ -379,6 +379,10 @@ func _flatten() -> void:
 			_lane_count = int(count) if count != null else 0
 	_unbatch()
 	for n in view.world.find_children("*", "GeometryInstance3D", true, false):
+		# The hidden batch (its models are classed one by one) and anything
+		# already freed are not classed.
+		if not is_instance_valid(n) or n.is_queued_for_deletion() or n.has_meta(WorldModel.BATCH):
+			continue
 		_classify(n as GeometryInstance3D)
 
 

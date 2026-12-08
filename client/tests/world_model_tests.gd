@@ -54,6 +54,8 @@ func run() -> void:
 	await _rings_show_through()
 	await _mask_classes()
 	await _one_batch()
+	await _batch_cap()
+	await _sync_rebatch()
 
 
 ## The loaded model under a view's vault (or the vault itself), or null.
@@ -653,6 +655,13 @@ func _rings_show_through() -> void:
 	check.call("the home screens' rings draw no show-through pass: no crew stands behind their buildings "
 			+ "(3D1-WM1-buildings, M119's draw calls)", hm != null and hm.next_pass == null,
 			"next pass %s" % [str(hm.next_pass) if hm != null else "no material"])
+	# The same view built again at FULL takes its pass back (review of
+	# 3D1-WM1-buildings: it was dropped for good).
+	home.kit_detail = BuildingKit.FULL
+	home._build_statics()
+	check.call("a view built again at full detail takes the rings' show-through pass back (review of "
+			+ "3D1-WM1-buildings)", hm != null and hm.next_pass == hm.get_meta(WorldModel.THROUGH, "none"),
+			"next pass %s" % [str(hm.next_pass) if hm != null else "no material"])
 	home.queue_free()
 	await tree.process_frame
 
@@ -811,6 +820,70 @@ func _one_batch() -> void:
 	check.call("the home screen draws its town's sculpted buildings and its vault in one batch under the world, "
 			+ "a hidden vault left out, and the mask pass draws each model again (3D1-WM1-buildings, M119's "
 			+ "draw calls)", ok, detail)
+	stage.queue_free()
+	await tree.process_frame
+
+
+## Review of 3D1-WM1-buildings: the batch holds at most BATCH_MAX shown
+## models. A hidden one takes no place in it, and a model the batch no longer
+## holds (pushed past the cap) is drawn by the camera again, never left
+## unseen at layers 0.
+func _batch_cap() -> void:
+	var root := Node3D.new()
+	tree.root.add_child(root)
+	var all: Array[MeshInstance3D] = []
+	for i in WorldModel.BATCH_MAX + 1:
+		var b := WorldModel.building("hearth", "heart", BuildingKit.MID)
+		b.position = Vector3(i * 2.0, 0, 0)
+		root.add_child(b)
+		all.append(b)
+	all[0].visible = false
+	var out := WorldModel.batch(root)
+	var held: Array = out.get_meta(WorldModel.BATCH) if out != null else []
+	var ok := held.size() == WorldModel.BATCH_MAX and not all[0] in held
+	var detail := "hidden first: holds %d, holds the hidden one %s" % [held.size(), all[0] in held]
+	all[0].visible = true
+	var extra := WorldModel.building("hearth", "heart", BuildingKit.MID)
+	root.add_child(extra)
+	root.move_child(extra, 0)
+	all.append(extra)
+	out = WorldModel.batch(root)
+	held = out.get_meta(WorldModel.BATCH) if out != null else []
+	var lost := 0
+	for b: MeshInstance3D in all:
+		if not b in held and b.layers == 0:
+			lost += 1
+	ok = ok and lost == 0 and held.size() == WorldModel.BATCH_MAX
+	detail += "; %d shown: holds %d, unseen outside the batch %d" % [all.size(), held.size(), lost]
+	check.call("a batch holds at most %d shown models, a hidden one takes no place in it, and a model it lets go "
+			% WorldModel.BATCH_MAX + "is drawn again, never left unseen (review of 3D1-WM1-buildings)", ok, detail)
+	root.queue_free()
+	await tree.process_frame
+
+
+## Review of 3D1-WM1-buildings: a sync asks for no new batch while the
+## pylons, the wards and the vault stand as they were; a vault that moves or
+## opens asks for one.
+func _sync_rebatch() -> void:
+	var stage := StageView.new()
+	stage.size = Vector2(540, 960)
+	tree.root.add_child(stage)
+	stage.show_replay(StageRealm.replay_of(StageRealm.blank(3)))
+	await tree.process_frame
+	await tree.process_frame
+	FxGround.pieces(stage)
+	var idle := stage.world.has_meta(WorldModel.BATCH_DUE)
+	var detail := "unchanged sync asks %s" % idle
+	stage._vault.position += Vector3(1, 0, 0)
+	FxGround.pieces(stage)
+	var moved := stage.world.has_meta(WorldModel.BATCH_DUE)
+	await tree.process_frame
+	WorldModel.set_open(stage._vault, not stage._vault.get_meta("open", false))
+	FxGround.pieces(stage)
+	var opened := stage.world.has_meta(WorldModel.BATCH_DUE)
+	detail += "; moved vault asks %s; opened vault asks %s" % [moved, opened]
+	check.call("a sync asks for no new batch while the pylons, wards and vault are as they were, and asks for "
+			+ "one when the vault moves or opens (review of 3D1-WM1-buildings)", not idle and moved and opened, detail)
 	stage.queue_free()
 	await tree.process_frame
 
