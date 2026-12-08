@@ -19,6 +19,7 @@ func run() -> void:
 	await _ping_at_play_size()
 	await _glow_on_panel()
 	await _found_line()
+	await _badge_ring()
 
 
 ## A heist whose clock runs out at tick 200 with the crew landed: every
@@ -226,5 +227,69 @@ func _found_line() -> void:
 	check.call("a found step draws a short line from its finder to the body it found (SM1-R10, code review)",
 		ends and spots.size() >= 2 and not lit.has(false),
 		"mark %s, body on screen %s, spots %s, lit %s" % [mk, lying, spots, lit])
+	view.queue_free()
+	await tree.process_frame
+
+
+## Round 4 of the look (D36, the blind read's ask): the step ties to its cause
+## by a bright ring that swells once round the cause's badge and fades, and
+## the panel's glow has a saturated red core, not a pale one.
+func _badge_ring() -> void:
+	var alarm_tests := StealthAlarmTests.new(tree, check)
+	var replay := alarm_tests._heist()
+	var view := alarm_tests._view(replay)
+	await tree.process_frame
+	await tree.process_frame
+	var a := view.anchors as StealthAnchors
+	var panel := Rect2(200, 40, 140, 70)
+	a.alarm.panel = func() -> Rect2: return panel
+	a.tick(0.0)
+	await alarm_tests._to_step(view, replay)
+	var m := a._metre()
+	var bs := a.alarm.badges(a, m, false)
+	var ring := a._badge_ring(bs[0], m, false) if not bs.is_empty() else {}
+	var spots: Array[Vector2] = []
+	var around := false
+	if not ring.is_empty():
+		var r: Rect2 = ring["rect"]
+		var box: Rect2 = bs[0]["box"]
+		var s: float = bs[0]["scale"]
+		box = Rect2(box.get_center() - box.size * s * 0.5, box.size * s)
+		around = r.encloses(box.grow(m * 0.2))
+		var c := r.get_center()
+		spots = [Vector2(r.position.x, c.y), Vector2(r.end.x, c.y), Vector2(c.x, r.position.y),
+			Vector2(c.x, r.end.y)]
+	# A spot on the rim line itself, where the core runs.
+	var gl := a.alarm.glow(a, false)
+	var core := panel.get_center() - Vector2(0, panel.size.y * 0.5 + float(gl.get("grow", 0.0)))
+	var lit: Array[bool] = []
+	lit.resize(spots.size())
+	var top := Color(0, 0, 0, 0)
+	FxPen.begin(a)
+	a._draw_alarm(m, false)
+	var glow_end := FxPen._pen(a).indices.size()
+	a._draw_badge_rings(m, false)
+	var pen := FxPen._pen(a)
+	for t in range(0, pen.indices.size(), 3):
+		var i := pen.indices[t]
+		var tri := [pen.points[i], pen.points[pen.indices[t + 1]], pen.points[pen.indices[t + 2]]]
+		if t < glow_end and pen.colours[i].a >= 0.8 \
+				and Geometry2D.point_is_inside_triangle(core, tri[0], tri[1], tri[2]):
+			top = pen.colours[i]
+		if pen.colours[i].a < 0.6:
+			continue
+		for n in spots.size():
+			if Geometry2D.point_is_inside_triangle(spots[n], tri[0], tri[1], tri[2]):
+				lit[n] = true
+	pen.indices = PackedInt32Array()
+	FxPen.end(a)
+	a._time += 1.0
+	var later := a._badge_ring(bs[0], m, false) if not bs.is_empty() else {}
+	a._time -= 1.0
+	check.call("an alarm step's cause badge has a bright ring round it that swells once and fades (D36, round 4)",
+		around and spots.size() == 4 and not lit.has(false) and not later.is_empty() and float(later["alpha"]) == 0.0,
+		"ring %s, around %s, lit %s, a second later %s" % [ring, around, lit, later])
+	check.call("the alarm panel's glow has a saturated red core at its rim (D36, round 4)",
+		top.a > 0.0 and top.s >= 0.5 and top.r > top.g, "top colour at the rim %s" % top)
 	view.queue_free()
 	await tree.process_frame

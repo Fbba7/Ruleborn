@@ -53,6 +53,8 @@ const FLASH := 0.35
 ## The callout's plate at its pop's peak, and its halo, in metres (D36).
 const POP_PEAK := 1.1
 const HALO := 0.22
+## How long a cause badge's ring takes to swell and fade (D36, round 4).
+const BADGE_RING := 0.9
 
 ## The heist's moments shown where they happen: the captures (D7-S31-08).
 var events := StealthEvents.new()
@@ -572,6 +574,7 @@ func _draw_pops(m: float, calm: bool) -> void:
 		FxPen.string(self, font, Vector2(box.position.x, box.get_center().y + tpx * 0.36), str(mk["words"]),
 			HORIZONTAL_ALIGNMENT_CENTER, box.size.x, tpx, Color(Color.WHITE, alpha))
 	_draw_alarm(m, calm)
+	_draw_badge_rings(m, calm)
 	_draw_badges(m, calm)
 
 
@@ -593,8 +596,9 @@ func _draw_alarm(m: float, calm: bool) -> void:
 		var bw := maxf(6.0, m * 0.2)
 		FxPen.polyline(self, ring, Color(FxSkin.ALARM_DEEP, a * 0.55), bw + m * 0.08)
 		FxPen.polyline(self, ring, Color(FxSkin.ALARM, a), bw)
-		# A hot core along the rim (M108), so the swell reads at play size.
-		FxPen.polyline(self, ring, Color(1.0, 0.9, 0.92, a), maxf(2.0, m * 0.05))
+		# A hot, saturated core along the rim (M108; D36 round 4: a pale core
+		# read as a thin pink line), so the swell reads at play size.
+		FxPen.polyline(self, ring, Color(1.0, 0.32, 0.22, a), maxf(2.0, m * 0.06))
 	for mk in alarm.marks(self, m, calm):
 		var a: float = mk["alpha"]
 		var at: Vector2 = mk["at"]
@@ -617,6 +621,35 @@ func _draw_alarm(m: float, calm: bool) -> void:
 			FxPen.polygon(self, _disc(to, m * 0.12), Color(FxSkin.ALARM, a))
 		FxPen.polygon(self, StealthAlarm.band_of(mk, true), Color(FxSkin.ALARM_DEEP, a * 0.6))
 		FxPen.polygon(self, StealthAlarm.band_of(mk, false), Color(FxSkin.ALARM, a))
+
+
+## The ring round a cause badge (D36, round 4): it swells once from the
+## badge's halo out to most of a metre and fades, so the step's ping lands on
+## its cause. Calm keeps it still and faint. Empty for a badge with no ring.
+func _badge_ring(b: Dictionary, m: float, calm: bool) -> Dictionary:
+	var box: Rect2 = b["box"]
+	var s: float = b["scale"]
+	box = Rect2(box.get_center() - box.size * s * 0.5, box.size * s)
+	var u := 0.4 if calm else clampf((_time - float(b["t"])) / BADGE_RING, 0.0, 1.0)
+	var e := 1.0 - (1.0 - u) * (1.0 - u)
+	var g := m * lerpf(0.3, 0.75, e)
+	var alpha: float = float(b["alpha"]) * (0.5 if calm else 1.0 - u * u)
+	return {"rect": box.grow(g), "radius": box.size.y * 0.5 + g, "alpha": alpha,
+		"width": maxf(4.0, m * 0.12)}
+
+
+func _draw_badge_rings(m: float, calm: bool) -> void:
+	for b in alarm.badges(self, m, calm):
+		var r := _badge_ring(b, m, calm)
+		var a: float = r["alpha"]
+		if a <= 0.0:
+			continue
+		var ring := FxPen.rounded(r["rect"], r["radius"])
+		ring.append(ring[0])
+		var w: float = r["width"]
+		FxPen.polyline(self, ring, Color(FxSkin.ALARM_DEEP, a * 0.6), w + m * 0.06)
+		FxPen.polyline(self, ring, Color(FxSkin.ALARM, a), w)
+		FxPen.polyline(self, ring, Color(1.0, 0.75, 0.6, a), maxf(2.0, w * 0.35))
 
 
 ## Each step's cause badge (M108): a red pill with the cause's icon and the
