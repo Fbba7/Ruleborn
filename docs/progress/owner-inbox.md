@@ -20,6 +20,9 @@ recording the answer under it.
   unpushed work is lost.
 - **Action for the owner:** none, unless you want to resume that session
   yourself.
+- **Closed (cycle 274, 8 December 2026):** LL1's session pushed its work
+  (rounds 20 to 22, ready at 52ea9929 in cycle 273); nothing was lost. A
+  fresh LL1 now works on the send-back M107.
 
 ## 2026-12-01 00:45Z: main's docs check fails until owner-audit.md exists (cycle 222)
 

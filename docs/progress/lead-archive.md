@@ -5,6 +5,18 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 271**, 8 December 2026, from about 02:51Z (session
+  `session_01SNkKxmd3zyheg8qMZDhofZ`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged, nothing started.**
+  LL1 pushed round 22 on the M101 send-back (653a3ff9, the kit's pieces
+  take a little of the lift back); its session is working (round 23
+  next), still `active`, not re-marked ready; its status file is late
+  (last 00:35Z) but the session is live, so no restart. SM1 pushed look
+  rounds 6 and 7 on 3D3-SM1-finish (2016f51a, 66057614) and merged main
+  (aba030d3); still working, not ready. Seats: SM1 and LL1 working; WM1
+  and AC1 waiting on LL1-light; KT1 and GR1 idle (D25). Main's code did
+  not move, so the pages were not republished.
+
 - **Cycle 270**, 8 December 2026, from about 01:14Z (session
   `session_01SNkKxqJXtcfiYE64wDJN9j`, started by the launcher; Opus 5.5
   at effort medium by order 7). **Nothing merged, nothing started.**
