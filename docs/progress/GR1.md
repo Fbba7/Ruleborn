@@ -1,9 +1,9 @@
 # GR1 ground: progress
 
-- Status: Working, finishing. 3D1-GR1-ground (phase 1, task 4, layer L2), Opus 5.5 at effort medium.
+- Status: Ready at 2c47b411. 3D1-GR1-ground (phase 1, task 4, layer L2), Opus 5.5 at effort medium.
 - Progress: rebuilt on today's main (698f0edb, merged as 349483c5) under D34 (OV-R17): the task merges on today's light, with 3D1-LL1-light paused. Eight render rounds. 11 of 11 ground tests pass. Every budget line is at or under main's, and every mask figure is inside its tolerance.
-- Checks: 2d826f4f failed the linter (island_builder.gd at 1007 lines); fixed in 3ca3b900. 3ca3b900: 613 of 614 pass; kit_tests.gd:165 hard-codes the palette grass the skirt used to end in. Request GR1-R4 is with the lead.
-- Next: the full checks, a review, then ready.
+- Checks: PASS on 2c47b411 (client 614 of 614, server 677 of 677), recorded in the status file. Earlier runs: 2d826f4f failed the linter (island_builder.gd at 1007 lines), fixed in 3ca3b900. 3ca3b900 failed kit_tests.gd:165, fixed by the one line M112 granted.
+- Next: the lead's verifier and the blind comparison. Code review done (findings below).
 - Blocked by: nothing. D34 lifts D25's wait on 3D1-LL1-light.
 - Owner decision needed: none.
 

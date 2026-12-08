@@ -6,19 +6,25 @@
   "effort": "medium",
   "agent_state": "active",
   "task_id": "3D1-GR1-ground",
-  "task_state": "working",
+  "task_state": "ready",
   "claimed_at": "2026-12-01T12:08:00Z",
   "lease_until": "2026-12-08T11:50:00Z",
-  "updated_at": "2026-12-08T08:23:36Z",
-  "expected_next_update_by": "2026-12-08T09:08:36Z",
+  "updated_at": "2026-12-08T08:54:18Z",
+  "expected_next_update_by": "2026-12-08T09:39:18Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": null,
     "next_step": "Round 8 on today's main: the diamond frame is gone (the grid's edge shade runs on into the meadow); the falls' foam is cut to 20 triangles a fall, so every budget line is at or under main's and every Q3 is within 3 points. Next: the handoff with the score, the full checks, a review, ready."
   },
-  "precheck": null,
+  "precheck": {
+    "sha": "2c47b411e264a072bdfb2a99a8862c9d2bdba889",
+    "state": "PASS",
+    "exit": 0,
+    "finished_at": "2026-12-08T08:54:02Z",
+    "summary": "All checks passed."
+  },
   "gate_request": null,
-  "ready_sha": null,
+  "ready_sha": "2c47b411e264a072bdfb2a99a8862c9d2bdba889",
   "stop_at": "2026-12-08T21:00:00Z",
   "acks": [
     "M75",
@@ -55,5 +61,5 @@
   ],
   "answers": [],
   "blocked_by": null,
-  "next_step": "M112 applied (kit_tests.gd:164, one line). Full checks re-run on that commit; then record and mark ready."
+  "next_step": "Ready at 2c47b411 (full checks PASS: client 614/614, server 677/677). Waiting for the lead's verifier and the blind comparison. Code review notes are in the handoff."
 }
