@@ -8,11 +8,11 @@
   "task_id": "3D1-GR1-ground",
   "task_state": "in_progress",
   "claimed_at": "2026-12-08T16:20:00Z",
-  "lease_until": "2026-12-08T19:20:00Z",
-  "updated_at": "2026-12-08T18:00:00Z",
-  "expected_next_update_by": "2026-12-08T18:45:00Z",
+  "lease_until": "2026-12-08T20:30:00Z",
+  "updated_at": "2026-12-08T18:22:00Z",
+  "expected_next_update_by": "2026-12-08T19:05:00Z",
   "long_run": null,
-  "progress_marker": "round 19 rendered; GR1-R6 default applied",
+  "progress_marker": "code review done (important: aprons in the world key; minors 1, 2, 4 applied, 3 declined); budget excess traced to the ground mesh LOD pick, one trial left",
   "precheck": {
     "sha": "3792b147e7c811e8323d3563c1354d56a68fc8b5",
     "state": "PASS",
@@ -78,5 +78,5 @@
   ],
   "answers": [],
   "blocked_by": null,
-  "next_step": "No answer to GR1-R6 by 18:00Z, so its default applies: the realm-apron wiring (realm_screen.gd, world_view.gd, realm_kit.gd; listed as exceptions in the handoff for the lead to grant or refuse at the merge) is committed with ground test 7, which fails without it (6 footprints, 0 shaded) and passes with it. Round 19 (final, all five shots): realm_home Q12 [0.72, 0.93, 0.854, 1.083], n=1; heist Q12 0.68-0.74; heist_close c2 dQ3 reads +0.022 to +0.040 across repeat renders of the same code, so I am measuring main's own spread on that shot. Next: code review, full checks before 20:00Z, handoff."
+  "next_step": "Code review answered: the aprons now join WorldView's rebuild key; the foot-band loop is shared by ground tests 6 and 7 (14 pass). realm_home's budget reads +928 over main (26337 vs 25409): the renderer keeps a finer level of KitGround's top mesh because its simplified level's error rose past the threshold (4.7 vs main's 2.0), from the grass patchwork since round 15, not the contact ring (trials vA, contact=0). One trial of the patch phase, then full checks before 20:00Z and the handoff."
 }
