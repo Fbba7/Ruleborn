@@ -1,6 +1,6 @@
 {
   "agent": "lead",
-  "updated_at": "2026-12-08T03:30:00Z",
+  "updated_at": "2026-12-08T03:58:00Z",
   "expected_next_update_by": "2026-12-08T06:30:00Z",
   "cycle": 272,
   "last_merged": "3D3-SM1-orders at fd612638 (cycle 264)",
@@ -241,5 +241,13 @@
       "SP-bt-06@2026-11-25T00:10:00Z+late"
     ]
   },
-  "merging": null
+  "merging": {
+    "candidate_sha": "33dbd7e8d14395bbc7398224ff8beba4611e55c7",
+    "task_ids": [
+      "3D1-LL1-light",
+      "3D3-SM1-finish"
+    ],
+    "started_at": "2026-12-08T03:58:00Z",
+    "expires_at": "2026-12-08T05:30:00Z"
+  }
 }
