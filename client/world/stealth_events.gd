@@ -5,8 +5,9 @@ extends RefCounted
 ## extension's `crew()` once a tick, never worked out: a capture is a
 ## member whose `standing` turned "Caught" since the last tick read.
 
-## How long a capture's red ring bursts, and how long its callout stays.
-const BURST := 0.3
+## How long a capture's red ring bursts, and how long its callout stays. The
+## burst is long enough to read at the play camera (3D3-SM1-polish, D36).
+const BURST := 0.7
 const CALLOUT := 2.0
 
 ## The captures still shown: {i, at: Vector3 where it stood, t: when, role}.

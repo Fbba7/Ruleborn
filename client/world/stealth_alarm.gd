@@ -15,6 +15,11 @@ extends RefCounted
 ## size), then fades over PULSE. A step's cause badge stands for BADGE
 ## seconds, popping in over POP and fading over its last FADE.
 const PING := 2.0
+## A placed ping's widest ring in metres, when its echo starts in its span,
+## and how long its flash at the spot lasts (D36).
+const WIDE := 2.4
+const ECHO := 0.2
+const FLASH := 0.4
 const HOLD := 0.8
 const PULSE := 0.8
 const BADGE := 1.8
@@ -123,17 +128,20 @@ func marks(anchors: StealthAnchors, m: float, calm: bool) -> Array[Dictionary]:
 	var room := anchors._room()
 	var foot := Vector2(rect.get_center().x, maxf(rect.end.y, room.position.y)) if rect.size.x > 0.0 \
 		else Vector2(anchors.size.x * 0.5, room.position.y)
-	var w := maxf(5.0, m * 0.13)
 	var cam := anchors._cam()
 	for k in steps:
-		var u := clampf((anchors._time - float(k["t"])) / PING, 0.0, 1.0)
+		var age := anchors._time - float(k["t"])
+		var u := clampf(age / PING, 0.0, 1.0)
+		# Eased out (D36): it leaps from its spot, then settles as it fades.
+		var e := 1.0 - pow(1.0 - u, 3.0)
+		var w := maxf(5.0, m * 0.13)
 		var at := foot
 		var from_panel := true
 		if k.has("at") and cam != null and not cam.is_position_behind(k["at"]):
 			# Stepped in from the playfield's edges by its widest ring (its dark
 			# edge counted), so it rings whole there; a source that far inside
 			# stands where it is.
-			var reach := (m * 1.0 if calm else m * 1.8) + w * 1.6
+			var reach := (m * 1.0 if calm else m * WIDE) + maxf(5.0, m * 0.18) * 1.6
 			var lo := room.position + Vector2.ONE * reach
 			var hi := room.end - Vector2.ONE * reach
 			var p := cam.unproject_position(k["at"])
@@ -141,13 +149,23 @@ func marks(anchors: StealthAnchors, m: float, calm: bool) -> Array[Dictionary]:
 				clampf(p.y, lo.y, hi.y) if lo.y <= hi.y else room.get_center().y)
 			from_panel = false
 		var r := 0.0
+		var echo := 0.0
+		var flash := 0.0
 		if from_panel:
 			var half := maxf(rect.size.x * 0.5, m)
 			# Grouped with the panel (look round 4): it opens a little over a
 			# metre past the panel's half width, not out across the sky.
 			r = half + m * 0.6 if calm else lerpf(half, half + m * 1.2, u)
 		else:
-			r = m * 1.0 if calm else lerpf(m * 0.4, m * 1.8, u)
+			r = m * 1.0 if calm else lerpf(m * 0.4, m * WIDE, e)
+			if not calm:
+				# Thick as it leaps, thinner as it spreads; a second ripple a beat
+				# behind and a flash at the spot as it starts (D36).
+				w = maxf(5.0, m * lerpf(0.18, 0.1, u))
+				var v := (u - ECHO) / (1.0 - ECHO)
+				if v > 0.0:
+					echo = m * lerpf(0.3, WIDE * 0.7, 1.0 - pow(1.0 - v, 3.0))
+				flash = clampf(1.0 - age / FLASH, 0.0, 1.0)
 		# A step with no place ripples flat under its panel (look round 5): its
 		# depth below the panel's foot stays well under a metre, while a placed
 		# step rings round.
@@ -163,7 +181,7 @@ func marks(anchors: StealthAnchors, m: float, calm: bool) -> Array[Dictionary]:
 			from = rad_to_deg(acos(clampf(side / (r + w * 1.6), 0.0, 1.0)))
 			to = 180.0 - from
 		out.append({"level": int(k["level"]), "cause": str(k["cause"]), "at": at, "r": r, "ry": ry, "w": w,
-			"from": from, "to": to, "alpha": 1.0 - u, "from_panel": from_panel})
+			"from": from, "to": to, "alpha": 1.0 - u, "from_panel": from_panel, "echo": echo, "flash": flash})
 	return out
 
 

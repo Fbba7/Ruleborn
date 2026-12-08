@@ -42,6 +42,14 @@ const MARK := 0.7
 const MARK_MIN := 38.0
 ## The gap a mark keeps from a panel it is pushed off.
 const PAD := 3.0
+## The capture's ring, in metres: still under reduced motion, widest at the
+## burst's end; the echo starts this far into the burst; the callout pops in
+## and the flash fades over these seconds (D36).
+const RING_CALM := 0.9
+const RING_WIDE := 2.2
+const ECHO := 0.25
+const POP_IN := 0.25
+const FLASH := 0.35
 
 ## The heist's moments shown where they happen: the captures (D7-S31-08).
 var events := StealthEvents.new()
@@ -101,15 +109,25 @@ func _draw_edge(_calm: bool) -> void:
 func capture_marks(m: float, calm: bool) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	var font := FxSkin.words()
-	var px := int(clampf(m * 0.3, 24.0, 36.0))
+	var px := int(clampf(m * 0.36, 28.0, 44.0))
 	for k in events.captures:
 		var at := _on_screen(k["at"])
 		if at == OFF:
 			continue
 		var age := _time - float(k["t"])
+		var u := clampf(age / StealthEvents.BURST, 0.0, 1.0)
 		var ring := 0.0
+		var echo := 0.0
+		var width := 0.0
 		if age < StealthEvents.BURST:
-			ring = m * (0.7 if calm else lerpf(0.35, 1.15, age / StealthEvents.BURST))
+			# Eased out (D36): it leaps out from the figure, then settles.
+			ring = m * (RING_CALM if calm else lerpf(0.4, RING_WIDE, _ease_out(u)))
+			width = maxf(5.0, m * (0.16 - 0.05 * u))
+			# A second, fainter ring a beat behind, so the burst reads as a
+			# spreading shock, not one line.
+			var v := (u - ECHO) / (1.0 - ECHO)
+			if not calm and v > 0.0:
+				echo = m * lerpf(0.3, RING_WIDE * 0.72, _ease_out(v))
 		var words := Strings.t("RESULT_MOMENT_CAUGHT", Strings.term("ROLE", str(k["role"])))
 		var w := font.get_string_size(words, HORIZONTAL_ALIGNMENT_CENTER, -1, px).x + px
 		# Below the feet, so the member's own chip above its head stays clear;
@@ -120,13 +138,28 @@ func capture_marks(m: float, calm: bool) -> Array[Dictionary]:
 		box = _off_panels(box, px)
 		box.position += into_playfield(box)
 		# The ring at its widest, stepped clear of the panels (D4-S23-02).
-		var reach := m * (0.7 if calm else 1.15) + maxf(4.0, m * 0.09) * 0.8
+		var reach := m * (RING_CALM if calm else RING_WIDE) + maxf(5.0, m * 0.16)
 		var ring_at := at + into_playfield(Rect2(at - Vector2(reach, reach), Vector2(reach, reach) * 2.0))
 		var fade := StealthEvents.CALLOUT - age
-		out.append({"i": int(k["i"]), "at": at, "ring_at": ring_at, "reach": reach, "ring": ring, "words": words,
-			"box": box, "px": px, "alpha": clampf(fade / 0.4, 0.0, 1.0),
-			"burst": 1.0 - clampf(age / StealthEvents.BURST, 0.0, 1.0)})
+		# The callout pops in, a little past full and back (not under reduced
+		# motion), and a white flash marks the spot as the burst starts.
+		var pop := 1.0 if calm else _pop_in(clampf(age / POP_IN, 0.0, 1.0))
+		var flash := 0.0 if calm else clampf(1.0 - age / FLASH, 0.0, 1.0)
+		out.append({"i": int(k["i"]), "at": at, "ring_at": ring_at, "reach": reach, "ring": ring, "echo": echo,
+			"width": width, "flash": flash, "pop": pop, "words": words, "box": box, "px": px,
+			"alpha": clampf(fade / 0.4, 0.0, 1.0), "burst": 1.0 - u})
 	return out
+
+
+static func _ease_out(u: float) -> float:
+	return 1.0 - pow(1.0 - u, 3.0)
+
+
+## 0.6 to 1.1 and back to 1 over `u` 0 to 1.
+static func _pop_in(u: float) -> float:
+	if u < 0.6:
+		return lerpf(0.6, 1.1, _ease_out(u / 0.6))
+	return lerpf(1.1, 1.0, (u - 0.6) / 0.4)
 
 
 ## `box` stepped clear of every figure standing on screen (feet to head) and
@@ -493,22 +526,34 @@ func _draw_pops(m: float, calm: bool) -> void:
 	for mk in capture_marks(m, calm):
 		var at: Vector2 = mk["ring_at"]
 		var r: float = mk["ring"]
+		var flash: float = mk["flash"]
+		if flash > 0.0:
+			var fr := m * lerpf(0.5, 0.9, 1.0 - flash)
+			FxPen.polygon(self, _disc(at, fr * 1.5), Color(FxSkin.ALARM, flash * 0.35))
+			FxPen.polygon(self, _disc(at, fr), Color(1.0, 0.92, 0.9, flash * 0.85))
 		if r > 0.0:
-			var a: float = 0.35 + 0.65 * float(mk["burst"])
-			var w := maxf(4.0, m * 0.09)
-			FxPen.polygon(self, _band(at, r, 0.0, 360.0, w * 1.6, true), Color(FxSkin.ALARM_DEEP, a * 0.6))
+			var a: float = 0.3 + 0.7 * float(mk["burst"])
+			var w: float = mk["width"]
+			var echo: float = mk["echo"]
+			if echo > 0.0:
+				FxPen.polygon(self, _band(at, echo, 0.0, 360.0, w * 0.6, true), Color(FxSkin.ALARM, a * 0.55))
+			FxPen.polygon(self, _band(at, r, 0.0, 360.0, w * 1.7, true), Color(FxSkin.ALARM_DEEP, a * 0.6))
 			FxPen.polygon(self, _band(at, r, 0.0, 360.0, w, true), Color(FxSkin.ALARM, a))
-		var box: Rect2 = mk["box"]
+			FxPen.polygon(self, _band(at, r, 0.0, 360.0, w * 0.35, true), Color(1.0, 0.85, 0.85, a * 0.8))
 		var px: int = mk["px"]
 		var alpha: float = mk["alpha"]
+		var s: float = mk["pop"]
+		var box: Rect2 = mk["box"]
+		box = Rect2(box.get_center() - box.size * s * 0.5, box.size * s)
 		var plate := StyleBoxFlat.new()
 		plate.bg_color = Color(FxSkin.ALARM_DEEP, 0.92 * alpha)
 		plate.border_color = Color(FxSkin.INK_LINE, alpha)
 		plate.set_border_width_all(2)
-		plate.set_corner_radius_all(int(px * 0.6))
+		plate.set_corner_radius_all(int(px * 0.6 * s))
 		FxPen.style_box(self, plate, box)
-		FxPen.string(self, font, Vector2(box.position.x, box.position.y + px * 1.0), str(mk["words"]),
-			HORIZONTAL_ALIGNMENT_CENTER, box.size.x, px, Color(Color.WHITE, alpha))
+		var tpx := int(px * s)
+		FxPen.string(self, font, Vector2(box.position.x, box.get_center().y + tpx * 0.36), str(mk["words"]),
+			HORIZONTAL_ALIGNMENT_CENTER, box.size.x, tpx, Color(Color.WHITE, alpha))
 	_draw_alarm(m, calm)
 	_draw_badges(m, calm)
 
@@ -532,6 +577,15 @@ func _draw_alarm(m: float, calm: bool) -> void:
 		FxPen.polyline(self, ring, Color(1.0, 0.9, 0.92, a), maxf(2.0, m * 0.05))
 	for mk in alarm.marks(self, m, calm):
 		var a: float = mk["alpha"]
+		var at: Vector2 = mk["at"]
+		var flash: float = mk["flash"]
+		if flash > 0.0:
+			var fr := m * lerpf(0.4, 0.8, 1.0 - flash)
+			FxPen.polygon(self, _disc(at, fr * 1.5), Color(FxSkin.ALARM, flash * 0.35))
+			FxPen.polygon(self, _disc(at, fr), Color(1.0, 0.92, 0.9, flash * 0.8))
+		var echo: float = mk["echo"]
+		if echo > 0.0:
+			FxPen.polygon(self, _band(at, echo, 0.0, 360.0, float(mk["w"]) * 0.6, true), Color(FxSkin.ALARM, a * 0.5))
 		FxPen.polygon(self, StealthAlarm.band_of(mk, true), Color(FxSkin.ALARM_DEEP, a * 0.6))
 		FxPen.polygon(self, StealthAlarm.band_of(mk, false), Color(FxSkin.ALARM, a))
 

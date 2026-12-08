@@ -23,6 +23,7 @@ func run() -> void:
 	await _zones_ease()
 	await _meter_fill()
 	await StealthAlarmTests.new(tree, check).run()
+	await StealthPolishTests.new(tree, check).run()
 
 
 ## A heist whose clock runs out at tick 200 with the crew landed and still
@@ -92,8 +93,11 @@ func _capture() -> void:
 	var ring_done := after.size() == 1 and float(after[0]["ring"]) == 0.0
 	a.tick(StealthEvents.CALLOUT)
 	var gone := a.capture_marks(a._metre(), false).is_empty()
-	check.call("the capture's ring lasts about 300 ms and its callout about two seconds, then both are gone",
-		ring_done and gone and StealthEvents.BURST >= 0.25 and StealthEvents.BURST <= 0.35, str(after))
+	# D36 (3D3-SM1-polish): the burst grew from about 300 ms so it reads at the
+	# play camera; it stays short beside the callout.
+	check.call("the capture's ring bursts for well under a second and its callout about two seconds, then both are gone",
+		ring_done and gone and StealthEvents.BURST >= 0.5 and StealthEvents.BURST <= 0.9
+			and StealthEvents.BURST < StealthEvents.CALLOUT * 0.5, str(after))
 	view.queue_free()
 	await tree.process_frame
 

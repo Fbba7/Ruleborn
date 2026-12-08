@@ -8,8 +8,8 @@
   "task_state": "claimed",
   "claimed_at": "2026-12-08T20:10:00Z",
   "lease_until": "2026-12-08T23:10:00Z",
-  "updated_at": "2026-12-08T20:23:00Z",
-  "expected_next_update_by": "2026-12-08T21:08:00Z",
+  "updated_at": "2026-12-08T20:27:00Z",
+  "expected_next_update_by": "2026-12-08T21:12:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": null,
