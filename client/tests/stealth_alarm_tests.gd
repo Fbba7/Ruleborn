@@ -136,6 +136,7 @@ func _ring_in_playfield() -> void:
 	var m := a._metre()
 	var bad: Array = []
 	var shown := 0
+	var deepest := 0.0
 	for u: float in [0.0, 0.25, 0.5, 0.75, 0.95]:
 		for calm: bool in [false, true]:
 			for mk in a.alarm.marks(a, m, calm):
@@ -146,6 +147,7 @@ func _ring_in_playfield() -> void:
 					shown += 1
 				for k in 31:
 					var p := Vector2(mk["at"]) + Vector2.from_angle(deg_to_rad(lerpf(from, to, k / 30.0))) * reach
+					deepest = maxf(deepest, p.y - room.position.y)
 					if p.y < room.position.y - 0.5 or p.x < -0.5 or p.x > a.size.x + 0.5:
 						bad.append([u, calm, p])
 						break
@@ -153,6 +155,11 @@ func _ring_in_playfield() -> void:
 	check.call("an alarm step's ring from the panel stays in the playfield, clear of the panels beside it "
 			+ "(audit D4-S23-02)", room.position.y > panel.end.y and bad.is_empty() and shown >= 6,
 		"room %s, outside %s, shown %d" % [room, bad, shown])
+	# Look round 4: the ring groups with its panel, never reaching more than a
+	# metre and a half past the panel's half width into the open sky.
+	var most := maxf(panel.size.x * 0.5, m) + m * 1.5
+	check.call("an alarm step's ring from the panel stays grouped with the panel (look round 4, line 9)",
+		deepest > 0.0 and deepest <= most, "deepest %.1f, most %.1f, metre %.1f" % [deepest, most, m])
 	view.queue_free()
 	await tree.process_frame
 

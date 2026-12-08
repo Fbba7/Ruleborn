@@ -128,7 +128,9 @@ func marks(anchors: StealthAnchors, m: float, calm: bool) -> Array[Dictionary]:
 		var r := 0.0
 		if from_panel:
 			var half := maxf(rect.size.x * 0.5, m)
-			r = half * 1.4 if calm else lerpf(half, half + m * 2.5, u)
+			# Grouped with the panel (look round 4): it opens a little over a
+			# metre past the panel's half width, not out across the sky.
+			r = half + m * 0.6 if calm else lerpf(half, half + m * 1.2, u)
 		else:
 			r = m * 1.0 if calm else lerpf(m * 0.4, m * 1.8, u)
 		var from := 0.0
