@@ -4,25 +4,26 @@
   "branch": "claude/3d-ground",
   "model": "Opus 5.5",
   "effort": "high",
-  "agent_state": "waiting",
+  "agent_state": "active",
   "task_id": "3D1-GR1-ground",
-  "task_state": "ready",
-  "claimed_at": "2026-12-08T16:20:00Z",
-  "lease_until": "2026-12-08T20:30:00Z",
-  "updated_at": "2026-12-08T18:55:00Z",
-  "expected_next_update_by": null,
+  "task_state": "working",
+  "claimed_at": "2026-12-08T20:10:00Z",
+  "lease_until": "2026-12-08T23:10:00Z",
+  "updated_at": "2026-12-08T20:10:00Z",
+  "expected_next_update_by": "2026-12-08T20:55:00Z",
   "long_run": null,
-  "progress_marker": "ready: full checks PASS on 6cb5c4a8 (624 of 624 client tests, gdlint clean); M123 answered item by item in GR1.md",
+  "progress_marker": "resync (lead cycle 294): merging main fb8e52d6 after 3D1-WM1-buildings, resolving world_model_tests.gd and world_view.gd",
   "precheck": {
     "sha": "6cb5c4a8270253b554ef63f8311d3ff0e35332a0",
     "state": "PASS",
     "exit": 0,
     "finished_at": "2026-12-08T18:52:30Z",
-    "summary": "All checks passed."
+    "summary": "All checks passed.",
+    "note": "on 6cb5c4a8, before the resync"
   },
   "gate_request": null,
-  "ready_sha": "6cb5c4a8270253b554ef63f8311d3ff0e35332a0",
-  "stop_at": "2026-12-08T21:00:00Z",
+  "ready_sha": null,
+  "stop_at": "2026-12-09T21:00:00Z",
   "acks": [
     "M75",
     "M111",
@@ -73,10 +74,11 @@
       "at": "2026-12-08T17:20:00Z",
       "ask": "M123 item 2 (realm_home Q12 under 0.85, n>=1) cannot be met in my files: realm_screen.gd builds the replay without its buildings, so RealmKit sees no footprints and KitGround paints no apron there (blocked.size()==0 in that screen, checked). Fix, 9 lines, in three files no task in flight owns (owners.py: the lead): client/scripts/realm_screen.gd +1 (view.aprons from StageRealm.buildings), client/world/world_view.gd +2 (var aprons; kit.aprons = aprons), client/world/realm_kit.gd +6 (var aprons; their tiles join `blocked`, so the ground wears earth and a contact shade under each town building). Prototype result: realm_home Q12 [0.721, 0.956, 0.844, 1.061], n=2; budget unchanged (23644 mesh, frame 38745). Patch and picture: docs/art/3d-quality/audit/ground/proposal-realm-aprons/. May I apply it on my branch?",
       "default": "If there is no answer by 18:00Z, I apply exactly that patch on claude/3d-ground and list the three files as exceptions in my handoff, for the lead to grant or refuse at the merge. If refused, the task is ready without it and item 2 stays open.",
-      "state": "default applied 18:00Z (no answer)"
+      "state": "granted",
+      "answer": "Granted by the lead, cycle 294 (restart prompt): the three files are exceptions of 3D1-GR1-ground."
     }
   ],
   "answers": [],
   "blocked_by": null,
-  "next_step": "The lead's verifier and the blind comparison. Open for review: heist_play's 'clear' (the blind pair's call); realm_home budget +928 triangles over main (hazard in GR1.md); GR1-R6's three exception files (realm_screen.gd, world_view.gd, realm_kit.gd), which owners.py diff flags as expected."
+  "next_step": "merge main, resolve, rebuild, re-render after set, full checks"
 }
