@@ -1,8 +1,8 @@
 {
   "agent": "lead",
-  "updated_at": "2026-12-08T16:15:00Z",
-  "expected_next_update_by": "2026-12-08T19:15:00Z",
-  "cycle": 288,
+  "updated_at": "2026-12-08T16:25:00Z",
+  "expected_next_update_by": "2026-12-08T19:25:00Z",
+  "cycle": 289,
   "last_merged": "3D1-KT1-props at 7b5e9b8f (cycle 280)",
   "acks": [
     "M15",
@@ -83,6 +83,7 @@
     "AC1-R10"
   ],
   "alerts": [
+    "Cycle 289 (8 December): nothing merged or started. No builder ready; seats full (WM1, AC1 and GR1 claimed their send-backs M121 to M123 on fresh sessions; LL1 waits for WM1's merge, D35). SM1-polish and KT1-polish wait for a seat.",
     "Cycle 288 (8 December): nothing merged. Cycle 287's lock (f79d343a, 3D1-AC1-actors) expired at 15:25Z and was cleared; its session died waiting on an approval and could not be interrupted. Verifiers sent back WM1 (M121, vault 17/20, Q12), AC1 (M122, blind pair to main, Q3) and GR1 (M123, heist_play no gain, realm_home Q12; GR1-R5 refused). All three restarted on fresh sessions at Opus 5.5 high. LL1 waits for WM1 (D35); SM1-polish and KT1-polish wait for a seat.",
     "Cycle 286 (8 December): nothing merged or started. No builder ready; seats full (AC1 full checks on its review fix 59eb6add, then ready; WM1 vault rounds 17-25 on M119; GR1 M120 round 11 rendering; LL1 waits for WM1's merge, D35). AC1-R-rim recorded as granted at the merge (D35, M116); AC1-R10 withdrawn on its default.",
     "Cycle 285 (8 December): nothing merged or started. No builder ready; seats full (AC1 round 16, full checks next; WM1 vault rounds 17-21 on M119; GR1 claimed the M120 send-back; LL1 waits for WM1's merge, D35). No new request.",
@@ -115,18 +116,18 @@
   ],
   "next_step": "Review whichever of WM1 (M121), AC1 (M122), GR1 (M123) marks ready first; LL1's review waits until 3D1-WM1-buildings merges (D35), then add world_model.gdshader to 3D1-LL1-light's exceptions (LL1-R12). Start SM1 on 3D3-SM1-polish in the next seat that frees, then KT1 on 3D1-KT1-polish (OV-R20).",
   "seen": {
-    "at": "2026-12-08T16:12:48Z",
+    "at": "2026-12-08T16:15:31Z",
     "heads": {
-      "claude/3d-actors": "f342e768861cd0d51ec943890113b3df1561c6db",
+      "claude/3d-actors": "200aca873f026da2e3681ffd65d4a4fbd49ce863",
       "claude/3d-camera": "18ae7ba4d527593a82b80c10b3c82e0f0d7e1610",
       "claude/3d-character-screens": "6053b249bee313648da3509142eeb2ba738bb62f",
       "claude/3d-characters": "35d6ae8f5b84a4d75636f68270848b0949c111f3",
       "claude/3d-characters-2": "933123b54b85f8cddc66b1131f65cb357c63f4ab",
       "claude/3d-data": "f97f6737d84dc9e31fea85984ea44de76555dff0",
-      "claude/3d-ground": "c3c6132d737cb9565c9b172909891784b9e8c03a",
+      "claude/3d-ground": "621f0bb62720cb99b93dbe1bd6f2c69661f15a78",
       "claude/3d-kit": "f019902f46609bd21f7ce671f10074ba7d675087",
       "claude/3d-law-fx": "358a1f08179d315ec69ff5dcb037e34e89ee7a2b",
-      "claude/3d-light": "f2fef7c6911c546ff8d5405004771e7461f0c64a",
+      "claude/3d-light": "b835251d9bcac80e737fac0d6bede015c827b9a7",
       "claude/3d-look": "815e381279f5fdb9952b28866ed6dc4121f2b1d5",
       "claude/3d-mask": "d650805b76436d9a529dcdd68da2b1f8728042ce",
       "claude/3d-measure": "d7780abf4370be989ff2a3169b1b42cc8d886062",
@@ -136,7 +137,7 @@
       "claude/3d-sight": "9267f010c93ea77a919daea106d97ff69db9e1d4",
       "claude/3d-stealth-markers": "e26f06bf90e63e0ec16bed8376ad72b4657467b5",
       "claude/3d-universe": "8d38c65e16196661441a4471fc406d82ce181edc",
-      "claude/3d-world-models": "d99726abec9485e3faf9136aecefbe722758559d",
+      "claude/3d-world-models": "10aacccdca9328bdcb560bf718798e7be6da9c76",
       "claude/auth": "162e29d2b42a74df530e73e5a4db4b5410897275",
       "claude/db-cost": "1a033fe3d77dd294c53ef27cb1553bc5c754b4c2",
       "claude/docs": "2e0eededbbc1e3c53ba9a4dea3647de87b7ef11b",
@@ -209,6 +210,7 @@
     },
     "ready": {},
     "startable": [
+      "3D1-GR1-ground",
       "3D1-LL1-light",
       "3D1-WM1-buildings",
       "BT-06"
@@ -263,8 +265,7 @@
       "M1@2026-12-01T10:25:00Z",
       "M1@2026-12-01T10:25:00Z+late",
       "SP-bt-06@2026-11-25T00:10:00Z",
-      "SP-bt-06@2026-11-25T00:10:00Z+late",
-      "WM1@2026-12-08T15:47:00Z"
+      "SP-bt-06@2026-11-25T00:10:00Z+late"
     ]
   },
   "merging": null

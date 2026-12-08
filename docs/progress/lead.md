@@ -226,8 +226,10 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxoMMFXN2fyvwRPqgkT` (cycle 288,
-8 December 2026 from about 15:14Z, started by the launcher).
+Latest lead cycle session: `session_01SNkKxntK3xKMzwaT4Ztzt9` (cycle 289,
+8 December 2026 from about 16:13Z, started by the launcher).
+Cycle 288's was `session_01SNkKxoMMFXN2fyvwRPqgkT` (8 December 2026 from
+about 15:14Z).
 Cycle 287's was `session_01SNkKxqq6urpwUqkK6qhGX7` (8 December 2026 from
 about 14:20Z; it died mid-cycle, see the Now entry of cycle 288).
 Cycle 282's was `session_01SNkKxn54vicjcHXCdmrn7A` (8 December 2026 from
@@ -1333,6 +1335,16 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
+- **Cycle 289**, 8 December 2026, from about 16:13Z (session
+  `session_01SNkKxntK3xKMzwaT4Ztzt9`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged, nothing started.** No
+  builder is ready and the four seats are full: the fresh sessions of
+  cycle 288 claimed their send-backs (WM1 M121 at 10aacccd, AC1 M122 at
+  200aca87, GR1 M123 at 621f0bb6) and are working; LL1 heartbeats,
+  waiting for 3D1-WM1-buildings' merge (D35). 3D3-SM1-polish, then
+  3D1-KT1-polish, wait for a free seat. Main's code did not move, so the
+  pages were not republished.
+
 - **Cycle 288**, 8 December 2026, from about 15:14Z (session
   `session_01SNkKxoMMFXN2fyvwRPqgkT`, started by the launcher; Opus 5.5
   at effort medium by order 7). **Nothing merged.** Cycle 287
@@ -1381,18 +1393,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   on its default (requests.md, cycle 286). 3D3-SM1-polish, then
   3D1-KT1-polish, wait for a free seat. Main's code did not move, so
   the pages were not republished.
-
-- **Cycle 285**, 8 December 2026, from about 13:14Z (session
-  `session_01SNkKxqmsRqHHF8RjzKK6ai`, started by the launcher; Opus 5.5
-  at effort medium by order 7). **Nothing merged, nothing started.** No
-  builder is ready and the four seats are full: AC1 rendered round 16
-  (review fixes 41d51f33; Q3 under main's on every figure, heist
-  triangles and calls under main's), handoff and README in, full checks
-  next; WM1 on M119 item 1, vault rounds 17 to 21 rendered, measuring;
-  GR1's fresh session claimed the M120 send-back and merged main;
-  LL1 waits for 3D1-WM1-buildings' merge (D35). No new request.
-  3D3-SM1-polish, then 3D1-KT1-polish, wait for a free seat. Main's
-  code did not move, so the pages were not republished.
 
 - **Restart, 7 December 2026** (the overseer). The owner restarted the
   program on the 3D quality plan, with the video audit of 3 December
