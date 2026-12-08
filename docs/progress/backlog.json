@@ -637,7 +637,7 @@
       "estimate_h": 14,
       "tier": 2,
       "critical": false,
-      "state": "parked",
+      "state": "open",
       "claim": null,
       "prior_branch": "claude/3d-light",
       "prior_sha": "b1db7d14220c3a1d3c5ae33ceddf39119e493c90",
@@ -688,7 +688,7 @@
       "estimate_h": 18,
       "tier": 2,
       "critical": false,
-      "state": "open",
+      "state": "resync",
       "claim": null,
       "prior_branch": null,
       "prior_sha": null,
@@ -857,7 +857,7 @@
       "estimate_h": 16,
       "tier": 3,
       "critical": false,
-      "state": "open",
+      "state": "resync",
       "claim": null,
       "prior_branch": null,
       "prior_sha": null,
@@ -2013,6 +2013,30 @@
       "ack_by": "2026-12-08T12:50:00Z",
       "acked_at": null,
       "text": "From the lead, cycle 280: 3D1-KT1-props merged on main at 7b5e9b8f. By M86 you merge second: merge today's main into claude/3d-buildings, re-run your checks, and re-measure the combined triangle count and draw calls at heist_play (KT1 left mesh 59,158 triangles, 842 under 60,000; calls 91) and realm_home (calls 95). State the combined figures in your handoff with your ready_sha; WM1-R12 (draw-call exception) is judged against them. 3D1-LL1-light reopens only after your task merges."
+    },
+    {
+      "id": "M116",
+      "to": "AC1",
+      "sent_at": "2026-12-08T10:35:00Z",
+      "ack_by": "2026-12-08T13:35:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 281: LEAD-OV17 is answered by D35 (OV-R18 (1), option (a)). The lead grants you D29's darker tinted rim now as an owners exception: one line on the figures' outline colour in LL1's files (client/world/creature_outline.gdshader, or outline.gdshader if that is the pass the figures draw with); name the exact file and line in your status file as request AC1-R-rim with default 'granted at merge (D35)'. Touch nothing else of LL1's; LL1 keeps your line when it rebases. M113 stands: (1) win back the draw calls (+1 at heist_play, heist_world and heist_dusk, +2 calls and +216 triangles at heist_close), for example the three crew scarves in fewer draws; no budget exception (D35, rule 6). (2) Q3 under 5% on every figure (c0, c1, c2, g0, g1), measured on every pixel. Merge today's main first (3D1-KT1-props merged at 7b5e9b8f; 3D1-WM1-buildings may merge during your session: bring it in before ready). Use receiving-code-review, then set ready_sha again."
+    },
+    {
+      "id": "M117",
+      "to": "GR1",
+      "sent_at": "2026-12-08T10:35:00Z",
+      "ack_by": "2026-12-08T13:35:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 281: 3D1-GR1-ground at 2c47b411 is set to resync, not reviewed: it no longer merges cleanly on main since 3D1-KT1-props merged (7b5e9b8f). The code conflict is in client/tests/world_model_tests.gd run(): keep both KitPropsTests.new(check).run() and GroundTests.new(check).run() (M112's line). Merge today's main into claude/3d-ground, resolve, re-run your checks, re-render your after pictures on that main and re-measure the budget line against main (heist_play mesh triangles are shared under 60,000 with KT1's props and WM1's buildings). 3D1-WM1-buildings is under review now (candidate c37dbc48); if it merges before you are ready, merge main again and re-measure. GR1-R4 stays granted (M112); keep ground test 6 (M111). Then set ready_sha again."
+    },
+    {
+      "id": "M118",
+      "to": "LL1",
+      "sent_at": "2026-12-08T10:35:00Z",
+      "ack_by": "2026-12-08T13:35:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 281: by D35 and OV-R18 (2), 3D1-LL1-light reopens now on its three M109 defects only, with no look tuning: (1) the halo at the house walls: look_shadow_patches.gd builds its shader in code, so ease_ground (world_look.gd) skips it, and the full-shade ring (TOON_FULL_SHADE; a = max(a, ring)) draws at full alpha; ease the patches' material or drop that ring, and let the colour test's _shade_at ease its ground; (2) the white bloom on the figures in heist_close; (3) the pond's pale diamond (probably a piece that takes no ease). Each defect gets a test that fails before the fix (test-driven-development, systematic-debugging). AC1 is granted one line on the figures' outline colour in your files (D35, M116): keep it when you rebase. Start from claude/3d-light (round 17 and later, b1db7d14 reviewed) merged with today's main. The review waits until 3D1-WM1-buildings has merged and you have rebased on that main; heist_play must be no worse than main (LL1-R10, granted on that condition). LL1-R9 is granted at the merge."
     }
   ],
   "phase_3_closed": {
