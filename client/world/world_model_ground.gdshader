@@ -16,6 +16,11 @@ uniform vec4 shadow_colour : source_color = vec4(0.52, 0.47, 0.74, 1.0);
 uniform float contact_strength = 0.7;
 uniform float worn_strength = 0.55;
 uniform float shadow_strength = 0.8;
+// The contact patch's shape (WorldModel.CONTACT_BOX, CONTACT_ROUND and
+// CONTACT_FADE, which the materials set): a rounded square on the footprint.
+uniform float contact_box = 0.8;
+uniform float contact_round = 0.1;
+uniform vec2 contact_fade = vec2(0.08, 0.38);
 
 varying vec2 p;
 
@@ -24,6 +29,14 @@ void vertex() {
 	// building, but `sun` is the world's, so a turned building's shadow must
 	// still fall away from it.
 	p = (mat3(MODEL_MATRIX) * VERTEX).xz / max(length(MODEL_MATRIX[0].xyz), 1e-4);
+}
+
+// WorldModel.ground_contact: 1 under the footprint's rounded square, 0 once
+// faded past it.
+float contact_at(vec2 q, float r) {
+	vec2 e = abs(q) - vec2(r * contact_box);
+	float d = length(max(e, 0.0)) + min(max(e.x, e.y), 0.0) - r * contact_round;
+	return 1.0 - smoothstep(r * contact_fade.x, r * contact_fade.y, d);
 }
 
 float capsule(vec2 q, vec2 a, vec2 b, float r) {
@@ -35,7 +48,7 @@ float capsule(vec2 q, vec2 a, vec2 b, float r) {
 void fragment() {
 	float d = length(p);
 	// Where the building meets the ground: dark, tight, soft.
-	float contact = 1.0 - smoothstep(radius * 0.85, radius * 1.18, d);
+	float contact = contact_at(p, radius);
 	// The ground worn by feet around it: a wide, ragged ring.
 	float rag = 0.06 * sin(atan(p.y, p.x) * 7.0) + 0.04 * sin(atan(p.y, p.x) * 13.0 + 1.7);
 	float worn = (1.0 - smoothstep(radius * 1.15, radius * (1.75 + rag), d)) * (1.0 - contact);

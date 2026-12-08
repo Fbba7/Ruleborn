@@ -60,6 +60,7 @@ func run() -> void:
 	await _batch_grounds()
 	await _mask_unhide_freed()
 	_mask_ground_batch()
+	_ground_contact_square()
 
 
 ## The loaded model under a view's vault (or the vault itself), or null.
@@ -1059,3 +1060,28 @@ func _mask_ground_batch() -> void:
 	check.call("the mask pass takes the batch's ground pieces as ground, as each model's own, and not the model "
 			+ "itself (3D1-WM1-buildings, M121's second item)", got == [true, true] and not other,
 			"batch %s, single %s, model %s" % [got[0], got[1], other])
+
+
+## M121's second item (Q12): a sculpted building's contact patch follows its
+## square footprint, so the ground just past the footprint's corner, which
+## the camera sees in front of the building, is darkened as a kit building's
+## was; it does not spread along the sides into a halo. Both ground shaders
+## take the patch's shape from WorldModel, the single piece and the batch.
+func _ground_contact_square() -> void:
+	var corner := WorldModel.ground_contact(Vector2(1.0, 1.0), 1.0)
+	var side := WorldModel.ground_contact(Vector2(1.5, 0.0), 1.0)
+	var inside := WorldModel.ground_contact(Vector2(0.5, 0.7), 1.0)
+	var single := WorldModel._ground(1.6, 1.0)
+	var gm := single.material_override as ShaderMaterial
+	var shaders := true
+	for sh: Shader in [WorldModel.GROUND, WorldModel.GROUND_BATCH_SHADER]:
+		shaders = shaders and sh.code.contains("uniform float contact_box") \
+				and sh.code.contains("uniform float contact_round") and sh.code.contains("uniform vec2 contact_fade")
+	var set_ok: bool = is_equal_approx(float(gm.get_shader_parameter("contact_box")), WorldModel.CONTACT_BOX) \
+			and is_equal_approx(float(gm.get_shader_parameter("contact_round")), WorldModel.CONTACT_ROUND) \
+			and gm.get_shader_parameter("contact_fade") == WorldModel.CONTACT_FADE
+	single.free()
+	check.call("a sculpted building's contact patch follows its square footprint: dark just past the corner, "
+			+ "none along the side (3D1-WM1-buildings, M121's second item, Q12)",
+			corner >= 0.5 and side == 0.0 and inside == 1.0 and shaders and set_ok,
+			"corner %.2f, side %.2f, inside %.2f, shaders %s, material %s" % [corner, side, inside, shaders, set_ok])

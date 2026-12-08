@@ -20,6 +20,16 @@ const GROUND := preload("res://world/world_model_ground.gdshader")
 const BATCH_SHADER := preload("res://world/world_model_batch.gdshader")
 const GROUND_BATCH_SHADER := preload("res://world/world_model_ground_batch.gdshader")
 const GROUND_BATCH := preload("res://world/world_model_ground_batch.gd")
+## The ground piece's contact patch (both ground shaders): a rounded square,
+## turned with the world's tiles, whose half side is CONTACT_BOX times the
+## footprint radius, its corners rounded by CONTACT_ROUND times it. It is
+## fully dark out to CONTACT_FADE.x past that square and fades out by
+## CONTACT_FADE.y (times the radius), so the ground just past a footprint's
+## corner, in front of the building, is shaded as a kit building's was
+## (M121's second item, Q12) and the sides take no halo.
+const CONTACT_BOX := 0.8
+const CONTACT_ROUND := 0.1
+const CONTACT_FADE := Vector2(0.08, 0.38)
 ## The most models one batch joins (world_model_batch.gdshader's arrays).
 const BATCH_MAX := 32
 ## The meta a batch carries (`batch`), in place of "model".
@@ -474,6 +484,7 @@ static func _grounds(models: Array[MeshInstance3D], root: Node3D) -> MeshInstanc
 	var mat := ShaderMaterial.new()
 	mat.shader = GROUND_BATCH_SHADER
 	mat.set_shader_parameter("sun", first.get_shader_parameter("sun"))
+	_contact_shape(mat)
 	var out: MeshInstance3D = GROUND_BATCH.new()
 	out.name = "GroundBatch"
 	out.mesh = mesh
@@ -615,8 +626,24 @@ static func _ground(height: float, radius := 0.92) -> MeshInstance3D:
 	gm.shader = GROUND
 	gm.set_shader_parameter("height", height)
 	gm.set_shader_parameter("radius", radius)
+	_contact_shape(gm)
 	ground.material_override = gm
 	return ground
+
+
+static func _contact_shape(m: ShaderMaterial) -> void:
+	m.set_shader_parameter("contact_box", CONTACT_BOX)
+	m.set_shader_parameter("contact_round", CONTACT_ROUND)
+	m.set_shader_parameter("contact_fade", CONTACT_FADE)
+
+
+## How dark the ground piece's contact patch is at `p` (from the model's foot,
+## in the world's turning) for a footprint `radius`: 1 under the building, 0
+## where it has faded. The ground shaders' `contact_at`, in GDScript.
+static func ground_contact(p: Vector2, radius: float) -> float:
+	var q := p.abs() - Vector2.ONE * radius * CONTACT_BOX
+	var d := q.max(Vector2.ZERO).length() + minf(maxf(q.x, q.y), 0.0) - radius * CONTACT_ROUND
+	return 1.0 - smoothstep(radius * CONTACT_FADE.x, radius * CONTACT_FADE.y, d)
 
 
 ## Opens or shuts the vault: the body becomes the open model (the lid swung
