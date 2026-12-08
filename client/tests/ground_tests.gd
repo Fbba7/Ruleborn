@@ -397,3 +397,15 @@ func _foam(kit: RealmKit) -> void:
 			lips += 1
 	check.call("foam churns where each waterfall leaves its pool (3D1-GR1-ground)",
 		angles.size() > 0 and lips == angles.size(), "%d of %d falls churn" % [lips, angles.size()])
+	# The pool's ring of stones opens where the water leaves it, over the lip.
+	var stones: Array[Transform3D] = falls[3]
+	var dammed := 0
+	for a in angles:
+		var pool_r := isl.edge(a) - 1.2
+		var centre := Vector2(cos(a), sin(a)) * pool_r
+		for st: Transform3D in stones:
+			var off := Vector2(st.origin.x, st.origin.z) - centre
+			if off.length() < 1.0 and absf(angle_difference(off.angle(), a)) < 0.35:
+				dammed += 1
+	check.call("no stone dams a pool's outflow (3D1-GR1-ground)", angles.size() > 0 and dammed == 0,
+		"%d stones in the outflows" % dammed)

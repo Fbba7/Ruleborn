@@ -845,10 +845,9 @@ func fall_angles() -> PackedFloat32Array:
 	return PackedFloat32Array([0.2 + _rng.randf() * 0.2, PI / 2.0 - 0.1 - _rng.randf() * 0.2])
 
 
-## The waterfalls (`islandFX`, :1004): a pool on the meadow, a ribbon over
-## the lip and down past the rock, widening as it falls. Returns [ribbons,
-## pools, feet, stones]: the feet are where the mist gathers, the stones
-## ring the pools.
+## The waterfalls (`islandFX`, :1004): a pool on the meadow, a ribbon over the lip and down past
+## the rock, widening as it falls. Returns [ribbons, pools, feet, stones]: the feet are where the
+## mist gathers, the stones ring the pools but leave the outflow open.
 func waterfalls() -> Array:
 	var ribbons := LookMesh.new()
 	var pools := LookMesh.new()
@@ -861,9 +860,9 @@ func waterfalls() -> Array:
 		var sa := sin(a)
 		var pool_r := e - 1.2
 		var pool_c := Vector3(ca * pool_r, height(ca * pool_r, sa * pool_r) + 0.03, sa * pool_r)
-		for i in 20:
-			var a0 := TAU * i / 20.0
-			var a1 := TAU * (i + 1) / 20.0
+		for i in 16:
+			var a0 := TAU * i / 16.0
+			var a1 := TAU * (i + 1) / 16.0
 			# UV.x is how far from the shore, as the water shader reads it.
 			pools.tri(pool_c, pool_c + Vector3(cos(a0), 0, sin(a0)) * 0.8, pool_c + Vector3(cos(a1), 0, sin(a1)) * 0.8,
 				Color.WHITE, Vector3.UP, Vector2(1, 0), Vector2.ZERO, Vector2.ZERO)
@@ -872,7 +871,9 @@ func waterfalls() -> Array:
 			var sa2 := TAU * (st + _rng.randf() * 0.4) / 9.0
 			var sp := pool_c + Vector3(cos(sa2), -0.02, sin(sa2)) * (0.8 + _rng.randf() * 0.1)
 			var sz := 0.09 + _rng.randf() * 0.07
-			stones.append(Transform3D(Basis(Vector3.UP, _rng.randf() * TAU).scaled(Vector3(1.0, 0.6, 1.0) * sz), sp))
+			var turn := _rng.randf() * TAU  # drawn in the outflow's gap too, so later seeds hold
+			if absf(angle_difference(sa2, a)) >= 0.4:  # no stone dams the water leaving the pool
+				stones.append(Transform3D(Basis(Vector3.UP, turn).scaled(Vector3(1.0, 0.6, 1.0) * sz), sp))
 		var lip_y := height(ca * (e - 0.3), sa * (e - 0.3)) + 0.03
 		var prof: Array[Vector2] = [Vector2(e - 1.2, pool_c.y), Vector2(e - 0.2, lip_y),
 			Vector2(e + 0.15, -0.25), Vector2(e + 0.35, -1.4), Vector2(e + 0.5, -3.2), Vector2(e + 0.5, -5.4 * s),

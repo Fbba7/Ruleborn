@@ -275,7 +275,7 @@ func paint(u: float, v: float, lvl: int, on_wet: bool) -> Array:
 	c = c.lerp(grass.lightened(0.12).lerp(palette["accent"], 0.12), bloom * 0.6)
 	# Worn earth where a building stands, its footprint's shape with a
 	# ragged edge fading into the grass about half a tile out.
-	var ragged := (n2 - 0.5) * 0.3 + (noise(u * 2.3, v * 2.3, 1.9) - 0.5) * 0.15
+	var ragged := (n2 - 0.5) * 0.2 + (noise(u * 2.3, v * 2.3, 1.9) - 0.5) * 0.1
 	var da := near_box("apron", u, v)
 	var apron := 1.0 - smoothstep(0.3, 0.75, da + ragged)
 	c = c.lerp(dirt.lerp(soil, 0.25), apron * 0.85)
@@ -293,7 +293,7 @@ func paint(u: float, v: float, lvl: int, on_wet: bool) -> Array:
 	# A soft contact shade round whatever stands up from the ground.
 	# A soft dark ring where each object meets the ground.
 	var contact := 1.0 - smoothstep(0.0, 0.3, minf(da, df))
-	c = c.darkened(0.08 * contact)
+	c = c.darkened(0.04 * contact)
 	# A sandy bank where the grass meets water.
 	var bank := smoothstep(0.25, 0.5, field("wet", u, v) + (n1 - 0.5) * 0.2)
 	c = c.lerp(c.lerp(dirt, 0.5).darkened(0.05), bank * 0.5)
@@ -575,7 +575,7 @@ func _tufts(t: Vector2i) -> void:
 	for k in tufts_on(t):
 		# Gathered round a clump's heart on the tile, not strewn evenly.
 		var a0 := TAU * RealmKit.jitter(t, 50 + k)
-		var r0 := 0.06 + 0.2 * RealmKit.jitter(t, 60 + k)
+		var r0 := 0.1 + 0.25 * RealmKit.jitter(t, 60 + k)
 		var u := t.x + clampf(cx + cos(a0) * r0, 0.08, 0.92)
 		var v := t.y + clampf(cz + sin(a0) * r0, 0.08, 0.92)
 		if trail_at(u, v) > 0.45:
