@@ -69,13 +69,17 @@ static func parts(b: IslandBuilder) -> Array:
 	return out
 
 
-## `n` spots on the meadow gathered in drifts: a few drift centres near the
-## island's edge, each spot a little way from one, so the flowers grow in
-## swathes at the edges instead of spread evenly.
+## `n` spots on the meadow gathered in drifts: a few drift centres on the
+## meadow, each spot a little way from one, so the flowers grow in
+## swathes instead of spread evenly.
 static func drifts(b: IslandBuilder, n: int, margin: float) -> PackedVector3Array:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = b.island_seed * 53 + 11
-	var centres := b.meadow_spots(maxi(1, n / 5), margin + 0.6)
+	# The same draw of spots main's even spread made, so the builder's shared
+	# random sequence (the signature, birds and clouds after it) is unchanged;
+	# its first fifth are the drift centres.
+	var spots := b.meadow_spots(n, margin)
+	var centres := spots.slice(0, maxi(1, n / 5))
 	var out := PackedVector3Array()
 	var tries := 0
 	while out.size() < n and tries < n * 12 and not centres.is_empty():

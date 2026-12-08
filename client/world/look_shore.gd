@@ -24,14 +24,22 @@ static func rim_rocks(b: IslandBuilder, rng: RandomNumberGenerator, clusters: in
 		var n := 2 + rng.randi() % 3
 		for kk in n:
 			var f := rng.randf()
-			var sz := 0.18 + f * 0.26 if kk > 0 else 0.58 + f * 0.18
+			var sz := 0.18 + f * 0.26 if kk > 0 else 0.5 + f * 0.16
 			var p := Vector3(cos(q) * e + (rng.randf() - 0.5) * 0.5, -0.06 + rng.randf() * 0.16,
 				sin(q) * e + (rng.randf() - 0.5) * 0.5)
 			if kk == 0:
-				p = Vector3(cos(q) * (e - 0.15), 0.0, sin(q) * (e - 0.15))
+				p = Vector3(cos(q) * (e - 0.45), 0.0, sin(q) * (e - 0.45))
 				p.y = b.height(p.x, p.z) - 0.22 * sz
+			else:
+				# Kept inside the lip, so no rock widens the island's outline
+				# past the rim (realm_home frames the island edge to edge).
+				var lim := b.edge(atan2(p.z, p.x)) - 0.1 - sz * 0.5
+				var r := Vector2(p.x, p.z).length()
+				if r > lim:
+					p.x *= lim / r
+					p.z *= lim / r
 			rocks.append(Transform3D(Basis(Vector3(rng.randf(), 1, rng.randf()).normalized(), rng.randf() * TAU)
-				.scaled(Vector3(1.0, 0.8 if kk == 0 else 0.75, 1.0) * sz), p))
+				.scaled(Vector3(1.0, 0.62 if kk == 0 else 0.75, 1.0) * sz), p))
 			rock_cols.append(boulder.darkened(0.12 * (i % 3)) if kk == 0 else rock if kk % 2 == 1 else mixed)
 	return [rocks, rock_cols]
 

@@ -8,13 +8,13 @@
   "task_id": "3D1-GR1-ground",
   "task_state": "working",
   "claimed_at": "2026-12-01T12:08:00Z",
-  "lease_until": "2026-12-08T10:45:20Z",
-  "updated_at": "2026-12-08T06:45:20Z",
-  "expected_next_update_by": "2026-12-08T07:30:20Z",
+  "lease_until": "2026-12-08T11:01:14Z",
+  "updated_at": "2026-12-08T07:01:14Z",
+  "expected_next_update_by": "2026-12-08T07:46:14Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": null,
-    "next_step": "Resumed (lead cycle 278, D34/OV-R17): today's main merged in (clean). Re-render before (today's main) and after, retune under main's light, close heist_close c2's Q3, full checks, review, ready."
+    "next_step": "Round 7-14 (on today's main's light): realm_home Q11 back to 'clear' (drifts keep the shared rng sequence; rim boulders smaller, flatter and inside the lip); ground tests 11/11 green. Rendering the after set and comparing to main; then the handoff, full checks, review, ready."
   },
   "precheck": null,
   "gate_request": null,
