@@ -76,6 +76,25 @@ The tests check each of these, and each test failed before its change.
   - A rim glows round the alarm panel, and a flat crescent opens under the
     HUD's foot into the playfield, then fades within 1.2 s. The clip was made
     again after look round 7.
+- **`bell_ping_realtime.mp4`** and **`bell_ping_strip.jpg`**: a step placed in
+  the world at the real rate (send-back M108, item 2).
+  - It runs at 30 frames a second, over ticks 60 to 170 (`CLIP=1 BELL=1
+    FROM=60 TO=170 EVERY=1`, stealth_shots_tests.gd). `BELL=1` stands a bell
+    post at (1, 0), beside the landing at (0, 0), and Pip walks onto it at
+    tick 60.
+  - Pip bumps the bell at tick 64, before the clock's first rise at tick 900.
+    The ring opens on the ground at the bell post, the bell badge ("+1")
+    stands above it, the alarm panel's rim pulses, and the panel reads 1 / 6.
+  - The strip shows ticks 63, 65, 70, 84 and 110.
+- **`capture_realtime.mp4`** and **`capture_strip.jpg`**: a capture at the
+  real rate (send-back M108, item 3).
+  - It runs at 30 frames a second, over ticks 686 to 760 (`CLIP=1 FROM=686
+    TO=760 EVERY=1`, stealth_shots_tests.gd, Pip's default walk).
+  - Pip (the Scout) has been down since tick 396 and is caught at tick 696.
+    The red ring bursts at its spot, the callout "Your Scout was caught"
+    stands there for 2 s, and the Scout stays in the world. The camera does
+    not move: the island sits at the same place in every frame.
+  - The strip shows ticks 695, 697, 700, 716 and 755.
 
 ## The alarm has a visible cause (L-D4-S31-05)
 
@@ -117,7 +136,8 @@ They are read from `crew()` once a tick (`stealth_events.gd`). The member stays
 in the world, and the camera does not move. Since round 3, the callout steps
 clear of any figure or chip drawn in the same frame.
 
-`round2_caught_crop.jpg` and `round3_caught_crop.jpg` show the callout. The
+`round2_caught_crop.jpg` and `round3_caught_crop.jpg` show the callout, and
+`capture_realtime.mp4` shows the whole capture at the real rate (Clips). The
 audit's wording "caught - seen by guard" does not match the rules: a member is
 caught when it is down too long, or still inside at the clock. So the callout
 names only who.

@@ -12,6 +12,14 @@ extends SceneTree
 ##            that guard shown, for the zones across a height change (the
 ##            latter with RAISED=1) or on flat ground: OUT/see-<x>-<y>.png
 ##
+## BELL=1 stands a bell post on the first free tile beside the landing, lands
+## the crew there and walks Pip onto it at tick BELL_AT (default 60), before
+## the clock's first rise: the step rings at the bell, for the alarm's placed
+## ping (3D3-SM1-finish, send-back M108). Use it with CLIP.
+##
+## Each change of a crew member's standing is printed ("crew <i> <standing>
+## tick <t>"), to find a capture's tick for a clip.
+##
 ## RAISED=1 lifts the first guard's post onto raised ground with stairs, so its
 ## zones run from the height down onto the flat: on WorldTests' island no
 ## guard ever sees the raised ground at (9, 9).
@@ -42,13 +50,23 @@ func _go() -> void:
 	Settings.text_scale = int(OS.get_environment("TEXT")) if OS.get_environment("TEXT") != "" else 100
 	Settings.apply()
 	var island := _raised() if OS.get_environment("RAISED") != "" else WorldTests.island()
+	var bell := Vector2i(-1, -1)
+	var landing := Vector2i(-1, -1)
+	if OS.get_environment("BELL") != "":
+		var belled := _belled(island)
+		island = belled[0]
+		landing = belled[1]
+		bell = belled[2]
 	App.services.store.dispatch(&"heist_started", {"island": island, "testing": true})
 	var screen: HeistScreen = load("res://scenes/heist_screen.tscn").instantiate()
 	frame.add_child(screen)
 	await process_frame
 	var view := screen.view
 	view.set_sky_hour(int(OS.get_environment("HOUR")) if OS.get_environment("HOUR") != "" else 12)
-	screen.controller.land_here()
+	if landing.x >= 0:
+		screen.controller.land(landing)
+	else:
+		screen.controller.land_here()
 	view.set_zoom(int(OS.get_environment("ZOOM")) if OS.get_environment("ZOOM") != "" else 1)
 	screen.set_process(false)
 	for i in 10:
@@ -73,7 +91,12 @@ func _go() -> void:
 			var bits := part.split(":")
 			var xy := bits[1].split(",")
 			walk.append([int(bits[0]), Vector2i(int(xy[0]), int(xy[1]))])
+	if bell.x >= 0:
+		var at := int(OS.get_environment("BELL_AT")) if OS.get_environment("BELL_AT") != "" else 60
+		walk = [[at, bell]]
+		print("bell at ", bell, " landing ", landing)
 	var seen := {}
+	var standing := {}
 	var n := 0
 	for t in to:
 		for step: Array in walk:
@@ -86,6 +109,13 @@ func _go() -> void:
 		view._process(1.0 / 30.0)
 		var keep := ""
 		var guards := world.guards()
+		# Each change of a member's standing, for finding a capture's tick.
+		var crew: Array = world.crew()
+		for ci in crew.size():
+			var now_standing := str(crew[ci].get("standing", ""))
+			if standing.get(ci, "") != now_standing:
+				standing[ci] = now_standing
+				print("crew %d %s tick %d" % [ci, now_standing, world.tick()])
 		if clip:
 			if world.tick() >= from and (world.tick() - from) % every == 0:
 				view.selected_guard = guard
@@ -115,12 +145,28 @@ func _go() -> void:
 		await RenderingServer.frame_post_draw
 		frame.get_texture().get_image().save_png(out.path_join(keep + ".png"))
 		var g: Dictionary = guards[view.shown_guard()] if view.shown_guard() >= 0 else {}
-		print("%s tick %d guard %d %s %s" % [keep, world.tick(), view.shown_guard(), g.get("state", ""),
-			g.get("suspicion", "")])
+		print("%s tick %d guard %d %s %s alarm %d" % [keep, world.tick(), view.shown_guard(), g.get("state", ""),
+			g.get("suspicion", ""), world.alarm()])
 		if spot.x >= 0 or (not clip and seen.size() == StealthAnchors.STATES.size()):
 			break
 	print("wrote")
 	quit()
+
+
+## The island with a bell post on the first free tile beside the landing a
+## replay of it reaches first: [island bytes, landing, bell].
+func _belled(bytes: PackedByteArray) -> Array:
+	var base := RulebornReplay.new()
+	base.start("7", RulebornReplay.ticks_per_second() * 90, 3, bytes)
+	var s: Vector2i = base.reaching()[0]
+	var isle := RulebornIsland.new()
+	isle.read(bytes)
+	for d: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+		var t := s + d
+		if t.x >= 0 and t.y >= 0 and t.x < isle.side() and t.y < isle.side() and isle.ground(t.x, t.y) == "":
+			isle.set_ground(t.x, t.y, "bell_post")
+			return [isle.bytes(), s, t]
+	return [bytes, Vector2i(-1, -1), Vector2i(-1, -1)]
 
 
 ## WorldTests' island with the first guard's post on raised ground.
