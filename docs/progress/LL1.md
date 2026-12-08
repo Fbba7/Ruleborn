@@ -52,6 +52,7 @@
 - **The rebase:** main `552905b2f` merged, with `wm1-followup.patch` and the gdlint wrap. The new session's merge of main `d37a8067` adds docs only.
 - **The renders and the two blind picks,** below and in the README's section "M118 after the rebase".
 - **The full checks on `2e33c1102`,** whose code tree equals the branch's: started at about 19:55Z in this session's container, and still running at 20:20Z. Their result follows in the next line once known. If MODEL_UNDER changes any code, run them again.
+  - **Result:** FAIL, from this container's setup, not the code. The run started in a scratch worktree that had no `tools/art/node_modules`, so `run_checks.sh`'s seed copied none, and WM1's export test failed with `Cannot find package 'meshoptimizer'`. Every check before that test passed. A re-run on `5a33df521` from the main checkout was lost when the container restarted at about 20:35Z. **The new session runs the full checks itself,** from a checkout that has `tools/art/node_modules` (`npm ci` in `tools/art`).
 
 - **Rebased.** 3D1-WM1-buildings merged at `fb8e52d6b` (the candidate `e8893989` plus docs). I merged main `552905b2f` into the light (`bc4836179`, then `9dbc27061`). The merge kept these:
   - `wm1-followup.patch` (`e16e1626d`);
