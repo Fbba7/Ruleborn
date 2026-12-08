@@ -5,6 +5,19 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 267**, 7 December 2026, from about 23:39Z (session
+  `session_01SNkKxqjUp99Ewn4ZodJLhF`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged, nothing started.** The
+  only change since cycle 266: SM1 pushed two commits on
+  3D3-SM1-finish (5517c75c, a capture seen at its spot; a3b7dab9, marks
+  stay in the playfield); still claimed, not ready. LL1's session is
+  still idle with unpushed work, `claude/3d-light` is still at 090fd3ed,
+  and the overseer has not answered LEAD-OV14; its default (a fresh LL1
+  at effort high from that branch at 8 December 12:00Z) stands. Seats:
+  SM1 working; LL1 idle (to be resumed); WM1 and AC1 waiting on
+  LL1-light; KT1 and GR1 idle (D25). Main's code did not move, so the
+  pages were not republished.
+
 - **Cycle 266**, 7 December 2026, from about 23:14Z (session
   `session_01SNkKxo7SaueEmmejEUqTG9`, started by the launcher; Opus 5.5
   at effort medium by order 7). **Nothing merged, nothing started.** The
