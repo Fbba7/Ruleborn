@@ -8,7 +8,7 @@
   "task_state": "working",
   "claimed_at": "2026-12-08T20:10:00Z",
   "lease_until": "2026-12-08T23:54:07Z",
-  "updated_at": "2026-12-08T20:53:50Z",
+  "updated_at": "2026-12-08T21:06:06Z",
   "expected_next_update_by": "2026-12-08T21:38:50Z",
   "long_run": null,
   "progress_marker": {
@@ -56,5 +56,5 @@
     "docs/progress/SM1.md",
     "docs/progress/status/SM1.json"
   ],
-  "next_step": "Review fixes in at 4d4afd7f (stealth suites green). Re-rendering the after set and the capture and bell clips; then compare, blind judge, README, handoff, full checks."
+  "next_step": "After set and clips in the audit folder (compare: one budget line, +130 HUD triangles; band 0.5564). Blind judge on heist_play running; then README, handoff, full checks."
 }
