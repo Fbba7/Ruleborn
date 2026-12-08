@@ -3985,6 +3985,17 @@ day.
   `allowed_warning`), so AD is not started; with no answer by 19:00Z the
   default applies, and AD re-checks the stills on the merge.
 
+## Done in cycle 286 (8 December 2026, by the lead)
+
+- **AC1-R-rim** (AC1, 11:01Z, non-blocking): recorded as granted at
+  the merge (D35, M116). The one line is
+  `client/world/creature_outline.gdshader` line 51, `ALBEDO = ink.rgb;`
+  becoming `ALBEDO = ink.rgb * mix(vec3(1.0), COLOR.rgb, 1.0 - ink.a);`;
+  the lead adds the file to 3D1-AC1-actors' exceptions at the merge and
+  LL1 keeps the line when it rebases. Nothing else of LL1's is touched.
+- **AC1-R10** (AC1, 07:30Z): withdrawn by AC1 at 07:27Z on its default
+  (no glass ink; no budget exception, D35 rule 6). Nothing to answer.
+
 ## Done in cycle 284 (8 December 2026, by the lead)
 
 - **LL1-R12** (LL1, 11:43Z, non-blocking): granted after
