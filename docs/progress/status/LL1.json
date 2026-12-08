@@ -8,13 +8,13 @@
   "task_id": "3D1-LL1-light",
   "task_state": "in_progress",
   "claimed_at": "2026-12-08T10:22:17Z",
-  "lease_until": "2026-12-08T13:22:17Z",
-  "updated_at": "2026-12-08T11:39:43Z",
-  "expected_next_update_by": "2026-12-08T12:19:43Z",
+  "lease_until": "2026-12-08T13:13:26Z",
+  "updated_at": "2026-12-08T11:43:26Z",
+  "expected_next_update_by": "2026-12-08T12:23:26Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "b1db7d14",
-    "next_step": "M118 (1) halo, (2) figure bloom, (3) pond diamond fixed, each with a test that failed first (bb1cf4a0, e2e521a4, d664ad54). A blind pick of the audit pictures still picked main over the branch in heist_play, heist_close and heist_world: the kit's sculpted props and the vault (world_model.gdshader) took no ease, so the Heart's canopies blew to white and rocks and bushes glowed pale; this predates M118 (the pre-M118 branch shows it too). Fixing it as a fourth piece that took no ease (as M109 (3)): ease_ground scales the world models' sun tints from world_look.gd, with no edit to world_model.gdshader; test written, failed first, passes. Next: re-render, blind pick again, commit, audit pictures, wait for WM1, merge main, full checks."
+    "next_step": "M118's three defects and a fourth (world_model's sun took no ease) fixed and pushed (4e1e6d68), each with a test that failed first. Blind pick against main: slight either way (it had been main, clear, in all three). LL1-R12 filed (the models' sky share needs two lines in WM1's shader). Next: audit pictures and handoff, wait for 3D1-WM1-buildings to merge, merge main, re-render, full checks."
   },
   "precheck": null,
   "gate_request": null,
@@ -312,9 +312,23 @@
       "due": "2026-12-08T17:06:36Z",
       "default": "D26 stays read on the light before the ease, as at M107; the colour test prints the eased lines beside it for information and checks only the halo on the eased frame; the exact ease is left to a later look task",
       "escalate_to": "overseer"
+    },
+    {
+      "id": "LL1-R12",
+      "from": "LL1",
+      "to": "lead",
+      "ask": "The vault, KT1's sculpted props and soon WM1's buildings draw with world_model.gdshader (WM1's), which took no share of the lift: in the audit set the Heart's canopies blew to white and its rocks glowed pale, and a blind pick went to main in all three heist shots ('clear'). LL1 now eases their sun from its own world_look.gd (ease_ground scales the shader's shadow_tint, lit_tint and rim_colour by lift^-MODEL_EASE, 4e1e6d68); the blind pick is now slight either way (main slight in heist_play and heist_world, the branch slight in heist_close). What is left is the models' sky share: the renderer's ambient still reaches them at the whole lift, so the rocks stay a touch pale. The figures already take theirs back through AO (creature_look.gdshaderinc's figure_sky_gain). The exact fix is two lines in world_model.gdshader: include creature_look.gdshaderinc (or declare global uniform float look_figure_sky_gain and look_lifted) and write AO = mix(1.0, look_figure_sky_gain, look_lifted) in fragment(). Ask: grant LL1 those two lines once 3D1-WM1-buildings has merged (so WM1's branch is not touched mid-review), or pass them to WM1. Also: if WM1 later sets those tints itself or adds its own light_gain, ease_ground should switch to that.",
+      "files": [
+        "client/world/world_model.gdshader"
+      ],
+      "blocking": false,
+      "created_at": "2026-12-08T11:43:26Z",
+      "due": "2026-12-08T17:43:26Z",
+      "default": "LL1 leaves world_model.gdshader alone this round; the models' sun is eased from world_look.gd and their sky share stays lifted (a slight paleness on the rocks), recorded in the handoff for a later look task or for WM1",
+      "escalate_to": "overseer"
     }
   ],
   "answers": [],
   "notes": "3D1-LL1-light reopened by D35/M118 on M109's three defects only. Fresh session, Opus 5.5 at effort high. Superpowers skills read from docs/process/superpowers/.",
-  "next_step": "M118 (1) halo, (2) figure bloom, (3) pond diamond fixed, each with a test that failed first (bb1cf4a0, e2e521a4, d664ad54). A blind pick of the audit pictures still picked main over the branch in heist_play, heist_close and heist_world: the kit's sculpted props and the vault (world_model.gdshader) took no ease, so the Heart's canopies blew to white and rocks and bushes glowed pale; this predates M118 (the pre-M118 branch shows it too). Fixing it as a fourth piece that took no ease (as M109 (3)): ease_ground scales the world models' sun tints from world_look.gd, with no edit to world_model.gdshader; test written, failed first, passes. Next: re-render, blind pick again, commit, audit pictures, wait for WM1, merge main, full checks."
+  "next_step": "M118's three defects and a fourth (world_model's sun took no ease) fixed and pushed (4e1e6d68), each with a test that failed first. Blind pick against main: slight either way (it had been main, clear, in all three). LL1-R12 filed (the models' sky share needs two lines in WM1's shader). Next: audit pictures and handoff, wait for 3D1-WM1-buildings to merge, merge main, re-render, full checks."
 }
