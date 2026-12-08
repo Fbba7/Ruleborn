@@ -4,17 +4,17 @@
   "branch": "claude/3d-world-models",
   "model": "Opus 5.5",
   "effort": "high",
-  "agent_state": "waiting",
+  "agent_state": "active",
   "task_id": "3D1-WM1-buildings",
-  "task_state": "ready",
-  "claimed_at": "2026-12-08T06:46:28Z",
-  "lease_until": "2026-12-08T11:42:08Z",
-  "updated_at": "2026-12-08T09:45:00Z",
-  "expected_next_update_by": "2026-12-08T12:45:00Z",
+  "task_state": "working",
+  "claimed_at": "2026-12-08T10:45:00Z",
+  "lease_until": "2026-12-08T13:45:00Z",
+  "updated_at": "2026-12-08T10:45:00Z",
+  "expected_next_update_by": "2026-12-08T11:30:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "7abbe141b167828ff441d0f6e1ed6229b11e6859",
-    "next_step": "Ready at 7abbe141 (main f5741a17 merged in; full checks PASS; owners diff passes; blind comparison against main: branch better in all six pictures that differ, none worse). Waits for the lead's verifier and merge (D34)."
+    "next_step": "Send-back M119 on c37dbc48: merging main 2ca4e6d3 (KT1 in), then (3) mask_pass classification with a failing test, (2) triangles and draw calls back to no worse than main, (1) vault reshaped toward 20/20, (4) D29 re-measured."
   },
   "precheck": {
     "sha": "7abbe141b167828ff441d0f6e1ed6229b11e6859",
@@ -24,7 +24,7 @@
     "summary": "All checks passed."
   },
   "gate_request": null,
-  "ready_sha": "7abbe141b167828ff441d0f6e1ed6229b11e6859",
+  "ready_sha": null,
   "stop_at": "2026-12-08T21:00:00Z",
   "acks": [
     {
@@ -71,6 +71,16 @@
       "id": "OV-R17",
       "acked_at": "2026-12-08T06:46:28Z",
       "note": "D34: D25's hold lifted; merge on main's light on my own blind comparison and card; re-render on today's main and mark ready"
+    },
+    {
+      "id": "M115",
+      "acked_at": "2026-12-08T10:45:00Z",
+      "note": "KT1-props merged at 7b5e9b8f; I merge second: merge main, re-run checks, state combined triangles and draw calls at heist_play and realm_home in the handoff"
+    },
+    {
+      "id": "M119",
+      "acked_at": "2026-12-08T10:45:00Z",
+      "note": "sent back on c37dbc48: (1) vault 13/20 play, 14/20 close; (2) triangles over 60,000 and draw calls +5 heist, +11 realm_home, R12 refused; (3) mask_pass misclasses the sculpted models, mask_pass.gd granted for that with a failing test first; (4) D29 1.47x, re-measure after (3); dome over the Scout. R13 and R14 granted. Using receiving-code-review and systematic-debugging"
     }
   ],
   "requests": [
@@ -128,7 +138,7 @@
       "to": "lead (for the overseer, as D31 was)",
       "ask": "a stated budget exception for 3D1-WM1-buildings' draw calls (plan section 8, rule 6): each sculpted model is two draws, its body and its 'Ground' contact patch, which LL1's shadow code reads, so they cannot be merged; the rings' show-through (WM1-R14) adds one more. Against main f5741a17 (final/*/audit.json, ready_sha 7abbe141): heist_play 95 calls (main 90, +5; frame 148 of 150), heist_world and heist_dusk 94 (89, +5), heist_close 82 (81, +1), realm_home 104 (93, +11), builder 101 (88, +13). Mesh triangles: heist_play 58,580 (57,130, +1,450), heist_world 58,270 (56,820, +1,450; within section 21.3's 60,000 shared with KT1-props), heist_close 52,096 (52,018, +78), realm_home 25,669 (23,902, +1,767), builder 31,194 (28,089, +3,105). realm_home and builder are over 150 frame draws on main too (164, 165).",
       "default": "granted as stated at merge, as D31 was for the light task; if refused, I merge each screen's ground patches into one draw per layer (about one round)",
-      "answer": null,
+      "answer": "refused by the lead in cycle 281 (M119): draw calls must come back to no worse than main",
       "due": "2026-12-09T12:00:00Z"
     },
     {
@@ -136,7 +146,7 @@
       "to": "lead",
       "ask": "extend WM1-R5's world_view.gd exception by one line in set_sky_hour: RealmKit.by_hour(statics, look.hour) becomes WorldModel.relight(self, look.hour), the fix for the code review's finding that the sky hour did not relight the sculpted models (it relights the kit and every model under the view)",
       "default": "granted at merge, as WM1-R5 was",
-      "answer": null,
+      "answer": "granted by the lead in cycle 281 (M119): world_view.gd:228 relight line",
       "due": "2026-12-09T12:00:00Z"
     },
     {
@@ -145,7 +155,7 @@
       "ask": "extend WM1-R5's world_view.gd exception by one more line (216): the crew rings' material becomes WorldModel.show_through(clear_material(0.85)), a second pass that draws a ring where a sculpted building hides it, and only there (the bodies write the stencil, the pass reads it; a figure's own body still hides its ring). It keeps the card's 'markers by it at least 80% visible' at D29's size: c0's ring behind the vault goes from 0.55 to 0.97 seen. Cost: 1 draw per picture, +152 to +456 mesh triangles. The compare against main shows no Q3 regression (heist_dusk c2 better: 0.143 against 0.179). For the overseer as a note on D29: the fresh blind scorer flagged that at D29's size the vault hides about half the selected Scout's body in every heist picture (head and ring visible); I keep D29's size",
       "due": "2026-12-09T12:00:00Z",
       "default": "granted at merge, as WM1-R5 and WM1-R13 were; if refused, I revert that line and report the ring measure (0.55) as a known gap",
-      "answer": null
+      "answer": "granted by the lead in cycle 281 (M119) as a stopgap: world_view.gd:216, world_model.gd:100"
     }
   ],
   "answers": [],
