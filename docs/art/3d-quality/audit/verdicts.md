@@ -22,6 +22,16 @@ The scoring sheet and the ratings are in [`reference/README.md`](../reference/RE
 
 ## Entries
 
+### 3D1-AC1-actors, 2026-12-08 20:40Z: sent back
+
+- **Main picture:** before and after `heist_play` (branch `claude/3d-actors` at 8f0dff6d, round 20, rendered on main 30a56ff3; candidate 9d7bb87a = main 552905b2 + 8f0dff6d); also heist_world, heist_close, heist_dusk. The pictures are the builder's, in `docs/art/3d-quality/audit/actors/`; they predate 3D1-WM1-buildings' merge.
+- **Blind comparison:** four pairs, rated in random order before the key was opened, all to the branch, clear (heist_play at the low end of clear, near slight): the figures stand off the ground with a dark rim tinted by their own paint, the left guard and the carrier no longer merge into one dark lump, the emberling shows, the crew's scarves read. Weaker: the guards' pale lavender bodies and dark magenta sash against main's saturated violet and red. No picture worse.
+- **Score:** lines 1 (outline) 1, 3 (grounding) 1, 6 (accent) 1: 3 of 6, 10/20, below the bar (the builder scores 13/20, line 6 at 2). Scored without reading the builder's score.
+- **Budget:** better than main in every heist picture (heist_play 91 to 89 calls, 86,572 to 85,332 triangles, shadow 66,488 to 65,836; world, close and dusk alike). Q11 clear.
+- **Masks:** Q3 under 5% in 5 of 19 readings (c0 at world, close and dusk; c1 and c2 at play); worst g0 at dusk 0.102 and at play 0.097; every reading under main's 0.12 to 0.29. Every head at 0.909 or more (Q4). g0 at world 34.4 px, just under mask.md's 34.96 (the halo leaves the bounds; not flagged).
+- **Still missing:** Q3 on every figure, the only unmet done-when item. AC1-R-q3's default (a) was the lead's, not the overseer's, so the card stands; asked in LEAD-OV21 with the ink-line pixel question. Not blocking: the guards' sash as a stronger accent (`creature_gear.gd`); g1's shadow at play (48 shadow pixels against 922 in round 16); the scarf's bind-pose culling untested in motion; `_spread()` owns each model's local position.
+- **Checks:** the full checks on 9d7bb87a were stopped once the verdict came in (no merge possible this cycle); the builder's pre-check passed at 8f0dff6d. No code defect; `actor_tests.gd` new (441 lines), no test skipped or loosened; owners diff clean within the grants (D35's rim line, M97 and M98).
+
 ### 3D1-WM1-buildings, 2026-12-08 20:00Z: merged at fb8e52d6
 
 - **Main picture:** before and after `heist_play` (branch `claude/3d-world-models` at 3cb43249, on candidate e8893989 = main 0c6d1101 + 3cb43249); also heist_world, heist_close, heist_dusk, realm_home. The verifier rendered both sides itself; the renders are in the cycle's scratch space, not committed.

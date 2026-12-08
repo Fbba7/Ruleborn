@@ -273,12 +273,5 @@
       "SP-bt-06@2026-11-25T00:10:00Z+late"
     ]
   },
-  "merging": {
-    "candidate_sha": "9d7bb87ae5ac52d5bb128bee34d375dabbfe77db",
-    "task_ids": [
-      "3D1-AC1-actors"
-    ],
-    "started_at": "2026-12-08T20:10:00Z",
-    "expires_at": "2026-12-08T22:10:00Z"
-  }
+  "merging": null
 }

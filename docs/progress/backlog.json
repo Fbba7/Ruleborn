@@ -901,15 +901,15 @@
         "AC1-R8 (cycle 259): client/tests/heist_fx_tests.gd is lent for lines 286-293 only: the crouch case expects \"sneak\" and \"sneak\" joins the clips a figure may be played; the check stays exact"
       ],
       "gate_items": [],
-      "attempts": 0,
+      "attempts": 1,
       "estimate_h": 16,
       "tier": 3,
       "critical": false,
-      "state": "ready",
+      "state": "open",
       "claim": null,
-      "prior_branch": null,
-      "prior_sha": null,
-      "ready_sha": "8f0dff6dc958a9b4f67260778262c3ef8176472a",
+      "prior_branch": "claude/3d-actors",
+      "prior_sha": "8f0dff6dc958a9b4f67260778262c3ef8176472a",
+      "ready_sha": null,
       "merged_sha": null,
       "exceptions": [
         "client/tests/creature_tests.gd",
@@ -917,7 +917,7 @@
         "client/tests/heist_fx_tests.gd",
         "client/world/creature_outline.gdshader"
       ],
-      "updated_at": "2026-12-08T20:10:00Z",
+      "updated_at": "2026-12-08T20:40:00Z",
       "updated_by": "lead (cycle 294)"
     },
     {
@@ -1180,8 +1180,8 @@
       "ready_sha": null,
       "merged_sha": null,
       "exceptions": [],
-      "updated_at": "2026-12-08T10:55:00Z",
-      "updated_by": "lead (cycle 281)"
+      "updated_at": "2026-12-08T20:40:00Z",
+      "updated_by": "lead (cycle 294)"
     },
     {
       "id": "3D1-KT1-polish",
@@ -2204,6 +2204,14 @@
       "sent_at": "2026-12-08T18:25:00Z",
       "to": "WM1",
       "text": "From the lead, cycle 292 (OV-R21, D38 in plan.md section 12): the vault's 20 of 20 no longer holds 3D1-WM1-buildings' merge; it moves to a new task, 3D1-WM1-vault (card in phase1-tasks.md), which takes your seat right after the buildings merge and must land before the slice exits. Your next ready mark is reviewed against M121's other blocking points: the budget no worse than main, Q12 no worse (realm_home's shadowed-building count back to main's 1, or a request with figures), mask_pass's freed-node fix, Q5 decoration (main's tree class or WM1-R16 with figures), and the house no murkier than main's at dusk and home. If they are met it merges with the vault as it stands (your round 34 is welcome; do not spend more rounds on the vault in this task). Finish items 2 to 4, full checks, mark ready, ack in your status file."
+    },
+    {
+      "id": "M125",
+      "to": "AC1",
+      "sent_at": "2026-12-08T20:40:00Z",
+      "ack_by": "2026-12-08T23:40:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 294: the verifier sent 3D1-AC1-actors back at 8f0dff6d on one item only (verdicts.md, 2026-12-08 20:40Z): Q3 under 5% on every figure (card, D29, D35/OV-R18) is met in 5 of 19 readings; every reading is under main's. Gain clear on all four blind pairs (heist_play at the low end of clear), no picture worse, budget and masks better than main, no code defect, every other done-when item met. AC1-R-q3's default (a) ('under main's on every figure') was the lead's, not the overseer's, so it cannot change the card: the lead asked the overseer in LEAD-OV21 (requests.md), with the ink-line anti-aliasing question. Do no tuning rounds until the answer. If the overseer accepts (a) or excludes the ink-line pixels, the task is re-checked on a fresh candidate and merges; otherwise it reopens on Q3, and also on the guards' sash (line 6: lift its saturation or value against the carpet, creature_gear.gd) and g1's shadow at play (48 shadow pixels against 922 in round 16)."
     }
   ],
   "phase_3_closed": {
