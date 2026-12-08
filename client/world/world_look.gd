@@ -57,6 +57,13 @@ const KIT_EASE := 0.85
 ## of its drawn pieces (the instance flag look_lifted), so a portrait or a
 ## bust drawn in its own viewport keeps its full light (the M107 review).
 const FIGURE_EASE := 1.0
+## The sculpted world models' share of the lift (the vault, the kit's props,
+## the buildings: world_model.gdshader), through their sun tints. Their paint
+## carries its own form light, painted and judged under main's sun, so they
+## give the whole lift back to the sun, as the figures do.
+const MODEL_EASE := 1.0
+## The world models' uniforms that carry the sun into their light().
+const MODEL_TINTS := ["shadow_tint", "lit_tint", "rim_colour"]
 ## The sky's share goes through the figures' AO (the global
 ## look_figure_sky_gain), and it is not the sun's: this renderer reads the
 ## hemisphere's colour as sRGB and clips it at 1 before it lights anything,
@@ -381,6 +388,7 @@ func ease_ground(root: Node) -> void:
 		return
 	var g := pow(lift_at(hour, realm), -GROUND_EASE)
 	var kit_g := pow(lift_at(hour, realm), -KIT_EASE)
+	var model_g := pow(lift_at(hour, realm), -MODEL_EASE)
 	# GeometryInstance3D, not MeshInstance3D: the meadow's tufts, flowers and
 	# pebbles are MultiMeshes, and left out they kept the whole lift and
 	# speckled the realm view's meadow pale (M101).
@@ -403,6 +411,25 @@ func ease_ground(root: Node) -> void:
 			sm.set_shader_parameter("sky_up", sky_on_ground)
 		elif path.ends_with("kit_toon.gdshader"):
 			sm.set_shader_parameter("light_gain", kit_g)
+		elif path.ends_with("world_model.gdshader"):
+			# The sculpted models light their paint by the sun through their
+			# tints, with no share of their own: left at the whole lift, the
+			# Heart's canopies blew to white and its rocks and bushes glowed
+			# pale beside main's (M118). Their tints carry the ease, scaled in
+			# linear light from the shader's own colours.
+			for tint: String in MODEL_TINTS:
+				var c := shader_colour(sm.shader, tint).srgb_to_linear() * model_g
+				c.a = 1.0
+				sm.set_shader_parameter(tint, c.linear_to_srgb())
+
+
+## A shader's own colour for a uniform (its default, as written in the file).
+static func shader_colour(shader: Shader, uniform: String) -> Color:
+	var v: Variant = RenderingServer.shader_get_parameter_default(shader.get_rid(), uniform)
+	if v is Vector4:
+		var q := v as Vector4
+		return Color(q.x, q.y, q.z, q.w)
+	return v as Color if v is Color else Color.WHITE
 
 
 ## Hands the toon light this look's sky fill while its world is drawn.

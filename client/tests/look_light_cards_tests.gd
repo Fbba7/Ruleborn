@@ -29,6 +29,7 @@ func run(view: WorldView) -> void:
 	_ground_ease(view)
 	_patches_eased(view)
 	_water_eased(view)
+	_models_eased(view)
 	_marks_eased(view)
 	_sky_up(view)
 	_second_isle(view)
@@ -351,6 +352,37 @@ func _water_eased(view: WorldView) -> void:
 	check.call("the water takes the ground's share of the lift and its sky, as the meadow "
 			+ "round it does, so no bank corner draws lighter than the grass (M109 (3))",
 		seen >= 2 and wrong.is_empty(), "seen %d, %s" % [seen, wrong.slice(0, 4)])
+
+
+## The sculpted world models (the vault, the kit's props, the buildings)
+## draw with their own shader, which bakes its light into the paint and
+## lights it by the sun through its tints: left at the whole lift, the
+## Heart's canopies blew to white and its rocks and bushes glowed pale beside
+## main's (the M118 blind pick of heist_play). Each takes the models' share
+## of the lift through its sun tints, at each hour, from its own colours.
+func _models_eased(view: WorldView) -> void:
+	var wrong := []
+	var seen := 0
+	var was := view.hour
+	for at: int in [12, 19, 12]:
+		view.set_sky_hour(at)
+		var want := pow(WorldLook.lift_at(view.look.hour, view.look.realm), -WorldLook.MODEL_EASE)
+		for n: Node in view.find_children("*", "GeometryInstance3D", true, false):
+			var m := (n as GeometryInstance3D).material_override as ShaderMaterial
+			if m == null or m.shader == null or not m.shader.resource_path.ends_with("world_model.gdshader"):
+				continue
+			seen += 1
+			for tint: String in ["shadow_tint", "lit_tint", "rim_colour"]:
+				var base := WorldLook.shader_colour(m.shader, tint).srgb_to_linear()
+				var got: Variant = m.get_shader_parameter(tint)
+				var lin := (got as Color).srgb_to_linear() if got is Color else Color(-1, -1, -1)
+				if absf(lin.r - base.r * want) > 0.004 or absf(lin.g - base.g * want) > 0.004 \
+						or absf(lin.b - base.b * want) > 0.004:
+					wrong.append([at, n.name, tint, got, want])
+	view.set_sky_hour(was)
+	check.call("the sculpted world models take the models' share of the lift through their sun "
+			+ "tints at each hour, so no canopy or rock washes out beside main's (M118)",
+		seen >= 4 and wrong.is_empty(), "seen %d, %s" % [seen, wrong.slice(0, 4)])
 
 
 ## The see-through marks on the ground (the realm view's zones, rings,
