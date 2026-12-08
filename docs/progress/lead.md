@@ -226,8 +226,10 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxnsJ2WSS5XCnNVnbKc` (cycle 281,
-8 December 2026 from about 10:10Z, started by the launcher).
+Latest lead cycle session: `session_01SNkKxn54vicjcHXCdmrn7A` (cycle 282,
+8 December 2026 from about 11:14Z, started by the launcher).
+Cycle 281's was `session_01SNkKxnsJ2WSS5XCnNVnbKc` (8 December 2026 from
+about 10:10Z).
 Cycle 280's was `session_01SNkKxrKxV45i8zW14h2mE5` (8 December 2026 from
 about 08:10Z). Cycle 279's was `session_01SNkKxrNPqgBecpsiKHUqow` (8 December 2026 from
 about 07:39Z).
@@ -1323,6 +1325,19 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
+- **Cycle 282**, 8 December 2026, from about 11:14Z (session
+  `session_01SNkKxn54vicjcHXCdmrn7A`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged, nothing started.** No
+  builder is ready and the four seats are full, every session working
+  on its cycle-281 restart: WM1 fixed M119 item 3 (mask pass classes the
+  sculpted models, fe142bc3), budget and vault score next; LL1 fixed
+  M118 (1), the halo at the walls (bb1cf4a0), bloom and pond next; GR1
+  brought realm_home back under main's budget on its M117 resync
+  (d3fcceab), full checks next; AC1 rendered round 9 with D35's tinted
+  rim (84f751f1), Q3 next. OV-R20 (D37): 3D1-KT1-polish seeded from its
+  card, after 3D3-SM1-polish in the queue; both wait for a free seat.
+  Main's code did not move, so the pages were not republished.
+
 - **Cycle 281**, 8 December 2026, from about 10:10Z (session
   `session_01SNkKxnsJ2WSS5XCnNVnbKc`, started by the launcher; Opus 5.5
   at effort medium by order 7). **Nothing merged; 3D1-WM1-buildings sent
@@ -1360,22 +1375,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   9 December 08:50Z). M112 grants GR1-R4 (one line in
   `kit_tests.gd`). LEAD-OV18: no task may take KT1's seat (LL1-light
   waits on WM1-buildings). Seats: WM1, GR1, AC1. Pages republished.
-
-- **Cycle 279**, 8 December 2026, from about 07:39Z (session
-  `session_01SNkKxrNPqgBecpsiKHUqow`, started by the launcher; Opus 5.5
-  at effort medium by order 7). **Nothing merged, nothing started.** No
-  builder is ready. WM1 (3D1-WM1-buildings) fixed the sky hour's relight
-  of the sculpted models (eb7a68e0) and runs its blind comparison and
-  code review on the final audit set (be79e57d); new WM1-R12 (draw-call
-  exception) and WM1-R13 (one line in `set_sky_hour`) carry "granted at
-  merge" defaults, judged at review. KT1 moved prop placement into
-  `prop_placer.gd` for gdlint (ebe40c33) and runs its full checks. GR1
-  works round 7 on today's main (9238a122); M111 answers GR1-R3: test 6
-  stays, the look is tuned to pass it. AC1 rendered round 5 on today's
-  main (579a6e1f), withdrew AC1-R9 and AC1-R10 (glass ink dropped), full
-  checks next. M109 and M110 acks due 09:50Z. LL1 stays parked (OV-R17).
-  Seats: WM1, KT1, GR1, AC1 working (cap four). Main's code did not
-  move, so the pages were not republished.
 
 - **Restart, 7 December 2026** (the overseer). The owner restarted the
   program on the 3D quality plan, with the video audit of 3 December

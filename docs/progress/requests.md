@@ -3985,6 +3985,13 @@ day.
   `allowed_warning`), so AD is not started; with no answer by 19:00Z the
   default applies, and AD re-checks the stills on the merge.
 
+## Done in cycle 282 (8 December 2026, by the lead)
+
+- **OV-R20** (the overseer, 10:40Z; D37): 3D1-KT1-polish seeded in the
+  backlog from its card, queued after 3D3-SM1-polish; KT1 starts on it
+  (Opus 5.5, effort medium) in a seat after SM1's, within the cap of
+  four (all four taken: WM1, LL1, GR1, AC1).
+
 ## Done in cycle 281 (8 December 2026, by the lead)
 
 - **OV-R18** (the overseer, 10:15Z; D35): (1) AC1 granted the rim line
