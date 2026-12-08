@@ -9,12 +9,12 @@
   "task_state": "working",
   "claimed_at": "2026-12-08T10:45:00Z",
   "lease_until": "2026-12-08T13:45:00Z",
-  "updated_at": "2026-12-08T11:25:00Z",
-  "expected_next_update_by": "2026-12-08T12:10:00Z",
+  "updated_at": "2026-12-08T11:40:00Z",
+  "expected_next_update_by": "2026-12-08T12:25:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "7abbe141b167828ff441d0f6e1ed6229b11e6859",
-    "next_step": "M119 item 3 done (mask_pass classes the sculpted models; test 518 failed before, passes after). Next: (2) draw calls and triangles back to no worse than main at heist_play, heist_world, heist_dusk and realm_home; then (1) vault toward 20/20 over three scored rounds; (4) D29 re-measured."
+    "next_step": "Item 3 done (fe142bc3). Item 2 in progress: heist_play at 91 calls (main 91), realm_home 98 to 97 after the rings' show-through is limited to the heist (WM1-R15), two more to cut by merging the home screen's model batches; then triangles (heist_play over by about 1,450); then item 1 (vault 20/20, three scored rounds) and item 4 (D29)."
   },
   "precheck": {
     "sha": "7abbe141b167828ff441d0f6e1ed6229b11e6859",
@@ -156,6 +156,13 @@
       "due": "2026-12-09T12:00:00Z",
       "default": "granted at merge, as WM1-R5 and WM1-R13 were; if refused, I revert that line and report the ring measure (0.55) as a known gap",
       "answer": "granted by the lead in cycle 281 (M119) as a stopgap: world_view.gd:216, world_model.gd:100"
+    },
+    {
+      "id": "WM1-R15",
+      "to": "lead",
+      "ask": "extend WM1-R14's world_view.gd exception by two lines in _build_statics: when kit_detail is not FULL (the home screens), the rings' material drops its show-through next pass. No crew stands behind a home building, so the pass draws nothing there and costs one draw call at realm_home and builder (M119's second item). A test covers it (world_model_tests.gd, _rings_show_through)",
+      "default": "granted at merge, as WM1-R14 was",
+      "due": "2026-12-09T12:00:00Z"
     }
   ],
   "answers": [],
