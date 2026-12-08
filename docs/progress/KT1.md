@@ -17,9 +17,10 @@
 `tools/art/world/props/props.mjs`, baked and painted by
 `export_props.mjs --threads 8` into `client/art/world/props/` (props.glb,
 paint, mask, manifest), and drawn as one instanced mesh by
-`client/art/world/props/props.gd`. `client/world/kit_features.gd` places
-them on tree, bush and boulder tiles, in clusters by the buildings and
-round the rim. `KitPropsTests` (seven checks: counts, lanes open, one
+`client/art/world/props/props.gd`. `client/art/world/props/prop_placer.gd`
+(PropPlacer, called from `client/world/kit_features.gd` and
+`realm_kit.gd`) places them on tree, bush and boulder tiles, in clusters by
+the buildings and round the rim. `KitPropsTests` (seven checks: counts, lanes open, one
 draw, determinism, budget) runs in the client suite through one line in
 `client/tests/world_model_tests.gd` (M83).
 
@@ -44,6 +45,19 @@ left under 60,000. Draws +1 (one instanced props mesh).
 a finer bake or painted strokes for three sizes of detail, crown sway and
 falling petals (needs `world_model.gdshader`), props in the open field
 (no triangle room).
+
+**Code review (before hand-off).** The review asked for: the handoff
+(done); the unused EDGE_TRIS (removed); the ink wording against D16
+(fixed: Outline is the sheet's gray-shape line). Declined: resetting the
+island on a kit rebuild, since rebuild is not a supported path (the Geo
+layers are not reset either). Left to the lead: KT1-R3's budget, now set by
+M86, and a re-measure once 3D1-LL1-light merges. Noted: scatter folded into
+the props layer casts shadows; the tests do not cover every realm; the bake
+needs Pillow.
+
+**Full checks.** The first run, on 3a2a829f, failed on gdlint:
+`kit_features.gd` had grown past 1,000 lines with one line over 120. The
+prop placement moved, unchanged, into `prop_placer.gd` (ebe40c33).
 
 ## Tried and failed
 
