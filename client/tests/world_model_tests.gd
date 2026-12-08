@@ -47,6 +47,7 @@ func run() -> void:
 	await _home_town()
 	await _sky_hour()
 	await _home_sky_hour()
+	await _rings_show_through()
 
 
 ## The loaded model under a view's vault (or the vault itself), or null.
@@ -525,6 +526,45 @@ func _sky_hour() -> void:
 			+ "review's first finding; the second review's first finding)",
 			patches != null and seen > 2 and pieces > 0 and bad.is_empty(),
 			"patches %s, seen %d, pieces %d, wrong %s" % [patches != null, seen, pieces, bad])
+	view.queue_free()
+	await tree.process_frame
+
+
+## The crew's rings and the chosen crew's route show through the sculpted
+## buildings (the card: markers by the vault at least 80% visible): the rings'
+## material draws a second, fainter pass only where something stands in front
+## of them (the depth test inverted), writing no depth.
+func _rings_show_through() -> void:
+	var replay := RulebornReplay.new()
+	replay.start("7", 4500, 3, WorldTests.island())
+	var view := WorldView.new()
+	view.size = Vector2(540, 1170)
+	tree.root.add_child(view)
+	view.show_replay(replay)
+	await tree.process_frame
+	var m := view._rings.material_override
+	var through := m.next_pass as StandardMaterial3D if m != null else null
+	var ok := through != null and through.depth_test == BaseMaterial3D.DEPTH_TEST_INVERTED \
+		and through.depth_draw_mode == BaseMaterial3D.DEPTH_DRAW_DISABLED \
+		and through.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA \
+		and through.shading_mode == BaseMaterial3D.SHADING_MODE_UNSHADED and through.vertex_color_use_as_albedo \
+		and through.albedo_color.a >= 0.4 and through.albedo_color.a < 0.85
+	check.call("the crew's rings and route show through the sculpted buildings: a fainter second pass drawn only "
+			+ "where something stands in front of them (3D1-WM1-buildings, the card's markers by the vault)", ok,
+			"next pass %s" % [through])
+	# Only through the sculpted buildings, not through the crew and guards
+	# (a figure's own body hid part of its ring on main): the bodies write
+	# the stencil, and the second pass draws only where it is set.
+	var code := WorldModel.SHADER.code
+	var marked := through != null and through.stencil_mode == BaseMaterial3D.STENCIL_MODE_CUSTOM \
+		and through.stencil_flags == BaseMaterial3D.STENCIL_FLAG_READ \
+		and through.stencil_compare == BaseMaterial3D.STENCIL_COMPARE_EQUAL \
+		and through.stencil_reference == WorldModel.STENCIL_REF \
+		and code.contains("stencil_mode write, compare_always, %d;" % WorldModel.STENCIL_REF)
+	check.call("the rings show through the sculpted buildings only: the bodies mark the stencil and the second "
+			+ "pass reads it, so a figure's own body still hides its ring (Q3 stays as on main)", marked,
+			"stencil %s" % [[through.stencil_mode, through.stencil_flags, through.stencil_compare,
+				through.stencil_reference] if through != null else null])
 	view.queue_free()
 	await tree.process_frame
 

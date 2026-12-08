@@ -213,7 +213,7 @@ func _build_stage() -> void:
 	world.add_child(sight_edge)
 	_rings = MeshInstance3D.new()
 	_rings.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	_rings.material_override = clear_material(0.85)
+	_rings.material_override = WorldModel.show_through(clear_material(0.85))
 	world.add_child(_rings)
 	effects = Node3D.new()
 	effects.name = "Effects"

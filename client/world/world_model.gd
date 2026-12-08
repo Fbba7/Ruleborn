@@ -17,6 +17,9 @@ class_name WorldModel
 
 const SHADER := preload("res://world/world_model.gdshader")
 const GROUND := preload("res://world/world_model_ground.gdshader")
+## The stencil value a sculpted body writes (world_model.gdshader): the
+## markers' show-through pass draws only where it is set.
+const STENCIL_REF := 1
 const DIR := "res://art/world/"
 ## The paint was painted in the heart realm's colours: the tint's reference.
 const PAINTED_REALM := "heart"
@@ -86,6 +89,23 @@ static func vault(open: bool, realm_type := "heart", detail := BuildingKit.FULL)
 	set_open(v, open)
 	by_hour(v, 12)
 	return v
+
+
+## The crew's rings and the chosen crew's route, shown through what stands in
+## front of them (the card: markers by the vault at least 80% visible): `m`
+## gets a fainter second pass, drawn only where the ring is hidden (its depth
+## test inverted) and writing no depth. Returns `m`.
+static func show_through(m: Material, opacity := 0.55) -> Material:
+	var t := StandardMaterial3D.new()
+	t.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	t.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	t.vertex_color_use_as_albedo = true
+	t.albedo_color = Color(1.0, 1.0, 1.0, opacity)
+	t.cull_mode = BaseMaterial3D.CULL_DISABLED
+	t.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+	t.depth_test = BaseMaterial3D.DEPTH_TEST_INVERTED
+	m.next_pass = t
+	return m
 
 
 ## Whether `n` is a sculpted model's body (a worker's or a figure's root
