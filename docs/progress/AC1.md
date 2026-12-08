@@ -1,6 +1,6 @@
 # AC1 actors track: progress
 
-- Status: resync on M122, round 20 (`e1e47a07`, the sash), main f376b4d5 merged in (`d2a75e72`), the code review's comment fixes on top. Full checks: see the status file's `precheck`. The sash is saturated and off the carpet, the triangles and draw calls are under main's in every column, c2's head at play reads 0.909. Q3 is under main's on every figure, by a third to two-thirds, but under 5% in only 5 of 19 readings.
+- Status: Ready at `8f0dff6d` (full checks passed, 18:52Z). A resync on M122, at round 20 (`e1e47a07`, the sash), main 5516c5a6 merged in, the code review's comment fixes on top (`bdb8cb0c`). The sash is saturated and off the carpet, the triangles and draw calls are under main's in every column, c2's head at play reads 0.909. Q3 is under main's on every figure, by a third to two-thirds, but under 5% in only 5 of 19 readings.
 - Progress: 0 of 1 task merged.
 - Done:
   - each crew member wears a scarf that spreads into a collar, in its role's colour, welded into its body mesh (no draw call of its own, M113), and the chest triangles it hides are culled (no net triangles, M122 (3));
@@ -10,7 +10,7 @@
   - figures sharing a tile are drawn apart (wider at play since round 17);
   - each of the slice's cast has a sneak clip, played for the crouch gait;
   - Q3 is lower than main's on every figure, in every picture.
-- Next: the lead's verifier at `ready_sha` (status file).
+- Next: the lead's verifier at `ready_sha` 8f0dff6d.
 - Blocked by: nothing.
 - Owner decision needed: none.
 
