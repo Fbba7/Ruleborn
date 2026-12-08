@@ -9,6 +9,7 @@ const KIT_TOON: Shader = preload("res://world/kit_toon.gdshader")
 const KIT_GROUND: Shader = preload("res://world/kit_ground.gdshader")
 const LOOK_GROUND: Shader = preload("res://world/look_ground.gdshader")
 const WORLD_MODEL: Shader = preload("res://world/world_model.gdshader")
+const WORLD_MODEL_BATCH: Shader = preload("res://world/world_model_batch.gdshader")
 ## world_model.gdshader's sun tints as written in the file, so the ease is
 ## measured against fixed colours, not read back through the code it tests.
 const MODEL_TINTS := {
@@ -39,6 +40,7 @@ func run(view: WorldView) -> void:
 	_water_eased(view)
 	_models_eased(view)
 	_models_eased_at_build(view)
+	_batch_eased(view)
 	_marks_eased(view)
 	_sky_up(view)
 	_second_isle(view)
@@ -370,12 +372,16 @@ func _water_eased(view: WorldView) -> void:
 ## main's (the M118 blind pick of heist_play). Each takes the models' share
 ## of the lift through its sun tints, at each hour, from its own colours.
 func _models_eased(view: WorldView) -> void:
-	var own := []
-	for tint: String in MODEL_TINTS:
-		own.append(WorldLook.shader_colour(WORLD_MODEL, tint))
-	check.call("WorldLook reads world_model.gdshader's own sun tints, the colours it eases from",
-		own[0].is_equal_approx(MODEL_TINTS["shadow_tint"]) and own[1].is_equal_approx(MODEL_TINTS["lit_tint"])
-				and own[2].is_equal_approx(MODEL_TINTS["rim_colour"]), str(own))
+	# The tints sit in world_model.gdshaderinc, which the single and the
+	# batched models both include (3D1-WM1-buildings).
+	for shader: Shader in [WORLD_MODEL, WORLD_MODEL_BATCH]:
+		var own := []
+		for tint: String in MODEL_TINTS:
+			own.append(WorldLook.shader_colour(shader, tint))
+		check.call("WorldLook reads %s's own sun tints, the colours it eases from"
+				% shader.resource_path.get_file(),
+			own[0].is_equal_approx(MODEL_TINTS["shadow_tint"]) and own[1].is_equal_approx(MODEL_TINTS["lit_tint"])
+					and own[2].is_equal_approx(MODEL_TINTS["rim_colour"]), str(own))
 	var wrong := []
 	var seen := 0
 	var was := view.hour
@@ -435,6 +441,37 @@ func _models_eased_at_build(view: WorldView) -> void:
 	check.call("the vault, built after the realm's pieces were eased, takes the models' share "
 			+ "of the lift at once, with no change of hour (M118, review I1)",
 		seen >= 1 and wrong.is_empty(), "seen %d, %s" % [seen, wrong.slice(0, 4)])
+
+
+## A place's batch of sculpted models (WorldModel.batch, joined once the
+## frame is over) takes the models' share of the lift as it joins the world
+## and at each change of hour, as the single models do: left out, a town's
+## batched buildings kept the whole lift (3D1-WM1-buildings, M118).
+func _batch_eased(view: WorldView) -> void:
+	var batch := MeshInstance3D.new()
+	batch.name = "TestModelBatch"
+	var mat := ShaderMaterial.new()
+	mat.shader = WORLD_MODEL_BATCH
+	batch.material_override = mat
+	var was := view.hour
+	var wrong := []
+	view.world.add_child(batch)
+	for at: int in [-1, 19, 12]:
+		if at >= 0:
+			view.set_sky_hour(at)
+		var want := pow(WorldLook.lift_at(view.look.hour, view.look.realm), -WorldLook.MODEL_EASE)
+		for tint: String in MODEL_TINTS:
+			var base := (MODEL_TINTS[tint] as Color).srgb_to_linear()
+			var got: Variant = mat.get_shader_parameter(tint)
+			var lin := (got as Color).srgb_to_linear() if got is Color else Color(-1, -1, -1)
+			if absf(lin.r - base.r * want) > 0.004 or absf(lin.g - base.g * want) > 0.004 \
+					or absf(lin.b - base.b * want) > 0.004:
+				wrong.append([at, tint, got, want])
+	view.set_sky_hour(was)
+	view.world.remove_child(batch)
+	batch.free()
+	check.call("a batch of sculpted models takes the models' share of the lift as it joins the "
+			+ "world and at each hour (3D1-WM1-buildings, M118)", wrong.is_empty(), "%s" % [wrong.slice(0, 4)])
 
 
 ## The see-through marks on the ground (the realm view's zones, rings,

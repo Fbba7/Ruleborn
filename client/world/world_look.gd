@@ -429,8 +429,7 @@ static func shader_colour(shader: Shader, uniform: String) -> Color:
 	var key := "%d|%s" % [shader.get_instance_id(), uniform]
 	if _shader_colours.has(key):
 		return _shader_colours[key]
-	var found := RegEx.create_from_string(
-			"uniform\\s+vec[34]\\s+" + uniform + "\\b[^=;]*=\\s*vec[34]\\(([^)]*)\\)").search(shader.code)
+	var found := _colour_in(shader.code, uniform, 0)
 	var c := Color.WHITE
 	if found == null:
 		push_warning("WorldLook: no colour for %s in %s" % [uniform, shader.resource_path])
@@ -456,8 +455,31 @@ static func ease_model(sm: ShaderMaterial, gain: float) -> void:
 		sm.set_shader_parameter(tint, c.linear_to_srgb())
 
 
+## Where `code`, or a file it includes, gives `uniform` its colour: the
+## sculpted models' tints sit in world_model.gdshaderinc, shared by the
+## single and the batched models (3D1-WM1-buildings).
+static func _colour_in(code: String, uniform: String, depth: int) -> RegExMatch:
+	var found := RegEx.create_from_string(
+			"uniform\\s+vec[34]\\s+" + uniform + "\\b[^=;]*=\\s*vec[34]\\(([^)]*)\\)").search(code)
+	if found != null or depth > 3:
+		return found
+	for inc: RegExMatch in RegEx.create_from_string("#include\\s+\"([^\"]+)\"").search_all(code):
+		var part := load(inc.get_string(1)) as ShaderInclude
+		if part != null:
+			found = _colour_in(part.code, uniform, depth + 1)
+			if found != null:
+				return found
+	return null
+
+
+## A sculpted world model's material: one model's, or a place's batch of
+## them (world_model_batch.gdshader, WorldModel.batch), which takes the same
+## tints from the same shared code.
 static func _is_model(sm: ShaderMaterial) -> bool:
-	return sm != null and sm.shader != null and sm.shader.resource_path.ends_with("world_model.gdshader")
+	if sm == null or sm.shader == null:
+		return false
+	var path := sm.shader.resource_path
+	return path.ends_with("world_model.gdshader") or path.ends_with("world_model_batch.gdshader")
 
 
 ## Hands the toon light this look's sky fill while its world is drawn.
