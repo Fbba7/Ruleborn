@@ -5,14 +5,15 @@ Each round's four heist pictures (`heist_play`, `heist_world`, `heist_close`,
 heist_play,heist_world,heist_close,heist_dusk` at the same settings as
 `before/`. Rounds 1 to 4 were rendered against main fb5721bd; for round 5,
 `before/` was rendered again on main 698f0edb (D34: AC1 merges on today's
-main's light). Each folder's `audit.json` holds the mask figures and the
+main's light), and for rounds 6 to 15 again on main 30a56ff (the resync of
+M113 and M116; main has no render input changed since, up to 2baca5e). Each folder's `audit.json` holds the mask figures and the
 `budget:` line.
 
 The task is scored on lines 1 (outline), 3 (grounding) and 6 (accent) of the
 scoring sheet in [`../../reference/README.md`](../../reference/README.md),
 0 to 2 each, scaled to 20.
 
-## Before (main fb5721bd; `before/` now holds main 698f0edb)
+## Before (main fb5721bd; `before/` now holds main 30a56ff)
 
 - **Line 1, outline: 1.** Each figure has its ink line, but at play size a
   dark kind (the emberling) sinks into the carpet and the guard by the vault
@@ -224,6 +225,94 @@ scoring sheet in [`../../reference/README.md`](../../reference/README.md),
   fb5721bd. The outline itself has not changed since (AC1 does not own its
   shader), so its recommendation stands; it is not rendered again, because
   LL1's soft world it was to be rendered on is parked (D34).
+
+## Rounds 6 to 15 (resync on M113 and M116, main 30a56ff)
+
+- **Why:** M113 sent the task back for its extra draw calls; M116 asked for
+  Q3 under 5% on every figure in every picture. D35 granted D29's darker
+  tinted rim as one line of LL1's outline shader (AC1-R-rim). `before/` was
+  rendered again on main 30a56ff with the same settings.
+- **What changed, by round** (rounds 6 to 8 and 12 to 13 were renders of
+  settings that were tuned on and not kept on their own):
+  - **round 6** (f74d174): each crew scarf is welded into its body mesh,
+    rigid on the chest bone, so it costs no draw call. This wins back
+    M113's calls (below);
+  - **round 9** (84f751f): the tinted rim of D35. The ink takes half the
+    body's paint (`RIM_TINT` 0.5), so a figure's edge is a dark line of
+    its own tone, not a mid gray. Also the emberling's scarf glows, so its
+    accent reads on a dark coal body; the guard's sash is darker
+    (#4C0A18, under its gold trim #F2C25C); and a per-kind scene setting
+    (exposure, far floor, flatten) lifts or holds each body's value off
+    the lit grass;
+  - **rounds 10 and 11** (7f35cc1): the guard's gear is not lifted toward
+    white with the body, and the glass golem's shade is flatter and its
+    glass opaque in the scene;
+  - **round 14** (140491c): a lighter glass golem body in the scene, and
+    the dark sash on the guard's unlifted gear;
+  - **round 15** (3a2d006): reverts f07ff29. Naming the guard lantern's
+    halo as a glow took it out of the guard's bounds, and the guards' Q2
+    height fell from 38.9 to 34.4 points, past the plan's 38 within 8%
+    (as in round 5). The guards' Q3 rises again by 2 to 4 points: the
+    halo's quad, flat on the ground, counts as part of the guard.
+  - **tried and reverted:** a crimson sash #900C1E (its value matches the
+    red carpet's, so g1 got worse on play); a wider ink (the 1.5 px is a
+    world rule, `client/tests/world_tests.gd`).
+- **Pictures:** `round15/` (the four heist pictures and `audit.json`,
+  rendered from the tree of 3a2d006); `round15/compare_play.jpg` (the play
+  shot's figures, main left, round 15 right); `round15/lost.jpg` and
+  `before/lost_before.jpg` (each figure of the play shot, then the same
+  with the pixels Q3 counts as lost in magenta, four times enlarged).
+- **Q3, main 30a56ff against round 15** (the card's goal is under 5%):
+
+  | figure | play main | play r15 | world main | world r15 | close main | close r15 | dusk main | dusk r15 |
+  |---|---|---|---|---|---|---|---|---|
+  | c0 | 0.138 | 0.063 | 0.124 | **0.046** | 0.141 | **0.033** | 0.050 | **0.041** |
+  | c1 | 0.153 | 0.080 | 0.177 | 0.144 | 0.179 | 0.111 | 0.141 | 0.115 |
+  | c2 | 0.148 | **0.030** | 0.140 | 0.070 | 0.128 | 0.079 | 0.183 | 0.068 |
+  | g0 | 0.245 | 0.098 | 0.243 | 0.096 | | | 0.290 | 0.135 |
+  | g1 | 0.190 | 0.077 | 0.137 | 0.114 | 0.155 | 0.119 | 0.142 | 0.125 |
+
+  Every figure is under main's in every picture, by about half on most.
+  The 5% goal is met by c0 in world, close and dusk and by c2 in play only
+  (AC1-R-q3).
+- **Where the rest of Q3 is,** measured on every pixel:
+  - about half of each figure's lost pixels are anti-aliased blends along
+    the 1.5-px ink and at dark-bright joins, whose value crosses the
+    ground's whatever the paint;
+  - c1, the emberling, loses most along its flame crown's and glass's
+    edges against its dark coal body;
+  - the guards lose at the glass spikes (LL1's glass shader draws them
+    see-through), along the halo's strip on the ground (the mask pass
+    draws the flat quad as part of the guard), and where the sash crosses
+    the red carpet;
+  - in heist_close, g1's lantern sits behind c2's snout and moves c2's Q3.
+- **Heights and Q11** are the same as main's in all four pictures.
+- **Budget** (triangles / draw calls, shadow passes included):
+
+  | shot | main 30a56ff | round 15 |
+  |---|---|---|
+  | heist_play | 86572 / 91 | 86164 / 89 |
+  | heist_world | 86262 / 90 | 85854 / 88 |
+  | heist_close | 78076 / 82 | 77980 / 81 |
+  | heist_dusk | 86310 / 90 | 85902 / 88 |
+
+  Fewer triangles and fewer calls than main's in every shot, with no
+  budget exception (M113).
+- **Line 1: 1.** The rim reads as a dark line of each figure's own tone,
+  and Q3 is about half of main's, but c1 and the guards stay near 10%.
+- **Line 3: 1.** Each figure has its shadow and ring, and the bodies hold
+  their value off the lit grass; the guards' pale glass still sits close
+  to it.
+- **Line 6: 2.** The crew's collars and the emberling's glowing scarf. The
+  guard's dark sash under its gold trim is a quieter accent than main's red
+  sash (as the lead noted of #761222): in `compare_play.jpg` main's guard
+  reads by its red band, round 15's by its outline and paler body.
+- **Total: 4 of 6** (13 of 20 on the sheet's scale), the same lines as
+  round 5.
+- **Still missing:** Q3 under 5% on c1, g0 and g1 in every picture, and on
+  c0 and c2 in some. The options are in AC1-R-q3: the fringe left out of
+  Q3's mask, the halo drawn out of the guard's seen mask, or opaque glass
+  spikes, none of them in AC1's files.
 
 ## The outline on and off (D16)
 

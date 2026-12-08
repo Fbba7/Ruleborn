@@ -1,6 +1,6 @@
 {
- "main": "698f0edbd41ddbce94eb0ae0602ed04b55c0a54a",
- "head": "698f0edbd41ddbce94eb0ae0602ed04b55c0a54a",
+ "main": "30a56ff30df74057874242ae1e61e173b6d67fea",
+ "head": "30a56ff30df74057874242ae1e61e173b6d67fea",
  "size": [
   1080,
   2340
@@ -17,8 +17,8 @@
     "ORDER": "8,10"
    },
    "for": "the picture the player sees",
-   "still": "heist_play.jpg",
-   "budget": "budget: heist: 84934 triangles (57130 mesh + 27804 outline passes); 62932 triangles in shadows; 90 draw calls, shadow passes included; 10114 triangles and 53 draw calls in other views; frame 157980 triangles, 143 draw calls",
+   "still": "heist_play.png",
+   "budget": "budget: heist: 86572 triangles (59158 mesh + 27414 outline passes); 66488 triangles in shadows; 91 draw calls, shadow passes included; 10114 triangles and 53 draw calls in other views; frame 163174 triangles, 144 draw calls",
    "measure": {
     "band": 0.5564,
     "panels": 0.2645,
@@ -30,11 +30,11 @@
      "g1": 40.0
     },
     "q3": {
-     "c0": 0.1375,
+     "c0": 0.1376,
      "c1": 0.1525,
-     "c2": 0.1475,
-     "g0": 0.245,
-     "g1": 0.1972
+     "c2": 0.1477,
+     "g0": 0.2449,
+     "g1": 0.1898
     },
     "q11": {
      "chosen": "clear",
@@ -55,8 +55,8 @@
     "HIDE": "pause_button,hud,actions_band,hand,crew_node"
    },
    "for": "the world alone",
-   "still": "heist_world.jpg",
-   "budget": "budget: heist: 84624 triangles (56820 mesh + 27804 outline passes); 62932 triangles in shadows; 89 draw calls, shadow passes included; 2970 triangles and 9 draw calls in other views; frame 150526 triangles, 98 draw calls",
+   "still": "heist_world.png",
+   "budget": "budget: heist: 86262 triangles (58848 mesh + 27414 outline passes); 66488 triangles in shadows; 90 draw calls, shadow passes included; 2970 triangles and 9 draw calls in other views; frame 155720 triangles, 99 draw calls",
    "measure": {
     "band": 1.0,
     "panels": 0.0121,
@@ -68,11 +68,11 @@
      "g1": 39.6
     },
     "q3": {
-     "c0": 0.1232,
-     "c1": 0.1817,
-     "c2": 0.1572,
-     "g0": 0.2434,
-     "g1": 0.1353
+     "c0": 0.1244,
+     "c1": 0.1771,
+     "c2": 0.14,
+     "g0": 0.2428,
+     "g1": 0.1366
     },
     "q11": {
      "chosen": "clear",
@@ -93,8 +93,8 @@
     "HIDE": "pause_button,hud,actions_band,hand,crew_node"
    },
    "for": "finish up close",
-   "still": "heist_close.jpg",
-   "budget": "budget: heist: 76438 triangles (52018 mesh + 24420 outline passes); 58226 triangles in shadows; 81 draw calls, shadow passes included; 2866 triangles and 9 draw calls in other views; frame 137530 triangles, 90 draw calls",
+   "still": "heist_close.png",
+   "budget": "budget: heist: 78076 triangles (54046 mesh + 24030 outline passes); 61782 triangles in shadows; 82 draw calls, shadow passes included; 2866 triangles and 9 draw calls in other views; frame 142724 triangles, 91 draw calls",
    "measure": {
     "band": 1.0,
     "panels": 0.0121,
@@ -105,10 +105,10 @@
      "g1": 84.5
     },
     "q3": {
-     "c0": 0.1416,
-     "c1": 0.1862,
-     "c2": 0.1361,
-     "g1": 0.1498
+     "c0": 0.1407,
+     "c1": 0.1794,
+     "c2": 0.1278,
+     "g1": 0.1548
     },
     "q11": {
      "chosen": "clear",
@@ -129,8 +129,8 @@
     "HIDE": "pause_button,hud,actions_band,hand,crew_node"
    },
    "for": "light, windows, lamps",
-   "still": "heist_dusk.jpg",
-   "budget": "budget: heist: 84672 triangles (56868 mesh + 27804 outline passes); 62932 triangles in shadows; 89 draw calls, shadow passes included; 2970 triangles and 9 draw calls in other views; frame 150574 triangles, 98 draw calls",
+   "still": "heist_dusk.png",
+   "budget": "budget: heist: 86310 triangles (58896 mesh + 27414 outline passes); 66488 triangles in shadows; 90 draw calls, shadow passes included; 2970 triangles and 9 draw calls in other views; frame 155768 triangles, 99 draw calls",
    "measure": {
     "band": 1.0,
     "panels": 0.0121,
@@ -142,11 +142,11 @@
      "g1": 39.6
     },
     "q3": {
-     "c0": 0.0482,
-     "c1": 0.1424,
-     "c2": 0.1577,
-     "g0": 0.302,
-     "g1": 0.1418
+     "c0": 0.0497,
+     "c1": 0.1415,
+     "c2": 0.1831,
+     "g0": 0.2901,
+     "g1": 0.1415
     },
     "q11": {
      "chosen": "clear",
