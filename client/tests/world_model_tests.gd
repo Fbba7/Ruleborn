@@ -563,8 +563,8 @@ func _rings_show_through() -> void:
 		and code.contains("stencil_mode write, compare_always, %d;" % WorldModel.STENCIL_REF)
 	check.call("the rings show through the sculpted buildings only: the bodies mark the stencil and the second "
 			+ "pass reads it, so a figure's own body still hides its ring (Q3 stays as on main)", marked,
-			"stencil %s" % [[through.stencil_mode, through.stencil_flags, through.stencil_compare,
-				through.stencil_reference] if through != null else null])
+			"stencil %s" % [str([through.stencil_mode, through.stencil_flags, through.stencil_compare,
+				through.stencil_reference]) if through != null else "none"])
 	view.queue_free()
 	await tree.process_frame
 
