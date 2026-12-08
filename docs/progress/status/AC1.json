@@ -9,12 +9,12 @@
   "task_state": "working",
   "claimed_at": "2026-12-08T10:21:54Z",
   "lease_until": "2026-12-08T13:21:54Z",
-  "updated_at": "2026-12-08T11:01:33Z",
-  "expected_next_update_by": "2026-12-08T11:46:33Z",
+  "updated_at": "2026-12-08T11:18:07Z",
+  "expected_next_update_by": "2026-12-08T12:03:07Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "579a6e1f52000d87ac0dd5d70c845efe2c04dafb",
-    "next_step": "Budget won back at f74d174 (play 89/86164, world 88/85854, close 81/77980, dusk 88/85902; main 91, 90, 82, 90). Round 6 (rim line, glass floor, Carrier flatten) rendered: Q3 play c0 .066 c1 .064 c2 .029 g0 .103 g1 .123; guards and the Emberling still over 5%. Round 7: scarf glow on the dark Emberling, then the guard sash's value."
+    "next_step": "Round 11 at 7f35cc1 (budget unchanged: play 89, world 88, close 81, dusk 88 draw calls). Q3 play c0 .065 c1 .081 c2 .030 g0 .095 g1 .063; world c1 .148 g0 .092 g1 .102; close c1 .113 c2 .082 g1 .088; dusk c1 .113 g0 .083 g1 .110. About half of each figure's lost pixels are anti-aliased blends at the 1.5-px ink (a world rule, world_tests.gd) and at dark-bright joins, crossing the ground's luma. Next: guard and Carrier close tuning, then pictures and handoff."
   },
   "precheck": null,
   "gate_request": null,
