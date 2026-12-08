@@ -27,6 +27,7 @@ func run(view: WorldView) -> void:
 	_undersides()
 	_ink(view)
 	_ground_ease(view)
+	_patches_eased(view)
 	_marks_eased(view)
 	_sky_up(view)
 	_second_isle(view)
@@ -294,6 +295,34 @@ func _ground_ease(view: WorldView) -> void:
 		wrong.is_empty() and int(day[0]) >= 2 and float(day[1]) < 0.9 and int(day[2]) >= 1
 			and float(day[3]) < 0.95 and float(day[3]) > float(day[1]),
 		"%s %s" % [wrong.slice(0, 6), by_hour])
+
+
+## The grounding patches lie on the eased meadow as its own shade: their
+## material is built in code (LookShadowPatches.shader()), so ease_ground,
+## which knew the ground by its shader file, left them the whole lift, and
+## their full-shade ring at the walls drew lighter than the eased meadow
+## round it, a pale halo at the house walls (M109 (1)). They take the
+## ground's share of the lift and its sky, at each hour.
+func _patches_eased(view: WorldView) -> void:
+	var wrong := []
+	var seen := 0
+	var was := view.hour
+	for at: int in [12, 19]:
+		view.set_sky_hour(at)
+		var want := pow(WorldLook.lift_at(view.look.hour, view.look.realm), -WorldLook.GROUND_EASE)
+		for p: Node in view.statics.find_children("*", "MultiMeshInstance3D", true, false):
+			if not p is LookShadowPatches:
+				continue
+			var m := (p as LookShadowPatches).material_override as ShaderMaterial
+			seen += 1
+			var gain: Variant = m.get_shader_parameter("light_gain")
+			var sky: Variant = m.get_shader_parameter("sky_up")
+			if gain == null or absf(float(gain) - want) > 0.001 or sky != view.look.sky_on_ground:
+				wrong.append([at, p.name, gain, want, sky, view.look.sky_on_ground])
+	view.set_sky_hour(was)
+	check.call("the grounding patches take the ground's share of the lift and its sky, as the "
+			+ "meadow they lie on does, so no ring at a wall draws lighter than the meadow (M109 (1))",
+		seen >= 2 and wrong.is_empty(), "seen %d, %s" % [seen, wrong.slice(0, 4)])
 
 
 ## The see-through marks on the ground (the realm view's zones, rings,

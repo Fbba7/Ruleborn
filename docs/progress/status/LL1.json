@@ -9,12 +9,12 @@
   "task_state": "in_progress",
   "claimed_at": "2026-12-08T10:22:17Z",
   "lease_until": "2026-12-08T13:22:17Z",
-  "updated_at": "2026-12-08T10:47:24Z",
-  "expected_next_update_by": "2026-12-08T11:32:24Z",
+  "updated_at": "2026-12-08T11:06:36Z",
+  "expected_next_update_by": "2026-12-08T11:51:36Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "b1db7d14",
-    "next_step": "M118 (1) halo: patches eased in ease_ground (WIP, uncommitted). The eased colour test fails D26 on main's eased meadow: the sky take-back (sky_up) misses the rendered ambient, amplified by 1/light_gain; trying an exact ease (ambient scaled through AO), which needs a one-line change in kit_ground and look_ground (not owned; a request follows if it holds). (2) bloom and (3) pond next"
+    "next_step": "M118 (1) halo fixed: ease_ground now eases the grounding patches (light_gain and sky_up, as the meadow); headless test 393 and the colour test's halo line fail before (eased wall 2.00 of lit) and pass after (0.96). (2) figure bloom in heist_close next, then (3) pond diamond"
   },
   "precheck": null,
   "gate_request": null,
@@ -297,9 +297,24 @@
       "due": "2026-12-08T12:12:54Z",
       "default": "the verifier judges heist_play with these limits; the vault's split comes with 3D1-WM1-buildings' form_shade and heist_play is re-rated after it merges",
       "escalate_to": "overseer"
+    },
+    {
+      "id": "LL1-R11",
+      "from": "LL1",
+      "to": "lead",
+      "ask": "With the ground eased as the game eases it, the colour test's D26 lines fail on the eased frame (worst thrown shadow 0.35 of lit; Lantern Vale noon flattened, shade 0.86). Cause: ease_ground's sky take-back (sky_up) is the look's sky estimate, not the renderer's real ambient, and the shader subtracts it scaled by 1-light_gain. An exact ease (the ground's ambient scaled through AO = light_gain^(1/2.2), sky_up 0) reaches worst shade 0.58 and contact 0.59 (the sRGB toe in the dark realms), but it needs one line each in kit_ground.gdshader (GR1's) and look_ground.gdshader (the lead's). Two questions: grant those two lines, and does D26 bind the eased frame or the light before the ease (as at M107)? This is look tuning, outside M118's defects, so LL1 does not change it this round.",
+      "files": [
+        "client/world/kit_ground.gdshader",
+        "client/world/look_ground.gdshader"
+      ],
+      "blocking": false,
+      "created_at": "2026-12-08T11:06:36Z",
+      "due": "2026-12-08T17:06:36Z",
+      "default": "D26 stays read on the light before the ease, as at M107; the colour test prints the eased lines beside it for information and checks only the halo on the eased frame; the exact ease is left to a later look task",
+      "escalate_to": "overseer"
     }
   ],
   "answers": [],
   "notes": "3D1-LL1-light reopened by D35/M118 on M109's three defects only. Fresh session, Opus 5.5 at effort high. Superpowers skills read from docs/process/superpowers/.",
-  "next_step": "M118 (1) halo: patches now eased in ease_ground (WIP, uncommitted); the colour test eases its ground too and D26 then fails on the eased meadow (sky_up takes back more than the rendered ambient); root cause in progress. (2) bloom and (3) pond next"
+  "next_step": "M118 (1) halo fixed: ease_ground now eases the grounding patches (light_gain and sky_up, as the meadow); headless test 393 and the colour test's halo line fail before (eased wall 2.00 of lit) and pass after (0.96). (2) figure bloom in heist_close next, then (3) pond diamond"
 }

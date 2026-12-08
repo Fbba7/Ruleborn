@@ -354,7 +354,13 @@ func ease_ground(root: Node) -> void:
 		if sm == null or sm.shader == null:
 			continue
 		var path := sm.shader.resource_path
-		if path.ends_with("kit_ground.gdshader") or path.ends_with("look_ground.gdshader"):
+		# The grounding patches lie on the meadow as its shade: their shader is
+		# built in code, with no file to know it by, and left out they kept the
+		# whole lift, so their full-shade ring at a wall drew lighter than the
+		# eased meadow round it, a pale halo at the house walls (M109 (1)).
+		var ground := n is LookShadowPatches or path.ends_with("kit_ground.gdshader") \
+				or path.ends_with("look_ground.gdshader")
+		if ground:
 			sm.set_shader_parameter("light_gain", g)
 			sm.set_shader_parameter("sky_up", sky_on_ground)
 		elif path.ends_with("kit_toon.gdshader"):

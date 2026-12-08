@@ -70,6 +70,12 @@ const SHADE_HOURS := [7, 12, 19, 23]
 const CONTACT_MOST := 0.8
 const CONTACT_BEYOND := 0.35
 const CONTACT_FADE := 0.08
+## M109 (1), "a halo at the house walls": with the ground eased as the game
+## eases it, a building's patch at its wall is at most HALO_MOST of the lit
+## ground's gray, never lighter than the meadow it lies on. The patches kept
+## the whole lift while the meadow round them took its ease, and their ring
+## at the wall drew up to twice the meadow's gray.
+const HALO_MOST := 1.0
 ## The card took the ink off the kit's props, and at night they sank into
 ## the dark ground with nothing round them (the blind pick: Skyfield,
 ## Crystalline and Tidehold at 23), and by day blended into the ground
@@ -277,7 +283,20 @@ func _shade() -> void:
 			lines.append(("%s at %d: a thrown shadow %.2f, a patch %.2f, at the wall %.2f, "
 					+ "beyond it %.2f of the lit ground's gray")
 				% [realm, hour, got.x, got.y, got.z, got.w])
-	for line in lines:
+	# The same scene with the ground eased, as the camera shows it: its
+	# patches must not draw a halo (HALO_MOST). D26 above is read on the
+	# light before the ease, as at M107; the eased lines are printed beside
+	# it (LL1-R11).
+	var halo := -INF
+	var eased_lines: Array[String] = []
+	for realm: String in REALMS:
+		for hour: int in SHADE_HOURS:
+			var got: Vector4 = await _shade_at(realm, hour, true)
+			halo = maxf(halo, got.z)
+			eased_lines.append(("%s at %d, eased: a thrown shadow %.2f, a patch %.2f, at the wall %.2f, "
+					+ "beyond it %.2f of the lit ground's gray")
+				% [realm, hour, got.x, got.y, got.z, got.w])
+	for line in lines + eased_lines:
 		print("  ", line)
 	print("%s shade: every thrown shadow at least %.2f of the lit ground's gray (worst %.2f)"
 		% ["PASS" if worst >= SHADE_SHARE else "FAIL", SHADE_SHARE, worst])
@@ -287,10 +306,16 @@ func _shade() -> void:
 	print(("%s contact: a building's patch at its wall %.2f to %.2f of the lit ground's gray (%.2f to %.2f), "
 			+ "and %.2f lighter %.2f m beyond it (at least %.2f)")
 		% ["PASS" if held else "FAIL", SHADE_SHARE, CONTACT_MOST, wall_low, wall_high, fade, CONTACT_BEYOND, CONTACT_FADE])
+	print("%s halo: with the ground eased, every building's patch at its wall at most %.2f of the lit ground's gray (worst %.2f)"
+		% ["PASS" if halo <= HALO_MOST else "FAIL", HALO_MOST, halo])
 
 
 ## (thrown shadow, patch) over lit ground, in gray, for one realm and hour.
-func _shade_at(realm: String, hour: int) -> Vector4:
+## Eased, the ground is eased as the game eases it (WorldView calls
+## look.ease_ground on its world): the meadow, the slab and the patches each
+## take their share of the lift, so a patch is read against the meadow the
+## camera shows (M109 (1)).
+func _shade_at(realm: String, hour: int, eased := false) -> Vector4:
 	const SPAN := 24
 	const PX := 10
 	var view := SubViewport.new()
@@ -348,6 +373,8 @@ func _shade_at(realm: String, hour: int) -> Vector4:
 	patches.sun = at
 	world.add_child(patches)
 	patches.follow()
+	if eased:
+		look.ease_ground(world)
 	for i in 10:
 		await process_frame
 	var image := view.get_texture().get_image()
