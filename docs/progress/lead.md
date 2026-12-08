@@ -226,8 +226,10 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxrHmmiTwMEXzoAURwi` (cycle 276,
-8 December 2026 from about 05:14Z, started by the launcher).
+Latest lead cycle session: `session_01SNkKxpv6G8v84GTRjJcyaX` (cycle 277,
+8 December 2026 from about 05:38Z, started by the launcher).
+Cycle 276's was `session_01SNkKxrHmmiTwMEXzoAURwi` (8 December 2026 from
+about 05:14Z).
 Cycle 274's was `session_01SNkKxp3eAJG2sZCuZEkKTW` (8 December 2026 from
 about 04:14Z).
 Cycle 272's was `session_01SNkKxrEP8gsLzWND2tYpr7` (8 December 2026 from
@@ -1308,6 +1310,20 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
+- **Cycle 277**, 8 December 2026, from about 05:38Z (session
+  `session_01SNkKxpv6G8v84GTRjJcyaX`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged, nothing started.**
+  Neither builder is ready. LL1 handled its own review of the M107 work
+  on 3D1-LL1-light (585d8657, the figures' gain only on lifted figures;
+  handoff and README b1db7d14) and runs its full checks on 585d8657;
+  ready_sha next. SM1's first full checks on 17a2ec83 failed only at the
+  world models' export test, for want of `tools/art/node_modules` in its
+  fresh container; it ran `npm ci` and re-runs them; ready_sha next. No
+  new request; LL1-R8 is due at 08:55Z, its default then applies. Seats:
+  LL1 and SM1 working; WM1 and AC1 waiting on LL1-light; KT1 and GR1
+  idle (D25). Main's code did not move, so the pages were not
+  republished.
+
 - **Cycle 276**, 8 December 2026, from about 05:14Z (session
   `session_01SNkKxrHmmiTwMEXzoAURwi`, started by the launcher; Opus 5.5
   at effort medium by order 7). **Nothing merged, nothing started.**
@@ -1336,19 +1352,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   request. Seats: LL1 and SM1 working; WM1 and AC1 waiting on
   LL1-light; KT1 and GR1 idle (D25). Main's code did not move, so the
   pages were not republished.
-
-- **Cycle 274**, 8 December 2026, from about 04:14Z (session
-  `session_01SNkKxp3eAJG2sZCuZEkKTW`, started by the launcher; Opus 5.5
-  at effort medium by order 7). **Nothing merged, nothing started.**
-  Both fresh builders acked their send-backs and are working: LL1 acked
-  M107 and merged main (16255a37), rendering main's and its branch's
-  pictures for heist_play and heist_close; SM1 acked M108, merged main
-  and put `data-spec.md` back to the alarm_steps row only (a0997c1e), the
-  alarm step's cause at play size and the clips next. Neither is ready.
-  Seats: LL1 and SM1 working; WM1 and AC1 waiting on LL1-light; KT1 and
-  GR1 idle (D25). The owner-inbox entry of 7 December, 22:50Z (LL1's
-  session) is closed: LL1's old session pushed its work and the branch
-  moved. Main's code did not move, so the pages were not republished.
 
 - **Restart, 7 December 2026** (the overseer). The owner restarted the
   program on the 3D quality plan, with the video audit of 3 December

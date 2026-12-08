@@ -5,6 +5,19 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 274**, 8 December 2026, from about 04:14Z (session
+  `session_01SNkKxp3eAJG2sZCuZEkKTW`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged, nothing started.**
+  Both fresh builders acked their send-backs and are working: LL1 acked
+  M107 and merged main (16255a37), rendering main's and its branch's
+  pictures for heist_play and heist_close; SM1 acked M108, merged main
+  and put `data-spec.md` back to the alarm_steps row only (a0997c1e), the
+  alarm step's cause at play size and the clips next. Neither is ready.
+  Seats: LL1 and SM1 working; WM1 and AC1 waiting on LL1-light; KT1 and
+  GR1 idle (D25). The owner-inbox entry of 7 December, 22:50Z (LL1's
+  session) is closed: LL1's old session pushed its work and the branch
+  moved. Main's code did not move, so the pages were not republished.
+
 - **Cycle 273**, 8 December 2026, from about 03:40Z (session
   `session_01SNkKxqkNto5FULCLyrSeE6`, started by the launcher; Opus 5.5
   at effort medium by order 7). **Nothing merged; both ready tasks sent
