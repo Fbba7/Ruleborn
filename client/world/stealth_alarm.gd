@@ -94,7 +94,8 @@ func glow(anchors: StealthAnchors, calm: bool) -> Dictionary:
 	return {"rect": rect, "grow": grow, "alpha": p}
 
 
-## Each step's ring now: {level, cause, at (its centre on screen), r, w (its
+## Each step's ring now: {level, cause, at (its centre on screen), r, ry (its
+## height below and above its centre, flat for a step from the panel), w (its
 ## stroke), from, to (the arc drawn, in degrees, clockwise from the right),
 ## alpha, from_panel}. A placed step rings whole at its source, stepped onto
 ## the playfield, its ring clear of the panels, when it is off the frame or
@@ -133,6 +134,12 @@ func marks(anchors: StealthAnchors, m: float, calm: bool) -> Array[Dictionary]:
 			r = half + m * 0.6 if calm else lerpf(half, half + m * 1.2, u)
 		else:
 			r = m * 1.0 if calm else lerpf(m * 0.4, m * 1.8, u)
+		# A step with no place ripples flat under its panel (look round 5): its
+		# depth below the panel's foot stays well under a metre, while a placed
+		# step rings round.
+		var ry := r
+		if from_panel:
+			ry = m * 0.45 if calm else lerpf(m * 0.25, m * 0.6, u)
 		var from := 0.0
 		var to := 360.0
 		if from_panel:
@@ -141,9 +148,30 @@ func marks(anchors: StealthAnchors, m: float, calm: bool) -> Array[Dictionary]:
 			var side := minf(at.x - room.position.x, room.end.x - at.x)
 			from = rad_to_deg(acos(clampf(side / (r + w * 1.6), 0.0, 1.0)))
 			to = 180.0 - from
-		out.append({"level": int(k["level"]), "cause": str(k["cause"]), "at": at, "r": r, "w": w,
+		out.append({"level": int(k["level"]), "cause": str(k["cause"]), "at": at, "r": r, "ry": ry, "w": w,
 			"from": from, "to": to, "alpha": 1.0 - u, "from_panel": from_panel})
 	return out
+
+
+## The band a mark of marks() is drawn as, in the anchors' pixels: its ring
+## (`edge` false) or its dark edge under it (`edge` true).
+static func band_of(mk: Dictionary, edge: bool) -> PackedVector2Array:
+	var w := float(mk["w"]) * (1.6 if edge else 1.0)
+	var c: Vector2 = mk["at"]
+	var r := float(mk["r"])
+	var ry := float(mk.get("ry", r))
+	var from := float(mk["from"])
+	var to := float(mk["to"])
+	var n := maxi(3, int(absf(to - from) / 6.0))
+	var outer := PackedVector2Array()
+	var inner := PackedVector2Array()
+	for k in n + 1:
+		var d := Vector2.from_angle(deg_to_rad(lerpf(from, to, float(k) / n)))
+		var p := c + Vector2(d.x * r, d.y * ry)
+		outer.append(p + d * w)
+		inner.append(p - d * w)
+	inner.reverse()
+	return outer + inner
 
 
 func _causes(replay: RulebornReplay) -> Dictionary:

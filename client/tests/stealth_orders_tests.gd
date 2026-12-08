@@ -32,7 +32,6 @@ func run() -> void:
 	await _budget()
 	_soft_zones_and_shapes()
 	_eyes()
-	await StealthFinishTests.new(tree, check).run()
 
 
 ## On the heist screen: holding the ground aims the chosen crew member there

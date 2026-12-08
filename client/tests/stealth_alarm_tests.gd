@@ -19,6 +19,8 @@ func run() -> void:
 	_real_steps()
 	await _clock_step()
 	await _ring_in_playfield()
+	await _ring_flat_under_panel()
+	await _glow_hollow()
 	await _placed_step()
 	await _placed_in_playfield()
 	await _calm_and_restart()
@@ -160,6 +162,85 @@ func _ring_in_playfield() -> void:
 	var most := maxf(panel.size.x * 0.5, m) + m * 1.5
 	check.call("an alarm step's ring from the panel stays grouped with the panel (look round 4, line 9)",
 		deepest > 0.0 and deepest <= most, "deepest %.1f, most %.1f, metre %.1f" % [deepest, most, m])
+	view.queue_free()
+	await tree.process_frame
+
+
+## Look round 5: a step with no place ripples flat under the alarm panel, as
+## drawn, rather than hanging a loop over the sky. All through the ping, no
+## point of its drawn band (its dark edge included) reaches more than a metre
+## below the panel's foot, and the band still spans the panel's width.
+func _ring_flat_under_panel() -> void:
+	var replay := _heist()
+	var view := _view(replay)
+	await tree.process_frame
+	await tree.process_frame
+	var a := view.anchors as StealthAnchors
+	var panel := Rect2(200, 40, 140, 70)
+	a.alarm.panel = func() -> Rect2: return panel
+	a.tick(0.0)
+	await _to_step(view, replay)
+	var m := a._metre()
+	var deepest := 0.0
+	var narrowest := INF
+	var shown := 0
+	for u: float in [0.0, 0.25, 0.5, 0.75, 0.95]:
+		for calm: bool in [false, true]:
+			for mk in a.alarm.marks(a, m, calm):
+				if not bool(mk["from_panel"]):
+					continue
+				shown += 1
+				var band := StealthAlarm.band_of(mk, true)
+				var lo := INF
+				var hi := -INF
+				for p in band:
+					deepest = maxf(deepest, p.y - panel.end.y)
+					lo = minf(lo, p.x)
+					hi = maxf(hi, p.x)
+				narrowest = minf(narrowest, hi - lo)
+		a.tick(StealthAlarm.PING * 0.2)
+	check.call("an alarm step with no place ripples flat under the alarm panel, as drawn, not as a loop over "
+			+ "the sky (look round 5, line 9)", shown == 10 and deepest > 0.0 and deepest <= m
+			and narrowest >= panel.size.x,
+		"shown %d, deepest %.1f, narrowest %.1f, metre %.1f" % [shown, deepest, narrowest, m])
+	view.queue_free()
+	await tree.process_frame
+
+
+## Look round 5: the alarm panel's glow is a ring round the panel, hollow in
+## the middle. No triangle it gathers to draw covers the panel's middle with
+## any colour showing (FxPen fills a style box's
+## middle with its background colour, even with no centre drawn).
+func _glow_hollow() -> void:
+	var replay := _heist()
+	var view := _view(replay)
+	await tree.process_frame
+	await tree.process_frame
+	var a := view.anchors as StealthAnchors
+	var panel := Rect2(200, 40, 140, 70)
+	a.alarm.panel = func() -> Rect2: return panel
+	a.tick(0.0)
+	await _to_step(view, replay)
+	var m := a._metre()
+	var inside := 0
+	var drawn := 0
+	for calm: bool in [false, true]:
+		FxPen.begin(a)
+		a._draw_alarm(m, calm)
+		var pen := FxPen._pen(a)
+		drawn += pen.indices.size() / 3
+		var mid := panel.get_center()
+		for t in range(0, pen.indices.size(), 3):
+			var i := pen.indices[t]
+			var j := pen.indices[t + 1]
+			var k := pen.indices[t + 2]
+			var seen := maxf(pen.colours[i].a, maxf(pen.colours[j].a, pen.colours[k].a)) > 0.02
+			if seen and Geometry2D.point_is_inside_triangle(mid, pen.points[i], pen.points[j], pen.points[k]):
+				inside += 1
+		pen.indices = PackedInt32Array()
+		FxPen.end(a)
+	check.call("the alarm panel's glow is a ring round the panel, hollow in the middle, not a grey box under "
+			+ "it (look round 5)", drawn > 0 and inside == 0, "drawn %d triangles, %d over the middle" % [drawn, inside])
 	view.queue_free()
 	await tree.process_frame
 

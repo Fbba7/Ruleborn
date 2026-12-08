@@ -483,23 +483,17 @@ func _draw_alarm(m: float, calm: bool) -> void:
 	if not g.is_empty():
 		var a: float = g["alpha"]
 		var box: Rect2 = (g["rect"] as Rect2).grow(float(g["grow"]))
-		var edge := StyleBoxFlat.new()
-		edge.draw_center = false
-		edge.border_color = Color(FxSkin.ALARM, a)
-		edge.set_border_width_all(maxi(4, int(m * 0.12)))
-		edge.set_corner_radius_all(int(m * 0.25))
-		edge.shadow_color = Color(FxSkin.ALARM_DEEP, a * 0.5)
-		edge.shadow_size = int(m * 0.35)
-		FxPen.style_box(self, edge, box)
+		# Two closed strokes round the panel, its soft halo and its bright edge,
+		# so the middle stays hollow (a style box through FxPen fills it).
+		var ring := FxPen.rounded(box, m * 0.25)
+		ring.append(ring[0])
+		var bw := maxf(4.0, m * 0.12)
+		FxPen.polyline(self, ring, Color(FxSkin.ALARM_DEEP, a * 0.35), bw + m * 0.35)
+		FxPen.polyline(self, ring, Color(FxSkin.ALARM, a), bw)
 	for mk in alarm.marks(self, m, calm):
-		var at: Vector2 = mk["at"]
-		var r: float = mk["r"]
-		var w: float = mk["w"]
 		var a: float = mk["alpha"]
-		var from: float = mk["from"]
-		var to: float = mk["to"]
-		FxPen.polygon(self, _band(at, r, from, to, w * 1.6, true), Color(FxSkin.ALARM_DEEP, a * 0.6))
-		FxPen.polygon(self, _band(at, r, from, to, w, true), Color(FxSkin.ALARM, a))
+		FxPen.polygon(self, StealthAlarm.band_of(mk, true), Color(FxSkin.ALARM_DEEP, a * 0.6))
+		FxPen.polygon(self, StealthAlarm.band_of(mk, false), Color(FxSkin.ALARM, a))
 
 
 ## A band along a circle's arc, from `from` to `to` degrees (y down,
