@@ -9,12 +9,12 @@
   "task_state": "working",
   "claimed_at": "2026-12-08T10:45:00Z",
   "lease_until": "2026-12-08T21:00:00Z",
-  "updated_at": "2026-12-08T14:05:00Z",
-  "expected_next_update_by": "2026-12-08T14:50:00Z",
+  "updated_at": "2026-12-08T14:20:00Z",
+  "expected_next_update_by": "2026-12-08T15:05:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "7abbe141b167828ff441d0f6e1ed6229b11e6859",
-    "next_step": "M119 items 2, 3 and 4 done; item 1 at round 29 (blind 14/20 at play, 16/20 at close; D29 area 1.516). Rounds 30 and 31 (a paler drum, a hidden crease) tried and dropped (audit/buildings/vault/round30). Integration branch 52f17197 merged (c0599bc0). Now: full client suite and code review running, then the full checks, owners diff and the handoff with M115's combined figures."
+    "next_step": "Handoff for the send-back drafted in WM1.md (placeholders for the last figures). Full client suite (595 ok, no non-server failure so far), code review, and builder/heist_world/heist_dusk budget audits on main and branch running; then full checks, owners diff and ready."
   },
   "precheck": {
     "sha": "7abbe141b167828ff441d0f6e1ed6229b11e6859",

@@ -1,21 +1,66 @@
 # WM1 world models: progress
 
-- Status: 3D1-WM1-buildings (task 5) is ready at 7abbe141 (full checks PASS, owners diff passes); it waits for the lead's verifier and merge (D34). See the handoff.
+- Status: 3D1-WM1-buildings (task 5) was sent back on c37dbc48 (M119). Every item is answered below, and the task is ready again at READY_SHA (full checks PASS, owners diff passes). It waits for the lead's verifier.
 - Earlier: 3D1-WM1-hero-piece: merged at cec2fbe6 (ready at 721a48de); four render-look-revise rounds, scored 13 of 14 (18.6 of 20) by my own reading; full checks green.
-- Progress: 1 of 1 tasks merged; the hero piece is built, scored and pictured.
-- Done: the vault is sculpted in code, painted with its light baked in, exported at two levels, and loaded in the heist and at home through WorldView; its ground piece is drawn without a shadow map; both questions are answered below.
-- Next: the lead's verifier reviews 3D1-WM1-buildings at 7abbe141 and merges it or sends it back; WM1-R12, R13 and R14 are open in the status file, each with its default.
-- Blocked by: none. 3D1-M1-audit-set and day 0 are on main (8271d911), as the brief's order asks.
+- Progress: 1 of 2 tasks merged.
+- Done: M119's items 2, 3 and 4. The vault went through rounds 17 to 31 for item 1. It stands at 14 of 20 at play and 16 of 20 at close (blind), not 20 of 20.
+- Next: the lead's verifier reviews 3D1-WM1-buildings at READY_SHA.
+- Blocked by: none.
 - Owner decision needed: none.
 
 | Deliverable | Weight (h) | Status | Evidence |
 |---|---:|---|---|
 | 3D1-WM1-hero-piece | 16 | merged at cec2fbe6 | `docs/art/3d-quality/audit/hero/round1` to `round4`; handoff below |
-| 3D1-WM1-buildings | | ready at 7abbe141 | `docs/art/3d-quality/audit/buildings/` (final set in `final/`); handoff below |
+| 3D1-WM1-buildings | | ready again at READY_SHA (send-back of c37dbc48) | `docs/art/3d-quality/audit/buildings/` (final set in `final/`); handoff below |
 
 ## Handoff
 
-### 3D1-WM1-buildings (task 5): ready
+### 3D1-WM1-buildings (task 5): send-back of c37dbc48 (M119), ready again
+
+- **Ready (READY_TIME):** ready_sha `READY_SHA`. The integration branch (52f17197) is merged in (c0599bc0); it carries KT1-props, so this is the combined build M115 asks for.
+- **Item 1, the vault's score.** Rounds 17 to 31 (`audit/buildings/vault/round17` to `round30`), each rendered at play and close, looked at and scored. The rejected rounds are kept as `_rejected` folders, with notes saying why.
+  - 17: a wider foot and a flatter dome (the "top-heavy mushroom").
+  - 18 and 19: a brighter drum stone; a bronze rim band, drum blocks and buttresses (the gold ribs are no longer the only strong material).
+  - 20 (rejected), 21: a gold frame round the gem was dropped; a tipped star gem kept.
+  - 22 to 25: the drum's baked shade lifted, and a sky rim on the faces turned from the sun, so the shade side is no longer only the last fifth of the dome.
+  - 26: glazed roof tiles.
+  - 28: a flagstone apron round the foot, for grounding and the outline against the grass.
+  - 29: the plinth back to full size and a broader drum foot (`KX_DRUM` 1.55), for D29's area.
+  - 30 and 31: a paler drum and an eave crease; both dropped, the model stays at round 29.
+  - **Scores.** A fresh blind scorer on round 29 gave 14 of 20 at play and 16 of 20 at close (verifier on c37dbc48: 13 and 14). My own reading is about 17 of 20 at both. **20 of 20 is not reached** (known gaps below).
+- **Item 2, triangles and draw calls no worse than main** (16af2dbe).
+  - The sculpted models, the vault and the heist's pieces draw in one batch per view (`ModelBatch`, Texture2DArray layers, rebatched after a show, hide or move).
+  - The heist's buildings stand at MID, as its pieces do; the pieces' MID meshes are cut to about 415 triangles. The rings' show-through is dropped on the home screens.
+  - WM1-R12 (the exception) is withdrawn; it is not needed.
+  - Tests first: `_heist_buildings`, the mipmap layers, and the batch shader in `_materials`.
+- **Item 3, the mask pass** (fe142bc3, under the lead's grant of `tools/render/mask_pass.gd`).
+  - The pass reads `world_model.gdshader` as the kit's own material, a model's ground patch as ground, the vault's and the pieces' sculpted children as VAULT and PIECE, and the home town's sculpted buildings as BUILDING.
+  - Test 518 failed before the fix. Q5_LINE
+- **Item 4, D29's area.** Re-measured after item 3, at play: the vault covers 31,184 px, against the hearth's 20,571 px, a ratio of **1.516** (c37dbc48: 1.47).
+- **Heads by the vault** (Q4): at play c0 1.0, c1 0.928, g0 1.0, g1 1.0; at close c0 1.0, c2 0.994, g1 0.965. The Scout (c0) is fully seen, against 0.94 on c37dbc48.
+- **M115: the combined figures** (this branch with KT1-props, against main 2455f3b5, which also carries KT1-props):
+
+  | Picture | Mesh triangles (branch / main) | Draw calls (branch / main) | Frame (branch / main) |
+  |---|---:|---:|---|
+  | heist_play | 58,715 / 59,158 | 89 / 91 | 155,634 triangles, 142 calls / 163,174, 144 |
+  | heist_close | 53,603 / 54,046 | 80 / 82 | |
+  WORLD_ROWS
+  | realm_home | 23,876 / 22,716 | 94 / 95 | 39,654 triangles, 165 calls / 37,817, 166 |
+
+  - heist_play is 1,285 under the shared 60,000; its outline passes are 25,275 triangles (main 27,414).
+  - realm_home's draw calls are one fewer than main's. Its triangles are above main's: mesh +1,160; with the outline passes 25,630 against 25,409 (+221); the frame +1,837. M119 item 2 named only the heist's 60,000 for triangles; realm_home has no such cap, and I state the figures for the lead to judge.
+- **Code review (requesting-code-review).** REVIEW_LINE
+- **Checks.**
+  - Client tests: SUITE_LINE
+  - Full checks of `READY_SHA`: PRECHECK_LINE
+  - Owners diff against the integration branch: OWNERS_LINE
+- **Known gaps.**
+  - **The vault's 20 of 20 is not reached** (blind 14 at play, 16 at close). The weakest line is the drum's right third: under the game's own light, paint changes there barely show (rounds 27, 30, 31). A next try would change the drum's form, with deeper block joints on the right or a buttress throwing its shadow there.
+  - Chunky form and density stay at 1 each: chunkier bevels on the plinth and drum, more small details round the foot.
+  - Life stays at 1: no motion beyond the torch flame and the star's glow.
+  - The Q3 drift of heist_close c2 (the light specks, round 16) and the houses' darker roofs at dusk stand as in the first ready below.
+
+### 3D1-WM1-buildings (task 5): first ready at 7abbe141 (sent back on c37dbc48)
 
 - **Ready (2026-12-08T09:45Z):** ready_sha `7abbe141`, main `f5741a17` merged in (6c8840a5). By D34 (OV-R17) the task merges on main's light, on its own blind comparison against main and its card; LL1-light's hold (D25) is lifted.
 - **What it adds:**
