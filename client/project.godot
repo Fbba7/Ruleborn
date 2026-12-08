@@ -47,6 +47,10 @@ look_figure_gain={
 "type": "float",
 "value": 1.0
 }
+look_figure_sky_gain={
+"type": "float",
+"value": 1.0
+}
 look_rim_gain={
 "type": "float",
 "value": 1.0

@@ -57,6 +57,15 @@ const KIT_EASE := 0.85
 ## of its drawn pieces (the instance flag look_lifted), so a portrait or a
 ## bust drawn in its own viewport keeps its full light (the M107 review).
 const FIGURE_EASE := 1.0
+## The sky's share goes through the figures' AO (the global
+## look_figure_sky_gain), and it is not the sun's: this renderer reads the
+## hemisphere's colour as sRGB and clips it at 1 before it lights anything,
+## so its light grows with the strength's square and more, not in step with
+## it. Taken back as lift^-FIGURE_EASE, as the sun is, the Heart's noon sky
+## still lit a figure's shade side 1.8 times main's: the white bloom in
+## heist_close (M109 (2)). figure_sky_gain() gives back what the sky truly
+## gained, read the renderer's way at SKY_STEPS heights from below to above.
+const SKY_STEPS := 5
 ## The toon light's rim takes lift^-RIM_EASE (the global look_rim_gain,
 ## toon_light.gdshaderinc), or the piece's own light_gain where that is
 ## less: scaled by the kit's share alone under the whole lift, it read about
@@ -101,6 +110,9 @@ static var published_sky_up := Vector3(-1.0, -1.0, -1.0)
 ## The figures' share of the lift now handed out (FIGURE_EASE; 1 while no
 ## lifted world is drawn).
 static var published_figure_gain := 1.0
+## The figures' share of the lifted sky now handed out (figure_sky_gain; 1
+## while no lifted world is drawn).
+static var published_figure_sky_gain := 1.0
 ## The rim's share of the lift now handed out (RIM_EASE; 1 while no lifted
 ## world is drawn).
 static var published_rim_gain := 1.0
@@ -126,6 +138,8 @@ var fill := Vector3.ONE
 ## The sky's light on an upward face (set_hour), linear: the share of it an
 ## eased ground gives back (toon_light's sky_up).
 var sky_on_ground := Vector3.ZERO
+## The figures' share of this look's lifted sky (figure_sky_gain).
+var _figure_sky := 1.0
 var _world: Node3D
 var _mists: Array[ShaderMaterial] = []
 var _clouds: ShaderMaterial
@@ -276,6 +290,7 @@ func set_hour(new_hour: int) -> void:
 	sky_on_ground = Vector3(sky_up.r, sky_up.g, sky_up.b)
 	var above := (hemi[0] as Color).srgb_to_linear() * float(light[3]) * lift
 	fill = Vector3(above.r, above.g, above.b)
+	_figure_sky = pow(figure_sky_gain(hemi[0], hemi[1], lift), FIGURE_EASE)
 	_hand_fill()
 	var at := RealmPalette.sun_from(hour, realm)
 	# The light comes from the camera's left and a little toward it: never
@@ -331,6 +346,26 @@ func set_hour(new_hour: int) -> void:
 	_apply_haze(sky)
 
 
+## What a figure's sky light keeps under a lift of `lift` (above 1: the sky
+## gained more), at the hemisphere's colours `above` and `below`: the light
+## of the unlifted sky over the lifted one's, each read as the renderer reads
+## it (sRGB, clipped at 1) and summed over SKY_STEPS heights. See SKY_STEPS.
+static func figure_sky_gain(above: Color, below: Color, lift: float) -> float:
+	var was := 0.0
+	var now := 0.0
+	for i in SKY_STEPS:
+		var c := below.lerp(above, float(i) / float(SKY_STEPS - 1))
+		was += _sky_read(c * HEMI_STRENGTH)
+		now += _sky_read(c * (HEMI_STRENGTH * lift))
+	return was / now if now > 0.0 else 1.0
+
+
+## The light the renderer takes from a hemisphere colour `c` (sRGB, clipped).
+static func _sky_read(c: Color) -> float:
+	var clipped := Color(clampf(c.r, 0.0, 1.0), clampf(c.g, 0.0, 1.0), clampf(c.b, 0.0, 1.0))
+	return clipped.srgb_to_linear().get_luminance()
+
+
 ## How much a realm's light is lifted at an hour (LIFT, eased by LIFT_BY_HOUR).
 static func lift_at(at_hour: int, of_realm: String) -> float:
 	var key := RealmPalette.hour_key(at_hour)
@@ -377,6 +412,8 @@ func _hand_fill() -> void:
 	_publish_ease(pow(lift_at(hour, realm), -GROUND_EASE), sky_on_ground)
 	published_figure_gain = pow(lift_at(hour, realm), -FIGURE_EASE)
 	RenderingServer.global_shader_parameter_set("look_figure_gain", published_figure_gain)
+	published_figure_sky_gain = _figure_sky
+	RenderingServer.global_shader_parameter_set("look_figure_sky_gain", published_figure_sky_gain)
 	published_rim_gain = pow(lift_at(hour, realm), -RIM_EASE)
 	RenderingServer.global_shader_parameter_set("look_rim_gain", published_rim_gain)
 	for n: Node in _world.find_children("*", "GeometryInstance3D", true, false):
@@ -414,6 +451,8 @@ func _take_back_fill() -> void:
 	_publish_ease(1.0, Vector3(-1.0, -1.0, -1.0))
 	published_figure_gain = 1.0
 	RenderingServer.global_shader_parameter_set("look_figure_gain", 1.0)
+	published_figure_sky_gain = 1.0
+	RenderingServer.global_shader_parameter_set("look_figure_sky_gain", 1.0)
 	published_rim_gain = 1.0
 	RenderingServer.global_shader_parameter_set("look_rim_gain", 1.0)
 

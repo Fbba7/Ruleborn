@@ -9,12 +9,12 @@
   "task_state": "in_progress",
   "claimed_at": "2026-12-08T10:22:17Z",
   "lease_until": "2026-12-08T13:22:17Z",
-  "updated_at": "2026-12-08T11:06:36Z",
-  "expected_next_update_by": "2026-12-08T11:51:36Z",
+  "updated_at": "2026-12-08T11:24:00Z",
+  "expected_next_update_by": "2026-12-08T12:09:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "b1db7d14",
-    "next_step": "M118 (1) halo fixed: ease_ground now eases the grounding patches (light_gain and sky_up, as the meadow); headless test 393 and the colour test's halo line fail before (eased wall 2.00 of lit) and pass after (0.96). (2) figure bloom in heist_close next, then (3) pond diamond"
+    "next_step": "M118 (1) halo fixed (bb1cf4a0). (2) figure bloom fixed: the renderer reads the sky as sRGB clipped at 1, so the lift raised the figures' sky light ~3x while the sun gain gave back only 1/1.72; the figures now take their own sky gain (look_figure_sky_gain, from the clip model) through AO. Colour test's new shade case fails before (off 0.141) and passes after (0.011); heist_close figures within 0.01 of main (were +0.02 to +0.03). (3) pond diamond next"
   },
   "precheck": null,
   "gate_request": null,

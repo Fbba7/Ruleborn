@@ -45,8 +45,11 @@ uniform float exposure : hint_range(0.5, 1.5) = 0.8;
 // otherwise): at the whole lift the Heart's noon bloomed the crew's and the
 // guards' lit sides white (M107). The share scales the sun in light(),
 // before a dim sun's eye boost reads its value, so a dusk figure gets main's
-// boost; the sky's ambient, which light() cannot read, through AO.
+// boost; the sky's ambient, which light() cannot read, through AO, at its
+// own share (look_figure_sky_gain: the renderer's sky light does not grow in
+// step with the lift, WorldLook.SKY_STEPS, M109 (2)).
 global uniform float look_figure_gain;
+global uniform float look_figure_sky_gain;
 // 1 on a figure standing in the lifted world (WorldLook marks each drawn
 // piece under its world); 0 elsewhere, so a portrait or a bust drawn in its
 // own viewport while a world is up keeps its full light (the M107 review).
@@ -55,6 +58,10 @@ instance uniform float look_lifted = 0.0;
 // The share of the lift this figure takes back (1 off the lifted world).
 float figure_gain() {
 	return mix(1.0, look_figure_gain, look_lifted);
+}
+// The share of the lifted sky this figure takes back, as its AO.
+float figure_sky_gain() {
+	return mix(1.0, look_figure_sky_gain, look_lifted);
 }
 // A character keeps its own colour under every realm's light (the Heart's
 // pink noon turned Featherkin's butter to salmon): the sun's hue is taken

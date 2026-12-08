@@ -708,17 +708,26 @@ func _patch(colour: Color, at: Vector3) -> ArrayMesh:
 func _figures() -> void:
 	var worst := 0.0
 	var lines: Array[String] = []
-	for sun: float in [1.0, 0.15]:
-		var main_fig: Image = await _figure_shot(sun, 1.0, false)
-		var studio: Image = await _figure_shot(sun, 0.5, false)
-		var lifted: Image = await _figure_shot(sun * FIGURE_LIFT, 1.0 / FIGURE_LIFT, true)
+	# The last cases light the figure with the world's sky as well, in sun
+	# and in full shade (M109 (2)): the lift raises the hemisphere's strength
+	# with the sun, and a lifted figure must give that back too, or it blooms
+	# past main's, its shade side most.
+	for case: Vector2 in [Vector2(1.0, 0.0), Vector2(0.15, 0.0), Vector2(1.0, WorldLook.HEMI_STRENGTH),
+			Vector2(0.0, WorldLook.HEMI_STRENGTH)]:
+		var sun := case.x
+		var sky := case.y
+		var main_fig: Image = await _figure_shot(sun, 1.0, false, sky)
+		var studio: Image = await _figure_shot(sun, 0.5, false, sky)
+		var lifted: Image = await _figure_shot(sun * FIGURE_LIFT, 1.0 / FIGURE_LIFT, true, sky * FIGURE_LIFT,
+				WorldLook.figure_sky_gain(_noon_hemi()[0], _noon_hemi()[1], FIGURE_LIFT))
 		var base := _figure_gray(main_fig, main_fig)
 		var off_studio := absf(_figure_gray(studio, main_fig) - base) / base
 		var off_lifted := absf(_figure_gray(lifted, main_fig) - base) / base
 		worst = maxf(worst, maxf(off_studio, off_lifted))
-		lines.append("sun %.2f: main %.3f, a studio figure under the gain off by %.3f, a lifted figure off by %.3f"
-			% [sun, base, off_studio, off_lifted])
+		lines.append("sun %.2f, sky %.2f: main %.3f, a studio figure under the gain off by %.3f, a lifted figure off by %.3f"
+			% [sun, sky, base, off_studio, off_lifted])
 	RenderingServer.global_shader_parameter_set("look_figure_gain", 1.0)
+	RenderingServer.global_shader_parameter_set("look_figure_sky_gain", 1.0)
 	for line in lines:
 		print("  ", line)
 	print("%s figures: only a flagged figure takes the gain, on its sun before the dusk boost" %
@@ -727,9 +736,13 @@ func _figures() -> void:
 
 
 ## A creature under a white sun of `sun` strength, seen from the heist
-## camera with no sky light, the figures' gain at `gain`, flagged or not.
-func _figure_shot(sun: float, gain: float, flagged: bool) -> Image:
+## camera, the figures' gain at `gain` (the sky's share at `sky_gain`, or
+## `gain` when that is below 0), flagged or not. With `sky` above 0 the
+## world's hemisphere (look_hemi.gdshader, the Heart's noon colours) lights
+## it at that strength, as WorldLook's does; at 0 there is no sky light.
+func _figure_shot(sun: float, gain: float, flagged: bool, sky := 0.0, sky_gain := -1.0) -> Image:
 	RenderingServer.global_shader_parameter_set("look_figure_gain", gain)
+	RenderingServer.global_shader_parameter_set("look_figure_sky_gain", gain if sky_gain < 0.0 else sky_gain)
 	var view := SubViewport.new()
 	view.size = Vector2i(CELL * 4, CELL * 4)
 	view.own_world_3d = true
@@ -744,6 +757,19 @@ func _figure_shot(sun: float, gain: float, flagged: bool) -> Image:
 	env.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.environment.ambient_light_color = Color.BLACK
 	env.environment.tonemap_mode = Environment.TONE_MAPPER_LINEAR
+	if sky > 0.0:
+		var hemi := Sky.new()
+		var hm := ShaderMaterial.new()
+		hm.shader = load("res://world/look_hemi.gdshader")
+		var colours: Array = _noon_hemi()
+		hm.set_shader_parameter("above", colours[0])
+		hm.set_shader_parameter("below", colours[1])
+		hm.set_shader_parameter("strength", sky)
+		hemi.sky_material = hm
+		hemi.radiance_size = Sky.RADIANCE_SIZE_32
+		env.environment.sky = hemi
+		env.environment.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+		env.environment.ambient_light_sky_contribution = 1.0
 	world.add_child(env)
 	var light := DirectionalLight3D.new()
 	light.light_energy = sun
@@ -766,6 +792,11 @@ func _figure_shot(sun: float, gain: float, flagged: bool) -> Image:
 	view.queue_free()
 	await process_frame
 	return image
+
+
+## The Heart's noon hemisphere (above, below), as WorldLook hands its sky.
+static func _noon_hemi() -> Array[Color]:
+	return RealmPalette.hemisphere_at(12, "heart")
 
 
 ## The mean gray of `image` over the pixels where `mask` shows the figure.

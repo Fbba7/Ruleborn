@@ -446,12 +446,16 @@ func _second_isle(view: WorldView) -> void:
 ## publishes the share while its world is drawn (lift^-FIGURE_EASE) and hands
 ## back 1 when it leaves. The share scales the sun itself, before a dim sun's
 ## eye boost reads its value, so a dusk figure gets main's boost and not the
-## lifted sun's smaller one (the M107 review); the sky's share goes through AO.
+## lifted sun's smaller one (the M107 review); the sky's share goes through AO,
+## at its own share (look_figure_sky_gain, WorldLook.figure_sky_gain): the
+## renderer's sky light grows faster than the lift, and taken back at the
+## sun's share it still bloomed the figures' shade sides (M109 (2)).
 ## Only a figure standing in the lifted world takes it (the instance flag
 ## look_lifted, set by the look): a portrait or a bust drawn in its own
 ## viewport while a world is up keeps its full light.
 func _figure_ease(view: WorldView) -> void:
-	var declared := ProjectSettings.has_setting("shader_globals/look_figure_gain")
+	var declared := ProjectSettings.has_setting("shader_globals/look_figure_gain") \
+		and ProjectSettings.has_setting("shader_globals/look_figure_sky_gain")
 	var inc := FileAccess.get_file_as_string("res://world/creature_look.gdshaderinc")
 	var start := inc.find("void light()")
 	var body := inc.substr(start) if start >= 0 else ""
@@ -460,10 +464,12 @@ func _figure_ease(view: WorldView) -> void:
 	var uses := inc.find("global uniform float look_figure_gain;") >= 0 \
 		and inc.find("instance uniform float look_lifted = 0.0;") >= 0 \
 		and inc.find("return mix(1.0, look_figure_gain, look_lifted);") >= 0 \
+		and inc.find("global uniform float look_figure_sky_gain;") >= 0 \
+		and inc.find("return mix(1.0, look_figure_sky_gain, look_lifted);") >= 0 \
 		and scaled != null and sun_at > scaled.get_start() and body.find("look_figure_gain") < 0
 	var sky := []
 	for f: String in ["creature", "creature_fur", "creature_glass"]:
-		if FileAccess.get_file_as_string("res://world/%s.gdshader" % f).find("AO = figure_gain();") < 0:
+		if FileAccess.get_file_as_string("res://world/%s.gdshader" % f).find("AO = figure_sky_gain();") < 0:
 			sky.append(f)
 	var wrong := []
 	var was := view.hour
@@ -473,10 +479,17 @@ func _figure_ease(view: WorldView) -> void:
 		var has := WorldLook.published_figure_gain
 		if absf(has - want) > 0.001 or want >= 1.0:
 			wrong.append([at, has, want])
+		var hemi := RealmPalette.hemisphere_at(view.look.hour, view.look.realm)
+		var sky_want := pow(WorldLook.figure_sky_gain(hemi[0], hemi[1],
+			WorldLook.lift_at(view.look.hour, view.look.realm)), WorldLook.FIGURE_EASE)
+		var sky_has := WorldLook.published_figure_sky_gain
+		if absf(sky_has - sky_want) > 0.001 or sky_want >= 1.0:
+			wrong.append([at, "sky", sky_has, sky_want])
 	view.set_sky_hour(was)
 	# The headless renderer reads no global back: the look's own code sets it.
 	var look_code := FileAccess.get_file_as_string("res://world/world_look.gd")
-	uses = uses and look_code.count("RenderingServer.global_shader_parameter_set(\"look_figure_gain\"") == 2
+	uses = uses and look_code.count("RenderingServer.global_shader_parameter_set(\"look_figure_gain\"") == 2 \
+		and look_code.count("RenderingServer.global_shader_parameter_set(\"look_figure_sky_gain\"") == 2
 	check.call("the crew and the guards take a share of the realm's lift, sun, sheen and sky alike, the "
 			+ "share on the sun before its dusk boost (M107's white bloom in heist_close)",
 		declared and uses and sky.is_empty() and wrong.is_empty(),
