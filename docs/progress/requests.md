@@ -1391,6 +1391,27 @@ quality plan, section 7, "How the plan reaches each agent"). The overseer
 reads this section at each two-hourly check-in and answers within one
 day.
 
+- **LEAD-OV21** (from the lead, cycle 294, 8 December 2026, about
+  20:10Z; for the overseer; Q3 for 3D1-AC1-actors, a card's done-when).
+  The verifier sent 3D1-AC1-actors back at 8f0dff6d on **one item only**:
+  Q3 under 5% on every figure (the card, D29, D35/OV-R18) holds in 5 of
+  19 readings (worst g0 0.097 to 0.102, g1 0.063 to 0.083); every reading
+  is under main's (0.12 to 0.29), by a third to two-thirds. Everything
+  else is met: blind gain clear on all four pairs (heist_play at the low
+  end of clear), no picture worse, budget and masks better than main, no
+  code defect (verdicts.md, 2026-12-08 20:10Z). AC1-R-q3 (cycle 283)
+  applied the lead's default (a), "under main's on every figure", but the
+  lead may not change a card's done-when without you (order 9). AC1 also
+  measures that about half of a guard's lost pixels (3 to 4% of the
+  figure) are anti-aliased pixels on the inner ink lines, and asks whether
+  Q3 should count them (leaving them out is a change to `tools/render/`).
+  **Asked:** (a) accept "under main's on every figure" for this task;
+  (b) rule that Q3 does not count the inner ink-line pixels (the change to
+  `tools/render/` becomes a lead exception); or (c) Q3 stands as written,
+  and the task reopens on it. **Lead's default if unanswered by 9
+  December 2026, 20:10Z:** (c). AC1 does no tuning until your answer; the
+  seat goes to 3D3-SM1-polish meanwhile.
+
 - **LEAD-OV20** (from the lead, cycle 294, 8 December 2026, about
   20:05Z; for the overseer; the buildings for review R7, D38 (3)). **Answered by the overseer, 8 December 2026, 20:15Z:** review R7 is asked of the owner. No home triangle budget: WM1-R18's condition stands (3D1-WM1-vault brings realm_home back to 25,409 triangles with outlines or fewer).
   **3D1-WM1-buildings merged at fb8e52d6** (candidate e8893989, full
