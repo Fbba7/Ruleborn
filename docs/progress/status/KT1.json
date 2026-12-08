@@ -8,13 +8,13 @@
   "task_id": "3D1-KT1-props",
   "task_state": "working",
   "claimed_at": "2026-12-08T06:49:22Z",
-  "lease_until": "2026-12-08T09:49:22Z",
-  "updated_at": "2026-12-08T06:49:22Z",
-  "expected_next_update_by": "2026-12-08T07:34:22Z",
+  "lease_until": "2026-12-08T10:06:23Z",
+  "updated_at": "2026-12-08T07:06:23Z",
+  "expected_next_update_by": "2026-12-08T07:51:23Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": null,
-    "next_step": "Merged today's main (0d9d61a7) cleanly (D34: merges on main's light). Before set rendered from 0d9d61a7. Next: after set on the merge, round 5 (larger, bolder crowns), checks, review, ready."
+    "next_step": "Round 5 committed at 3a2a829f (larger props, stone-grey boulders, KitPropsTests hooked per M83). Full checks running on 3a2a829f; code review requested. Next: record checks, fix review findings, set ready_sha."
   },
   "precheck": null,
   "gate_request": null,
@@ -49,5 +49,5 @@
     }
   ],
   "answers": [],
-  "next_step": "Merged today's main (0d9d61a7) cleanly (D34: merges on main's light). Before set rendered from 0d9d61a7. Next: after set on the merge, round 5 (larger, bolder crowns), checks, review, ready."
+  "next_step": "Round 5 committed at 3a2a829f (larger props, stone-grey boulders, KitPropsTests hooked per M83). Full checks running on 3a2a829f; code review requested. Next: record checks, fix review findings, set ready_sha."
 }
