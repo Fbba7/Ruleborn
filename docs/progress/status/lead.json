@@ -1,8 +1,8 @@
 {
   "agent": "lead",
-  "updated_at": "2026-12-08T04:45:00Z",
-  "expected_next_update_by": "2026-12-08T07:45:00Z",
-  "cycle": 275,
+  "updated_at": "2026-12-08T05:25:00Z",
+  "expected_next_update_by": "2026-12-08T08:25:00Z",
+  "cycle": 276,
   "last_merged": "3D3-SM1-orders at fd612638 (cycle 264)",
   "acks": [
     "M15",
@@ -72,6 +72,7 @@
     "OV-R16"
   ],
   "alerts": [
+    "Cycle 276 (8 December): nothing merged or started. LL1 pushed more M107 work (917bb50c, 6e1fd9ae, README pictures 1a8d7da7), session working, not ready; SM1 finished M108 and review fixes (17a2ec83), full checks running, ready_sha next.",
     "Cycle 275 (8 December): nothing merged or started. LL1 pushed M107 fixes (43a9c838 no bloom on figures, d8548dbe contact ring) and works on; SM1 met M108 point 1 (d76f4872), clips and full checks next. Neither ready.",
     "Cycle 274 (8 December): nothing merged or started. LL1 acked M107 (16255a37) and SM1 acked M108 (a0997c1e); both working on their send-backs, neither ready. Owner-inbox entry of 7 December 22:50Z closed.",
     "Cycle 273 (8 December): nothing merged. Batch 33dbd7e8 (3D1-LL1-light at 52ea9929 with 3D3-SM1-finish at c32f0989) reviewed by two verifiers (Opus 5.5 high): both sent back on a slight heist_play gain (LL1 also heist_close slightly worse; SM1 also items 2 and 3's clips). M107 and M108 sent; fresh LL1 (session_01SNkKxpr98Qny8k84Sscayc) and SM1 (session_01SNkKxn9xsDPQvvn2r7LCzy) started on Opus 5.5 at effort high. Full checks on the batch stopped after the send-backs. LEAD-OV15 to the overseer.",
@@ -92,7 +93,7 @@
   ],
   "next_step": "Next cycle: review 3D1-LL1-light first when the fresh LL1 (session_01SNkKxpr98Qny8k84Sscayc, from claude/3d-light 87f1901c) re-marks it ready: M107's two blocking points (heist_play clear; heist_close at least 'none', contact restored, no bloom or roof sheen), and M101's met points kept; verifier on Opus 5.5 high re-runs the colour test under xvfb; verdicts.md entry. Then 3D3-SM1-finish when the fresh SM1 (session_01SNkKxn9xsDPQvvn2r7LCzy, from claude/3d-stealth-markers 835f51bc) re-marks it ready: M108 (heist_play clear on the alarm step's cause; items 2 and 3's clips; data-spec keeps only the alarm_steps row unless approved); SM1-R8 lead exceptions at the merge; owner review R5 after the merge. Acked: M107 (LL1), M108 (SM1). Still open: M86, M91, M99, M101 and M103. WM1, AC1, KT1 and GR1 wait on 3D1-LL1-light (D25). LEAD-OV15 waits on the overseer.",
   "seen": {
-    "at": "2026-12-08T04:40:46Z",
+    "at": "2026-12-08T05:15:51Z",
     "heads": {
       "claude/3d-actors": "45c729256bc8ce32771c2aba9fd3fdb87eb62c50",
       "claude/3d-camera": "18ae7ba4d527593a82b80c10b3c82e0f0d7e1610",
@@ -103,7 +104,7 @@
       "claude/3d-ground": "4419c73eaff562242b6d1e3c71906b44da4cb0bd",
       "claude/3d-kit": "ddcdc95c941134a9491df9718ea7d19ff6fb98de",
       "claude/3d-law-fx": "358a1f08179d315ec69ff5dcb037e34e89ee7a2b",
-      "claude/3d-light": "d8548dbebec0b67b9eb5beb470c45cfb39cc27f6",
+      "claude/3d-light": "1a8d7da7db028b997206900eeb44588ed355103a",
       "claude/3d-look": "815e381279f5fdb9952b28866ed6dc4121f2b1d5",
       "claude/3d-mask": "d650805b76436d9a529dcdd68da2b1f8728042ce",
       "claude/3d-measure": "d7780abf4370be989ff2a3169b1b42cc8d886062",
@@ -111,7 +112,7 @@
       "claude/3d-screens": "11679b2bf4d2670e7067791d3bbf32cfd64edc2d",
       "claude/3d-screens-world": "ea319807b0a7c177e1b1413c76ae945d63f3f399",
       "claude/3d-sight": "9267f010c93ea77a919daea106d97ff69db9e1d4",
-      "claude/3d-stealth-markers": "eadc10ac0bf783271fbf7ac577f9ae271a45148f",
+      "claude/3d-stealth-markers": "c349f5fd24f43867ee34e7761b6c8c761690de91",
       "claude/3d-universe": "8d38c65e16196661441a4471fc406d82ce181edc",
       "claude/3d-world-models": "95faf879dc5616e486dd2b37229ff19589b21611",
       "claude/auth": "162e29d2b42a74df530e73e5a4db4b5410897275",

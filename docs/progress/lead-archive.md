@@ -5,6 +5,31 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 273**, 8 December 2026, from about 03:40Z (session
+  `session_01SNkKxqkNto5FULCLyrSeE6`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged; both ready tasks sent
+  back.** LL1 marked 3D1-LL1-light ready at 52ea9929 and SM1 marked
+  3D3-SM1-finish ready at c32f0989; the lead set the merge lock on their
+  batch 33dbd7e8 and two verifiers (Opus 5.5, effort high) reviewed them
+  (verdicts.md, 04:05Z). **3D1-LL1-light sent back:** M101's must-fixes
+  1, 2, 4 and 5 met (the colour test 8 of 8 under xvfb, heist_dusk
+  within D31), but heist_play's gain is slight (from the water) and
+  heist_close is slightly worse than main (contact under the buildings
+  cut from 0.22 to 0.06, a bloom on the crew, a pink roof sheen); M107.
+  **3D3-SM1-finish sent back:** the code sound and D33 kept (cargo test
+  17/17 with the byte-for-byte replay, stealth suites 76/76), but
+  heist_play's gain is slight (the alarm step's cause does not read at
+  play size) and items 2 and 3's clips are missing; M108. The full
+  checks on the batch were stopped after the send-backs; the lock is
+  cleared. Fresh LL1 (`session_01SNkKxpr98Qny8k84Sscayc`) and SM1
+  (`session_01SNkKxn9xsDPQvvn2r7LCzy`) started on Opus 5.5 at effort
+  high (a send-back, order 7), from 87f1901c and 835f51bc; the old
+  sessions are idle with nothing unpushed. LEAD-OV15 to the overseer
+  (LL1's repeated send-backs on the main picture; LL1's out-of-grant
+  hook lines; R5 waits). Seats: LL1 and SM1 working; WM1 and AC1
+  waiting on LL1-light; KT1 and GR1 idle (D25). Main's code did not
+  move, so the pages were not republished.
+
 - **Cycle 272**, 8 December 2026, from about 03:14Z (session
   `session_01SNkKxrEP8gsLzWND2tYpr7`, started by the launcher; Opus 5.5
   at effort medium by order 7). **Nothing merged, nothing started.**

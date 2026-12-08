@@ -226,8 +226,8 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxpaK8AtwQZSjYz9YtP` (cycle 275,
-8 December 2026 from about 04:39Z, started by the launcher).
+Latest lead cycle session: `session_01SNkKxrHmmiTwMEXzoAURwi` (cycle 276,
+8 December 2026 from about 05:14Z, started by the launcher).
 Cycle 274's was `session_01SNkKxp3eAJG2sZCuZEkKTW` (8 December 2026 from
 about 04:14Z).
 Cycle 272's was `session_01SNkKxrEP8gsLzWND2tYpr7` (8 December 2026 from
@@ -1308,6 +1308,21 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
+- **Cycle 276**, 8 December 2026, from about 05:14Z (session
+  `session_01SNkKxrHmmiTwMEXzoAURwi`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged, nothing started.**
+  Neither builder is ready. LL1 pushed more M107 work on 3D1-LL1-light
+  (917bb50c rim gain eased by lift; 6e1fd9ae kit roofs back to main's,
+  no pink sheen, clearer sun/shade split; merged main at f3f5decd; lint
+  wrap ad00a141; README M107 section with main-vs-branch pictures
+  1a8d7da7); its session is working, no ready_sha. SM1 finished M108's
+  points and its review fixes on 3D3-SM1-finish (2a707b18 badges keep
+  each cause; bc8b9e0f bell shot guarded; 17a2ec83 four-shot audit at
+  the final code) and runs its full checks on 17a2ec83; ready_sha next.
+  No new request. Seats: LL1 and SM1 working; WM1 and AC1 waiting on
+  LL1-light; KT1 and GR1 idle (D25). Main's code did not move, so the
+  pages were not republished.
+
 - **Cycle 275**, 8 December 2026, from about 04:39Z (session
   `session_01SNkKxpaK8AtwQZSjYz9YtP`, started by the launcher; Opus 5.5
   at effort medium by order 7). **Nothing merged, nothing started.**
@@ -1334,31 +1349,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   GR1 idle (D25). The owner-inbox entry of 7 December, 22:50Z (LL1's
   session) is closed: LL1's old session pushed its work and the branch
   moved. Main's code did not move, so the pages were not republished.
-
-- **Cycle 273**, 8 December 2026, from about 03:40Z (session
-  `session_01SNkKxqkNto5FULCLyrSeE6`, started by the launcher; Opus 5.5
-  at effort medium by order 7). **Nothing merged; both ready tasks sent
-  back.** LL1 marked 3D1-LL1-light ready at 52ea9929 and SM1 marked
-  3D3-SM1-finish ready at c32f0989; the lead set the merge lock on their
-  batch 33dbd7e8 and two verifiers (Opus 5.5, effort high) reviewed them
-  (verdicts.md, 04:05Z). **3D1-LL1-light sent back:** M101's must-fixes
-  1, 2, 4 and 5 met (the colour test 8 of 8 under xvfb, heist_dusk
-  within D31), but heist_play's gain is slight (from the water) and
-  heist_close is slightly worse than main (contact under the buildings
-  cut from 0.22 to 0.06, a bloom on the crew, a pink roof sheen); M107.
-  **3D3-SM1-finish sent back:** the code sound and D33 kept (cargo test
-  17/17 with the byte-for-byte replay, stealth suites 76/76), but
-  heist_play's gain is slight (the alarm step's cause does not read at
-  play size) and items 2 and 3's clips are missing; M108. The full
-  checks on the batch were stopped after the send-backs; the lock is
-  cleared. Fresh LL1 (`session_01SNkKxpr98Qny8k84Sscayc`) and SM1
-  (`session_01SNkKxn9xsDPQvvn2r7LCzy`) started on Opus 5.5 at effort
-  high (a send-back, order 7), from 87f1901c and 835f51bc; the old
-  sessions are idle with nothing unpushed. LEAD-OV15 to the overseer
-  (LL1's repeated send-backs on the main picture; LL1's out-of-grant
-  hook lines; R5 waits). Seats: LL1 and SM1 working; WM1 and AC1
-  waiting on LL1-light; KT1 and GR1 idle (D25). Main's code did not
-  move, so the pages were not republished.
 
 - **Restart, 7 December 2026** (the overseer). The owner restarted the
   program on the 3D quality plan, with the video audit of 3 December
