@@ -8,13 +8,13 @@
   "task_id": "3D1-GR1-ground",
   "task_state": "working",
   "claimed_at": "2026-12-01T12:08:00Z",
-  "lease_until": "2026-12-08T13:24:24Z",
-  "updated_at": "2026-12-08T10:24:24Z",
-  "expected_next_update_by": "2026-12-08T11:09:24Z",
+  "lease_until": "2026-12-08T14:05:04Z",
+  "updated_at": "2026-12-08T11:05:04Z",
+  "expected_next_update_by": "2026-12-08T11:50:04Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": null,
-    "next_step": "Resync (M117): main merged (abc350d9, world_model_tests.gd keeps KitPropsTests and GroundTests). Next: client tests, re-render the after set on this main, re-measure the budget, full checks, ready."
+    "next_step": "Resync (M117): realm_home was 1309 mesh triangles over main after the merge (LOD choice: the ground's vertex paint and the clumped tufts raised the simplifier's error). Fixed in my files: now 22710 against main's 22716. Next: re-render all pictures, budget table, full checks, ready."
   },
   "precheck": null,
   "gate_request": null,
