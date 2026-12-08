@@ -4,27 +4,27 @@
   "branch": "claude/3d-ground",
   "model": "Opus 5.5",
   "effort": "high",
-  "agent_state": "active",
+  "agent_state": "waiting",
   "task_id": "3D1-GR1-ground",
-  "task_state": "working",
+  "task_state": "ready",
   "claimed_at": "2026-12-08T13:13:00Z",
   "lease_until": "2026-12-08T16:52:00Z",
-  "updated_at": "2026-12-08T13:58:00Z",
-  "expected_next_update_by": "2026-12-08T14:43:00Z",
+  "updated_at": "2026-12-08T14:29:00Z",
+  "expected_next_update_by": "2026-12-08T16:29:00Z",
   "long_run": null,
   "progress_marker": {
-    "last_green_sha": "d3fcceab155e96d8868bc569526b6c27421b0aea",
-    "next_step": "M120: code a46dfd43 (round 11), pictures 99f71f81, code review done (GR1.md). Q12 lower than main on all four heist frames; realm_home's well 0.876 (main 0.830), request GR1-R5 with a default. Full checks on this commit next, then ready."
+    "last_green_sha": "3792b147e7c811e8323d3563c1354d56a68fc8b5",
+    "next_step": "M120 done: ready at 3792b147 (full checks PASS). Code a46dfd43 (round 11), pictures 99f71f81, code review in GR1.md. Q12 lower than main on all four heist frames; realm_home's well 0.876 against main's 0.830, request GR1-R5 with a default. Waiting for the verifier."
   },
   "precheck": {
-    "sha": "d3fcceab155e96d8868bc569526b6c27421b0aea",
+    "sha": "3792b147e7c811e8323d3563c1354d56a68fc8b5",
     "state": "PASS",
     "exit": 0,
-    "finished_at": "2026-12-08T11:42:04Z",
+    "finished_at": "2026-12-08T14:28:34Z",
     "summary": "All checks passed."
   },
   "gate_request": null,
-  "ready_sha": null,
+  "ready_sha": "3792b147e7c811e8323d3563c1354d56a68fc8b5",
   "stop_at": "2026-12-08T21:00:00Z",
   "acks": [
     "M75",
@@ -71,5 +71,5 @@
   ],
   "answers": [],
   "blocked_by": null,
-  "next_step": "M120: code a46dfd43 (round 11), pictures 99f71f81, code review done (GR1.md). Q12 lower than main on all four heist frames; realm_home's well 0.876 (main 0.830), request GR1-R5 with a default. Full checks on this commit next, then ready."
+  "next_step": "M120 done: ready at 3792b147 (full checks PASS). Code a46dfd43 (round 11), pictures 99f71f81, code review in GR1.md. Q12 lower than main on all four heist frames; realm_home's well 0.876 against main's 0.830, request GR1-R5 with a default. Waiting for the verifier."
 }

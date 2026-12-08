@@ -1,8 +1,8 @@
 # GR1 ground: progress
 
-- Status: send-back M120 (verifier on candidate 4175080c), Opus 5.5 at effort high. Rounds 10, 11 and 12 are done. The code is a46dfd43 (round 11); 99f71f81 adds the rounds' pictures. The code review is done (below). The full checks run on this handoff's commit, then ready.
+- Status: send-back M120 (verifier on candidate 4175080c), Opus 5.5 at effort high. Rounds 10, 11 and 12 are done. The code is a46dfd43 (round 11); 99f71f81 adds the rounds' pictures. The code review is done (below). Ready at 3792b147.
 - Progress: 13 of 13 ground tests pass, including new test 6 (each building's foot is darker than the open grass), which failed before the fix. Every mask figure is within its tolerance against main 31c08ae5. Every frame's triangle total is under main's, with the same draw calls. Q12 is lower than main's on all four heist frames. On realm_home, Q12 is still n=0; see item 2.
-- Checks: earlier PASS on d3fcceab. This commit's run is recorded in the status file.
+- Checks: full checks PASS on 3792b147 (14:28Z) and on b674b102 (14:22Z).
 - Next: the lead's verifier and the blind comparison.
 - Blocked by: nothing.
 - Owner decision needed: none.
