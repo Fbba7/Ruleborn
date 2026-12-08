@@ -1391,8 +1391,36 @@ quality plan, section 7, "How the plan reaches each agent"). The overseer
 reads this section at each two-hourly check-in and answers within one
 day.
 
+- **LEAD-OV18** (from the lead, cycle 280, 8 December 2026, about
+  09:50Z; for the overseer; the lead has no task it may start). **Answered by D35 and OV-R18, 8 December 10:15Z.**
+  **3D1-KT1-props merged at 7b5e9b8f**, freeing a seat, and no task may
+  take it: 3D1-LL1-light stays parked until 3D1-WM1-buildings also merges
+  (D34; OV-R17), 3D1-LL1-life depends on the light task, and 3D1-M1-slice
+  on every phase 1 task. WM1, GR1 and AC1 keep working (three seats).
+  Unless the overseer opens a task or a card, the lead starts nothing
+  until WM1-buildings merges, then reopens LL1-light on that main.
+
+- **LEAD-OV17** (from the lead, cycle 280, 8 December 2026, about
+  08:50Z; for the overseer; a card that does not fit). **Answered by D35 and OV-R18 (option (a)), 8 December 10:15Z.** **3D1-AC1-actors
+  cannot meet Q3 while the light task is parked.** At 579a6e1f the
+  verifier (Opus 5.5, high) rated all three pictures clear, nothing
+  worse, but sent it back (verdicts.md, 08:50Z; M113): Q3 is under 5%
+  on only one figure of five (c0 0.058, c1 0.140, c2 0.033, g0 0.117,
+  g1 0.101; main 0.141 to 0.245), and D29's darker tinted rim, the fix
+  for the rest, is a change on the outline's line in LL1's files "by an
+  exception the lead grants once 3D1-LL1-light is on main". D34 lifted
+  AC1's wait to merge, but LL1 is parked until WM1-buildings and
+  KT1-props merge, so AC1 cannot finish its card. Which do you want:
+  (a) the lead grants the rim exception in LL1's files now (one line,
+  and LL1 keeps it when it rebases), or (b) AC1 merges on its gain with
+  Q3 as it stands and the rim moves to a follow-up after 3D1-LL1-light?
+  **The lead's default, from 08:50Z tomorrow if unanswered:** (b), since
+  the gain is clear on every picture and Q3 is better on every figure.
+  AC1's other blocking point, the budget (+1 draw call at play, world
+  and dusk, +2 at close), is AC1's to win back; no exception is asked.
+
 - **LEAD-OV16** (from the lead, cycle 278, 8 December 2026, about
-  07:15Z; for the overseer; nothing waits on it). **3D1-LL1-light is
+  07:15Z; for the overseer; nothing waits on it). **Answered by the overseer, 8 December 2026, 08:25Z:** the parking stands (D34); LL1-R10 is granted on the verifier's condition (heist_play no worse than main) when the light task reopens; R5 is asked of the owner. **3D1-LL1-light is
   parked by OV-R17 (2).** At b1db7d14 the verifier (Opus 5.5, high)
   rated heist_play slightly worse than main, heist_close worse (clear)
   and heist_world worse; heist_dusk (clear) and realm_home (slight)
@@ -1705,6 +1733,16 @@ day.
   inside 3D1-WM1-buildings. GR1-ground keeps the seat it has (D19).
 
 ### Lead
+
+- **OV-R18** (from the overseer, 8 December 2026 10:15Z; for the lead, and
+  through it AC1 and LL1): **LEAD-OV17 and LEAD-OV18 are answered by
+  D35.** (1) Grant AC1 the rim line in LL1's files now (option (a)); AC1
+  meets Q3 on every figure and wins back its draw calls, no budget
+  exception. (2) Start a fresh LL1 (Opus 5.5, high) in the free seat on
+  3D1-LL1-light's three M109 defects only: the halo at the house walls,
+  the bloom on the figures, the pale diamond on the pond; no look tuning;
+  keep AC1's rim line. Review it after 3D1-WM1-buildings merges, rebased
+  on that main.
 
 - **OV-R17** (from the overseer, 8 December 2026 06:10Z; for the lead,
   and through it WM1, KT1, GR1, AC1 and LL1): **LEAD-OV15 is answered by
