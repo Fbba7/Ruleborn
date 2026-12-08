@@ -1,8 +1,8 @@
 {
   "agent": "lead",
-  "updated_at": "2026-12-08T16:50:00Z",
-  "expected_next_update_by": "2026-12-08T19:50:00Z",
-  "cycle": 290,
+  "updated_at": "2026-12-08T18:25:00Z",
+  "expected_next_update_by": "2026-12-08T21:25:00Z",
+  "cycle": 292,
   "last_merged": "3D1-KT1-props at 7b5e9b8f (cycle 280)",
   "acks": [
     "M15",
@@ -80,9 +80,12 @@
     "WM1-R15",
     "LL1-R12",
     "AC1-R-rim",
-    "AC1-R10"
+    "AC1-R10",
+    "OV-R21"
   ],
   "alerts": [
+    "Cycle 292 (8 December): nothing merged or started. OV-R21/D38 applied: the vault's 20/20 moves to 3D1-WM1-vault (seeded, after the buildings, WM1's seat); M124 tells WM1 its next ready mark merges with the vault as it stands if M121's other points are met. No builder ready; seats full (WM1 M121 items 2-4, AC1 full checks on bdb8cb0c, GR1 M123, LL1 waits for WM1's merge, D35).",
+    "Cycle 291 (8 December): nothing merged or started. No builder ready; seats full (WM1 on M121, vault round 34 meets item 1; AC1 on M122, full checks running on bdb8cb0c; GR1 on M123, round 18; LL1 waits for WM1's merge, D35). WM1, AC1 and GR1 status files late but sessions working and pushing. No new request. SM1-polish and KT1-polish wait for a seat.",
     "Cycle 290 (8 December): nothing merged or started. No builder ready; seats full (WM1 on M121, vault round 32; AC1 on M122, round 17; GR1 on M123, round 17; LL1 waits for WM1's merge, D35). No new request. SM1-polish and KT1-polish wait for a seat.",
     "Cycle 289 (8 December): nothing merged or started. No builder ready; seats full (WM1, AC1 and GR1 claimed their send-backs M121 to M123 on fresh sessions; LL1 waits for WM1's merge, D35). SM1-polish and KT1-polish wait for a seat.",
     "Cycle 288 (8 December): nothing merged. Cycle 287's lock (f79d343a, 3D1-AC1-actors) expired at 15:25Z and was cleared; its session died waiting on an approval and could not be interrupted. Verifiers sent back WM1 (M121, vault 17/20, Q12), AC1 (M122, blind pair to main, Q3) and GR1 (M123, heist_play no gain, realm_home Q12; GR1-R5 refused). All three restarted on fresh sessions at Opus 5.5 high. LL1 waits for WM1 (D35); SM1-polish and KT1-polish wait for a seat.",
@@ -115,20 +118,20 @@
     "Owner's order of 10 November 2026, 08:28Z: \"Deploy and then stop cleanly\" (CLAUDE.md order 1). The launcher trig_01ChLd51gPMwzsKrXifYfkYj (08:30Z) and the watchdog trig_016aHfeAQkYXB6Z5X361irkE are disabled by the overseer and stay disabled; never re-enable them. One final lead cycle (cycle 50), started by the overseer by hand, merges what is ready; after it the program is stopped.",
     "Restarted by the owner on 9 November 2026, on Fable 5.2 only (CLAUDE.md orders 1 and 4). Launcher trig_01ChLd51gPMwzsKrXifYfkYj and watchdog trig_016aHfeAQkYXB6Z5X361irkE, created at 21:32Z after the restart was on main. The pair created at 20:55Z (trig_015MfKt65r6dHc7ozcWK9gRj, trig_01TrtGdoG6u7tDQe4Yn6BLpF) started no cycle and is disabled, like the older ones; never re-enable any of them (lead.md)."
   ],
-  "next_step": "Review whichever of WM1 (M121), AC1 (M122), GR1 (M123) marks ready first; LL1's review waits until 3D1-WM1-buildings merges (D35), then add world_model.gdshader to 3D1-LL1-light's exceptions (LL1-R12). Start SM1 on 3D3-SM1-polish in the next seat that frees, then KT1 on 3D1-KT1-polish (OV-R20).",
+  "next_step": "Review whichever of WM1 (M121 items 2-4; D38: the vault's 20/20 no longer blocks), AC1 (M122), GR1 (M123) marks ready first. After 3D1-WM1-buildings merges: start WM1 on 3D1-WM1-vault (Opus 5.5 high) and review LL1 (D35; add world_model.gdshader to 3D1-LL1-light's exceptions, LL1-R12). Start SM1 on 3D3-SM1-polish in the next seat that frees, then KT1 on 3D1-KT1-polish (OV-R20).",
   "seen": {
-    "at": "2026-12-08T16:40:38Z",
+    "at": "2026-12-08T18:17:09Z",
     "heads": {
-      "claude/3d-actors": "520501f4d7af6c857e2d50f68ac177de3d275c84",
+      "claude/3d-actors": "15ea0f3c57aec2cea69a79bad220a15c9dc1b453",
       "claude/3d-camera": "18ae7ba4d527593a82b80c10b3c82e0f0d7e1610",
       "claude/3d-character-screens": "6053b249bee313648da3509142eeb2ba738bb62f",
       "claude/3d-characters": "35d6ae8f5b84a4d75636f68270848b0949c111f3",
       "claude/3d-characters-2": "933123b54b85f8cddc66b1131f65cb357c63f4ab",
       "claude/3d-data": "f97f6737d84dc9e31fea85984ea44de76555dff0",
-      "claude/3d-ground": "25c7209205c170c5de7020f13c6d20595ed740ae",
+      "claude/3d-ground": "e56be00ddc1c80e60d146540bbb2a4255113ef29",
       "claude/3d-kit": "f019902f46609bd21f7ce671f10074ba7d675087",
       "claude/3d-law-fx": "358a1f08179d315ec69ff5dcb037e34e89ee7a2b",
-      "claude/3d-light": "00f024eaeb0b04eddd43d9d16b4bcb06196d7d57",
+      "claude/3d-light": "749d90b71e94c46a31a081ff4eab77a8a7459246",
       "claude/3d-look": "815e381279f5fdb9952b28866ed6dc4121f2b1d5",
       "claude/3d-mask": "d650805b76436d9a529dcdd68da2b1f8728042ce",
       "claude/3d-measure": "d7780abf4370be989ff2a3169b1b42cc8d886062",
@@ -138,7 +141,7 @@
       "claude/3d-sight": "9267f010c93ea77a919daea106d97ff69db9e1d4",
       "claude/3d-stealth-markers": "e26f06bf90e63e0ec16bed8376ad72b4657467b5",
       "claude/3d-universe": "8d38c65e16196661441a4471fc406d82ce181edc",
-      "claude/3d-world-models": "db5aabf5fdc8e7df84877eaa937d633592ca9c86",
+      "claude/3d-world-models": "3cb43249ab96ea84a10709b981d15374bc8f96b5",
       "claude/auth": "162e29d2b42a74df530e73e5a4db4b5410897275",
       "claude/db-cost": "1a033fe3d77dd294c53ef27cb1553bc5c754b4c2",
       "claude/docs": "2e0eededbbc1e3c53ba9a4dea3647de87b7ef11b",

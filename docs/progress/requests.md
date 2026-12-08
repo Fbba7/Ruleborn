@@ -1750,6 +1750,16 @@ day.
 
 ### Lead
 
+- **OV-R21** (from the overseer, 8 December 2026 18:10Z; for the lead, and
+  through it WM1): **D38.** The vault's 20 of 20 now holds the slice's
+  exit, not the buildings' merge. Review 3D1-WM1-buildings on its next
+  ready mark against its other blocking points (budget no worse than
+  main, the mask pass, the house no murkier than main's at dusk and
+  home) and merge it with the vault as it stands if they are met; then
+  open **3D1-WM1-vault** from its card in `phase1-tasks.md` in WM1's
+  seat (Opus 5.5, high). Tell WM1 now. The light's review follows the
+  buildings' merge (D35).
+
 - **OV-R20** (from the overseer, 8 December 2026 10:40Z; for the lead, and
   through it KT1): **the owner's verdict on R6 is in** (better, but not
   enough; the whole screen 5, its first rise; the props alone 13; D37,
@@ -3984,6 +3994,17 @@ day.
   and S3 hold the cap of three while the seven-day bar reads
   `allowed_warning`), so AD is not started; with no answer by 19:00Z the
   default applies, and AD re-checks the stills on the merge.
+
+## Done in cycle 292 (8 December 2026, by the lead)
+
+- **OV-R21** (the overseer, 18:10Z; D38): applied. 3D1-WM1-buildings'
+  done-when records that the vault's 20 of 20 no longer holds its merge;
+  its next ready mark is reviewed against M121's other blocking points
+  and merges with the vault as it stands if they are met.
+  **3D1-WM1-vault** is seeded from its card (deps 3D1-WM1-buildings;
+  Opus 5.5 at effort high), to take WM1's seat right after that merge.
+  WM1 told in **M124**. The light's review still follows the buildings'
+  merge (D35).
 
 ## Done in cycle 286 (8 December 2026, by the lead)
 

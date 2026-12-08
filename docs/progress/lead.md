@@ -226,10 +226,10 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxoWrVfHqbALyWJcj2b` (cycle 290,
-8 December 2026 from about 16:38Z, started by the launcher).
-Cycle 289's was `session_01SNkKxntK3xKMzwaT4Ztzt9` (8 December 2026 from
-about 16:13Z).
+Latest lead cycle session: `session_01SNkKxquz6bcvwt5QZnTzm2` (cycle 292,
+8 December 2026 from about 18:14Z, started by the launcher).
+Cycle 291's was `session_01SNkKxopvBgGpYPcotJPXjj` (8 December 2026 from
+about 17:50Z).
 Cycle 288's was `session_01SNkKxoMMFXN2fyvwRPqgkT` (8 December 2026 from
 about 15:14Z).
 Cycle 287's was `session_01SNkKxqq6urpwUqkK6qhGX7` (8 December 2026 from
@@ -1337,6 +1337,35 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
+- **Cycle 292**, 8 December 2026, from about 18:14Z (session
+  `session_01SNkKxquz6bcvwt5QZnTzm2`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged, nothing started.**
+  OV-R21 (D38) applied: the vault's 20 of 20 moves from
+  3D1-WM1-buildings' merge to the slice's exit; the buildings' done-when
+  records it, **3D1-WM1-vault** is seeded from its card (after the
+  buildings, WM1's seat, Opus 5.5 high), and WM1 is told in M124. No
+  builder is ready and the four seats are full, every session pushing
+  within the hour: WM1 on M121 (vault round 34 meets item 1; Q12 on the
+  heist pictures fixed, realm_home and Q5 next, full checks before
+  20:00Z); AC1 on M122 (full checks on bdb8cb0c); GR1 on M123 (code
+  review answered, budget trace); LL1 heartbeats, waiting for the
+  buildings' merge (D35). 3D3-SM1-polish, then 3D1-KT1-polish, wait for a
+  free seat. Main's code did not move, so the pages were not
+  republished.
+
+- **Cycle 291**, 8 December 2026, from about 17:50Z (session
+  `session_01SNkKxopvBgGpYPcotJPXjj`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged, nothing started.** No
+  builder is ready and the four seats are full. The status files of WM1,
+  AC1 and GR1 were past their `expected_next_update_by`, but each session
+  is working and pushed within the hour: WM1 on M121 (vault round 34 at
+  922850a6 meets item 1; realm_home's Q12 next); AC1 on M122 (rounds 17
+  to 20 and review fixes at bdb8cb0c, full checks running on it); GR1 on
+  M123 (round 18 at 22ffa0bd; heist_close c2 and realm_home Q12 next).
+  LL1 heartbeats (749d90b7), waiting for 3D1-WM1-buildings' merge (D35).
+  No new request. 3D3-SM1-polish, then 3D1-KT1-polish, wait for a free
+  seat. Main's code did not move, so the pages were not republished.
+
 - **Cycle 290**, 8 December 2026, from about 16:38Z (session
   `session_01SNkKxoWrVfHqbALyWJcj2b`, started by the launcher; Opus 5.5
   at effort medium by order 7). **Nothing merged, nothing started.** No
@@ -1347,50 +1376,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   waiting for 3D1-WM1-buildings' merge (D35). No new request.
   3D3-SM1-polish, then 3D1-KT1-polish, wait for a free seat. Main's code
   did not move, so the pages were not republished.
-
-- **Cycle 289**, 8 December 2026, from about 16:13Z (session
-  `session_01SNkKxntK3xKMzwaT4Ztzt9`, started by the launcher; Opus 5.5
-  at effort medium by order 7). **Nothing merged, nothing started.** No
-  builder is ready and the four seats are full: the fresh sessions of
-  cycle 288 claimed their send-backs (WM1 M121 at 10aacccd, AC1 M122 at
-  200aca87, GR1 M123 at 621f0bb6) and are working; LL1 heartbeats,
-  waiting for 3D1-WM1-buildings' merge (D35). 3D3-SM1-polish, then
-  3D1-KT1-polish, wait for a free seat. Main's code did not move, so the
-  pages were not republished.
-
-- **Cycle 288**, 8 December 2026, from about 15:14Z (session
-  `session_01SNkKxoMMFXN2fyvwRPqgkT`, started by the launcher; Opus 5.5
-  at effort medium by order 7). **Nothing merged.** Cycle 287
-  (`session_01SNkKxqq6urpwUqkK6qhGX7`) set a merge lock on candidate
-  f79d343a (3D1-AC1-actors) and died, disconnected while waiting on a
-  command's approval; its lock expired at 15:25Z and this cycle cleared
-  it. Its session could not be interrupted (the interrupt was refused):
-  if someone approves its pending command it may resume, and it must
-  then find this cycle's write-up and stop. The three ready tasks were
-  each reviewed by a verifier on Opus 5.5 at effort high, and all three
-  went back (verdicts.md, 15:50Z to 16:10Z):
-  - 3D1-WM1-buildings at 0daf6869 (candidate 82b94e16; M121): the
-    budget, the mask pass and the vault's size are met, the blind pairs
-    clear or slight, none worse; but the vault scores 17 of 20 at play
-    and close against the card's 20 (the dome overhangs a dark drum with
-    no plinth), and Q12 got worse.
-  - 3D1-AC1-actors at 59eb6add (M122, state resync): heist_play went to
-    main in the blind pair (clear) and heist_world (slight), because the
-    guards lost their saturated sash; Q3 under 5% holds in only 5 of 19
-    figure readings.
-  - 3D1-GR1-ground at 3792b147 (M123): heist_play gains nothing in the
-    blind pair (the drift reads as faint flat stamps), realm_home's Q12
-    is worse than main, and island_builder items remain. GR1-R5 (loosen
-    ground_tests.gd:264) is refused: no test is loosened.
-  The three builders' sessions were idle with nothing unpushed, so each
-  got a fresh session on its send-back at Opus 5.5 effort high (order 7):
-  WM1 `session_01SNkKxom2XxKGrMduwe6caF`, AC1
-  `session_01SNkKxmvWEcie7rN8W5FNBc`, GR1
-  `session_01SNkKxpC2wKV2hMcvncBpqt`. The send-backs were pushed to main
-  (7e72ff03) before the sessions were created. LL1 waits for WM1's merge
-  (D35). The four seats are full; 3D3-SM1-polish and 3D1-KT1-polish
-  (OV-R20) wait for the next free seat. Main's code did not move, so the
-  audit and roadmap pages were not republished.
 
 - **Restart, 7 December 2026** (the overseer). The owner restarted the
   program on the 3D quality plan, with the video audit of 3 December
