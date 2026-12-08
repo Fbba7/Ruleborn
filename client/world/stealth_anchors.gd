@@ -504,6 +504,7 @@ func _draw_pops(m: float, calm: bool) -> void:
 		FxPen.string(self, font, Vector2(box.position.x, box.position.y + px * 1.0), str(mk["words"]),
 			HORIZONTAL_ALIGNMENT_CENTER, box.size.x, px, Color(Color.WHITE, alpha))
 	_draw_alarm(m, calm)
+	_draw_badges(m, calm)
 
 
 ## Each alarm step (L-D4-S31-05): the alarm panel's glow, and a ring at the
@@ -519,12 +520,43 @@ func _draw_alarm(m: float, calm: bool) -> void:
 		var ring := FxPen.rounded(box, m * 0.25)
 		ring.append(ring[0])
 		var bw := maxf(4.0, m * 0.12)
-		FxPen.polyline(self, ring, Color(FxSkin.ALARM_DEEP, a * 0.3), bw + m * 0.15)
+		FxPen.polyline(self, ring, Color(FxSkin.ALARM_DEEP, a * 0.45), bw + m * 0.15)
 		FxPen.polyline(self, ring, Color(FxSkin.ALARM, a), bw)
+		# A hot core along the rim (M108), so the swell reads at play size.
+		FxPen.polyline(self, ring, Color(1.0, 0.9, 0.92, a), maxf(2.0, m * 0.05))
 	for mk in alarm.marks(self, m, calm):
 		var a: float = mk["alpha"]
 		FxPen.polygon(self, StealthAlarm.band_of(mk, true), Color(FxSkin.ALARM_DEEP, a * 0.6))
 		FxPen.polygon(self, StealthAlarm.band_of(mk, false), Color(FxSkin.ALARM, a))
+
+
+## Each step's cause badge (M108): a red pill with the cause's icon and the
+## levels it added, under the panel's ripple or above a placed ring.
+func _draw_badges(m: float, calm: bool) -> void:
+	var font := FxSkin.words()
+	for b in alarm.badges(self, m, calm):
+		var a: float = b["alpha"]
+		var box: Rect2 = b["box"]
+		var s: float = b["scale"]
+		box = Rect2(box.get_center() - box.size * s * 0.5, box.size * s)
+		var h := box.size.y
+		var pill := FxPen.rounded(box, h * 0.5)
+		# A soft red glow behind it, so it stands off the sky and the ground.
+		var halo := m * 0.22
+		FxPen.polygon(self, FxPen.rounded(box.grow(halo), h * 0.5 + halo), Color(FxSkin.ALARM, a * 0.35))
+		FxPen.polygon(self, FxPen.rounded(box.grow(maxf(2.0, m * 0.04)), h * 0.5 + m * 0.04),
+			Color(FxSkin.INK_LINE, a * 0.85))
+		FxPen.polygon(self, pill, Color(FxSkin.ALARM_DEEP, a))
+		var edge := pill.duplicate()
+		edge.append(edge[0])
+		FxPen.polyline(self, edge, Color(FxSkin.ALARM, a), maxf(2.0, m * 0.04))
+		var square := Rect2(box.position + Vector2(h * 0.12, h * 0.1), Vector2(h * 0.8, h * 0.8))
+		for poly in StealthAlarm.icon(str(b["cause"]), square):
+			FxPen.polygon(self, poly, Color(Color.WHITE, a))
+		var px := int(h * 0.62)
+		var left := square.end.x
+		FxPen.string(self, font, Vector2(left, box.position.y + h * 0.5 + px * 0.36), "+%d" % int(b["n"]),
+			HORIZONTAL_ALIGNMENT_CENTER, box.end.x - left - h * 0.15, px, Color(Color.WHITE, a))
 
 
 ## A band along a circle's arc, from `from` to `to` degrees (y down,

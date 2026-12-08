@@ -10,9 +10,16 @@ extends RefCounted
 ## The panel pulses with every step. Under reduced motion the rings stand still
 ## and fade.
 
-## How long a step's ping runs, and how long the panel pulses.
-const PING := 1.2
-const PULSE := 0.6
+## How long a step's ping runs. The panel's rim holds at full for HOLD
+## seconds after a step (M108: a swell that stays long enough to read at play
+## size), then fades over PULSE. A step's cause badge stands for BADGE
+## seconds, popping in over POP and fading over its last FADE.
+const PING := 2.0
+const HOLD := 0.8
+const PULSE := 0.8
+const BADGE := 1.8
+const POP := 0.15
+const FADE := 0.4
 
 ## The steps still shown: {level, cause, t, at: Vector3 (only with a place)}.
 var steps: Array[Dictionary] = []
@@ -62,11 +69,12 @@ func read(view: WorldView, replay: RulebornReplay, now: float) -> void:
 	_level = level
 
 
-## The panel's pulse now, 1 at a fresh step falling to 0 over PULSE seconds.
+## The panel's pulse now, 1 at a fresh step, held for HOLD seconds, then
+## falling to 0 over PULSE seconds.
 func pulse(now: float) -> float:
 	var out := 0.0
 	for k in steps:
-		out = maxf(out, 1.0 - clampf((now - float(k["t"])) / PULSE, 0.0, 1.0))
+		out = maxf(out, 1.0 - clampf((now - float(k["t"]) - HOLD) / PULSE, 0.0, 1.0))
 	return out
 
 
@@ -111,7 +119,7 @@ func marks(anchors: StealthAnchors, m: float, calm: bool) -> Array[Dictionary]:
 	var room := anchors._room()
 	var foot := Vector2(rect.get_center().x, maxf(rect.end.y, room.position.y)) if rect.size.x > 0.0 \
 		else Vector2(anchors.size.x * 0.5, room.position.y)
-	var w := maxf(4.0, m * 0.09)
+	var w := maxf(5.0, m * 0.13)
 	var cam := anchors._cam()
 	for k in steps:
 		var u := clampf((anchors._time - float(k["t"])) / PING, 0.0, 1.0)
@@ -152,6 +160,103 @@ func marks(anchors: StealthAnchors, m: float, calm: bool) -> Array[Dictionary]:
 			to = 180.0 - from
 		out.append({"level": int(k["level"]), "cause": str(k["cause"]), "at": at, "r": r, "ry": ry, "w": w,
 			"from": from, "to": to, "alpha": 1.0 - u, "from_panel": from_panel})
+	return out
+
+
+## Each step's cause badge now (M108: what raised the alarm reads at play
+## size): {cause, box (in the anchors' pixels), alpha, scale, n}. A step from
+## the panel hangs its badge under its ripple, below the panel; a placed step
+## stands its badge above its ring. Steps from the panel at the same moment
+## share one badge (n counts them). Each badge stands BADGE seconds, pops in
+## over POP (not under reduced motion) and fades over its last FADE, and stays
+## in the playfield, clear of the panels.
+func badges(anchors: StealthAnchors, m: float, calm: bool) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	var mks := marks(anchors, m, calm)
+	var px := clampf(m * 0.75, 24.0, 64.0)
+	var size := Vector2(px * 2.3, px * 1.25)
+	var shared := -1
+	for i in mini(mks.size(), steps.size()):
+		var age := anchors._time - float(steps[i]["t"])
+		if age >= BADGE:
+			continue
+		var mk: Dictionary = mks[i]
+		var at: Vector2 = mk["at"]
+		var alpha := clampf((BADGE - age) / FADE, 0.0, 1.0)
+		var scale := 1.0 if calm else 1.0 + 0.3 * (1.0 - clampf(age / POP, 0.0, 1.0))
+		if bool(mk["from_panel"]):
+			if shared >= 0:
+				var b: Dictionary = out[shared]
+				if is_equal_approx(float(steps[i]["t"]), float(b["t"])):
+					b["n"] = int(b["n"]) + 1
+					continue
+			var box := Rect2(Vector2(at.x - size.x * 0.5, at.y + m * 0.75), size)
+			box.position += anchors.into_playfield(box)
+			shared = out.size()
+			out.append({"cause": str(mk["cause"]), "box": box, "alpha": alpha, "scale": scale, "n": 1,
+				"t": float(steps[i]["t"])})
+		else:
+			var box := Rect2(Vector2(at.x - size.x * 0.5, at.y - m * 0.9 - size.y), size)
+			box.position += anchors.into_playfield(box)
+			out.append({"cause": str(mk["cause"]), "box": box, "alpha": alpha, "scale": scale, "n": 1,
+				"t": float(steps[i]["t"])})
+	return out
+
+
+## A cause's icon in `box`, as filled polygons: a clock face with its hands
+## (Clock), an eye (Found), a bell (Bell). Rings are drawn as quads, so each
+## polygon fills without holes.
+static func icon(cause: String, box: Rect2) -> Array[PackedVector2Array]:
+	var out: Array[PackedVector2Array] = []
+	var c := box.get_center()
+	var r := minf(box.size.x, box.size.y) * 0.42
+	match cause:
+		"Found":
+			# The eye's almond outline, then its pupil.
+			var n := 16
+			var lid := r * 0.14
+			for side: float in [-1.0, 1.0]:
+				for k in n:
+					var a0 := lerpf(-1.0, 1.0, float(k) / n)
+					var a1 := lerpf(-1.0, 1.0, float(k + 1) / n)
+					var p0 := Vector2(a0 * r, side * r * 0.62 * (1.0 - a0 * a0))
+					var p1 := Vector2(a1 * r, side * r * 0.62 * (1.0 - a1 * a1))
+					var nrm := (p1 - p0).orthogonal().normalized() * lid
+					out.append(PackedVector2Array([c + p0 - nrm, c + p1 - nrm, c + p1 + nrm, c + p0 + nrm]))
+			out.append(_disc(c, r * 0.3, 12))
+		"Bell":
+			# The bell's dome and flare, then its clapper.
+			var body := PackedVector2Array()
+			var top := c + Vector2(0, -r * 0.95)
+			for k in 9:
+				var a := PI + PI * float(k) / 8.0
+				body.append(top + Vector2(cos(a) * r * 0.5, (sin(a) + 1.0) * r * 0.5))
+			body.append(c + Vector2(r * 0.55, r * 0.4))
+			body.append(c + Vector2(r * 0.9, r * 0.62))
+			body.append(c + Vector2(-r * 0.9, r * 0.62))
+			body.append(c + Vector2(-r * 0.55, r * 0.4))
+			out.append(body)
+			out.append(_disc(c + Vector2(0, r * 0.82), r * 0.2, 10))
+		_:
+			# The clock's face as a ring of quads, then its two hands.
+			var n := 20
+			var t := r * 0.17
+			for k in n:
+				var d0 := Vector2.from_angle(TAU * float(k) / n)
+				var d1 := Vector2.from_angle(TAU * float(k + 1) / n)
+				out.append(PackedVector2Array([c + d0 * (r - t), c + d1 * (r - t), c + d1 * r, c + d0 * r]))
+			var hw := r * 0.09
+			out.append(PackedVector2Array([c + Vector2(-hw, hw), c + Vector2(-hw, -r * 0.62),
+				c + Vector2(hw, -r * 0.62), c + Vector2(hw, hw)]))
+			out.append(PackedVector2Array([c + Vector2(-hw, -hw), c + Vector2(r * 0.5, -hw),
+				c + Vector2(r * 0.5, hw), c + Vector2(-hw, hw)]))
+	return out
+
+
+static func _disc(c: Vector2, r: float, n: int) -> PackedVector2Array:
+	var out := PackedVector2Array()
+	for k in n:
+		out.append(c + Vector2.from_angle(TAU * float(k) / n) * r)
 	return out
 
 

@@ -200,7 +200,8 @@ func _go() -> void:
 				past += 1
 				if past > 6:
 					break
-		print("alarm step ", w.alarm(), " tick ", w.tick())
+		var steps: Array = w.call("alarm_steps") if w.has_method("alarm_steps") else []
+		print("alarm step ", w.alarm(), " tick ", w.tick(), " causes ", steps)
 	# The landing's drop from the whole realm is long over by the moment shot.
 	view.set_zoom(int(OS.get_environment("ZOOM")) if OS.get_environment("ZOOM") != "" else 1)
 	if OS.get_environment("ORDER") != "":

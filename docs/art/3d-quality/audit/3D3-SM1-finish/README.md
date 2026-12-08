@@ -85,9 +85,9 @@ of three causes:
 
 | Cause | When | What the screen shows |
 |---|---|---|
-| `Clock` | One level every 30 s from tick 0. It has no place in the world. | A half ring hangs from the alarm panel's foot into the playfield, and the panel glows. |
-| `Found` | A guard finds a knocked-out guard. | A ring on the ground at the body's tile, and one on screen; the panel glows. |
-| `Bell` | A crew member bumps a bell post. | A ring on the ground at the bell post's tile, and one on screen; the panel glows. |
+| `Clock` | One level every 30 s from tick 0. It has no place in the world. | A half ring hangs from the alarm panel's foot into the playfield, the panel glows, and a clock badge hangs under the panel. |
+| `Found` | A guard finds a knocked-out guard. | A ring on the ground at the body's tile, and one on screen; the panel glows, and an eye badge stands above the ring. |
+| `Bell` | A crew member bumps a bell post. | A ring on the ground at the bell post's tile, and one on screen; the panel glows, and a bell badge stands above the ring. |
 
 A guard seeing the crew does not raise the alarm by itself, and neither does a
 ward. So the card's "the guard who saw, the ward that rang" applies only to the
@@ -165,6 +165,10 @@ hidden order, and was not told which was the after:
 | Round 6 (A branch, B main) | the same two, order swapped | the branch is better, gain slight; line 9: 1 and 1 |
 | Round 7 (A main, B branch) | the same moment, round 7 | main is better, gain slight; line 9: 1 and 1 |
 | Round 7 (A branch, B main) | the same two, order swapped | the branch is better, gain slight; line 9: 1 and 1 |
+| Round 8 (A main, B branch) | `before_heist_play.jpg` (main at its own moment) and `round8_heist_play.jpg` | the branch is better, gain **clear** |
+| Round 8 (A branch, B main) | the same two, order swapped | the branch is better, gain **clear** |
+| Round 8, same moment (A main, B branch) | main's code and round 8's, both at tick 907 | the branch is better, gain **clear**; whole picture 12 and 13 |
+| Round 8, same moment (A branch, B main) | the same two, order swapped | the branch is better, gain **clear**; whole picture 13 and 11 |
 
 The D32 check is the before-and-after: before the task against after it, read
 **clear** at round 1 and at round 3. From round 4 on, each round was also
@@ -173,6 +177,37 @@ That is a stricter check: main already has 3D3-SM1-orders, and the moment
 shows the alarm step, which main draws with no mark at all. Those reads are
 slight either way. The judges mark the alarm signal and the caught chip as
 the branch's plus and its finish as its minus.
+
+**Round 8 (send-back M108)** reads **clear** in all four checks, against
+main at its own moment and against main's code at the same moment, each with
+the order swapped. The alarm step's cause now reads at play size:
+
+- **A cause badge.** Each step shows what raised the alarm: a clock, an eye
+  or a bell, with "+1" (one level). It stands 1.8 s, pops in over 0.15 s (not
+  under reduced motion) and fades over its last 0.4 s. A step from the panel
+  hangs its badge under the panel; a placed step stands it above its ring. At
+  a phone's metre (72 px) it is 0.94 m tall, with a soft alarm halo. Its test
+  failed first (37.8 px tall at a phone's metre, against at least 50.4 px).
+- **The panel's rim holds.** The rim stays at full for 0.8 s after a step,
+  with a light core, then fades over 0.8 s (it was 0.6 s, fading at once).
+  The ripple runs 2.0 s (was 1.2 s), and its stroke is 0.13 m (was 0.09 m).
+  Its test checks the pulse at 0.5 s, where the old timings gave 0.17.
+
+At tick 907 the step is the clock's first rise (`alarm_steps()`:
+`{level 1, tick 900, cause Clock}`, printed by the shot), so the badge's
+clock is the true cause. The round 8 judges listed these minuses for the
+branch:
+
+1. The clock badge sits beside the "Your Carrier was caught" callout, and two
+   judges read the two as different causes for one step. They are: the
+   capture does not raise the alarm here, the clock does. The callout is the
+   capture item's (D7-S31-08), and it is the same on main.
+2. The callout's words are small at 540 px.
+3. Nothing ties the panel's badge to the world, because a clock step has no
+   place in the world.
+4. The rim's halo reaches under the "Tap crew, then ground" hint, which
+   stands right under the alarm panel (round 7's first minus, passed to the
+   lead).
 
 The final judge listed these minuses:
 
@@ -264,6 +299,7 @@ clear.
 | 5 | `round5_heist_play.jpg`, `round5_alarm_crop.jpg` (6713aba0) | The ripple from the panel runs flat under the HUD's foot, no deeper than 0.6 m, and the glow is a hollow frame. Its test failed first (111.0 px deep against the most allowed, 36.0 px). Judged blind against main: slight either way. | 1 |
 | 6 | `round6_heist_play.jpg`, `round6_alarm_crop.jpg` (2016f51a) | The glow is a rim that hugs the panel, at most 0.14 m out. Its test failed first (22.1 px against the most allowed, 10.8 px). Both blind judges preferred the branch, gain slight. | 1 |
 | 7 | `round7_heist_play.jpg`, `round7_alarm_crop.jpg` (66057614) | The ripple tapers to nothing at both ends, a crescent rather than a line running behind the panels. Its test failed first (12.0 px wide at the ends, the same as the middle). `alarm_ping_realtime.mp4` was made again. Blind against main: slight either way. | 1 |
+| 8 | `round8_heist_play.jpg`, `round8_alarm_crop.jpg` (send-back M108) | A cause badge per step (clock, eye or bell, "+1"), sized for a phone's metre, with a halo; the panel's rim holds at full for 0.8 s with a light core; the ripple runs 2.0 s with a thicker stroke. The badge's size test failed first. Blind: the branch is better, gain **clear**, four checks of four. | 1 |
 
 Rounds 1 to 4 were scored by SM1. Rounds 5 to 7 carry the blind judges' line 9
 score, the same for both pictures: the line counts the world's made things,

@@ -28,6 +28,9 @@ func run() -> void:
 	await _placed_in_playfield()
 	await _calm_and_restart()
 	await _panel_found()
+	await _glow_held()
+	await _cause_badge()
+	await _badge_per_cause()
 
 
 ## A heist with its crew landed, stepped to the tick before the alarm's first
@@ -492,4 +495,125 @@ func _panel_found() -> void:
 	check.call("the alarm's pulse finds the HUD's alarm panel of the screen holding the view",
 		want.size() == 1 and got == want[0] and got.size.x > 0.0, "%s vs %s" % [got, want])
 	screen.queue_free()
+	await tree.process_frame
+
+
+## Send-back M108: the step's cue reads at play size. The panel's rim holds at
+## full for most of a second before it fades, with a light core inside its red
+## (not only a thin red line), and the ripple's stroke is a good tenth of a
+## metre wide.
+func _glow_held() -> void:
+	var replay := _heist()
+	var view := _view(replay)
+	await tree.process_frame
+	await tree.process_frame
+	var a := view.anchors as StealthAnchors
+	var panel := Rect2(200, 40, 140, 70)
+	a.alarm.panel = func() -> Rect2: return panel
+	a.tick(0.0)
+	await _to_step(view, replay)
+	var m := a._metre()
+	var w := float(a.alarm.marks(a, m, false)[0]["w"]) if a.alarm.marks(a, m, false).size() == 1 else 0.0
+	a.tick(0.5)
+	var held := a.alarm.pulse(a._time)
+	FxPen.begin(a)
+	a._draw_alarm(m, false)
+	var pen := FxPen._pen(a)
+	var core := 0
+	for i in pen.points.size():
+		var c := pen.colours[i]
+		var q := pen.points[i]
+		var near := q.x > panel.position.x - m * 0.3 and q.x < panel.end.x + m * 0.3 \
+			and q.y > panel.position.y - m * 0.3 and q.y < panel.end.y + m * 0.3
+		if near and c.a > 0.6 and minf(c.r, minf(c.g, c.b)) > 0.75:
+			core += 1
+	pen.indices = PackedInt32Array()
+	FxPen.end(a)
+	check.call("an alarm step's panel rim holds at full for half a second, with a light core, and its ripple's "
+			+ "stroke reads at play size (send-back M108)", held >= 0.95 and core > 0 and w >= m * 0.12,
+		"pulse %.2f at 0.5 s, %d core points, ripple %.1f px, metre %.1f" % [held, core, w, m])
+	view.queue_free()
+	await tree.process_frame
+
+
+## Send-back M108: the step names its cause at play size. A step of the clock
+## hangs a badge (the clock's icon and the rise) just under the alarm panel, in
+## the playfield, off every panel and on the screen; it holds, then fades, and
+## under reduced motion it does not pop.
+func _cause_badge() -> void:
+	var replay := _heist()
+	var view := _view(replay)
+	await tree.process_frame
+	await tree.process_frame
+	var a := view.anchors as StealthAnchors
+	var panel := Rect2(200, 40, 140, 70)
+	var panels := [panel, Rect2(16, 40, 170, 120), Rect2(354, 40, 170, 96), Rect2(16, 170, 508, 40)]
+	a.alarm.panel = func() -> Rect2: return panel
+	a.keep_off = func() -> Array: return panels
+	a.tick(0.0)
+	await _to_step(view, replay)
+	var m := a._metre()
+	var room := a._room()
+	var got := a.alarm.badges(a, m, false)
+	var b: Dictionary = got[0] if got.size() == 1 else {}
+	var box: Rect2 = b.get("box", Rect2())
+	var clear := panels.all(func(r: Rect2) -> bool: return not box.intersects(r))
+	var placed := str(b.get("cause", "")) == "Clock" and box.size.y >= m * 0.5 and box.position.y >= room.position.y \
+		and Rect2(Vector2.ZERO, a.size).encloses(box) and clear \
+		and absf(box.get_center().x - panel.get_center().x) <= panel.size.x * 0.5 \
+		and box.position.y - room.position.y <= m * 2.0
+	a.tick(0.7)
+	var holds: bool = a.alarm.badges(a, m, false).size() == 1 and float(a.alarm.badges(a, m, false)[0]["alpha"]) >= 0.95
+	var calm := a.alarm.badges(a, m, true)
+	var still := calm.size() == 1 and is_equal_approx(float(calm[0]["scale"]), 1.0)
+	# At a phone's metre (about 72 px on a 1080 px wide screen) the badge stands
+	# at least 0.7 m tall, so its icon reads at play size (heist_play, M108).
+	var phone := a.alarm.badges(a, 72.0, true)
+	var tall: float = (phone[0]["box"] as Rect2).size.y if phone.size() == 1 else 0.0
+	still = still and tall >= 72.0 * 0.7
+	a.tick(StealthAlarm.BADGE)
+	var gone := a.alarm.badges(a, m, false).is_empty()
+	check.call("an alarm step of the clock hangs a badge naming its cause just under the alarm panel, in the "
+			+ "playfield and off the panels; it holds, then fades (send-back M108)",
+		placed and holds and still and gone,
+		"badge %s, room %s, holds %s, calm %s, gone %s, metre %.1f, %.1f px tall at a phone's metre" % [b, room, holds, calm, gone, m, tall])
+	view.queue_free()
+	await tree.process_frame
+
+
+## Send-back M108: a placed step's badge stands over its source in the world,
+## and each cause draws its own icon (the clock, the found body's eye, the
+## bell), so the badge says why the alarm rose.
+func _badge_per_cause() -> void:
+	var replay := _heist()
+	var view := _view(replay)
+	await tree.process_frame
+	await tree.process_frame
+	var a := view.anchors as StealthAnchors
+	a.alarm.panel = func() -> Rect2: return Rect2(200, 40, 140, 70)
+	var tile := Vector2i((replay.crew()[0]["at"] as Vector2).floor())
+	a.alarm.causes = func(_r: RulebornReplay) -> Array:
+		return [{"level": 1, "tick": replay.tick(), "cause": "Bell", "at": tile}]
+	a.tick(0.0)
+	await _to_step(view, replay)
+	var m := a._metre()
+	var mk := a.alarm.marks(a, m, false)
+	var ring_at: Vector2 = mk[0]["at"] if mk.size() == 1 else Vector2(-1, -1)
+	var got := a.alarm.badges(a, m, false)
+	var b: Dictionary = got[0] if got.size() == 1 else {}
+	var box: Rect2 = b.get("box", Rect2())
+	var over := str(b.get("cause", "")) == "Bell" and box.end.y <= ring_at.y \
+		and absf(box.get_center().x - ring_at.x) <= m * 1.5
+	var sq := Rect2(0, 0, 40, 40)
+	var shapes := {}
+	for cause: String in ["Clock", "Found", "Bell"]:
+		var key := ""
+		for poly: PackedVector2Array in StealthAlarm.icon(cause, sq):
+			key += str(poly.size()) + ":" + str(poly[0].round()) + ";"
+		shapes[cause] = key
+	var differ: bool = shapes["Clock"] != shapes["Found"] and shapes["Found"] != shapes["Bell"] \
+		and shapes["Clock"] != shapes["Bell"] and not str(shapes["Bell"]).is_empty()
+	check.call("an alarm step with a place hangs its badge over its source, and each cause draws its own icon "
+			+ "(send-back M108)", over and differ, "badge %s, ring at %s, icons %s" % [b, ring_at, shapes])
+	view.queue_free()
 	await tree.process_frame
