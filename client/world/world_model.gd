@@ -27,6 +27,8 @@ const BATCH := "model_batch"
 ## one when shown or hidden.
 const BATCH_KEY := "model_batch_key"
 const BATCH_DUE := "model_batch_due"
+## The meta a show-through material keeps its pass in (show_through).
+const THROUGH := "show_through"
 ## The stencil value a sculpted body writes (world_model.gdshader): the
 ## markers' show-through pass draws only where it is set.
 const STENCIL_REF := 1
@@ -101,10 +103,6 @@ static func vault(open: bool, realm_type := "heart", detail := BuildingKit.FULL)
 	set_open(v, open)
 	by_hour(v, 12)
 	return v
-
-
-## The meta a show-through material keeps its pass in (show_through).
-const THROUGH := "show_through"
 
 
 ## The crew's rings and the chosen crew's route, shown through what stands in

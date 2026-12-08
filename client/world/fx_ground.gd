@@ -10,6 +10,9 @@ extends RefCounted
 ## where it looks (§21.12) without lines across the island (the design's calm
 ## middle); the shown guard's whole sight is the overlay's.
 const FAN_REACH := 1.6
+## The meta the vault keeps of where it stood and whether it was open when
+## its batch was last asked for (pieces).
+const BATCHED_AS := "batched_as"
 
 
 ## §21.12: "Sharp edges, no gradients. A tile is inside or outside": each
@@ -189,11 +192,6 @@ static func order_goal(view: WorldView, i: int) -> Vector2:
 			_:
 				return Vector2(-1, -1)
 	return Vector2(-1, -1)
-
-
-## The meta the vault keeps of where it stood and whether it was open when
-## its batch was last asked for (pieces).
-const BATCHED_AS := "batched_as"
 
 
 ## The pylons, each standing or broken, and the wards, each live or down, as
