@@ -24,7 +24,7 @@ export function writeGlb(file, rootName, nodes, materialName) {
   };
   const addAccessor = (typed, type, comp, target, minmax) => {
     const view = addView(typed, target);
-    const per = { SCALAR: 1, VEC2: 2, VEC3: 3 }[type];
+    const per = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4 }[type];
     const acc = { bufferView: view, componentType: comp, count: typed.length / per, type };
     if (minmax) {
       const mn = Array(per).fill(Infinity), mx = Array(per).fill(-Infinity);
@@ -51,6 +51,9 @@ export function writeGlb(file, rootName, nodes, materialName) {
       indices: addAccessor(idx, 'SCALAR', nv < 65536 ? 5123 : 5125, 34963, false),
       material: 0,
     };
+    // A piece's moving part (a crest, a lantern): its vertices carry red 1
+    // in COLOR_0, read by world_model.gdshader's motion.
+    if (n.col) prim.attributes.COLOR_0 = addAccessor(new Float32Array(n.col), 'VEC4', 5126, 34962, false);
     meshes.push({ name: n.name, primitives: [prim] });
     const g = { name: n.name, mesh: meshes.length - 1 };
     if (n.translation && n.translation.some((v) => v !== 0)) g.translation = n.translation;

@@ -119,7 +119,9 @@ func _materials(view: WorldView) -> void:
 		load("res://world/creature_glass.gdshader"), load("res://world/creature_fur.gdshader"),
 		load("res://world/creature_blob.gdshader"),
 		# The sculpted, painted models (3D1-WM1-hero-piece): soft shading, no ink (D16).
-		sculpted, load("res://world/world_model_ground.gdshader")]
+		sculpted, load("res://world/world_model_ground.gdshader"),
+		# Their one batch (WorldModel.batch): the same soft look, no ink.
+		WorldModel.BATCH_SHADER, WorldModel.GROUND_BATCH_SHADER]
 	var inks := [load("res://world/outline.gdshader"), load("res://world/kit_outline.gdshader"),
 		load("res://world/creature_outline.gdshader")]
 	var stray := []
@@ -131,7 +133,7 @@ func _materials(view: WorldView) -> void:
 			m = mi.get_surface_override_material(0) as ShaderMaterial
 		if m == null or not (m.shader in kit):
 			stray.append(mi.name)
-		elif m.shader == sculpted:
+		elif m.shader == sculpted or m.shader == WorldModel.BATCH_SHADER:
 			# A sculpted hero feature is drawn soft and never inked (D16).
 			outlined += 1
 			if m.next_pass != null:
