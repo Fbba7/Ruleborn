@@ -43,6 +43,7 @@ func run() -> void:
 	_sculpted_kinds()
 	_hand_over()
 	_dress_kept()
+	_well_lamp_on_pad()
 	_form_shade()
 	_sky_rim()
 	_shadow_turns_not()
@@ -428,6 +429,40 @@ func _dress_kept() -> void:
 		ok = ok and (e[2] if k.ends_with("/3") else not e[2])
 	check.call("a sculpted hearth keeps the kit's lamp post and warm light by its door, its chimney's smoke and, "
 			+ "from level 3, its roof flag, turned with it (3D1-WM1-buildings)", ok, str(r))
+
+
+## The star well's lamp post stands on its paved pad (M121's second item,
+## realm_home): the kit's corner spot (0.48, 0.46) lies past the pad's
+## octagon (apothem 0.58), on the grass, so the lamp's foot, not the well's,
+## set where the well stands. On the pad it stands inside its edge, its foot
+## on the flagstones and its warm light on them; other kinds keep the corner.
+func _well_lamp_on_pad() -> void:
+	var colours := RealmPalette.of("heart")
+	var unit := 2 * 0.92
+	var r: Dictionary = {}
+	for kind: String in ["star_well", "hearth"]:
+		var g := Geo.new()
+		var d := Geo.new()
+		var p := Geo.new()
+		BuildingKit._dress_model(g, kind, Vector3.ZERO, 2, 1, colours, d, p, 0.0, BuildingKit.MID)
+		var foot := Vector2(INF, INF)
+		for layer: Geo in [g, d, p]:
+			var m := layer.mesh()
+			if m == null:
+				continue
+			for v: Vector3 in m.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]:
+				# The lamp's head: the lit box at 0.44 to 0.52 units up.
+				if v.y > 0.4 * unit and v.y < 0.6 * unit and absf(v.x) > 0.2 * unit and v.z > 0.2 * unit:
+					foot = Vector2(minf(foot.x, v.x), minf(foot.y, v.z))
+		var at := (foot + Vector2(0.035, 0.035) * unit) / unit
+		# Its distance out along the octagon's diagonal face.
+		r[kind] = [snappedf(at.x, 0.01), snappedf(at.y, 0.01), snappedf((at.x + at.y) / sqrt(2.0), 0.01)]
+	var well: Array = r["star_well"]
+	var hearth: Array = r["hearth"]
+	var ok := float(well[2]) < 0.56 and maxf(well[0], well[1]) < 0.56
+	ok = ok and absf(float(hearth[0]) - 0.48) < 0.02 and absf(float(hearth[1]) - 0.46) < 0.02
+	check.call("the star well's lamp post stands on its octagonal pad, inside its edge; "
+			+ "other kinds keep the kit's corner (3D1-WM1-buildings, M121)", ok, str(r))
 
 
 ## The vault's sheet line 1 (the review of c37dbc48: its outline weak

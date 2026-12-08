@@ -190,7 +190,12 @@ static func _dress_model(geo: Geo, kind: String, mid: Vector3, side: int, lvl: i
 	b.palette = colours
 	b.style = KitStyle.of(KitStyle.realm_of(colours))
 	b.unit = side * 0.92
-	b._lamp()
+	if kind == "star_well":
+		# On the well's paved pad (an octagon of apothem 0.58), inside its
+		# edge, its foot on the flagstones; the kit's corner is on the grass.
+		b._lamp(0.39, 0.38, 0.03)
+	else:
+		b._lamp()
 	if kind == "hearth":
 		# The smoke from the model's chimney, which stands where the kit's did.
 		b._smoke(0.27, WorldModel.height_at(kind, 0.27, -0.16, 0.05), -0.16)
@@ -470,16 +475,14 @@ func _dress(kind: String) -> void:
 		KitBuildings2.crown(self, kind)
 
 
-## The lamp post at the footprint's front corner, and the warm light it and
-## the door spill onto the ground.
-func _lamp() -> void:
-	var lx := 0.48
-	var lz := 0.46
-	cyl(0.018, 0.014, 0.4, KitStyle.WOOD_DARK, lx, 0, lz, 5)
-	box(0.07, 0.08, 0.07, KitStyle.lit(Color("#FFD27A"), 0.75), lx, 0.44, lz)
-	cone(0.06, 0.05, KitStyle.WOOD_DARK, lx, 0.48, lz, 4)
+## The lamp post at the footprint's front corner (`lx`, `lz`), standing on
+## ground `ly` up, and the warm light it and the door spill onto the ground.
+func _lamp(lx := 0.48, lz := 0.46, ly := 0.0) -> void:
+	cyl(0.018, 0.014, 0.4, KitStyle.WOOD_DARK, lx, ly, lz, 5)
+	box(0.07, 0.08, 0.07, KitStyle.lit(Color("#FFD27A"), 0.75), lx, ly + 0.44, lz)
+	cone(0.06, 0.05, KitStyle.WOOD_DARK, lx, ly + 0.48, lz, 4)
 	glass.ring(place(0, 0.012, 0.5), 0.0, 0.2 * unit, Color(Color("#FFB860"), 0.35), 8)
-	glass.ring(place(lx, 0.014, lz), 0.0, 0.13 * unit, Color(Color("#FFB860"), 0.35), 6)
+	glass.ring(place(lx, ly + 0.014, lz), 0.0, 0.13 * unit, Color(Color("#FFB860"), 0.35), 6)
 
 
 ## The realm's mark on every roof (the design's `topper`, :749–755): crystals

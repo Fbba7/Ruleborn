@@ -376,7 +376,11 @@ func _flatten() -> void:
 	for n in view.world.find_children("*", "GeometryInstance3D", true, false):
 		var g := n as GeometryInstance3D
 		var m := g.material_override as ShaderMaterial
-		if m != null and m.shader != null and m.shader.resource_path.ends_with("kit_ground.gdshader"):
+		if (
+			m != null
+			and m.shader != null
+			and m.shader.resource_path.ends_with("kit_ground.gdshader")
+		):
 			var lanes: Variant = m.get_shader_parameter("lanes")
 			var count: Variant = m.get_shader_parameter("lane_count")
 			_lanes = lanes if lanes != null else _lanes
@@ -425,7 +429,8 @@ func _classify(g: GeometryInstance3D) -> void:
 		var m := g.material_override as ShaderMaterial
 		if m != null and m.shader != null:
 			shader_path = m.shader.resource_path
-		if _ground_piece(shader_path): mode = 1
+		if _ground_piece(shader_path):
+			mode = 1
 		elif g == view._vault or (view._vault and view._vault.is_ancestor_of(g)):
 			cls = Vector3(VAULT, 0, 0)
 		elif g == view._skiff:
@@ -520,7 +525,11 @@ func _town_figure(g: Node) -> bool:
 	while n != null and n != view.get("layers"):
 		if n.get_script() != null and str(n.get_script().get_global_name()) == "StageTown":
 			break
-		if n.has_meta("model") or n.name == &"Body" or n.find_child("Skeleton3D", true, false) != null:
+		if (
+			n.has_meta("model")
+			or n.name == &"Body"
+			or n.find_child("Skeleton3D", true, false) != null
+		):
 			return true
 		n = n.get_parent()
 	return false
@@ -907,7 +916,11 @@ func _classify_stage(g: GeometryInstance3D) -> void:
 		if fig == g or fig.is_ancestor_of(g):
 			figure = true
 			cls = Vector3(SHADOW if _is_shadow(fig, g) else CREW, k, 0)
-		elif g.get_parent() == table and g is MeshInstance3D and (g as MeshInstance3D).mesh is PlaneMesh:
+		elif (
+			g.get_parent() == table
+			and g is MeshInstance3D
+			and (g as MeshInstance3D).mesh is PlaneMesh
+		):
 			# The stage's shadow disc (StageHeroFigure.shadow_disc): a quad
 			# whose radial fade is near clear past 0.4 of its size; drawn
 			# flat as the disc that shows.
