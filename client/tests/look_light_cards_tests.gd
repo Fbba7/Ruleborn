@@ -87,18 +87,22 @@ func _soft() -> void:
 ## dark side, past anything the light pass could take back (the ambient is
 ## added after it). The share falls on the ambient only, so a lit face keeps
 ## all its sun (AO_LIGHT_AFFECT 0), and it eases to the whole sky at night,
-## so a far side never goes black. The render check is the colour test's
-## DARK_SIDE, under shoot.sh.
+## so a far side never goes black. A top turned to the open sky keeps the
+## whole sky too (sky_face, in world space), so a lit roof is not greyed at
+## noon. The render checks are the colour test's DARK_SIDE and NOON_HUE,
+## under shoot.sh.
 func _far_side() -> void:
 	var code := FileAccess.get_file_as_string("res://world/kit_toon.gdshader")
 	var decl := RegEx.create_from_string("uniform float side_sky[^=]*= ([0-9.]+);").search(code)
 	var share := decl.get_string(1).to_float() if decl != null else -1.0
 	var eased := code.contains("float dark = smoothstep(0.6, 1.0, night);") \
-		and code.contains("AO = mix(side_sky, 1.0, dark);")
+		and code.contains("AO = mix(side_sky, 1.0, max(dark, sky_face));")
+	var tops := code.contains("sky_face = smoothstep(") \
+		and code.contains("(MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz).y);")
 	var keeps_sun := code.contains("AO_LIGHT_AFFECT = 0.0;")
-	check.call("a kit piece keeps part of the sky's ambient by day, all of its sun, and the whole sky at night",
-		share >= 0.4 and share <= 0.75 and eased and keeps_sun,
-		"side_sky %.2f, eased by night %s, sun kept %s" % [share, eased, keeps_sun])
+	check.call("a kit wall keeps part of the sky's ambient by day, all of its sun, and the whole sky at night; a top keeps the whole sky",
+		share >= 0.4 and share <= 0.75 and eased and tops and keeps_sun,
+		"side_sky %.2f, eased by night %s, tops spared %s, sun kept %s" % [share, eased, tops, keeps_sun])
 
 
 ## Where nothing glows (a bare island), the cards make no MultiMesh at all,

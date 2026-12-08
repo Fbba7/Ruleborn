@@ -17,14 +17,18 @@ uniform float night = 0.0;
 // The share of the sky's ambient a kit piece keeps by day (M101): the
 // lift brightens the sky as it does the sun, and on a wall turned from the
 // sun that ambient alone stood as bright as main's whole dark side, more
-// than any take-back in the light could undo. The share falls on every
-// face alike (a lit face keeps all its sun, AO_LIGHT_AFFECT is 0), and the
-// night keeps all of it, so a far side never goes black.
+// than any take-back in the light could undo. The share falls on the
+// faces that stand up (a lit face keeps all its sun, AO_LIGHT_AFFECT is 0);
+// a top that faces the open sky keeps all of its blue, or Skyfield's cream
+// tops greyed at noon (the colour test's noon hue), and the night keeps
+// all of it, so a far side never goes black.
 uniform float side_sky : hint_range(0.0, 1.0) = 0.6;
 
 varying float breath;
 varying float contact;
 varying float under;
+// 1 on a face turned to the open sky (world space), 0 on a wall.
+varying float sky_face;
 
 void vertex() {
 	// A contact shade at a piece's foot: still pieces carry their foot's
@@ -44,6 +48,7 @@ void vertex() {
 	if (kind == 8) {
 		NORMAL = normalize(mix(NORMAL, vec3(0.0, 1.0, 0.0), 0.85));
 	}
+	sky_face = smoothstep(0.75, 0.97, normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz).y);
 	breath = 0.82 + 0.18 * sin(TIME * 2.2 + VERTEX.x * 0.9 + VERTEX.z * 1.3);
 }
 
@@ -58,7 +63,7 @@ void fragment() {
 	float night_edge = smoothstep(0.15, 0.65, rim);
 	float dark = smoothstep(0.6, 1.0, night);
 	ALBEDO *= 1.0 - mix(0.3 * day_edge, 0.55 * night_edge, dark);
-	AO = mix(side_sky, 1.0, dark);
+	AO = mix(side_sky, 1.0, max(dark, sky_face));
 	AO_LIGHT_AFFECT = 0.0;
 	EMISSION = COLOR.rgb * (1.0 - COLOR.a) * glow_from_alpha * breath * (1.0 + 1.6 * night);
 }

@@ -28,8 +28,9 @@ const HEMI_STRENGTH := 0.4
 ## The Heart's own pink sun greyed its green meadow against main (M101), so
 ## the Heart keeps RealmPalette's sun.
 const SUN_OWN := {"heart": 0.0}
-## Heart's and Skyfield's noon washed their pale meadows toward white in the
-## blind pick against main, so they stand a tenth under the design's.
+## Each realm's lift brings its noon to the design's (the colour test's NOON,
+## within a tenth). The kit's walls give part of it back (kit_toon's
+## side_sky), not the lift, so the meadows keep main's colour.
 const LIFT := {"heart": 1.72, "skyfield": 1.72, "crystalline": 1.85, "tidehold": 1.61,
 	"emberreach": 2.11, "verdant": 1.43, "lanternvale": 2.39}
 ## How much of the lift the meadow and the kit's ground give back: their

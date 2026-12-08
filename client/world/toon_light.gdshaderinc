@@ -25,7 +25,7 @@ uniform float lit_from_above : hint_range(0.0, 1.0) = 0.0;
 // (not a roof or the ground) is lit partway toward the view's facing, never
 // below the sun's own, so that wall stays readable as the middle tone and the
 // side away from both keeps the darkest. A light from behind the subject (a
-// studio's rim) gets none (3D1-LL1-shadows). A kit piece takes half as much:
+// studio's rim) gets none (3D1-LL1-shadows). A kit piece takes under a third:
 // under the lift's brighter sky its fill already lights that wall, and the
 // whole share lifted the pieces' walls turned from the sun to 0.72 of their
 // lit tops (main's 0.60 to 0.68), so a house lost its dark side (M101).
