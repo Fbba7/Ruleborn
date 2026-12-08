@@ -226,10 +226,10 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxp3eAJG2sZCuZEkKTW` (cycle 274,
-8 December 2026 from about 04:14Z, started by the launcher).
-Cycle 273's was `session_01SNkKxqkNto5FULCLyrSeE6` (8 December 2026 from
-about 03:40Z).
+Latest lead cycle session: `session_01SNkKxpaK8AtwQZSjYz9YtP` (cycle 275,
+8 December 2026 from about 04:39Z, started by the launcher).
+Cycle 274's was `session_01SNkKxp3eAJG2sZCuZEkKTW` (8 December 2026 from
+about 04:14Z).
 Cycle 272's was `session_01SNkKxrEP8gsLzWND2tYpr7` (8 December 2026 from
 about 03:14Z).
 Cycle 270's was `session_01SNkKxqJXtcfiYE64wDJN9j` (8 December 2026 from
@@ -1308,6 +1308,20 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
+- **Cycle 275**, 8 December 2026, from about 04:39Z (session
+  `session_01SNkKxpaK8AtwQZSjYz9YtP`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged, nothing started.**
+  Both builders are working on their send-backs, neither ready. LL1
+  pushed two M107 fixes on 3D1-LL1-light (43a9c838, crew and guards no
+  longer bloom in heist_close; d8548dbe, a building's patch keeps a
+  contact ring at its walls) and is on a rim-gain change. SM1 met M108
+  point 1 on 3D3-SM1-finish (d76f4872, the alarm step's cause reads at
+  play size; its own blind checks rate heist_play clear, 4 of 4); items
+  2 and 3's clips, the full checks and ready_sha are next. No new
+  request. Seats: LL1 and SM1 working; WM1 and AC1 waiting on
+  LL1-light; KT1 and GR1 idle (D25). Main's code did not move, so the
+  pages were not republished.
+
 - **Cycle 274**, 8 December 2026, from about 04:14Z (session
   `session_01SNkKxp3eAJG2sZCuZEkKTW`, started by the launcher; Opus 5.5
   at effort medium by order 7). **Nothing merged, nothing started.**
@@ -1343,20 +1357,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   sessions are idle with nothing unpushed. LEAD-OV15 to the overseer
   (LL1's repeated send-backs on the main picture; LL1's out-of-grant
   hook lines; R5 waits). Seats: LL1 and SM1 working; WM1 and AC1
-  waiting on LL1-light; KT1 and GR1 idle (D25). Main's code did not
-  move, so the pages were not republished.
-
-- **Cycle 272**, 8 December 2026, from about 03:14Z (session
-  `session_01SNkKxrEP8gsLzWND2tYpr7`, started by the launcher; Opus 5.5
-  at effort medium by order 7). **Nothing merged, nothing started.**
-  LL1 answered a review of its own on the M101 send-back (1f39af92, the
-  look's list of marks drops dead entries, with a test) and fixed lint
-  (52ea9929); its full checks run at that head, then it marks
-  3D1-LL1-light ready. It filed a second **LL1-R8** (the colour test
-  into `check_all.sh` under xvfb); the default applies (requests.md,
-  cycle 272). SM1 pushed its code review fixes on 3D3-SM1-finish
-  (c32f0989, main 80bf5e32 merged); its full checks run, then it marks
-  ready. Both sessions live. Seats: SM1 and LL1 working; WM1 and AC1
   waiting on LL1-light; KT1 and GR1 idle (D25). Main's code did not
   move, so the pages were not republished.
 

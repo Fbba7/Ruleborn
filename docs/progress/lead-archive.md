@@ -5,6 +5,20 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 272**, 8 December 2026, from about 03:14Z (session
+  `session_01SNkKxrEP8gsLzWND2tYpr7`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged, nothing started.**
+  LL1 answered a review of its own on the M101 send-back (1f39af92, the
+  look's list of marks drops dead entries, with a test) and fixed lint
+  (52ea9929); its full checks run at that head, then it marks
+  3D1-LL1-light ready. It filed a second **LL1-R8** (the colour test
+  into `check_all.sh` under xvfb); the default applies (requests.md,
+  cycle 272). SM1 pushed its code review fixes on 3D3-SM1-finish
+  (c32f0989, main 80bf5e32 merged); its full checks run, then it marks
+  ready. Both sessions live. Seats: SM1 and LL1 working; WM1 and AC1
+  waiting on LL1-light; KT1 and GR1 idle (D25). Main's code did not
+  move, so the pages were not republished.
+
 - **Cycle 271**, 8 December 2026, from about 02:51Z (session
   `session_01SNkKxmd3zyheg8qMZDhofZ`, started by the launcher; Opus 5.5
   at effort medium by order 7). **Nothing merged, nothing started.**
