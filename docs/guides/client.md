@@ -13,7 +13,7 @@ client is and how its layers fit is in
 | Rust stable (1.82 or later) and `cargo` | `client/ext/`, the simulation as a GDExtension | rustup |
 | Godot 4.7.2-stable (Linux x86-64) | the engine | `client/build.sh` fetches it into `~/.cache/ruleborn/` and checks its SHA-512; or set `RULEBORN_GODOT` to your own binary |
 | Node 22.5 or later | the online test starts `server/` | nodejs.org |
-| `gdlint` (gdtoolkit 4) | GDScript lint, run by `check_all.sh` | `pip install "gdtoolkit==4.*"` |
+| `gdlint` (gdtoolkit 4.5.0; 4.8.0 counts static functions as public methods and fails main) | GDScript lint, run by `check_all.sh` | `pip install "gdtoolkit==4.5.0"` |
 | `xvfb-run` and Mesa | rendering stills with no screen | your distribution's `xvfb` package |
 | Rust targets `aarch64-linux-android`, `aarch64-apple-ios` | `client/export.sh check` | `export.sh` adds them with `rustup target add` |
 
