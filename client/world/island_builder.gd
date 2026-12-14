@@ -22,10 +22,10 @@ const LEVEL := 0.5
 const TOP := 0.0
 ## The diorama's rock radius, which its numbers are written for.
 const DESIGN_R := 12.7
-## The meadow's rings and spokes (§21.3: the island stays a small share of
-## a realm's 25,000–40,000 triangles). 72 spokes: the realm's LOD draws ~216; the lip shares them.
+## The meadow's rings and spokes (§21.3: a small share of the realm's triangles; its LOD draws ~216).
 const RINGS := 12
 const SPOKES := 72
+const LIP := 100  # The rim lip's segments: at 72, the edge noise's 37th wave would alias into teeth.
 ## Metres from the grid's edge over which the meadow turns from the grid
 ## ground's colour and brush to its own painted texture.
 const GRID_BLEND := 2.5
@@ -63,7 +63,7 @@ static func _kind_of(colours: Dictionary) -> String:
 
 
 ## How far the round rock reaches: the grid's corners, and a rim beyond.
-## The meadow's spokes, which the rim's lip follows so the two meet.
+## The meadow's spokes; the lip has LIP (both 64 when light).
 func _spokes() -> int:
 	return SPOKES if not light else 64
 
@@ -318,7 +318,7 @@ func cliffs() -> ArrayMesh:
 	var deep: Color = palette["cliff_deep"]
 	var e := radius()
 	var lip: Array[Vector2] = [Vector2(e + 0.05, -0.02), Vector2(e + 0.08, -0.12), Vector2(e - 0.02, -0.36)]
-	_lathe(m, lip, _spokes(), 0.4, 0.0, [_dim(grass, 0.92), _dim(grass, 0.8)], 2.2, 1)
+	_lathe(m, lip, LIP if not light else 64, 0.4, 0.0, [_dim(grass, 0.92), _dim(grass, 0.8)], 2.2, 1)
 	var bands: Array[Vector2] = [Vector2(e - 0.02, -0.36), Vector2(e - 0.2 * s - 0.02, -0.82),
 		Vector2(e - 0.58 * s, -1.24), Vector2(e - 1.04 * s, -1.74)]
 	var dirt_dark := _dim(dirt, 0.76)
