@@ -48,6 +48,7 @@ func run() -> void:
 	_dress_kept()
 	_well_lamp_on_pad()
 	_vault_lamp_clear()
+	_kit_lamp()
 	_form_shade()
 	_sky_rim()
 	_shadow_turns_not()
@@ -502,16 +503,19 @@ func _well_lamp_on_pad() -> void:
 		var d := Geo.new()
 		var p := Geo.new()
 		BuildingKit._dress_model(g, kind, Vector3.ZERO, 2, 1, colours, d, p, 0.0, BuildingKit.MID)
-		var foot := Vector2(INF, INF)
+		var low := Vector2(INF, INF)
+		var high := Vector2(-INF, -INF)
 		for layer: Geo in [g, d, p]:
 			var m := layer.mesh()
 			if m == null:
 				continue
 			for v: Vector3 in m.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]:
-				# The lamp's head: the lit box at 0.44 to 0.52 units up.
+				# The lamp's head (its lit box and its cap, 0.4 to 0.54 units
+				# up), measured at its centre, whatever its size.
 				if v.y > 0.4 * unit and v.y < 0.6 * unit and absf(v.x) > 0.2 * unit and v.z > 0.2 * unit:
-					foot = Vector2(minf(foot.x, v.x), minf(foot.y, v.z))
-		var at := (foot + Vector2(0.035, 0.035) * unit) / unit
+					low = Vector2(minf(low.x, v.x), minf(low.y, v.z))
+					high = Vector2(maxf(high.x, v.x), maxf(high.y, v.z))
+		var at := (low + high) / 2.0 / unit
 		# Its distance out along the octagon's diagonal face.
 		r[kind] = [snappedf(at.x, 0.01), snappedf(at.y, 0.01), snappedf((at.x + at.y) / sqrt(2.0), 0.01)]
 	var well: Array = r["star_well"]
@@ -543,6 +547,65 @@ func _vault_lamp_clear() -> void:
 			high = maxf(high, v.y / unit)
 	check.call("the vault's dress stands nothing in its footing (its own sconces light it); "
 			+ "only the door's spill lies on the grass (3D1-WM1-vault)", high < 0.03, "highest %.3f" % high)
+
+## D39 (the owner on R7, "the lamp posts are weird"): the kit's lamp by a
+## house's door was a stick (0.036 across) with a box on it. It stands as a
+## lamp post now: a stone foot at least 0.09 across, a post at least 0.045
+## across along its height, its lit head where it was (0.44 up, so the light
+## and the well's pad test still find it) and a gold cap, its one accent;
+## at both details, within a few triangles of the stick it replaces (61
+## and 29 near its spot, the door's dress included).
+func _kit_lamp() -> void:
+	var colours := RealmPalette.of("heart")
+	var unit := 2 * 0.92
+	var spot := Vector2(0.48, 0.46) * unit
+	var r: Dictionary = {}
+	for detail: int in [BuildingKit.FULL, BuildingKit.MID]:
+		var g := Geo.new()
+		var d := Geo.new()
+		var p := Geo.new()
+		for layer: Geo in [g, d, p]:
+			# As the game's layers: a face turned down is never seen.
+			layer.skip_down = true
+		BuildingKit._dress_model(g, "hearth", Vector3.ZERO, 2, 1, colours, d, p, 0.0, detail)
+		var foot := [INF, -INF]
+		var post := [INF, -INF]
+		var gold := false
+		var head := false
+		var count := 0
+		for layer: Geo in [g, d]:
+			var m := layer.mesh()
+			if m == null:
+				continue
+			var a := m.surface_get_arrays(0)
+			var vs: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+			var cs: PackedColorArray = a[Mesh.ARRAY_COLOR]
+			var near := 0
+			for i in vs.size():
+				var v := vs[i]
+				if Vector2(v.x, v.z).distance_to(spot) > 0.12 * unit:
+					continue
+				near += 1
+				var y := v.y / unit
+				if y < 0.05:
+					foot = [minf(foot[0], v.x), maxf(foot[1], v.x)]
+				elif y > 0.055 and y < 0.39:
+					post = [minf(post[0], v.x), maxf(post[1], v.x)]
+				if y > 0.46 and cs.size() > i:
+					var c := cs[i]
+					gold = gold or Vector3(c.r, c.g, c.b).distance_to(Vector3(0.914, 0.714, 0.361)) < 0.06
+				head = head or (absf(y - 0.44) < 0.05)
+			count += near / 3
+		var fw: float = (foot[1] - foot[0]) / unit
+		var pw: float = (post[1] - post[0]) / unit
+		r[detail] = [snappedf(fw, 0.001), snappedf(pw, 0.001), gold, head, count]
+	var ok := true
+	for k: int in r:
+		var e: Array = r[k]
+		ok = ok and float(e[0]) >= 0.09 and float(e[1]) >= 0.045 and e[2] and e[3] and int(e[4]) <= (78 if k == BuildingKit.FULL else 46)
+	check.call("the kit's house lamp stands as a lamp post: a stone foot, a stout post, its lit head where it was "
+			+ "and a gold cap, within a few triangles of the old stick (3D1-WM1-vault, D39)", ok, str(r))
+
 
 ## The vault's sheet line 1 (the review of c37dbc48: its outline weak
 ## against the grass on the shade side): a sculpted model's edge turned from

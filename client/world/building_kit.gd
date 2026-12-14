@@ -481,10 +481,16 @@ func _dress(kind: String) -> void:
 
 ## The lamp post at the footprint's front corner (`lx`, `lz`), standing on
 ## ground `ly` up, and the warm light it and the door spill onto the ground.
+## D39 ("the lamp posts are weird"): no longer a stick with a box on it, but
+## a lamp post that reads at play: a squat stone foot, a stout four-sided
+## oak post, the lit head where it was and a gold cap, its one accent. Flat
+## boxes on the detail layer, so it costs what the stick did.
 func _lamp(lx := 0.48, lz := 0.46, ly := 0.0) -> void:
-	cyl(0.018, 0.014, 0.4, KitStyle.WOOD_DARK, lx, ly, lz, 5)
-	box(0.07, 0.08, 0.07, KitStyle.lit(Color("#FFD27A"), 0.75), lx, ly + 0.44, lz)
-	cone(0.06, 0.05, KitStyle.WOOD_DARK, lx, ly + 0.48, lz, 4)
+	var foot: Color = style["stone"]
+	d.box(place(lx, ly + 0.03, lz, PI / 4.0), Vector3(0.1, 0.06, 0.1) * unit, foot)
+	d.cyl(place(lx, ly + 0.06, lz, PI / 4.0), 0.026 * unit, 0.02 * unit, 0.34 * unit, KitStyle.WOOD_DARK, 4)
+	d.box(place(lx, ly + 0.44, lz), Vector3(0.08, 0.08, 0.08) * unit, KitStyle.lit(Color("#FFD27A"), 0.75))
+	d.prism(place(lx, ly + 0.48, lz, PI / 4.0), 4, 0.062 * unit, 0.0, 0.055 * unit, KitStyle.GOLD)
 	glass.ring(place(0, 0.012, 0.5), 0.0, 0.2 * unit, Color(Color("#FFB860"), 0.35), 8)
 	glass.ring(place(lx, ly + 0.014, lz), 0.0, 0.13 * unit, Color(Color("#FFB860"), 0.35), 6)
 
