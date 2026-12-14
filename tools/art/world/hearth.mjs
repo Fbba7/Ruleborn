@@ -76,7 +76,7 @@ function walls(x, y, z) {
     const side = Math.abs(x) - WX > Math.abs(z) - WZ;
     const u = side ? z : x;
     const b = blocks(u + (side ? 3.1 : 0), y - W0, 0.11, 0.06, side ? 2 : 1);
-    w += 0.006 * (1 - smoothstep(0.0, 0.009, b.e)) - (b.id - 0.5) * 0.004;
+    w += 0.008 * (1 - smoothstep(0.0, 0.012, b.e)) - (b.id - 0.5) * 0.005;
     w += 0.0015 * noise3(x * 70, y * 70, z * 70);
   }
   // The door.
@@ -293,11 +293,22 @@ export const EMIT = { [GLASS]: 0.7, [LANTERN]: 0.9 };
 
 const FLOWER_A = hex('#FF8CC8'), FLOWER_B = hex('#FFE07A');
 
+// Stone in the vault's manner (D39, bar line 4): each block its own bold
+// tone, its middle sun-bleached, its edges worn, and its joints wide and dark
+// enough to survive the play camera and the game's shade side. `e` is in kit
+// units, and `jw` is the joint's half-width there.
+function boldStone(pal, b, jw) {
+  let c = lerp3(pal[1], b.id > 0.5 ? pal[0] : pal[2], Math.abs(b.id - 0.5) * 0.9);
+  c = lerp3(c, pal[0], smoothstep(jw * 1.6, jw * 4, b.e) * 0.45);
+  const joint = 1 - smoothstep(jw * 0.6, jw * 1.5, b.e);
+  return lerp3(c, [pal[2][0] * 0.45, pal[2][1] * 0.38, pal[2][2] * 0.45], joint * 0.9);
+}
+
 function wallStone(m, x, y, z, nx, ny, nz, pal) {
   const kx = x / K, ky = y / K, kz = z / K;
   const side = Math.abs(nx) > Math.abs(nz);
   const b = blocks((side ? kz + 3.1 : kx), ky - W0, 0.11, 0.06, side ? 2 : 1);
-  let c = stoneFrom(pal, b, 0.006);
+  let c = boldStone(pal, b, 0.0075);
   // Corner stones a shade lighter, so the corners read.
   if (Math.abs(kx) > WX - 0.06 && Math.abs(kz) > WZ - 0.06) c = lerp3(c, pal[0], 0.25);
   // Grime and a little moss along the foot.
@@ -312,7 +323,7 @@ function thatch(m, x, y, z, nx, ny, nz, pal) {
   const fr = f - Math.floor(f);
   // Each tier lighter toward its lip, dark in the shadow under the lip above.
   let c = lerp3(pal[1], pal[0], smoothstep(0.35, 0.92, fr) * 0.45);
-  c = lerp3(c, pal[2], (1 - smoothstep(0.0, 0.22, fr)) * 0.45);
+  c = lerp3(c, pal[2], (1 - smoothstep(0.0, 0.25, fr)) * 0.6);
   // Straw strokes down the slope, in clumps.
   const s = noise3(ax * 14, 0.3, kz * 90) * 0.6 + noise3(ax * 30, 1.7, kz * 160) * 0.4;
   c = lerp3(c, s > 0 ? pal[0] : pal[2], Math.abs(s) * 0.4);
@@ -371,7 +382,7 @@ const paintTable = painter({
   [PAD]: { pal: PAL[PAD], kind: SOFT, pattern: pad },
   [PLINTH]: { pal: PAL[PLINTH], kind: FORM, mask: WALL, pattern: (m, x, y, z, nx, ny, nz, pal) => {
     const side = Math.abs(nx) > Math.abs(nz);
-    return stoneFrom(pal, blocks(side ? z / K : x / K, y / K - 0.027, 0.12, 0.06, 7), 0.008);
+    return boldStone(pal, blocks(side ? z / K : x / K, y / K - 0.027, 0.12, 0.06, 7), 0.008);
   } },
   [STONE]: { pal: PAL[STONE], kind: FORM, mask: WALL, pattern: wallStone },
   [STONE2]: { pal: PAL[STONE2], kind: SOFT, mask: WALL },

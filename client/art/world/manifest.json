@@ -74,7 +74,7 @@
             "hearth_mask.png",
             "hearth_paint.jpg"
           ],
-          "bytes": 241350
+          "bytes": 242515
         },
         "mid": {
           "size": 256,
@@ -86,11 +86,11 @@
             "hearth_mid_mask.png",
             "hearth_mid_paint.jpg"
           ],
-          "bytes": 77710
+          "bytes": 78476
         }
       },
       "source": "tools/art/world/hearth.mjs",
-      "source_sha1": "d596f5200b19453a16984cb072a2f1823cecc774"
+      "source_sha1": "b0d4506a7a6c5f11eab2c694b1115f8a50332ea4"
     },
     "pylon_life": {
       "levels": {
