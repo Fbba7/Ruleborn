@@ -4,25 +4,19 @@
   "branch": "claude/3d-ground",
   "model": "Opus 5.5",
   "effort": "high",
-  "agent_state": "waiting",
-  "task_id": "3D1-GR1-ground",
-  "task_state": "ready",
-  "claimed_at": "2026-12-08T20:10:00Z",
-  "lease_until": "2026-12-14T22:02:06Z",
-  "updated_at": "2026-12-14T20:42:00Z",
-  "expected_next_update_by": null,
+  "agent_state": "active",
+  "task_id": "3D1-GR1-relief",
+  "task_state": "claimed",
+  "claimed_at": "2026-12-14T23:26:00Z",
+  "lease_until": "2026-12-15T02:26:00Z",
+  "updated_at": "2026-12-14T23:26:00Z",
+  "expected_next_update_by": "2026-12-15T00:10:00Z",
   "long_run": null,
-  "progress_marker": "Ready at aef1abc3: full checks PASS (20:39:53Z). D39 painted ground, rounds 20-23; realm_home 25,625 / 23,871 mesh (main 25,639 / 23,885); every figure matches main (audit.py compare flags budget lines only, all lower). Code review: no correctness bug; three small points in GR1.md.",
-  "precheck": {
-    "sha": "aef1abc308512e468fd8b41008565540f9ab4a8b",
-    "state": "PASS",
-    "exit": 0,
-    "finished_at": "2026-12-14T20:39:53Z",
-    "summary": "All checks passed."
-  },
+  "progress_marker": "Claimed 3D1-GR1-relief; main merged into claude/3d-ground (1266645e); setup running; next: before pictures.",
+  "precheck": null,
   "gate_request": null,
-  "ready_sha": "aef1abc308512e468fd8b41008565540f9ab4a8b",
-  "stop_at": null,
+  "ready_sha": null,
+  "stop_at": "2026-12-21T21:00:00Z",
   "acks": [
     "M111",
     "M112",
@@ -30,6 +24,8 @@
     "M120",
     "M123",
     "M126",
+    "M130",
+    "M132",
     "M75",
     "OV-R22"
   ],
@@ -81,5 +77,5 @@
   ],
   "answers": [],
   "blocked_by": null,
-  "next_step": "The lead's verifier and the blind comparison of round23 against main. Commits after aef1abc3 are docs/progress only."
+  "next_step": "Render the before set from main, then write failing relief tests."
 }
