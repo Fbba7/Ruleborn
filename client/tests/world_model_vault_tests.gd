@@ -16,6 +16,8 @@ func _init(c: Callable) -> void:
 
 func run() -> void:
 	_vault_footing()
+	_vault_relief()
+	_vault_rock_foot()
 	_vault_lamp_clear()
 	_kit_lamp()
 	_lamp_posts()
@@ -62,6 +64,110 @@ func _vault_footing() -> void:
 	check.call("the Vault's drum shows under its dome (the dome at most 1.15 times the drum's stone above its "
 			+ "skirt), it stands on a square stepped plinth whose corners reach past the skirt, and its shut MID "
 			+ "level keeps within %d triangles (3D1-WM1-vault, R18)" % VAULT_MID_SHUT, ok, ", ".join(detail))
+
+
+## Groups of points recessed behind a face of the mesh (D40: joints cut in
+## the game mesh, not painted). `axis` is 0 for a face that looks along x,
+## 2 for one along z; `side` its sign. Points in the band y0..y1 within
+## `along` of the face's middle; the face is the farthest of them, and a
+## point counts as recessed when it lies `depth` to `deepest` behind it.
+## Returns how many separate runs of recessed points the face carries,
+## binned every `step` along it.
+static func recess_runs(verts: PackedVector3Array, axis: int, side: float, y0: float, y1: float,
+		along: float, depth: float, deepest: float, step := 0.04) -> int:
+	var face := -1e9
+	var pts: Array[Vector2] = []
+	for p: Vector3 in verts:
+		var out := (p.x if axis == 0 else p.z) * side
+		var t := p.z if axis == 0 else p.x
+		if p.y > y0 and p.y < y1 and absf(t) < along and out > 0.4:
+			pts.append(Vector2(t, out))
+			face = maxf(face, out)
+	var bins := {}
+	for q: Vector2 in pts:
+		if q.y < face - depth and q.y > face - deepest:
+			bins[floori(q.x / step)] = true
+	var runs := 0
+	var prev := false
+	for b in range(floori(-along / step), floori(along / step) + 1):
+		var cur := bins.has(b)
+		if cur and not prev:
+			runs += 1
+		prev = cur
+	return runs
+
+
+## 3D1-WM1-vault (D40): no relief is only painted. In the FULL game mesh,
+## seen untextured, the plinth's dressed course carries its block joints cut
+## into its front and side faces; the drum's stone carries its course joint
+## cut into it; and stones stand proud round the door's frame.
+func _vault_relief() -> void:
+	var v := WorldModel.vault(false, "heart", BuildingKit.FULL)
+	var verts: PackedVector3Array = v.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	var front := recess_runs(verts, 2, 1.0, 0.125, 0.195, 0.6, 0.015, 0.045)
+	var side := recess_runs(verts, 0, 1.0, 0.125, 0.195, 0.6, 0.015, 0.045)
+	# The drum's upper course joint, at the side between the front buttress
+	# and the strap: the stone just above and below it stands farther out.
+	var at_joint := 0.0
+	var off_joint := 0.0
+	var keystone := 0.0
+	for p: Vector3 in verts:
+		var a := absf(atan2(p.x, p.z))
+		var r := Vector2(p.x, p.z).length()
+		if a > 1.22 and a < 1.42:
+			if absf(p.y - 1.30) < 0.03:
+				at_joint = maxf(at_joint, r)
+			elif absf(p.y - 1.30) > 0.1 and absf(p.y - 1.30) < 0.25:
+				off_joint = maxf(off_joint, r)
+		# Above the door's brass frame, inside the top band's gap.
+		if absf(p.x) < 0.15 and p.y > 1.78 and p.y < 1.88:
+			keystone = maxf(keystone, p.z)
+	var drum_cut := off_joint - at_joint
+	v.free()
+	var ok := front >= 3 and side >= 3 and drum_cut >= 0.015 and keystone >= 1.19
+	check.call("the Vault's relief is modelled, not only painted (D40): its plinth's block joints cut at least "
+			+ "0.015 deep into its front and side faces, its drum's course joint cut at least 0.015 deep, and "
+			+ "stones proud round its door's frame (3D1-WM1-vault)", ok,
+			"plinth joints front %d, side %d; drum joint %.3f deep; door-frame stone out to %.3f" % [front, side,
+			drum_cut, keystone])
+
+
+## 3D1-WM1-vault (D40): the vault's foot is modelled, not painted. Its rock
+## foot meets the ground at its footprint's edge (GR1-relief meets it there),
+## rises into the plinth with a real slope, and is broken by crevices: its
+## front face, between the ground and the dressed course, carries several
+## recessed runs.
+func _vault_rock_foot() -> void:
+	var v := WorldModel.vault(false, "heart", BuildingKit.FULL)
+	var verts: PackedVector3Array = v.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	var reach := 0.0
+	var low := 1e9
+	var outer := []
+	var inner := []
+	for p: Vector3 in verts:
+		var ring := maxf(absf(p.x), absf(p.z))
+		if p.y < 0.13:
+			reach = maxf(reach, ring)
+			if ring > 0.9:
+				low = minf(low, p.y)
+				if ring > 0.91:
+					outer.append(p.y)
+			elif ring > 0.85:
+				inner.append(p.y)
+	var rise := _mean(inner) - _mean(outer)
+	var crevices := recess_runs(verts, 2, 1.0, 0.02, 0.09, 0.7, 0.012, 0.05)
+	v.free()
+	var ok := reach >= 0.9 and reach <= 0.95 and low <= 0.005 and rise >= 0.03 and crevices >= 4
+	check.call("the Vault stands on a modelled rock foot (D40): it reaches its footprint's edge (0.9 to 0.95) at the "
+			+ "ground, rises at least 0.03 into the plinth, and its front is broken by at least four crevices "
+			+ "(3D1-WM1-vault)", ok, "reach %.3f, lowest %.3f, rise %.3f, crevices %d" % [reach, low, rise, crevices])
+
+
+static func _mean(a: Array) -> float:
+	var s := 0.0
+	for x: float in a:
+		s += x
+	return s / a.size() if a.size() > 0 else 0.0
 
 
 ## 3D1-WM1-vault: the vault's footing and plinth now fill its tile to D20's
