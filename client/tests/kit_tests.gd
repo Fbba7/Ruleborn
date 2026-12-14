@@ -161,7 +161,7 @@ func _ground() -> void:
 		var v := verts[i]
 		var out := maxf(absf(v.x), absf(v.z))
 		reach = maxf(reach, out)
-		if out > 3.4 and not cols[i].is_equal_approx(colours["grass"]):
+		if out > 3.4 and not cols[i].is_equal_approx(KitGround.grid_grass(colours["grass"])):
 			off += 1
 	check.call("the grid's ground runs out past its edge onto the island and ends in the colour the island's meadow "
 			+ "turns to beside it, so the two meet with no seam (21.1)", reach > 3.4 and off == 0, "%f %d" % [reach, off])

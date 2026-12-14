@@ -52,6 +52,9 @@ var realm := "heart"
 var buildings: Array = []
 ## The level a building is drawn at when its own is not given.
 var level := 3
+## Footprints ([x, y, side]) a screen draws its own buildings on, lifted
+## off the replay: the ground still wears earth and a contact shade there.
+var aprons: Array = []
 ## The island's seed (WorldView's, as it gives T2's IslandBuilder), so the
 ## grid's ground takes the meadow's own colour; 0 when unknown.
 var island_seed := 0
@@ -159,8 +162,13 @@ func build() -> void:
 		for dy in int(fp[3]):
 			for dx in int(fp[3]):
 				blocked[Vector2i(fp[1] + dx, fp[2] + dy)] = true
+	for ap: Array in aprons:
+		for dy in int(ap[2]):
+			for dx in int(ap[2]):
+				blocked[Vector2i(int(ap[0]) + dx, int(ap[1]) + dy)] = true
 	var kg := KitGround.new(size, heights, surfaces, features, blocked, WET, palette)
 	kg.terrain = ground
+	kg.sub = 2 if detail == BuildingKit.MID else KitGround.SUB
 	kg.water = water
 	ground.painted = true
 	water.painted = true
@@ -405,6 +413,14 @@ func instances() -> Array[MeshInstance3D]:
 	ground_mat.set_shader_parameter("cobble", cobble)
 	ground_mat.set_shader_parameter("mortar", (palette["soil"] as Color).lerp(cobble, 0.65))
 	ground_mat.set_shader_parameter("pebble", (palette["rock"] as Color).lightened(0.25))
+	# The painted meadow (D39): its grass and trodden earth as KitGround lays
+	# them, and the flowers in its clumps.
+	var grass_ref := KitGround.grid_grass(palette["grass"])
+	var earth_ref := KitGround.earth(palette).lerp(palette["soil"], 0.8)
+	ground_mat.set_shader_parameter("grass_ref", Vector3(grass_ref.r, grass_ref.g, grass_ref.b))
+	ground_mat.set_shader_parameter("earth_ref", Vector3(earth_ref.r, earth_ref.g, earth_ref.b))
+	ground_mat.set_shader_parameter("flower_b", (palette["bloom"] as Color).lerp(Color("#FFD24A"), 0.6))
+	ground_mat.set_shader_parameter("flower_c", palette["accent"])
 	ground_mat.set_shader_parameter("dial", _dial)
 	# The realm's marks over its meadow (T2's), continued over the grid.
 	var marks := LookPaint.deco(realm)

@@ -1,0 +1,56 @@
+diff --git a/client/scripts/realm_screen.gd b/client/scripts/realm_screen.gd
+index 0e57d5c7..e0c6dc13 100644
+--- a/client/scripts/realm_screen.gd
++++ b/client/scripts/realm_screen.gd
+@@ -371,6 +371,7 @@ func _draw_realm() -> void:
+ 	if replay == null:
+ 		return
+ 	view.realm_type = StageRealm.realm_type(str(realm.get("type", "Heart")))
++	view.aprons = buildings.map(func(b: Dictionary) -> Array: return [b["at"].x, b["at"].y, b["side"]])
+ 	view.show_replay(replay)
+ 	# The design's realm view is the town at home: its guards stand their
+ 	# posts on the defence screens, not here (and §21.3's budget is spent on
+diff --git a/client/world/realm_kit.gd b/client/world/realm_kit.gd
+index 6163dd7f..fcc99e87 100644
+--- a/client/world/realm_kit.gd
++++ b/client/world/realm_kit.gd
+@@ -52,6 +52,8 @@ var realm := "heart"
+ var buildings: Array = []
+ ## The level a building is drawn at when its own is not given.
+ var level := 3
++## PROTO aprons
++var aprons: Array = []
+ ## The island's seed (WorldView's, as it gives T2's IslandBuilder), so the
+ ## grid's ground takes the meadow's own colour; 0 when unknown.
+ var island_seed := 0
+@@ -159,6 +161,10 @@ func build() -> void:
+ 		for dy in int(fp[3]):
+ 			for dx in int(fp[3]):
+ 				blocked[Vector2i(fp[1] + dx, fp[2] + dy)] = true
++	for ap: Array in aprons:
++		for dy in int(ap[2]):
++			for dx in int(ap[2]):
++				blocked[Vector2i(int(ap[0]) + dx, int(ap[1]) + dy)] = true
+ 	var kg := KitGround.new(size, heights, surfaces, features, blocked, WET, palette)
+ 	kg.terrain = ground
+ 	kg.water = water
+diff --git a/client/world/world_view.gd b/client/world/world_view.gd
+index 1b537519..b1e16e09 100644
+--- a/client/world/world_view.gd
++++ b/client/world/world_view.gd
+@@ -82,6 +82,7 @@ var heist := true
+ ## The buildings standing ([kind, x, y, side], `RulebornIsland.buildings()`),
+ ## when the screen knows them, so each footprint is drawn as its kind.
+ var buildings: Array = []
++var aprons: Array = []
+ ## The kit's level of detail (T3: `BuildingKit.FULL`, or `BuildingKit.MID`
+ ## for the realm screens and the home camera), set before `show_replay`.
+ var kit_detail := BuildingKit.FULL
+@@ -308,6 +309,7 @@ func _build_statics() -> void:
+ 	look.island(statics, _size, seed_from, colours)
+ 	var kit := RealmKit.new(replay, colours)
+ 	kit.buildings = buildings
++	kit.aprons = aprons
+ 	kit.island_seed = seed_from
+ 	kit.detail = kit_detail
+ 	kit.build()
