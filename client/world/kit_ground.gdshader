@@ -37,6 +37,16 @@ uniform float deco_scale = 0.0;
 uniform float deco_glow = 0.0;
 // Pebbles strewn over the grass, as the design's meadow has them.
 uniform vec4 pebble : source_color = vec4(0.62, 0.58, 0.6, 1.0);
+// The painted meadow (D39): the grid's grass and its trodden earth, as the
+// vertex colour carries them (no colour conversion), to tell grass from worn
+// ground; and the flowers its clumps hold.
+uniform vec3 grass_ref = vec3(0.5, 0.64, 0.38);
+uniform vec3 earth_ref = vec3(0.55, 0.43, 0.33);
+uniform vec4 flower_a : source_color = vec4(1.0, 0.97, 0.88, 1.0);
+uniform vec4 flower_b : source_color = vec4(1.0, 0.82, 0.3, 1.0);
+uniform vec4 flower_c : source_color = vec4(0.88, 0.36, 0.7, 1.0);
+// 0 lays the plain brush only (the meadow as it was), 1 the painted meadow.
+uniform float meadow_paint = 1.0;
 // The Heart's clock-dial plaza round the Spire, as the design's heist draws
 // it (02-heist): centre xz, radius in metres, and 1 to draw it (0 none).
 uniform vec4 dial = vec4(0.0);
@@ -141,6 +151,85 @@ vec3 cells(vec2 p) {
 	return vec3(d1, d2, id);
 }
 
+// A field of grass tufts (D39), `q` in tuft cells: about two in three cells
+// hold a tuft of three to five blades fanned up the screen (−z) from a root,
+// each blade tapered to its tip. Returns how much of a blade covers `q`, how
+// far up that blade (0 root, 1 tip), and how deep in a tuft's shadow it lies.
+vec3 tufts(vec2 q, float aa) {
+	vec2 i = floor(q);
+	vec2 f = fract(q);
+	float cov = 0.0;
+	float tip = 0.0;
+	float shadow = 0.0;
+	for (int y = 0; y <= 1; y++) {
+		for (int x = -1; x <= 1; x++) {
+			vec2 g = vec2(float(x), float(y));
+			vec2 cell = i + g;
+			float h1 = hash(cell + 0.37);
+			if (h1 < 0.34) {
+				continue;
+			}
+			float h2 = hash(cell + 5.17);
+			float h3 = hash(cell + 9.31);
+			vec2 root = g + vec2(0.2 + 0.6 * h2, 0.3 + 0.5 * h3);
+			vec2 d0 = f - root;
+			// The tuft's shadow: a soft oval under its root, a little down the screen.
+			vec2 so = (d0 - vec2(0.0, 0.06)) / vec2(0.36, 0.16);
+			shadow = max(shadow, 1.0 - smoothstep(0.4, 1.0, length(so)));
+			int n = 3 + int(h1 * 2.99);
+			float size = 0.75 + 0.45 * h3;
+			for (int k = 0; k < 5; k++) {
+				if (k >= n) {
+					break;
+				}
+				float s = float(k) / float(n - 1) - 0.5;
+				float hk = hash(cell + float(k) * 1.93);
+				float ang = s * 1.25 + (hk - 0.5) * 0.35;
+				vec2 dir = vec2(sin(ang), -cos(ang));
+				float len = size * (0.62 + 0.38 * (1.0 - abs(s) * 1.4)) * (0.85 + 0.3 * hk);
+				vec2 b0 = root + vec2(s * 0.1, 0.0);
+				vec2 d = f - b0;
+				float t = clamp(dot(d, dir) / len, 0.0, 1.0);
+				float dist = length(d - dir * t * len);
+				float w = 0.085 * (1.0 - 0.75 * t);
+				float k_ = 1.0 - smoothstep(w - aa, w + aa, dist);
+				if (k_ > cov * 0.9) {
+					cov = max(cov, k_);
+					tip = t;
+				}
+			}
+		}
+	}
+	return vec3(cov, tip, shadow);
+}
+
+// Short strokes laid everywhere in the grass, finer than the tufts: a
+// combed texture, light on one side of each stroke, dark on the other.
+float strokes(vec2 q) {
+	vec2 i = floor(q);
+	vec2 f = fract(q);
+	float v = 0.0;
+	for (int y = 0; y <= 1; y++) {
+		for (int x = -1; x <= 1; x++) {
+			vec2 g = vec2(float(x), float(y));
+			vec2 cell = i + g;
+			float h1 = hash(cell + 2.71);
+			float h2 = hash(cell + 6.13);
+			vec2 root = g + vec2(h1, h2);
+			vec2 dir = normalize(vec2((h2 - 0.5) * 0.8, -1.0));
+			vec2 d = f - root;
+			float t = clamp(dot(d, dir) / 1.1, 0.0, 1.0);
+			float dist = length(d - dir * t * 1.1);
+			float k = 1.0 - smoothstep(0.06, 0.14, dist);
+			float val = k * (h1 > 0.5 ? 1.0 : -0.8) * (0.4 + 0.6 * t);
+			if (abs(val) > abs(v)) {
+				v = val;
+			}
+		}
+	}
+	return v;
+}
+
 void fragment() {
 	vec3 c = COLOR.rgb;
 	float path = UV.x;
@@ -154,6 +243,76 @@ void fragment() {
 	// meadow wears beside the grid, so the two meet as one painted ground.
 	c = look_brush(c, p, grassy);
 	vec3 glow = vec3(0.0);
+	// The painted meadow (D39): never one flat sheet of colour.
+	float flat_up = step(0.6, up) * (1.0 - cliff);
+	vec3 ge = grass_ref - earth_ref;
+	float greenness = clamp(dot(COLOR.rgb - earth_ref, ge) / max(dot(ge, ge), 0.0001), 0.0, 1.2);
+	float meadowy = smoothstep(0.35, 0.75, greenness) * grassy * flat_up * meadow_paint;
+	float worn = (1.0 - smoothstep(0.25, 0.7, greenness)) * flat_up * (1.0 - smoothstep(0.3, 0.45, path))
+		* meadow_paint;
+	// How many pixels a metre spans here: the strokes thin out where they
+	// would be smaller than a pixel.
+	float mpp = max(fwidth(p.x), fwidth(p.y));
+	float fine = 1.0 - smoothstep(0.025, 0.06, mpp);
+	// Tufts at play size, on the lawn and in patches on worn earth.
+	vec3 tf = vec3(0.0);
+	if (meadowy + worn > 0.0) {
+		tf = tufts(p * 1.7, mpp * 1.7 * 0.9);
+	}
+	if (meadowy > 0.0) {
+		// Broad zones in value steps (cool deep grass, mid, warm and sunlit),
+		// laid like a painter's flats with soft edges, several tiles across.
+		float zn = vnoise(p * 0.3 + 3.1) * 0.55 + vnoise(p * 0.74 - 8.3) * 0.3 + vnoise(p * 1.9 + 1.7) * 0.15;
+		float bandf = clamp((zn - 0.22) * 1.8, 0.0, 0.999) * 4.0;
+		float lvl = (floor(bandf) + smoothstep(0.35, 0.65, fract(bandf))) / 4.0;
+		float value = mix(0.88, 1.2, lvl);
+		float temp = smoothstep(0.3, 0.7, vnoise(p * 0.45 + 20.0));
+		vec3 tint = mix(vec3(0.9, 0.98, 1.06), vec3(1.08, 1.03, 0.82), temp);
+		c = mix(c, c * value * tint, meadowy);
+		float luma = dot(c, vec3(0.299, 0.587, 0.114));
+		c = mix(c, mix(vec3(luma), c, 1.12), meadowy);
+		// Combed strokes over the whole lawn.
+		float st = strokes(p * vec2(9.0, 7.0));
+		c = mix(c, c * (1.0 + 0.16 * st), meadowy * fine);
+		// Tufts at play size: a dark root in its own shadow, lit tips.
+		float tuft_on = meadowy * (0.55 + 0.45 * fine);
+		c = mix(c, c * 0.84, tf.z * 0.5 * tuft_on);
+		vec3 blade = mix(c * vec3(0.62, 0.7, 0.66), c * vec3(1.28, 1.26, 1.05) + vec3(0.03, 0.03, 0.0),
+			smoothstep(0.1, 0.95, tf.y));
+		c = mix(c, blade, tf.x * tuft_on);
+		// Flowers in clumps: little five-petalled heads, each clump one colour.
+		float clump = smoothstep(0.6, 0.72, vnoise(p * 0.55 + 40.0));
+		vec3 fl = cells(p * 4.0 + 17.0);
+		float show = step(mix(0.985, 0.5, clump), fl.z) * meadowy * (1.0 - tf.x);
+		if (show > 0.0) {
+			float pick = hash(floor(p * 0.55 + 40.0) + 0.5);
+			vec3 col = pick < 0.4 ? flower_a.rgb : (pick < 0.7 ? flower_b.rgb : flower_c.rgb);
+			float r = fl.x / 4.0;
+			float petals = 0.05 + 0.015 * fl.z;
+			float head = 1.0 - smoothstep(petals - mpp, petals + mpp, r);
+			float eye = 1.0 - smoothstep(0.012, 0.012 + mpp, r);
+			c = mix(c, c * 0.72, (1.0 - smoothstep(petals, petals + 0.03, r)) * 0.5 * show);
+			c = mix(c, col * (0.92 + 0.12 * fl.z), head * show);
+			c = mix(c, vec3(0.98, 0.72, 0.22), eye * show * 0.9);
+		}
+	}
+	if (worn > 0.0) {
+		// Trodden earth: blotches, scuffs and grit, never a flat patch.
+		float bl = vnoise(p * 3.1 + 7.0) * 0.6 + vnoise(p * 8.3) * 0.4;
+		c *= mix(1.0, 0.86 + 0.24 * bl, worn);
+		vec3 ck = cells(p * 4.2 + 3.0);
+		float crack = 1.0 - smoothstep(0.02, 0.05, ck.y - ck.x);
+		c = mix(c, c * 0.8, crack * 0.35 * worn * fine);
+		vec3 gr = cells(p * 11.0 + 5.0);
+		float grit = (1.0 - smoothstep(0.1, 0.18, gr.x)) * step(0.6, gr.z);
+		c = mix(c, c * (gr.z > 0.8 ? 1.25 : 0.75), grit * worn * fine * 0.8);
+		// Grass creeping back in patches: tufts in the realm's green.
+		float creep = smoothstep(0.5, 0.66, vnoise(p * 0.8 + 31.0)) * worn;
+		vec3 g = grass_ref;
+		c = mix(c, c * 0.82, tf.z * 0.45 * creep);
+		vec3 wblade = mix(g * 0.7, g * 1.15 + vec3(0.03, 0.03, 0.0), smoothstep(0.1, 0.95, tf.y));
+		c = mix(c, wblade, tf.x * creep);
+	}
 	// Moss: soft cushions, each a little dome of light over a darker hollow.
 	if (lush > 0.05) {
 		vec3 mc = cells(p * 6.0);
@@ -278,9 +437,18 @@ void fragment() {
 		}
 	}
 	// Pebbles in the grass: a few small stones, lit above, shaded below.
-	vec3 pb = cells(p * 2.6 + 11.0);
-	float stone_dot = (1.0 - smoothstep(0.07, 0.1, pb.x)) * step(0.82, pb.z) * grassy * step(0.6, up) * step(path, 0.4);
-	c = mix(c, pebble.rgb * (0.85 + 0.25 * pb.z), stone_dot);
+	// They lie in clumps (D39), thicker on worn earth, each with a lit top
+	// and a dark shadow under it.
+	float pclump = max(smoothstep(0.6, 0.74, vnoise(p * 0.6 - 13.0)), worn * 0.45) * meadow_paint;
+	vec3 pb = cells(p * 2.5 + 11.0);
+	vec2 pcell = floor(p * 2.5 + 11.0);
+	float pr = 0.12 + 0.08 * hash(pcell + 1.3);
+	float on_pb = step(mix(0.985, 0.55, pclump), pb.z) * max(grassy, worn) * step(0.6, up) * step(path, 0.4);
+	float stone_dot = (1.0 - smoothstep(pr - 0.03, pr, pb.x)) * on_pb;
+	float pshadow = (1.0 - smoothstep(pr, pr + 0.12, pb.x)) * on_pb * (1.0 - stone_dot);
+	c = mix(c, c * 0.66, pshadow * 0.7);
+	float plit = 1.0 - smoothstep(0.0, pr, pb.x) * 0.6;
+	c = mix(c, pebble.rgb * (0.78 + 0.22 * pb.z) * mix(0.85, 1.18, plit), stone_dot);
 	// The realm's marks over the grass.
 	if (deco_scale > 0.0 && up > 0.6) {
 		vec4 dm = texture(deco, p / deco_scale);

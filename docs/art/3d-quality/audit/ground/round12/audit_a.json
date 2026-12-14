@@ -1,0 +1,27 @@
+{
+ "main": "a46dfd434db8276b044c2f477f4f1f1c5379c26c",
+ "head": "a46dfd434db8276b044c2f477f4f1f1c5379c26c",
+ "size": [
+  1080,
+  2340
+ ],
+ "pictures": [
+  {
+   "name": "realm_home",
+   "shot": "screen_realm.gd",
+   "env": {},
+   "for": "composition and density",
+   "still": "realm_home.png",
+   "budget": "budget: RealmScreen: 25403 triangles (22710 mesh + 2693 outline passes); 10004 triangles in shadows; 95 draw calls, shadow passes included; 2404 triangles and 71 draw calls in other views; frame 37811 triangles, 166 draw calls",
+   "measure": {
+    "band": 0.4573,
+    "panels": 0.1613,
+    "heights": {},
+    "q3": {},
+    "q11": {
+     "island": "clear"
+    }
+   }
+  }
+ ]
+}
