@@ -4,21 +4,27 @@
   "branch": "claude/3d-world-models",
   "model": "Opus 5.5",
   "effort": "high",
-  "agent_state": "active",
+  "agent_state": "waiting",
   "task_id": "3D1-WM1-vault",
-  "task_state": "working",
+  "task_state": "ready",
   "claimed_at": "2026-12-08T20:08:31Z",
   "lease_until": "2026-12-15T01:00:00Z",
-  "updated_at": "2026-12-14T19:05:00Z",
-  "expected_next_update_by": "2026-12-14T23:00:00Z",
+  "updated_at": "2026-12-14T20:58:00Z",
+  "expected_next_update_by": "2026-12-15T02:00:00Z",
   "long_run": null,
   "progress_marker": {
-    "last_green_sha": null,
-    "next_step": "Round 3: the vault's lamp post clear of the widened drum (test first); D39: the house's lines 4 and 5 at play, and the posts with a light (law pylons, ward lanterns) remade as sculpted pieces."
+    "last_green_sha": "61fad4b59e33651071d30878c42f77cd90e01386",
+    "next_step": "Ready at 61fad4b5 (full checks passed, every changed path inside the task's files). Waiting for the verifier and the lead; on a send-back, rework the named items."
   },
-  "precheck": null,
+  "precheck": {
+    "sha": "61fad4b59e33651071d30878c42f77cd90e01386",
+    "state": "PASS",
+    "exit": 0,
+    "finished_at": "2026-12-14T20:53:24Z",
+    "summary": "All checks passed."
+  },
   "gate_request": null,
-  "ready_sha": null,
+  "ready_sha": "61fad4b59e33651071d30878c42f77cd90e01386",
   "stop_at": null,
   "acks": [
     {
@@ -201,10 +207,38 @@
       "ask": "D38's 'house no murkier than main's at dusk and home'. The house's mean luma over its own mask pixels: realm_home 99.3 against main 99.3 (equal); heist_dusk 57.6 against 62.4; heist_play 73.3 against 78.2. At dusk the roof and the upper walls match main's; the lower walls read about 46 to 53 against 64 to 70, because main's house is the pale pink kit house and the sculpted stone hearth turns its dusk-shaded side to the camera; the branch's house has more contrast (std 37.8 against 29.1). Three paint and shading levers were tried and measured (WM1.md, Handoff) and none moved the mean by more than 1.2, so none was kept",
       "default": "the verifier's blind look at heist_dusk decides; if it reads the house as murkier than main's, the house's dusk lighting goes into 3D1-WM1-vault's first round as a stated item rather than a send-back of this task",
       "answer": null
+    },
+    {
+      "id": "WM1-R20",
+      "to": "LL1 via lead",
+      "ask": "A shader-side rim on the roofs and more separation between the thatch tiers (LL1's files).",
+      "default": "A follow-up in LL1's polish task; nothing in this task.",
+      "answer": null
+    },
+    {
+      "id": "WM1-R21",
+      "to": "lead",
+      "ask": "ward_static_coil is not remade: it carries no light, so it is not one of D39's lamp posts.",
+      "default": "It stays as it is; a polish task takes it if the verifier wants it.",
+      "answer": null
+    },
+    {
+      "id": "WM1-R22",
+      "to": "lead",
+      "ask": "The other schools' law pylons and every broken or dead pylon or ward are drawn by PieceKit (not my file); only pylon_life and ward_lantern_glare are sculpted.",
+      "default": "The other schools follow in a later task, once their sculpts exist.",
+      "answer": null
+    },
+    {
+      "id": "WM1-R23",
+      "to": "verifier",
+      "ask": "Which dome measure is the bar: the model measure _vault_drum (1.01, M121's bar) or the screen reading over the drum's waist median (1.206).",
+      "default": "The model measure is the bar. If the verifier wants the screen reading at 1.15 or less, a round 4 slims the dome about 5% and keeps the 1.5 area ratio.",
+      "answer": null
     }
   ],
   "answers": [],
-  "notes": "Restart of 14 December (CLAUDE.md order 1, order 10): rounds 1-2 of 3D1-WM1-vault were held in the working tree at the stop of 8 December and are now pushed (1dab7dcd). Working on 3D1-WM1-vault.",
+  "notes": "Restart of 14 December (CLAUDE.md order 1, order 10): rounds 1-2 were pushed (1dab7dcd); round 3, main merged in (3b35bf94), review fixes (61fad4b5). 3b35bf94 failed the checks on gdlint (file length), fixed by moving the D39 tests to world_model_vault_tests.gd. Ready at 61fad4b5.",
   "merged_sha": null,
-  "next_step": "Round 3: the vault's lamp post clear of the widened drum (test first); D39: the house's lines 4 and 5 at play, and the posts with a light (law pylons, ward lanterns) remade as sculpted pieces."
+  "next_step": "Ready at 61fad4b5 (full checks passed, every changed path inside the task's files). Waiting for the verifier and the lead; on a send-back, rework the named items."
 }

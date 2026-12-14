@@ -1,6 +1,6 @@
 # WM1 world models: progress
 
-- Status: 3D1-WM1-vault (D38, D39), claimed 2026-12-08 20:08Z; full checks and code review running on 3b35bf94, then ready.
+- Status: 3D1-WM1-vault (D38, D39), claimed 2026-12-08 20:08Z; ready at 61fad4b5 (full checks passed, code review done), waiting for the verifier.
 - Earlier: 3D1-WM1-hero-piece merged at cec2fbe6; 3D1-WM1-buildings merged at fb8e52d6.
 - Progress: 2 of 3 tasks merged; the third is ready.
 - Done: three rounds on the vault (`docs/art/3d-quality/audit/3D1-WM1-vault/round1` to `round3`); D39's house stone and lamp posts; main merged in.
@@ -16,9 +16,10 @@
 
 ## Handoff
 
-### 3D1-WM1-vault (D38, D39): draft, ready after the full checks
+### 3D1-WM1-vault (D38, D39): ready
 
-- **Ready:** ready_sha `READY_SHA`. Main (the integration branch) is merged in at 3b35bf94 (main f099c0fa), with no conflicts. Full checks: CHECKS_LINE.
+- **Ready:** ready_sha `61fad4b59e33651071d30878c42f77cd90e01386`. Main (the integration branch) is merged in at 3b35bf94 (main f099c0fa), with no conflicts. Full checks: all passed on 61fad4b5 (sim 370/370, server 677/677, client 641/641, gdlint clean); `owners.py diff`: every changed path is inside the task's files. The first run, on 3b35bf94, failed on gdlint (`world_model_tests.gd` over 1,000 lines and one line over 120 characters).
+- **Review fixes** (requesting-code-review, on 3b35bf94): the kit lamp's post is widened (0.052 to 0.068 of a unit) and its test finds the post by its colour, since the old height band counted nothing; the D39 tests (`_vault_footing`, `_vault_lamp_clear`, `_kit_lamp`, `_lamp_posts`) moved to `client/tests/world_model_vault_tests.gd` for gdlint's 1,000 lines; notes on the dome measure, the ward's MID (419) and the pylon's base are in `round3/notes.md` and `buildings/pylon_life/round4/notes.md`.
 - **Rounds:** `docs/art/3d-quality/audit/3D1-WM1-vault/round1` to `round3`. Each has its pictures, its compare pictures against main and its notes, scored on sheet lines 1 to 7.
 - **What changed.**
   - **The vault** (`tools/art/world/vault.mjs`, `client/art/world/vault*`):
