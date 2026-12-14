@@ -18,13 +18,17 @@ export const BUILDINGS = {
   vault: {
     module: './vault.mjs',
     parts: {
-      Base: { cell: 0.014, underside: 0.006 },
+      // The pad and the plinth apart from the drum, so the plinth's
+      // courses keep their corners at MID (3D1-WM1-vault); the base's cut
+      // foot, hidden in the plinth, is dropped like an underside.
+      Footing: { cell: 0.01, underside: 0.006 },
+      Base: { cell: 0.014, underside: 0.12 },
       Lid: { cell: 0.016 },
       Hoard: { cell: 0.016 },
     },
     tris: {
-      full: { Base: 960, Lid: 520, Hoard: 300 },
-      mid: { Base: 300, Lid: 280, Hoard: 100 },
+      full: { Footing: 100, Base: 858, Lid: 520, Hoard: 300 },
+      mid: { Footing: 40, Base: 150, Lid: 145, Hoard: 100 },
     },
   },
   hearth: {

@@ -31,12 +31,13 @@ export const PAD = 0, PLINTH = 1, STONE = 2, BRASS = 3, GOLD = 4, IRON = 5, ROOF
 
 // The growth above the plinth (D20): the carving space's DRUM_Y1 is drawn
 // at TOP, the lid's foot.
-export const KX_DRUM = 1.55, KX_DRUM_TOP = 2.16, KY_DRUM = 2.72, KX_LID = 2.02, KY_LID = 1.92;
+export const KX_DRUM = 1.55, KX_DRUM_TOP = 2.09, KY_DRUM = 3.0, KX_LID = 1.88, KY_LID = 1.92;
 // The drum keeps KX_DRUM up to its foot's top (D20: the foot on its tile),
 // grows behind the skirt to KX_SKIRT by the skirt's ledge, then to
-// KX_DRUM_TOP by its middle, so it stands as wide as the dome it carries
-// (M121: the dome at most about 1.15 times the drum).
-const KX_SKIRT = 1.9, FOOT_Y = 0.25, LEDGE_Y = 0.44, MID_Y = 1.3;
+// KX_DRUM_TOP a little above it, so it stands as an upright tower nearly as
+// wide as the dome it carries (M121; 3D1-WM1-vault: the dome at most about
+// 1.15 times the drum seen at play).
+const KX_SKIRT = 1.95, FOOT_Y = 0.25, LEDGE_Y = 0.5, MID_Y = 0.85;
 const Y0 = 0.185;
 export const TOP = Y0 + (0.75 - Y0) * KY_DRUM;
 export const PIVOT = [0, TOP, -0.6 * KX_LID];
@@ -46,8 +47,8 @@ export const OPEN_ANGLE = -1.95;
 // its hinge, the hoard in the drum).
 export function MESHES(p, { merged, turned }) {
   return [
-    merged('Shut', [p.Base, p.Lid]),
-    merged('Open', [p.Base, turned(p.Lid, PIVOT, OPEN_ANGLE), p.Hoard]),
+    merged('Shut', [p.Footing, p.Base, p.Lid]),
+    merged('Open', [p.Footing, p.Base, turned(p.Lid, PIVOT, OPEN_ANGLE), p.Hoard]),
   ];
 }
 
@@ -125,21 +126,33 @@ function radialJoint(x, z, step, start) {
   return f * len2(x, z);
 }
 
+// The plinth (3D1-WM1-vault, line 3): two square courses, true to the tile,
+// stepped in, so their lit treads and corners show round the skirt's foot
+// and the vault stands on a footing, not on the grass. The lower course
+// fills the tile within D20's foot.
+const PL_LOW = 0.935, PL_UP = 0.86, PL_LOW_Y = 0.11, PL_UP_Y = 0.2, PL_BLOCK = 0.3;
+// Which of the plinth's blocks a point is in and how far it is from its
+// nearest joint: blocks PL_BLOCK long along each face, the upper course
+// offset by half a block, a mitre at each corner.
+function plinthBlock(x, y, z) {
+  const ax = Math.abs(x), az = Math.abs(z);
+  const course = y < PL_LOW_Y ? 0 : 1;
+  const u = (ax > az ? z * Math.sign(x) : -x * Math.sign(z)) / PL_BLOCK + course * 0.5 + 0.5;
+  const fu = u - Math.floor(u);
+  const face = ax > az ? (x > 0 ? 0 : 2) : (z > 0 ? 1 : 3);
+  const e = Math.min(Math.min(fu, 1 - fu) * PL_BLOCK, Math.abs(ax - az) * 0.7071);
+  return { e, id: hash2(Math.floor(u) + face * 17 + 3, course + 1) };
+}
 function plinthSdf(x, y, z) {
-  const low = octPrism(x, y, z, 0.92, 0.0, 0.1, 0.02);
+  const low = roundBox(x, y - PL_LOW_Y / 2, z, PL_LOW, PL_LOW_Y / 2, PL_LOW, 0.022);
   // The upper course reaches down into the lower one, so their seam leaves
   // no hidden sliver of air inside the plinth.
-  const up = octPrism(x, y, z, 0.87, 0.05, 0.185, 0.018);
+  const up = roundBox(x, y - (PL_UP_Y + 0.07) / 2, z, PL_UP, (PL_UP_Y - 0.07) / 2, PL_UP, 0.02);
   let d = Math.min(low, up);
   if (d > 0.03) return d;
-  // Dressed blocks: joints at each corner and at each face's middle,
-  // the upper course offset by half a block.
-  const lowJ = radialJoint(x, z, Math.PI / 8, 0);
-  const upJ = radialJoint(x, z, Math.PI / 8, Math.PI / 16);
-  const j = y < 0.1 ? lowJ : upJ;
-  d += DET * 0.008 * (1 - smoothstep(0.0, 0.016, j));
-  const blk = Math.floor((Math.atan2(x, z) + (y < 0.1 ? 0 : Math.PI / 16)) / (Math.PI / 8));
-  d += DET * (hash2(blk, y < 0.1 ? 1 : 2) - 0.5) * 0.004;
+  const b = plinthBlock(x, y, z);
+  d += DET * 0.008 * (1 - smoothstep(0.0, 0.016, b.e));
+  d += DET * (b.id - 0.5) * 0.004;
   return d;
 }
 
@@ -181,8 +194,17 @@ function bands(x, y, z) {
     d = Math.min(d, b);
   }
   if (inDoorGap(x, z, 0.5)) d = Math.max(d, 0.02);
+  // Straps: a brass strap up the drum between each pair of buttresses
+  // binds the two bands (3D1-WM1-vault, line 1: the drum keeps its full
+  // round there instead of reading as one flat face).
+  for (const s of STRAPS) {
+    const c = Math.cos(s), sn = Math.sin(s);
+    const across = x * c - z * sn, out = x * sn + z * c;
+    d = Math.min(d, roundBox(across, y - 0.47, out - 0.562, 0.03, 0.23, 0.02, 0.008));
+  }
   return d;
 }
+const STRAPS = [Math.PI / 2, -Math.PI / 2, Math.PI];
 
 function rivets(x, y, z) {
   // Round-headed rivets round both bands, and three up each strap.
@@ -196,6 +218,11 @@ function rivets(x, y, z) {
     const ak = k * (TAU / 24);
     if (Math.abs(ak) < 0.55) continue;
     d = Math.min(d, sphere(x - Math.sin(ak) * 0.586, y - yc, z - Math.cos(ak) * 0.586, 0.014));
+  }
+  for (const s of STRAPS) {
+    for (const yc of [0.36, 0.47, 0.58]) {
+      d = Math.min(d, sphere(x - Math.sin(s) * 0.584, y - yc, z - Math.cos(s) * 0.584, 0.013));
+    }
   }
   return d;
 }
@@ -300,17 +327,22 @@ function drumSpace(x, y, z) {
 }
 
 // The skirt: a battered course of dressed stone round the drum's foot, from
-// the plinth up to a lit ledge, so the wide drum stands on stone as wide as
-// it, not on its narrow foot. Below FOOT_Y it keeps inside D20's foot. In
-// front a step is cut to the door's threshold.
-const SKIRT_A = 0.885, SKIRT_BATTER = 0.66;
+// the plinth's upper tread up to a lit ledge, so the wide drum stands on
+// stone as wide as it, not on its narrow foot. It starts inside the
+// plinth's upper course, so the plinth's treads show round it (3D1-WM1-vault),
+// and below FOOT_Y it keeps inside D20's foot. In front a step is cut to the
+// door's threshold.
+const SKIRT_A = 0.79, SKIRT_BATTER = 1.2, SKIRT_Y = 0.15;
+// The base (drum, skirt, buttresses) stops at BASE_CUT, a little inside the
+// plinth's lower course, so its open foot never shows.
+const BASE_CUT = 0.1;
 function skirtSdf(x, y, z) {
-  const a = SKIRT_A + SKIRT_BATTER * Math.max(y - 0.17, 0);
-  // The battered face, measured across it (its slope is gentle enough that
-  // the factor keeps the field honest).
-  const face = octPrism(x, y, z, a, 0.12, LEDGE_Y - 0.035, 0.012) * 0.83;
+  const a = SKIRT_A + SKIRT_BATTER * Math.max(y - PL_UP_Y, 0);
+  // The battered face, measured across it (the factor is its slope's, so
+  // the field stays honest).
+  const face = octPrism(x, y, z, a, SKIRT_Y, LEDGE_Y - 0.035, 0.012) * 0.64;
   // The ledge: a lit cap that juts a little past the face.
-  const ledge = octPrism(x, y, z, SKIRT_A + SKIRT_BATTER * (LEDGE_Y - 0.17) + 0.035, LEDGE_Y - 0.05, LEDGE_Y, 0.012);
+  const ledge = octPrism(x, y, z, SKIRT_A + SKIRT_BATTER * (LEDGE_Y - 0.035 - PL_UP_Y) + 0.035, LEDGE_Y - 0.05, LEDGE_Y, 0.012);
   let d = Math.min(face, ledge);
   // The threshold step before the door.
   const step = Math.max(Math.abs(x) - 0.36, -z, 0.3 - y);
@@ -319,14 +351,14 @@ function skirtSdf(x, y, z) {
   const j = radialJoint(x, z, Math.PI / 8, y < LEDGE_Y - 0.05 ? Math.PI / 16 : 0);
   d += DET * 0.008 * (1 - smoothstep(0.0, 0.016, j));
   // A coursing joint halfway up the face.
-  d += DET * 0.006 * (1 - smoothstep(0.0, 0.012, Math.abs(y - 0.28)));
+  d += DET * 0.006 * (1 - smoothstep(0.0, 0.012, Math.abs(y - (PL_UP_Y + LEDGE_Y) / 2)));
   return d;
 }
 
 // The braziers hang as sconces on the drum either side of the door, their
 // bowls at SCONCE_Y, carved in a space SCONCE_K times smaller, the bowl at
 // its local height 0.34. Returns the local point of the nearer sconce.
-const SCONCE_A = 0.52, SCONCE_Y = 0.78, SCONCE_K = 1.65;
+const SCONCE_A = 0.52, SCONCE_Y = 0.85, SCONCE_K = 1.65;
 // How much of a sconce's warm light falls on the drum at (wx, wy, wz):
 // a soft pool round each flame, taller below it than above.
 function sconcePool(wx, wy, wz) {
@@ -347,13 +379,25 @@ function sconceLocal(wx, wy, wz) {
   return [(wx - cx) / SCONCE_K, 0.34 + (wy - SCONCE_Y) / SCONCE_K, (wz - cz) / SCONCE_K, s];
 }
 
-export function base(wx, wy, wz) {
+// The pad and the plinth, a part of their own (3D1-WM1-vault): meshed apart
+// from the drum, they keep their own triangles, so the plinth's square
+// courses and lit corners survive the MID level's cut instead of melting
+// into the skirt.
+export function footing(wx, wy, wz) {
   D = 1e9;
   M = PAD;
   SCL = 1;
   U(padSdf(wx, wy, wz), PAD);
-  if (len2(wx, wz) < 1.0 && wy < 0.25) U(plinthSdf(wx, wy, wz), PLINTH);
-  if (len2(wx, wz) < 1.3 && wy < LEDGE_Y + 0.02) U(skirtSdf(wx, wy, wz), PLINTH);
+  if (Math.max(Math.abs(wx), Math.abs(wz)) < 1.0 && wy < 0.26) U(plinthSdf(wx, wy, wz), PLINTH);
+  mat = M;
+  return D;
+}
+
+export function base(wx, wy, wz) {
+  D = 1e9;
+  M = PLINTH;
+  SCL = 1;
+  if (len2(wx, wz) < 1.3 && wy > SKIRT_Y - 0.08 && wy < LEDGE_Y + 0.02) U(skirtSdf(wx, wy, wz), PLINTH);
   const [x, y, z] = drumSpace(wx, wy, wz);
   // Where the drum grows fastest its carving space bends; the smaller
   // factor there keeps the field from overstating its distance.
@@ -376,13 +420,18 @@ export function base(wx, wy, wz) {
   SCL = SCONCE_K;
   brazier(wx, wy, wz);
   SCL = 1;
+  // Cut flat inside the plinth's lower course: the footing part draws the
+  // plinth, and this cut's cap is dropped like an underside.
+  D = Math.max(D, BASE_CUT - wy);
   mat = M;
   return D;
 }
 
 // ----------------------------------------------------------------- the lid
 
-const DOME_Y = 0.75, DOME_RX = 0.6, DOME_RY = 0.5;
+// The dome is low (3D1-WM1-vault, line 1: more drum shows under it at
+// play); its crown stands CROWN_DY lower than on the hero piece's dome.
+const DOME_Y = 0.75, DOME_RX = 0.6, DOME_RY = 0.42, CROWN_DY = -0.08;
 
 function domeShape(x, y, z) {
   return Math.max(ellipsoid(x, y - DOME_Y, z, DOME_RX, DOME_RY, DOME_RX), DOME_Y - y);
@@ -418,6 +467,7 @@ export function lid(wx, wy, wz) {
   D = 1e9;
   M = ROOF;
   const x = wx / KX_LID, y = DOME_Y + (wy - TOP) / KY_LID, z = wz / KX_LID;
+  const y0 = y;
   SCL = Math.min(KX_LID, KY_LID);
   if (y < DOME_Y - 0.06) {
     mat = ROOF;
@@ -466,7 +516,8 @@ export function lid(wx, wy, wz) {
     U(cylY(0, x, len2(y - DOME_Y - 0.02, z + 0.63), 0.022, -0.12, 0.12, 0.006), IRON);
   }
   // The crown: a gold collar, a stem and ball, and the star gem.
-  if (y > 1.1) {
+  if (y > 1.1 + CROWN_DY) {
+    const y = y0 - CROWN_DY;
     U(cylY(x, y, z, 0.13, 1.17, 1.25, 0.025), GOLD);
     U(torusY(x, y - 1.2, z, 0.13, 0.022), GOLD);
     U(cylY(x, y, z, 0.045, 1.24, 1.34, 0.01), GOLD);
@@ -560,9 +611,10 @@ export function hoard(wx, wy, wz) {
 }
 
 export const PARTS = {
-  Base: { sdf: base, min: [-1.4, -0.02, -1.4], max: [1.4, 1.8, 1.4] },
-  Lid: { sdf: lid, min: [-1.56, 1.58, -1.6], max: [1.56, 3.65, 1.56] },
-  Hoard: { sdf: hoard, min: [-1.04, 0.9, -1.04], max: [1.04, 2.05, 1.04] },
+  Footing: { sdf: footing, min: [-1.02, -0.02, -1.02], max: [1.02, 0.3, 1.02] },
+  Base: { sdf: base, min: [-1.4, BASE_CUT - 0.04, -1.4], max: [1.4, TOP + 0.12, 1.4] },
+  Lid: { sdf: lid, min: [-1.5, TOP - 0.14, -1.52], max: [1.5, TOP + 1.95, 1.5] },
+  Hoard: { sdf: hoard, min: [-1.04, TOP - 0.85, -1.04], max: [1.04, TOP + 0.35, 1.04] },
 };
 
 // The open look's lid space and the shut model's occluders, for the bake.
@@ -571,7 +623,7 @@ export function occluder(part, wx, wy, wz) {
   if (part === 'Hoard' || (len2(x, z) < CAV_R + 0.02 && y > CAV_Y - 0.02 && y < DOME_Y + 0.01 && part === 'Base')) {
     return Math.min(base(wx, wy, wz), hoard(wx, wy, wz));
   }
-  return Math.min(base(wx, wy, wz), lid(wx, wy, wz));
+  return Math.min(footing(wx, wy, wz), base(wx, wy, wz), lid(wx, wy, wz));
 }
 // ---------------------------------------------------------------- the paint
 
@@ -651,7 +703,7 @@ function onRib(x, z, band) {
 
 export function paint(m, x, y, z, nx, ny, nz, ao, cx, ox = x, oy = y, oz = z) {
   const lx = x / KX_LID, ly = DOME_Y + (y - TOP) / KY_LID, lz = z / KX_LID;
-  if ((m === ROOF || m === GOLD) && ly > DOME_Y + 0.062 && !(ly > 1.15 && len2(lx, lz) < 0.16)) {
+  if ((m === ROOF || m === GOLD) && ly > DOME_Y + 0.062 && !(ly > 1.15 + CROWN_DY && len2(lx, lz) < 0.16)) {
     // Within a rib's band and a little beyond, the light follows a smooth
     // rounded band on the dome, not the flanks the texel happened to land on.
     const r = onRib(ox / KX_LID, oz / KX_LID, 0.05);
@@ -718,8 +770,16 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx, ox = x, oy = y, oz = z) {
         const joint = 1 - smoothstep(0.012, 0.03, b.e);
         base = lerp3(base, [pal[2][0] * 0.45, pal[2][1] * 0.38, pal[2][2] * 0.45], joint * 0.9);
       } else {
-        const blk = hash3(Math.floor(Math.atan2(x, z) * 1.9 + 7), Math.floor(y * 15.8), 3);
-        base = lerp3(base, blk > 0.5 ? pal[0] : pal[2], Math.abs(blk - 0.5) * 0.5);
+        // The plinth's square blocks take their tones and joints from its
+        // carving; the skirt's courses from their angle.
+        if (y < PL_UP_Y + 0.005 && Math.max(Math.abs(x), Math.abs(z)) > SKIRT_A + 0.01) {
+          const b = plinthBlock(x, y, z);
+          base = lerp3(base, b.id > 0.5 ? pal[0] : pal[2], Math.abs(b.id - 0.5) * 0.55);
+          base = lerp3(base, pal[2], (1 - smoothstep(0.006, 0.02, b.e)) * 0.6);
+        } else {
+          const blk = hash3(Math.floor(Math.atan2(x, z) * 1.9 + 7), Math.floor(y * 15.8), 3);
+          base = lerp3(base, blk > 0.5 ? pal[0] : pal[2], Math.abs(blk - 0.5) * 0.5);
+        }
       }
       break;
     }
@@ -771,7 +831,7 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx, ox = x, oy = y, oz = z) {
         base = lerp3(base, hex('#D886C4'), lip * 0.5 * smoothstep(-0.5, 0.4, ndl));
       }
       // The dome brightens to its crown.
-      base = lerp3(base, pal[0], smoothstep(0.95, 1.2, ly) * 0.3);
+      base = lerp3(base, pal[0], smoothstep(0.95 + CROWN_DY, 1.2 + CROWN_DY, ly) * 0.3);
       break;
     }
     case GEM: {

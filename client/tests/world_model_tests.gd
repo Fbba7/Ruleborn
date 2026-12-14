@@ -18,6 +18,9 @@ const DRAWS := 2
 ## its foot's half-width, in metres.
 const OLD_HEIGHT := 1.6
 const OLD_FOOT := 0.96
+## The shut vault's MID triangles: home draws this level, and R18 holds the
+## realm at home to its triangles before 3D1-WM1-buildings (3D1-WM1-vault).
+const VAULT_MID_SHUT := 340
 
 var tree: SceneTree
 var check: Callable
@@ -110,6 +113,29 @@ static func tris(mesh: Mesh) -> int:
 		var n := am.surface_get_array_index_len(s)
 		t += (n if n > 0 else am.surface_get_array_len(s)) / 3
 	return t
+
+
+## How far along x the mesh's faces reach where they cross the height `y`,
+## within `zmax` of the x axis: the side's outline at that height.
+static func section_reach(mesh: Mesh, y: float, zmax: float) -> float:
+	var arrays := mesh.surface_get_arrays(0)
+	var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var idx: PackedInt32Array = arrays[Mesh.ARRAY_INDEX] if arrays[Mesh.ARRAY_INDEX] != null \
+		else PackedInt32Array(range(verts.size()))
+	var reach := 0.0
+	for t in range(0, idx.size(), 3):
+		var cut: Array[Vector3] = []
+		for e in 3:
+			var a := verts[idx[t + e]]
+			var b := verts[idx[t + (e + 1) % 3]]
+			if (a.y - y) * (b.y - y) < 0.0:
+				cut.append(a.lerp(b, (y - a.y) / (b.y - a.y)))
+		if cut.size() == 2:
+			for k in 9:
+				var q := cut[0].lerp(cut[1], k / 8.0)
+				if absf(q.z) < zmax:
+					reach = maxf(reach, absf(q.x))
+	return reach
 
 
 ## The model's own triangles (its body, the model's node itself; the ground
@@ -287,6 +313,42 @@ func _vault_drum() -> void:
 		v.free()
 	check.call("the Vault's dome is at most 1.15 times as wide as its drum at mid height, so the drum carries "
 			+ "it (3D1-WM1-buildings, M121)", ok, ", ".join(detail))
+	_vault_footing()
+
+
+## 3D1-WM1-vault (the verifier's lines 1 and 3): the drum shows below its
+## dome and the vault stands on a footing. Seen from the side, the dome is at
+## most 1.15 times as wide as the drum's own stone just above its skirt (its
+## buttresses and sconces, off the side's line, not counted); a square,
+## stepped plinth reaches its tile's corners, past the round skirt, so its
+## lit corners show under the drum; and the MID level, the one home draws,
+## keeps the realm at home within its budget (R18).
+func _vault_footing() -> void:
+	var ok := true
+	var detail := []
+	for level: int in [BuildingKit.FULL, BuildingKit.MID]:
+		var v := WorldModel.vault(false, "heart", level)
+		var dome := 0.0
+		var corner := 0.0
+		# The drum's wall is cut to tall faces, so it is measured where the
+		# faces cross its height, not at its corners.
+		var drum := minf(section_reach(v.mesh, 0.7, 0.3), section_reach(v.mesh, 0.9, 0.3))
+		for p: Vector3 in v.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]:
+			if p.y > 0.95:
+				dome = maxf(dome, absf(p.x))
+			if p.y > 0.06 and p.y < 0.22:
+				corner = maxf(corner, minf(absf(p.x), absf(p.z)))
+		var ratio := dome / drum if drum > 0.0 else 99.0
+		var good := ratio <= 1.15 and corner >= 0.84
+		if level == BuildingKit.MID:
+			good = good and body_tris(v) <= VAULT_MID_SHUT
+		ok = ok and good
+		detail.append("level %d: dome %.2f, low drum %.2f, ratio %.2f, plinth corner %.2f, tris %d" % [level, dome,
+			drum, ratio, corner, body_tris(v)])
+		v.free()
+	check.call("the Vault's drum shows under its dome (the dome at most 1.15 times the drum's stone above its "
+			+ "skirt), it stands on a square stepped plinth whose corners reach past the skirt, and its shut MID "
+			+ "level keeps within %d triangles (3D1-WM1-vault, R18)" % VAULT_MID_SHUT, ok, ", ".join(detail))
 
 
 ## The models are already cut to their budgets, so the importer must not cut
