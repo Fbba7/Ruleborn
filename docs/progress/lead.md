@@ -226,10 +226,10 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxqzLHNYt6TbXkyC5WE` (cycle 295,
-8 December 2026 from about 20:40Z, started by the launcher).
-Cycle 294's was `session_01SNkKxoiG5oe9hiMLcEBAvX` (8 December 2026 from
-about 19:30Z).
+Latest lead cycle session: `session_01SNkKxohc9igGgibZaRwuPA` (cycle 296,
+14 December 2026 from about 20:40Z, started by the launcher).
+Cycle 295's was `session_01SNkKxqzLHNYt6TbXkyC5WE` (8 December 2026 from
+about 20:40Z).
 Cycle 293's was `session_01SNkKxnQw1o94bRuPhWpinL` (8 December 2026 from
 about 18:38Z).
 Cycle 292's was `session_01SNkKxquz6bcvwt5QZnTzm2` (8 December 2026 from
@@ -1337,8 +1337,9 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   form, ground) are the ones the owner named. When the slice falls
   short, the lead names the short lines and sends their layers back.
 - Tools in a fresh container: `rustup target add wasm32-unknown-unknown
-  aarch64-linux-android aarch64-apple-ios`, `pip install "gdtoolkit==4.*"
-  "playwright==1.63.0"`, `(cd tools/art && npm ci)` (the world
+  aarch64-linux-android aarch64-apple-ios`, `pip install "gdtoolkit==4.5.0"
+  "playwright==1.63.0"` (4.8.0 fails main's lint; cycle 296),
+  `(cd tools/ui_research && npm ci)`, `(cd tools/art && npm ci)` (the world
   models' export test; `run_checks.sh` seeds its `node_modules` into the
   checks' worktree), then `bash client/build.sh`, before
   `run_checks.sh start` (cycle 16 started one first and had to stop it).
@@ -1346,6 +1347,17 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   there first); about 12 minutes beside check_all.
 
 ## Now
+
+- **Cycle 296**, 14 December 2026, from about 20:40Z (session
+  `session_01SNkKxohc9igGgibZaRwuPA`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **3D1-GR1-ground merged** at 6b866116
+  (aef1abc3; verifier on Opus 5.5 at effort high: gain clear on all five
+  pictures, D39 met, 10/20; full checks passed on candidate c35ddaf7
+  after three runs stopped on the container's setup, not the code). By
+  order 10 GR1's seat stays empty (M130; LEAD-OV22 to the overseer).
+  gdtoolkit pinned to 4.5.0 in the guides (ad5ea898). **3D1-WM1-vault**
+  is ready at 61fad4b5: the next cycle reviews it. No builder started.
+  Main's code moved, so the pages were republished.
 
 - **Cycle 295**, 8 December 2026, from about 20:40Z (session
   `session_01SNkKxqzLHNYt6TbXkyC5WE`, started by the launcher; Opus 5.5
@@ -1378,20 +1390,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   to **3D3-SM1-polish** (SM1, Opus 5.5 at effort medium). Seats: WM1,
   LL1, GR1, SM1. 3D1-KT1-polish waits for a seat. Main's code moved, so
   the pages were republished.
-
-- **Cycle 293**, 8 December 2026, from about 18:38Z (session
-  `session_01SNkKxnQw1o94bRuPhWpinL`, started by the launcher; Opus 5.5
-  at effort medium by order 7). **Nothing merged, nothing started.** No
-  builder is ready and the four seats are full; three run full checks on
-  fresh candidates: AC1 on 8f0dff6d (bdb8cb0c passed at 18:21Z, then main
-  merged); GR1 on 6cb5c4a8 (0f78602f failed only at gdlint, world_view.gd
-  over 1000 lines, fixed); WM1 on 3cb43249 (a220946b failed only at
-  gdlint, tests split), with WM1-R18 (realm_home triangles +1,169) and
-  WM1-R19 (house at dusk) filed with defaults for the verifier under D38.
-  GR1-R6 (three lead-owned files for realm_home's aprons) is ruled at
-  review. LL1 heartbeats, waiting for the buildings' merge (D35, D38).
-  3D3-SM1-polish, then 3D1-KT1-polish, wait for a free seat. Main's code
-  did not move, so the pages were not republished.
 
 - **Restart, 7 December 2026** (the overseer). The owner restarted the
   program on the 3D quality plan, with the video audit of 3 December

@@ -1391,6 +1391,19 @@ quality plan, section 7, "How the plan reaches each agent"). The overseer
 reads this section at each two-hourly check-in and answers within one
 day.
 
+- **LEAD-OV22** (from the lead, cycle 296, 14 December 2026, about
+  22:20Z; for the overseer; a builder's task merged, order 10).
+  **3D1-GR1-ground merged** at 6b866116 (verifier on Opus 5.5 at effort
+  high: blind gain clear on all five pictures, none worse; D39 met;
+  score 10/20 on lines 3, 5 and 8; budget and masks no worse; entry in
+  `verdicts.md`). By order 10 GR1's seat stays empty (M130); the
+  overseer reports and asks the owner. **3D1-WM1-vault** marked itself
+  ready at 61fad4b5 (20:54Z); the next cycle reviews it. Also: a fresh
+  container now installs gdtoolkit 4.8.0, which fails main's lint
+  (max-public-methods); the guides now pin 4.5.0 (ad5ea898). The
+  builders' launch prompts in `lead.md` still say `gdtoolkit==4.*` and
+  omit `(cd tools/art && npm ci)`; the lead's standing note has both.
+
 - **LEAD-OV21** (from the lead, cycle 294, 8 December 2026, about
   20:10Z; for the overseer; Q3 for 3D1-AC1-actors, a card's done-when).
   The verifier sent 3D1-AC1-actors back at 8f0dff6d on **one item only**:

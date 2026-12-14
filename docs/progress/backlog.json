@@ -636,16 +636,16 @@
         "D39 (OV-R22, cycle 295, from the card; the owner on R7, \"the ground looks like a green screen\", ask A12): no large area of the ground reads as one flat colour at the play camera; the ground is painted with several hues and value steps, grass strokes and tufts that read at play size, dirt and wear on paths and at every building's foot, and small scattered detail (pebbles, flowers, petals) in clumps. The verifier's verdict answers \"does any large area read as a flat colour?\", and the answer must be no; it scores detail (line 5) and ground (line 8) strictly against the owner's R7 words. Opus 5.5 at effort high."
       ],
       "gate_items": [],
-      "attempts": 2,
+      "attempts": 3,
       "estimate_h": 18,
       "tier": 2,
       "critical": false,
-      "state": "resync",
+      "state": "merged",
       "claim": null,
       "prior_branch": "claude/3d-ground",
       "prior_sha": "6cb5c4a8270253b554ef63f8311d3ff0e35332a0",
-      "ready_sha": null,
-      "merged_sha": null,
+      "ready_sha": "aef1abc308512e468fd8b41008565540f9ab4a8b",
+      "merged_sha": "6b866116539dadba617b009698de5c896f015f73",
       "exceptions": [
         "client/tests/world_model_tests.gd",
         "client/tests/kit_tests.gd",
@@ -653,8 +653,8 @@
         "client/world/world_view.gd",
         "client/world/realm_kit.gd"
       ],
-      "updated_at": "2026-12-08T20:50:00Z",
-      "updated_by": "lead (cycle 295)"
+      "updated_at": "2026-12-14T22:20:00Z",
+      "updated_by": "lead (cycle 296)"
     },
     {
       "id": "3D1-WM1-buildings",
@@ -2196,6 +2196,14 @@
       "ack_by": "2026-12-08T23:50:00Z",
       "acked_at": null,
       "text": "From the lead, cycle 295 (OV-R22, D39): for information only. The owner named characters among the weak areas of review R7; your card stands as written. M125 stands: no tuning rounds until the overseer answers LEAD-OV21 (default (c) at 9 December 20:10Z)."
+    },
+    {
+      "id": "M130",
+      "to": "GR1",
+      "sent_at": "2026-12-14T22:20:00Z",
+      "ack_by": "2026-12-15T01:20:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 296: 3D1-GR1-ground merged at 6b866116 (aef1abc3; verifier on Opus 5.5 at effort high: blind gain clear on all five pictures, none worse, budget and masks no worse, D39 met; score 10/20 on lines 3, 5 and 8; full checks passed on candidate c35ddaf7). Not blocking, for polish or the light task: the ground shader's cost on a phone is not measured; _grounded tests only the full detail level; terraces faint and the outer meadow ring low in contrast; realm_home's paths do not link every building. By order 10 your seat stays empty: set agent_state idle, write 'Stopped here' in your handoff, start nothing and end your turn."
     }
   ],
   "phase_3_closed": {

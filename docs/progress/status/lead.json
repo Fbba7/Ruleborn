@@ -1,9 +1,9 @@
 {
   "agent": "lead",
-  "updated_at": "2026-12-14T21:23:00Z",
-  "expected_next_update_by": null,
-  "cycle": 295,
-  "last_merged": "3D1-WM1-buildings at fb8e52d6 (cycle 294)",
+  "updated_at": "2026-12-14T22:25:00Z",
+  "expected_next_update_by": "2026-12-15T01:25:00Z",
+  "cycle": 296,
+  "last_merged": "3D1-GR1-ground at 6b866116 (cycle 296)",
   "acks": [
     "M15",
     "M16",
@@ -85,46 +85,15 @@
     "OV-R22"
   ],
   "alerts": [
+    "Cycle 296 (14 December): 3D1-GR1-ground merged at 6b866116 (gain clear on five pictures, D39 met, 10/20); GR1 seat empty by order 10 (M130, LEAD-OV22); gdtoolkit pinned to 4.5.0 (4.8.0 fails main lint). 3D1-WM1-vault ready at 61fad4b5, for the next cycle.",
     "Cycle 295 (8 December): nothing merged, nothing started; OV-R22 applied (D39: ground no flat colour, vault task adds the house to lines 4 and 5 and remade lamp posts at 14 h, light's shadows everywhere blocking; AC1's card stands), builders told in M126 to M129. Seats: WM1, LL1 (full checks on f59c1a04), GR1, SM1; AC1 waits on LEAD-OV21; 3D1-KT1-polish waits.",
     "Cycle 294 (8 December): 3D1-WM1-buildings merged at fb8e52d6 (D38); 3D1-WM1-vault started; GR1 resync (GR1-R6 granted) and LL1 restarted to bring main in; 3D1-AC1-actors sent back on Q3 only, LEAD-OV21 to the overseer (default (c) by 9 December 20:10Z); SM1 started on 3D3-SM1-polish. Seats: WM1, LL1, GR1, SM1; 3D1-KT1-polish waits.",
     "Cycle 293 (8 December): nothing merged or started. No builder ready; seats full, each running full checks on a fresh candidate: AC1 on 8f0dff6d (bdb8cb0c passed), GR1 on 6cb5c4a8 (0f78602f failed only at gdlint), WM1 on 3cb43249 (a220946b failed only at gdlint; WM1-R18 and WM1-R19 filed with defaults for the verifier). LL1 waits for WM1's merge (D35/D38).",
-    "Cycle 292 (8 December): nothing merged or started. OV-R21/D38 applied: the vault's 20/20 moves to 3D1-WM1-vault (seeded, after the buildings, WM1's seat); M124 tells WM1 its next ready mark merges with the vault as it stands if M121's other points are met. No builder ready; seats full (WM1 M121 items 2-4, AC1 full checks on bdb8cb0c, GR1 M123, LL1 waits for WM1's merge, D35).",
-    "Cycle 291 (8 December): nothing merged or started. No builder ready; seats full (WM1 on M121, vault round 34 meets item 1; AC1 on M122, full checks running on bdb8cb0c; GR1 on M123, round 18; LL1 waits for WM1's merge, D35). WM1, AC1 and GR1 status files late but sessions working and pushing. No new request. SM1-polish and KT1-polish wait for a seat.",
-    "Cycle 290 (8 December): nothing merged or started. No builder ready; seats full (WM1 on M121, vault round 32; AC1 on M122, round 17; GR1 on M123, round 17; LL1 waits for WM1's merge, D35). No new request. SM1-polish and KT1-polish wait for a seat.",
-    "Cycle 289 (8 December): nothing merged or started. No builder ready; seats full (WM1, AC1 and GR1 claimed their send-backs M121 to M123 on fresh sessions; LL1 waits for WM1's merge, D35). SM1-polish and KT1-polish wait for a seat.",
-    "Cycle 288 (8 December): nothing merged. Cycle 287's lock (f79d343a, 3D1-AC1-actors) expired at 15:25Z and was cleared; its session died waiting on an approval and could not be interrupted. Verifiers sent back WM1 (M121, vault 17/20, Q12), AC1 (M122, blind pair to main, Q3) and GR1 (M123, heist_play no gain, realm_home Q12; GR1-R5 refused). All three restarted on fresh sessions at Opus 5.5 high. LL1 waits for WM1 (D35); SM1-polish and KT1-polish wait for a seat.",
-    "Cycle 286 (8 December): nothing merged or started. No builder ready; seats full (AC1 full checks on its review fix 59eb6add, then ready; WM1 vault rounds 17-25 on M119; GR1 M120 round 11 rendering; LL1 waits for WM1's merge, D35). AC1-R-rim recorded as granted at the merge (D35, M116); AC1-R10 withdrawn on its default.",
-    "Cycle 285 (8 December): nothing merged or started. No builder ready; seats full (AC1 round 16, full checks next; WM1 vault rounds 17-21 on M119; GR1 claimed the M120 send-back; LL1 waits for WM1's merge, D35). No new request.",
-    "Cycle 284 (8 December): nothing merged. 3D1-GR1-ground sent back on candidate 4175080c (heist_play gain not clear, 9/20; Q12 foot ratio worse than main; banks, terraces and shore do not read; Q3 at heist_dusk borderline; M120). GR1 restarted on the send-back from d3fcceab. LL1-R12 granted after 3D1-WM1-buildings merges. Seats: AC1, WM1, LL1, GR1.",
-    "Cycle 283 (8 December): nothing merged or started. No builder ready; seats full (AC1 round 15, full checks next; WM1 on M119 budget; LL1 easing the sculpted props after M118; GR1 on its M117 resync). AC1-R-q3 and LL1-R11 take their defaults; WM1-R15 granted at the merge.",
-    "Cycle 282 (8 December): nothing merged or started. No builder ready; seats full (WM1 on M119, LL1 on M118, GR1 on its M117 resync, AC1 on M113+M116). OV-R20/D37: 3D1-KT1-polish seeded, queued after 3D3-SM1-polish for the next free seats.",
-    "Cycle 281 (8 December): nothing merged. 3D1-WM1-buildings sent back on candidate c37dbc48 (every blind pair won, heist_play clear, nothing worse; blocking: the vault 13/20 at play and 14/20 at close against 20/20, mesh triangles over 60,000 at three heist pictures and calls +5/+11, the mask pass misclasses the sculpted models; M119, mask_pass.gd granted; WM1-R12 refused, R13 and R14 granted; LEAD-OV19). By D35/OV-R18: AC1 restarted with the rim grant (M116), GR1 on a resync (M117, conflict with KT1's merge), a fresh LL1 on M109's three defects (M118). 3D3-SM1-polish seeded (OV-R19), next free seat. Seats: WM1, LL1, GR1, AC1.",
-    "Cycle 280 (8 December): 3D1-KT1-props merged at 7b5e9b8f (verifier clear on heist_play, nothing worse, 8/20; full checks PASS on candidate 4c4c247b after npm ci in tools/art on the host). 3D1-AC1-actors sent back at 579a6e1f (clear gain; blocking budget +1/+2 calls and Q3; M113, LEAD-OV17). M112 grants GR1-R4. M114 ends KT1; M115: WM1 merges second and re-measures (M86). LEAD-OV18: no task to start; seats WM1, GR1, AC1.",
-    "Cycle 279 (8 December): nothing merged or started. WM1, KT1, GR1 and AC1 working, none ready (WM1 review and comparison on be79e57d; KT1 full checks on ebe40c33; GR1 round 7; AC1 round 5, full checks next). M111 answers GR1-R3 (test 6 stays). WM1-R12 and WM1-R13 judged at review.",
-    "Cycle 278 (8 December): 3D3-SM1-finish merged at 4d361793 (verifier clear on heist_play, nothing worse; full checks PASS on candidate 7a0e69e6). 3D1-LL1-light sent back at b1db7d14 (heist_play slightly worse, heist_close worse) and parked by OV-R17 (2) until WM1-buildings and KT1-props merge; M109, M110, LEAD-OV16. WM1, KT1, GR1 and AC1 started by D34 (1).",
-    "Cycle 277 (8 December): nothing merged or started. LL1 pushed its M107 review fix (585d8657 figures' gain only on lifted figures; docs b1db7d14), full checks running on 585d8657, not ready; SM1 re-runs full checks on 17a2ec83 after npm ci in tools/art, not ready. LL1-R8 (check_all under xvfb) due 08:55Z, default then applies.",
-    "Cycle 276 (8 December): nothing merged or started. LL1 pushed more M107 work (917bb50c, 6e1fd9ae, README pictures 1a8d7da7), session working, not ready; SM1 finished M108 and review fixes (17a2ec83), full checks running, ready_sha next.",
-    "Cycle 275 (8 December): nothing merged or started. LL1 pushed M107 fixes (43a9c838 no bloom on figures, d8548dbe contact ring) and works on; SM1 met M108 point 1 (d76f4872), clips and full checks next. Neither ready.",
-    "Cycle 274 (8 December): nothing merged or started. LL1 acked M107 (16255a37) and SM1 acked M108 (a0997c1e); both working on their send-backs, neither ready. Owner-inbox entry of 7 December 22:50Z closed.",
-    "Cycle 273 (8 December): nothing merged. Batch 33dbd7e8 (3D1-LL1-light at 52ea9929 with 3D3-SM1-finish at c32f0989) reviewed by two verifiers (Opus 5.5 high): both sent back on a slight heist_play gain (LL1 also heist_close slightly worse; SM1 also items 2 and 3's clips). M107 and M108 sent; fresh LL1 (session_01SNkKxpr98Qny8k84Sscayc) and SM1 (session_01SNkKxn9xsDPQvvn2r7LCzy) started on Opus 5.5 at effort high. Full checks on the batch stopped after the send-backs. LEAD-OV15 to the overseer.",
-    "Cycle 272 (8 December): nothing merged or started. LL1 fixed a self-review point and lint on the M101 send-back (52ea9929), full checks running, then ready; SM1 pushed review fixes on 3D3-SM1-finish (c32f0989), full checks running, then ready. LL1-R8 (second, check_all under xvfb): default applies.",
-    "Cycle 271 (8 December): nothing merged or started. LL1 pushed round 22 (653a3ff9) on the M101 send-back, session working, not ready (status file late, session live); SM1 pushed look rounds 6 and 7 on 3D3-SM1-finish (66057614) and merged main; still building.",
-    "Cycle 270 (8 December): nothing merged or started. LL1 pushed round 21 (0abd4c4f) on the M101 send-back, still active, not ready; SM1 acked M106 and pushed look rounds 3 to 5 on 3D3-SM1-finish (6713aba0), SM1-R8 now lists every hook file; still building.",
-    "Cycle 269 (8 December): nothing merged or started. LL1's resumed session pushed round 20 (2d8edb08) on the M101 send-back, not ready yet; SM1 building 3D3-SM1-finish (alarm_steps() by D33 in), SM1-R8 hook lines to apply at the merge.",
-    "Phase 1 of the 3D quality plan runs (order 9; plan fourth adjustment; D19; D24 to D29). Cycle 263: nothing merged or started; LL1 on the M101 send-back at effort high, SM1's full checks running on 5ab900d2 (M100), WM1 working, AC1 idle-blocked until 3D1-LL1-light merges; KT1 and GR1 idle (D25). Cycle 262 sent 3D1-LL1-light back (verdicts.md).",
-    "Restarted by the owner on 30 November 2026 (\"You can continue\"; CLAUDE.md order 1): phase 0 of the 3D quality plan, models by order 7, Superpowers skills by order 8, cap four (three while the seven-day bar reads allowed_warning). The launcher (trig_01NksvDVV7iRJi4zrU7Uf7Te, trig_0155PATecuM4Cm5NGsEsbkX1) and watchdog (trig_01RTRucUN1KoyRtkdMc3BAfH) start the cycles.",
-    "Restarted by the owner on 25 November 2026 on the 3D quality plan (CLAUDE.md orders 1 and 7): phase 0 runs. Models by order 7 (Sonnet 5.5 medium for simple tasks, Opus 5.5 medium for complex, Opus 5.5 high for the hardest and for every verifier). Cap three while the seven-day bar reads allowed_warning (order 3). The launcher (trig_01NksvDVV7iRJi4zrU7Uf7Te, trig_0155PATecuM4Cm5NGsEsbkX1) and watchdog (trig_01RTRucUN1KoyRtkdMc3BAfH) are enabled.",
-    "Restarted by the owner on 23 November 2026 (\"Continue, first the bugs then the UI\"; CLAUDE.md order 1): bugs first (the open FX tasks), then the UI (P3-S3-settings-4, P4-S1-heist-vault, P4-S2-home-purse, BT). Opus 5.5 at effort high, cap four builders. The working launcher (trig_01NksvDVV7iRJi4zrU7Uf7Te, trig_0155PATecuM4Cm5NGsEsbkX1) and watchdog (trig_01RTRucUN1KoyRtkdMc3BAfH) are re-enabled; every retired scheduled task stays disabled.",
-    "Bug-fix wave, by the owner's restart of 21 November 2026, about 13:50Z (\"Yes the UI stays paused and do the extra checks\"; CLAUDE.md order 1; M62): the UI stays paused (P3-S3-settings-4, P4-S1-heist-vault and P4-S2-home-purse parked; BT parked) until every FX task is merged. Fix builders FX1 to FX4 run on Opus 5.5 at effort high within order 3's cap (three while the seven-day bar reads allowed_warning). The launcher and watchdog of 11 November start the lead's cycles.",
-    "Owner's order 5 of 11 November 2026, about 19:50Z (\"Let's switch to Opus 5.5 everywhere again, effort high\"): every session runs on Opus 5.5 at effort high; never Fable 5.1 (order 2). Launcher trig_01T7B65veojXUDAKzLK3FFBP and watchdog trig_01A1NwZvKD6MDUosh4jyvqqr, created at 19:50Z after order 5 was on main. The Fable 5.2 pair (trig_01U7kEeot7dmuJuNZVQJ7Bhm, trig_0195QvFjjm2oUgeCeyhU4bp4), disabled at 19:49Z, and every older scheduled task stay disabled and are never re-enabled. No Fable 5.2 session is reused.",
-    "Restarted by the owner on 11 November 2026 (\"We still need to keep the UI process we were doing with the phases running as it was\", then \"Make sure it is running now\"; CLAUDE.md order 1), on Fable 5.2 only (order 4). Launcher trig_01U7kEeot7dmuJuNZVQJ7Bhm and watchdog trig_0195QvFjjm2oUgeCeyhU4bp4, created at 01:10Z and 01:11Z after the restart was on main (40c92625). Every older scheduled task stays disabled and is never re-enabled.",
-    "Stopped by the owner on 10 November 2026 (\"Deploy and then stop cleanly\", CLAUDE.md order 1), until the restart of 11 November 2026. The final deploy is on main (e072364a, 718ddcbe, 8f03235f). No session worked and nothing was merged between the stop and the restart. The launcher trig_01ChLd51gPMwzsKrXifYfkYj and the watchdog trig_016aHfeAQkYXB6Z5X361irkE were disabled then, stay disabled and are never re-enabled.",
-    "Owner's order of 10 November 2026, 08:28Z: \"Deploy and then stop cleanly\" (CLAUDE.md order 1). The launcher trig_01ChLd51gPMwzsKrXifYfkYj (08:30Z) and the watchdog trig_016aHfeAQkYXB6Z5X361irkE are disabled by the overseer and stay disabled; never re-enable them. One final lead cycle (cycle 50), started by the overseer by hand, merges what is ready; after it the program is stopped.",
-    "Restarted by the owner on 9 November 2026, on Fable 5.2 only (CLAUDE.md orders 1 and 4). Launcher trig_01ChLd51gPMwzsKrXifYfkYj and watchdog trig_016aHfeAQkYXB6Z5X361irkE, created at 21:32Z after the restart was on main. The pair created at 20:55Z (trig_015MfKt65r6dHc7ozcWK9gRj, trig_01TrtGdoG6u7tDQe4Yn6BLpF) started no cycle and is disabled, like the older ones; never re-enable any of them (lead.md)."
+    "Cycle 292 (8 December): nothing merged or started. OV-R21/D38 applied: the vault's 20/20 moves to 3D1-WM1-vault (seeded, after the buildings, WM1's seat); M124 tells WM1 its next ready mark merges with the vault as it stands if M121's other points are met. No builder ready; seats full (WM1 M121 items 2-4, AC1 full checks on bdb8cb0c, GR1 M123, LL1 waits for WM1's merge, D35)."
   ],
-  "next_step": "Restarted by the owner, 14 December 2026 (CLAUDE.md order 1, \"Continue\"). Order 10: GR1 (3D1-GR1-ground) and WM1 (3D1-WM1-vault) were woken by the overseer at 19:00Z to push and go on; start no other builder. Next cycle: check both, review whatever is handed off.",
+  "next_step": "Order 10: one builder seat in use (WM1); GR1's seat stays empty until the owner says otherwise (LEAD-OV22). Next cycle: review 3D1-WM1-vault at 61fad4b5 (verifier on Opus 5.5 at effort high, blind comparison, full checks), merge or send back. Start no builder.",
   "seen": {
-    "at": "2026-12-08T20:43:55Z",
+    "at": "2026-12-14T22:14:22Z",
     "heads": {
       "claude/3d-actors": "998facdd6c3ebb4b1a3753ad0c0ef0a15e78c69e",
       "claude/3d-camera": "18ae7ba4d527593a82b80c10b3c82e0f0d7e1610",
@@ -132,10 +101,10 @@
       "claude/3d-characters": "35d6ae8f5b84a4d75636f68270848b0949c111f3",
       "claude/3d-characters-2": "933123b54b85f8cddc66b1131f65cb357c63f4ab",
       "claude/3d-data": "f97f6737d84dc9e31fea85984ea44de76555dff0",
-      "claude/3d-ground": "cf5b0bdaa43ef82b050e09b0b036e909daa0896c",
+      "claude/3d-ground": "016dc8951a09a968a17cefcd14bfaa18e5a5d604",
       "claude/3d-kit": "f019902f46609bd21f7ce671f10074ba7d675087",
       "claude/3d-law-fx": "358a1f08179d315ec69ff5dcb037e34e89ee7a2b",
-      "claude/3d-light": "96312929448406ddc954cfe31ab220010dc03cee",
+      "claude/3d-light": "ed087824c0cafc4d1d718b8cec909200ff4433af",
       "claude/3d-look": "815e381279f5fdb9952b28866ed6dc4121f2b1d5",
       "claude/3d-mask": "d650805b76436d9a529dcdd68da2b1f8728042ce",
       "claude/3d-measure": "d7780abf4370be989ff2a3169b1b42cc8d886062",
@@ -143,9 +112,9 @@
       "claude/3d-screens": "11679b2bf4d2670e7067791d3bbf32cfd64edc2d",
       "claude/3d-screens-world": "ea319807b0a7c177e1b1413c76ae945d63f3f399",
       "claude/3d-sight": "9267f010c93ea77a919daea106d97ff69db9e1d4",
-      "claude/3d-stealth-markers": "67fb70367db38c940c95634f2ce034721938462b",
+      "claude/3d-stealth-markers": "3edef9ab88df8f82b2dee20274fa54b6e4001861",
       "claude/3d-universe": "8d38c65e16196661441a4471fc406d82ce181edc",
-      "claude/3d-world-models": "0e21369cc05ef11860eb39567b2549f1a5137a72",
+      "claude/3d-world-models": "c0c6dd3cfbf7cec10bf3a6d6debc5b991c93d8f1",
       "claude/auth": "162e29d2b42a74df530e73e5a4db4b5410897275",
       "claude/db-cost": "1a033fe3d77dd294c53ef27cb1553bc5c754b4c2",
       "claude/docs": "2e0eededbbc1e3c53ba9a4dea3647de87b7ef11b",
@@ -219,9 +188,14 @@
     },
     "ready": {},
     "startable": [
+      "3D1-AC1-actors",
+      "3D1-KT1-polish",
       "3D1-LL1-light",
       "3D1-WM1-vault",
-      "BT-06"
+      "3D3-SM1-polish",
+      "BT-05",
+      "BT-06",
+      "BT-09"
     ],
     "messages": [
       "M10",
@@ -276,12 +250,5 @@
       "SP-bt-06@2026-11-25T00:10:00Z+late"
     ]
   },
-  "merging": {
-    "candidate_sha": "c35ddaf7d61cf7fa86ef7248a044b5240a1eee59",
-    "task_ids": [
-      "3D1-GR1-ground"
-    ],
-    "started_at": "2026-12-14T20:50:00Z",
-    "expires_at": "2026-12-14T22:50:00Z"
-  }
+  "merging": null
 }
