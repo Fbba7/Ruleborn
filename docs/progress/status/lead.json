@@ -1,6 +1,6 @@
 {
   "agent": "lead",
-  "updated_at": "2026-12-08T20:55:00Z",
+  "updated_at": "2026-12-14T20:50:00Z",
   "expected_next_update_by": null,
   "cycle": 295,
   "last_merged": "3D1-WM1-buildings at fb8e52d6 (cycle 294)",
@@ -276,5 +276,12 @@
       "SP-bt-06@2026-11-25T00:10:00Z+late"
     ]
   },
-  "merging": null
+  "merging": {
+    "candidate_sha": "c35ddaf7d61cf7fa86ef7248a044b5240a1eee59",
+    "task_ids": [
+      "3D1-GR1-ground"
+    ],
+    "started_at": "2026-12-14T20:50:00Z",
+    "expires_at": "2026-12-14T21:50:00Z"
+  }
 }
