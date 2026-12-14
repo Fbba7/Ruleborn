@@ -8,9 +8,9 @@
   "task_id": "3D1-WM1-vault",
   "task_state": "working",
   "claimed_at": "2026-12-08T20:08:31Z",
-  "lease_until": "2026-12-15T02:30:00Z",
-  "updated_at": "2026-12-14T23:28:00Z",
-  "expected_next_update_by": "2026-12-15T00:13:00Z",
+  "lease_until": "2026-12-15T03:00:00Z",
+  "updated_at": "2026-12-14T23:34:00Z",
+  "expected_next_update_by": "2026-12-15T00:19:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "61fad4b59e33651071d30878c42f77cd90e01386",
@@ -248,7 +248,7 @@
     }
   ],
   "answers": [],
-  "notes": "Restart of 14 December (CLAUDE.md order 1, order 10): rounds 1-2 were pushed (1dab7dcd); round 3, main merged in (3b35bf94), review fixes (61fad4b5). 3b35bf94 failed the checks on gdlint (file length), fixed by moving the D39 tests to world_model_vault_tests.gd. Ready at 61fad4b5.",
+  "notes": "Restart of 14 December (CLAUDE.md order 1, order 10): rounds 1-2 were pushed (1dab7dcd); round 3, main merged in (3b35bf94), review fixes (61fad4b5). 3b35bf94 failed the checks on gdlint (file length), fixed by moving the D39 tests to world_model_vault_tests.gd. Was ready at 61fad4b5; M131 sent it back (resync, D40), main merged at 2e6e4a37.",
   "merged_sha": null,
-  "next_step": "Ready at 61fad4b5 (full checks passed, every changed path inside the task's files). Waiting for the verifier and the lead; on a send-back, rework the named items."
+  "next_step": "M131 resync: modelling D40 relief in the game mesh (stepped plinth, rock skirt, deep joints); baseline audit of the branch done"
 }
