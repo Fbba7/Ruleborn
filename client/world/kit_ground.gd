@@ -32,6 +32,9 @@ var wet := PackedByteArray()
 var palette: Dictionary = {}
 ## §21.4's realm, for its plants among the grass.
 var realm := "heart"
+## Quads along a tile's side for this ground: SUB at FULL detail, 2 at the
+## realm view's MID detail, so the painted ground keeps the realm's budget.
+var sub := SUB
 
 var terrain := Geo.new()
 var water := Geo.new()
@@ -65,7 +68,7 @@ func _init(grid: Vector2i, heights: PackedByteArray, surfaces: PackedByteArray, 
 	var n := size.x * size.y
 	levels.resize(n)
 	wet.resize(n)
-	for key: String in ["path", "lush", "apron", "scorch", "stone", "shade", "wet", "bloom", "occ"]:
+	for key: String in ["path", "lush", "apron", "scorch", "stone", "shade", "wet", "bloom", "occ", "foot"]:
 		var f := PackedFloat32Array()
 		f.resize(n)
 		_fields[key] = f
@@ -86,6 +89,9 @@ func _init(grid: Vector2i, heights: PackedByteArray, surfaces: PackedByteArray, 
 		_put("bloom", i, 1.0 if c == RealmKit.F.FLOWER_MEADOW else 0.0)
 		_put("occ", i, 1.0 if c in RealmKit.HERO or blocked.has(t) else 0.0)
 		_put("wet", i, float(wet[i]))
+		# A standing prop's foot: the earth it wears bare round it.
+		_put("foot", i, 1.0 if c in RealmKit.HERO and c not in [RealmKit.F.BUILDING, RealmKit.F.HEDGE,
+			RealmKit.F.FENCE] and not blocked.has(t) else 0.0)
 
 
 func _put(key: String, i: int, v: float) -> void:
@@ -108,6 +114,14 @@ func build(open: Callable) -> void:
 					_lilies(t)
 			elif open.call(t):
 				_tufts(t)
+
+
+## The play grid's grass: the palette's grass a little softer, so the
+## buildings stand off it (the reference's middle-tone ground). The island's
+## meadow turns to it over IslandBuilder.GRID_BLEND metres next to the grid,
+## so the two meet with no line.
+static func grid_grass(grass: Color) -> Color:
+	return Color.from_hsv(grass.h, grass.s * 0.9, grass.v, grass.a)
 
 
 func index(t: Vector2i) -> int:
@@ -202,6 +216,25 @@ func blob(key: String, u: float, v: float, reach: float) -> float:
 	return clampf(best, 0.0, 1.0)
 
 
+## How far the tile-space point (u, v) lies outside the nearest tile square
+## marked in field `key` (0 inside one), looking `reach` tiles round; 9 when
+## none is near. Worn earth follows a footprint's square, not its centre.
+func near_box(key: String, u: float, v: float, reach := 2) -> float:
+	var f: PackedFloat32Array = _fields[key]
+	var best := 9.0
+	var cx := int(floor(u))
+	var cy := int(floor(v))
+	for dy in range(-reach, reach + 1):
+		for dx in range(-reach, reach + 1):
+			var t := Vector2i(cx + dx, cy + dy)
+			if not inside(t) or f[index(t)] < 0.5:
+				continue
+			var ox := maxf(maxf(t.x - u, u - (t.x + 1)), 0.0)
+			var oy := maxf(maxf(t.y - v, v - (t.y + 1)), 0.0)
+			best = minf(best, Vector2(ox, oy).length())
+	return best
+
+
 ## A smooth seeded noise in [0, 1) over the ground, for the paint.
 static func noise(u: float, v: float, scale: float) -> float:
 	var p := Vector2(u, v) * scale
@@ -216,30 +249,51 @@ static func noise(u: float, v: float, scale: float) -> float:
 ## The paint at (u, v) on a tile of level `lvl`: the colour, and the
 ## shader's channels (path, lush, cliff, stone).
 func paint(u: float, v: float, lvl: int, on_wet: bool) -> Array:
-	var grass: Color = palette["grass"]
+	var grass := grid_grass(palette["grass"])
 	var soil: Color = palette["soil"]
 	var dirt := earth(palette)
 	var n1 := noise(u, v, 0.55)
 	var n2 := noise(u + 17.0, v - 9.0, 1.7)
 	var w := world(u, v, 0.0)
 	var c := meadow(w.x, w.z)
+	# A patchwork of zones: broad sunlit and deep patches of grass, several
+	# tiles across, so the field reads as meadow and lawn, never one sheet.
+	var pw := noise(u + 21.0, v + 2.0, 0.13) * 0.7 + noise(u + 5.0, v + 6.0, 0.34) * 0.3
+	var patch := clampf((pw - 0.5) * 3.2, -1.0, 1.0)
+	if patch > 0.0:
+		c = c.lerp(IslandBuilder.hsl(grass, -0.05, 0.02, 0.18), patch)
+	else:
+		c = c.lerp(IslandBuilder.hsl(grass, 0.06, -0.02, -0.02), -patch)
+	# The play area's middle catches the light: the grass darkens gently
+	# over the outer tiles toward the grid's edge, a broad fall with no
+	# line. The island's meadow (IslandBuilder.meadow) carries the same
+	# shade on past the edge and lifts it again, so the grid has no frame.
+	var edge := minf(minf(u, v), minf(size.x - u, size.y - v))
+	var fall := 1.0 - smoothstep(0.3, 2.5, edge)
+	c = c.darkened(0.11 * fall)
 	# Lush ground (moss, tall grass, thickets) is deeper and cooler.
 	var lush := maxf(blob("lush", u, v, 0.8), field("lush", u, v) * 0.5)
 	c = c.lerp(grass.darkened(0.2).lerp(Color("#3E8A5A"), 0.15), clampf(lush * 1.2, 0.0, 1.0) * 0.8)
 	var bloom := field("bloom", u, v)
 	c = c.lerp(grass.lightened(0.12).lerp(palette["accent"], 0.12), bloom * 0.6)
-	# Worn earth where a building stands, fading into the grass.
-	var apron := smoothstep(0.25, 0.7, field("apron", u, v) + (n2 - 0.5) * 0.35)
-	c = c.lerp(dirt.lerp(soil, 0.25), apron * 0.85)
+	# Worn earth where a building stands, its footprint's shape with a
+	# ragged edge fading into the grass about half a tile out.
+	var ragged := (n2 - 0.5) * 0.2 + (noise(u * 2.3, v * 2.3, 1.9) - 0.5) * 0.1
+	var da := near_box("apron", u, v)
+	var apron := 1.0 - smoothstep(0.35, 0.95, da + ragged)
+	# Trodden earth, darker than the grass, so the patch reads as a foot.
+	c = c.lerp(dirt.lerp(soil, 0.8), apron * 0.95)
+	# A smaller worn patch under each standing prop (trees, statues, posts).
+	var df := near_box("foot", u, v, 1)
+	var foot := 1.0 - smoothstep(0.2, 0.6, df + ragged)
+	c = c.lerp(soil.lerp(dirt, 0.45).lerp(grass, 0.2), foot * 0.65)
+	apron = maxf(apron, foot)
 	var stone := smoothstep(0.2, 0.7, blob("stone", u, v, 0.7) + (n1 - 0.5) * 0.3)
 	c = c.lerp(palette["rock"].lightened(0.25), stone * 0.6)
 	var scorch := smoothstep(0.0, 0.7, blob("scorch", u, v, 0.75) + (n2 - 0.5) * 0.4) * 0.7
 	c = c.lerp(palette["rock"].darkened(0.35), scorch * 0.75)
 	var shade := field("shade", u, v)
 	c = c.darkened(0.1 * shade)
-	# A soft contact shade round whatever stands up from the ground.
-	var occ := field("occ", u, v)
-	c = c.darkened(0.09 * smoothstep(0.1, 0.6, occ) * (1.0 - apron))
 	# A sandy bank where the grass meets water.
 	var bank := smoothstep(0.25, 0.5, field("wet", u, v) + (n1 - 0.5) * 0.2)
 	c = c.lerp(c.lerp(dirt, 0.5).darkened(0.05), bank * 0.5)
@@ -258,6 +312,11 @@ func paint(u: float, v: float, lvl: int, on_wet: bool) -> Array:
 		path = maxf(path, clampf(0.45 - dr / 0.62, 0.0, 1.0))
 	# Worn earth round a path, before its cobbles start.
 	c = c.lerp(dirt.lerp(soil, 0.3), smoothstep(0.25, 0.5, path) * 0.5)
+	# A soft dark ring where each object meets the ground, paths included:
+	# deep at a building's wall and gone most of a tile out, lighter round
+	# a prop.
+	var contact := maxf(1.0 - smoothstep(0.0, 1.0, da), (1.0 - smoothstep(0.0, 0.3, df)) * 0.5)
+	c = c.darkened(0.42 * contact)
 	return [c, Vector4(path, lush, 0.0, stone)]
 
 
@@ -266,7 +325,7 @@ func paint(u: float, v: float, lvl: int, on_wet: bool) -> Array:
 ## (and lays the same brush), so the grid paints that `grass`. The meadow's
 ## own noise fields are kept for a pass that wants them (`far`).
 func meadow(x: float, z: float, far := false) -> Color:
-	var grass: Color = palette["grass"]
+	var grass := grid_grass(palette["grass"])
 	if not far:
 		return grass
 	var gc := IslandBuilder.hsl(grass, 0.0, -0.08, -0.03)
@@ -293,7 +352,7 @@ func trail_at(u: float, v: float) -> float:
 	return clampf(1.0 - best / 0.6, 0.0, 1.0)
 
 
-## Tile `t`'s flat top, SUB × SUB quads, its edge rounded where it falls away.
+## Tile `t`'s flat top, sub × sub quads, its edge rounded where it falls away.
 func _top(t: Vector2i) -> void:
 	var y := top_y(t)
 	var lvl := levels[index(t)]
@@ -302,19 +361,19 @@ func _top(t: Vector2i) -> void:
 	var nrm: Array[Vector3] = []
 	var cols: Array[Color] = []
 	var chans: Array[Vector4] = []
-	for j in SUB + 1:
-		for i in SUB + 1:
-			var u := t.x + float(i) / SUB
-			var v := t.y + float(j) / SUB
+	for j in sub + 1:
+		for i in sub + 1:
+			var u := t.x + float(i) / sub
+			var v := t.y + float(j) / sub
 			# Where this point sits on a side that falls away, round it over.
 			var out := Vector3.ZERO
 			if i == 0 and top_y(t + Vector2i(-1, 0)) < y - 0.01:
 				out.x -= 1.0
-			if i == SUB and top_y(t + Vector2i(1, 0)) < y - 0.01:
+			if i == sub and top_y(t + Vector2i(1, 0)) < y - 0.01:
 				out.x += 1.0
 			if j == 0 and top_y(t + Vector2i(0, -1)) < y - 0.01:
 				out.z -= 1.0
-			if j == SUB and top_y(t + Vector2i(0, 1)) < y - 0.01:
+			if j == sub and top_y(t + Vector2i(0, 1)) < y - 0.01:
 				out.z += 1.0
 			var drop := 0.06 if out != Vector3.ZERO else 0.0
 			pts.append(world(u, v, y - drop))
@@ -323,12 +382,12 @@ func _top(t: Vector2i) -> void:
 			var col: Color = p[0]
 			cols.append(col.darkened(0.06) if drop > 0.0 else col)
 			chans.append(p[1])
-	for j in SUB:
-		for i in SUB:
-			var a := j * (SUB + 1) + i
+	for j in sub:
+		for i in sub:
+			var a := j * (sub + 1) + i
 			var b := a + 1
-			var c := a + SUB + 2
-			var d := a + SUB + 1
+			var c := a + sub + 2
+			var d := a + sub + 1
 			terrain.tri_painted([pts[a], pts[c], pts[b]], [nrm[a], nrm[c], nrm[b]], [cols[a], cols[c], cols[b]],
 				[chans[a], chans[c], chans[b]])
 			terrain.tri_painted([pts[a], pts[d], pts[c]], [nrm[a], nrm[d], nrm[c]], [cols[a], cols[d], cols[c]],
@@ -363,8 +422,8 @@ func _side(t: Vector2i, d: Vector2i) -> void:
 		var grid: Array = []
 		for r in rows.size():
 			var line: Array[Vector3] = []
-			for k in SUB + 1:
-				var s := float(k) / SUB - 0.5
+			for k in sub + 1:
+				var s := float(k) / sub - 0.5
 				var p2 := mid + along * s
 				var taper := 1.0 - pow(absf(s) * 2.0, 4.0)
 				var jit := (RealmKit.jitter(Vector2i(int(p2.x * 8.0), int(p2.y * 8.0)), r) - 0.5) * 0.05
@@ -373,7 +432,7 @@ func _side(t: Vector2i, d: Vector2i) -> void:
 				line.append(world(p2.x, p2.y, y) + out * push)
 			grid.append(line)
 		for r in rows.size() - 1:
-			for k in SUB:
+			for k in sub:
 				var a: Vector3 = grid[r][k]
 				var b: Vector3 = grid[r][k + 1]
 				var c: Vector3 = grid[r + 1][k + 1]
@@ -422,9 +481,9 @@ func _skirt(t: Vector2i, d: Vector2i, y: float) -> void:
 	var mid := Vector2(t) + Vector2(0.5, 0.5) + Vector2(d) * 0.5
 	var grass: Color = palette["grass"]
 	var reach := 0.45
-	for k in SUB:
-		var s0 := float(k) / SUB - 0.5
-		var s1 := float(k + 1) / SUB - 0.5
+	for k in sub:
+		var s0 := float(k) / sub - 0.5
+		var s1 := float(k + 1) / sub - 0.5
 		var p0 := mid + along * s0
 		var p1 := mid + along * s1
 		var q0 := p0 + Vector2(d) * reach + along * (s0 * 0.0)
@@ -463,19 +522,19 @@ func _water(t: Vector2i, tint := Color.WHITE) -> void:
 		bit *= 2
 	var pts: Array[Vector3] = []
 	var chans: Array[Vector4] = []
-	for j in SUB + 1:
-		for i in SUB + 1:
-			var fu := float(i) / SUB
-			var fv := float(j) / SUB
+	for j in sub + 1:
+		for i in sub + 1:
+			var fu := float(i) / sub
+			var fv := float(j) / sub
 			pts.append(world(t.x + fu, t.y + fv, y))
 			chans.append(Vector4(1.0, float(mask), fu, fv))
 	var up := Vector3.UP
-	for j in SUB:
-		for i in SUB:
-			var a := j * (SUB + 1) + i
+	for j in sub:
+		for i in sub:
+			var a := j * (sub + 1) + i
 			var b := a + 1
-			var c := a + SUB + 2
-			var d := a + SUB + 1
+			var c := a + sub + 2
+			var d := a + sub + 1
 			water.tri_painted([pts[a], pts[c], pts[b]], [up, up, up], [tint, tint, tint], [chans[a], chans[c], chans[b]])
 			water.tri_painted([pts[a], pts[d], pts[c]], [up, up, up], [tint, tint, tint], [chans[a], chans[d], chans[c]])
 
@@ -498,7 +557,17 @@ func _lilies(t: Vector2i) -> void:
 		scatter.moving(Geo.Anim.NONE, Vector3.ZERO)
 
 
-## A couple of grass tufts on an open tile, which shiver in the wind: the
+## How many grass tufts grow on open tile `t`: grass gathers in clumps,
+## thick where a slow noise is high and bare between, so most tiles carry
+## none and a clump's tiles carry several.
+static func tufts_on(t: Vector2i) -> int:
+	var n := noise(t.x + 0.5, t.y + 0.5, 0.42) * 0.8 + RealmKit.jitter(t, 40) * 0.2
+	if n < 0.52:
+		return 0
+	return mini(6, 1 + int((n - 0.52) * 18.0))
+
+
+## Grass tufts in clumps on an open tile, which shiver in the wind: the
 ## ground's texture made solid (§21.10: ambient, never told apart).
 func _tufts(t: Vector2i) -> void:
 	var y := top_y(t)
@@ -506,11 +575,14 @@ func _tufts(t: Vector2i) -> void:
 	var grass: Color = palette["grass"]
 	var plant: Color = palette["plant"]
 	var near_water := field("wet", t.x + 0.5, t.y + 0.5) > 0.12
-	for k in 2:
-		if RealmKit.jitter(t, 40 + k) < 0.25:
-			continue
-		var u := t.x + 0.15 + 0.7 * RealmKit.jitter(t, 50 + k)
-		var v := t.y + 0.15 + 0.7 * RealmKit.jitter(t, 60 + k)
+	var cx := 0.2 + 0.6 * RealmKit.jitter(t, 45)
+	var cz := 0.2 + 0.6 * RealmKit.jitter(t, 46)
+	for k in tufts_on(t):
+		# Gathered round a clump's heart on the tile, not strewn evenly.
+		var a0 := TAU * RealmKit.jitter(t, 50 + k)
+		var r0 := 0.1 + 0.25 * RealmKit.jitter(t, 60 + k)
+		var u := t.x + clampf(cx + cos(a0) * r0, 0.08, 0.92)
+		var v := t.y + clampf(cz + sin(a0) * r0, 0.08, 0.92)
 		if trail_at(u, v) > 0.45:
 			# Kept off the trail's stones.
 			continue

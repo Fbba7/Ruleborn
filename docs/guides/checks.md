@@ -80,14 +80,14 @@ ready.
 | Rust stable (1.82 or later, for `#[unsafe(no_mangle)]`) with the `wasm32-unknown-unknown`, `aarch64-linux-android` and `aarch64-apple-ios` targets | the simulation, the client's extension and `client/export.sh check` |
 | Node 22.5 or later | the server, its load check, the WebAssembly spike |
 | Godot 4.7.2 | fetched by `client/build.sh` on first use into `~/.cache/ruleborn/` |
-| `gdlint` (`pip install "gdtoolkit==4.*"`) | the client's lint step |
+| `gdlint` (`pip install "gdtoolkit==4.5.0"`) | the client's lint step |
 | Python Playwright with a Chromium | the prototype's conformance check (`tools/check_prototype_conformance.py`) |
 | Pillow and numpy (`pip install pillow numpy`) | the UI kit's bake (`pack.py`) and the UI wave gate's tools (`tools/ui_gate/`) |
 | network access to github.com, once | Godot's download |
 
 ```bash
 rustup target add wasm32-unknown-unknown aarch64-linux-android aarch64-apple-ios
-pip install "gdtoolkit==4.*"
+pip install "gdtoolkit==4.5.0"
 pip install playwright && python3 -m playwright install chromium
 ```
 
@@ -187,7 +187,7 @@ The failures a fresh machine meets first:
 | What you see | Why | Fix |
 |---|---|---|
 | `error[E0463]` … `failed: cargo build --release --quiet --target wasm32-unknown-unknown`, in the simulation step | the WebAssembly target is not installed | `rustup target add wasm32-unknown-unknown` |
-| `gdlint: command not found`, in the client step | gdtoolkit is not installed | `pip install "gdtoolkit==4.*"` |
+| `gdlint: command not found`, in the client step | gdtoolkit is not installed | `pip install "gdtoolkit==4.5.0"` |
 | `ModuleNotFoundError: No module named 'playwright'`, at `check_prototype_conformance.py` | Python Playwright is not installed | see "What it needs" above |
 | `BrowserType.launch: Executable doesn't exist at …`, at the same step | the Python Playwright's version does not match the installed Chromium | install the matching version, or `python3 -m playwright install chromium` |
 | `sign-in would be stubbed …` when starting the server by hand | no platform sign-in is configured (SR-29) | set `RULEBORN_STUB_SIGNIN=1` for local work |

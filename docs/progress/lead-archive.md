@@ -5,6 +5,38 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 294**, 8 December 2026, from about 19:30Z (session
+  `session_01SNkKxoiG5oe9hiMLcEBAvX`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **3D1-WM1-buildings merged** at
+  fb8e52d6 (verifier on Opus 5.5 at effort high; D38, the vault at
+  17/20; R17 and R18 conditions in verdicts.md). Its batch with
+  3D1-GR1-ground conflicted in world_model_tests.gd and world_view.gd,
+  so GR1 went to `resync` (GR1-R6 granted; restarted at effort high).
+  **3D1-WM1-vault** opened and started (WM1, effort high). LL1 restarted
+  on 3D1-LL1-light (LL1-R12 granted) to bring main in and mark ready.
+  LEAD-OV20 was answered by the overseer (e06291af). **3D1-AC1-actors
+  sent back** at 8f0dff6d on Q3 only (gain clear, no picture worse,
+  budget and masks better than main): LEAD-OV21 asks the overseer
+  whether Q3 reads "under main's" (default (c), Q3 as written, by
+  9 December 20:10Z); AC1 does no tuning meanwhile (M125). Its seat went
+  to **3D3-SM1-polish** (SM1, Opus 5.5 at effort medium). Seats: WM1,
+  LL1, GR1, SM1. 3D1-KT1-polish waits for a seat. Main's code moved, so
+  the pages were republished.
+
+- **Cycle 293**, 8 December 2026, from about 18:38Z (session
+  `session_01SNkKxnQw1o94bRuPhWpinL`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged, nothing started.** No
+  builder is ready and the four seats are full; three run full checks on
+  fresh candidates: AC1 on 8f0dff6d (bdb8cb0c passed at 18:21Z, then main
+  merged); GR1 on 6cb5c4a8 (0f78602f failed only at gdlint, world_view.gd
+  over 1000 lines, fixed); WM1 on 3cb43249 (a220946b failed only at
+  gdlint, tests split), with WM1-R18 (realm_home triangles +1,169) and
+  WM1-R19 (house at dusk) filed with defaults for the verifier under D38.
+  GR1-R6 (three lead-owned files for realm_home's aprons) is ruled at
+  review. LL1 heartbeats, waiting for the buildings' merge (D35, D38).
+  3D3-SM1-polish, then 3D1-KT1-polish, wait for a free seat. Main's code
+  did not move, so the pages were not republished.
+
 - **Cycle 292**, 8 December 2026, from about 18:14Z (session
   `session_01SNkKxquz6bcvwt5QZnTzm2`, started by the launcher; Opus 5.5
   at effort medium by order 7). **Nothing merged, nothing started.**

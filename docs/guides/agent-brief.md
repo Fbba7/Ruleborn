@@ -108,7 +108,7 @@ files are in [the roster](agent-protocol.md#the-roster).
 2. **Set up the environment.** A fresh container may lack Rust's
    `wasm32-unknown-unknown` target, `gdlint` (gdtoolkit 4) and Python's
    `playwright` 1.63.0: `rustup target add wasm32-unknown-unknown` and
-   `pip install "gdtoolkit==4.*" "playwright==1.63.0"`. What else
+   `pip install "gdtoolkit==4.5.0" "playwright==1.63.0"`. What else
    `check_all.sh` needs is in [checks.md](checks.md#what-it-needs). Planned:
    backlog task BT-09 replaces this with `bash tools/setup_env.sh`.
 3. **Read, in order:** this brief; your handoff in `docs/progress/<you>.md`

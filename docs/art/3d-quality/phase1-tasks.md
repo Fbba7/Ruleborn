@@ -125,6 +125,29 @@ The realm is the one `screen_heist` shows ([`baseline.md`](baseline.md)). Task 1
 
 **Starting before the light (D19).** The builder works in the ground's own files and holds `look_paint.gd` and `look_flora.gd`; the light task asks it for any change there. Before the hand-off it brings main in with shadows and light merged, tunes the ground's tones under that light, and renders its before and after pictures on that main. The lead does not review it before then.
 
+### 3D1-GR1-relief (after 3D1-GR1-ground; D40)
+
+| Field | Value |
+|---|---|
+| Seat | GR1 (ground); the owner filled the seat with this task on 14 December 2026 ("Yes, put the relief task on the seat") |
+| Hours | 24 |
+| Deps | To start: 3D1-GR1-ground is on main (6b866116). To merge: none |
+| Scoring lines | 3, 7, 8 |
+
+**Opened by D40** (the owner, 14 December 2026: "make the inclines of the spots between rocks in the vault look actually like it in a cartoonish way, and not look like a painted screen"). The ground's relief becomes modelled geometry; paint only colours it. Opus 5.5 at effort high (order 7: it touches the ground's mesh and the play grid's height test).
+
+**Files.** The ground's: `client/world/island_builder.gd`, `look_paint.gd`, `look_flora.gd`, and new files for the outcrops and path stones. The rocks and boulders that sit on the ground are KT1's; this card may replace how they meet the ground (their footing), not their models.
+
+**Done when:**
+- **Terraces and slopes read at the play camera:** outside the play grid the terraces rise in clear, chunky steps with rounded lips and a lit top and a shaded riser (`TERRACE` well above 0.24, sized so each step reads at the play camera), and the banks slope down to the shore with real form.
+- **Rock outcrops grow out of the ground,** round the vault first: the ground rises into them with real slopes, and the spots between rocks are modelled dips and crevices that catch light on one side and fall into shade on the other, in the cartoon style (big, rounded, simple planes), not painted strokes.
+- **Path stones are raised** a few centimetres with bevelled tops; the cliff edge round the island is chunky rock, not a smooth fall.
+- **Tufts** that read at play size are geometry (instanced), with the painted strokes kept beneath them.
+- **Darkening in crevices and at every foot** is baked into the mesh (vertex colour or a baked ambient-occlusion term), so it holds at dusk and home.
+- **The play grid's rules hold:** walkable tiles keep their heights (the existing test), Q5 stays quiet, and no relief hides a unit at the play camera (the mask pass).
+- **The budget holds (rule 6):** draw calls no higher than main; triangles within rule 6's phone budget.
+- **The verifier** answers "is any relief only painted?" (the answer must be no) and "does any large area read as a flat colour?" (still no, D39); blind gain "clear" or "large" on every picture; none worse; rules 1 to 7.
+
 ### 3D1-WM1-buildings (task 5)
 
 | Field | Value |
@@ -156,6 +179,8 @@ The realm is the one `screen_heist` shows ([`baseline.md`](baseline.md)). Task 1
 ### 3D1-WM1-vault (after 3D1-WM1-buildings; D38)
 
 **Opened by D38.** The vault's 20 of 20 (D20, the owner's verdict on R1), moved from the buildings' merge to the slice's exit. Takes WM1's seat once 3D1-WM1-buildings has merged; Opus 5.5 at effort high (a send-back route, order 7).
+
+**Added by D40** (the owner, 14 December 2026): the vault's footing is modelled, not painted. The rock it sits on and the ground round it rise into it with real slopes and crevices, and any relief on the vault itself (joints, worn edges, plinth) is geometry that catches light and casts shadow. If the ground round the vault is 3D1-GR1-relief's, WM1 agrees the seam with that card's builder through the lead.
 
 **Files.** As 3D1-WM1-buildings, for the vault's model, paint and loader only.
 
