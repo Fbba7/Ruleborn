@@ -129,7 +129,7 @@ The realm is the one `screen_heist` shows ([`baseline.md`](baseline.md)). Task 1
 
 | Field | Value |
 |---|---|
-| Seat | GR1 (ground), when the owner fills that seat (order 10) |
+| Seat | GR1 (ground); the owner filled the seat with this task on 14 December 2026 ("Yes, put the relief task on the seat") |
 | Hours | 24 |
 | Deps | To start: 3D1-GR1-ground is on main (6b866116). To merge: none |
 | Scoring lines | 3, 7, 8 |

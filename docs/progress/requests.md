@@ -1813,9 +1813,13 @@ day.
   art verdict answers "is any relief only painted?"; the answer must be
   no. Add it to the verifier's prompt. (2) A new card,
   **3D1-GR1-relief** (`phase1-tasks.md`, 24 hours, Opus 5.5 at effort
-  high): seed it in `backlog.json` with that card's done-when; do not
-  start it. GR1's seat stays empty until the owner says otherwise
-  (order 10); the overseer asks the owner. (3) 3D1-WM1-vault's card
+  high): seed it in `backlog.json` with that card's done-when and
+  **start it on GR1's seat at the next cycle**: the owner said "Yes, put
+  the relief task on the seat" (order 10, 14 December 2026). Resuming
+  GR1's own session (`session_01SNkKxnyUrA2k1R5uxAuJdA`, which built the
+  ground) on the new card is preferred over a fresh one; the launch
+  prompt carries the reading list of order 9, the card, D40, and the
+  gdtoolkit 4.5.0 pin. (3) 3D1-WM1-vault's card
   gains a D40 line on the vault's footing. Review the ready candidate
   (61fad4b5) as it stands; if it is sent back for other reasons, pass
   the D40 line on with the send-back.

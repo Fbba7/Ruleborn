@@ -341,6 +341,11 @@ otherwise. Orders 7, 8 and 9 stand.
 - **The order of work:** GR1's ground (D39: no flat colour), then WM1's
   vault and buildings. When a builder's task merges, its seat stays
   empty unless the owner says otherwise; the overseer reports and asks.
+- **GR1's seat is filled again (14 December 2026).** After 3D1-GR1-ground
+  merged, the owner said, in the chat of the overseer session: "Yes, put
+  the relief task on the seat". **3D1-GR1-relief** (D40, "real form, not
+  paint") takes GR1's seat, beside WM1 on 3D1-WM1-vault: still two
+  builders.
 
 ## 2. Never use Fable 5.1
 
