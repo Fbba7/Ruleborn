@@ -47,6 +47,7 @@ func run() -> void:
 	_hand_over()
 	_dress_kept()
 	_well_lamp_on_pad()
+	_vault_lamp_clear()
 	_form_shade()
 	_sky_rim()
 	_shadow_turns_not()
@@ -519,6 +520,28 @@ func _well_lamp_on_pad() -> void:
 	check.call("the star well's lamp post stands on its octagonal pad, inside its edge; "
 			+ "other kinds keep the kit's corner (3D1-WM1-buildings, M121)", ok, str(r))
 
+
+## 3D1-WM1-vault: the vault's footing and plinth now fill its tile to D20's
+## edge, so the kit's corner lamp (0.48, 0.46) stood buried in them, its
+## post lost and its head poking from the stone. The vault carries its own
+## lights (its sconces), so its dress stands nothing above the grass: only
+## the door's spill of light stays, flat on the ground.
+func _vault_lamp_clear() -> void:
+	var colours := RealmPalette.of("heart")
+	var unit := 2 * 0.92
+	var g := Geo.new()
+	var d := Geo.new()
+	var p := Geo.new()
+	BuildingKit._dress_model(g, "vault", Vector3.ZERO, 2, 1, colours, d, p, 0.0, BuildingKit.MID)
+	var high := 0.0
+	for layer: Geo in [g, d, p]:
+		var m := layer.mesh()
+		if m == null:
+			continue
+		for v: Vector3 in m.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]:
+			high = maxf(high, v.y / unit)
+	check.call("the vault's dress stands nothing in its footing (its own sconces light it); "
+			+ "only the door's spill lies on the grass (3D1-WM1-vault)", high < 0.03, "highest %.3f" % high)
 
 ## The vault's sheet line 1 (the review of c37dbc48: its outline weak
 ## against the grass on the shade side): a sculpted model's edge turned from

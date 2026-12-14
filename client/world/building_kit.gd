@@ -194,6 +194,10 @@ static func _dress_model(geo: Geo, kind: String, mid: Vector3, side: int, lvl: i
 		# On the well's paved pad (an octagon of apothem 0.58), inside its
 		# edge, its foot on the flagstones; the kit's corner is on the grass.
 		b._lamp(0.39, 0.38, 0.03)
+	elif kind == "vault":
+		# Its footing fills the tile to D20's edge, over the kit's corner, and
+		# its sconces light it: only the door's spill of light, on the grass.
+		b.glass.ring(b.place(0, 0.012, 0.5), 0.0, 0.2 * b.unit, Color(Color("#FFB860"), 0.35), 8)
 	else:
 		b._lamp()
 	if kind == "hearth":
