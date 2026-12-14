@@ -4,17 +4,17 @@
   "branch": "claude/3d-world-models",
   "model": "Opus 5.5",
   "effort": "high",
-  "agent_state": "waiting",
+  "agent_state": "active",
   "task_id": "3D1-WM1-vault",
-  "task_state": "ready",
+  "task_state": "working",
   "claimed_at": "2026-12-08T20:08:31Z",
-  "lease_until": "2026-12-15T01:00:00Z",
-  "updated_at": "2026-12-14T20:58:00Z",
-  "expected_next_update_by": "2026-12-15T02:00:00Z",
+  "lease_until": "2026-12-15T02:30:00Z",
+  "updated_at": "2026-12-14T23:28:00Z",
+  "expected_next_update_by": "2026-12-15T00:13:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "61fad4b59e33651071d30878c42f77cd90e01386",
-    "next_step": "Ready at 61fad4b5 (full checks passed, every changed path inside the task's files). Waiting for the verifier and the lead; on a send-back, rework the named items."
+    "next_step": "M131: model D40's joints, chips and footing in the game mesh; chunky stepped plinth; drum facet relief"
   },
   "precheck": {
     "sha": "61fad4b59e33651071d30878c42f77cd90e01386",
@@ -24,8 +24,8 @@
     "summary": "All checks passed."
   },
   "gate_request": null,
-  "ready_sha": "61fad4b59e33651071d30878c42f77cd90e01386",
-  "stop_at": null,
+  "ready_sha": null,
+  "stop_at": "2026-12-21T21:00:00Z",
   "acks": [
     {
       "id": "M67",
@@ -96,6 +96,16 @@
       "id": "M124",
       "acked_at": "2026-12-08T20:08:31Z",
       "note": "buildings merged (fb8e52d6); vault 20/20 moves to 3D1-WM1-vault, which I now take; verdict of 2026-12-08 20:00Z and LEAD-OV20 read (R18's condition stands)"
+    },
+    {
+      "id": "M127",
+      "acked_at": "2026-12-14T23:28:00Z",
+      "note": "D39 (house lines 4-5, lamp posts) done in the first ready at 61fad4b5"
+    },
+    {
+      "id": "M131",
+      "acked_at": "2026-12-14T23:28:00Z",
+      "note": "resync: merged main (kept GroundTests and WorldModelVaultTests); D40 relief and joints modelled, footing seam (vault foot inside its footprint), chunky stepped plinth, drum facet relief, contact darkening at close, drum lower-half luma >= 70; Q3 heist_dusk c1/c2 explained"
     }
   ],
   "requests": [
