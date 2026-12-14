@@ -9,8 +9,8 @@
   "task_state": "working",
   "claimed_at": "2026-12-08T20:10:00Z",
   "lease_until": "2026-12-14T22:02:06Z",
-  "updated_at": "2026-12-14T19:55:00Z",
-  "expected_next_update_by": "2026-12-14T20:40:00Z",
+  "updated_at": "2026-12-14T20:00:00Z",
+  "expected_next_update_by": "2026-12-14T20:45:00Z",
   "long_run": null,
   "progress_marker": "Q11 fixed (a63b28d2: the rim lip keeps 100 segments). Full after set (round23) matches main's figures; every budget lower (realm_home 25,625 / 23,871 mesh against 25,639 / 23,885). Full checks running on aef1abc3.",
   "precheck": {
@@ -30,6 +30,7 @@
     "M117",
     "M120",
     "M123",
+    "M126",
     "M75",
     "OV-R22"
   ],
