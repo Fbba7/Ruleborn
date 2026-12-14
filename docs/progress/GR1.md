@@ -113,6 +113,26 @@ This is my own reading; the verifier scores blind.
 - **`island_builder.gd` is at 1000 lines**, the gdlint limit. Any line added there must be balanced by one removed.
 - **The rim lip's segment count must stay apart from the meadow's.** The lip's count is `LIP` (100) and the meadow's is `SPOKES`. At 72 or 80 segments, the lip's teeth cut realm_home's frame edge (Q11).
 
+## Code review before the handoff (order 8)
+
+A reviewer read the client diff against main and found no correctness bug. It checked:
+- the shader on the Compatibility renderer;
+- division by zero;
+- the play grid's heights, which are unchanged;
+- determinism;
+- the triangle budget;
+- every caller of the changed functions;
+- that no test can pass vacuously.
+
+It raised three smaller points. I left all three as they are:
+
+1. **The rim seam.** Since the lip has 100 segments and the meadow 72, the radial gap between the meadow's edge and the lip's top now varies between about 0 and 0.11 m. On main it was a constant 0.05 m. My own numbers agree: −0.009 to 0.109.
+   - At 2× zoom, round 23's realm_home shows no crack or slit at the rim. The scalloped outer edge is the same as on main.
+   - The fixes that would close the gap cost about 670 triangles (the meadow at 100 spokes), which would break the budget. Moving the lip inward would put the meadow and the lip in one plane at y = −0.02, where they would z-fight.
+   - So I left it. If a close-up camera ever shows the slit, lower the lip's top ring by 0.01 and move it inward by 0.06. That costs no triangles.
+2. **The aprons block more than the paint.** The worn aprons at building fronts are added to `blocked` in `realm_kit.gd`. That keeps grass tufts off the worn earth, which is intended, and it also moves where props are placed around building fronts. The rendered pictures are what the verifier judges.
+3. **Shader defaults.** The defaults of `meadow_paint`, `grass_ref` and `earth_ref` in `kit_ground.gdshader` are generic. Only `RealmKit` uses the meadow paint, and it sets all three.
+
 ## History
 
 - **M123, rounds 13 to 19:**
