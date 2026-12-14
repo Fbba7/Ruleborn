@@ -69,27 +69,30 @@ func _vault_footing() -> void:
 ## Groups of points recessed behind a face of the mesh (D40: joints cut in
 ## the game mesh, not painted). `axis` is 0 for a face that looks along x,
 ## 2 for one along z; `side` its sign. Points in the band y0..y1 within
-## `along` of the face's middle; the face is the farthest of them, and a
-## point counts as recessed when it lies `depth` to `deepest` behind it.
-## Returns how many separate runs of recessed points the face carries,
-## binned every `step` along it.
+## `along` of the face's middle. The face, at each height (rows 0.02 tall),
+## is the farthest point of that row, so a bevel or a battered face is not
+## read as a recess; a point counts as recessed when it lies `depth` to
+## `deepest` behind its row's face. Returns how many separate runs of
+## recessed points the face carries, binned every 0.04 along it.
 static func recess_runs(verts: PackedVector3Array, axis: int, side: float, y0: float, y1: float,
-		along: float, depth: float, deepest: float, step := 0.04) -> int:
-	var face := -1e9
-	var pts: Array[Vector2] = []
+		along: float, depth: float, deepest: float) -> int:
+	var rows := {}
+	var pts: Array[Vector3] = []
 	for p: Vector3 in verts:
 		var out := (p.x if axis == 0 else p.z) * side
 		var t := p.z if axis == 0 else p.x
 		if p.y > y0 and p.y < y1 and absf(t) < along and out > 0.4:
-			pts.append(Vector2(t, out))
-			face = maxf(face, out)
+			var row := floori(p.y / 0.02)
+			pts.append(Vector3(t, out, row))
+			rows[row] = maxf(rows.get(row, -1e9), out)
 	var bins := {}
-	for q: Vector2 in pts:
+	for q: Vector3 in pts:
+		var face: float = rows[int(q.z)]
 		if q.y < face - depth and q.y > face - deepest:
-			bins[floori(q.x / step)] = true
+			bins[floori(q.x / 0.04)] = true
 	var runs := 0
 	var prev := false
-	for b in range(floori(-along / step), floori(along / step) + 1):
+	for b in range(floori(-along / 0.04), floori(along / 0.04) + 1):
 		var cur := bins.has(b)
 		if cur and not prev:
 			runs += 1
@@ -104,8 +107,8 @@ static func recess_runs(verts: PackedVector3Array, axis: int, side: float, y0: f
 func _vault_relief() -> void:
 	var v := WorldModel.vault(false, "heart", BuildingKit.FULL)
 	var verts: PackedVector3Array = v.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
-	var front := recess_runs(verts, 2, 1.0, 0.125, 0.195, 0.6, 0.015, 0.045)
-	var side := recess_runs(verts, 0, 1.0, 0.125, 0.195, 0.6, 0.015, 0.045)
+	var front := recess_runs(verts, 2, 1.0, 0.125, 0.185, 0.6, 0.015, 0.045)
+	var side := recess_runs(verts, 0, 1.0, 0.125, 0.185, 0.6, 0.015, 0.045)
 	# The drum's upper course joint, at the side between the front buttress
 	# and the strap: the stone just above and below it stands farther out.
 	var at_joint := 0.0
@@ -115,7 +118,7 @@ func _vault_relief() -> void:
 		var a := absf(atan2(p.x, p.z))
 		var r := Vector2(p.x, p.z).length()
 		if a > 1.22 and a < 1.42:
-			if absf(p.y - 1.30) < 0.03:
+			if absf(p.y - 1.30) < 0.01:
 				at_joint = maxf(at_joint, r)
 			elif absf(p.y - 1.30) > 0.1 and absf(p.y - 1.30) < 0.25:
 				off_joint = maxf(off_joint, r)
@@ -155,7 +158,7 @@ func _vault_rock_foot() -> void:
 			elif ring > 0.85:
 				inner.append(p.y)
 	var rise := _mean(inner) - _mean(outer)
-	var crevices := recess_runs(verts, 2, 1.0, 0.02, 0.09, 0.7, 0.012, 0.05)
+	var crevices := recess_runs(verts, 2, 1.0, 0.01, 0.09, 0.7, 0.012, 0.05)
 	v.free()
 	var ok := reach >= 0.9 and reach <= 0.95 and low <= 0.005 and rise >= 0.03 and crevices >= 4
 	check.call("the Vault stands on a modelled rock foot (D40): it reaches its footprint's edge (0.9 to 0.95) at the "
