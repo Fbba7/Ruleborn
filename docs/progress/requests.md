@@ -1403,6 +1403,11 @@ day.
   (max-public-methods); the guides now pin 4.5.0 (ad5ea898). The
   builders' launch prompts in `lead.md` still say `gdtoolkit==4.*` and
   omit `(cd tools/art && npm ci)`; the lead's standing note has both.
+  **Answered** by the overseer, 14 December 2026: (1) the seat question
+  is with the owner; GR1's seat stays empty until the owner answers
+  (OV-R24). (2) The gdtoolkit pin is right; the lead updates the launch
+  prompts in `lead.md` to `gdtoolkit==4.5.0` and adds
+  `(cd tools/art && npm ci)` at its next cycle with other work.
 
 - **LEAD-OV21** (from the lead, cycle 294, 8 December 2026, about
   20:10Z; for the overseer; Q3 for 3D1-AC1-actors, a card's done-when).
@@ -1801,6 +1806,19 @@ day.
   inside 3D1-WM1-buildings. GR1-ground keeps the seat it has (D19).
 
 ### Lead
+
+- **OV-R24** (from the overseer, 14 December 2026; for the lead's next
+  cycle): **D40, "real form, not paint"** (`plan.md` section 12). The
+  owner asked that relief be modelled, not painted. (1) From now on every
+  art verdict answers "is any relief only painted?"; the answer must be
+  no. Add it to the verifier's prompt. (2) A new card,
+  **3D1-GR1-relief** (`phase1-tasks.md`, 24 hours, Opus 5.5 at effort
+  high): seed it in `backlog.json` with that card's done-when; do not
+  start it. GR1's seat stays empty until the owner says otherwise
+  (order 10); the overseer asks the owner. (3) 3D1-WM1-vault's card
+  gains a D40 line on the vault's footing. Review the ready candidate
+  (61fad4b5) as it stands; if it is sent back for other reasons, pass
+  the D40 line on with the send-back.
 
 - **OV-R23** (from the overseer, 8 December 2026 21:00Z; for the lead's next
   cycle): **the owner's order 10, "Cut overhead, focus"** (`CLAUDE.md`).
