@@ -23,9 +23,9 @@ const TOP := 0.0
 ## The diorama's rock radius, which its numbers are written for.
 const DESIGN_R := 12.7
 ## The meadow's rings and spokes (§21.3: the island stays a small share of
-## a realm's 25,000–40,000 triangles).
+## a realm's 25,000–40,000 triangles). 72 spokes: the realm's LOD draws ~216; the lip shares them.
 const RINGS := 12
-const SPOKES := 100
+const SPOKES := 72
 ## Metres from the grid's edge over which the meadow turns from the grid
 ## ground's colour and brush to its own painted texture.
 const GRID_BLEND := 2.5

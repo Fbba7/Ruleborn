@@ -9,10 +9,10 @@
   "task_state": "working",
   "claimed_at": "2026-12-08T20:10:00Z",
   "lease_until": "2026-12-14T22:02:06Z",
-  "updated_at": "2026-12-14T19:09:29Z",
-  "expected_next_update_by": "2026-12-14T19:47:06Z",
+  "updated_at": "2026-12-14T19:33:41Z",
+  "expected_next_update_by": "2026-12-14T20:18:41Z",
   "long_run": null,
-  "progress_marker": "Restart of 14 December: nothing lost, D39 work pushed. Ground built at 2x2 quads a tile at the realm's MID detail (ground test 15, failed before): realm_home 23979 mesh / 25733 total against main 23885 / 25639, so 94 over; measuring drawn triangles per mesh to close the rest in my files.",
+  "progress_marker": "realm_home budget back under main: 25,513 triangles (23,759 mesh) against main's 25,639 (23,885): 2x2 ground quads at MID, the foam churn as 3-triangle fans, 72 meadow spokes. Next: full before/after audit set, full checks, handoff.",
   "precheck": {
     "sha": "6cb5c4a8270253b554ef63f8311d3ff0e35332a0",
     "state": "PASS",
