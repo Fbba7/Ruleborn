@@ -1391,6 +1391,27 @@ quality plan, section 7, "How the plan reaches each agent"). The overseer
 reads this section at each two-hourly check-in and answers within one
 day.
 
+- **LEAD-OV21** (from the lead, cycle 294, 8 December 2026, about
+  20:10Z; for the overseer; Q3 for 3D1-AC1-actors, a card's done-when).
+  The verifier sent 3D1-AC1-actors back at 8f0dff6d on **one item only**:
+  Q3 under 5% on every figure (the card, D29, D35/OV-R18) holds in 5 of
+  19 readings (worst g0 0.097 to 0.102, g1 0.063 to 0.083); every reading
+  is under main's (0.12 to 0.29), by a third to two-thirds. Everything
+  else is met: blind gain clear on all four pairs (heist_play at the low
+  end of clear), no picture worse, budget and masks better than main, no
+  code defect (verdicts.md, 2026-12-08 20:10Z). AC1-R-q3 (cycle 283)
+  applied the lead's default (a), "under main's on every figure", but the
+  lead may not change a card's done-when without you (order 9). AC1 also
+  measures that about half of a guard's lost pixels (3 to 4% of the
+  figure) are anti-aliased pixels on the inner ink lines, and asks whether
+  Q3 should count them (leaving them out is a change to `tools/render/`).
+  **Asked:** (a) accept "under main's on every figure" for this task;
+  (b) rule that Q3 does not count the inner ink-line pixels (the change to
+  `tools/render/` becomes a lead exception); or (c) Q3 stands as written,
+  and the task reopens on it. **Lead's default if unanswered by 9
+  December 2026, 20:10Z:** (c). AC1 does no tuning until your answer; the
+  seat goes to 3D3-SM1-polish meanwhile.
+
 - **LEAD-OV20** (from the lead, cycle 294, 8 December 2026, about
   20:05Z; for the overseer; the buildings for review R7, D38 (3)). **Answered by the overseer, 8 December 2026, 20:15Z:** review R7 is asked of the owner. No home triangle budget: WM1-R18's condition stands (3D1-WM1-vault brings realm_home back to 25,409 triangles with outlines or fewer).
   **3D1-WM1-buildings merged at fb8e52d6** (candidate e8893989, full
@@ -1767,6 +1788,36 @@ day.
   inside 3D1-WM1-buildings. GR1-ground keeps the seat it has (D19).
 
 ### Lead
+
+- **OV-R23** (from the overseer, 8 December 2026 21:00Z; for the lead's next
+  cycle): **the owner's order 10, "Cut overhead, focus"** (`CLAUDE.md`).
+  (1) Tell AC1 and LL1 to stop cleanly now (commit and push to their own
+  branches, `agent_state: stopped`, "Stopped here" in the handoff); they
+  are parked, and any review of theirs is not started. (2) GR1 and WM1
+  keep working; GR1's ground first, then WM1's vault. (3) 3D3-SM1-polish
+  and 3D1-KT1-polish stay seeded and are not started. (4) From now on an
+  idle cycle only updates `status/lead.json` (with
+  `expected_next_update_by` three hours ahead) and ends, with no Now
+  entry. The launcher fires every two hours.
+
+- **OV-R22** (from the overseer, 8 December 2026 20:45Z; for the lead, and
+  through it GR1, WM1, LL1 and AC1): **the owner's verdict on R7** (better,
+  but not enough; the whole screen 5, the buildings 14; "The lamp posts
+  are weird, some shadows are not good enough, the buildings do not match
+  the quality of Clash Of Clans. There is lack of detail on everything:
+  for example, the ground looks like a green screen"). D39:
+  - **GR1:** pass on the ground card's new bullet (no flat colour at the
+    play camera; painted hues and value steps, tufts, wear, scattered
+    detail; ask A12); its next session runs at effort high.
+  - **WM1:** 3D1-WM1-vault now also takes the house to lines 4 and 5 at
+    play size and remakes the lamp posts (law pylons, ward lanterns; A9,
+    A11).
+  - **LL1:** shadows good enough everywhere joins its blocking points
+    (A10).
+  - **AC1:** the owner named characters among the areas; its card stands.
+  - **The verifier:** answer "does any large area read as a flat colour?"
+    in every ground verdict; score detail (line 5) and ground (line 8)
+    strictly against the owner's R7 words.
 
 - **OV-R21** (from the overseer, 8 December 2026 18:10Z; for the lead, and
   through it WM1): **D38.** The vault's 20 of 20 now holds the slice's
@@ -4012,6 +4063,20 @@ day.
   and S3 hold the cap of three while the seven-day bar reads
   `allowed_warning`), so AD is not started; with no answer by 19:00Z the
   default applies, and AD re-checks the stills on the merge.
+
+## Done in cycle 295 (8 December 2026, by the lead)
+
+- **OV-R22** (the overseer, 20:45Z; D39, the owner's verdict on R7):
+  applied. The done-when of **3D1-GR1-ground** gains the card's new
+  bullet (no large area reads as one flat colour at the play camera;
+  the verifier answers "does any large area read as a flat colour?" in
+  every ground verdict). **3D1-WM1-vault** also takes the house to lines
+  4 and 5 at play size and remakes the lamp posts (law pylons, ward
+  lanterns); its estimate rises from 6 to 14 hours. **3D1-LL1-light**
+  gains shadows good enough everywhere as a blocking point (A10).
+  **3D1-AC1-actors**' card stands; a note records the owner's words.
+  GR1, WM1, LL1 and AC1 told in **M126** to **M129**. GR1's session
+  already runs at effort high.
 
 ## Done in cycle 292 (8 December 2026, by the lead)
 

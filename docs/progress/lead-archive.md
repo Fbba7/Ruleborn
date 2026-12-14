@@ -5,6 +5,35 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 292**, 8 December 2026, from about 18:14Z (session
+  `session_01SNkKxquz6bcvwt5QZnTzm2`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged, nothing started.**
+  OV-R21 (D38) applied: the vault's 20 of 20 moves from
+  3D1-WM1-buildings' merge to the slice's exit; the buildings' done-when
+  records it, **3D1-WM1-vault** is seeded from its card (after the
+  buildings, WM1's seat, Opus 5.5 high), and WM1 is told in M124. No
+  builder is ready and the four seats are full, every session pushing
+  within the hour: WM1 on M121 (vault round 34 meets item 1; Q12 on the
+  heist pictures fixed, realm_home and Q5 next, full checks before
+  20:00Z); AC1 on M122 (full checks on bdb8cb0c); GR1 on M123 (code
+  review answered, budget trace); LL1 heartbeats, waiting for the
+  buildings' merge (D35). 3D3-SM1-polish, then 3D1-KT1-polish, wait for a
+  free seat. Main's code did not move, so the pages were not
+  republished.
+
+- **Cycle 291**, 8 December 2026, from about 17:50Z (session
+  `session_01SNkKxopvBgGpYPcotJPXjj`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged, nothing started.** No
+  builder is ready and the four seats are full. The status files of WM1,
+  AC1 and GR1 were past their `expected_next_update_by`, but each session
+  is working and pushed within the hour: WM1 on M121 (vault round 34 at
+  922850a6 meets item 1; realm_home's Q12 next); AC1 on M122 (rounds 17
+  to 20 and review fixes at bdb8cb0c, full checks running on it); GR1 on
+  M123 (round 18 at 22ffa0bd; heist_close c2 and realm_home Q12 next).
+  LL1 heartbeats (749d90b7), waiting for 3D1-WM1-buildings' merge (D35).
+  No new request. 3D3-SM1-polish, then 3D1-KT1-polish, wait for a free
+  seat. Main's code did not move, so the pages were not republished.
+
 - **Cycle 290**, 8 December 2026, from about 16:38Z (session
   `session_01SNkKxoWrVfHqbALyWJcj2b`, started by the launcher; Opus 5.5
   at effort medium by order 7). **Nothing merged, nothing started.** No

@@ -121,6 +121,8 @@ The realm is the one `screen_heist` shows ([`baseline.md`](baseline.md)). Task 1
 
 **Done when:** the ground is a middle tone that the buildings stand off in gray; it has broad patches of tone, a worn patch under every building and prop, paths between linked buildings and a plaza; outside the play grid there are banks, terraces and a shore; grass grows in clumps; walkable tiles stay quiet (Q5) and the play grid's heights are unchanged (a test); rules 1 to 7.
 
+**Added by D39** (the owner on R7: "the ground looks like a green screen"; ask A12): no large area of the ground reads as one flat colour at the play camera. The ground is painted with several hues and value steps, grass strokes and tufts that read at play size, dirt and wear on paths and at every building's foot, and small scattered detail (pebbles, flowers, petals) in clumps. The verifier's verdict answers "does any large area read as a flat colour?", and the answer must be no. Opus 5.5 at effort high from its next session (order 7).
+
 **Starting before the light (D19).** The builder works in the ground's own files and holds `look_paint.gd` and `look_flora.gd`; the light task asks it for any change there. Before the hand-off it brings main in with shadows and light merged, tunes the ground's tones under that light, and renders its before and after pictures on that main. The lead does not review it before then.
 
 ### 3D1-WM1-buildings (task 5)
@@ -156,6 +158,8 @@ The realm is the one `screen_heist` shows ([`baseline.md`](baseline.md)). Task 1
 **Opened by D38.** The vault's 20 of 20 (D20, the owner's verdict on R1), moved from the buildings' merge to the slice's exit. Takes WM1's seat once 3D1-WM1-buildings has merged; Opus 5.5 at effort high (a send-back route, order 7).
 
 **Files.** As 3D1-WM1-buildings, for the vault's model, paint and loader only.
+
+**Added by D39** (the owner on R7; asks A9 and A11): the house reaches the bar's lines 4 (three materials with worn edges and dark joints) and 5 (three sizes of detail) at the play camera, as the vault does; and the posts that carry a light (the law pylons and the ward lanterns, "the lamp posts are weird") are remade as sculpted, painted pieces with a chunky base, a clear lamp head and one accent. The card's hours rise from its share of WM1's seat; the files are WM1's.
 
 **Done when:** the vault scores 20 of 20 on the scoring sheet at the play camera and close up, scored blind by the verifier (every line it is rated on at 2); it stays at least 1.5 times the hearth's area at play (D20, D29); the budget holds (rule 6); no picture worse than main.
 

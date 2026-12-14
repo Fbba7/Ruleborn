@@ -115,6 +115,29 @@
    "source": "page",
    "recordedAt": "2026-12-08T10:40:00Z",
    "note": "No words and no areas. The whole screen rose from 4 to 5, the first rise since R2. The overseer read the verdict as the weak points it named on R6 (A8)."
+  },
+  {
+   "id": "V8",
+   "review": "R7",
+   "day": "2026-12-08",
+   "at": "2026-12-08T20:31:33Z",
+   "kind": "first",
+   "verdict": "notenough",
+   "areas": [
+    "size",
+    "shape",
+    "light",
+    "detail",
+    "ground",
+    "chars",
+    "screen"
+   ],
+   "scene": 5,
+   "piece": 14,
+   "feedback": "The lamp posts are weird, some shadows are not good enough, the buildings do not match the quality of Clash Of Clans. There is lack of detail on everything: for example, the ground looks like a green screen",
+   "source": "page",
+   "recordedAt": "2026-12-08T20:45:00Z",
+   "note": "The owner's whole-screen score (5) sits 3 below the overseer's (8): D22 applies. The overseer re-scored the whole picture more strictly, lines 5 (three sizes of detail) and 8 (ground) to 0: 6 of 20."
   }
  ],
  "asks": [
@@ -406,6 +429,126 @@
      "status": "lead",
      "at": "2026-12-08T10:40:00Z",
      "note": "Request OV-R20 to the lead, for KT1 when a seat frees."
+    }
+   ]
+  },
+  {
+   "id": "A9",
+   "day": "2026-12-08",
+   "title": "The lamp posts remade",
+   "from": [
+    "V8"
+   ],
+   "means": "'The lamp posts are weird': the posts that carry a light (the law pylons and the ward lanterns) are remade as sculpted, painted pieces in the buildings' finish, with a chunky base, a clear lamp head and one accent, reading at play size.",
+   "decision": "D39",
+   "request": "OV-R22",
+   "task": "3D1-WM1-vault",
+   "status": "lead",
+   "steps": [
+    {
+     "status": "recorded",
+     "at": "2026-12-08T20:45:00Z",
+     "note": "Written under review R7 in owner-audit.md, word for word, with the owner's scores (5 and 14)."
+    },
+    {
+     "status": "planned",
+     "at": "2026-12-08T20:45:00Z",
+     "note": "Plan section 12, decision D39; the task's card."
+    },
+    {
+     "status": "lead",
+     "at": "2026-12-08T20:45:00Z",
+     "note": "Request OV-R22 to the lead."
+    }
+   ]
+  },
+  {
+   "id": "A10",
+   "day": "2026-12-08",
+   "title": "Shadows good enough everywhere",
+   "from": [
+    "V8"
+   ],
+   "means": "'Some shadows are not good enough': with the light task's three defects (the halo at the walls, the bloom, the pond), every building, prop and figure has a soft dark contact patch and a thrown shadow that matches its shape, none too dark, none missing, none floating (A4, A5).",
+   "decision": "D39",
+   "request": "OV-R22",
+   "task": "3D1-LL1-light",
+   "status": "lead",
+   "steps": [
+    {
+     "status": "recorded",
+     "at": "2026-12-08T20:45:00Z",
+     "note": "Written under review R7 in owner-audit.md, word for word, with the owner's scores (5 and 14)."
+    },
+    {
+     "status": "planned",
+     "at": "2026-12-08T20:45:00Z",
+     "note": "Plan section 12, decision D39; the task's card."
+    },
+    {
+     "status": "lead",
+     "at": "2026-12-08T20:45:00Z",
+     "note": "Request OV-R22 to the lead."
+    }
+   ]
+  },
+  {
+   "id": "A11",
+   "day": "2026-12-08",
+   "title": "The buildings at the bar's finish",
+   "from": [
+    "V8"
+   ],
+   "means": "'The buildings do not match the quality of Clash Of Clans': the vault and the house reach three sizes of detail (line 5) and at least three materials told at a glance with worn edges and dark joints (line 4) at the play camera: roof tiles or ribs, trims, beams, stones, small marks; the vault at 20 of 20 (D38).",
+   "decision": "D39",
+   "request": "OV-R22",
+   "task": "3D1-WM1-vault",
+   "status": "lead",
+   "steps": [
+    {
+     "status": "recorded",
+     "at": "2026-12-08T20:45:00Z",
+     "note": "Written under review R7 in owner-audit.md, word for word, with the owner's scores (5 and 14)."
+    },
+    {
+     "status": "planned",
+     "at": "2026-12-08T20:45:00Z",
+     "note": "Plan section 12, decision D39; the task's card."
+    },
+    {
+     "status": "lead",
+     "at": "2026-12-08T20:45:00Z",
+     "note": "Request OV-R22 to the lead."
+    }
+   ]
+  },
+  {
+   "id": "A12",
+   "day": "2026-12-08",
+   "title": "The ground stops looking like a green screen",
+   "from": [
+    "V8"
+   ],
+   "means": "'There is lack of detail on everything: for example, the ground looks like a green screen': no large area of the ground reads as one flat colour at the play camera. The ground is painted with several hues and value steps, grass strokes and tufts that read at play size, dirt and wear on paths and at every building's foot, and small scattered detail (pebbles, flowers, petals) in clumps.",
+   "decision": "D39",
+   "request": "OV-R22",
+   "task": "3D1-GR1-ground",
+   "status": "lead",
+   "steps": [
+    {
+     "status": "recorded",
+     "at": "2026-12-08T20:45:00Z",
+     "note": "Written under review R7 in owner-audit.md, word for word, with the owner's scores (5 and 14)."
+    },
+    {
+     "status": "planned",
+     "at": "2026-12-08T20:45:00Z",
+     "note": "Plan section 12, decision D39; the task's card."
+    },
+    {
+     "status": "lead",
+     "at": "2026-12-08T20:45:00Z",
+     "note": "Request OV-R22 to the lead."
     }
    ]
   }
