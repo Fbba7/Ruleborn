@@ -2,9 +2,9 @@
   "_comment": "The live backlog (docs/guides/agent-protocol.md, 'The task format'); the lead writes it on main. Since 25 November 2026 the product tasks are the 3D quality wave (docs/art/3d-quality/plan.md, section 6 'Phases' and section 7 'Tracks'), started by the owner (CLAUDE.md order 1). Models and efforts follow CLAUDE.md order 7: each task names its model and effort; every task is reviewed by a verifier on Opus 5.5 at effort high before it merges. Tasks of the UI wave are kept below as history. Owner tasks (assigned_to 'owner') are never claimed by an agent.",
   "wave": "3D quality wave",
   "phase": 1,
-  "updated_at": "2026-12-08T20:50:00Z",
-  "updated_by": "lead (cycle 295)",
-  "stop_at": "2026-12-09T21:00:00Z",
+  "updated_at": "2026-12-14T23:55:00Z",
+  "updated_by": "lead (cycle 297)",
+  "stop_at": "2026-12-21T21:00:00Z",
   "lease_hours": 3,
   "status_every_minutes": 45,
   "check_minutes": 25,
@@ -657,6 +657,49 @@
       "updated_by": "lead (cycle 296)"
     },
     {
+      "id": "3D1-GR1-relief",
+      "title": "The ground's relief modelled, not painted (D40): terraces and slopes, rock outcrops round the vault, raised path stones, a chunky cliff, tufts as geometry, baked darkening",
+      "phase": 1,
+      "role": "GR1",
+      "model": "Opus 5.5",
+      "effort": "high",
+      "assigned_to": "GR1",
+      "files": [
+        "client/world/island_builder.gd",
+        "client/world/look_paint.gd",
+        "client/world/look_flora.gd",
+        "client/world/ground_relief*.gd*",
+        "client/tests/ground*_tests.gd*",
+        "docs/art/3d-quality/audit/3D1-GR1-relief/**"
+      ],
+      "deps": [
+        "3D1-GR1-ground"
+      ],
+      "done_when": [
+        "Terraces and slopes read at the play camera: outside the play grid the terraces rise in clear, chunky steps with rounded lips, a lit top and a shaded riser (TERRACE well above 0.24, sized so each step reads at the play camera), and the banks slope down to the shore with real form.",
+        "Rock outcrops grow out of the ground, round the vault first: the ground rises into them with real slopes, and the spots between rocks are modelled dips and crevices that catch light on one side and fall into shade on the other, in the cartoon style (big, rounded, simple planes), not painted strokes. KT1's rocks keep their models; only their footing may change.",
+        "Path stones are raised a few centimetres with bevelled tops; the cliff edge round the island is chunky rock, not a smooth fall. Tufts that read at play size are geometry (instanced), with the painted strokes kept beneath them.",
+        "Darkening in crevices and at every foot is baked into the mesh (vertex colour or a baked ambient-occlusion term), so it holds at dusk and home.",
+        "The play grid's rules hold: walkable tiles keep their heights (the existing test), Q5 stays quiet, and no relief hides a unit at the play camera (the mask pass). The budget holds (rule 6): draw calls no higher than main; triangles within rule 6's phone budget.",
+        "Verifier (plan section 8, D39, D40): answers 'is any relief only painted?' (must be no) and 'does any large area read as a flat colour?' (must be no); blind gain 'clear' or 'large' on every picture, none worse; rules 1 to 7 of docs/art/3d-quality/phase1-tasks.md.",
+        "Seeded in cycle 297 (OV-R24) from its card in docs/art/3d-quality/phase1-tasks.md; where this list and the card differ, the card wins. Started on GR1's seat in cycle 297: the owner said \"Yes, put the relief task on the seat\" (order 10, 14 December 2026). The seam with 3D1-WM1-vault's footing (agreed by the lead, cycle 297): WM1 models the vault's own foot inside the vault's footprint (the stepped plinth and a rock skirt that grows out of it, in the vault's model); GR1-relief owns everything outside that footprint and makes the ground and rock outcrops rise to meet the vault's apron edge at its height, with no gap or floating edge. Either side that needs the other's edge asks through the lead."
+      ],
+      "gate_items": [],
+      "attempts": 0,
+      "estimate_h": 24,
+      "tier": 3,
+      "critical": false,
+      "state": "open",
+      "claim": null,
+      "prior_branch": null,
+      "prior_sha": null,
+      "ready_sha": null,
+      "merged_sha": null,
+      "exceptions": [],
+      "updated_at": "2026-12-14T23:55:00Z",
+      "updated_by": "lead (cycle 297)"
+    },
+    {
       "id": "3D1-WM1-buildings",
       "title": "Buildings to the bar (L3): the slice's other building kinds sculpted by the route the hero piece proved",
       "phase": 1,
@@ -746,22 +789,23 @@
       ],
       "done_when": [
         "the vault scores 20 of 20 on the scoring sheet at the play camera and close up, scored blind by the verifier (every line it is rated on at 2); it stays at least 1.5 times the hearth's area at play (D20, D29); the budget holds (rule 6); no picture worse than main (from its card in phase1-tasks.md, D38, OV-R21). Files as 3D1-WM1-buildings, for the vault's model, paint and loader only. Takes WM1's seat once 3D1-WM1-buildings has merged; must merge before 3D1-M1-slice exits. Rules 1 to 7 of phase1-tasks.md; the verifier (plan section 8) scores blind without reading the builder's score.",
-        "D39 (OV-R22, cycle 295, from the card; the owner on R7, asks A9 and A11): the house also reaches the bar's lines 4 (three materials with worn edges and dark joints) and 5 (three sizes of detail) at the play camera, as the vault does; the posts that carry a light (the law pylons and the ward lanterns) are remade as sculpted, painted pieces with a chunky base, a clear lamp head and one accent. Files are WM1's. The verifier scores detail (line 5) strictly against the owner's R7 words."
+        "D39 (OV-R22, cycle 295, from the card; the owner on R7, asks A9 and A11): the house also reaches the bar's lines 4 (three materials with worn edges and dark joints) and 5 (three sizes of detail) at the play camera, as the vault does; the posts that carry a light (the law pylons and the ward lanterns) are remade as sculpted, painted pieces with a chunky base, a clear lamp head and one accent. Files are WM1's. The verifier scores detail (line 5) strictly against the owner's R7 words.",
+        "D40 (OV-R24, from the card's 'Added by D40'): no relief is only painted. The block joints, course joints, chipped and worn edges and door-frame stones are modelled in the game mesh, at a depth that catches light at play (paint as well, not paint alone); the footing is modelled, not painted: the rock and ground rise into the vault with real slopes and crevices. The seam with 3D1-WM1-vault's footing (agreed by the lead, cycle 297): WM1 models the vault's own foot inside the vault's footprint (the stepped plinth and a rock skirt that grows out of it, in the vault's model); GR1-relief owns everything outside that footprint and makes the ground and rock outcrops rise to meet the vault's apron edge at its height, with no gap or floating edge. Either side that needs the other's edge asks through the lead."
       ],
       "gate_items": [],
-      "attempts": 0,
+      "attempts": 1,
       "estimate_h": 14,
       "tier": 3,
       "critical": false,
-      "state": "open",
+      "state": "resync",
       "claim": null,
       "prior_branch": "claude/3d-world-models",
       "prior_sha": "3cb43249",
       "ready_sha": null,
       "merged_sha": null,
       "exceptions": [],
-      "updated_at": "2026-12-08T20:50:00Z",
-      "updated_by": "lead (cycle 295)"
+      "updated_at": "2026-12-14T23:55:00Z",
+      "updated_by": "lead (cycle 297)"
     },
     {
       "id": "3D1-KT1-props",
@@ -2204,6 +2248,22 @@
       "ack_by": "2026-12-15T01:20:00Z",
       "acked_at": null,
       "text": "From the lead, cycle 296: 3D1-GR1-ground merged at 6b866116 (aef1abc3; verifier on Opus 5.5 at effort high: blind gain clear on all five pictures, none worse, budget and masks no worse, D39 met; score 10/20 on lines 3, 5 and 8; full checks passed on candidate c35ddaf7). Not blocking, for polish or the light task: the ground shader's cost on a phone is not measured; _grounded tests only the full detail level; terraces faint and the outer meadow ring low in contrast; realm_home's paths do not link every building. By order 10 your seat stays empty: set agent_state idle, write 'Stopped here' in your handoff, start nothing and end your turn."
+    },
+    {
+      "id": "M131",
+      "to": "WM1",
+      "sent_at": "2026-12-14T23:55:00Z",
+      "ack_by": "2026-12-15T02:55:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 297: 3D1-WM1-vault is sent back as resync (attempt 1). (A) Textual conflict on merge with main: client/tests/world_model_tests.gd, where main's GR1 merge added GroundTests.new(check).run() beside your WorldModelVaultTests.new(check).run(); merge main into claude/3d-world-models yourself and keep both lines. (B) The verifier (Opus 5.5, effort high) reviewed a lead-resolved candidate (2e39e596 = main f3b39f31 + 61fad4b5) and sends it back. Kept: blind gain clear on the vault zooms and heist_close, none worse; vault 18.6/20 at play, 17.1/20 close; area 1.59x the hearth; realm_home 25,384 triangles (within 25,409); masks no worse; D39 met (house lines 4 and 5 at 2, the ward lantern and pylon remade); WM1-R23 met in effect (dome no longer overhangs, model ratio about 1.0, screen dome 182 px vs drum 181-186 px), so no round 4 slimming for R23. Changes: 1. D40: the plinth block joints, drum course joints, chips, wear and the apron's flagstone joints are multiplied by DET (0 in the game mesh), so they exist only as paint. Model them in the game mesh at a depth that catches light at play; check with the game mesh rendered untextured. 2. D40 footing: the footing is a flat apron plus two boxes. Seam agreed by the lead: you model the vault's own foot inside its footprint (stepped plinth and a rock skirt growing out of it); 3D1-GR1-relief (started this cycle on GR1's seat) makes the ground rise to meet your apron edge outside it. Say in your handoff the apron edge's height and outline. 3. Line 7: make the plinth a chunky bevelled stepped plinth with modelled blocks, not a thin slab; give the drum's facets relief so no plain flat face is left. 4. Line 3 at close: contact darkening and thrown shadow must read close up. 5. Keep: 1.59x area, realm_home at or under 25,409 triangles, the house and lamp posts; bring the drum's lower-half luma (69.8) to 70 or more (M121). 6. Not blocking: say what raises Q3 for c1 and c2 at heist_dusk (0.124 to 0.164; probably the vault's shadow). (C) WM1-R21: ward_static_coil may stay unremade this task (D39 names the pylons and ward lanterns). WM1-R22: yes, the other schools' pylons and broken or dead pieces stay PieceKit's. The task's done_when gains the D40 line and the seam (backlog.json). Use systematic-debugging and receiving-code-review (order 8); re-run the full checks and record the precheck on your new ready_sha."
+    },
+    {
+      "id": "M132",
+      "to": "GR1",
+      "sent_at": "2026-12-14T23:55:00Z",
+      "ack_by": "2026-12-15T02:55:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 297: the owner put 3D1-GR1-relief on your seat (\"Yes, put the relief task on the seat\", CLAUDE.md order 10, 14 December 2026). Claim it and work on claude/3d-ground with main merged into it first, effort high. Read first (order 9): docs/art/3d-quality/reference/README.md, plan.md sections 4, 5, 6, 7, 8 and 12 (D39, D40), and the card 3D1-GR1-relief in docs/art/3d-quality/phase1-tasks.md; its done_when is in backlog.json. Seam with the vault (agreed by the lead): WM1 models the vault's own foot inside the vault's footprint (stepped plinth, rock skirt); you own everything outside it and make the ground and rock outcrops rise to meet the vault's apron edge at its height, no gap, no floating edge. WM1 will give the apron edge's height and outline in its handoff; ask through the lead if you need it sooner. Set up with pip install \"gdtoolkit==4.5.0\" \"playwright==1.63.0\" (4.8.0 fails main's lint); (cd tools/ui_research && npm ci); (cd tools/art && npm ci). Use the Superpowers skills of order 8 (docs/process/superpowers/). Your M130 not-blocking notes (shader cost on a phone, _grounded at one level, faint terraces) fit this task."
     }
   ],
   "phase_3_closed": {
