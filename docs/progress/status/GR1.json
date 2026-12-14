@@ -9,10 +9,10 @@
   "task_state": "working",
   "claimed_at": "2026-12-08T20:10:00Z",
   "lease_until": "2026-12-14T22:02:06Z",
-  "updated_at": "2026-12-14T19:35:49Z",
-  "expected_next_update_by": "2026-12-14T20:20:49Z",
+  "updated_at": "2026-12-14T19:55:00Z",
+  "expected_next_update_by": "2026-12-14T20:40:00Z",
   "long_run": null,
-  "progress_marker": "Budget fixed on bef03579 (realm_home 25,513 / 23,759 mesh against main's 25,639 / 23,885). Rendering the full before/after audit set; then full checks and handoff.",
+  "progress_marker": "Q11 fixed (a63b28d2: the rim lip keeps 100 segments). Full after set (round23) matches main's figures; every budget lower (realm_home 25,625 / 23,871 mesh against 25,639 / 23,885). Full checks running on aef1abc3.",
   "precheck": {
     "sha": "6cb5c4a8270253b554ef63f8311d3ff0e35332a0",
     "state": "PASS",
