@@ -1,10 +1,10 @@
 # WM1 world models: progress
 
-- Status: working on 3D1-WM1-vault (D38), claimed 2026-12-08 20:08Z. 3D1-WM1-buildings merged at fb8e52d6 (lead cycle 294).
+- Status: 3D1-WM1-vault (D38, D39), claimed 2026-12-08 20:08Z; full checks and code review running on 3b35bf94, then ready.
 - Earlier: 3D1-WM1-hero-piece merged at cec2fbe6; 3D1-WM1-buildings merged at fb8e52d6.
-- Progress: 2 of 3 tasks merged.
-- Done: claimed; read the buildings verdict (2026-12-08 20:00Z) and LEAD-OV20.
-- Next: before pictures from main; rounds on line 3 (a footing the vault sits on) and line 1 (more drum, dome at most about 1.15x the drum seen at play); keep 1.5x the hearth's area; realm_home back to at most 25,409 triangles with outlines (R18's condition).
+- Progress: 2 of 3 tasks merged; the third is ready.
+- Done: three rounds on the vault (`docs/art/3d-quality/audit/3D1-WM1-vault/round1` to `round3`); D39's house stone and lamp posts; main merged in.
+- Next: the verifier's blind review; any send-back.
 - Blocked by: none.
 - Owner decision needed: none.
 
@@ -12,9 +12,68 @@
 |---|---:|---|---|
 | 3D1-WM1-hero-piece | 16 | merged at cec2fbe6 | `docs/art/3d-quality/audit/hero/round1` to `round4`; handoff below |
 | 3D1-WM1-buildings | | merged at fb8e52d6 | `docs/art/3d-quality/audit/buildings/` (the vault in `vault/round34`); handoff below |
-| 3D1-WM1-vault | | claimed | `docs/art/3d-quality/audit/3D1-WM1-vault/` |
+| 3D1-WM1-vault | | ready | `docs/art/3d-quality/audit/3D1-WM1-vault/round1` to `round3`; handoff below |
 
 ## Handoff
+
+### 3D1-WM1-vault (D38, D39): draft, ready after the full checks
+
+- **Ready:** ready_sha `READY_SHA`. Main (the integration branch) is merged in at 3b35bf94 (main f099c0fa), with no conflicts. Full checks: CHECKS_LINE.
+- **Rounds:** `docs/art/3d-quality/audit/3D1-WM1-vault/round1` to `round3`. Each has its pictures, its compare pictures against main and its notes, scored on sheet lines 1 to 7.
+- **What changed.**
+  - **The vault** (`tools/art/world/vault.mjs`, `client/art/world/vault*`):
+    - It stands on a lit stone footing (line 3). D20's corner holds: every vertex below 0.25 m is within 0.96.
+    - The drum is wider at its foot and top. The dome is narrowed (`KX_LID` 1.88) so it sits on the drum.
+    - Brass straps with rivets cross the drum, a third size of detail (line 5).
+    - It drops the kit's corner lamp, which the footing buried (test `_vault_lamp_clear`).
+  - **The lamp posts** (D39, asks A9 and A11, "the lamp posts are weird"):
+    - `pylon_life` (law pylon) and `ward_lantern_glare` (ward lantern) are sculpted, painted pieces. Each has a chunky octagonal stone base, a clear lamp head and one accent. The pylon has a gold cap, a crystal crest and green life runes. The ward has a hanging lantern on an arm and its glow.
+    - Test `_lamp_posts`. Close-ups are in `docs/art/3d-quality/audit/buildings/pylon_life/round4/` and `.../ward_lantern_glare/round4/`.
+    - The kit's lamp (`building_kit.gd` `_lamp`) is a lamp post too, with a base and a head (tests `_kit_lamp` and `_well_lamp_on_pad`).
+  - **The house** (D39, lines 4 and 5 at play size), in `tools/art/world/hearth.mjs` `boldStone`:
+    - Bold per-block tones and dark, deep joints on the walls and the plinth.
+    - Deeper carving between the blocks, and a darker shadow under each thatch tier.
+    - `round3/compare_house_play.jpg` and `compare_house_close.jpg` show round 2 against round 3. The close-up is in `buildings/hearth/round4/`.
+- **The card's measures, at the play camera** (`round3/vault_measure.json`):
+
+  | Measure | Bar | Branch |
+  |---|---|---:|
+  | Vault's area over the hearth's (D20, D29) | at least 1.5 | 1.589 |
+  | Dome over drum, model (test `_vault_footing`) | at most about 1.15 | within 1.15 |
+  | Dome over drum's top row, on screen | | 1.018 |
+  | Dome over drum's widest row, on screen | | 1.206 |
+  | Drum's lower-half luma | at least 70 | 75.1 |
+
+  - **Why the two screen measures differ:** the camera's 50 degree pitch shows the dome's near rim below the drum's top. So on screen the dome reads wider than the drum's widest row, although the model's dome is within 1.15 of the drum.
+- **Budget** (rule 6; `round3/audit.json`, all four pictures `ok`):
+
+  | Picture | Triangles (mesh + outline) | Draws |
+  |---|---:|---:|
+  | heist_play | 83,887 (58,658 + 25,229) | 90 |
+  | heist_close | 75,391 | |
+  | heist_dusk | 83,673 | |
+  | realm_home | 25,398 | |
+
+  - The heist's mesh stays under 60,000, and its draws are equal to the buildings task's 90.
+  - realm_home is 25,398 against R18's 25,409.
+  - Per model:
+
+    | Model | FULL | MID | Budget (FULL / MID) |
+    |---|---:|---:|---|
+    | Vault (shut) | 1,468 | 334 | about 1,800 / 700 |
+    | House | 1,774 | 688 | about 1,800 / 700 |
+    | Lamp post: pylon | 1,780 (1,500 body, 280 crest) | 420 (340, 80) | a prop, about 400 at play (the heist draws MID) |
+    | Lamp post: ward | 1,780 (1,420 body, 360 lantern) | 420 (330, 90) | a prop, about 400 at play (the heist draws MID) |
+
+- **My scores** (lines 1 to 7; the verifier scores blind): the vault 14 of 14, the house 14 of 14.
+  - The card's "20 of 20" is the verifier's sheet, of which I can only score lines 1 to 7.
+  - What I see still short of the bar:
+    - The thatch's own texture is soft at play size.
+    - On screen, the dome reads about 1.2 times the drum's widest row (above).
+- **Requests to the lead, each with a default:**
+  - **WM1-R20 (for LL1):** a shader-side rim on the roofs, and a little more separation between the thatch tiers. Both are in LL1's files, which I may not edit. **Default:** a follow-up for LL1's polish task; nothing in this task.
+  - **WM1-R21:** the static-coil ward (`ward_static_coil`) is not remade. It carries no light, so it is not one of D39's lamp posts. **Default:** it stays as it is; a polish task takes it if the verifier wants it.
+  - **WM1-R22:** the law pylons of the other schools, and every broken or dead pylon or ward, are drawn by PieceKit (`client/world/piece_kit.gd`, not my file). Only the slice's kinds (`pylon_life`, `ward_lantern_glare`) are sculpted, and those are the lamp posts the slice shows. **Default:** the other schools follow in a later task, once their sculpts exist.
 
 ### 3D1-WM1-buildings (task 5): send-back of 82b94e16 (M121), ready again
 
