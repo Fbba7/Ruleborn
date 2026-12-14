@@ -1,6 +1,6 @@
 # GR1 ground: progress
 
-- Status: **full checks running on aef1abc3**; the task goes ready when they pass. This is the restart of 14 December (order 10: GR1 first), on D39 (M126, OV-R22: "the ground looks like a green screen"). Opus 5.5 at effort high.
+- Status: **ready at aef1abc3**: the full checks passed (20:39:53Z). This is the restart of 14 December (order 10: GR1 first), on D39 (M126, OV-R22: "the ground looks like a green screen"). Opus 5.5 at effort high.
 - Progress:
   - **D39's painted ground is done:** rounds 20 to 23, in `docs/art/3d-quality/audit/ground/round20/` to `round23/`.
   - 15 of 15 ground tests pass. That includes new test 15: the realm's ground is built at 2 × 2 quads a tile at MID and 3 × 3 at FULL. It failed before the change.
@@ -78,7 +78,7 @@ Before is main 7322ba10, the integration branch's code head; its later commits c
    | heist_dusk | 0.898 | **0.702** | 1 |
    | realm_home, by building | 0.86, 1.019, 0.954, 1.114 (n=0) | **0.751**, 0.972, **0.836**, 0.989 | 2 |
 
-5. **Full checks:** running on aef1abc3. The result goes here and in the status file.
+5. **Full checks:** PASS on aef1abc3 (`bash tools/run_checks.sh`, exit 0, finished 2026-12-14T20:39:53Z, "All checks passed.").
 
 ## Score (scoring sheet, lines 5 and 8, against R7's words)
 
