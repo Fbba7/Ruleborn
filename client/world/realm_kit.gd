@@ -412,6 +412,14 @@ func instances() -> Array[MeshInstance3D]:
 	ground_mat.set_shader_parameter("cobble", cobble)
 	ground_mat.set_shader_parameter("mortar", (palette["soil"] as Color).lerp(cobble, 0.65))
 	ground_mat.set_shader_parameter("pebble", (palette["rock"] as Color).lightened(0.25))
+	# The painted meadow (D39): its grass and trodden earth as KitGround lays
+	# them, and the flowers in its clumps.
+	var grass_ref := KitGround.grid_grass(palette["grass"])
+	var earth_ref := KitGround.earth(palette).lerp(palette["soil"], 0.8)
+	ground_mat.set_shader_parameter("grass_ref", Vector3(grass_ref.r, grass_ref.g, grass_ref.b))
+	ground_mat.set_shader_parameter("earth_ref", Vector3(earth_ref.r, earth_ref.g, earth_ref.b))
+	ground_mat.set_shader_parameter("flower_b", (palette["bloom"] as Color).lerp(Color("#FFD24A"), 0.6))
+	ground_mat.set_shader_parameter("flower_c", palette["accent"])
 	ground_mat.set_shader_parameter("dial", _dial)
 	# The realm's marks over its meadow (T2's), continued over the grid.
 	var marks := LookPaint.deco(realm)
