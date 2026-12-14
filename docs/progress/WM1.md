@@ -39,12 +39,13 @@
   | Measure | Bar | Branch |
   |---|---|---:|
   | Vault's area over the hearth's (D20, D29) | at least 1.5 | 1.589 |
-  | Dome over drum, model (test `_vault_footing`) | at most about 1.15 | within 1.15 |
-  | Dome over drum's top row, on screen | | 1.018 |
-  | Dome over drum's widest row, on screen | | 1.206 |
+  | Dome over drum, model at mid height (M121's test `_vault_drum`) | at most about 1.15 | 1.01 |
+  | Dome over drum's low stone, model (test `_vault_footing`) | at most 1.15 | 1.05 |
+  | Dome over drum's top rows, on screen | | 1.018 |
+  | Dome over the median of the drum's waist, on screen | | 1.206 |
   | Drum's lower-half luma | at least 70 | 75.1 |
 
-  - **Why the two screen measures differ:** the camera's 50 degree pitch shows the dome's near rim below the drum's top. So on screen the dome reads wider than the drum's widest row, although the model's dome is within 1.15 of the drum.
+  - **Which reading is the bar:** M121's bar is the model measure at mid height, the test `_vault_drum` (the buildings rounds 32 to 34 read 1.10 to 1.14 there). The screen readings are a second look. Against the drum's top rows the dome is 1.018. Against the median of its waist it is 1.206: the drum narrows under its skirt of sconces, and the camera's 50 degree pitch shows the dome's near rim low. The comment in `vault.mjs` ("seen at play") means the model measure. It is left unchanged so the manifest's `source_sha1` still matches the export. See WM1-R23.
 - **Budget** (rule 6; `round3/audit.json`, all four pictures `ok`):
 
   | Picture | Triangles (mesh + outline) | Draws |
@@ -62,14 +63,16 @@
     |---|---:|---:|---|
     | Vault (shut) | 1,468 | 334 | about 1,800 / 700 |
     | House | 1,774 | 688 | about 1,800 / 700 |
-    | Lamp post: pylon | 1,780 (1,500 body, 280 crest) | 420 (340, 80) | a prop, about 400 at play (the heist draws MID) |
-    | Lamp post: ward | 1,780 (1,420 body, 360 lantern) | 420 (330, 90) | a prop, about 400 at play (the heist draws MID) |
+    | Lamp post: pylon | 1,756 | 384 | a prop, about 400 at play (the heist draws MID) |
+    | Lamp post: ward | 1,780 | 419 (416 before this task) | a prop, about 400 at play (the heist draws MID) |
+
+    These are as exported (`client/art/world/manifest.json`). The ward's MID is 19 over "about 400". The heist's mesh budget above holds.
 
 - **My scores** (lines 1 to 7; the verifier scores blind): the vault 14 of 14, the house 14 of 14.
   - The card's "20 of 20" is the verifier's sheet, of which I can only score lines 1 to 7.
   - What I see still short of the bar:
     - The thatch's own texture is soft at play size.
-    - On screen, the dome reads about 1.2 times the drum's widest row (above).
+    - On screen, the dome reads about 1.2 times the median of the drum's waist (above).
 - **Requests to the lead, each with a default:**
   - **WM1-R20 (for LL1):** a shader-side rim on the roofs, and a little more separation between the thatch tiers. Both are in LL1's files, which I may not edit. **Default:** a follow-up for LL1's polish task; nothing in this task.
   - **WM1-R21:** the static-coil ward (`ward_static_coil`) is not remade. It carries no light, so it is not one of D39's lamp posts. **Default:** it stays as it is; a polish task takes it if the verifier wants it.

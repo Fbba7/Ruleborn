@@ -41,3 +41,36 @@ These are my readings; the verifier scores blind.
 Still short of the bar, for the handoff: the thatch's own texture is soft
 at play size; a shader-side rim on the roof (LL1's files) would separate
 its tiers further.
+
+## After the code review (requesting-code-review, on 3b35bf94)
+
+- **The dome's bar is the model's measure.** M121's bar ("the dome at
+  most about 1.15 times the drum") is the test `_vault_drum`, on the
+  model at mid height (the drum's stone y 0.85 to 1.15 against the dome
+  above): 1.01 at FULL, passing, as in the buildings rounds 32 to 34
+  (1.10 to 1.14). `_vault_footing` holds it at the drum's low stone too
+  (1.05). The screen readings in `vault_measure.json` are a second look:
+  1.018 against the drum's top rows, 1.206 against the median of its
+  waist (the drum narrows under its skirt of sconces, so its waist reads
+  thinner than its stone). The comment in `tools/art/world/vault.mjs`
+  ("seen at play") means this model measure; it is left as it is so the
+  vault's `source_sha1` in the manifest still matches its export. Request
+  WM1-R23 in the handoff asks the verifier which reading is the bar.
+- **The kit's house lamp post is stouter** (`building_kit.gd`): its oak
+  post 0.068 of a unit across (was 0.052), so `_kit_lamp` reads it at
+  0.045 or more by its oak colour. That test had been counting nothing
+  in its height band, so it passed without measuring the post. The
+  round 3 pictures predate this widening by 0.016 of a unit; at play size
+  the change is under a pixel.
+- **`audit.json`'s `main` field** holds the commit the pictures were
+  rendered on (the branch's head, e37b7159, which held main at that
+  time), not main's own head.
+- **The lantern ward's MID is 419 triangles** as exported
+  (`client/art/world/manifest.json`), 19 over the prop's "about 400"; it
+  was 416 before this task. The pylon's MID is 384. FULL: ward 1,780,
+  pylon 1,756. Both fit inside the heist's budget above.
+- **The D39 tests are in `client/tests/world_model_vault_tests.gd`**
+  (`_vault_footing`, `_vault_lamp_clear`, `_kit_lamp`, `_lamp_posts`),
+  which `WorldModelTests` runs. They moved there because the full checks
+  on 3b35bf94 failed gdlint: `world_model_tests.gd` had grown past its
+  1,000 lines.

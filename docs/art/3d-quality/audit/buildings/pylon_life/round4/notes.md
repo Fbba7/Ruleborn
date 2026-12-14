@@ -17,3 +17,10 @@ about 400 at play distance is met by MID).
 Score (lines 1-7): outline 2, three tones 2, grounding 2, materials 2
 (stone, gold, crystal, vine), three sizes of detail 2 (shaft and base;
 courses and cap; runes and leaves), accent 2, chunky form 2.
+
+After the code review: the pylon's chunky stone base was already there
+before this task. D39's change to the pylon is its lamp head: the gold
+cradle (neck, bowl, rolled rim, four claws) under the crest, which now sits
+in the bowl instead of floating above the tip. `_lamp_posts` measures the
+base, the head's width and the gap between the head and the post; for the
+pylon only the gap is new.
