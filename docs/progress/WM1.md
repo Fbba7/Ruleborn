@@ -77,6 +77,7 @@
   - **WM1-R20 (for LL1):** a shader-side rim on the roofs, and a little more separation between the thatch tiers. Both are in LL1's files, which I may not edit. **Default:** a follow-up for LL1's polish task; nothing in this task.
   - **WM1-R21:** the static-coil ward (`ward_static_coil`) is not remade. It carries no light, so it is not one of D39's lamp posts. **Default:** it stays as it is; a polish task takes it if the verifier wants it.
   - **WM1-R22:** the law pylons of the other schools, and every broken or dead pylon or ward, are drawn by PieceKit (`client/world/piece_kit.gd`, not my file). Only the slice's kinds (`pylon_life`, `ward_lantern_glare`) are sculpted, and those are the lamp posts the slice shows. **Default:** the other schools follow in a later task, once their sculpts exist.
+  - **WM1-R23 (for the verifier):** which dome measure is the bar. M121's model measure at mid height (`_vault_drum`) reads 1.01, and the screen reading against the drum's top reads 1.018. On screen, against the median of the drum's waist, it reads 1.206. **Default:** the model measure is the bar, as M121 set it. If the verifier wants the screen reading against the waist at 1.15 or less, a round 4 slims the dome by about 5% and keeps the 1.5 area ratio.
 
 ### 3D1-WM1-buildings (task 5): send-back of 82b94e16 (M121), ready again
 
