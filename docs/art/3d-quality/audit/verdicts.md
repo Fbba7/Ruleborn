@@ -22,6 +22,31 @@ The scoring sheet and the ratings are in [`reference/README.md`](../reference/RE
 
 ## Entries
 
+### 3D1-WM1-vault, 2026-12-14 23:55Z: sent back
+
+- **Main picture:** before and after `heist_close` and `heist_play` (branch `claude/3d-world-models` at 61fad4b5; candidate 2e39e596 = main f3b39f31 + 61fad4b5, with the lead's one-line resolution of `client/tests/world_model_tests.gd`, keeping both suites); also heist_world, heist_dusk, realm_home and zooms of the vault, the house, the lamp posts, the lantern ward and the pylon. The verifier rendered both sides itself; the renders are in the cycle's scratch space, not committed.
+- **Blind comparison:** rated before the key was opened, all to the branch: vault zooms and heist_close clear; heist_play and heist_world full frames slight; the house slight (its lamp alone clear); heist_dusk even; realm_home full frame no change, its town zoom clear; lantern ward clear, pylon slight. No picture worse.
+- **Score:** the vault 13 of 14 at play (18.6/20, line 7 at 1) and 12 of 14 at close (17.1/20, lines 3 and 7 at 1): below the card's 20/20. Scored without reading the builder's score.
+- **D39:** met for the house and the lamp posts.
+- **D40:** not met. The vault's relief is painted, not modelled (no modelled joints in `vault.mjs`), and its foot is a flat apron plus two boxes, not a modelled plinth that grows into the ground.
+- **Budget:** realm_home 25,384 triangles (limit 25,409, R18 met); heist_play 82,661 against main's 82,767; draw calls equal. Vault area on screen 1.59x main's (main 1.57x).
+- **Masks:** only Q3 at dusk moved (c1 0.124 to 0.164, c2 0.126 to 0.163), not blocking, the builder explains it.
+- **Rulings:** WM1-R21 granted (ward_static_coil may stay as it is); WM1-R22 granted (the other pieces stay PieceKit's); WM1-R23 met (the dome no longer overhangs; the drum's lower-half luma 69.8, to be brought to 70 or more).
+- **Sent back (M131):** model the vault's joints (D40); a modelled footing, a chunky bevelled stepped plinth and facet relief on the drum, with a rock skirt inside the vault's footprint (the seam with 3D1-GR1-relief); a contact shadow at close; keep the area, the budget, the house and the lamps; drum luma 70 or more; explain the Q3 rise at dusk.
+- **Checks:** `run_checks.sh` passed on candidate 2e39e596 (about 23:50Z), informational only: the task is a `resync` on the one-line test-file conflict and the D40 send-back. Tests 617 ok, 21 not ok, the same 21 as main (server-backed); the new tests 514 to 517 pass; owners diff clean; no test skipped or loosened.
+
+### 3D1-GR1-ground, 2026-12-14 21:00Z: merged at 6b866116
+
+- **Main picture:** before and after `heist_play` (branch `claude/3d-ground` at aef1abc3, round 23; candidate c35ddaf7 = main f099c0fa + aef1abc3); also heist_world, heist_close, heist_dusk, realm_home. The verifier rendered both sides itself; the renders are in the cycle's scratch space, not committed.
+- **Blind comparison:** five pairs, rated before the key was opened, all to the branch, clear: heist_play, heist_world and heist_close clear; heist_dusk and realm_home clear near slight (a busy yellow patch at dusk's lower right; a few bright tiles read checkered at home). No picture worse. M120 item 1 met.
+- **Score:** lines 3 (grounding) 1, 5 (three sizes of detail) 1, 8 (ground) 1: 3 of 6, 10/20, below the bar (the builder also scores lines 3 and 8 at 1). Scored without reading the builder's score.
+- **D39:** no large area reads as one flat colour: strokes, tufts, pebbles, specks, tone patches and wear inside the play grid; the outer meadow ring near the rim is the weakest, lower in contrast but textured.
+- **Budget:** no worse anywhere; draw calls equal in every picture; triangles heist_play 83,993 to 82,767, heist_world 83,683 to 82,457, heist_close 75,497 to 74,271, heist_dusk 83,779 to 82,553, realm_home 25,639 to 25,625 (shadow 11,620 to 10,724).
+- **Masks:** Q1, Q6, Q11 identical; Q3's worst ratio better at play, world and dusk, close 0.1795 to 0.183, the largest rise +0.0196 (within 0.03); Q4 unchanged; Q5 decoration on walkable better on every heist picture, realm_home flat. Q12: heist play 0.883 to 0.711, world 0.898 to 0.706, close 0.934 to 0.745, dusk 0.901 to 0.701 (shadowed 0 to 1 each); realm_home's first building 0.862 to 0.752 with n=1 (M123 met).
+- **Rulings:** GR1-R1, R2, R4 and R6 granted as the exceptions on the card; kit_tests.gd:164 re-baselines the expected colour to `KitGround.grid_grass(...)`, not a loosening.
+- **Still missing (not blocking; into polish or the light task):** the ground shader's per-pixel loops (tufts about 30, lanes 48) are not measured on a phone: the phone trial or 3D1-LL1-light measures them; `_grounded` tests only the full detail level (a medium-detail case would close the gap); terraces faint (TERRACE 0.24) and the outer meadow ring low in contrast; realm_home's paths still do not link every building, as on main.
+- **Checks:** `run_checks.sh` passed on candidate c35ddaf7 (bwrap, 22:13Z; three earlier runs stopped on this container's setup, not the code: gdtoolkit 4.8.0, no Godot, no `tools/art` modules). The 15 new tests in `client/tests/ground_tests.gd` pass; the diff touches only `client/`; owners diff clean within the grants; no test skipped or loosened.
+
 ### 3D1-AC1-actors, 2026-12-08 20:10Z: sent back
 
 - **Main picture:** before and after `heist_play` (branch `claude/3d-actors` at 8f0dff6d, round 20, rendered on main 30a56ff3; candidate 9d7bb87a = main 552905b2 + 8f0dff6d); also heist_world, heist_close, heist_dusk. The pictures are the builder's, in `docs/art/3d-quality/audit/actors/`; they predate 3D1-WM1-buildings' merge.

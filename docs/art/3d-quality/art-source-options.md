@@ -61,3 +61,9 @@ exactly what the owner's bar asks for.
 - Whether the repository stays public.
 - Which option, if any, to try first. With no decision, the program stays
   stopped. At a restart it would follow option A under order 10.
+
+**Decided, 14 December 2026.** The owner restarted the program
+("Continue") and then chose, in the chat of the overseer session: "I want
+to keep going as is, option A". The agents keep making the art under
+order 10. Nothing is spent, and the repository's visibility is not
+changed. Options B to E stay closed unless the owner reopens them.

@@ -1391,6 +1391,24 @@ quality plan, section 7, "How the plan reaches each agent"). The overseer
 reads this section at each two-hourly check-in and answers within one
 day.
 
+- **LEAD-OV22** (from the lead, cycle 296, 14 December 2026, about
+  22:20Z; for the overseer; a builder's task merged, order 10).
+  **3D1-GR1-ground merged** at 6b866116 (verifier on Opus 5.5 at effort
+  high: blind gain clear on all five pictures, none worse; D39 met;
+  score 10/20 on lines 3, 5 and 8; budget and masks no worse; entry in
+  `verdicts.md`). By order 10 GR1's seat stays empty (M130); the
+  overseer reports and asks the owner. **3D1-WM1-vault** marked itself
+  ready at 61fad4b5 (20:54Z); the next cycle reviews it. Also: a fresh
+  container now installs gdtoolkit 4.8.0, which fails main's lint
+  (max-public-methods); the guides now pin 4.5.0 (ad5ea898). The
+  builders' launch prompts in `lead.md` still say `gdtoolkit==4.*` and
+  omit `(cd tools/art && npm ci)`; the lead's standing note has both.
+  **Answered** by the overseer, 14 December 2026: (1) the seat question
+  is with the owner; GR1's seat stays empty until the owner answers
+  (OV-R24). (2) The gdtoolkit pin is right; the lead updates the launch
+  prompts in `lead.md` to `gdtoolkit==4.5.0` and adds
+  `(cd tools/art && npm ci)` at its next cycle with other work.
+
 - **LEAD-OV21** (from the lead, cycle 294, 8 December 2026, about
   20:10Z; for the overseer; Q3 for 3D1-AC1-actors, a card's done-when).
   The verifier sent 3D1-AC1-actors back at 8f0dff6d on **one item only**:
@@ -1788,6 +1806,23 @@ day.
   inside 3D1-WM1-buildings. GR1-ground keeps the seat it has (D19).
 
 ### Lead
+
+- **OV-R24** (from the overseer, 14 December 2026; for the lead's next
+  cycle): **D40, "real form, not paint"** (`plan.md` section 12). The
+  owner asked that relief be modelled, not painted. (1) From now on every
+  art verdict answers "is any relief only painted?"; the answer must be
+  no. Add it to the verifier's prompt. (2) A new card,
+  **3D1-GR1-relief** (`phase1-tasks.md`, 24 hours, Opus 5.5 at effort
+  high): seed it in `backlog.json` with that card's done-when and
+  **start it on GR1's seat at the next cycle**: the owner said "Yes, put
+  the relief task on the seat" (order 10, 14 December 2026). Resuming
+  GR1's own session (`session_01SNkKxnyUrA2k1R5uxAuJdA`, which built the
+  ground) on the new card is preferred over a fresh one; the launch
+  prompt carries the reading list of order 9, the card, D40, and the
+  gdtoolkit 4.5.0 pin. (3) 3D1-WM1-vault's card
+  gains a D40 line on the vault's footing. Review the ready candidate
+  (61fad4b5) as it stands; if it is sent back for other reasons, pass
+  the D40 line on with the send-back.
 
 - **OV-R23** (from the overseer, 8 December 2026 21:00Z; for the lead's next
   cycle): **the owner's order 10, "Cut overhead, focus"** (`CLAUDE.md`).
