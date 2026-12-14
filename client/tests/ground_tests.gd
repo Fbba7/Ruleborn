@@ -30,6 +30,7 @@ func run() -> void:
 	_drifts(kit)
 	_breakers(kit)
 	_foam(kit)
+	_resolution(kit)
 
 
 ## A realm whose grid has three levels, a pond and a path, so its tops,
@@ -493,3 +494,14 @@ func _foam(kit: RealmKit) -> void:
 				dammed += 1
 	check.call("no stone dams a pool's outflow (3D1-GR1-ground)", angles.size() > 0 and dammed == 0,
 		"%d stones in the outflows" % dammed)
+
+
+## The realm view builds at `BuildingKit.MID` and its ground at 2 x 2 quads
+## a tile, against 3 x 3 at FULL for the heist's close camera, so the painted
+## ground stays within the realm's triangle budget (3D1-GR1-ground, D39).
+func _resolution(full: RealmKit) -> void:
+	var mid := KitTests.lived_in(4, BuildingKit.MID)
+	var nf := (_arrays(full)[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()
+	var nm := (_arrays(mid)[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()
+	check.call("the realm's ground is built at 2 x 2 quads a tile at MID, 3 x 3 at FULL (3D1-GR1-ground)",
+		nm > 0 and nm < nf * 0.6, "%d vertices at MID against %d at FULL" % [nm, nf])

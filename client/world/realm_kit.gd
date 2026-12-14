@@ -168,6 +168,7 @@ func build() -> void:
 				blocked[Vector2i(int(ap[0]) + dx, int(ap[1]) + dy)] = true
 	var kg := KitGround.new(size, heights, surfaces, features, blocked, WET, palette)
 	kg.terrain = ground
+	kg.sub = 2 if detail == BuildingKit.MID else KitGround.SUB
 	kg.water = water
 	ground.painted = true
 	water.painted = true

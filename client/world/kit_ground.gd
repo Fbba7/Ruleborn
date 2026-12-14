@@ -32,6 +32,9 @@ var wet := PackedByteArray()
 var palette: Dictionary = {}
 ## §21.4's realm, for its plants among the grass.
 var realm := "heart"
+## Quads along a tile's side for this ground: SUB at FULL detail, 2 at the
+## realm view's MID detail, so the painted ground keeps the realm's budget.
+var sub := SUB
 
 var terrain := Geo.new()
 var water := Geo.new()
@@ -349,7 +352,7 @@ func trail_at(u: float, v: float) -> float:
 	return clampf(1.0 - best / 0.6, 0.0, 1.0)
 
 
-## Tile `t`'s flat top, SUB × SUB quads, its edge rounded where it falls away.
+## Tile `t`'s flat top, sub × sub quads, its edge rounded where it falls away.
 func _top(t: Vector2i) -> void:
 	var y := top_y(t)
 	var lvl := levels[index(t)]
@@ -358,19 +361,19 @@ func _top(t: Vector2i) -> void:
 	var nrm: Array[Vector3] = []
 	var cols: Array[Color] = []
 	var chans: Array[Vector4] = []
-	for j in SUB + 1:
-		for i in SUB + 1:
-			var u := t.x + float(i) / SUB
-			var v := t.y + float(j) / SUB
+	for j in sub + 1:
+		for i in sub + 1:
+			var u := t.x + float(i) / sub
+			var v := t.y + float(j) / sub
 			# Where this point sits on a side that falls away, round it over.
 			var out := Vector3.ZERO
 			if i == 0 and top_y(t + Vector2i(-1, 0)) < y - 0.01:
 				out.x -= 1.0
-			if i == SUB and top_y(t + Vector2i(1, 0)) < y - 0.01:
+			if i == sub and top_y(t + Vector2i(1, 0)) < y - 0.01:
 				out.x += 1.0
 			if j == 0 and top_y(t + Vector2i(0, -1)) < y - 0.01:
 				out.z -= 1.0
-			if j == SUB and top_y(t + Vector2i(0, 1)) < y - 0.01:
+			if j == sub and top_y(t + Vector2i(0, 1)) < y - 0.01:
 				out.z += 1.0
 			var drop := 0.06 if out != Vector3.ZERO else 0.0
 			pts.append(world(u, v, y - drop))
@@ -379,12 +382,12 @@ func _top(t: Vector2i) -> void:
 			var col: Color = p[0]
 			cols.append(col.darkened(0.06) if drop > 0.0 else col)
 			chans.append(p[1])
-	for j in SUB:
-		for i in SUB:
-			var a := j * (SUB + 1) + i
+	for j in sub:
+		for i in sub:
+			var a := j * (sub + 1) + i
 			var b := a + 1
-			var c := a + SUB + 2
-			var d := a + SUB + 1
+			var c := a + sub + 2
+			var d := a + sub + 1
 			terrain.tri_painted([pts[a], pts[c], pts[b]], [nrm[a], nrm[c], nrm[b]], [cols[a], cols[c], cols[b]],
 				[chans[a], chans[c], chans[b]])
 			terrain.tri_painted([pts[a], pts[d], pts[c]], [nrm[a], nrm[d], nrm[c]], [cols[a], cols[d], cols[c]],
@@ -419,8 +422,8 @@ func _side(t: Vector2i, d: Vector2i) -> void:
 		var grid: Array = []
 		for r in rows.size():
 			var line: Array[Vector3] = []
-			for k in SUB + 1:
-				var s := float(k) / SUB - 0.5
+			for k in sub + 1:
+				var s := float(k) / sub - 0.5
 				var p2 := mid + along * s
 				var taper := 1.0 - pow(absf(s) * 2.0, 4.0)
 				var jit := (RealmKit.jitter(Vector2i(int(p2.x * 8.0), int(p2.y * 8.0)), r) - 0.5) * 0.05
@@ -429,7 +432,7 @@ func _side(t: Vector2i, d: Vector2i) -> void:
 				line.append(world(p2.x, p2.y, y) + out * push)
 			grid.append(line)
 		for r in rows.size() - 1:
-			for k in SUB:
+			for k in sub:
 				var a: Vector3 = grid[r][k]
 				var b: Vector3 = grid[r][k + 1]
 				var c: Vector3 = grid[r + 1][k + 1]
@@ -478,9 +481,9 @@ func _skirt(t: Vector2i, d: Vector2i, y: float) -> void:
 	var mid := Vector2(t) + Vector2(0.5, 0.5) + Vector2(d) * 0.5
 	var grass: Color = palette["grass"]
 	var reach := 0.45
-	for k in SUB:
-		var s0 := float(k) / SUB - 0.5
-		var s1 := float(k + 1) / SUB - 0.5
+	for k in sub:
+		var s0 := float(k) / sub - 0.5
+		var s1 := float(k + 1) / sub - 0.5
 		var p0 := mid + along * s0
 		var p1 := mid + along * s1
 		var q0 := p0 + Vector2(d) * reach + along * (s0 * 0.0)
@@ -519,19 +522,19 @@ func _water(t: Vector2i, tint := Color.WHITE) -> void:
 		bit *= 2
 	var pts: Array[Vector3] = []
 	var chans: Array[Vector4] = []
-	for j in SUB + 1:
-		for i in SUB + 1:
-			var fu := float(i) / SUB
-			var fv := float(j) / SUB
+	for j in sub + 1:
+		for i in sub + 1:
+			var fu := float(i) / sub
+			var fv := float(j) / sub
 			pts.append(world(t.x + fu, t.y + fv, y))
 			chans.append(Vector4(1.0, float(mask), fu, fv))
 	var up := Vector3.UP
-	for j in SUB:
-		for i in SUB:
-			var a := j * (SUB + 1) + i
+	for j in sub:
+		for i in sub:
+			var a := j * (sub + 1) + i
 			var b := a + 1
-			var c := a + SUB + 2
-			var d := a + SUB + 1
+			var c := a + sub + 2
+			var d := a + sub + 1
 			water.tri_painted([pts[a], pts[c], pts[b]], [up, up, up], [tint, tint, tint], [chans[a], chans[c], chans[b]])
 			water.tri_painted([pts[a], pts[d], pts[c]], [up, up, up], [tint, tint, tint], [chans[a], chans[d], chans[c]])
 

@@ -9,10 +9,10 @@
   "task_state": "working",
   "claimed_at": "2026-12-08T20:10:00Z",
   "lease_until": "2026-12-14T22:02:06Z",
-  "updated_at": "2026-12-14T19:02:06Z",
+  "updated_at": "2026-12-14T19:09:29Z",
   "expected_next_update_by": "2026-12-14T19:47:06Z",
   "long_run": null,
-  "progress_marker": "Restart of 14 December: nothing was lost; the unpushed D39 ground work (shader, realm_kit, rounds 20-22) is now pushed (WIP). Open: realm_home budget (+924 mesh triangles, KitGround drawn at L0); fixing it in my files by building the ground at 2x2 quads per tile at the realm's MID detail.",
+  "progress_marker": "Restart of 14 December: nothing lost, D39 work pushed. Ground built at 2x2 quads a tile at the realm's MID detail (ground test 15, failed before): realm_home 23979 mesh / 25733 total against main 23885 / 25639, so 94 over; measuring drawn triangles per mesh to close the rest in my files.",
   "precheck": {
     "sha": "6cb5c4a8270253b554ef63f8311d3ff0e35332a0",
     "state": "PASS",
