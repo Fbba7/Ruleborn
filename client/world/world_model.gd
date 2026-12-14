@@ -77,11 +77,11 @@ const SCULPT := "world_model_sculpt"
 ## a pivot in the model's units and Geo.Anim's kind.
 const PIECES := {
 	"pylon_life": {"height": 2.92, "radius": 0.6, "glow": Color("#5CC46A"),
-		"motion": Vector4(0, 3.36, 0, Geo.Anim.SPIN_Y)},
+		"motion": Vector4(0, 3.12, 0, Geo.Anim.SPIN_Y)},
 	"ward_static_coil": {"height": 1.52, "radius": 0.84, "glow": Color("#F2C640"),
 		"motion": Vector4(0, 1.37, 0, Geo.Anim.BOB)},
-	"ward_lantern_glare": {"height": 1.5, "radius": 0.84, "glow": Color("#E05CB4"),
-		"motion": Vector4(-0.12, 1.27, 0, Geo.Anim.SWING)},
+	"ward_lantern_glare": {"height": 1.46, "radius": 0.84, "glow": Color("#E05CB4"),
+		"motion": Vector4(-0.2, 1.12, 0, Geo.Anim.SWING)},
 }
 ## How much larger than in the game a piece is built.
 const PIECE_SCALE := 2.0

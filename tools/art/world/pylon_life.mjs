@@ -1,9 +1,11 @@
 // The law pylon of the life school, sculpted (3D quality plan, task 5): the
 // slice's standing pylon. A stepped stone plinth with a glowing inlay round
 // its upper step; a chamfered obelisk shaft carved with three glowing glyphs
-// on each face and climbed by ivy; a gold collar and pyramidion; and above
-// it, floating, a sprout of three crystal leaves round a bud (the crest),
-// which turns slowly in the game. Shapes in signed distance fields, paint
+// on each face and climbed by ivy; a gold collar and a cut pyramidion
+// carrying a gold bowl, its rim clawed (the lamp's cradle, D39: "the lamp
+// posts are weird"); and seated in the bowl a sprout of three crystal
+// leaves round a bud (the crest, the lamp's flame), which turns slowly in
+// the game. Shapes in signed distance fields, paint
 // through paint.mjs; exported by export_world.mjs (buildings.mjs).
 //
 // Built in metres at PieceKit.pylon's measures (client/world/piece_kit.gd),
@@ -12,7 +14,7 @@
 // twice its size and the game scales it by 1 / PS.
 //
 // What reads at the play camera comes first: the pale obelisk against the
-// ground, its gold tip, the green glow of the crest and the glyphs, the dark
+// ground, its gold cradle, the green glow of the crest and the glyphs, the dark
 // ivy on its foot. The stone courses and the chisel marks come after.
 
 import { clamp, smoothstep, len2, capsule, ellipsoid, noise3, fbm3, hash2 } from './sdf.mjs';
@@ -38,9 +40,13 @@ const U = acc.u;
 const P0 = 0.075, P1 = 0.17; // the plinth's steps' tops
 const S1 = 1.27; // the shaft's top, under the collar
 const SA0 = 0.15, SA1 = 0.095; // the shaft's half width at its foot and its top
-const TIP = 1.46; // the pyramidion's apex
-// The crest's pivot: where it turns about the upright axis.
-export const PIVOT = [0, 1.68 * PS, 0];
+const TIP = 1.46; // where the pyramidion's apex would be
+const CUT = 1.4; // where it is cut, under the cradle's neck
+const BOWL = 1.535; // the bowl's rim (and its sphere's centre)
+const BR = 0.1; // the bowl's radius
+// The crest's pivot: where it turns about the upright axis, its bud seated
+// in the bowl.
+export const PIVOT = [0, 1.56 * PS, 0];
 const TAU = Math.PI * 2;
 
 // The octagonal radius: the largest distance along the eight face normals.
@@ -117,7 +123,7 @@ function plinth(x, y, z) {
 }
 
 function shaft(x, y, z) {
-  if (y < P1 - 0.02 || y > S1 + 0.25 || len2(x, z) > 0.32) return;
+  if (y < P1 - 0.02 || y > BOWL + 0.07 || len2(x, z) > 0.32) return;
   let d = Math.max(section(x, z, shaftHalf(y)), P1 - 0.01 - y, y - S1);
   let m = SHAFT;
   if (DET > 0 && d < 0.012) {
@@ -135,8 +141,20 @@ function shaft(x, y, z) {
   const collar = Math.max(section(x, z, SA1 + 0.014), Math.abs(y - S1 - 0.018) - 0.02) - 0.002;
   U(collar, GOLD);
   const w = 0.108 * clamp((TIP - y) / (TIP - S1 - 0.03), 0, 1);
-  const pyr = Math.max((Math.max(Math.abs(x), Math.abs(z)) - w) * 0.86, S1 + 0.03 - y);
+  const pyr = Math.max((Math.max(Math.abs(x), Math.abs(z)) - w) * 0.86, S1 + 0.03 - y, y - CUT);
   U(pyr, GOLD);
+  // The cradle: a short neck, a round bowl open at its top, a rolled rim
+  // and four claws flaring up from it, between which the crest turns.
+  const r = len2(x, z);
+  if (y < CUT - 0.02) return;
+  U(Math.max(r - 0.034, CUT - 0.01 - y, y - BOWL + 0.08) - 0.003, GOLD);
+  const sph = Math.sqrt(r * r + (y - BOWL) * (y - BOWL));
+  U(Math.max(Math.abs(sph - BR + 0.009) - 0.009, y - BOWL), GOLD);
+  U(len2(r - BR + 0.004, y - BOWL - 0.002) - 0.012, GOLD);
+  for (let k = 0; k < 4; k++) {
+    const a = (k + 0.5) * (TAU / 4), c = Math.cos(a), s = Math.sin(a);
+    U(capsule(x, y, z, c * (BR - 0.004), BOWL, s * (BR - 0.004), c * 0.13, BOWL + 0.04, s * 0.13, 0.0105), GOLD);
+  }
 }
 
 // The ivy climbing the shaft's foot: a stem winding up two turns, leaves
@@ -216,8 +234,8 @@ export function crestPart(x, y, z) {
 }
 
 export const PARTS = {
-  Body: { sdf: bodyPart, min: [-0.66, -0.02, -0.66], max: [0.66, 2.98, 0.66] },
-  Crest: { sdf: crestPart, min: [-0.5, 3.0, -0.5], max: [0.5, 4.0, 0.5] },
+  Body: { sdf: bodyPart, min: [-0.66, -0.02, -0.66], max: [0.66, 3.22, 0.66] },
+  Crest: { sdf: crestPart, min: [-0.5, 2.78, -0.5], max: [0.5, 3.72, 0.5] },
 };
 
 // One draw: the crest moves (red 1 in COLOR_0), the rest stands.

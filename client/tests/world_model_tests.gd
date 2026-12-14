@@ -52,6 +52,7 @@ func run() -> void:
 	_sky_rim()
 	_shadow_turns_not()
 	_pieces()
+	_lamp_posts()
 	await _heist_pieces()
 	await _heist_buildings()
 	await _home_town()
@@ -636,6 +637,67 @@ func _pieces() -> void:
 			+ "their sculpted models at FULL and MID within the card's triangles, at the game's size, "
 			+ "their glow and motion set; the game's ward kinds find them (3D1-WM1-buildings)", ok,
 			", ".join(detail))
+
+
+## D39 (the owner on R7, "the lamp posts are weird"; asks A9, A11): the
+## pieces that carry a light, the law pylon and the lantern ward, stand as
+## lamp posts: a chunky base (at a hand's height, 0.12, within 0.3 of its
+## middle, it is at least 0.17 across), a lamp head that reads (its moving
+## part at least 0.24 across) and that head carried, not floating (some of
+## the standing piece within 0.02 of it). In the game's units.
+func _lamp_posts() -> void:
+	var detail := []
+	var ok := true
+	for name: String in ["pylon_life", "ward_lantern_glare"]:
+		var b := WorldModel.piece(name, Color.RED, BuildingKit.FULL)
+		var a := (b as MeshInstance3D).mesh.surface_get_arrays(0)
+		var verts: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+		var cols: PackedColorArray = a[Mesh.ARRAY_COLOR]
+		var head: Array[Vector3] = []
+		var still: Array[Vector3] = []
+		for i in verts.size():
+			var v: Vector3 = b.transform * verts[i]
+			if cols.size() == verts.size() and cols[i].r > 0.5:
+				head.append(v)
+			else:
+				still.append(v)
+		var hb := AABB(head[0], Vector3.ZERO) if not head.is_empty() else AABB()
+		for v: Vector3 in head:
+			hb = hb.expand(v)
+		# The base: where the standing faces cross a hand's height (0.12),
+		# within the post's reach of the foot, how far across they spread.
+		var lo := INF
+		var hi := -INF
+		var idx: PackedInt32Array = a[Mesh.ARRAY_INDEX]
+		for t in range(0, idx.size(), 3):
+			for e in 3:
+				var i0 := idx[t + e]
+				var i1 := idx[t + (e + 1) % 3]
+				if cols.size() == verts.size() and (cols[i0].r > 0.5 or cols[i1].r > 0.5):
+					continue
+				var p0: Vector3 = b.transform * verts[i0]
+				var p1: Vector3 = b.transform * verts[i1]
+				if (p0.y - 0.12) * (p1.y - 0.12) > 0.0 or is_equal_approx(p0.y, p1.y):
+					continue
+				var c := p0.lerp(p1, (0.12 - p0.y) / (p1.y - p0.y))
+				if Vector2(c.x, c.z).length() < 0.3:
+					lo = minf(lo, c.x)
+					hi = maxf(hi, c.x)
+		var gap := INF
+		for h: Vector3 in head:
+			for s: Vector3 in still:
+				if absf(s.y - h.y) < 0.03:
+					gap = minf(gap, s.distance_to(h))
+			if gap < 0.02:
+				break
+		var base := hi - lo
+		var wide := maxf(hb.size.x, hb.size.z)
+		var good := base >= 0.17 and wide >= 0.24 and gap < 0.02
+		ok = ok and good
+		detail.append("%s: base %.3f, head %.3f, gap %.3f" % [name, base, wide, gap])
+		b.free()
+	check.call("the law pylon and the lantern ward stand as lamp posts: a chunky base, a lamp head "
+			+ "that reads, carried, not floating (3D1-WM1-vault, D39)", ok, ", ".join(detail))
 
 
 ## In the heist, each live ward and standing pylon of a kind with a sculpted
