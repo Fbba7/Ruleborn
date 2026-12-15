@@ -5,6 +5,20 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 299**, 15 December 2026, from about 02:45Z (session
+  `session_01SNkKxog4sdyRXuHjjVgZzV`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged.** **3D1-GR1-relief**
+  (candidate c852ac9e, builder's pre-check passed) **sent back** (M135):
+  the verifier rated all six pictures clear (D40 and D39 met, 10/20,
+  rule 6 held, heist 59,332), but the vault rocks sit on a circle
+  inside WM1-R24's 0.90 square and on walkable neighbour tiles, against
+  M133; the rock test misses both. GR1-R8 granted (lane stones, Q5
+  6.84%). **3D1-WM1-vault** stays blocked on WM1-R27 (its vault FULL bar
+  in the export test, 2,908 against D13's 1,800): the lead raises no
+  test's bar; asked of the overseer as **LEAD-OV23**, with the home's
+  triangle budget (WM1-R18) once the relief merges. M134 to WM1. Two
+  builders, order 10.
+
 - **Cycle 298**, 15 December 2026, from about 00:39Z (session
   `session_01SNkKxodJC84RshcBmh2bt4`, started by the launcher; Opus 5.5
   at effort medium by order 7). **Nothing merged, nothing ready.** WM1

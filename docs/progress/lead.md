@@ -226,9 +226,9 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxpjhBYRmaw9S1Vqp1V` (cycle 301,
-15 December 2026 from about 08:39Z, started by the launcher).
-Cycle 300's was `session_01SNkKxox5oHV7dQRkZcwFbu` (from about 06:39Z).
+Latest lead cycle session: `session_01SNkKxmyuskxum4Zd2to5Q7` (cycle 302,
+15 December 2026 from about 10:39Z, started by the launcher).
+Cycle 301's was `session_01SNkKxpjhBYRmaw9S1Vqp1V` (from about 08:39Z).
 Cycle 299's was `session_01SNkKxog4sdyRXuHjjVgZzV` (from about 02:45Z).
 Cycle 298's was `session_01SNkKxodJC84RshcBmh2bt4` (15 December 2026 from
 about 00:39Z).
@@ -586,7 +586,8 @@ Agent sessions (on the repository at main, tagged `ruleborn:ui-wave` and
 
 | Agent | Session | Task | Branch | Created |
 |---|---|---|---|---|
-| WM1 | `session_01SNkKxqMg9LM2ZPjaEq8en6` (Opus 5.5, effort high; order 7, a resync) | 3D1-WM1-vault (restart, cycle 300: the session of cycle 297 ended idle before M134; blocked on WM1-R27 until LEAD-OV23 is answered, works M131's other items meanwhile) | `claude/3d-world-models` | 2026-12-15 06:42Z |
+| WM1 | `session_01SNkKxpskcp3hfchKWFJHr6` (Opus 5.5, effort high; order 7, a resync) | 3D1-WM1-vault (restart, cycle 302: LEAD-OV23 answered by D41, WM1-R27 lifted (M137); the session of cycle 300 ended idle, blocked on it, nothing unpushed) | `claude/3d-world-models` | 2026-12-15 10:41Z |
+| WM1 | `session_01SNkKxqMg9LM2ZPjaEq8en6` (Opus 5.5, effort high; order 7, a resync; idle, replaced in cycle 302) | 3D1-WM1-vault (restart, cycle 300: the session of cycle 297 ended idle before M134; blocked on WM1-R27 until LEAD-OV23 is answered, works M131's other items meanwhile) | `claude/3d-world-models` | 2026-12-15 06:42Z |
 | GR1 | `session_01SNkKxpRYHzerMqvBsLf1gd` (Opus 5.5, effort high; order 7, a send-back) | 3D1-GR1-relief (restart, cycle 300: the verifier's send-back of c852ac9e, M135; the session of cycle 297 ended idle before it, replaced) | `claude/3d-ground` | 2026-12-15 06:42Z |
 | WM1 | `session_01SNkKxoWui8rEvwnVjfAf5a` (Opus 5.5, effort high; order 7, a resync; idle, replaced in cycle 300) | 3D1-WM1-vault (restart, cycle 297: resync, a one-line conflict in world_model_tests.gd and the verifier's D40 send-back on candidate 2e39e596, M131; resumes from 61fad4b5; the session of cycle 294 idle, replaced) | `claude/3d-world-models` | 2026-12-14 23:23Z |
 | GR1 | `session_01SNkKxmjQEgHLA8re4eWko4` (Opus 5.5, effort high; order 7, changes the ground's form across the island; idle, replaced in cycle 300) | 3D1-GR1-relief (start, cycle 297: on GR1's seat by the owner's word of 14 December, OV-R24, M132; the seam with the vault's foot in its done_when; a fresh session, the old one idle, replaced) | `claude/3d-ground` | 2026-12-14 23:23Z |
@@ -1354,6 +1355,17 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
+- **Cycle 302**, 15 December 2026, from about 10:39Z (session
+  `session_01SNkKxmyuskxum4Zd2to5Q7`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged, nothing ready.** The
+  overseer answered LEAD-OV23 with D41 (86f6f5e5) and LEAD-OV24
+  (c4fdbbe5): WM1-R27 is lifted (the vault's FULL bar 2,950 triangles and
+  0.40 MiB; the heist's 60,000 on the combined main, WM1 merging second;
+  WM1-R18 as WM1's own delta). Passed to WM1 as M137. WM1's session of
+  cycle 300 had ended idle, blocked, nothing unpushed, so **WM1 restarted**
+  on 3D1-WM1-vault (Opus 5.5, effort high, a resync). GR1's seat stays
+  empty by order 10.
+
 - **Cycle 301**, 15 December 2026, from about 08:39Z (session
   `session_01SNkKxpjhBYRmaw9S1Vqp1V`, started by the launcher; Opus 5.5
   at effort medium by order 7). **3D1-GR1-relief merged** at 1882a3d3
@@ -1376,20 +1388,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   restarted** on 3D1-WM1-vault's resync, still blocked on WM1-R27 (keeps
   both bars; works M131's items that do not depend on it, M134).
   LEAD-OV23 still waits for the overseer. Two builders, order 10.
-
-- **Cycle 299**, 15 December 2026, from about 02:45Z (session
-  `session_01SNkKxog4sdyRXuHjjVgZzV`, started by the launcher; Opus 5.5
-  at effort medium by order 7). **Nothing merged.** **3D1-GR1-relief**
-  (candidate c852ac9e, builder's pre-check passed) **sent back** (M135):
-  the verifier rated all six pictures clear (D40 and D39 met, 10/20,
-  rule 6 held, heist 59,332), but the vault rocks sit on a circle
-  inside WM1-R24's 0.90 square and on walkable neighbour tiles, against
-  M133; the rock test misses both. GR1-R8 granted (lane stones, Q5
-  6.84%). **3D1-WM1-vault** stays blocked on WM1-R27 (its vault FULL bar
-  in the export test, 2,908 against D13's 1,800): the lead raises no
-  test's bar; asked of the overseer as **LEAD-OV23**, with the home's
-  triangle budget (WM1-R18) once the relief merges. M134 to WM1. Two
-  builders, order 10.
 
 - **Restart, 7 December 2026** (the overseer). The owner restarted the
   program on the 3D quality plan, with the video audit of 3 December

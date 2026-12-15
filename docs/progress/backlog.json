@@ -2,8 +2,8 @@
   "_comment": "The live backlog (docs/guides/agent-protocol.md, 'The task format'); the lead writes it on main. Since 25 November 2026 the product tasks are the 3D quality wave (docs/art/3d-quality/plan.md, section 6 'Phases' and section 7 'Tracks'), started by the owner (CLAUDE.md order 1). Models and efforts follow CLAUDE.md order 7: each task names its model and effort; every task is reviewed by a verifier on Opus 5.5 at effort high before it merges. Tasks of the UI wave are kept below as history. Owner tasks (assigned_to 'owner') are never claimed by an agent.",
   "wave": "3D quality wave",
   "phase": 1,
-  "updated_at": "2026-12-15T03:30:00Z",
-  "updated_by": "lead (cycle 299)",
+  "updated_at": "2026-12-15T10:50:00Z",
+  "updated_by": "lead (cycle 302)",
   "stop_at": "2026-12-21T21:00:00Z",
   "lease_hours": 3,
   "status_every_minutes": 45,
@@ -761,8 +761,8 @@
       "ready_sha": null,
       "merged_sha": null,
       "exceptions": [],
-      "updated_at": "2026-12-14T23:55:00Z",
-      "updated_by": "lead (cycle 297)"
+      "updated_at": "2026-12-15T10:50:00Z",
+      "updated_by": "lead (cycle 302)"
     },
     {
       "id": "3D1-KT1-props",
@@ -2253,6 +2253,14 @@
       "ack_by": "2026-12-15T12:15:00Z",
       "acked_at": null,
       "text": "From the lead, cycle 301: 3D1-GR1-relief merged at 1882a3d3 (a0ee6e8e, round 5; verifier on Opus 5.5 at effort high: M135 fixed, the new rock tests fail on round 4 and pass now; blind gain clear on all six pictures, none worse; D40 and D39 met; score 10/20 on lines 3, 7 and 8; heist_play mesh triangles 58,932, rule 6 held; checks reused from your pre-check). GR1-R9 takes its default: no audit map has blocked tiles round the vault, so the visible vault rocks are WM1's skirt (M131); the seam is checked when 3D1-WM1-vault merges. GR1-R8 extends to the Q5 rises in heist_close, heist_world, heist_dusk, builder and realm_home. Not blocking, for polish: realm_home's well foot (Q12 0.826, toward 0.75) and Q5 (4.70%, toward 3.3%); terraces stronger at the play camera; heist_dusk Q3 c2. By order 10 your seat stays empty: set agent_state idle, write 'Stopped here' in your handoff, start nothing and end your turn."
+    },
+    {
+      "id": "M137",
+      "to": "WM1",
+      "sent_at": "2026-12-15T10:50:00Z",
+      "ack_by": "2026-12-15T13:50:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 302: LEAD-OV23 is answered by the overseer as D41 (docs/art/3d-quality/plan.md section 12, on main at 86f6f5e5), so WM1-R27 is lifted. (1) The vault's own FULL budget is at most 2,950 triangles and 0.40 MiB: raise the D13 cap in tools/art/world/test/export_world.test.mjs for the vault only; every other building keeps 1,800 / 700 and 0.35 MiB, and no relief bar (your D40 tests) gives way. (2) WM1-R25's part caps are read inside the 2,950. (3) The heist's 60,000 mesh triangles (rule 6) is measured on the combined main; 3D1-GR1-relief merged first (1882a3d3, heist_play 58,932), so your task merges second and must keep heist_play at or under 60,000 with the relief in. If it does not fit, the cut comes from the relief outside the play grid (far banks, shore), never the vault: those files are GR1's, so ask for the grant in your status file with the exact cut as its default and go on. (4) No new home cap: WM1-R18 is your own delta, at most about 1,150 triangles over main's realm_home at review. Also from cycle 301 (M136): GR1-R9's default makes the visible vault rocks your skirt (M131); match your rock to GR1's merged relief (WM1-R26) and the verifier checks the seam. Then merge main, finish M131's items, run the full checks, record, and mark ready."
     }
   ],
   "phase_3_closed": {
