@@ -10,7 +10,7 @@
   "claimed_at": "2026-12-08T20:08:31Z",
   "lease_until": "2026-12-15T15:59:10Z",
   "updated_at": "2026-12-15T13:17:30Z",
-  "expected_next_update_by": "2026-12-15T14:02:30Z",
+  "expected_next_update_by": "2026-12-15T14:11:54Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "85151862c6495ff921744426fb7a5694ba267053",
@@ -300,6 +300,6 @@
   "answers": [],
   "notes": "Restart of 14 December (CLAUDE.md order 1, order 10): rounds 1-2 were pushed (1dab7dcd); round 3, main merged in (3b35bf94), review fixes (61fad4b5). 3b35bf94 failed the checks on gdlint (file length), fixed by moving the D39 tests to world_model_vault_tests.gd. Was ready at 61fad4b5; M131 sent it back (resync, D40), main merged at 2e6e4a37. Full checks on f60e4091 FAILED (11:14Z): _budgets 60,006 and _rim_rocks 26/72 with the 2.4 density cut; WM1-R28 rewritten as a skip-chance cut.",
   "merged_sha": null,
-  "next_step": "M138: writing failing tests, then an explicit drum shell (even 0.4 courses, staggered blocks, bevelled joints) with world-space paint joints, dome fins removed, darker rock foot.",
-  "heartbeat": "2026-12-15T13:17:30Z"
+  "next_step": "M138: failing tests committed (courses 0.01 of 0.9, fins 0.051 of 0.02, rock wander 0.019 of 0.03, rock light 0.379 of 0.36); building the explicit drum shell, then dome and rock foot",
+  "heartbeat": "2026-12-15T13:26:54Z"
 }
