@@ -242,10 +242,15 @@ function bands(x, y, z) {
     const c = Math.cos(s), sn = Math.sin(s);
     const across = x * c - z * sn, out = x * sn + z * c;
     d = Math.min(d, roundBox(across, y - 0.47, out - 0.562, 0.03, 0.23, 0.02, 0.008));
+    // A clasp where the strap crosses the middle course: modelled, it
+    // keeps the drum's full girth at mid height at MID as well, where the
+    // decimator keeps only the course-joint rings (M121's drum test).
+    d = Math.min(d, roundBox(across, y - CLASP_Y, out - 0.58, 0.05, 0.04, 0.02, 0.01));
   }
   return d;
 }
 const STRAPS = [Math.PI / 2, -Math.PI / 2, Math.PI];
+const CLASP_Y = 0.47;
 
 function rivets(x, y, z) {
   // Round-headed rivets round both bands, and three up each strap.
