@@ -2,7 +2,7 @@
 
 - Status: 3D1-WM1-vault, resync of M131 (D40); blocked on WM1-R27, now with the overseer as LEAD-OV23 (M134). The full checks on a7a63d0a fail only the export test's D13 cap (vault FULL 2,908 > 1,800 triangles; 407,339 bytes > 0.35 MiB). Last push: main e32f29d merged in (cf41587, docs only).
 - Earlier: 3D1-WM1-hero-piece merged at cec2fbe6; 3D1-WM1-buildings merged at fb8e52d6.
-- Progress: 2 of 3 tasks merged; the third is ready again.
+- Progress: 2 of 3 tasks merged; the third (3D1-WM1-vault) is blocked on WM1-R27.
 - Done: rounds 4 to 8 on the vault for M131 (`docs/art/3d-quality/audit/3D1-WM1-vault/round4` to `round8`, before pictures in `before_m131`); main 884bdb67 merged in.
 - Next: on LEAD-OV23's answer, the vault's own bar in the export test (or the vault cut to 1,800), the full checks, ready.
 - Blocked by: WM1-R27 / LEAD-OV23 (the overseer): the vault's own FULL bar in `export_world.test.mjs`.
