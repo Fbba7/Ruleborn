@@ -100,15 +100,29 @@ test('the game\'s models are the ones the sources give', () => {
   }
 });
 
+// D13's starting budget per building at FULL: about 1,800 triangles and 0.35 MiB.
+// D41 (plan section 12) raises the vault's own, the hero piece whose relief is
+// geometry (D40), to 2,950 triangles and 0.40 MiB; every other building keeps D13's.
+const FULL_CAP = { tris: 1800, mib: 0.35 };
+const FULL_CAP_OF = { vault: { tris: 2950, mib: 0.4 } };
+const fullCap = (name) => FULL_CAP_OF[name] ?? FULL_CAP;
+
+test('only the vault has its own FULL budget (D41), and it is no higher than D41 sets', () => {
+  assert.deepEqual(Object.keys(FULL_CAP_OF), ['vault']);
+  assert.deepEqual(fullCap('vault'), { tris: 2950, mib: 0.4 });
+  for (const name of SLICE.filter((n) => n !== 'vault')) assert.deepEqual(fullCap(name), { tris: 1800, mib: 0.35 });
+});
+
 test('the manifest names the sources it was made from, within the budgets', () => {
   const m = JSON.parse(readFileSync(path.join(committed, 'manifest.json'), 'utf8'));
   assert.deepEqual(Object.keys(m.buildings).sort(), Object.keys(BUILDINGS).sort());
   let all = 0;
   for (const [name, b] of Object.entries(m.buildings)) {
+    const cap = fullCap(name);
     assert.equal(b.source_sha1, sha1(path.join(repo, b.source)), `${name}: ${b.source} changed since the export`);
-    assert.ok(most(b.levels.full.tris) <= 1800, `${name} FULL: ${JSON.stringify(b.levels.full.tris)} triangles`);
+    assert.ok(most(b.levels.full.tris) <= cap.tris, `${name} FULL: ${JSON.stringify(b.levels.full.tris)} triangles`);
     assert.ok(most(b.levels.mid.tris) <= 700, `${name} MID: ${JSON.stringify(b.levels.mid.tris)} triangles`);
-    assert.ok(b.levels.full.bytes <= 0.35 * 1024 * 1024, `${name} FULL: ${b.levels.full.bytes} bytes`);
+    assert.ok(b.levels.full.bytes <= cap.mib * 1024 * 1024, `${name} FULL: ${b.levels.full.bytes} bytes`);
     assert.equal(b.levels.full.size, 512);
     for (const f of [...b.levels.full.files, ...b.levels.mid.files]) assert.ok(existsSync(path.join(committed, f)), f);
     all += b.levels.full.bytes + b.levels.mid.bytes;
