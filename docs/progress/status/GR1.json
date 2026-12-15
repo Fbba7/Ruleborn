@@ -9,10 +9,10 @@
   "task_state": "claimed",
   "claimed_at": "2026-12-15T06:43:18Z",
   "lease_until": "2026-12-15T09:43:18Z",
-  "updated_at": "2026-12-15T06:56:00Z",
-  "expected_next_update_by": "2026-12-15T07:41:00Z",
+  "updated_at": "2026-12-15T07:18:00Z",
+  "expected_next_update_by": "2026-12-15T08:03:00Z",
   "long_run": null,
-  "progress_marker": "M135: rock tests extended (failed on the old code: 36, 38, 39), rocks_of rewritten (Chebyshev 0.90 ring, blocked tiles only); 43 ground tests pass; rendering round 5",
+  "progress_marker": "M135: round 5 rendered at 4bfc3f3 (heist 58,932 triangles, draw calls equal); pictures in round5/; checking realm_home against the candidate, then pre-check and ready",
   "precheck": {
     "sha": "c852ac9e53df8b801df573483fd8c786d58af7ca",
     "state": "PASS",
@@ -115,5 +115,5 @@
   ],
   "answers": [],
   "blocked_by": null,
-  "next_step": "The lead's verifier and blind comparison on c852ac9e. Later commits touch only GR1.md and GR1.json."
+  "next_step": "Write round 5 notes and the handoff, run the full pre-check, mark ready."
 }
