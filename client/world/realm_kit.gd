@@ -194,6 +194,7 @@ func build() -> void:
 		if features[i] in WATER_TINT:
 			kg.tints[Vector2i(i % size.x, i / size.x)] = Color(WATER_TINT[features[i]])
 	kg.build(func(t: Vector2i) -> bool: return code(t) == F.OPEN and not blocked.has(t))
+	GroundReliefGrid.build(kg, prop, Vector2(vault_at) + Vector2(0.5, 0.5) if inside(vault_at) else Vector2(-1, -1))
 	var kf := KitFeatures.new(self)
 	var mouths := {}
 	for m: Vector2i in tunnels:

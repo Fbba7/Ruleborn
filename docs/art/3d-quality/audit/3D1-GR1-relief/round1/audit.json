@@ -1,0 +1,244 @@
+{
+ "main": "07757ed5f5062a4fe049ad6d388b40f504090864",
+ "head": "aa7311c37e7090e138c54383b4fffa3324e88eba",
+ "size": [
+  1080,
+  2340
+ ],
+ "pictures": [
+  {
+   "name": "heist_play",
+   "shot": "screen_heist.gd",
+   "env": {
+    "MOMENT": "sneak",
+    "ZOOM": "1",
+    "HOUR": "12",
+    "STEP": "1",
+    "ORDER": "8,10"
+   },
+   "for": "the picture the player sees",
+   "still": "heist_play.png",
+   "budget": "budget: heist: 83791 triangles (58516 mesh + 25275 outline passes); 61474 triangles in shadows; 90 draw calls, shadow passes included; 10114 triangles and 53 draw calls in other views; frame 155379 triangles, 143 draw calls",
+   "measure": {
+    "band": 0.5564,
+    "panels": 0.2645,
+    "heights": {
+     "c0": 24.2,
+     "c1": 21.2,
+     "c2": 33.0,
+     "g0": 38.9,
+     "g1": 40.0
+    },
+    "q3": {
+     "c0": 0.1522,
+     "c1": 0.1547,
+     "c2": 0.127,
+     "g0": 0.2324,
+     "g1": 0.192
+    },
+    "q11": {
+     "chosen": "clear",
+     "nearest_guard": "clear",
+     "target": "clear",
+     "guard g0": "clear",
+     "guard g1": "clear"
+    }
+   }
+  },
+  {
+   "name": "heist_world",
+   "shot": "screen_heist.gd",
+   "env": {
+    "MOMENT": "sneak",
+    "ZOOM": "1",
+    "HOUR": "12",
+    "HIDE": "pause_button,hud,actions_band,hand,crew_node"
+   },
+   "for": "the world alone",
+   "still": "heist_world.png",
+   "budget": "budget: heist: 83481 triangles (58206 mesh + 25275 outline passes); 61474 triangles in shadows; 89 draw calls, shadow passes included; 2970 triangles and 9 draw calls in other views; frame 147925 triangles, 98 draw calls",
+   "measure": {
+    "band": 1.0,
+    "panels": 0.0121,
+    "heights": {
+     "c0": 24.2,
+     "c1": 28.2,
+     "c2": 26.3,
+     "g0": 38.9,
+     "g1": 39.6
+    },
+    "q3": {
+     "c0": 0.1316,
+     "c1": 0.1849,
+     "c2": 0.1638,
+     "g0": 0.226,
+     "g1": 0.1472
+    },
+    "q11": {
+     "chosen": "clear",
+     "nearest_guard": "clear",
+     "target": "clear",
+     "guard g0": "clear",
+     "guard g1": "clear"
+    }
+   }
+  },
+  {
+   "name": "heist_close",
+   "shot": "screen_heist.gd",
+   "env": {
+    "MOMENT": "sneak",
+    "ZOOM": "2",
+    "HOUR": "12",
+    "HIDE": "pause_button,hud,actions_band,hand,crew_node"
+   },
+   "for": "finish up close",
+   "still": "heist_close.png",
+   "budget": "budget: heist: 75295 triangles (53404 mesh + 21891 outline passes); 57216 triangles in shadows; 81 draw calls, shadow passes included; 2866 triangles and 9 draw calls in other views; frame 135377 triangles, 90 draw calls",
+   "measure": {
+    "band": 1.0,
+    "panels": 0.0121,
+    "heights": {
+     "c0": 51.8,
+     "c1": 60.3,
+     "c2": 57.0,
+     "g1": 84.5
+    },
+    "q3": {
+     "c0": 0.1454,
+     "c1": 0.1841,
+     "c2": 0.1329,
+     "g1": 0.168
+    },
+    "q11": {
+     "chosen": "clear",
+     "nearest_guard": "clear",
+     "target": "clear",
+     "guard g0": "off",
+     "guard g1": "clear"
+    }
+   }
+  },
+  {
+   "name": "heist_dusk",
+   "shot": "screen_heist.gd",
+   "env": {
+    "MOMENT": "sneak",
+    "ZOOM": "1",
+    "HOUR": "19",
+    "HIDE": "pause_button,hud,actions_band,hand,crew_node"
+   },
+   "for": "light, windows, lamps",
+   "still": "heist_dusk.png",
+   "budget": "budget: heist: 83577 triangles (58302 mesh + 25275 outline passes); 61474 triangles in shadows; 89 draw calls, shadow passes included; 2970 triangles and 9 draw calls in other views; frame 148021 triangles, 98 draw calls",
+   "measure": {
+    "band": 1.0,
+    "panels": 0.0121,
+    "heights": {
+     "c0": 24.2,
+     "c1": 28.2,
+     "c2": 26.3,
+     "g0": 38.9,
+     "g1": 39.6
+    },
+    "q3": {
+     "c0": 0.0466,
+     "c1": 0.1304,
+     "c2": 0.1789,
+     "g0": 0.3024,
+     "g1": 0.1485
+    },
+    "q11": {
+     "chosen": "clear",
+     "nearest_guard": "clear",
+     "target": "clear",
+     "guard g0": "clear",
+     "guard g1": "clear"
+    }
+   }
+  },
+  {
+   "name": "realm_home",
+   "shot": "screen_realm.gd",
+   "env": {},
+   "for": "composition and density",
+   "still": "realm_home.png",
+   "budget": "budget: RealmScreen: 26257 triangles (24503 mesh + 1754 outline passes); 11844 triangles in shadows; 95 draw calls, shadow passes included; 2404 triangles and 71 draw calls in other views; frame 40505 triangles, 166 draw calls",
+   "measure": {
+    "band": 0.4573,
+    "panels": 0.1614,
+    "heights": {},
+    "q3": {},
+    "q11": {
+     "island": "clear"
+    }
+   }
+  },
+  {
+   "name": "universe_map",
+   "shot": "universe_screens.gd",
+   "env": {
+    "SCREEN": "map"
+   },
+   "for": "F12",
+   "still": "universe_map.png",
+   "budget": "draw calls 79, primitives 56073",
+   "measure": {
+    "band": 0.1282,
+    "panels": 0.4169,
+    "heights": {},
+    "q3": {},
+    "q11": {
+     "island": "under panel"
+    }
+   }
+  },
+  {
+   "name": "character",
+   "shot": "screen_character.gd",
+   "env": {
+    "ID": "5",
+    "TAB": "0"
+   },
+   "for": "F8",
+   "still": "character.png",
+   "budget": "draw calls 95, primitives 24954",
+   "measure": {
+    "band": 0.0658,
+    "panels": 0.7867,
+    "heights": {
+     "h0": 124.9
+    },
+    "q3": {
+     "h0": 0.0519
+    },
+    "q11": {
+     "character": "clear"
+    }
+   }
+  },
+  {
+   "name": "builder",
+   "shot": "screen_builder.gd",
+   "env": {},
+   "for": "framing on a realm screen",
+   "still": "builder.png",
+   "budget": "budget: BuilderScreen: 38966 triangles (33068 mesh + 5898 outline passes); 22264 triangles in shadows; 90 draw calls, shadow passes included; 2780 triangles and 77 draw calls in other views; frame 64010 triangles, 167 draw calls",
+   "measure": {
+    "band": 0.3615,
+    "panels": 0.3645,
+    "heights": {
+     "g0": 40.0,
+     "g1": 40.0
+    },
+    "q3": {
+     "g0": 0.1228,
+     "g1": 0.174
+    },
+    "q11": {
+     "island": "cut"
+    }
+   }
+  }
+ ]
+}
