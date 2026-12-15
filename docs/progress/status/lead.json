@@ -1,8 +1,8 @@
 {
   "agent": "lead",
-  "updated_at": "2026-12-15T03:35:00Z",
-  "expected_next_update_by": "2026-12-15T06:35:00Z",
-  "cycle": 299,
+  "updated_at": "2026-12-15T06:50:00Z",
+  "expected_next_update_by": "2026-12-15T09:50:00Z",
+  "cycle": 300,
   "last_merged": "3D1-GR1-ground at 6b866116 (cycle 296)",
   "acks": [
     "M15",
@@ -95,13 +95,13 @@
     "WM1-R27"
   ],
   "alerts": [
+    "Cycle 300 (15 December): nothing merged, nothing ready. GR1 and WM1 sessions had ended idle before cycle 299's M134/M135; both restarted (GR1 on M135's send-back, WM1 on M131's independent items while WM1-R27 waits for LEAD-OV23).",
     "Cycle 299 (15 December): nothing merged. 3D1-GR1-relief sent back (M135: vault rocks inside WM1-R24's 0.90 square and on walkable tiles against M133; gain clear on six pictures, 10/20, rule 6 held); GR1-R8 granted. 3D1-WM1-vault blocked on WM1-R27 (vault FULL bar), asked of the overseer as LEAD-OV23 with the home budget (WM1-R18); M134.",
-    "Cycle 298 (15 December): nothing merged, nothing ready; GR1-R7 granted (M133: a hook of at most 3 lines in realm_kit.gd, no new draw call, walkable heights unchanged). WM1 and GR1 working.",
-    "Cycle 297 (14 December): nothing merged. 3D1-WM1-vault sent back as resync (one-line conflict in world_model_tests.gd; verifier: clear at close, slight on full frames, 18.6 and 17.1 of 20, D40 not met; full checks passed on 2e39e596), M131. 3D1-GR1-relief seeded and started on GR1's seat by the owner's word (OV-R24, M132); seam: WM1 inside the vault's footprint, GR1-relief outside it."
+    "Cycle 298 (15 December): nothing merged, nothing ready; GR1-R7 granted (M133: a hook of at most 3 lines in realm_kit.gd, no new draw call, walkable heights unchanged). WM1 and GR1 working."
   ],
-  "next_step": "Order 10: two builders. GR1 on the send-back of 3D1-GR1-relief (M135); WM1 blocked on WM1-R27 until the overseer answers LEAD-OV23 (pass the answer on). Next cycle: review whichever is ready (verifier on Opus 5.5 at effort high), merge or send back. Start no other builder.",
+  "next_step": "Order 10: two builders. GR1 on the send-back of 3D1-GR1-relief (M135, session of cycle 300); WM1 on 3D1-WM1-vault, blocked on WM1-R27 until the overseer answers LEAD-OV23 (pass the answer on). Next cycle: review whichever is ready (verifier on Opus 5.5 at effort high), merge or send back. Start no other builder.",
   "seen": {
-    "at": "2026-12-15T03:00:25Z",
+    "at": "2026-12-15T06:42:34Z",
     "heads": {
       "claude/3d-actors": "998facdd6c3ebb4b1a3753ad0c0ef0a15e78c69e",
       "claude/3d-camera": "18ae7ba4d527593a82b80c10b3c82e0f0d7e1610",
@@ -256,7 +256,8 @@
       "M1@2026-12-01T10:25:00Z",
       "M1@2026-12-01T10:25:00Z+late",
       "SP-bt-06@2026-11-25T00:10:00Z",
-      "SP-bt-06@2026-11-25T00:10:00Z+late"
+      "SP-bt-06@2026-11-25T00:10:00Z+late",
+      "WM1@2026-12-15T05:28:43Z"
     ]
   },
   "merging": null

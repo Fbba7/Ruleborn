@@ -5,6 +5,23 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 297**, 14 December 2026, from about 22:40Z (session
+  `session_01SNkKxoPgPMmuksN3A2U7La`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged.** **3D1-WM1-vault**
+  (61fad4b5) conflicted with main in `client/tests/world_model_tests.gd`
+  (one line, keep both suites); the verifier (Opus 5.5 at effort high)
+  reviewed the lead's resolved candidate 2e39e596 and **sent it back**:
+  gains clear at close and on the vault, slight on the full frames, 18.6
+  and 17.1 of 20 against 20, D40 not met (painted joints, a flat apron
+  for a foot); full checks passed on 2e39e596. Task set to `resync`,
+  M131 (conflict, six changes, WM1-R21 to R23 answered). **3D1-GR1-relief
+  seeded and started on GR1's seat** by the owner's word of 14 December
+  (OV-R24, M132). The seam between the two: WM1 models the vault's foot
+  inside its footprint, GR1-relief everything outside it, rising to the
+  vault's apron edge. Launch prompts carry the gdtoolkit 4.5.0 pin;
+  `stop_at` moved to 21 December. Two builders, order 10. Main's code did
+  not move, so the pages were not republished.
+
 - **Cycle 296**, 14 December 2026, from about 20:40Z (session
   `session_01SNkKxohc9igGgibZaRwuPA`, started by the launcher; Opus 5.5
   at effort medium by order 7). **3D1-GR1-ground merged** at 6b866116
