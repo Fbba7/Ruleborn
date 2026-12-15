@@ -9,12 +9,12 @@
   "task_state": "working",
   "claimed_at": "2026-12-08T20:08:31Z",
   "lease_until": "2026-12-15T15:59:10Z",
-  "updated_at": "2026-12-15T13:17:30Z",
-  "expected_next_update_by": "2026-12-15T14:11:54Z",
+  "updated_at": "2026-12-15T13:42:30Z",
+  "expected_next_update_by": "2026-12-15T14:27:30Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "85151862c6495ff921744426fb7a5694ba267053",
-    "next_step": "M138: merge main 8a5a2085, render a before on it, then remake the drum courses, dome and rock foot"
+    "next_step": "M138: failing tests committed (9a5384c9); building the drum as an explicit block-course shell, then the dome tiles and the dark broken rock foot"
   },
   "precheck": {
     "sha": "85151862c6495ff921744426fb7a5694ba267053",
