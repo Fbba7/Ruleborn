@@ -150,12 +150,12 @@ function courseBlock(x, z) {
 }
 function courseSdf(x, y, z) {
   const hy = (COURSE_Y1 - COURSE_Y0) / 2;
-  let d = roundBox(x, y - COURSE_Y0 - hy, z, COURSE_H, hy, COURSE_H, 0.03);
+  let d = roundBox(x, y - COURSE_Y0 - hy, z, COURSE_H, hy, COURSE_H, 0.016);
   if (d > 0.04) return d;
   const b = courseBlock(x, z);
   // V-cut joints and each block its own set, then chips knocked out of the
   // faces and arrises.
-  d += frontFade(z) * (0.026 * (1 - smoothstep(0.0, 0.03, b.e)) - (b.id - 0.5) * 0.01);
+  d += frontFade(z) * (0.022 * (1 - smoothstep(0.0, 0.032, b.e)) - (b.id - 0.5) * 0.01);
   d += 0.006 * smoothstep(0.35, 0.75, noise3(x * 11 + 3, y * 11, z * 11 - 2));
   d += DET * 0.003 * noise3(x * 30, y * 30, z * 30);
   return d;
@@ -184,12 +184,15 @@ function drumStone(x, y, z) {
   // The joints are modelled (D40), deep enough to catch the light at play,
   // and plain on the back the heist camera never sees; the bake cuts them
   // a little sharper.
+  // The faces stay flat in the game mesh, so the decimated joints run
+  // straight; the wear is on the edges: where a block is chipped its joint
+  // opens wider. The faces' own chips and the fine wear are the bake's.
   const f = smoothstep(-0.45, -0.25, z);
-  d += f * 0.016 * (1 - smoothstep(0.0, 0.016, e));
+  const chip = smoothstep(0.45, 0.8, noise3(x * 9 + 5, y * 9, z * 9));
+  d += f * 0.016 * (1 - smoothstep(0.0, 0.016 + 0.014 * chip, e));
   d += DET * 0.004 * (1 - smoothstep(0.0, 0.01, e));
-  d += (f * 0.004 + DET * 0.002) * (id - 0.5);
-  // Chips knocked out of the faces, then the fine wear the bake paints.
-  d += f * 0.005 * smoothstep(0.4, 0.8, noise3(x * 12 + 5, y * 12, z * 12));
+  d += (f * 0.0015 + DET * 0.002) * (id - 0.5);
+  d += DET * 0.004 * smoothstep(0.4, 0.8, noise3(x * 12 + 5, y * 12, z * 12));
   d += DET * 0.0025 * noise3(x * 30, y * 30, z * 30);
   return d;
 }
@@ -276,8 +279,11 @@ function buttressFrame(x, z, s) {
 function buttressOuter(y) {
   return 0.675 - 0.085 * clamp((y - 0.17) / 0.55, 0, 1);
 }
-function buttresses(x, y, z) {
+function buttresses(x, y, z, wx, wy, wz) {
   if (y < 0.1 || y > 0.74 || len2(x, z) < 0.45) return;
+  // Nor past the course's face: at the side the foot would hang out over
+  // the rock. The cut leans back above the course, a chamfered toe.
+  const inCourse = Math.max(Math.abs(wx), Math.abs(wz)) - (COURSE_H - 0.015) - Math.max(0, wy - COURSE_Y1) * 1.5;
   for (const s of BUTTRESSES) {
     const [lx, lz] = buttressFrame(x, z, s);
     if (lz < 0.3 || Math.abs(lx) > 0.12) continue;
@@ -285,8 +291,9 @@ function buttresses(x, y, z) {
     const outer = buttressOuter(y), hw = 0.062 - 0.016 * f;
     // Its foot stands on the dressed course's top, not through its face.
     const onCourse = (Y0 + (COURSE_Y1 - Y0) / KY_DRUM - y) * KY_DRUM;
-    U(Math.max(roundBox(lx, y - 0.42, lz - (0.48 + outer) / 2, hw, 0.32, (outer - 0.48) / 2, 0.016) * 0.9, onCourse), STONE);
-    U(roundBox(lx, y - 0.21, lz - (0.48 + outer) / 2 - 0.006, hw + 0.012, 0.03, (outer - 0.48) / 2 + 0.006, 0.01), BRASS);
+    const body = roundBox(lx, y - 0.42, lz - (0.48 + outer) / 2, hw, 0.32, (outer - 0.48) / 2, 0.016) * 0.9;
+    U(Math.max(body, onCourse, inCourse / SCL), STONE);
+    U(Math.max(roundBox(lx, y - 0.21, lz - (0.48 + outer) / 2 - 0.006, hw + 0.012, 0.03, (outer - 0.48) / 2 + 0.006, 0.01), onCourse, (inCourse - 0.006) / SCL), BRASS);
     for (const yc of [0.36, 0.48, 0.6]) U(sphere(lx, y - yc, lz - buttressOuter(yc) - 0.004, 0.015), BRASS);
   }
 }
@@ -451,7 +458,7 @@ export function base(wx, wy, wz) {
     U(stone, STONE);
     U(bands(x, y, z), BRASS);
     U(rivets(x, y, z), BRASS);
-    buttresses(x, y, z);
+    buttresses(x, y, z, wx, wy, wz);
     door(x, y, z);
     // The cavity the hoard sits in, carved last through stone and bands.
     const cav = cylY(x, y, z, CAV_R, CAV_Y, 1.2, 0.015);
@@ -769,6 +776,10 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx, ox = x, oy = y, oz = z) {
   const pal = PAL[m] || PAL[STONE];
   // The grown parts' patterns follow their carving space (D20).
   const [dx, dy, dz] = drumSpace(x, y, z);
+  // The modelled joints (D40) are drawn where the game mesh has them: from
+  // the low mesh's own point, so the bake's projection onto the detailed
+  // surface cannot slide a joint off its groove.
+  const [jx, jy, jz] = drumSpace(ox, oy, oz);
   const ndl = (nx * FX + ny * FY + nz * FZ) / FL;
   // A soft wrap light, never black: the painter's form shading.
   let t = clamp(0.5 + 0.5 * ndl, 0, 1);
@@ -780,7 +791,7 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx, ox = x, oy = y, oz = z) {
     case PAD: {
       // The rock foot: each boulder its own tone, lit on its sky-facing top,
       // dark in its crevices, moss gathering at the foot and in the cracks.
-      const c = rockCell(x, y, z);
+      const c = rockCell(ox, oy, oz);
       base = lerp3(pal[1], c.id > 0.5 ? pal[0] : hex('#A88A7C'), Math.abs(c.id - 0.5) * 1.2);
       base = lerp3(base, pal[0], smoothstep(0.3, 0.9, ny) * 0.45);
       const crev = 1 - smoothstep(0.004, 0.03, c.e);
@@ -801,15 +812,15 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx, ox = x, oy = y, oz = z) {
       // Each block its own tone; on the drum the tones and the dark joints
       // follow the carved blocks, and each block's face is lighter in its
       // middle, sun-bleached, than at its worn edges.
-      const vs = voussoir(dx, dy - DOOR_Y);
-      if (m === STONE && dz > 0.45 && vs.rr > VOUS_IN - 0.01 && vs.rr < VOUS_OUT + 0.03 &&
-          len2(dx, dz) > DRUM_R + 0.004) {
+      const vs = voussoir(jx, jy - DOOR_Y);
+      if (m === STONE && jz > 0.45 && vs.rr > VOUS_IN - 0.01 && vs.rr < VOUS_OUT + 0.03 &&
+          len2(jx, jz) > DRUM_R + 0.004) {
         // The door's frame stones: paler, dressed, each its own tone.
         base = lerp3(pal[0], pal[1], vs.id * 0.6);
         base = lerp3(base, hex('#F2E6E2'), (vs.k === 0 ? 0.35 : 0.15) * smoothstep(0.01, 0.04, vs.e));
         base = lerp3(base, [pal[2][0] * 0.45, pal[2][1] * 0.38, pal[2][2] * 0.45], (1 - smoothstep(0.004, 0.016, vs.e)) * 0.85);
       } else if (m === STONE) {
-        const b = drumBlock(dx, dy, dz);
+        const b = drumBlock(jx, jy, jz);
         // Bold enough to read at the play camera, where the drum is small.
         base = lerp3(base, b.id > 0.5 ? pal[0] : pal[2], Math.abs(b.id - 0.5) * 0.9);
         base = lerp3(base, pal[0], smoothstep(0.025, 0.07, b.e) * 0.5);
@@ -821,16 +832,16 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx, ox = x, oy = y, oz = z) {
         // carving; the skirt's courses from their angle.
         const jd = [pal[2][0] * 0.55, pal[2][1] * 0.5, pal[2][2] * 0.55];
         if (y < COURSE_Y1 + 0.005 && Math.max(Math.abs(x), Math.abs(z)) > SKIRT_A + 0.01) {
-          const b = courseBlock(x, z);
+          const b = courseBlock(ox, oz);
           base = lerp3(base, b.id > 0.5 ? pal[0] : pal[2], Math.abs(b.id - 0.5) * 0.55);
           base = lerp3(base, jd, (1 - smoothstep(0.006, 0.03, b.e)) * 0.7);
         } else {
           // The skirt's blocks, as its modelled joints cut them.
-          const lowC = y < SKIRT_JOINT_Y;
-          const st = Math.PI / 8, s0 = y < LEDGE_Y - 0.05 ? Math.PI / 16 : 0;
-          const blk = hash3(Math.floor((Math.atan2(x, z) - s0) / st + 0.5) + 9, lowC ? 1 : 2, 3);
+          const lowC = oy < SKIRT_JOINT_Y;
+          const st = Math.PI / 8, s0 = oy < LEDGE_Y - 0.05 ? Math.PI / 16 : 0;
+          const blk = hash3(Math.floor((Math.atan2(ox, oz) - s0) / st + 0.5) + 9, lowC ? 1 : 2, 3);
           base = lerp3(base, blk > 0.5 ? pal[0] : pal[2], Math.abs(blk - 0.5) * 0.5);
-          const j = Math.min(radialJoint(x, z, st, s0), Math.abs(y - SKIRT_JOINT_Y));
+          const j = Math.min(radialJoint(ox, oz, st, s0), Math.abs(oy - SKIRT_JOINT_Y));
           base = lerp3(base, jd, (1 - smoothstep(0.004, 0.02, j)) * 0.65);
         }
       }
