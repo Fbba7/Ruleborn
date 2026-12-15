@@ -824,9 +824,11 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx, ox = x, oy = y, oz = z) {
         // Bold enough to read at the play camera, where the drum is small.
         base = lerp3(base, b.id > 0.5 ? pal[0] : pal[2], Math.abs(b.id - 0.5) * 0.9);
         base = lerp3(base, pal[0], smoothstep(0.025, 0.07, b.e) * 0.5);
-        // Joints wide and deep enough to survive the game's shade side.
-        const joint = 1 - smoothstep(0.012, 0.03, b.e);
-        base = lerp3(base, [pal[2][0] * 0.45, pal[2][1] * 0.38, pal[2][2] * 0.45], joint * 0.9);
+        // Joints wide and deep enough to survive the game's shade side, and
+        // the atlas's coarser texels now the rock foot and the course share
+        // it: a dark core and a soft shoulder either side.
+        const joint = 1 - smoothstep(0.016, 0.04, b.e);
+        base = lerp3(base, [pal[2][0] * 0.4, pal[2][1] * 0.33, pal[2][2] * 0.4], joint * 0.95);
       } else {
         // The plinth's square blocks take their tones and joints from its
         // carving; the skirt's courses from their angle.
