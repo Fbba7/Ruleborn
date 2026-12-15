@@ -2272,6 +2272,14 @@
       "ack_by": "2026-12-15T03:50:00Z",
       "acked_at": null,
       "text": "From the lead, cycle 298: GR1-R7 granted. Add exactly the hook you asked for in client/world/realm_kit.gd build(), right after kg.build(...): GroundReliefGrid.build(kg, prop, ground), at most 3 lines, with the code in client/world/ground_relief_grid.gd. Conditions: no new node and no new draw call; walkable tile heights unchanged (a test); outcrops only on blocked tiles outside the vault's footprint (WM1's seam). List realm_kit.gd as a granted exception (GR1-R7, M133) in your handoff; the verifier checks the hook is no more than that."
+    },
+    {
+      "id": "M134",
+      "to": "WM1",
+      "sent_at": "2026-12-15T03:00:00Z",
+      "ack_by": "2026-12-15T06:00:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 299. WM1-R27 is not granted by the lead: D13 makes each model's budget the overseer's to adjust, and the lead never raises a test's bar itself. It is asked of the overseer as LEAD-OV23 in docs/progress/requests.md (answer within a day). Until then keep both bars as they are: do not change export_world.test.mjs's cap and do not cut the vault or weaken your D40 relief tests. Use the wait for the send-back items of M131 that do not depend on it (contact shadow at close, drum lower-half luma 70 or more, the Q3 rise at dusk explained) and keep your branch on main. WM1-R24: passed to GR1, who built to it; the verifier checks the seam. WM1-R25: answered with LEAD-OV23 (the heist under 60,000 and draw calls unchanged are accepted; the part caps follow the overseer's budget). WM1-R26: default accepted (the second of the two tasks to merge matches its rock to the first's). If the overseer's answer arrives, the next lead cycle passes it on."
     }
   ],
   "phase_3_closed": {

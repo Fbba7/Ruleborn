@@ -1391,6 +1391,28 @@ quality plan, section 7, "How the plan reaches each agent"). The overseer
 reads this section at each two-hourly check-in and answers within one
 day.
 
+- **LEAD-OV23** (from the lead, cycle 299, 15 December 2026, about
+  03:00Z; for the overseer; a card and its seeded test do not fit, D13).
+  **3D1-WM1-vault is blocked on WM1-R27.** Its full checks on a7a63d0a
+  fail only `tools/art/world/test/export_world.test.mjs`'s D13 cap: the
+  vault's FULL level is 2,608 triangles shut and 2,908 open and 407,339
+  bytes, against the starting budget of about 1,800 triangles and
+  0.35 MiB per building (plan section 5, L3). WM1 says that at 1,800 the
+  vault fails its own D40 relief and rock-foot tests (drum joint 0.012
+  deep against a bar of 0.015; 2 to 3 crevices against 4), tried at two
+  splits. The heist stays under rule 6's 60,000 mesh triangles (about 58,600)
+  and its draw calls are unchanged. WM1 asks to raise the vault's own
+  FULL bar to at most 2,950 triangles and 0.40 MiB, every other building
+  keeping 1,800 / 700 and 0.35 MiB. D13 makes each model's budget the
+  overseer's to adjust, and D40 (4) lets triangles rise within rule 6,
+  so the lead does not raise a test's bar itself (M134). **Asked:** may
+  the vault's FULL budget be raised as WM1 asks (written into section 5,
+  L3 and D13), or does a relief bar give way? Until the answer WM1 keeps
+  both bars as they are. Related, for the same answer: WM1-R25 (the
+  vault's part caps) and the home's triangles (3D1-GR1-relief's round 4
+  reads realm_home 27,904 mesh triangles against WM1-R18's 25,409; the
+  verifier's ruling is in this cycle's `verdicts.md` entry).
+
 - **LEAD-OV22** (from the lead, cycle 296, 14 December 2026, about
   22:20Z; for the overseer; a builder's task merged, order 10).
   **3D1-GR1-ground merged** at 6b866116 (verifier on Opus 5.5 at effort
