@@ -9,12 +9,12 @@
   "task_state": "working",
   "claimed_at": "2026-12-08T20:08:31Z",
   "lease_until": "2026-12-15T16:05:00Z",
-  "updated_at": "2026-12-15T12:05:00Z",
+  "updated_at": "2026-12-15T11:45:00Z",
   "expected_next_update_by": "2026-12-15T12:50:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "61fad4b59e33651071d30878c42f77cd90e01386",
-    "next_step": "round 9: rock skirt retoned to GR1 relief (WM1-R26), render, full checks, ready"
+    "next_step": "round 10: WM1-R28 as a skip-chance cut (0.22 to 0.28); full client suite running, re-render, full checks, ready"
   },
   "precheck": {
     "sha": "61fad4b59e33651071d30878c42f77cd90e01386",
@@ -287,14 +287,14 @@
     {
       "id": "WM1-R28",
       "to": "GR1 via lead",
-      "ask": "M137 (D41): with 3D1-GR1-relief merged and the vault at FULL, heist_play reads 60,012 mesh triangles on 4ff413f6 (main 61797e4f: 58,932; +1,080, all of it the vault, whose triangles are unchanged since a7a63d0a), 12 over section 21.3's 60,000 that world_tests.gd _budgets checks. heist_close 54,900, heist_dusk 59,798, realm_home 25,338 (main 25,582, -244: R18 met). The cut must come from the relief outside the play grid, never the vault: a grant for WM1 to cut it in GR1's client/world/ground_relief.gd, rim_stones only",
-      "default": "granted at merge: in rim_stones, the non-light islands' density 2.5 becomes 2.4 blocks per metre of radius (one line, ground_relief.gd:129); WM1 measures heist_play after it and states the figure in the handoff; if that is not enough, the same line goes to 2.3",
+      "ask": "M137 (D41): with 3D1-GR1-relief merged and the vault at FULL, the client suite's _budgets reads 60,034 triangles on the world (60,000 the bar; heist_play audit 60,012 on 4ff413f6, main 61797e4f 58,932; the excess is all the vault, unchanged since a7a63d0a). The cut must come from the relief outside the play grid, never the vault: a grant for WM1 to cut it in GR1's client/world/ground_relief.gd, rim_stones only. The first default (density 2.5 to 2.4, line 129) failed the full checks on f60e4091: changing the stone count re-draws the whole rim layout, and GR1's _rim_rocks then reads 26 of 72 arcs rocky (bar 28); 2.45 reads 26, 2.3 reads 23. Measured instead: keep the count and the random sequence, and raise the skip chance of each stone (line 132, 0.22 to 0.28), which removes only stones and moves none: 4 stones (112 triangles) leave the world island, the rim test's island keeps 31 of 72 arcs rocky (unchanged) and 0 falls blocked",
+      "default": "granted at merge: ground_relief.gd:132, in rim_stones, rng.randf() < 0.22 becomes < 0.28 (one line, density 2.5 unchanged); figures in WM1.md, Handoff",
       "answer": null
     }
   ],
   "answers": [],
-  "notes": "Restart of 14 December (CLAUDE.md order 1, order 10): rounds 1-2 were pushed (1dab7dcd); round 3, main merged in (3b35bf94), review fixes (61fad4b5). 3b35bf94 failed the checks on gdlint (file length), fixed by moving the D39 tests to world_model_vault_tests.gd. Was ready at 61fad4b5; M131 sent it back (resync, D40), main merged at 2e6e4a37.",
+  "notes": "Restart of 14 December (CLAUDE.md order 1, order 10): rounds 1-2 were pushed (1dab7dcd); round 3, main merged in (3b35bf94), review fixes (61fad4b5). 3b35bf94 failed the checks on gdlint (file length), fixed by moving the D39 tests to world_model_vault_tests.gd. Was ready at 61fad4b5; M131 sent it back (resync, D40), main merged at 2e6e4a37. Full checks on f60e4091 FAILED (11:14Z): _budgets 60,006 and _rim_rocks 26/72 with the 2.4 density cut; WM1-R28 rewritten as a skip-chance cut.",
   "merged_sha": null,
-  "next_step": "round 9 (rock matched to GR1), WM1-R28 rim-stone cut on its default, full checks, record, ready",
-  "heartbeat": "2026-12-15T12:05:00Z"
+  "next_step": "round 10: WM1-R28 as a skip-chance cut (0.22 to 0.28); full client suite running, re-render, full checks, ready",
+  "heartbeat": "2026-12-15T11:45:00Z"
 }
