@@ -10,7 +10,7 @@
   "claimed_at": "2026-12-08T20:08:31Z",
   "lease_until": "2026-12-16T07:30:00Z",
   "updated_at": "2026-12-15T23:25:00Z",
-  "expected_next_update_by": "2026-12-16T02:30:00Z",
+  "expected_next_update_by": "2026-12-16T02:49:12Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "b5629888e8c70673eff5c64f0eaf124590cd59a7",
@@ -322,6 +322,6 @@
   "notes": "Restart of 14 December (CLAUDE.md order 1, order 10): rounds 1-2 were pushed (1dab7dcd); round 3, main merged in (3b35bf94), review fixes (61fad4b5). 3b35bf94 failed the checks on gdlint (file length), fixed by moving the D39 tests to world_model_vault_tests.gd. Was ready at 61fad4b5; M131 sent it back (resync, D40), main merged at 2e6e4a37. Full checks on f60e4091 FAILED (11:14Z): _budgets 60,006 and _rim_rocks 26/72 with the 2.4 density cut; WM1-R28 rewritten as a skip-chance cut.",
   "merged_sha": null,
   "next_step": "Items 1 to 3 in vault.mjs: explicit door disc and rim ring, raised rib bands and stepped tile rows on an explicit dome, block cuts round the drum's front half; tests first. Then item 4 (rock foot) and round 12.",
-  "heartbeat": "2026-12-15T19:40:00Z",
+  "heartbeat": "2026-12-15T23:49:12Z",
   "parent_message": null
 }
