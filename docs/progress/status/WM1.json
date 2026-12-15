@@ -8,13 +8,13 @@
   "task_id": "3D1-WM1-vault",
   "task_state": "working",
   "claimed_at": "2026-12-08T20:08:31Z",
-  "lease_until": "2026-12-15T04:45:03Z",
-  "updated_at": "2026-12-15T00:45:03Z",
-  "expected_next_update_by": "2026-12-15T01:45:03Z",
+  "lease_until": "2026-12-15T05:02:57Z",
+  "updated_at": "2026-12-15T01:02:57Z",
+  "expected_next_update_by": "2026-12-15T02:02:57Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "61fad4b59e33651071d30878c42f77cd90e01386",
-    "next_step": "M131 resync: contact at close done (paint contact band on the rock foot, ground radius 1.0, test _vault_contact); round 6 rendered (ratio 1.577, lower luma 91.1); next realm_home, untextured mesh views, audit rounds, checks"
+    "next_step": "M131 resync built (rounds 4-7 in the audit folder, 3699651b, main 884bdb67 merged at 403cfb9b); full checks running on 403cfb9b; next: record, handoff, ready"
   },
   "precheck": {
     "sha": "61fad4b59e33651071d30878c42f77cd90e01386",
@@ -245,11 +245,32 @@
       "ask": "Which dome measure is the bar: the model measure _vault_drum (1.01, M121's bar) or the screen reading over the drum's waist median (1.206).",
       "default": "The model measure is the bar. If the verifier wants the screen reading at 1.15 or less, a round 4 slims the dome about 5% and keeps the 1.5 area ratio.",
       "answer": null
+    },
+    {
+      "id": "WM1-R24",
+      "to": "GR1 via lead",
+      "ask": "The vault's apron edge for 3D1-GR1-relief (vault metres from the tile centre): at ground the rock foot is a rounded square, half-width 0.88 to 0.93 (nominal 0.925), corner radius 0.09, battered inward 0.3 per metre up to y 0.10; the plinth course runs from y 0.06 to 0.20 at half-width 0.86. The ground's dark contact patch has radius 1.0. GR1's ground and outcrops meet the rock at y 0 to 0.02 and may overlap it by up to 0.03 inward; nothing of GR1's inside half-width 0.90.",
+      "default": "GR1 builds to these figures; if GR1 needs another height, it asks through the lead and WM1 moves the rock foot's bottom ring, not the course",
+      "answer": null
+    },
+    {
+      "id": "WM1-R25",
+      "to": "lead",
+      "ask": "D40 (4): the vault's FULL level is 2,950 triangles (Footing 600, Base 1,500, Lid 520, Hoard 300), over D13's 'about 1,800' per building, for the modelled joints, rock skirt and stepped plinth. The heist stays under 60,000 mesh (58,578 at heist_play, +1,146 on main) and draw calls are unchanged (90, frame 143); realm_home 25,380 against main's 25,384",
+      "default": "accepted under D40 (4) as stated",
+      "answer": null
+    },
+    {
+      "id": "WM1-R26",
+      "to": "lead",
+      "ask": "The rock skirt's colour is the vault's own stone, darkened at its foot; GR1-relief's outcrops beside it may differ. A matching pass belongs to whichever of the two merges second",
+      "default": "the second to merge matches its rock to the first's; WM1 does it if it merges second",
+      "answer": null
     }
   ],
   "answers": [],
   "notes": "Restart of 14 December (CLAUDE.md order 1, order 10): rounds 1-2 were pushed (1dab7dcd); round 3, main merged in (3b35bf94), review fixes (61fad4b5). 3b35bf94 failed the checks on gdlint (file length), fixed by moving the D39 tests to world_model_vault_tests.gd. Was ready at 61fad4b5; M131 sent it back (resync, D40), main merged at 2e6e4a37.",
   "merged_sha": null,
-  "next_step": "M131 resync: contact at close done (paint contact band on the rock foot, ground radius 1.0, test _vault_contact); round 6 rendered (ratio 1.577, lower luma 91.1); next realm_home, untextured mesh views, audit rounds, checks",
-  "heartbeat": "2026-12-15T00:45:03Z"
+  "next_step": "M131 resync built (rounds 4-7 in the audit folder, 3699651b, main 884bdb67 merged at 403cfb9b); full checks running on 403cfb9b; next: record, handoff, ready",
+  "heartbeat": "2026-12-15T01:02:57Z"
 }
