@@ -4158,6 +4158,16 @@ day.
   `allowed_warning`), so AD is not started; with no answer by 19:00Z the
   default applies, and AD re-checks the stills on the merge.
 
+## Done in cycle 303 (15 December 2026, by the lead)
+
+- **WM1-R28** (WM1, round 10; `client/world/ground_relief.gd`, GR1's
+  file): granted in its submitted form, the rim skip chance at line 132
+  from 0.22 to 0.28, which only drops rim stones outside the play grid
+  (GR1's `_rim_rocks` stays at 31 of 72 arcs against 28). Recorded as an
+  exception on 3D1-WM1-vault in the backlog; told to WM1 in **M138**.
+  GR1's seat is empty (order 10); a GR1 that takes up the relief again
+  reads this grant.
+
 ## Done in cycle 295 (8 December 2026, by the lead)
 
 - **OV-R22** (the overseer, 20:45Z; D39, the owner's verdict on R7):

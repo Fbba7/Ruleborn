@@ -22,6 +22,18 @@ The scoring sheet and the ratings are in [`reference/README.md`](../reference/RE
 
 ## Entries
 
+### 3D1-WM1-vault, 2026-12-15 13:00Z: sent back
+
+- **Main picture:** before and after `heist_play` and `heist_close` (branch `claude/3d-world-models` at cc7409e7, ready_sha 85151862, round 10, against main 61797e4f); also heist_dusk and realm_home, and the gray views of the vault. The before is WM1's `before_m131` (main's vault, before GR1's relief merged). The verifier's pairs and crops are in the cycle's scratch space, not committed.
+- **Blind comparison:** rated before the key was opened. On the vault, the before was picked at heist_play and heist_close: main's painted brick joints read crisper than round 10's modelled blocks, which read as irregular, smeared slabs. heist_dusk and realm_home are not worse; their gain is GR1's relief, which the before lacks. Gain on the main picture: none. The vault's drum is slightly less legible than main's at play and at close.
+- **Score:** the vault 10 of 14 at play (14.3/20) and 11 of 14 at close (15.7/20), against the card's 20/20. Lines 1, 2 and 6 at 2. Line 3 (grounding) at 1: the rock foot reads as a pale, flat stepped slab. Line 4 (materials) at 1 at play. Line 5 (three sizes of detail, strict) at 1. Line 7 (chunky form) at 1: the gray views show a lumpy dome, knife-edged shards and thin fins. Scored without reading the builder's score.
+- **D39:** met. The lamp posts are remade (the house lamp, the pylon, the ward lantern), and the house is no worse than main.
+- **D40:** the joints and the footing are modelled. The rock foot does not yet read as rock at either camera, and no picture shows the seam with GR1's relief.
+- **Budget (D41):** vault FULL open 2,908 triangles and 407,114 bytes (bar 2,950 and 0.40 MiB); MID 431. Every other building keeps 1,800 and 0.35 MiB, tested. heist_play 59,900 mesh triangles (client `_budgets` 59,922; bar 60,000). realm_home 25,254, −328 against main (WM1-R18 met). Draw calls equal main's. Area 1.576 times the hearth; drum luma 87.2.
+- **Rulings:** WM1-R28 is granted in its submitted form, an exception in the backlog: `client/world/ground_relief.gd:132`, rim skip chance 0.22 to 0.28. It only removes rim stones outside the play grid, and GR1's `_rim_rocks` stays at 31 of 72 arcs against 28. Its earlier default named a density change instead.
+- **Sent back (M138):** (1) regular block courses on the drum, with the paint's joints aligned to the modelled cuts; (2) line 7: no shards or fins, bevelled block edges, chunky dome courses, new gray views; (3) the rock foot reads as rock at close, with a seam picture; (4) pay for it inside the vault's 42 spare triangles; (5) a before rendered on a main that has the relief.
+- **Checks:** the builder's pre-check passed at 85151862 (12:33Z). The lead's run on the candidate stopped on gdlint's max-public-methods in eight files, most untouched by the task. That is the container's gdtoolkit 4.8.0 (as in cycle 301), not the code, and it was re-run on 4.5.0. No test skipped or loosened: the vault's cap is a per-name override, and a test asserts it.
+
 ### 3D1-GR1-relief, 2026-12-15 09:05Z: merged at 1882a3d3
 
 - **Main picture:** before and after `heist_close` and `heist_play` (branch `claude/3d-ground` at a0ee6e8e, round 5; candidate = main 12470307 + a0ee6e8e); also heist_world, heist_dusk, realm_home and builder. The verifier rendered both sides itself, with re-renders for noise; the renders are in the cycle's scratch space, not committed.

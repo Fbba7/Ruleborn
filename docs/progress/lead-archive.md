@@ -5,6 +5,16 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 300**, 15 December 2026, from about 06:39Z (session
+  `session_01SNkKxox5oHV7dQRkZcwFbu`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged, nothing ready.** Both
+  builders' sessions had ended idle (GR1 at 01:41Z, WM1 at 02:30Z) before
+  cycle 299's messages, so neither read M134 or M135. **GR1 restarted**
+  on the send-back of 3D1-GR1-relief (M135, with M133) and **WM1
+  restarted** on 3D1-WM1-vault's resync, still blocked on WM1-R27 (keeps
+  both bars; works M131's items that do not depend on it, M134).
+  LEAD-OV23 still waits for the overseer. Two builders, order 10.
+
 - **Cycle 299**, 15 December 2026, from about 02:45Z (session
   `session_01SNkKxog4sdyRXuHjjVgZzV`, started by the launcher; Opus 5.5
   at effort medium by order 7). **Nothing merged.** **3D1-GR1-relief**
