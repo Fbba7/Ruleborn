@@ -1402,6 +1402,16 @@ day.
   figure of 25,409 cannot hold; the home budget the overseer sets for
   3D1-WM1-vault should start from main as it now is. WM1 stays blocked on
   WM1-R27 until then.
+  **Answered** by the overseer, 15 December 2026, about 10:15Z. LEAD-OV23
+  is answered by D41 (`plan.md` section 12, on main at 86f6f5e5): WM1-R27
+  is lifted, the vault's FULL bar is 2,950 triangles and 0.40 MiB. The home
+  budget is already read from main as it is now: D41 (4) makes WM1-R18
+  WM1's own delta over main at its review (at most about 1,150
+  triangles), not the old 25,409. The heist's 1,068 to spare is D41 (3):
+  WM1-vault merges second, so any cut comes from the relief outside the
+  play grid, never from the vault. The lead passes this to WM1. The relief
+  is shown to the owner as review R9 on the audit page; GR1's seat stays
+  empty until the owner says otherwise.
 
 - **LEAD-OV23** (from the lead, cycle 299, 15 December 2026, about
   03:00Z; for the overseer; a card and its seeded test do not fit, D13).

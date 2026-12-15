@@ -923,5 +923,99 @@
   ],
   "decision": "Kept, merged on 14 December: every picture was clearly better and your green-screen note is answered for colour. It is not answered for form; that is the relief task, which you put on the seat.",
   "next": "The relief (R9) when it merges, then the vault (R10)."
+ },
+ {
+  "id": "R9",
+  "day": "2026-12-15",
+  "askedAt": "2026-12-15T10:10:00Z",
+  "component": "The ground's relief: real form, not paint (D40)",
+  "task": "3D1-GR1-relief",
+  "askScore": true,
+  "sceneScore": 7,
+  "pieceLabel": "The ground alone",
+  "pieceScore": 10,
+  "oneLine": "Your note that the ground should have real shape, not paint, became this task. The path stones are now raised, bevelled stones; the island's rim has a ring of chunky stones and a stepped edge; the terraces are real steps in the ground; the grass tufts are small 3D blades. The change is real but small at the play camera, and the rocks and dips round the vault, your own example, are not in it yet: they come with the vault's footing (3D1-WM1-vault).",
+  "pairs": [
+   {
+    "label": "Heist, close zoom (the path stones and the terrace step)",
+    "before": "audit/3D1-GR1-relief/before/heist_close.png",
+    "after": "audit/3D1-GR1-relief/round5/heist_close.png",
+    "crop": [
+     0,
+     650,
+     1080,
+     1830
+    ]
+   },
+   {
+    "label": "Heist, play camera (the game's real view)",
+    "before": "audit/3D1-GR1-relief/before/heist_play.png",
+    "after": "audit/3D1-GR1-relief/round5/heist_play.png"
+   },
+   {
+    "label": "The realm at home",
+    "before": "audit/3D1-GR1-relief/before/realm_home.png",
+    "after": "audit/3D1-GR1-relief/round5/realm_home.png"
+   }
+  ],
+  "bar": {
+   "max": 20,
+   "marks": [
+    {
+     "at": 5,
+     "kind": "scene",
+     "label": "Your score of the whole screen at R7"
+    },
+    {
+     "at": 7,
+     "kind": "scene",
+     "label": "The whole screen now, overseer"
+    },
+    {
+     "at": 16,
+     "kind": "target",
+     "label": "Where the slice must end: 16 of 20 (D21)"
+    }
+   ],
+   "note": "The whole heist picture at the play camera, on all ten lines."
+  },
+  "facts": [
+   [
+    "Merged",
+    "3D1-GR1-relief (1882a3d3), 15 December 09:05Z, phase 1, on its second review"
+   ],
+   [
+    "Before",
+    "Main with the R8 ground, just before this merge; after: the same with the relief. Only the ground's form changed."
+   ],
+   [
+    "Blind test",
+    "Clear on all six pictures (play, wide, close, dusk, home, builder); nothing worse"
+   ],
+   [
+    "Verifier score, whole picture",
+    "10 of 20 (grounding, chunky form, ground each at 1 of 2)"
+   ],
+   [
+    "D40, real form",
+    "Met: terraces, path stones and tufts are geometry, not paint"
+   ],
+   [
+    "Cost",
+    "About 1,440 more triangles in the heist (57,492 to 58,932); 1,068 left under the 60,000 cap; draw calls unchanged"
+   ]
+  ],
+  "weak": [
+   "At the play camera the terraces are soft and the stones small: you have to look for the change.",
+   "No rocks, dips or crevices round the vault yet; those come with the vault's own footing.",
+   "The dark patches under the house and props still read as smudges.",
+   "The heist has only about 1,000 triangles left under its cap, so the vault and the relief now share a tight budget (D41)."
+  ],
+  "notDone": [
+   "3D1-WM1-vault: the vault to your 20 of 20, with its modelled rock footing. It comes to you as R10 when it merges.",
+   "Stronger terraces at the play camera and the well's footing at home: left for the ground's polish."
+  ],
+  "decision": "Kept, merged this morning: every picture was clearly better and nothing was worse, but the gain at the play camera is small. By order 10 the ground's seat is now empty; whether to fill it is your call.",
+  "next": "The vault (R10) when it merges."
  }
 ]
