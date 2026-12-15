@@ -177,9 +177,14 @@ async function exportLevel(name, spec, mod, modUrl, parts, lv) {
     // small carvings (the vault's door hardware, its lid rim) rounded off;
     // `bluntKeepAbove` spares what stands higher (the vault's star).
     const sp = spec.parts[part];
-    if (sp.blunt) bluntFins(c.pos, c.idx, sp.blunt, 12, 0.3, sp.bluntKeepAbove ?? Infinity);
+    // An explicit mesh kept whole was modelled with its edges where they
+    // are meant to be: only a decimated or meshed field is blunted.
+    const explicit = lv === 'full' || !(P.meshLow || P.sdfLow) ? !!P.mesh : !!P.meshLow;
+    if (sp.blunt && !(explicit && idx === d.idx)) bluntFins(c.pos, c.idx, sp.blunt, 12, 0.3, sp.bluntKeepAbove ?? Infinity);
     // A part with `crease` keeps its sharp edges (eaves, a roof's knee).
-    const crease = spec.parts[part].crease;
+    // `meshCrease` is the crease of an explicit mesh kept whole, when its
+    // field-meshed lower levels want smooth normals (the vault's lid).
+    const crease = explicit && idx === d.idx && sp.meshCrease ? sp.meshCrease : sp.crease;
     meshes.push(crease ? creaseNormals(c.pos, c.idx, crease) : { pos: c.pos, nrm: meshNormals(c.pos, c.idx), idx: c.idx });
     log(name, lv, part, d.idx.length / 3, '->', c.idx.length / 3, 'triangles');
   }

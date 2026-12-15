@@ -794,12 +794,24 @@ function domeScales(x, y, z) {
 
 const RIBS = Array.from({ length: 8 }, (_, k) => (k * TAU) / 8 + TAU / 16);
 
-export function lid(wx, wy, wz) {
+// The lid's field. `full` is FULL's: it follows the lid's own mesh (lidMesh:
+// stepped tile rows, raised ribs, a closed bevelled rim, the rib bosses), so
+// the bake paints the mesh's own forms; the plain one meshes MID's lid.
+export const lid = (wx, wy, wz) => lidField(wx, wy, wz, false);
+export const lidFull = (wx, wy, wz) => lidField(wx, wy, wz, true);
+
+function lidField(wx, wy, wz, full) {
   D = 1e9;
   M = ROOF;
   const x = wx / KX_LID, y = DOME_Y + (wy - TOP) / KY_LID, z = wz / KX_LID;
   const y0 = y;
   SCL = Math.min(KX_LID, KY_LID);
+  if (full && y < RIM_Y0 - 0.06) {
+    mat = GOLD;
+    const d = Math.max(RIM_Y0 - y, len2(x, z) - RIM_R) * SCL;
+    SCL = 1;
+    return d;
+  }
   if (y < DOME_Y - 0.06) {
     mat = ROOF;
     const d = Math.max(DOME_Y - 0.06 - y, domeShape(x, y, z)) * SCL;
@@ -809,7 +821,7 @@ export function lid(wx, wy, wz) {
   const shape = domeShape(x, y, z);
   if (shape < 0.08) {
     const sc = domeScales(x, y, z);
-    U(shape - sc.h, ROOF);
+    U(shape - (full ? rowLift(x, y, z) : sc.h), ROOF);
   } else {
     U(shape, ROOF);
   }
@@ -821,12 +833,20 @@ export function lid(wx, wy, wz) {
       const along = x * s + z * c;
       if (along < 0) continue;
       const across = x * c - z * s;
-      const rib = roundBox(across, e - 0.014, 0, 0.03, 0.02, 1, 0.014);
+      const rib = full ? roundBox(across, e - 0.023, 0, 0.0285, 0.027, 1, 0.006) : roundBox(across, e - 0.014, 0, 0.03, 0.02, 1, 0.014);
       U(rib, GOLD);
     }
   }
   // The gold rim and its bolts.
-  if (y < DOME_Y + 0.1) {
+  if (full && y < DOME_Y + 0.12) {
+    const r = len2(x, z);
+    U(Math.max(r - RIM_R, RIM_Y0 - y, ((r - RIM_R) * 0.025 + (y - RIM_Y1) * 0.056) / 0.0613), GOLD);
+    const a = Math.atan2(x, z);
+    const k = Math.round((a - TAU / 16) / (TAU / 8));
+    const ak = k * (TAU / 8) + TAU / 16;
+    const rad = x * Math.sin(ak) + z * Math.cos(ak), tan = x * Math.cos(ak) - z * Math.sin(ak);
+    U(roundBox(rad - BOSS_R, y - (BOSS_Y0 + BOSS_Y1) / 2, tan, 0.02, (BOSS_Y1 - BOSS_Y0) / 2, 0.04, 0.004), GOLD);
+  } else if (y < DOME_Y + 0.1) {
     U(torusY(x, y - DOME_Y - 0.012, z, 0.61, 0.046), GOLD);
     U(cylY(x, y, z, 0.59, DOME_Y, DOME_Y + 0.02, 0.006), GOLD);
     // Round bolt heads on the rim's upper face, and a bigger boss where
@@ -842,17 +862,26 @@ export function lid(wx, wy, wz) {
     }
   }
   // The hinge at the back.
-  if (z < -0.5 && Math.abs(x) < 0.15) {
+  if (!full && z < -0.5 && Math.abs(x) < 0.15) {
     U(roundBox(x, y - DOME_Y - 0.02, z + 0.6, 0.1, 0.03, 0.035, 0.012), BRASS);
     U(cylY(0, x, len2(y - DOME_Y - 0.02, z + 0.63), 0.022, -0.12, 0.12, 0.006), IRON);
   }
   // The crown: a gold collar, a stem and ball, and the star gem.
   if (y > 1.1 + CROWN_DY) {
     const y = y0 - CROWN_DY;
-    U(cylY(x, y, z, 0.13, 1.17, 1.25, 0.025), GOLD);
-    U(torusY(x, y - 1.2, z, 0.13, 0.022), GOLD);
-    U(cylY(x, y, z, 0.045, 1.24, 1.34, 0.01), GOLD);
-    U(sphere(x, y - 1.33, z, 0.058), GOLD);
+    if (full) {
+      // FULL's crown as lidMesh models it (local heights, not the crown's).
+      const ly = y0, r = len2(x, z);
+      const cr = mix(COLLAR[0][0], COLLAR[1][0], clamp((ly - COLLAR[0][1]) / (COLLAR[1][1] - COLLAR[0][1]), 0, 1));
+      U(Math.max(r - cr, COLLAR[0][1] - ly, ly - COLLAR[1][1]), GOLD);
+      U(sphere(x, ly - BALL[0], z, BALL[1]), GOLD);
+      U(cylY(x, ly, z, 0.025, BALL[0], STAR_Y, 0), GOLD);
+    } else {
+      U(cylY(x, y, z, 0.13, 1.17, 1.25, 0.025), GOLD);
+      U(torusY(x, y - 1.2, z, 0.13, 0.022), GOLD);
+      U(cylY(x, y, z, 0.045, 1.24, 1.34, 0.01), GOLD);
+      U(sphere(x, y - 1.33, z, 0.058), GOLD);
+    }
     // The star, larger and tipped back toward the play camera (which looks
     // down at about 45 degrees), so its face, not its edge, is what the
     // camera sees: the one accent (sheet line 6).
@@ -868,6 +897,159 @@ export function lid(wx, wy, wz) {
   SCL = 1;
   mat = M;
   return D;
+}
+
+// FULL's lid as an explicit mesh (M139 items 1 and 2: real form, not paint),
+// in the lid's own space, then grown to the world. The tile rows step out in
+// the geometry (each row's round lower edge proud of the row below, as the
+// paint shades it), the eight gold ribs are raised bands, the rim is a
+// closed bevelled ring with a block boss where each rib lands, and the
+// crown is a collar, a ball and the star. 16 columns round the dome, so its
+// facets read smooth under the crease normals.
+const RIM_R = 0.656, RIM_Y0 = 0.704, RIM_Y1 = 0.785, RIM_IN = [0.6, 0.81];
+const BOSS_R = 0.63, BOSS_Y0 = 0.78, BOSS_Y1 = 0.845;
+const ROW_TOP = 1.22, ROW_N = 4, ROW_LO = 0.006, ROW_HI = 0.024, ROW_EPS = 0.01;
+const COLLAR = [[0.17, 1.11], [0.14, 1.18]];
+const BALL = [1.235, 0.058];
+const STAR_Y = 1.44;
+const RIB_EL = [0, 0.38, 0.76, 1.08, 1.3];
+
+// How far the stepped rows stand off the bare dome, as lidMesh lifts them:
+// each row high at its round lower edge and low under the next row's edge.
+function rowLift(x, y, z) {
+  const qx = x / DOME_RX, qy = (y - DOME_Y) / DOME_RY, qz = z / DOME_RX;
+  const el = Math.asin(clamp(qy / (len3(qx, qy, qz) || 1), -1, 1));
+  if (el <= 0) return ROW_HI;
+  if (el >= ROW_TOP) return ROW_LO;
+  const fr = el / (ROW_TOP / ROW_N);
+  return ROW_LO + (ROW_HI - ROW_LO) * (1 - (fr - Math.floor(fr)));
+}
+
+// The dome's point, its outward normal, its meridian and its tangent.
+function domeFrame(el, phi) {
+  const ce = Math.cos(el), se = Math.sin(el), sp = Math.sin(phi), cp = Math.cos(phi);
+  const P = [DOME_RX * ce * sp, DOME_Y + DOME_RY * se, DOME_RX * ce * cp];
+  let N = [ce * sp / DOME_RX, se / DOME_RY, ce * cp / DOME_RX];
+  let l = len3(...N); N = N.map((v) => v / l);
+  const T = [cp, 0, -sp];
+  // M = N x T, so T x M = N (right-handed).
+  const M = [N[1] * T[2] - N[2] * T[1], N[2] * T[0] - N[0] * T[2], N[0] * T[1] - N[1] * T[0]];
+  return { P, N, T, M };
+}
+
+// The star's outline: its ten corners, found on the field's own star.
+const STAR_CORNERS = Array.from({ length: 10 }, (_, k) => {
+  const t = Math.PI / 2 + (k * TAU) / 10;
+  let lo = 0, hi = 0.4;
+  for (let n = 0; n < 40; n++) {
+    const m = (lo + hi) / 2;
+    if (star5(m * Math.cos(t), m * Math.sin(t), 0.205, 0.48) < 0) lo = m; else hi = m;
+  }
+  return [lo * Math.cos(t), lo * Math.sin(t)];
+});
+
+// Normals for an explicit mesh: each corner's faces summed.
+function finishMesh(pos, idx) {
+  const nrm = new Float32Array(pos.length);
+  for (let k = 0; k < idx.length; k += 3) {
+    const [a, b, c] = [idx[k] * 3, idx[k + 1] * 3, idx[k + 2] * 3];
+    const ux = pos[b] - pos[a], uy = pos[b + 1] - pos[a + 1], uz = pos[b + 2] - pos[a + 2];
+    const vx = pos[c] - pos[a], vy = pos[c + 1] - pos[a + 1], vz = pos[c + 2] - pos[a + 2];
+    const n = [uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx];
+    for (const q of [a, b, c]) for (let e = 0; e < 3; e++) nrm[q + e] += n[e];
+  }
+  for (let q = 0; q < nrm.length; q += 3) {
+    const l = len3(nrm[q], nrm[q + 1], nrm[q + 2]) || 1;
+    nrm[q] /= l; nrm[q + 1] /= l; nrm[q + 2] /= l;
+  }
+  return { pos: new Float32Array(pos), nrm, idx: new Uint32Array(idx) };
+}
+
+function lidMesh() {
+  const pos = [], idx = [];
+  const v = (p) => (pos.push(p[0], p[1], p[2]), pos.length / 3 - 1);
+  const quad = (a, b, c, d) => idx.push(a, b, c, a, c, d);
+  const add = (p, ...ts) => ts.reduce((q, [d, s]) => [q[0] + d[0] * s, q[1] + d[1] * s, q[2] + d[2] * s], p);
+  const ring = (n, f) => Array.from({ length: n }, (_, i) => v(f((i * TAU) / n)));
+  const band = (lo, hi) => { for (let i = 0; i < lo.length; i++) { const j = (i + 1) % lo.length; quad(lo[i], lo[j], hi[j], hi[i]); } };
+
+  // The shell: four rows of tiles, each a band from its proud lower edge up
+  // to a low top tucked under the next row's edge, then the cap to the apex.
+  const COLS = 16, rh = ROW_TOP / ROW_N;
+  const els = [];
+  for (let r = 0; r < ROW_N; r++) els.push([r * rh, ROW_HI], [(r + 1) * rh - ROW_EPS, ROW_LO]);
+  els.push([ROW_TOP, ROW_LO]);
+  const rings = els.map(([el, h]) => ring(COLS, (phi) => { const f = domeFrame(el, phi); return add(f.P, [f.N, h]); }));
+  for (let k = 0; k + 1 < rings.length; k++) band(rings[k], rings[k + 1]);
+  const apex = v([0, DOME_Y + DOME_RY + ROW_LO, 0]);
+  const top = rings[rings.length - 1];
+  for (let i = 0; i < COLS; i++) idx.push(top[i], top[(i + 1) % COLS], apex);
+
+  // The ribs: raised gold bands, a little narrower on top, from the rim to
+  // the collar, their upper end closed.
+  const SEC = [[-0.032, -0.004], [-0.025, 0.05], [0.025, 0.05], [0.032, -0.004]];
+  for (const a of RIBS) {
+    const st = RIB_EL.map((el) => { const f = domeFrame(el, a); return SEC.map(([w, h]) => v(add(f.P, [f.T, w], [f.N, h]))); });
+    for (let j = 0; j + 1 < st.length; j++) for (let k = 0; k < 3; k++) quad(st[j][k], st[j][k + 1], st[j + 1][k + 1], st[j + 1][k]);
+    const e = st[st.length - 1];
+    idx.push(e[0], e[1], e[2], e[0], e[2], e[3]);
+  }
+
+  // The rim: a closed ring, upright outside, its top bevelled in to the
+  // dome, its underside shut (it shows when the lid stands open).
+  const RS = 24;
+  const prof = [[RIM_R, RIM_Y0], [RIM_R, RIM_Y1], RIM_IN];
+  const rr = prof.map(([r, y]) => ring(RS, (t) => [r * Math.sin(t), y, r * Math.cos(t)]));
+  band(rr[0], rr[1]);
+  band(rr[1], rr[2]);
+  for (let i = 1; i + 1 < RS; i++) idx.push(rr[0][0], rr[0][i + 1], rr[0][i]);
+
+  // A block boss where each rib comes down onto the rim.
+  for (const a of RIBS) {
+    const R = [Math.sin(a), 0, Math.cos(a)], T = [Math.cos(a), 0, -Math.sin(a)];
+    const at = (rh2, th, y) => [[-th, -rh2], [-th, rh2], [th, rh2], [th, -rh2]].map(([t, r]) => v([R[0] * (BOSS_R + r) + T[0] * t, y, R[2] * (BOSS_R + r) + T[2] * t]));
+    const b = at(0.024, 0.045, BOSS_Y0), t = at(0.016, 0.036, BOSS_Y1);
+    band(b, t);
+    idx.push(t[0], t[1], t[2], t[0], t[2], t[3]);
+  }
+
+  // The crown: a collar, the ball on it, a stem up to the star.
+  const [[c0r, c0y], [c1r, c1y]] = COLLAR;
+  const cb = ring(8, (t) => [c0r * Math.sin(t), c0y, c0r * Math.cos(t)]);
+  const ct = ring(8, (t) => [c1r * Math.sin(t), c1y, c1r * Math.cos(t)]);
+  band(cb, ct);
+  for (let i = 1; i + 1 < 8; i++) idx.push(ct[0], ct[i], ct[i + 1]);
+  const [by, br] = BALL;
+  const bt = v([0, by + br, 0]), bb = v([0, by - br, 0]);
+  const bu = ring(6, (t) => [br * 0.866 * Math.sin(t), by + br * 0.5, br * 0.866 * Math.cos(t)]);
+  const bl = ring(6, (t) => [br * 0.866 * Math.sin(t + TAU / 12), by - br * 0.5, br * 0.866 * Math.cos(t + TAU / 12)]);
+  for (let i = 0; i < 6; i++) {
+    const j = (i + 1) % 6;
+    idx.push(bu[i], bu[j], bt, bl[j], bl[i], bb);
+    idx.push(bl[i], bl[j], bu[j], bl[i], bu[j], bu[i]);
+  }
+  const sb = ring(4, (t) => [0.025 * Math.sin(t), by + br * 0.6, 0.025 * Math.cos(t)]);
+  const sTop = ring(4, (t) => [0.025 * Math.sin(t), STAR_Y, 0.025 * Math.cos(t)]);
+  band(sb, sTop);
+
+  // The star: a ten-cornered gem with a point front and back, tipped back
+  // as the field tips it (35 degrees), so the play camera sees its face.
+  const ca = 0.82, sa = 0.57;
+  const star = ([px, ly], lz) => [px, STAR_Y + ly * ca + lz * sa, -ly * sa + lz * ca];
+  const o = STAR_CORNERS.map((c) => v(star(c, 0)));
+  const f = v(star([0, 0], 0.075)), bk = v(star([0, 0], -0.075));
+  for (let k = 0; k < 10; k++) {
+    const n = (k + 1) % 10;
+    idx.push(f, o[k], o[n], bk, o[n], o[k]);
+  }
+
+  // The lid's space to the world's.
+  for (let q = 0; q < pos.length; q += 3) {
+    pos[q] *= KX_LID;
+    pos[q + 1] = TOP + (pos[q + 1] - DOME_Y) * KY_LID;
+    pos[q + 2] *= KX_LID;
+  }
+  return finishMesh(pos, idx);
 }
 
 // --------------------------------------------------------------- the hoard
@@ -946,7 +1128,7 @@ export const PARTS = {
   Course: { sdf: course, mesh: courseMesh, meshLow: () => courseMesh(true), min: [-0.95, 0.02, -0.95], max: [0.95, 0.26, 0.95] },
   Base: { sdf: base, sdfLow: baseLow, min: [-1.4, BASE_CUT - 0.04, -1.4], max: [1.4, TOP + 0.12, 1.4] },
   Drum: { sdf: drumShell, mesh: drumShellMesh, meshLow: () => drumShellMesh(true), min: [-1.35, 0.45, -1.35], max: [1.35, 1.75, 1.35] },
-  Lid: { sdf: lid, min: [-1.5, TOP - 0.14, -1.52], max: [1.5, TOP + 1.95, 1.5] },
+  Lid: { sdf: lidFull, sdfLow: lid, mesh: lidMesh, min: [-1.5, TOP - 0.14, -1.52], max: [1.5, TOP + 1.95, 1.5] },
   Hoard: { sdf: hoard, min: [-1.04, TOP - 0.85, -1.04], max: [1.04, TOP + 0.35, 1.04] },
 };
 
@@ -958,7 +1140,7 @@ export function occluder(part, wx, wy, wz, low = false) {
   if (part === 'Hoard' || (len2(x, z) < CAV_R + 0.02 && y > CAV_Y - 0.02 && y < DOME_Y + 0.01 && part === 'Base')) {
     return Math.min(b(wx, wy, wz), hoard(wx, wy, wz));
   }
-  return Math.min(footing(wx, wy, wz), course(wx, wy, wz), b(wx, wy, wz), lid(wx, wy, wz), drumShell(wx, wy, wz));
+  return Math.min(footing(wx, wy, wz), course(wx, wy, wz), b(wx, wy, wz), (low ? lid : lidFull)(wx, wy, wz), drumShell(wx, wy, wz));
 }
 // ---------------------------------------------------------------- the paint
 

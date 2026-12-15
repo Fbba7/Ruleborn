@@ -29,7 +29,7 @@ export const BUILDINGS = {
       Base: { cell: 0.014, underside: 0.12, blunt: 100 },
       // The star above the crown's ball (world y 2.87: carving y 1.27 in the
       // lid's space) keeps its points: they are its form, not a fin.
-      Lid: { cell: 0.016, blunt: 100, bluntKeepAbove: 2.87 },
+      Lid: { cell: 0.016, blunt: 100, bluntKeepAbove: 2.87, meshCrease: 40 },
       Hoard: { cell: 0.016, blunt: 100 },
       // The drum's block courses, an explicit mesh (M138): kept whole at
       // FULL, left out at MID, where the base's drum stands in.
@@ -41,7 +41,7 @@ export const BUILDINGS = {
       // M138: the blocks are the Drum part's, so the base needs fewer.
       // M138 round 11: the course takes its share from the footing, and the
       // base gets 40 more (its stagger kept), paid by the lid and the hoard.
-      full: { Footing: 440, Course: 240, Base: 740, Lid: 500, Hoard: 285, Drum: 800 },
+      full: { Footing: 440, Course: 240, Base: 740, Lid: 760, Hoard: 285, Drum: 800 },
       // MID's drum is a plain band of 30 (the decimated core alone caved
       // in), paid by the base, whose drum it hides, and the lid.
       mid: { Footing: 30, Course: 18, Base: 118, Lid: 120, Hoard: 100, Drum: 30 },
