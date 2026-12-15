@@ -126,7 +126,7 @@ static func rim_stones(b: IslandBuilder, m: LookMesh) -> void:
 	var falls := b.falls
 	var rng := RandomNumberGenerator.new()
 	rng.seed = b.island_seed * 7919 + 13
-	var n := roundi(b.radius() * (2.5 if not b.light else 1.5))
+	var n := roundi(b.radius() * (2.4 if not b.light else 1.5))
 	for i in n:
 		var a := TAU * (i + 0.7 * (rng.randf() - 0.5)) / n
 		var skip := rng.randf() < 0.22

@@ -692,7 +692,11 @@ const lerp3 = (a, b, t) => [mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2], b[
 // the tidehold palette instead, only for the comparison of hero-piece.md's
 // question 1 (export_world.mjs --realm).
 const PAL = {
-  [PAD]: [hex('#EADBC0'), hex('#BCA88C'), hex('#6A5654')],
+  // The rock foot in the realm's own rock (RealmPalette heart "rock" #9C8A7A),
+  // toned as GR1's relief toned its outcrops (ground_relief_grid.gd, _rock):
+  // crown lightened 0.16, shoulder darkened 0.04, crevice darkened 0.55, so
+  // the vault's foot and the ground's rocks read as one stone (WM1-R26).
+  [PAD]: [hex('#AC9D8F'), hex('#968475'), hex('#463E37')],
   [PLINTH]: [hex('#D6C6CC'), hex('#A893A6'), hex('#5E4C6C')],
   [STONE]: [hex('#FFF0D2'), hex('#F0CC9C'), hex('#A87462')],
   [BRASS]: [hex('#FFE59A'), hex('#E0A63E'), hex('#8E4F22')],
@@ -797,16 +801,16 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx, ox = x, oy = y, oz = z) {
       // The rock foot: each boulder its own tone, lit on its sky-facing top,
       // dark in its crevices, moss gathering at the foot and in the cracks.
       const c = rockCell(ox, oy, oz);
-      base = lerp3(pal[1], c.id > 0.5 ? pal[0] : hex('#A88A7C'), Math.abs(c.id - 0.5) * 1.2);
+      base = lerp3(pal[1], c.id > 0.5 ? pal[0] : hex('#857466'), Math.abs(c.id - 0.5) * 1.2);
       base = lerp3(base, pal[0], smoothstep(0.3, 0.9, ny) * 0.45);
       const crev = 1 - smoothstep(0.004, 0.03, c.e);
-      base = lerp3(base, [pal[2][0] * 0.6, pal[2][1] * 0.55, pal[2][2] * 0.6], crev * 0.75);
+      base = lerp3(base, pal[2], crev * 0.75);
       if (noise3(x * 90, y * 90, z * 90) > 0.55) base = lerp3(base, pal[2], 0.2);
       const moss = hex('#5E7E36');
       const low = 1 - smoothstep(0.0, 0.05, y + fbm3(x * 9, 0, z * 9, 2) * 0.05);
       base = lerp3(base, moss, Math.max(low * 0.7, crev * 0.45 * smoothstep(0.35, 0.7, fbm3(x * 7, y * 7, z * 7, 2) + 0.5)));
       // Quieter than the drum: the foot frames the vault, it does not lead.
-      base = lerp3(base, hex('#A89078'), 0.25);
+      base = lerp3(base, hex('#9C8A7A'), 0.25);
       break;
     }
     case PLINTH:
