@@ -80,7 +80,8 @@ Short clips join the set when the motion work starts: a sneak, a walk, a run, th
 - **The numbers that moved:** the heist frame at 58,932 triangles of the 60,000 budget after the relief (1,068 spare). The overseer's whole-screen score: 7 of 20 (R8 and R9; the owner's last was 5 on R7).
 - **Sent back or went wrong:** 3D1-WM1-vault twice (23:55Z on 14 December; 13:00Z today, M138: no gain on the main picture, the painted joints on main read crisper than the modelled blocks, the rock foot a pale slab; WM1-R28 granted). 3D1-GR1-relief once (03:30Z) before it merged. The overseer showed the ground's review late (R8, a day after its merge); each merged chunk is now shown as its own review as soon as it merges.
 - **The seats:** GR1's seat is empty since the relief merged (order 10); WM1 is on the vault. Whether to fill GR1's seat is the owner's call.
-- **What tomorrow's picture should show:** the vault and the house (3D1-WM1-vault, candidate b5629888 under the lead's review since 18:45Z), as review R10 if it merges.
+- **After the report (19:10Z):** 3D1-WM1-vault went back a third time (M139). The main picture still went to main, slight; the vault 14.3 of 20 at play; the dome's ribs and courses are paint only and the foot reads as slabs (D40 not met); the heist budget test failed at 60,013 triangles. D39's house and lamp posts are met.
+- **What tomorrow's picture should show:** the vault (3D1-WM1-vault, on M139), as review R10 if it merges.
 - **The day's verdicts:** none yet; R8 and R9 wait for the owner's verdict and scores.
 
 ### 8 December 2026: the day's report (18:55Z)
