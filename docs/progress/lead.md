@@ -588,7 +588,7 @@ Agent sessions (on the repository at main, tagged `ruleborn:ui-wave` and
 
 | Agent | Session | Task | Branch | Created |
 |---|---|---|---|---|
-| WM1 | `session_01SNkKxnQZgo9jrgJYk5jA3Y` (Opus 5.5, effort high; order 7, a resync) | 3D1-WM1-vault (restart, cycle 303: the verifier's send-back of 85151862, M138; the session of cycle 302 ended idle, nothing unpushed) | `claude/3d-world-models` | 2026-12-15 12:48Z |
+| WM1 | `session_01SNkKxqibyfxf3kCyDL5dMR` (Opus 5.5, effort high; order 7, a resync) | 3D1-WM1-vault (restart, cycle 306: the verifier's send-back of b5629888, M139; the session of cycle 303 ended idle, nothing unpushed) | `claude/3d-world-models` | 2026-12-15 19:11Z |
 | WM1 | `session_01SNkKxpskcp3hfchKWFJHr6` (Opus 5.5, effort high; order 7, a resync; idle, replaced in cycle 303) | 3D1-WM1-vault (restart, cycle 302: LEAD-OV23 answered by D41, WM1-R27 lifted (M137); the session of cycle 300 ended idle, blocked on it, nothing unpushed) | `claude/3d-world-models` | 2026-12-15 10:41Z |
 | WM1 | `session_01SNkKxqMg9LM2ZPjaEq8en6` (Opus 5.5, effort high; order 7, a resync; idle, replaced in cycle 302) | 3D1-WM1-vault (restart, cycle 300: the session of cycle 297 ended idle before M134; blocked on WM1-R27 until LEAD-OV23 is answered, works M131's other items meanwhile) | `claude/3d-world-models` | 2026-12-15 06:42Z |
 | GR1 | `session_01SNkKxpRYHzerMqvBsLf1gd` (Opus 5.5, effort high; order 7, a send-back) | 3D1-GR1-relief (restart, cycle 300: the verifier's send-back of c852ac9e, M135; the session of cycle 297 ended idle before it, replaced) | `claude/3d-ground` | 2026-12-15 06:42Z |
