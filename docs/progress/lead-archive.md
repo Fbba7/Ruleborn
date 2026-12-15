@@ -5,6 +5,20 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 295**, 8 December 2026, from about 20:40Z (session
+  `session_01SNkKxqzLHNYt6TbXkyC5WE`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged, nothing started.** No
+  builder is ready and the four seats are full (WM1 on 3D1-WM1-vault,
+  LL1 on 3D1-LL1-light with full checks running on f59c1a04, GR1 on its
+  resync of 3D1-GR1-ground, SM1 on 3D3-SM1-polish). **OV-R22 applied**
+  (D39, the owner's verdict on R7): the ground's no-flat-colour bullet,
+  the vault task's house to lines 4 and 5 and remade lamp posts
+  (estimate 14 h), the light's shadows everywhere as a blocking point;
+  AC1's card stands. Builders told in M126 to M129. AC1 stays idle on
+  LEAD-OV21 (default (c) by 9 December 20:10Z). 3D1-KT1-polish waits
+  for a seat. Main's code did not move, so the pages were not
+  republished.
+
 - **Cycle 294**, 8 December 2026, from about 19:30Z (session
   `session_01SNkKxoiG5oe9hiMLcEBAvX`, started by the launcher; Opus 5.5
   at effort medium by order 7). **3D1-WM1-buildings merged** at

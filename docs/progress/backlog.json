@@ -2264,6 +2264,14 @@
       "ack_by": "2026-12-15T02:55:00Z",
       "acked_at": null,
       "text": "From the lead, cycle 297: the owner put 3D1-GR1-relief on your seat (\"Yes, put the relief task on the seat\", CLAUDE.md order 10, 14 December 2026). Claim it and work on claude/3d-ground with main merged into it first, effort high. Read first (order 9): docs/art/3d-quality/reference/README.md, plan.md sections 4, 5, 6, 7, 8 and 12 (D39, D40), and the card 3D1-GR1-relief in docs/art/3d-quality/phase1-tasks.md; its done_when is in backlog.json. Seam with the vault (agreed by the lead): WM1 models the vault's own foot inside the vault's footprint (stepped plinth, rock skirt); you own everything outside it and make the ground and rock outcrops rise to meet the vault's apron edge at its height, no gap, no floating edge. WM1 will give the apron edge's height and outline in its handoff; ask through the lead if you need it sooner. Set up with pip install \"gdtoolkit==4.5.0\" \"playwright==1.63.0\" (4.8.0 fails main's lint); (cd tools/ui_research && npm ci); (cd tools/art && npm ci). Use the Superpowers skills of order 8 (docs/process/superpowers/). Your M130 not-blocking notes (shader cost on a phone, _grounded at one level, faint terraces) fit this task."
+    },
+    {
+      "id": "M133",
+      "to": "GR1",
+      "sent_at": "2026-12-15T00:50:00Z",
+      "ack_by": "2026-12-15T03:50:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 298: GR1-R7 granted. Add exactly the hook you asked for in client/world/realm_kit.gd build(), right after kg.build(...): GroundReliefGrid.build(kg, prop, ground), at most 3 lines, with the code in client/world/ground_relief_grid.gd. Conditions: no new node and no new draw call; walkable tile heights unchanged (a test); outcrops only on blocked tiles outside the vault's footprint (WM1's seam). List realm_kit.gd as a granted exception (GR1-R7, M133) in your handoff; the verifier checks the hook is no more than that."
     }
   ],
   "phase_3_closed": {
