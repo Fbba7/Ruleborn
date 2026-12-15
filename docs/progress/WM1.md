@@ -1,20 +1,42 @@
 # WM1 world models: progress
 
-- Status: 3D1-WM1-vault, resync of M131 (D40); blocked on WM1-R27, now with the overseer as LEAD-OV23 (M134). The full checks on a7a63d0a fail only the export test's D13 cap (vault FULL 2,908 > 1,800 triangles; 407,339 bytes > 0.35 MiB). Last push: main e32f29d merged in (cf41587, docs only).
+- Status: 3D1-WM1-vault, resync per M137 (D41): the vault's own FULL cap is in the export test, main with GR1's relief merged in, round 9 rendered; full checks on f60e4091 running (started 15 December).
 - Earlier: 3D1-WM1-hero-piece merged at cec2fbe6; 3D1-WM1-buildings merged at fb8e52d6.
-- Progress: 2 of 3 tasks merged; the third (3D1-WM1-vault) is blocked on WM1-R27.
-- Done: rounds 4 to 8 on the vault for M131 (`docs/art/3d-quality/audit/3D1-WM1-vault/round4` to `round8`, before pictures in `before_m131`); main 884bdb67 merged in.
-- Next: on LEAD-OV23's answer, the vault's own bar in the export test (or the vault cut to 1,800), the full checks, ready.
-- Blocked by: WM1-R27 / LEAD-OV23 (the overseer): the vault's own FULL bar in `export_world.test.mjs`.
+- Progress: 2 of 3 tasks merged; the third (3D1-WM1-vault) is built and waits for its full checks.
+- Done: D41's cap (4ff413f6); the rock foot toned as GR1's relief (WM1-R26) and the rim-stone cut of WM1-R28 (f60e4091); round 9 (`docs/art/3d-quality/audit/3D1-WM1-vault/round9`).
+- Next: the lead's verifier and merge; WM1-R28 is granted by its default unless the lead says otherwise.
+- Blocked by: none.
 - Owner decision needed: none.
 
 | Deliverable | Weight (h) | Status | Evidence |
 |---|---:|---|---|
 | 3D1-WM1-hero-piece | 16 | merged at cec2fbe6 | `docs/art/3d-quality/audit/hero/round1` to `round4`; handoff below |
 | 3D1-WM1-buildings | | merged at fb8e52d6 | `docs/art/3d-quality/audit/buildings/` (the vault in `vault/round34`); handoff below |
-| 3D1-WM1-vault | | ready (M131 resync) | `docs/art/3d-quality/audit/3D1-WM1-vault/round1` to `round8`; handoff below |
+| 3D1-WM1-vault | | checks running (M137 resync) | `docs/art/3d-quality/audit/3D1-WM1-vault/round1` to `round9`; handoff below |
 
 ## Handoff
+
+### Cycle 302 restart (15 December 2026): D41 applied, round 9
+
+- **Ready:** not yet: the full checks on f60e4091 are running. Main 61797e4f (GR1's relief, 1882a3d3) merged in at b1b9b5cd. M137 acked at d312d104.
+- **D41, the vault's own cap** (4ff413f6): `export_world.test.mjs` has `FULL_CAP_OF = {vault: {tris: 2950, mib: 0.40}}` beside D13's `FULL_CAP` (1,800, 0.35 MiB), and a test that the vault is the only model with its own cap. The vault reads FULL shut 2,608, open 2,908 triangles, MID 331 and 431; nothing in the vault was cut.
+- **WM1-R26, the rock foot matched to the relief** (f60e4091, `vault.mjs`): the skirt's palette is toned as GR1's `_rock` (`#AC9D8F`, `#968475`, `#463E37`; the alternate boulder `#857466`; the final blend toward `#9C8A7A` at 0.25). Before, the foot read warmer and lighter than the relief's stone. The bottom tenth of the vault: luma 99.6 to 94.4 at heist_close, 106.6 to 103.6 at heist_play. Re-export: the paint jpgs and the manifest moved; the geometry did not.
+- **WM1-R28, the 60,000** (f60e4091, by its default; one line in GR1's `client/world/ground_relief.gd`): with the relief merged, heist_play read 60,012 mesh triangles on 4ff413f6. In `rim_stones` the non-light islands' density 2.5 became 2.4, relief outside the play grid; heist_play now reads 59,984. 2.3 was not needed. `owners.py diff` names this file outside the task's files; it is the WM1-R28 line and nothing else.
+- **WM1-R18:** realm_home 25,226 against main's 25,582 with the relief, so my delta is −356 (at most about 1,150).
+- **Round 9** (`round9/`, renders on f60e4091): the four stills, `compare_<pic>.jpg` (round 8 left, round 9 right), `foot_close_r8_r9.jpg` and `foot_play_r8_r9.jpg` (the foot, old paint against new). Measures: ratio to the hearth 1.576 (bar 1.5), the drum's lower luma 87.2 (bar 70).
+- **Budget** (`round9/audit.json`, all `ok`, draws equal main's):
+
+  | Picture | Mesh triangles | Main with relief | Draws |
+  |---|---:|---:|---:|
+  | heist_play | 59,984 (cap 60,000) | 58,932 | 90 |
+  | heist_close | 54,872 | 53,820 | 81 |
+  | heist_dusk | 59,770 | 58,718 | 89 |
+  | realm_home | 25,226 | 25,582 | 95 |
+
+- **Score:** the vault 14 of 14 on the scoring sheet's lines 1 to 7, unchanged from rounds 7 and 8; the retone is subtle at the heist camera and removes the foot's warm seam against the relief.
+- **Q3 at heist_dusk:** c1 0.1252, c2 0.1445; still the dusk's own level (item 6 of the M131 section below), which the vault moves by under 0.02.
+- **Code review:** requested (a separate reviewer, 61797e4f..f60e4091); result to follow.
+
 
 ### Cycle 300 restart (15 December 2026, 06:45Z): waiting on LEAD-OV23
 
