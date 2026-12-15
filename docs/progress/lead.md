@@ -226,8 +226,10 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxpFGuRYDviDDfzMP7v` (cycle 303,
-15 December 2026 from about 12:39Z, started by the launcher).
+Latest lead cycle session: `session_01SNkKxpp76QF3zkQLJK9UFW` (cycle 307,
+15 December 2026 from about 20:39Z, started by the launcher).
+Cycle 306's was `session_01SNkKxniwEenWKtR5LQncWb` (from about 18:39Z).
+Cycle 303's was `session_01SNkKxpFGuRYDviDDfzMP7v` (from about 12:39Z).
 Cycle 302's was `session_01SNkKxmyuskxum4Zd2to5Q7` (from about 10:39Z).
 Cycle 301's was `session_01SNkKxpjhBYRmaw9S1Vqp1V` (from about 08:39Z).
 Cycle 299's was `session_01SNkKxog4sdyRXuHjjVgZzV` (from about 02:45Z).
@@ -587,7 +589,7 @@ Agent sessions (on the repository at main, tagged `ruleborn:ui-wave` and
 
 | Agent | Session | Task | Branch | Created |
 |---|---|---|---|---|
-| WM1 | `session_01SNkKxnQZgo9jrgJYk5jA3Y` (Opus 5.5, effort high; order 7, a resync) | 3D1-WM1-vault (restart, cycle 303: the verifier's send-back of 85151862, M138; the session of cycle 302 ended idle, nothing unpushed) | `claude/3d-world-models` | 2026-12-15 12:48Z |
+| WM1 | `session_01SNkKxqibyfxf3kCyDL5dMR` (Opus 5.5, effort high; order 7, a resync) | 3D1-WM1-vault (restart, cycle 306: the verifier's send-back of b5629888, M139; the session of cycle 303 ended idle, nothing unpushed) | `claude/3d-world-models` | 2026-12-15 19:11Z |
 | WM1 | `session_01SNkKxpskcp3hfchKWFJHr6` (Opus 5.5, effort high; order 7, a resync; idle, replaced in cycle 303) | 3D1-WM1-vault (restart, cycle 302: LEAD-OV23 answered by D41, WM1-R27 lifted (M137); the session of cycle 300 ended idle, blocked on it, nothing unpushed) | `claude/3d-world-models` | 2026-12-15 10:41Z |
 | WM1 | `session_01SNkKxqMg9LM2ZPjaEq8en6` (Opus 5.5, effort high; order 7, a resync; idle, replaced in cycle 302) | 3D1-WM1-vault (restart, cycle 300: the session of cycle 297 ended idle before M134; blocked on WM1-R27 until LEAD-OV23 is answered, works M131's other items meanwhile) | `claude/3d-world-models` | 2026-12-15 06:42Z |
 | GR1 | `session_01SNkKxpRYHzerMqvBsLf1gd` (Opus 5.5, effort high; order 7, a send-back) | 3D1-GR1-relief (restart, cycle 300: the verifier's send-back of c852ac9e, M135; the session of cycle 297 ended idle before it, replaced) | `claude/3d-ground` | 2026-12-15 06:42Z |
@@ -1237,7 +1239,7 @@ You are agent WM1 of the Ruleborn agent program (3D quality wave). Read docs/gui
 Agent: WM1            Role: world models track: the hero piece, then the slice's buildings        Model: Opus 5.5, effort high
 Branch: claude/3d-world-models
 Owned files: only the files each WM1 task lists in the backlog (plus its exceptions), docs/progress/WM1.md, docs/progress/status/WM1.json
-Tasks: 3D1-WM1-vault, resync (restart, cycle 303; read and ack M138 in docs/progress/backlog.json first, then the verdict entry of 15 December 13:00Z in docs/art/3d-quality/audit/verdicts.md). Your branch claude/3d-world-models holds round 10 (cc7409e7). The blind pair picked main's painted drum over round 10 at heist_play and heist_close; the score is 14.3/20 at play and 15.7/20 at close. Fix M138's five items: regular drum courses with paint joints aligned to the cuts; no shards or fins, bevelled blocks, chunky dome, new gray views; a rock foot that reads as rock at close, with a seam picture against GR1's relief; all within the vault's D41 budget (42 triangles spare) and heist_play at or under 60,000; a before rendered on current main. WM1-R28 is granted (an exception in the backlog). D41 (plan.md section 12) stands. The task's done_when in docs/progress/backlog.json, with its card in phase1-tasks.md, is the bar; where they differ, the card wins. An art task is done only after render-look-revise rounds scored with the scoring sheet, with before and after pictures and the score in your handoff (plan section 8). A verifier on Opus 5.5 at effort high reviews your diff and compares your pictures blind before it merges (CLAUDE.md order 7). If the task is harder than your model and effort, say so in your status file and end your turn.
+Tasks: 3D1-WM1-vault, resync (restart, cycle 306; read and ack M139 in docs/progress/backlog.json first, then the verdict entry of 15 December 19:10Z in docs/art/3d-quality/audit/verdicts.md). Your branch claude/3d-world-models holds round 11 (head d0333b4b, ready b5629888). The blind pair at the main picture (heist_play, whole frame) went to main, slight; the vault crops went to round 11, slight; the gain must be clear or large. The score is 14.3/20 at play and 15.7/20 at close (lines 3, 5 and 7 at 1). D39 and the vault's D41 budget are met; D40 is not (paint-only ribs and courses, cuts on two drum panels only, a crumpled door and rim fins, a foot that reads as slabs, not rock). Fix M139's six items: a closed bevelled door with a modelled frame and a solid bevelled dome rim, no fins; raised gold ribs and stepped tile courses in geometry, the facets smoothed; modelled block cuts round the visible drum; a rock foot (GR1's palette, broken outline, tucked grass) with a new seam_close; all inside the budget (15 triangles spare on the vault's FULL open model; the lead's checks run on b5629888 failed the client's heist budget test at 60,013 triangles, though your pre-check passed, so find why and keep a real margin under 60,000); then re-render and blind-compare until heist_play wins clear. WM1-R28 stays granted (an exception in the backlog). D41 (plan.md section 12) stands. The task's done_when in docs/progress/backlog.json, with its card in phase1-tasks.md, is the bar; where they differ, the card wins. An art task is done only after render-look-revise rounds scored with the scoring sheet, with before and after pictures and the score in your handoff (plan section 8). A verifier on Opus 5.5 at effort high reviews your diff and compares your pictures blind before it merges (CLAUDE.md order 7). If the task is harder than your model and effort, say so in your status file and end your turn.
 STOP_AT: 2026-12-21T21:00:00Z
 Wave plan: docs/art/3d-quality/plan.md section 6     Phase: 1
 
@@ -1357,6 +1359,37 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
+- **Cycle 307**, 15 December 2026, from about 20:39Z (session
+  `session_01SNkKxpp76QF3zkQLJK9UFW`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged, nothing ready.** WM1
+  (working, heartbeat 19:40Z) diagnosed M139 item 5 and asked WM1-R29:
+  the heist budget test counts by run order, because `App.ready()` sets
+  `WorldView.figure_maker` and never resets it, and it counts the models
+  joined into a ModelBatch twice (layers 0, drawn by the batch alone).
+  The lead checked both on main and **granted WM1-R29 (M140)**: WM1
+  applies its 9-line patch to `client/tests/world_tests.gd`, the 60,000
+  bar unchanged (58,101 triangles in both orders, by WM1's measure). The
+  overseer's D42 opened card 3D1-GR1-grass and D43 sets how its gain is
+  judged; it waits for the owner to fill GR1's seat (order 10), so the
+  lead starts nothing. Nothing merged, so the pages are not republished.
+
+- **Cycle 306**, 15 December 2026, from about 18:39Z (session
+  `session_01SNkKxniwEenWKtR5LQncWb`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **3D1-WM1-vault sent back** (candidate
+  b5629888, round 11; verifier on Opus 5.5 at effort high). Blind, eight
+  pairs: the main picture (heist_play, whole frame) went to main, slight;
+  the vault crops went to round 11, slight. The score is 14.3/20 at play
+  and 15.7/20 at close (lines 3, 5 and 7 at 1). D39 and the vault's D41
+  budget are met; D40 is not (paint-only ribs and courses, cuts on two
+  drum panels only, a crumpled door, rim fins, a foot of slabs, not
+  rock). The lead's full checks run FAILED one client test: the heist
+  realm at 60,013 triangles against 60,000, though WM1's pre-check on the
+  same sha passed (the first two runs stopped on the container's
+  gdtoolkit 4.8.0 and a missing Godot cache). Send-back M139, six items.
+  **WM1 restarted** on it (Opus 5.5, effort high, a resync). The merge
+  lock is cleared. GR1's seat stays empty by order 10. Nothing merged,
+  so the pages are not republished.
+
 - **Cycle 303**, 15 December 2026, from about 12:39Z (session
   `session_01SNkKxpFGuRYDviDDfzMP7v`, started by the launcher; Opus 5.5
   at effort medium by order 7). **3D1-WM1-vault sent back** (candidate
@@ -1371,30 +1404,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   4.8.0 again and was re-run on 4.5.0 (nothing merges either way). The
   merge lock is cleared. GR1's seat stays empty by order 10. Nothing
   merged, so the pages are not republished.
-
-- **Cycle 302**, 15 December 2026, from about 10:39Z (session
-  `session_01SNkKxmyuskxum4Zd2to5Q7`, started by the launcher; Opus 5.5
-  at effort medium by order 7). **Nothing merged, nothing ready.** The
-  overseer answered LEAD-OV23 with D41 (86f6f5e5) and LEAD-OV24
-  (c4fdbbe5): WM1-R27 is lifted (the vault's FULL bar 2,950 triangles and
-  0.40 MiB; the heist's 60,000 on the combined main, WM1 merging second;
-  WM1-R18 as WM1's own delta). Passed to WM1 as M137. WM1's session of
-  cycle 300 had ended idle, blocked, nothing unpushed, so **WM1 restarted**
-  on 3D1-WM1-vault (Opus 5.5, effort high, a resync). GR1's seat stays
-  empty by order 10.
-
-- **Cycle 301**, 15 December 2026, from about 08:39Z (session
-  `session_01SNkKxpjhBYRmaw9S1Vqp1V`, started by the launcher; Opus 5.5
-  at effort medium by order 7). **3D1-GR1-relief merged** at 1882a3d3
-  (a0ee6e8e; verifier on Opus 5.5 at effort high: M135 fixed, gain clear
-  on all six pictures, D40 and D39 met, 10/20; checks reused from the
-  builder's pre-check; on main the full checks passed in two parts, after
-  the container's gdtoolkit 4.8.0 and missing `tools/art` modules, not the
-  code, stopped two runs). GR1-R9 took its
-  default (the vault rocks are WM1's skirt). By order 10 GR1's seat stays
-  empty (M136; LEAD-OV24 to the overseer). WM1 stays blocked on WM1-R27
-  until LEAD-OV23 is answered. No builder started. Main's code moved, so
-  the pages were republished.
 
 - **Restart, 7 December 2026** (the overseer). The owner restarted the
   program on the 3D quality plan, with the video audit of 3 December

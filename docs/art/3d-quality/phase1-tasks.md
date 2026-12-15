@@ -148,6 +148,26 @@ The realm is the one `screen_heist` shows ([`baseline.md`](baseline.md)). Task 1
 - **The budget holds (rule 6):** draw calls no higher than main; triangles within rule 6's phone budget.
 - **The verifier** answers "is any relief only painted?" (the answer must be no) and "does any large area read as a flat colour?" (still no, D39); blind gain "clear" or "large" on every picture; none worse; rules 1 to 7.
 
+### 3D1-GR1-grass (after 3D1-GR1-relief; D42)
+
+| Field | Value |
+|---|---|
+| Seat | GR1 (ground), only when the owner fills the seat (order 10) |
+| Hours | 16 |
+| Deps | To start: 3D1-GR1-relief is on main (1882a3d3). To merge: none |
+| Scoring lines | 3, 5, 8 |
+
+**Opened by D42** (the owner on R8, 15 December 2026: "the grass still looks stuck to the ground with some more volume than before and also not uniform"; ask A13). Opus 5.5 at effort medium (order 7: one track's files, a judgement on looks); high if a round fails.
+
+**Files.** The ground's: `client/world/kit_ground.gd`, `kit_ground.gdshader`, `look_flora.gd`, `look_paint.gd`, `island_builder.gd`, the relief's tuft code, and new files for the grass clumps. KT1's bushes and flowers and WM1's buildings are not this card's.
+
+**Done when:**
+- **The grass stands up at the play camera:** the meadow reads as chunky, cartoon clumps that rise off the ground, with a lit tip, a darker base and a soft contact shade where they meet the soil, so the light at each hour shows their form. Painted strokes stay only as the colour under them.
+- **One even look across the field:** the clumps cover the grass areas of the play grid and the meadow round it with one consistent style and a density that changes smoothly (thinner on worn paths and at building feet, as D39 set), never patches of standing tufts beside flat paint.
+- **The play grid's rules hold:** no clump hides a unit, a mark or a tile edge at the play camera (the mask pass); walkable heights unchanged.
+- **The budget holds (rule 6, D41):** every triangle the grass adds counts; heist_play stays under 60,000 with at least 300 spare on the combined main, and draw calls no higher than main. If it does not fit, the cut comes from the relief outside the play grid, not from the vault.
+- **The verifier** answers "does the grass look stuck to the ground?" and "is the grass uneven, flat paint beside tufts?" (both must be no) and adds a close crop of the meadow at the play camera; blind gain "clear" or "large" on heist_play and on that crop; none worse; rules 1 to 7. Heist_play's gain is judged at phone size (540 by 1170) against R9's heist_play (`audit/3D1-GR1-relief/round5/heist_play.png`), the picture the owner scored; a gain seen only in the crop does not count (D43).
+
 ### 3D1-WM1-buildings (task 5)
 
 | Field | Value |
