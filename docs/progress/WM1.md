@@ -35,7 +35,7 @@
 
 - **Score:** the vault 14 of 14 on the scoring sheet's lines 1 to 7, unchanged from rounds 7 and 8; the retone is subtle at the heist camera and removes the foot's warm seam against the relief.
 - **Q3 at heist_dusk:** c1 0.1252, c2 0.1445; still the dusk's own level (item 6 of the M131 section below), which the vault moves by under 0.02.
-- **Code review:** requested (a separate reviewer, 61797e4f..f60e4091); result to follow.
+- **Code review:** a separate reviewer read 61797e4f..f60e4091 and 4ff413f6 and found no correctness issues. Only the vault has its own cap, and the MID, size and total checks are unchanged. The retone's colours are `_rock`'s own: realm rock `#9C8A7A` lightened 0.16, darkened 0.04 and darkened 0.55 (`ground_relief_grid.gd`). Only the non-light rim density moved, and the manifest's sizes and hashes match the files. The export test ran 6 of 6. One nit, which predates this task, is left as it is: the per-model cap loop walks `SLICE`, which leaves out pylon_life and the two ward models.
 
 
 ### Cycle 300 restart (15 December 2026, 06:45Z): waiting on LEAD-OV23
