@@ -4,18 +4,24 @@
   "branch": "claude/3d-ground",
   "model": "Opus 5.5",
   "effort": "high",
-  "agent_state": "active",
+  "agent_state": "waiting",
   "task_id": "3D1-GR1-relief",
-  "task_state": "in_progress",
+  "task_state": "ready",
   "claimed_at": "2026-12-14T23:26:00Z",
   "lease_until": "2026-12-15T03:50:00Z",
-  "updated_at": "2026-12-15T01:34:00Z",
-  "expected_next_update_by": "2026-12-15T02:19:00Z",
+  "updated_at": "2026-12-15T01:43:00Z",
+  "expected_next_update_by": "2026-12-15T02:28:00Z",
   "long_run": null,
-  "progress_marker": "full checks on c852ac9e past the client and key-frame stages, still running; handoff and GR1-R8 pushed (3036119c)",
-  "precheck": null,
+  "progress_marker": "ready at c852ac9e: full checks PASS (01:40:59Z, recorded); owners diff: only realm_kit.gd (GR1-R7, granted M133); main 884bdb67 included; GR1-R8 (Q5) open with its default",
+  "precheck": {
+    "sha": "c852ac9e53df8b801df573483fd8c786d58af7ca",
+    "state": "PASS",
+    "exit": 0,
+    "finished_at": "2026-12-15T01:40:59Z",
+    "summary": "All checks passed."
+  },
   "gate_request": null,
-  "ready_sha": null,
+  "ready_sha": "c852ac9e53df8b801df573483fd8c786d58af7ca",
   "stop_at": "2026-12-21T21:00:00Z",
   "acks": [
     "M111",
@@ -107,5 +113,5 @@
   ],
   "answers": [],
   "blocked_by": null,
-  "next_step": "Record the full checks on c852ac9e, docs consistency and owners diff, commit the handoff, then ready."
+  "next_step": "The lead's verifier and blind comparison on c852ac9e. Later commits touch only GR1.md and GR1.json."
 }

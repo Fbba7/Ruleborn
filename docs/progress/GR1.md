@@ -1,7 +1,7 @@
 # GR1 ground: progress
 
 - Task: **3D1-GR1-relief** (D40, "real form, not paint"), on GR1's seat after 3D1-GR1-ground merged (order 10, 14 December). Opus 5.5 at effort high.
-- Status: **built; full checks on c852ac9e** (the merge of main 884bdb67 into `claude/3d-ground`). The status file holds the result and the ready sha.
+- Status: **ready at c852ac9e** (2026-12-15T01:43Z), the merge of main 884bdb67 into `claude/3d-ground`. Full checks: PASS, "All checks passed." (01:40:59Z, recorded). Owners diff: only `client/world/realm_kit.gd`, GR1-R7 (granted, M133). Later commits touch only this file, the status file and `round4/q5*`.
 - Progress:
   - Rounds 1 to 4, in `docs/art/3d-quality/audit/3D1-GR1-relief/round1/` to `round4/`; `before/` is main at the task's start, at the same settings.
   - The relief is geometry: chunky terraces past the grid, rock outcrops round the vault, raised lane stones and gravel-path cobbles, darkened feet and crevices in the vertex colour.
