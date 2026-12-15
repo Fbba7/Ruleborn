@@ -9,10 +9,10 @@
   "task_state": "claimed",
   "claimed_at": "2026-12-15T06:43:18Z",
   "lease_until": "2026-12-15T09:43:18Z",
-  "updated_at": "2026-12-15T07:18:00Z",
-  "expected_next_update_by": "2026-12-15T08:03:00Z",
+  "updated_at": "2026-12-15T07:23:00Z",
+  "expected_next_update_by": "2026-12-15T08:08:00Z",
   "long_run": null,
-  "progress_marker": "M135: round 5 rendered at 4bfc3f3 (heist 58,932 triangles, draw calls equal); pictures in round5/; checking realm_home against the candidate, then pre-check and ready",
+  "progress_marker": "M135: round 5 at 4bfc3f3 (heist 58,932 triangles, draw calls equal); notes and handoff written; GR1-R9 open with a default; full pre-check next",
   "precheck": {
     "sha": "c852ac9e53df8b801df573483fd8c786d58af7ca",
     "state": "PASS",
@@ -111,9 +111,22 @@
       "escalate_to": "overseer",
       "state": "granted",
       "answer": "Granted by the lead, M135 (cycle 299): lane stones are the card's paving; Q5 6.84% accepted."
+    },
+    {
+      "id": "GR1-R9",
+      "from": "GR1",
+      "to": "lead",
+      "ask": "Under M133/M135 the outcrops grow only on blocked tiles outside the vault's rounded square (Chebyshev 0.90). No audit map blocks a tile round the vault (RealmKit's blocked set holds building footprints and aprons, not the vault), so the vault has no rocks in any picture. Rocks there would need blocked ground at the vault's corners: RealmKit's blocked set or WM1's footprint, neither mine, and the walkable grid would change. Do you want that?",
+      "files": [
+        "client/world/realm_kit.gd"
+      ],
+      "blocking": false,
+      "created_at": "2026-12-15T07:23:00Z",
+      "due": "2026-12-15T10:00:00Z",
+      "default": "The task goes to review as it is: the rocks stay in the code and the tests (which prove the rule), and the vault's foot in the pictures is WM1's own."
     }
   ],
   "answers": [],
   "blocked_by": null,
-  "next_step": "Write round 5 notes and the handoff, run the full pre-check, mark ready."
+  "next_step": "Run the full pre-check on the round 5 commit, the owners diff, mark ready."
 }
