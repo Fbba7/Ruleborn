@@ -1,0 +1,25 @@
+{
+ "shot": "heist_play (MOMENT=sneak ZOOM=1 HOUR=12 STEP=1 ORDER=8,10, screen_heist.gd)",
+ "Q5": {
+  "main": {
+   "decoration_on_walkable": 0.0622,
+   "decoration_pixels": 17666,
+   "paths": 1,
+   "buildings": 1,
+   "buildings_on_one_path": 1,
+   "path_links_every_building": true,
+   "applies": true
+  },
+  "round4": {
+   "decoration_on_walkable": 0.0684,
+   "decoration_pixels": 19546,
+   "paths": 1,
+   "buildings": 1,
+   "buildings_on_one_path": 1,
+   "path_links_every_building": true,
+   "applies": true
+  }
+ },
+ "new_decoration_pixels": 1880,
+ "where": "the lane's raised stones between the house and the vault, and the lane stones at the vault's foot (magenta in q5_paving.png)"
+}

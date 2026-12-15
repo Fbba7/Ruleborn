@@ -5,31 +5,35 @@
   "model": "Opus 5.5",
   "effort": "high",
   "agent_state": "active",
-  "task_id": "3D1-GR1-ground",
-  "task_state": "working",
-  "claimed_at": "2026-12-08T20:10:00Z",
-  "lease_until": "2026-12-14T22:02:06Z",
-  "updated_at": "2026-12-14T19:35:49Z",
-  "expected_next_update_by": "2026-12-14T20:20:49Z",
+  "task_id": "3D1-GR1-relief",
+  "task_state": "claimed",
+  "claimed_at": "2026-12-15T06:43:18Z",
+  "lease_until": "2026-12-15T09:43:18Z",
+  "updated_at": "2026-12-15T07:23:00Z",
+  "expected_next_update_by": "2026-12-15T08:08:00Z",
   "long_run": null,
-  "progress_marker": "Budget fixed on bef03579 (realm_home 25,513 / 23,759 mesh against main's 25,639 / 23,885). Rendering the full before/after audit set; then full checks and handoff.",
+  "progress_marker": "M135: round 5 at 4bfc3f3 (heist 58,932 triangles, draw calls equal); notes and handoff written; GR1-R9 open with a default; full pre-check next",
   "precheck": {
-    "sha": "6cb5c4a8270253b554ef63f8311d3ff0e35332a0",
+    "sha": "c852ac9e53df8b801df573483fd8c786d58af7ca",
     "state": "PASS",
     "exit": 0,
-    "finished_at": "2026-12-08T18:52:30Z",
-    "summary": "All checks passed.",
-    "note": "on 6cb5c4a8, before the resync"
+    "finished_at": "2026-12-15T01:40:59Z",
+    "summary": "All checks passed."
   },
   "gate_request": null,
   "ready_sha": null,
-  "stop_at": null,
+  "stop_at": "2026-12-21T21:00:00Z",
   "acks": [
     "M111",
     "M112",
     "M117",
     "M120",
     "M123",
+    "M126",
+    "M130",
+    "M132",
+    "M133",
+    "M135",
     "M75",
     "OV-R22"
   ],
@@ -77,9 +81,52 @@
       "default": "If there is no answer by 18:00Z, I apply exactly that patch on claude/3d-ground and list the three files as exceptions in my handoff, for the lead to grant or refuse at the merge. If refused, the task is ready without it and item 2 stays open.",
       "state": "granted",
       "answer": "Granted by the lead, cycle 294 (restart prompt): the three files are exceptions of 3D1-GR1-ground."
+    },
+    {
+      "id": "GR1-R7",
+      "from": "GR1",
+      "to": "lead",
+      "ask": "3D1-GR1-relief's card asks for raised bevelled path stones and rock outcrops round the vault. Both sit on the play grid, which realm_kit.gd builds (owners.py: the lead), not in my file list. May I add one hook in client/world/realm_kit.gd build(), right after kg.build(...): `GroundReliefGrid.build(kg, prop, vault centre)` (one line)? The new code lives in client/world/ground_relief_grid.gd (inside the task's ground_relief* glob) and writes into the existing prop Geo layer (the ground's own mesh is left as it is, so the play grid's height tests hold), so no new node and no new draw call. Walkable heights stay as they are (a test); stones rise a few cm on trail tiles, outcrops only on blocked tiles outside the vault's footprint (WM1's seam).",
+      "files": [
+        "client/world/realm_kit.gd"
+      ],
+      "blocking": false,
+      "created_at": "2026-12-14T23:50:00Z",
+      "due": "2026-12-15T03:00:00Z",
+      "default": "If there is no answer by 03:00Z, I add exactly that hook (at most 3 lines) to realm_kit.gd on claude/3d-ground and list the file as an exception in my handoff, for the lead to grant or refuse at the merge. If refused, the stones and outcrops come out and the island relief ships alone.",
+      "escalate_to": "overseer",
+      "state": "granted",
+      "answer": "Granted by the lead, cycle 298 (M133): the one-line hook, realm_kit.gd a granted exception."
+    },
+    {
+      "id": "GR1-R8",
+      "from": "GR1",
+      "to": "lead",
+      "ask": "The card asks for raised path stones and says Q5 stays quiet. On heist_play, decoration on walkable rises from 6.22% to 6.84% (+1,880 px). The new pixels are the lane's raised stones (house to vault, and at the vault's foot): round4/q5.json and q5_paving.png. tools/render/mask_pass.gd classes every kit_toon mesh as decoration, and the relief draws in the prop layer (kit_toon) because the ground's height test forbids raised stones in the ground mesh, and a layer of its own would add a draw call. May the verifier accept this rise as path paving, not clutter?",
+      "files": [],
+      "blocking": false,
+      "created_at": "2026-12-15T01:12:00Z",
+      "due": "2026-12-15T04:00:00Z",
+      "default": "The task goes to review with the rise documented (GR1.md, q5.json). If it is refused, I drop the lane stones inside the play grid (they stay on gravel paths and off the grid), which returns Q5 to main's 6.22%; or mask_pass.gd's owner classes the relief as path.",
+      "escalate_to": "overseer",
+      "state": "granted",
+      "answer": "Granted by the lead, M135 (cycle 299): lane stones are the card's paving; Q5 6.84% accepted."
+    },
+    {
+      "id": "GR1-R9",
+      "from": "GR1",
+      "to": "lead",
+      "ask": "Under M133/M135 the outcrops grow only on blocked tiles outside the vault's rounded square (Chebyshev 0.90). No audit map blocks a tile round the vault (RealmKit's blocked set holds building footprints and aprons, not the vault), so the vault has no rocks in any picture. Rocks there would need blocked ground at the vault's corners: RealmKit's blocked set or WM1's footprint, neither mine, and the walkable grid would change. Do you want that?",
+      "files": [
+        "client/world/realm_kit.gd"
+      ],
+      "blocking": false,
+      "created_at": "2026-12-15T07:23:00Z",
+      "due": "2026-12-15T10:00:00Z",
+      "default": "The task goes to review as it is: the rocks stay in the code and the tests (which prove the rule), and the vault's foot in the pictures is WM1's own."
     }
   ],
   "answers": [],
   "blocked_by": null,
-  "next_step": "D39 painted ground in the shader, three render-look-revise rounds (audit/ground/round*), budget <= main, re-render before/after, full checks, ready"
+  "next_step": "Run the full pre-check on the round 5 commit, the owners diff, mark ready."
 }

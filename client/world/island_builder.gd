@@ -22,15 +22,13 @@ const LEVEL := 0.5
 const TOP := 0.0
 ## The diorama's rock radius, which its numbers are written for.
 const DESIGN_R := 12.7
-## The meadow's rings and spokes (§21.3: a small share of the realm's triangles; its LOD draws ~216).
-const RINGS := 12
+## The meadow's rings past the grid and its spokes (§21.3: a small share of the realm's triangles).
+const RINGS := 16
 const SPOKES := 72
 const LIP := 100  # The rim lip's segments: at 72, the edge noise's 37th wave would alias into teeth.
 ## Metres from the grid's edge over which the meadow turns from the grid
 ## ground's colour and brush to its own painted texture.
 const GRID_BLEND := 2.5
-## One terrace's step, in metres.
-const TERRACE := 0.24
 ## The low shore shelf's width round the rim, in metres.
 const SHORE := 0.7
 
@@ -41,6 +39,9 @@ var palette := RealmPalette.of("heart")
 var kind := "heart"
 ## The lighter level (WorldLook.Detail.LIGHT): fewer, larger pieces.
 var light := false
+## Where the waterfalls leave the rim (fall_angles), known before the meadow
+## is built so its terraces part round each fall's pool.
+var falls := PackedFloat32Array()
 var _phase := 0.0
 var _rng := RandomNumberGenerator.new()
 
@@ -52,6 +53,7 @@ func _init(grid: Vector2i, new_seed: int, colours: Dictionary, type := "") -> vo
 	kind = type if type != "" else _kind_of(colours)
 	_rng.seed = new_seed
 	_phase = float(posmod(new_seed, 1000)) / 100.0
+	falls = fall_angles()
 
 
 ## The realm a palette is, when the caller gave only its colours.
@@ -121,20 +123,10 @@ func off_grid(x: float, z: float) -> float:
 	return Vector2(maxf(absf(x) - half.x, 0.0), maxf(absf(z) - half.y, 0.0)).length()
 
 
-## The meadow's height: flat under the grid, swelling into a soft bank
-## between the grid and the rim, rolling down at the edge (`hAt`, :952).
+## The meadow's height: flat under the grid, two chunky terraces up from
+## it, a bank down to the shore shelf at the rim (GroundRelief.height).
 func height(x: float, z: float) -> float:
-	var r := Vector2(x, z).length()
-	var e := edge(atan2(z, x))
-	var off := off_grid(x, z)
-	# Two terraces up from the grid's level, their risers wandering...
-	var b1 := 1.4 + 1.5 * (n2(x * 0.3 + 4.0, z * 0.3) - 0.5)
-	var b2 := 2.3 + 0.9 * (n2(x * 0.4, z * 0.4 - 6.0) - 0.5)
-	var up := smoothstep(b1 - 0.14, b1 + 0.14, off) + smoothstep(b2 - 0.16, b2 + 0.16, off)
-	# ...each shelf with a faint swell, then a bank down to the low shore
-	# shelf round the rim.
-	var down := smoothstep(e - SHORE - 0.4, e - SHORE, r)
-	return TOP - 0.02 + (up * TERRACE + minf(up, 1.0) * 0.02 * n2(x * 0.9, z * 0.9)) * (1.0 - down)
+	return GroundRelief.height(self, x, z)
 
 
 ## A colour darkened by multiplying, as three.js's `multiplyScalar`, still
@@ -187,17 +179,20 @@ func meadow() -> ArrayMesh:
 	var nrm: Array[PackedVector3Array] = []
 	var col: Array[PackedColorArray] = []
 	var off: Array[PackedFloat32Array] = []
-	var rings := RINGS if not light else 8
+	var rings := RINGS if not light else 10
 	var spokes := _spokes()
 	var half := Vector2(size) / 2.0
+	# Each spoke's rings, from just inside the grid's edge (the grid's own
+	# ground hides the rest) to the rim, crowded onto the risers and the bank
+	# so the terraces' form is in the mesh.
+	var radii: Array[PackedFloat32Array] = []
+	for j in spokes:
+		var a := TAU * j / spokes
+		var g := minf(half.x / maxf(absf(cos(a)), 0.001), half.y / maxf(absf(sin(a)), 0.001))
+		radii.append(GroundRelief.rings(self, a, minf(g - 0.3, edge(a) - 1.0), edge(a), rings))
 	var rock: Color = palette.get("rock", dk)
 	var soil: Color = palette.get("soil", dk)
 	for i in rings + 1:
-		# The centre, one ring just inside the grid's edge (the grid's own
-		# ground hides the rest), then the rings spread over the band past
-		# the grid, closer toward the rim, so the terraces have form.
-		var t := clampf(float(i - 1) / (rings - 1), 0.0, 1.0)
-		var f := 1.0 - pow(1.0 - t, 1.35)
 		var row := PackedVector3Array()
 		var nrow := PackedVector3Array()
 		var crow := PackedColorArray()
@@ -205,9 +200,7 @@ func meadow() -> ArrayMesh:
 		for j in spokes:
 			var a := TAU * j / spokes
 			var e := edge(a)
-			var g := minf(half.x / maxf(absf(cos(a)), 0.001), half.y / maxf(absf(sin(a)), 0.001))
-			g = minf(g - 0.3, e - 1.0)
-			var r := 0.0 if i == 0 else g + f * (e - g)
+			var r := 0.0 if i == 0 else radii[j][i - 1]
 			var x := cos(a) * r
 			var z := sin(a) * r
 			var h := height(x, z)
@@ -232,8 +225,9 @@ func meadow() -> ArrayMesh:
 			var shore := smoothstep(e - SHORE - 0.45, e - SHORE - 0.05, r)
 			c = c.lerp(hsl(rock, 0.0, -0.1, 0.2).lerp(gc, 0.25), shore * (0.6 + 0.2 * nn))
 			var steep := 1.0 - smoothstep(0.8, 0.97, nrow[j].y)
-			c = c.lerp(soil.lerp(dk, 0.2).darkened(0.12), steep * 0.5)
+			c = c.lerp(soil.lerp(dk, 0.2).darkened(0.12), steep * 0.7)
 			c = c.lerp(dk, smoothstep(e - 0.3, e, r) * 0.5)
+			c = GroundRelief.shade(self, x, z, c)
 			# Next to the grid, the grid ground's own colour (KitGround paints
 			# the grass `grass`), so the meadow runs on under the tiles.
 			var beside := off_grid(x, z)
@@ -323,6 +317,7 @@ func cliffs() -> ArrayMesh:
 		Vector2(e - 0.58 * s, -1.24), Vector2(e - 1.04 * s, -1.74)]
 	var dirt_dark := _dim(dirt, 0.76)
 	_lathe(m, bands, 96 if not light else 56, 0.4, 0.05, [dirt, dirt_dark, cliff.lerp(dirt, 0.35)], 2.2, 2)
+	GroundRelief.rim_stones(self, m)
 	var cone: Array[Vector2] = []
 	var top_r := e - 1.04 * s
 	# The diorama's cone is 10 deep, stretched 1.45 times when the camera
@@ -842,7 +837,8 @@ func fall_angles() -> PackedFloat32Array:
 			return PackedFloat32Array([0.15, PI / 2.0 - 0.2, PI + 0.1, PI * 1.5 + 0.2])
 		"heart":
 			return PackedFloat32Array([0.18, PI / 2.0 - 0.15, PI * 1.25])
-	return PackedFloat32Array([0.2 + _rng.randf() * 0.2, PI / 2.0 - 0.1 - _rng.randf() * 0.2])
+	# Drawn from the seed, not the shared stream, so the meadow can know them.
+	return PackedFloat32Array([0.2 + noise(9001) * 0.2, PI / 2.0 - 0.1 - noise(9002) * 0.2])
 
 
 ## The waterfalls (`islandFX`, :1004): a pool on the meadow, a ribbon over the lip and down past
@@ -854,7 +850,10 @@ func waterfalls() -> Array:
 	var feet := PackedVector3Array()
 	var stones: Array[Transform3D] = []
 	var s := scale_k()
-	for a in fall_angles():
+	if not kind in ["crystalline", "tidehold", "heart"]:
+		_rng.randf()  # the two draws the falls' angles once took, so all drawn after stays put
+		_rng.randf()
+	for a in falls:
 		var e := edge(a)
 		var ca := cos(a)
 		var sa := sin(a)
