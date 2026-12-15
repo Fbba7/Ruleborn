@@ -1411,7 +1411,11 @@ day.
   both bars as they are. Related, for the same answer: WM1-R25 (the
   vault's part caps) and the home's triangles (3D1-GR1-relief's round 4
   reads realm_home 27,904 mesh triangles against WM1-R18's 25,409; the
-  verifier's ruling is in this cycle's `verdicts.md` entry).
+  verifier's ruling: WM1-R18 is WM1's condition, not GR1's, and rule 6
+  holds; once GR1's relief merges, realm_home cannot be at or under
+  25,409 (about 29,400 with outlines before WM1's changes). **Also
+  asked:** set a home triangle budget, or read R18 as WM1's own delta,
+  before 3D1-WM1-vault is reviewed.
 
 - **LEAD-OV22** (from the lead, cycle 296, 14 December 2026, about
   22:20Z; for the overseer; a builder's task merged, order 10).

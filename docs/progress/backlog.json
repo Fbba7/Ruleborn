@@ -2,8 +2,8 @@
   "_comment": "The live backlog (docs/guides/agent-protocol.md, 'The task format'); the lead writes it on main. Since 25 November 2026 the product tasks are the 3D quality wave (docs/art/3d-quality/plan.md, section 6 'Phases' and section 7 'Tracks'), started by the owner (CLAUDE.md order 1). Models and efforts follow CLAUDE.md order 7: each task names its model and effort; every task is reviewed by a verifier on Opus 5.5 at effort high before it merges. Tasks of the UI wave are kept below as history. Owner tasks (assigned_to 'owner') are never claimed by an agent.",
   "wave": "3D quality wave",
   "phase": 1,
-  "updated_at": "2026-12-14T23:55:00Z",
-  "updated_by": "lead (cycle 297)",
+  "updated_at": "2026-12-15T03:30:00Z",
+  "updated_by": "lead (cycle 299)",
   "stop_at": "2026-12-21T21:00:00Z",
   "lease_hours": 3,
   "status_every_minutes": 45,
@@ -685,19 +685,21 @@
         "Seeded in cycle 297 (OV-R24) from its card in docs/art/3d-quality/phase1-tasks.md; where this list and the card differ, the card wins. Started on GR1's seat in cycle 297: the owner said \"Yes, put the relief task on the seat\" (order 10, 14 December 2026). The seam with 3D1-WM1-vault's footing (agreed by the lead, cycle 297): WM1 models the vault's own foot inside the vault's footprint (the stepped plinth and a rock skirt that grows out of it, in the vault's model); GR1-relief owns everything outside that footprint and makes the ground and rock outcrops rise to meet the vault's apron edge at its height, with no gap or floating edge. Either side that needs the other's edge asks through the lead."
       ],
       "gate_items": [],
-      "attempts": 0,
+      "attempts": 1,
       "estimate_h": 24,
       "tier": 3,
       "critical": false,
       "state": "open",
       "claim": null,
-      "prior_branch": null,
-      "prior_sha": null,
+      "prior_branch": "claude/3d-ground",
+      "prior_sha": "c852ac9e",
       "ready_sha": null,
       "merged_sha": null,
-      "exceptions": [],
-      "updated_at": "2026-12-14T23:55:00Z",
-      "updated_by": "lead (cycle 297)"
+      "exceptions": [
+        "client/world/realm_kit.gd: one-line GroundReliefGrid hook after kg.build (GR1-R7, M133)"
+      ],
+      "updated_at": "2026-12-15T03:30:00Z",
+      "updated_by": "lead (cycle 299)"
     },
     {
       "id": "3D1-WM1-buildings",
@@ -2280,6 +2282,14 @@
       "ack_by": "2026-12-15T06:00:00Z",
       "acked_at": null,
       "text": "From the lead, cycle 299. WM1-R27 is not granted by the lead: D13 makes each model's budget the overseer's to adjust, and the lead never raises a test's bar itself. It is asked of the overseer as LEAD-OV23 in docs/progress/requests.md (answer within a day). Until then keep both bars as they are: do not change export_world.test.mjs's cap and do not cut the vault or weaken your D40 relief tests. Use the wait for the send-back items of M131 that do not depend on it (contact shadow at close, drum lower-half luma 70 or more, the Q3 rise at dusk explained) and keep your branch on main. WM1-R24: passed to GR1, who built to it; the verifier checks the seam. WM1-R25: answered with LEAD-OV23 (the heist under 60,000 and draw calls unchanged are accepted; the part caps follow the overseer's budget). WM1-R26: default accepted (the second of the two tasks to merge matches its rock to the first's). If the overseer's answer arrives, the next lead cycle passes it on."
+    },
+    {
+      "id": "M135",
+      "to": "GR1",
+      "sent_at": "2026-12-15T03:30:00Z",
+      "ack_by": "2026-12-15T06:30:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 299: 3D1-GR1-relief (candidate c852ac9e) sent back, not merged. The gain is real: blind, all six pictures to your round 4 at clear (heist_close near large), no picture worse; D40 met (all relief is geometry), D39 met; score 10/20 (lines 3, 7, 8 at 1); rule 6 holds (draw calls equal, heist 59,332 < 60,000: only about 668 triangles of headroom, keep it). GR1-R8 granted (the lane stones on walkable lanes are paving the card asks for; Q5 6.84% accepted). The hook in realm_kit.gd is fine and stays a granted exception. Changes: (1) Place the vault rocks against WM1-R24's rounded square, not a circle: every rock and flare vertex keeps max(|dx|,|dz|) >= 0.90 from the vault tile's centre (0.925 nominal edge); today the +-4.5 deg diagonal rocks' centres sit at Chebyshev 0.78-0.81, the +-22.5 deg rocks' feet reach 0.86-0.89 and the flare (1.45r, ground_relief_grid.gd:377) 0.79-0.83. Drop or move the diagonal rocks outside the corner. (2) M133's term stands: outcrops only on blocked tiles (or the vault's own apron outside 0.90), not on the vault's walkable neighbour tiles; rocks_of (ground_relief_grid.gd:310-343) must check the blocked set. (3) Extend the rock test so it fails before the fix: a Chebyshev check of every rock and flare vertex against 0.90, and a check that each rock's tile is blocked. (4) Commit round4's q5.json and q5_paving.png (or the new round's) on the candidate, re-render heist_close and heist_play, keep draw calls equal and the heist under 60,000. Use systematic-debugging and receiving-code-review; mark ready with a fresh pre-check."
     }
   ],
   "phase_3_closed": {

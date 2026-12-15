@@ -22,6 +22,18 @@ The scoring sheet and the ratings are in [`reference/README.md`](../reference/RE
 
 ## Entries
 
+### 3D1-GR1-relief, 2026-12-15 03:30Z: sent back
+
+- **Main picture:** before and after `heist_close` and `heist_play` (branch `claude/3d-ground` at ddd063ca, ready_sha c852ac9e, round 4, against main 884bdb67); also heist_world, heist_dusk, realm_home and builder. The verifier rendered both sides itself and reproduced the builder's figures exactly; the renders are in the cycle's scratch space, not committed.
+- **Blind comparison:** six pairs, rated before the key was opened, all to the branch, clear: heist_play, heist_world, heist_dusk and builder clear; heist_close clear near large (raised cobbles, rocks at the vault's foot, terraces); realm_home clear near slight. No picture worse.
+- **Score:** lines 3 (grounding) 1, 7 (chunky form) 1, 8 (ground) 1: 3 of 6, 10/20, below the bar (terraces soft at the play camera, cobbles small at play size). Scored without reading the builder's score.
+- **D40:** met: terraces with lips, rim stones, cobbles, lane stones and rocks are geometry; the baked darkening only colours them. **D39:** met; no large area reads as one flat colour.
+- **Budget:** draw calls equal to main in every picture; mesh triangles heist_play 57,492 to 59,332, heist_world 57,182 to 59,022, heist_close 52,380 to 54,220, heist_dusk 57,278 to 59,118, realm_home 23,871 to 27,904, builder 32,548 to 35,593; shadow heist 61,026 to 62,290, realm 10,724 to 11,844. Rule 6 met (heist under 60,000, about 668 to spare). WM1-R18's home ceiling (25,409) is WM1's condition, not GR1's; it cannot hold once this merges, so it goes to the overseer (LEAD-OV23).
+- **Masks:** Q5 on heist_play 6.22% to 6.84%, all lane stones on walkable lanes; Q3 within 0.02 everywhere; Q4 and Q11 unchanged; no relief hides a unit.
+- **Rulings:** GR1-R8 granted (the lane stones are paving the card asks for; q5.json and q5_paving.png go on the candidate). The realm_kit.gd hook (GR1-R7, M133) is one line, no new node or draw call: within the grant.
+- **Sent back (M135):** the vault rocks are placed on a circle, not WM1-R24's rounded square: diagonal rock centres at Chebyshev 0.78 to 0.81, the flare to 0.79, against 0.90; `rocks_of` puts outcrops on the vault's walkable neighbour tiles, against M133's "blocked tiles only"; the rock test checks Euclidean distance only, so neither defect fails it. Fix both, extend the test so it fails before the fix, commit the Q5 files.
+- **Checks:** the builder's pre-check passed at c852ac9e (01:40Z, "All checks passed."); not re-run by the lead, as nothing merges. gdlint's only finding (max-public-methods on island_builder.gd) is on main too. Owners diff clean within the grant; no test skipped or loosened.
+
 ### 3D1-WM1-vault, 2026-12-14 23:55Z: sent back
 
 - **Main picture:** before and after `heist_close` and `heist_play` (branch `claude/3d-world-models` at 61fad4b5; candidate 2e39e596 = main f3b39f31 + 61fad4b5, with the lead's one-line resolution of `client/tests/world_model_tests.gd`, keeping both suites); also heist_world, heist_dusk, realm_home and zooms of the vault, the house, the lamp posts, the lantern ward and the pylon. The verifier rendered both sides itself; the renders are in the cycle's scratch space, not committed.

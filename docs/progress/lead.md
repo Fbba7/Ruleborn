@@ -226,10 +226,10 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxodJC84RshcBmh2bt4` (cycle 298,
-15 December 2026 from about 00:39Z, started by the launcher).
-Cycle 297's was `session_01SNkKxoPgPMmuksN3A2U7La` (14 December 2026 from
-about 22:40Z).
+Latest lead cycle session: `session_01SNkKxog4sdyRXuHjjVgZzV` (cycle 299,
+15 December 2026 from about 02:45Z, started by the launcher).
+Cycle 298's was `session_01SNkKxodJC84RshcBmh2bt4` (15 December 2026 from
+about 00:39Z).
 Cycle 293's was `session_01SNkKxnQw1o94bRuPhWpinL` (8 December 2026 from
 about 18:38Z).
 Cycle 292's was `session_01SNkKxquz6bcvwt5QZnTzm2` (8 December 2026 from
@@ -1350,6 +1350,20 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
+- **Cycle 299**, 15 December 2026, from about 02:45Z (session
+  `session_01SNkKxog4sdyRXuHjjVgZzV`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged.** **3D1-GR1-relief**
+  (candidate c852ac9e, builder's pre-check passed) **sent back** (M135):
+  the verifier rated all six pictures clear (D40 and D39 met, 10/20,
+  rule 6 held, heist 59,332), but the vault rocks sit on a circle
+  inside WM1-R24's 0.90 square and on walkable neighbour tiles, against
+  M133; the rock test misses both. GR1-R8 granted (lane stones, Q5
+  6.84%). **3D1-WM1-vault** stays blocked on WM1-R27 (its vault FULL bar
+  in the export test, 2,908 against D13's 1,800): the lead raises no
+  test's bar; asked of the overseer as **LEAD-OV23**, with the home's
+  triangle budget (WM1-R18) once the relief merges. M134 to WM1. Two
+  builders, order 10.
+
 - **Cycle 298**, 15 December 2026, from about 00:39Z (session
   `session_01SNkKxodJC84RshcBmh2bt4`, started by the launcher; Opus 5.5
   at effort medium by order 7). **Nothing merged, nothing ready.** WM1
@@ -1376,17 +1390,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   vault's apron edge. Launch prompts carry the gdtoolkit 4.5.0 pin;
   `stop_at` moved to 21 December. Two builders, order 10. Main's code did
   not move, so the pages were not republished.
-
-- **Cycle 296**, 14 December 2026, from about 20:40Z (session
-  `session_01SNkKxohc9igGgibZaRwuPA`, started by the launcher; Opus 5.5
-  at effort medium by order 7). **3D1-GR1-ground merged** at 6b866116
-  (aef1abc3; verifier on Opus 5.5 at effort high: gain clear on all five
-  pictures, D39 met, 10/20; full checks passed on candidate c35ddaf7
-  after three runs stopped on the container's setup, not the code). By
-  order 10 GR1's seat stays empty (M130; LEAD-OV22 to the overseer).
-  gdtoolkit pinned to 4.5.0 in the guides (ad5ea898). **3D1-WM1-vault**
-  is ready at 61fad4b5: the next cycle reviews it. No builder started.
-  Main's code moved, so the pages were republished.
 
 - **Restart, 7 December 2026** (the overseer). The owner restarted the
   program on the 3D quality plan, with the video audit of 3 December
