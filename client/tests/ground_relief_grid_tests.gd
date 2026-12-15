@@ -20,12 +20,19 @@ func run() -> void:
 	var cobbles := GroundReliefGrid.cobbles_of(kg, vault)
 	var rocks := GroundReliefGrid.rocks_of(kg, vault)
 	var tops := _tops(kg)
-	var laid := GroundReliefGrid.build(kg, vault)
-	_laid(kg, stones, cobbles, rocks, laid)
+	var relief := Geo.new()
+	relief.skip_down = true
+	var ground := kg.terrain.triangles
+	var laid := GroundReliefGrid.build(kg, relief, vault)
+	_laid(relief, stones, cobbles, rocks, laid)
+	check.call("the relief leaves the ground's own mesh as it was (3D1-GR1-relief, the play grid)",
+		kg.terrain.triangles == ground, "%d triangles, %d before" % [kg.terrain.triangles, ground])
+	check.call("the relief stands still, with no contact shade (3D1-GR1-relief)",
+		_still(relief), "the relief's CUSTOM0")
 	_on_the_lanes(kg, stones, vault)
 	_on_the_paths(kg, cobbles, stones)
 	_rocks_at_corners(kg, rocks, vault)
-	var mesh := kg.terrain.st.commit()
+	var mesh := relief.st.commit()
 	_low_and_level(kg, mesh, tops)
 	_faces_out(mesh)
 	_feet_dark(kg, mesh)
@@ -61,9 +68,9 @@ static func _tops(kg: KitGround) -> PackedFloat32Array:
 
 
 ## The lanes carry raised stones, the paths cobbles and the vault's corners
-## rocks, and every one of them is in the ground's own mesh: 16 triangles a
+## rocks, and every one of them is in the relief's mesh: 16 triangles a
 ## stone, 13 a cobble, 40 a rock.
-func _laid(kg: KitGround, stones: Array, cobbles: Array, rocks: Array, laid: Vector3i) -> void:
+func _laid(relief: Geo, stones: Array, cobbles: Array, rocks: Array, laid: Vector3i) -> void:
 	check.call("the lanes carry raised stones in the mesh (3D1-GR1-relief)",
 		stones.size() >= 30 and laid.x == stones.size(), "%d stones" % stones.size())
 	check.call("the gravel paths carry raised cobbles in the mesh (3D1-GR1-relief, D40)",
@@ -71,8 +78,21 @@ func _laid(kg: KitGround, stones: Array, cobbles: Array, rocks: Array, laid: Vec
 	check.call("rocks grow out of the ground round the vault (3D1-GR1-relief)",
 		rocks.size() >= 6 and laid.z == rocks.size(), "%d rocks" % rocks.size())
 	check.call("the stones, cobbles and rocks are geometry, not paint (3D1-GR1-relief, D40)",
-		kg.terrain.triangles == 16 * stones.size() + 13 * cobbles.size() + 40 * rocks.size(),
-		"%d triangles" % kg.terrain.triangles)
+		relief.triangles == 16 * stones.size() + 13 * cobbles.size() + 40 * rocks.size(),
+		"%d triangles" % relief.triangles)
+
+
+## Every vertex of the relief is still (kind 0) with its foot far below, so
+## the toon shader neither sways it nor shades it again at its foot.
+static func _still(relief: Geo) -> bool:
+	var arrays := relief.st.commit_to_arrays()
+	var customs: PackedFloat32Array = arrays[Mesh.ARRAY_CUSTOM0]
+	if customs.is_empty():
+		return false
+	for i in customs.size() / 4:
+		if customs[i * 4 + 3] != 0.0 or customs[i * 4 + 1] > -100.0:
+			return false
+	return true
 
 
 ## Each cobble sits on the painted ribbon of a path tile, its whole foot on

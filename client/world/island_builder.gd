@@ -225,7 +225,7 @@ func meadow() -> ArrayMesh:
 			var shore := smoothstep(e - SHORE - 0.45, e - SHORE - 0.05, r)
 			c = c.lerp(hsl(rock, 0.0, -0.1, 0.2).lerp(gc, 0.25), shore * (0.6 + 0.2 * nn))
 			var steep := 1.0 - smoothstep(0.8, 0.97, nrow[j].y)
-			c = c.lerp(soil.lerp(dk, 0.2).darkened(0.12), steep * 0.5)
+			c = c.lerp(soil.lerp(dk, 0.2).darkened(0.12), steep * 0.7)
 			c = c.lerp(dk, smoothstep(e - 0.3, e, r) * 0.5)
 			c = GroundRelief.shade(self, x, z, c)
 			# Next to the grid, the grid ground's own colour (KitGround paints

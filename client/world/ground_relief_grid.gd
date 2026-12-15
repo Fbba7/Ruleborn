@@ -38,10 +38,21 @@ const PAVE_TOP := Vector2(0.1, 0.09)
 const PAVE_FOOT := Vector2(0.125, 0.115)
 
 
-## Adds the stones, cobbles and rocks to `kg`'s terrain; `vault` is the
-## vault's tile-space centre, or (-1, -1) when the map has none. Returns how
-## many stones, cobbles and rocks it laid.
-static func build(kg: KitGround, vault := Vector2(-1, -1)) -> Vector3i:
+## The layer the relief is written into while `build` runs.
+static var _into: Geo
+
+
+## Adds the stones, cobbles and rocks to `layer` (the realm's props, so the
+## ground's own mesh keeps the play grid's heights and its detail levels);
+## `vault` is the vault's tile-space centre, or (-1, -1) when the map has
+## none. Returns how many stones, cobbles and rocks it laid.
+static func build(kg: KitGround, layer: Geo, vault := Vector2(-1, -1)) -> Vector3i:
+	_into = layer
+	# Still pieces, with no contact shade of the toon shader: the mesh
+	# darkens their feet itself.
+	var was := [layer.anim, layer.rest]
+	layer.standing(-1000.0)
+	layer.anim = layer.rest
 	var stones := stones_of(kg, vault)
 	var colours := _stone_colours(kg)
 	for s: Array in stones:
@@ -53,6 +64,9 @@ static func build(kg: KitGround, vault := Vector2(-1, -1)) -> Vector3i:
 	var rocks := rocks_of(kg, vault)
 	for r: Array in rocks:
 		_rock(kg, r)
+	layer.anim = was[0]
+	layer.rest = was[1]
+	_into = null
 	return Vector3i(stones.size(), cobbles.size(), rocks.size())
 
 
@@ -396,8 +410,8 @@ static func _rock(kg: KitGround, r: Array) -> void:
 
 ## A triangle as this file lists its corners (turning with the angle, from
 ## u toward v), written in the ground's winding so it faces out.
-static func _face(kg: KitGround, p: Array[Vector3], n: Array[Vector3], c: Array[Color],
+static func _face(_kg: KitGround, p: Array[Vector3], n: Array[Vector3], c: Array[Color],
 		paint: Array[Vector4]) -> void:
-	kg.terrain.tri_painted([p[0], p[2], p[1]], [n[0], n[2], n[1]], [c[0], c[2], c[1]],
+	_into.tri_painted([p[0], p[2], p[1]], [n[0], n[2], n[1]], [c[0], c[2], c[1]],
 		[paint[0], paint[2], paint[1]])
 

@@ -9,11 +9,11 @@ extends RefCounted
 ## risers darker, their lips lighter. The play grid's own heights never move.
 
 ## The first terrace's rise above the grid's level, in metres.
-const STEP := 0.4
+const STEP := 0.6
 ## The second terrace's rise above the first.
-const STEP2 := 0.32
+const STEP2 := 0.45
 ## Half the width of a riser, in metres.
-const RISER := 0.2
+const RISER := 0.22
 ## The rounded lip's swell above its shelf, as a share of the step.
 const LIP := 0.04
 ## How much height counts against run when the meadow's rings are spread:
@@ -112,8 +112,8 @@ static func shade(b: IslandBuilder, x: float, z: float, c: Color) -> Color:
 	var lap := (b.height(x + d, z) + b.height(x - d, z) + b.height(x, z + d) + b.height(x, z - d)
 		- 4.0 * b.height(x, z)) / (d * d)
 	if lap > 0.0:
-		return c.darkened(minf(0.3, lap * 0.022))
-	return c.lightened(minf(0.12, -lap * 0.012))
+		return c.darkened(minf(0.4, lap * 0.022))
+	return c.lightened(minf(0.2, -lap * 0.014))
 
 
 ## Chunky bevelled rocks round the rim, set into the lip and leaning out
