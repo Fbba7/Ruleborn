@@ -1,8 +1,9 @@
 class_name GroundReliefGrid
 extends RefCounted
 ## 3D1-GR1-relief (docs/art/3d-quality/phase1-tasks.md, D40) on the play
-## grid: the lanes' stones stand a few cm proud of the trodden earth, with
-## bevelled tops and dark feet, and rock outcrops grow out of the ground at
+## grid: the lanes' stones and the gravel paths' cobbles stand a few cm
+## proud of the trodden earth, with bevelled tops and dark feet, and rock
+## outcrops grow out of the ground at
 ## the vault's corners. All of it is mesh in the ground's own geo (no new draw
 ## call); the tiles' tops, and so the grid's walkable heights, never move.
 
@@ -26,20 +27,33 @@ const VAULT_FOOT := 0.96
 ## round its feet.
 const ROCK_TALL := 0.2
 const UNIT_ROOM := 0.22
+## The gravel paths' cobbles: two rows abreast, PAVE_ROW either side of
+## the path's middle line, one every PAVE_STEP along each row, staggered;
+## how far each stands proud; its top and foot as half-axes along and
+## across the path.
+const PAVE_STEP := 0.25
+const PAVE_ROW := 0.14
+const PAVE_RISE := 0.03
+const PAVE_TOP := Vector2(0.1, 0.09)
+const PAVE_FOOT := Vector2(0.125, 0.115)
 
 
-## Adds the stones and rocks to `kg`'s terrain; `vault` is the vault's
-## tile-space centre, or (-1, -1) when the map has none. Returns how many
-## stones and rocks it laid.
-static func build(kg: KitGround, vault := Vector2(-1, -1)) -> Vector2i:
+## Adds the stones, cobbles and rocks to `kg`'s terrain; `vault` is the
+## vault's tile-space centre, or (-1, -1) when the map has none. Returns how
+## many stones, cobbles and rocks it laid.
+static func build(kg: KitGround, vault := Vector2(-1, -1)) -> Vector3i:
 	var stones := stones_of(kg, vault)
 	var colours := _stone_colours(kg)
 	for s: Array in stones:
 		_stone(kg, s, colours)
+	var cobbles := cobbles_of(kg, vault)
+	var paving := _cobble_colours(kg)
+	for s: Array in cobbles:
+		_cobble(kg, s, paving)
 	var rocks := rocks_of(kg, vault)
 	for r: Array in rocks:
 		_rock(kg, r)
-	return Vector2i(stones.size(), rocks.size())
+	return Vector3i(stones.size(), cobbles.size(), rocks.size())
 
 
 ## The lanes' stones: [tile-space centre, unit vector along the lane, rise,
@@ -114,10 +128,8 @@ static func _hash(p: Vector2) -> float:
 ## The stone's colours: its sides as the shader's slab (cobble toward the
 ## lane's earth), a shade darker, and its sunk foot darker still.
 static func _stone_colours(kg: KitGround) -> Array[Color]:
-	var dirt := KitGround.earth(kg.palette)
-	var cobble: Color = dirt.lightened(0.18).lerp(Color("#F0DCC0"), 0.4) if kg.realm != "heart" \
-		else Color("#F0B8B2")
-	var lane: Color = dirt.lerp(kg.palette["soil"], 0.2)
+	var cobble := _cobble_tint(kg)
+	var lane: Color = KitGround.earth(kg.palette).lerp(kg.palette["soil"], 0.2)
 	var slab := cobble.lerp(lane, 0.3)
 	return [slab, slab.darkened(0.16), slab.darkened(0.45)]
 
@@ -158,6 +170,116 @@ static func _stone(kg: KitGround, s: Array, colours: Array[Color]) -> void:
 		var low := colours[2]
 		_face(kg, [top[k], foot[k], foot[j]], [na, na, nb], [side, low, low], [steep, steep, steep])
 		_face(kg, [top[k], foot[j], top[j]], [na, nb, nb], [side, low, side], [steep, steep, steep])
+
+
+## The paths' cobbles: [tile-space centre, unit vector along the path,
+## rise, the tile's top y]. Two staggered rows run down each stretch of the
+## path network (tile centre to path neighbour's centre, as kit_ground.gd
+## joins it), packed so the painted cobbles show only as mortar between
+## them; none where its foot would leave a dry, level tile or near the
+## vault's foot.
+static func cobbles_of(kg: KitGround, vault := Vector2(-1, -1)) -> Array:
+	var out: Array = []
+	var at: Array[Vector2] = []
+	for y in kg.size.y:
+		for x in kg.size.x:
+			var t := Vector2i(x, y)
+			if not _on_path(kg, t):
+				continue
+			var a := Vector2(t) + Vector2(0.5, 0.5)
+			for d: Vector2i in [Vector2i(1, 0), Vector2i(0, 1)]:
+				if not _on_path(kg, t + d):
+					continue
+				var dir := Vector2(d)
+				var nrm := Vector2(-dir.y, dir.x)
+				for row in 2:
+					for k in 5:
+						var along := (k + 0.5 * row) * PAVE_STEP
+						if along > 1.0 + 1e-4:
+							continue
+						var c := a + dir * along + nrm * (row - 0.5) * 2.0 * PAVE_ROW
+						if _near_any(at, c, PAVE_STEP * 0.7) or not _paved(kg, c, dir, nrm, vault):
+							continue
+						at.append(c)
+						var rise := PAVE_RISE * (0.8 + 0.4 * _hash(c + Vector2(5.3, 1.9)))
+						out.append([c, dir, rise, kg.top_y(Vector2i(floori(c.x), floori(c.y)))])
+	return out
+
+
+static func _on_path(kg: KitGround, t: Vector2i) -> bool:
+	return kg.inside(t) and kg.path_at(t.x + 0.5, t.y + 0.5) > 0.95
+
+
+static func _near_any(at: Array[Vector2], c: Vector2, reach: float) -> bool:
+	for p: Vector2 in at:
+		if p.distance_to(c) < reach:
+			return true
+	return false
+
+
+## Whether a cobble at `c` lies whole on one dry, level tile's top, inside
+## the painted ribbon and clear of the vault's foot.
+static func _paved(kg: KitGround, c: Vector2, dir: Vector2, nrm: Vector2, vault: Vector2) -> bool:
+	if vault.x >= 0.0 and c.distance_to(vault) < VAULT_FOOT + PAVE_FOOT.x:
+		return false
+	var y := kg.top_y(Vector2i(floori(c.x), floori(c.y)))
+	for o: Vector2 in [Vector2.ZERO, Vector2(1, 1), Vector2(-1, 1), Vector2(1, -1), Vector2(-1, -1)]:
+		var p := c + dir * o.x * PAVE_FOOT.x + nrm * o.y * PAVE_FOOT.y
+		if kg.path_at(p.x, p.y) < 0.5:
+			return false
+		var t := Vector2i(floori(p.x), floori(p.y))
+		if not kg.inside(t) or kg.is_wet(t) or absf(kg.top_y(t) - y) > 0.001:
+			return false
+	return true
+
+
+## One cobble: a rounded five-sided stone, its top a little domed and
+## lighter, its steep sides shaded down to a dark, sunk foot. 13 triangles.
+static func _cobble(kg: KitGround, s: Array, colours: Array[Color]) -> void:
+	var c: Vector2 = s[0]
+	var dir: Vector2 = s[1]
+	var rise: float = s[2]
+	var y: float = s[3]
+	var nrm := Vector2(-dir.y, dir.x)
+	var spin := _hash(c + Vector2(8.3, 2.1)) * TAU
+	var top: Array[Vector3] = []
+	var foot: Array[Vector3] = []
+	var outs: Array[Vector3] = []
+	for k in 5:
+		var a := TAU * k / 5.0 + spin
+		var w := 0.88 + 0.24 * _hash(c + Vector2(2.0 * k, 0.7 * k + 4.0))
+		var tp := c + (dir * cos(a) * PAVE_TOP.x + nrm * sin(a) * PAVE_TOP.y) * w
+		var fp := c + (dir * cos(a) * PAVE_FOOT.x + nrm * sin(a) * PAVE_FOOT.y) * w
+		top.append(kg.world(tp.x, tp.y, y + rise))
+		foot.append(kg.world(fp.x, fp.y, y - SINK))
+		var o := fp - c
+		outs.append(Vector3(o.x, 0.0, o.y).normalized())
+	var flat := Vector4(0, 0, 0, 0)
+	var steep := Vector4(0, 0, 1, 0)
+	var crown := colours[0].lightened(0.05 + 0.1 * _hash(c + Vector2(1.1, 9.4)))
+	for f: Array in [[0, 1, 2], [0, 2, 3], [0, 3, 4]]:
+		var p: Array[Vector3] = [top[f[0]], top[f[1]], top[f[2]]]
+		var n: Array[Vector3] = [_dome(outs[f[0]]), _dome(outs[f[1]]), _dome(outs[f[2]])]
+		_face(kg, p, n, [crown, crown, crown], [flat, flat, flat])
+	for k in 5:
+		var j := (k + 1) % 5
+		var na := (outs[k] + Vector3.UP * 0.45).normalized()
+		var nb := (outs[j] + Vector3.UP * 0.45).normalized()
+		_face(kg, [top[k], foot[k], foot[j]], [na, na, nb], [colours[1], colours[2], colours[2]], [steep, steep, steep])
+		_face(kg, [top[k], foot[j], top[j]], [na, nb, nb], [colours[1], colours[2], colours[1]], [steep, steep, steep])
+
+## The cobbles' colours, as the shader paints a path's stones: its cobble,
+## a shade darker on the sides, and its mortar at the sunk foot.
+static func _cobble_colours(kg: KitGround) -> Array[Color]:
+	var cobble := _cobble_tint(kg)
+	return [cobble.darkened(0.04), cobble.darkened(0.2), cobble.darkened(0.5)]
+
+
+## A path's cobble, as kit_ground.gd tints it for the shader.
+static func _cobble_tint(kg: KitGround) -> Color:
+	if kg.realm == "heart":
+		return Color("#F0B8B2")
+	return KitGround.earth(kg.palette).lightened(0.18).lerp(Color("#F0DCC0"), 0.4)
 
 
 static func _dome(out: Vector3) -> Vector3:

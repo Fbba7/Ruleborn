@@ -1,8 +1,8 @@
 class_name GroundReliefGridTests
 extends RefCounted
 ## 3D1-GR1-relief (docs/art/3d-quality/phase1-tasks.md, D40) on the play
-## grid: the lanes' stones are raised, bevelled geometry under the painted
-## ones, and low rocks grow out of the ground at the vault's corners, past
+## grid: the lanes' stones and the gravel paths' cobbles are raised, bevelled
+## geometry under the painted ones, and low rocks grow out of the ground at the vault's corners, past
 ## WM1's foot. The tiles' tops never move and nothing stands tall enough to
 ## hide a unit. Headless, from the mesh GroundReliefGrid writes.
 
@@ -17,11 +17,13 @@ func run() -> void:
 	var kg := _ground()
 	var vault := Vector2(6.5, 6.5)
 	var stones := GroundReliefGrid.stones_of(kg, vault)
+	var cobbles := GroundReliefGrid.cobbles_of(kg, vault)
 	var rocks := GroundReliefGrid.rocks_of(kg, vault)
 	var tops := _tops(kg)
 	var laid := GroundReliefGrid.build(kg, vault)
-	_laid(kg, stones, rocks, laid)
+	_laid(kg, stones, cobbles, rocks, laid)
 	_on_the_lanes(kg, stones, vault)
+	_on_the_paths(kg, cobbles, stones)
 	_rocks_at_corners(kg, rocks, vault)
 	var mesh := kg.terrain.st.commit()
 	_low_and_level(kg, mesh, tops)
@@ -31,17 +33,21 @@ func run() -> void:
 
 ## A 12 x 12 open, dry grid; the east third one level up; two lanes run to
 ## the vault at (6.5, 6.5), one from the west, one from the south across the
-## step.
+## step. A gravel path bends from (1, 2) east to (5, 2) and south to (5, 4).
 static func _ground() -> KitGround:
 	var size := Vector2i(12, 12)
 	var heights := PackedByteArray()
+	var surfaces := PackedByteArray()
 	var zeros := PackedByteArray()
 	heights.resize(size.x * size.y)
+	surfaces.resize(size.x * size.y)
 	zeros.resize(size.x * size.y)
 	for y in size.y:
 		for x in size.x:
 			heights[y * size.x + x] = 1 if x >= 9 else 0
-	var kg := KitGround.new(size, heights, zeros, zeros, {}, RealmKit.WET, RealmPalette.of("verdant"))
+			if (y == 2 and x >= 1 and x <= 5) or (x == 5 and y >= 2 and y <= 4):
+				surfaces[y * size.x + x] = KitGround.GRAVEL
+	var kg := KitGround.new(size, heights, surfaces, zeros, {}, RealmKit.WET, RealmPalette.of("verdant"))
 	kg.trails = [[Vector2(0.5, 6.5), Vector2(6.5, 6.5)], [Vector2(10.5, 11.5), Vector2(6.5, 6.5)]]
 	return kg
 
@@ -54,16 +60,39 @@ static func _tops(kg: KitGround) -> PackedFloat32Array:
 	return out
 
 
-## The lanes carry raised stones and the vault's corners rocks, and every one
-## of them is in the ground's own mesh: 16 triangles a stone, 40 a rock.
-func _laid(kg: KitGround, stones: Array, rocks: Array, laid: Vector2i) -> void:
+## The lanes carry raised stones, the paths cobbles and the vault's corners
+## rocks, and every one of them is in the ground's own mesh: 16 triangles a
+## stone, 13 a cobble, 40 a rock.
+func _laid(kg: KitGround, stones: Array, cobbles: Array, rocks: Array, laid: Vector3i) -> void:
 	check.call("the lanes carry raised stones in the mesh (3D1-GR1-relief)",
 		stones.size() >= 30 and laid.x == stones.size(), "%d stones" % stones.size())
+	check.call("the gravel paths carry raised cobbles in the mesh (3D1-GR1-relief, D40)",
+		cobbles.size() >= 20 and laid.y == cobbles.size(), "%d cobbles" % cobbles.size())
 	check.call("rocks grow out of the ground round the vault (3D1-GR1-relief)",
-		rocks.size() >= 6 and laid.y == rocks.size(), "%d rocks" % rocks.size())
-	check.call("the stones and rocks are geometry, not paint (3D1-GR1-relief, D40)",
-		kg.terrain.triangles == 16 * stones.size() + 40 * rocks.size(),
+		rocks.size() >= 6 and laid.z == rocks.size(), "%d rocks" % rocks.size())
+	check.call("the stones, cobbles and rocks are geometry, not paint (3D1-GR1-relief, D40)",
+		kg.terrain.triangles == 16 * stones.size() + 13 * cobbles.size() + 40 * rocks.size(),
 		"%d triangles" % kg.terrain.triangles)
+
+
+## Each cobble sits on the painted ribbon of a path tile, its whole foot on
+## one level, off the vault's foot, and never on a lane's stone.
+func _on_the_paths(kg: KitGround, cobbles: Array, stones: Array) -> void:
+	var ok := true
+	var info := ""
+	var crowded := 9.0
+	for c: Array in cobbles:
+		var p: Vector2 = c[0]
+		var t := Vector2i(floori(p.x), floori(p.y))
+		if kg.path_at(p.x, p.y) < 0.5 or kg.path_at(t.x + 0.5, t.y + 0.5) < 0.95 \
+				or absf(kg.top_y(t) - float(c[3])) > 0.001:
+			ok = false
+			info = "cobble at %s, path %.2f" % [p, kg.path_at(p.x, p.y)]
+		for s: Array in stones:
+			crowded = minf(crowded, p.distance_to(s[0]))
+	check.call("the cobbles lie on the paths' painted ribbon, on one level (3D1-GR1-relief)", ok, info)
+	check.call("no cobble lies on a lane's stone (3D1-GR1-relief)", crowded >= 0.2,
+		"nearest %.2f m" % crowded)
 
 
 ## Each stone sits where the shader paints a whole stone: within the lane's
