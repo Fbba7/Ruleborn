@@ -151,17 +151,24 @@ function half(img, chans, side) {
   return out;
 }
 
+// The lower levels' meshes of the parts with a plainer field (sdfLow), by
+// building and part.
+const lowParts = {};
+
 async function exportLevel(name, spec, mod, modUrl, parts, lv) {
   const L = LEVEL[lv];
-  // A part given no triangles at a level is left out of it (the vault's
-  // block shell at MID, where the drum's own surface stands in).
+  // A part given no triangles at a level is left out of it.
   const names = Object.keys(spec.parts).filter((p) => spec.tris[lv][p] !== 0);
   const meshes = [];
   for (const part of names) {
     // An explicit mesh may have a plainer one for the lower levels (the
     // vault's course at MID).
-    const low = lv !== 'full' && mod.PARTS[part].meshLow;
-    const d = low ? mod.PARTS[part].meshLow() : parts[part];
+    const P = mod.PARTS[part];
+    let d = parts[part];
+    if (lv !== 'full' && P.meshLow) d = P.meshLow();
+    // A plainer field below FULL (the vault's core, uncut where MID draws
+    // no block shell) is meshed once and kept for each lower level.
+    else if (lv !== 'full' && P.sdfLow) d = lowParts[`${name}/${part}`] ??= dense({ ...P, sdf: P.sdfLow, mesh: undefined }, spec.parts[part]);
     // A part already within its budget (an explicit mesh) is kept whole.
     const target = spec.tris[lv][part];
     const idx = d.idx.length / 3 <= target ? d.idx : await decimate(d.pos, d.nrm, d.idx, target, 1.0);
@@ -180,7 +187,7 @@ async function exportLevel(name, spec, mod, modUrl, parts, lv) {
   const atlas = await unwrap(meshes, big, Math.max(4, Math.round(big / 128)));
   log(name, lv, 'atlas', atlas.width, 'x', atlas.height, 'count', atlas.count);
   const { owner, data } = rasterise(atlas.meshes, big);
-  const img = await bake(modUrl, names, owner, data, big, THREADS);
+  const img = await bake(modUrl, names, owner, data, big, THREADS, lv !== 'full');
   const passes = Math.max(8, Math.round(big / 64));
   dilate(img.paint, 3, owner, big, passes);
   dilate(img.mask, 4, owner, big, passes);

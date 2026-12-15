@@ -42,7 +42,9 @@ export const BUILDINGS = {
       // M138 round 11: the course takes its share from the footing, and the
       // base gets 40 more (its stagger kept), paid by the lid and the hoard.
       full: { Footing: 440, Course: 240, Base: 740, Lid: 500, Hoard: 285, Drum: 800 },
-      mid: { Footing: 30, Course: 18, Base: 136, Lid: 132, Hoard: 100, Drum: 0 },
+      // MID's drum is a plain band of 30 (the decimated core alone caved
+      // in), paid by the base, whose drum it hides, and the lid.
+      mid: { Footing: 30, Course: 18, Base: 118, Lid: 120, Hoard: 100, Drum: 30 },
     },
   },
   hearth: {

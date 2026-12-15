@@ -22,6 +22,7 @@ func run() -> void:
 	_vault_no_fins()
 	_vault_rock_broken()
 	_vault_course_rock()
+	_vault_mid_drum_whole()
 
 
 ## The farthest point of a section (from WorldModelVaultTests.section_points)
@@ -285,3 +286,34 @@ func _vault_course_rock() -> void:
 			+ "0.04 (3D1-WM1-vault)", ok, "course wander %.3f, light %.3f, rgb %.3f %.3f %.3f (%d points)" % [wander,
 			tone, sum.r / maxf(light.size(), 1), sum.g / maxf(light.size(), 1), sum.b / maxf(light.size(), 1),
 			light.size()])
+
+
+## Review of round 11: MID, the level the game draws, has no block shell, so
+## its drum is the base's own stone and must stand whole: the core cut behind
+## FULL's blocks is FULL's alone. Off the door's front (45 degrees or more from
+## +z), every 30-degree bin round the MID drum at its courses' middles (y 1.1
+## and 1.5) reaches at least 1.0 from the axis: no bin folded in or empty.
+func _vault_mid_drum_whole() -> void:
+	var v := WorldModel.vault(false, "heart", BuildingKit.MID)
+	var arrays := v.mesh.surface_get_arrays(0)
+	var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var idx: Variant = arrays[Mesh.ARRAY_INDEX]
+	v.free()
+	var ok := true
+	var detail: Array[String] = []
+	for y: float in [1.1, 1.5]:
+		var row := reach_bins(WorldModelVaultTests.section_points(verts, idx, y))
+		var low := 9.0
+		for w in 12:
+			var a := absf(wrapf(float(w) * 30.0 + 15.0, -180.0, 180.0))
+			if a < 45.0:
+				continue
+			var r := 0.0
+			for b in range(w * 30, w * 30 + 30):
+				r = maxf(r, row[b])
+			low = minf(low, r)
+		ok = ok and low >= 1.0
+		detail.append("y %.1f least %.3f" % [y, low])
+	check.call("the Vault's drum stands whole at MID, the level the game draws: off the door's front every "
+			+ "30-degree bin at y 1.1 and 1.5 reaches 1.0 from the axis (3D1-WM1-vault, review)", ok,
+			", ".join(detail))

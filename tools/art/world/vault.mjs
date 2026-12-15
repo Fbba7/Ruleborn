@@ -544,10 +544,27 @@ function drumShell(wx, wy, wz) {
 }
 
 // The blocks' mesh: per block a 5 x 4 grid, its rim on the core and its
-// face proud, so each block is a bevelled slab of 24 triangles.
-function drumShellMesh() {
+// face proud, so each block is a bevelled slab of 24 triangles. `low` is
+// MID's: one plumb band at the blocks' face, from the ledge to the lid and
+// round the back from door post to door post, 15 facets of 20 degrees, its
+// joints baked (the decimated core alone caved in at MID: 3D1-WM1-vault,
+// review).
+function drumShellMesh(low = false) {
   const pos = [], idx = [];
-  for (let c = 0; c < 3; c++) {
+  if (low) {
+    const s = SHELL_START[0], n = 15, step = (360 - 2 * s) / n;
+    // The facets' mid-lines stand at the face, their corners a little proud.
+    const r = (shellR(MID_Y) + SHELL_OUT) / Math.cos((step / 2) * DEG);
+    for (let i = 0; i <= n; i++) {
+      const t = (s + i * step) * DEG;
+      for (const y of [SHELL_COURSES[0][0], SHELL_COURSES[2][1]]) pos.push(r * Math.sin(t), y, r * Math.cos(t));
+    }
+    for (let i = 0; i < n; i++) {
+      const v = i * 2;
+      idx.push(v, v + 1, v + 3, v, v + 3, v + 2);
+    }
+  }
+  for (let c = 0; c < 3 && !low; c++) {
     const [y0, y1] = SHELL_COURSES[c];
     const ys = [y0, y0 + SHELL_BEV_Y, y1 - SHELL_BEV_Y, y1];
     const rm = shellR((y0 + y1) / 2) + SHELL_OUT;
@@ -668,6 +685,20 @@ export function course(wx, wy, wz) {
   return D;
 }
 
+// Whether the core is cut back behind the block shell: true for FULL, false
+// below it (baseLow), where no shell is drawn.
+let CORE_CUT = true;
+
+// The base as the levels below FULL draw it: the drum's own stone, uncut.
+export function baseLow(wx, wy, wz) {
+  CORE_CUT = false;
+  try {
+    return base(wx, wy, wz);
+  } finally {
+    CORE_CUT = true;
+  }
+}
+
 export function base(wx, wy, wz) {
   D = 1e9;
   M = PLINTH;
@@ -682,7 +713,9 @@ export function base(wx, wy, wz) {
     // Behind the block courses the core keeps inside their rims (M138), so
     // their level and vertical joints stay open to the core's depth and no
     // core stone fills them. In front, by the door, the core is the face.
-    if (wy > SHELL_COURSES[0][0] && wy < SHELL_COURSES[2][1] && !shellAt(wx, wy, wz).front) {
+    // FULL's alone: below it the core stays whole behind the drum's plain
+    // band, so the simplifier has no cut to fold in.
+    if (CORE_CUT && wy > SHELL_COURSES[0][0] && wy < SHELL_COURSES[2][1] && !shellAt(wx, wy, wz).front) {
       stone = Math.max(stone, (len2(wx, wz) - shellR(wy) + SHELL_IN + SHELL_CORE) / SCL);
     }
     U(stone, STONE);
@@ -894,19 +927,21 @@ export function hoard(wx, wy, wz) {
 export const PARTS = {
   Footing: { sdf: footing, min: [-1.02, -0.02, -1.02], max: [1.02, 0.3, 1.02] },
   Course: { sdf: course, mesh: courseMesh, meshLow: () => courseMesh(true), min: [-0.95, 0.02, -0.95], max: [0.95, 0.26, 0.95] },
-  Base: { sdf: base, min: [-1.4, BASE_CUT - 0.04, -1.4], max: [1.4, TOP + 0.12, 1.4] },
-  Drum: { sdf: drumShell, mesh: drumShellMesh, min: [-1.35, 0.45, -1.35], max: [1.35, 1.75, 1.35] },
+  Base: { sdf: base, sdfLow: baseLow, min: [-1.4, BASE_CUT - 0.04, -1.4], max: [1.4, TOP + 0.12, 1.4] },
+  Drum: { sdf: drumShell, mesh: drumShellMesh, meshLow: () => drumShellMesh(true), min: [-1.35, 0.45, -1.35], max: [1.35, 1.75, 1.35] },
   Lid: { sdf: lid, min: [-1.5, TOP - 0.14, -1.52], max: [1.5, TOP + 1.95, 1.5] },
   Hoard: { sdf: hoard, min: [-1.04, TOP - 0.85, -1.04], max: [1.04, TOP + 0.35, 1.04] },
 };
 
 // The open look's lid space and the shut model's occluders, for the bake.
-export function occluder(part, wx, wy, wz) {
+// `low`: the levels below FULL, whose core is uncut behind the plain band.
+export function occluder(part, wx, wy, wz, low = false) {
   const [x, y, z] = drumSpace(wx, wy, wz);
+  const b = low ? baseLow : base;
   if (part === 'Hoard' || (len2(x, z) < CAV_R + 0.02 && y > CAV_Y - 0.02 && y < DOME_Y + 0.01 && part === 'Base')) {
-    return Math.min(base(wx, wy, wz), hoard(wx, wy, wz));
+    return Math.min(b(wx, wy, wz), hoard(wx, wy, wz));
   }
-  return Math.min(footing(wx, wy, wz), course(wx, wy, wz), base(wx, wy, wz), lid(wx, wy, wz), drumShell(wx, wy, wz));
+  return Math.min(footing(wx, wy, wz), course(wx, wy, wz), b(wx, wy, wz), lid(wx, wy, wz), drumShell(wx, wy, wz));
 }
 // ---------------------------------------------------------------- the paint
 

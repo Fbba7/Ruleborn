@@ -200,19 +200,19 @@
         "mid": {
           "size": 256,
           "tris": {
-            "shut": 335,
-            "open": 435
+            "shut": 331,
+            "open": 431
           },
           "files": [
             "vault_mid.glb",
             "vault_mid_mask.png",
             "vault_mid_paint.jpg"
           ],
-          "bytes": 87860
+          "bytes": 85253
         }
       },
       "source": "tools/art/world/vault.mjs",
-      "source_sha1": "6f9d1264049b49c862973a3c1dd884ca414e780d"
+      "source_sha1": "a0122329e52ee486b93af692b988320b95a6c39c"
     },
     "ward_lantern_glare": {
       "levels": {

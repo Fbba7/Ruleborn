@@ -20,14 +20,15 @@ function grad(f, x, y, z, e) {
 }
 
 // Bakes rows [y0, y1) into the shared outputs.
-function bakeRows(mod, parts, owner, data, out, size, y0, y1) {
+function bakeRows(mod, parts, owner, data, out, size, y0, y1, low) {
   for (let y = y0; y < y1; y++) {
     for (let x = 0; x < size; x++) {
       const o = y * size + x;
       const pi = owner[o];
       if (pi < 0) continue;
       const name = parts[pi];
-      const f = mod.PARTS[name].sdf;
+      // Below FULL a part may have a plainer field (the vault's uncut core).
+      const f = (low && mod.PARTS[name].sdfLow) || mod.PARTS[name].sdf;
       let px = data[o * 6], py = data[o * 6 + 1], pz = data[o * 6 + 2];
       const ox = px, oy = py, oz = pz;
       let nx = data[o * 6 + 3], ny = data[o * 6 + 4], nz = data[o * 6 + 5];
@@ -47,7 +48,7 @@ function bakeRows(mod, parts, owner, data, out, size, y0, y1) {
       const hn = grad(f, px, py, pz, 0.0018);
       // Ambient occlusion against the whole model (shut, or open for the
       // cavity and hoard).
-      const occf = (a, b, c) => mod.occluder(name, a, b, c);
+      const occf = (a, b, c) => mod.occluder(name, a, b, c, low);
       let occ = 0, sca = 1;
       for (let i = 1; i <= 5; i++) {
         const h = 0.008 + 0.11 * (i / 5);
@@ -82,14 +83,14 @@ if (!isMainThread) {
   for (;;) {
     const y0 = Atomics.add(ctr, 0, w.band);
     if (y0 >= w.size) break;
-    bakeRows(mod, w.parts, owner, data, out, w.size, y0, Math.min(w.size, y0 + w.band));
+    bakeRows(mod, w.parts, owner, data, out, w.size, y0, Math.min(w.size, y0 + w.band), w.low);
   }
   parentPort.postMessage('done');
 }
 
 // owner: Int32Array (part index per texel, -1 empty); data: Float32Array of
 // pos+normal per texel. Returns float images: paint (3 channels) and mask (4).
-export async function bake(modulePath, parts, owner, data, size, threads) {
+export async function bake(modulePath, parts, owner, data, size, threads, low = false) {
   const sh = (n, T) => {
     const b = new SharedArrayBuffer(n * T.BYTES_PER_ELEMENT);
     return [b, new T(b)];
@@ -105,7 +106,7 @@ export async function bake(modulePath, parts, owner, data, size, threads) {
   const counter = new SharedArrayBuffer(4);
   await Promise.all(Array.from({ length: threads }, () => new Promise((res, rej) => {
     const wk = new Worker(new URL(import.meta.url), {
-      workerData: { module: modulePath, parts, owner: ob, data: db, paint: pb, mask: mb, size, band, counter },
+      workerData: { module: modulePath, parts, owner: ob, data: db, paint: pb, mask: mb, size, band, counter, low },
     });
     wk.once('message', () => { wk.terminate(); res(); });
     wk.once('error', rej);
