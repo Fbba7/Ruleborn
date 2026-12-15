@@ -1,8 +1,8 @@
 {
   "agent": "lead",
-  "updated_at": "2026-12-15T16:45:00Z",
-  "expected_next_update_by": "2026-12-15T19:45:00Z",
-  "cycle": 305,
+  "updated_at": "2026-12-15T19:20:00Z",
+  "expected_next_update_by": "2026-12-15T22:20:00Z",
+  "cycle": 306,
   "last_merged": "3D1-GR1-relief at 1882a3d3 (cycle 301)",
   "acks": [
     "M15",
@@ -96,12 +96,13 @@
     "GR1-R9"
   ],
   "alerts": [
+    "Cycle 306 (15 December): nothing merged. 3D1-WM1-vault sent back (M139): blind gain at heist_play slight (main picked), score 14.3/20 play and 15.7/20 close, D40 not met; the lead's checks run failed the client heist budget test at 60,013 triangles. WM1 restarted (Opus 5.5, effort high, a resync). GR1's seat stays empty (order 10).",
     "Cycle 305 (15 December): status only. WM1 still working on M138 (3D1-WM1-vault round 11 built, main merged in at 3842ce26; next code review, full checks, ready; heartbeat 16:40 UTC); nothing ready, no new requests. GR1's seat stays empty (order 10).",
     "Cycle 304 (15 December): status only. WM1 still working on M138 (3D1-WM1-vault, drum block courses; last heartbeat 14:17 UTC); nothing ready, no new requests. GR1's seat stays empty (order 10).",
     "Cycle 303 (15 December): nothing merged. 3D1-WM1-vault sent back (M138: the blind pair picked main's painted drum at heist_play and heist_close; 14.3/20 play, 15.7/20 close; D39 and D41 budgets met). WM1-R28 granted as an exception; WM1 restarted. The lead's checks re-run on gdtoolkit 4.5.0 after 4.8.0 failed lint.",
     "Cycle 302 (15 December): nothing merged, nothing ready. LEAD-OV23 answered by D41 (vault FULL 2,950 / 0.40 MiB; heist 60,000 on the combined main; WM1-R18 as WM1's delta); passed to WM1 as M137 and WM1 restarted on 3D1-WM1-vault. GR1 seat empty (order 10, LEAD-OV24 answered)."
   ],
-  "next_step": "Order 10: one builder seat in use (WM1, on 3D1-WM1-vault, sent back in cycle 303 with M138 and restarted; WM1-R28 granted). GR1's seat stays empty until the owner says otherwise. Next cycle: if WM1 is ready, review it (verifier on Opus 5.5 at effort high): the blind pair against current main at heist_play and heist_close, regular drum courses, no shards or fins, a rock foot that reads as rock with a seam picture, the vault FULL bar 2,950 / 0.40 MiB, heist_play at or under 60,000. Start no builder.",
+  "next_step": "Order 10: one builder seat in use (WM1, on 3D1-WM1-vault, sent back in cycle 306 with M139 and restarted; WM1-R28 granted). GR1's seat stays empty until the owner says otherwise. Next cycle: if WM1 is ready, review it (verifier on Opus 5.5 at effort high): the blind pair against current main with a clear gain at heist_play, a closed bevelled door and solid dome rim, raised ribs and stepped courses, cuts round the visible drum, a rock foot with seam_close, the vault FULL bar 2,950 / 0.40 MiB, and the client heist budget test passing with a real margin in the lead's own run. Start no builder.",
   "seen": {
     "at": "2026-12-15T16:45:00Z",
     "heads": {
@@ -260,12 +261,5 @@
       "SP-bt-06@2026-11-25T00:10:00Z+late"
     ]
   },
-  "merging": {
-    "candidate_sha": "b5629888e8c70673eff5c64f0eaf124590cd59a7",
-    "task_ids": [
-      "3D1-WM1-vault"
-    ],
-    "started_at": "2026-12-15T18:45:00Z",
-    "expires_at": "2026-12-15T20:45:00Z"
-  }
+  "merging": null
 }

@@ -226,8 +226,9 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxpFGuRYDviDDfzMP7v` (cycle 303,
-15 December 2026 from about 12:39Z, started by the launcher).
+Latest lead cycle session: `session_01SNkKxniwEenWKtR5LQncWb` (cycle 306,
+15 December 2026 from about 18:39Z, started by the launcher).
+Cycle 303's was `session_01SNkKxpFGuRYDviDDfzMP7v` (from about 12:39Z).
 Cycle 302's was `session_01SNkKxmyuskxum4Zd2to5Q7` (from about 10:39Z).
 Cycle 301's was `session_01SNkKxpjhBYRmaw9S1Vqp1V` (from about 08:39Z).
 Cycle 299's was `session_01SNkKxog4sdyRXuHjjVgZzV` (from about 02:45Z).
@@ -1237,7 +1238,7 @@ You are agent WM1 of the Ruleborn agent program (3D quality wave). Read docs/gui
 Agent: WM1            Role: world models track: the hero piece, then the slice's buildings        Model: Opus 5.5, effort high
 Branch: claude/3d-world-models
 Owned files: only the files each WM1 task lists in the backlog (plus its exceptions), docs/progress/WM1.md, docs/progress/status/WM1.json
-Tasks: 3D1-WM1-vault, resync (restart, cycle 303; read and ack M138 in docs/progress/backlog.json first, then the verdict entry of 15 December 13:00Z in docs/art/3d-quality/audit/verdicts.md). Your branch claude/3d-world-models holds round 10 (cc7409e7). The blind pair picked main's painted drum over round 10 at heist_play and heist_close; the score is 14.3/20 at play and 15.7/20 at close. Fix M138's five items: regular drum courses with paint joints aligned to the cuts; no shards or fins, bevelled blocks, chunky dome, new gray views; a rock foot that reads as rock at close, with a seam picture against GR1's relief; all within the vault's D41 budget (42 triangles spare) and heist_play at or under 60,000; a before rendered on current main. WM1-R28 is granted (an exception in the backlog). D41 (plan.md section 12) stands. The task's done_when in docs/progress/backlog.json, with its card in phase1-tasks.md, is the bar; where they differ, the card wins. An art task is done only after render-look-revise rounds scored with the scoring sheet, with before and after pictures and the score in your handoff (plan section 8). A verifier on Opus 5.5 at effort high reviews your diff and compares your pictures blind before it merges (CLAUDE.md order 7). If the task is harder than your model and effort, say so in your status file and end your turn.
+Tasks: 3D1-WM1-vault, resync (restart, cycle 306; read and ack M139 in docs/progress/backlog.json first, then the verdict entry of 15 December 19:10Z in docs/art/3d-quality/audit/verdicts.md). Your branch claude/3d-world-models holds round 11 (head d0333b4b, ready b5629888). The blind pair at the main picture (heist_play, whole frame) went to main, slight; the vault crops went to round 11, slight; the gain must be clear or large. The score is 14.3/20 at play and 15.7/20 at close (lines 3, 5 and 7 at 1). D39 and the vault's D41 budget are met; D40 is not (paint-only ribs and courses, cuts on two drum panels only, a crumpled door and rim fins, a foot that reads as slabs, not rock). Fix M139's six items: a closed bevelled door with a modelled frame and a solid bevelled dome rim, no fins; raised gold ribs and stepped tile courses in geometry, the facets smoothed; modelled block cuts round the visible drum; a rock foot (GR1's palette, broken outline, tucked grass) with a new seam_close; all inside the budget (15 triangles spare on the vault's FULL open model; the lead's checks run on b5629888 failed the client's heist budget test at 60,013 triangles, though your pre-check passed, so find why and keep a real margin under 60,000); then re-render and blind-compare until heist_play wins clear. WM1-R28 stays granted (an exception in the backlog). D41 (plan.md section 12) stands. The task's done_when in docs/progress/backlog.json, with its card in phase1-tasks.md, is the bar; where they differ, the card wins. An art task is done only after render-look-revise rounds scored with the scoring sheet, with before and after pictures and the score in your handoff (plan section 8). A verifier on Opus 5.5 at effort high reviews your diff and compares your pictures blind before it merges (CLAUDE.md order 7). If the task is harder than your model and effort, say so in your status file and end your turn.
 STOP_AT: 2026-12-21T21:00:00Z
 Wave plan: docs/art/3d-quality/plan.md section 6     Phase: 1
 
@@ -1356,6 +1357,23 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   there first); about 12 minutes beside check_all.
 
 ## Now
+
+- **Cycle 306**, 15 December 2026, from about 18:39Z (session
+  `session_01SNkKxniwEenWKtR5LQncWb`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **3D1-WM1-vault sent back** (candidate
+  b5629888, round 11; verifier on Opus 5.5 at effort high). Blind, eight
+  pairs: the main picture (heist_play, whole frame) went to main, slight;
+  the vault crops went to round 11, slight. The score is 14.3/20 at play
+  and 15.7/20 at close (lines 3, 5 and 7 at 1). D39 and the vault's D41
+  budget are met; D40 is not (paint-only ribs and courses, cuts on two
+  drum panels only, a crumpled door, rim fins, a foot of slabs, not
+  rock). The lead's full checks run FAILED one client test: the heist
+  realm at 60,013 triangles against 60,000, though WM1's pre-check on the
+  same sha passed (the first two runs stopped on the container's
+  gdtoolkit 4.8.0 and a missing Godot cache). Send-back M139, six items.
+  **WM1 restarted** on it (Opus 5.5, effort high, a resync). The merge
+  lock is cleared. GR1's seat stays empty by order 10. Nothing merged,
+  so the pages are not republished.
 
 - **Cycle 303**, 15 December 2026, from about 12:39Z (session
   `session_01SNkKxpFGuRYDviDDfzMP7v`, started by the launcher; Opus 5.5

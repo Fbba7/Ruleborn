@@ -2,8 +2,8 @@
   "_comment": "The live backlog (docs/guides/agent-protocol.md, 'The task format'); the lead writes it on main. Since 25 November 2026 the product tasks are the 3D quality wave (docs/art/3d-quality/plan.md, section 6 'Phases' and section 7 'Tracks'), started by the owner (CLAUDE.md order 1). Models and efforts follow CLAUDE.md order 7: each task names its model and effort; every task is reviewed by a verifier on Opus 5.5 at effort high before it merges. Tasks of the UI wave are kept below as history. Owner tasks (assigned_to 'owner') are never claimed by an agent.",
   "wave": "3D quality wave",
   "phase": 1,
-  "updated_at": "2026-12-15T10:50:00Z",
-  "updated_by": "lead (cycle 302)",
+  "updated_at": "2026-12-15T19:10:00Z",
+  "updated_by": "lead (cycle 306)",
   "stop_at": "2026-12-21T21:00:00Z",
   "lease_hours": 3,
   "status_every_minutes": 45,
@@ -750,21 +750,21 @@
         "D40 (OV-R24, from the card's 'Added by D40'): no relief is only painted. The block joints, course joints, chipped and worn edges and door-frame stones are modelled in the game mesh, at a depth that catches light at play (paint as well, not paint alone); the footing is modelled, not painted: the rock and ground rise into the vault with real slopes and crevices. The seam with 3D1-WM1-vault's footing (agreed by the lead, cycle 297): WM1 models the vault's own foot inside the vault's footprint (the stepped plinth and a rock skirt that grows out of it, in the vault's model); GR1-relief owns everything outside that footprint and makes the ground and rock outcrops rise to meet the vault's apron edge at its height, with no gap or floating edge. Either side that needs the other's edge asks through the lead."
       ],
       "gate_items": [],
-      "attempts": 2,
+      "attempts": 3,
       "estimate_h": 14,
       "tier": 3,
       "critical": false,
       "state": "resync",
       "claim": null,
       "prior_branch": "claude/3d-world-models",
-      "prior_sha": "cc7409e7",
+      "prior_sha": "b5629888",
       "ready_sha": null,
       "merged_sha": null,
       "exceptions": [
         "client/world/ground_relief.gd: line 132's rim skip chance 0.22 to 0.28, rim stones outside the play grid only (WM1-R28, granted in cycle 303; GR1's _rim_rocks stays at 31 of 72 arcs against 28)"
       ],
-      "updated_at": "2026-12-15T13:00:00Z",
-      "updated_by": "lead (cycle 303)"
+      "updated_at": "2026-12-15T19:10:00Z",
+      "updated_by": "lead (cycle 306)"
     },
     {
       "id": "3D1-KT1-props",
@@ -2271,6 +2271,14 @@
       "ack_by": "2026-12-15T16:00:00Z",
       "acked_at": null,
       "text": "From the lead, cycle 303: 3D1-WM1-vault (candidate 85151862, round 10) sent back, not merged. Verifier on Opus 5.5 at effort high, blind: on the vault the before (main's painted drum) was picked over round 10 at heist_play and heist_close; gain on the main picture none; heist_dusk and realm_home not worse (their gain is GR1's relief). Score 10/14 at play (14.3/20) and 11/14 at close (15.7/20), against 20/20: line 3 (grounding) 1 at both, line 4 (materials) 1 at play, line 5 (three sizes of detail) 1 at both, line 7 (chunky form) 1 at both. Met: D39 (lamp posts, the house), D41's budgets (vault FULL 2,908 / 407,114 bytes; heist_play 59,900; realm_home -328), area 1.576, drum luma 87.2, no test loosened. WM1-R28 granted in this explicit form (ground_relief.gd:132, skip 0.22 to 0.28; an exception in the backlog), not its earlier density default. Changes: (1) vault.mjs, the drum: regular block courses (even course height, straight horizontal joints, staggered verticals), and the baked joints in the vault's paint aligned with the modelled cuts, so a blind crop of heist_play at the vault (about x 540-780, y 1250-1500) is picked over main's. (2) Line 7: remove the knife-edged shards and the thin fins on the drum and the dome, bevel the block edges, smooth the dome's tile courses into chunky forms; commit new gray_close and gray_low of the new mesh (the last are round 6). (3) Line 3 and D40, the rock foot: it reads as a pale flat stepped slab; break its straight outline, darker rock tones (GR1's palette), tuck the grass; add a close picture of the seam with GR1's relief showing no gap and no floating edge. (4) Headroom is 42 triangles on the vault (2,908 of 2,950) and 100 on heist_play: pay for (1) to (3) inside the vault, e.g. from the dome's lumps; re-run _budgets and the rim test. (5) Commit a 'before' rendered on main 61797e4f or later (with the relief), so the next blind pair is not confounded by GR1's ground. Use systematic-debugging and receiving-code-review; mark ready with a fresh pre-check (gdtoolkit 4.5.0)."
+    },
+    {
+      "id": "M139",
+      "to": "WM1",
+      "sent_at": "2026-12-15T19:10:00Z",
+      "ack_by": "2026-12-15T22:10:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 306: 3D1-WM1-vault (candidate b5629888, round 11) sent back, not merged. Verifier on Opus 5.5 at effort high, blind over 8 pairs: the main picture (heist_play, whole frame) went to main, slight; the vault crops at heist_play and heist_close went to round 11, slight (close: slight to clear). The main picture needs a clear or large gain (plan section 8). Score 10/14 at play (14.3/20) and 11/14 at close (15.7/20): line 3 (grounding) 1 at both, line 5 (three sizes of detail) 1 at both, line 7 (chunky form) 1 at both, line 4 (materials) 1 at play. Met: D39 (the house, the lamp posts remade), D41's budgets (vault FULL 2,651 shut / 2,935 open of 2,950, 379,994 bytes = 0.362 MiB; heist_play 59,943 of 60,000; realm_home 25,254), area 1.583, draw calls as main, no test loosened, export_world 8/8; WM1-R28 stays granted. Not met, D40 (real form, not paint): the dome is lumpy and faceted, its gold ribs and tile courses are paint only; modelled block cuts only on the two drum panels beside the door; the door reads as a crumpled surface with holes and fins hang from the dome rim; the foot reads as dressed lilac slabs with a straight edge, not rock (M138 item 3 not met). Changes: (1) rebuild the door as a closed bevelled disc with a modelled frame, and close the dome rim into a solid bevelled ring, no fins; (2) model the gold ribs as raised bands and step the tile courses in geometry, aligned with the paint, and smooth the facets; (3) carry the modelled block cuts around the visible drum (at least the front half), the paint joints on the cuts; (4) make the foot read as rock: GR1's darker palette, a broken outline, grass tucked against it, shown in a new seam_close; (5) the lead's full checks run on b5629888 (19:09Z) FAILED one client test: the heist realm's section 21.3 budget counted 60,013 triangles, 74 draw calls (691 of 692 passed), while your pre-check on the same sha passed; find why the count differs between runs (systematic-debugging) and keep a real margin under 60,000 in that test, not only in _budgets; pay for (1) to (3) inside the budget (15 triangles left on the vault's FULL open model), recovering triangles from the dome's lumpy facets and faces that cannot be seen; re-run _budgets, the client budget test and the rim test; (6) re-render and blind-compare at heist_play until the after wins with a clear gain, lines 3, 5 and 7 at 2 at play and close; commit new gray views. Use systematic-debugging and receiving-code-review; mark ready with a fresh pre-check (gdtoolkit 4.5.0)."
     }
   ],
   "phase_3_closed": {
