@@ -4,27 +4,27 @@
   "branch": "claude/3d-world-models",
   "model": "Opus 5.5",
   "effort": "high",
-  "agent_state": "active",
+  "agent_state": "waiting",
   "task_id": "3D1-WM1-vault",
-  "task_state": "working",
+  "task_state": "ready",
   "claimed_at": "2026-12-08T20:08:31Z",
   "lease_until": "2026-12-15T16:05:00Z",
-  "updated_at": "2026-12-15T11:45:00Z",
-  "expected_next_update_by": "2026-12-15T12:50:00Z",
+  "updated_at": "2026-12-15T12:36:00Z",
+  "expected_next_update_by": "2026-12-15T15:40:00Z",
   "long_run": null,
   "progress_marker": {
-    "last_green_sha": "61fad4b59e33651071d30878c42f77cd90e01386",
-    "next_step": "round 10: WM1-R28 as a skip-chance cut (0.22 to 0.28); full client suite running, re-render, full checks, ready"
+    "last_green_sha": "85151862c6495ff921744426fb7a5694ba267053",
+    "next_step": "ready at 85151862 (full checks PASS 12:33Z); waiting for the lead's verifier and merge; WM1-R28 is a one-line grant in ground_relief.gd:132 (skip chance 0.22 to 0.28)"
   },
   "precheck": {
-    "sha": "61fad4b59e33651071d30878c42f77cd90e01386",
+    "sha": "85151862c6495ff921744426fb7a5694ba267053",
     "state": "PASS",
     "exit": 0,
-    "finished_at": "2026-12-14T20:53:24Z",
+    "finished_at": "2026-12-15T12:33:00Z",
     "summary": "All checks passed."
   },
   "gate_request": null,
-  "ready_sha": null,
+  "ready_sha": "85151862c6495ff921744426fb7a5694ba267053",
   "stop_at": "2026-12-21T21:00:00Z",
   "acks": [
     {
@@ -295,6 +295,6 @@
   "answers": [],
   "notes": "Restart of 14 December (CLAUDE.md order 1, order 10): rounds 1-2 were pushed (1dab7dcd); round 3, main merged in (3b35bf94), review fixes (61fad4b5). 3b35bf94 failed the checks on gdlint (file length), fixed by moving the D39 tests to world_model_vault_tests.gd. Was ready at 61fad4b5; M131 sent it back (resync, D40), main merged at 2e6e4a37. Full checks on f60e4091 FAILED (11:14Z): _budgets 60,006 and _rim_rocks 26/72 with the 2.4 density cut; WM1-R28 rewritten as a skip-chance cut.",
   "merged_sha": null,
-  "next_step": "round 10: WM1-R28 as a skip-chance cut (0.22 to 0.28); full client suite running, re-render, full checks, ready",
-  "heartbeat": "2026-12-15T11:45:00Z"
+  "next_step": "ready at 85151862 (full checks PASS 12:33Z); waiting for the lead's verifier and merge; WM1-R28 is a one-line grant in ground_relief.gd:132 (skip chance 0.22 to 0.28)",
+  "heartbeat": "2026-12-15T12:36:00Z"
 }

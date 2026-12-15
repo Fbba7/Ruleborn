@@ -1,9 +1,9 @@
 # WM1 world models: progress
 
-- Status: 3D1-WM1-vault, resync per M137 (D41): the vault's own FULL cap is in the export test, main with GR1's relief merged in, round 9 rendered; full checks on f60e4091 running (started 15 December).
+- Status: 3D1-WM1-vault, resync per M137 (D41): the vault's own FULL cap is in the export test, main with GR1's relief merged in, rounds 9 and 10 rendered; ready at 85151862, full checks PASS (15 December, 12:33Z).
 - Earlier: 3D1-WM1-hero-piece merged at cec2fbe6; 3D1-WM1-buildings merged at fb8e52d6.
-- Progress: 2 of 3 tasks merged; the third (3D1-WM1-vault) is built and waits for its full checks.
-- Done: D41's cap (4ff413f6); the rock foot toned as GR1's relief (WM1-R26) and the rim-stone cut of WM1-R28 (f60e4091); round 9 (`docs/art/3d-quality/audit/3D1-WM1-vault/round9`).
+- Progress: 2 of 3 tasks merged; the third (3D1-WM1-vault) is ready at 85151862, full checks PASS.
+- Done: D41's cap (4ff413f6); the rock foot toned as GR1's relief (WM1-R26, f60e4091); WM1-R28's rim-stone cut as a skip chance (85151862); rounds 9 and 10 (`docs/art/3d-quality/audit/3D1-WM1-vault/round9`, `round10`).
 - Next: the lead's verifier and merge; WM1-R28 is granted by its default unless the lead says otherwise.
 - Blocked by: none.
 - Owner decision needed: none.
@@ -12,30 +12,32 @@
 |---|---:|---|---|
 | 3D1-WM1-hero-piece | 16 | merged at cec2fbe6 | `docs/art/3d-quality/audit/hero/round1` to `round4`; handoff below |
 | 3D1-WM1-buildings | | merged at fb8e52d6 | `docs/art/3d-quality/audit/buildings/` (the vault in `vault/round34`); handoff below |
-| 3D1-WM1-vault | | checks running (M137 resync) | `docs/art/3d-quality/audit/3D1-WM1-vault/round1` to `round9`; handoff below |
+| 3D1-WM1-vault | | ready at 85151862, checks PASS (M137 resync) | `docs/art/3d-quality/audit/3D1-WM1-vault/round1` to `round10`; handoff below |
 
 ## Handoff
 
-### Cycle 302 restart (15 December 2026): D41 applied, round 9
+### Cycle 302 restart (15 December 2026): D41 applied, rounds 9 and 10
 
-- **Ready:** not yet: the full checks on f60e4091 are running. Main 61797e4f (GR1's relief, 1882a3d3) merged in at b1b9b5cd. M137 acked at d312d104.
+- **Ready:** `85151862`, full checks PASS (finished 12:33Z, recorded in `status/WM1.json`). Main 61797e4f (GR1's relief, 1882a3d3) merged in at b1b9b5cd and still main's head. M137 acked at d312d104.
+- **Full checks on f60e4091 FAILED** (11:15Z), two client tests: `_budgets` (world 60,006 triangles, bar 60,000) and GR1's `_rim_rocks` (26 of 72 arcs rocky, bar 28). The cause was WM1-R28's first default, rim density 2.5 to 2.4. The density sets the stone count, and the count re-draws the whole rim from the same seed, so the rim test's island lost its rocky arcs. Also, `_budgets` builds its own island (`WorldTests.island()`), which reads 50 more triangles than the audit's heist_play, so one stone was not enough. Measured in the full suite: no cut 60,034 / 31 arcs; 2.45 60,006 / 26; 2.4 60,006 / 26; 2.3 under 60,000 / 23. No density cut passes both tests.
 - **D41, the vault's own cap** (4ff413f6): `export_world.test.mjs` has `FULL_CAP_OF = {vault: {tris: 2950, mib: 0.40}}` beside D13's `FULL_CAP` (1,800, 0.35 MiB), and a test that the vault is the only model with its own cap. The vault reads FULL shut 2,608, open 2,908 triangles, MID 331 and 431; nothing in the vault was cut.
 - **WM1-R26, the rock foot matched to the relief** (f60e4091, `vault.mjs`): the skirt's palette is toned as GR1's `_rock` (`#AC9D8F`, `#968475`, `#463E37`; the alternate boulder `#857466`; the final blend toward `#9C8A7A` at 0.25). Before, the foot read warmer and lighter than the relief's stone. The bottom tenth of the vault: luma 99.6 to 94.4 at heist_close, 106.6 to 103.6 at heist_play. Re-export: the paint jpgs and the manifest moved; the geometry did not.
-- **WM1-R28, the 60,000** (f60e4091, by its default; one line in GR1's `client/world/ground_relief.gd`): with the relief merged, heist_play read 60,012 mesh triangles on 4ff413f6. In `rim_stones` the non-light islands' density 2.5 became 2.4, relief outside the play grid; heist_play now reads 59,984. 2.3 was not needed. `owners.py diff` names this file outside the task's files; it is the WM1-R28 line and nothing else.
-- **WM1-R18:** realm_home 25,226 against main's 25,582 with the relief, so my delta is −356 (at most about 1,150).
-- **Round 9** (`round9/`, renders on f60e4091): the four stills, `compare_<pic>.jpg` (round 8 left, round 9 right), `foot_close_r8_r9.jpg` and `foot_play_r8_r9.jpg` (the foot, old paint against new). Measures: ratio to the hearth 1.576 (bar 1.5), the drum's lower luma 87.2 (bar 70).
-- **Budget** (`round9/audit.json`, all `ok`, draws equal main's):
+- **WM1-R28, the 60,000, rewritten** (85151862; one line in GR1's `client/world/ground_relief.gd`, the request's new default in `status/WM1.json`): the density is back to main's 2.5 (line 129). Instead, each rim stone's skip chance goes from 0.22 to 0.28 (line 132). The count and the random sequence stay the same, so no stone moves; only stones whose draw falls between the two are left out. World island: 4 of 16 stones out, 112 triangles, `_budgets` 59,922. Rim test's island: none out, 31 of 72 arcs rocky, 0 falls blocked. Both tests pass in the full client suite. 0.24 and 0.26 took no stone off the world's island; 0.35 dropped the rim test to 25. `owners.py diff` names only this file outside the task's files; it is the WM1-R28 line and nothing else.
+- **WM1-R18:** realm_home 25,254 against main's 25,582 with the relief, so my delta is −328 (at most about 1,150).
+- **Round 9** (`round9/`, renders on f60e4091): the retone. `compare_<pic>.jpg` (round 8 left, round 9 right), `foot_close_r8_r9.jpg` and `foot_play_r8_r9.jpg` (the foot, old paint against new). Its notes describe the density cut that failed.
+- **Round 10** (`round10/`, renders with the skip-chance cut): the four stills and `compare_<pic>.jpg` (round 9 left, round 10 right); nothing moved but four far rim stones and the scene's own animation. Measures (`vault_measure.json`, unchanged): ratio to the hearth 1.576 (bar 1.5), the drum's lower luma 87.2 (bar 70).
+- **Budget** (`round10/audit.json`, all `ok`, draws equal main's):
 
   | Picture | Mesh triangles | Main with relief | Draws |
   |---|---:|---:|---:|
-  | heist_play | 59,984 (cap 60,000) | 58,932 | 90 |
-  | heist_close | 54,872 | 53,820 | 81 |
-  | heist_dusk | 59,770 | 58,718 | 89 |
-  | realm_home | 25,226 | 25,582 | 95 |
+  | heist_play | 59,900 (cap 60,000) | 58,932 | 90 |
+  | heist_close | 54,788 | 53,820 | 81 |
+  | heist_dusk | 59,686 | 58,718 | 89 |
+  | realm_home | 25,254 | 25,582 | 95 |
 
 - **Score:** the vault 14 of 14 on the scoring sheet's lines 1 to 7, unchanged from rounds 7 and 8; the retone is subtle at the heist camera and removes the foot's warm seam against the relief.
-- **Q3 at heist_dusk:** c1 0.1252, c2 0.1445; still the dusk's own level (item 6 of the M131 section below), which the vault moves by under 0.02.
-- **Code review:** a separate reviewer read 61797e4f..f60e4091 and 4ff413f6 and found no correctness issues. Only the vault has its own cap, and the MID, size and total checks are unchanged. The retone's colours are `_rock`'s own: realm rock `#9C8A7A` lightened 0.16, darkened 0.04 and darkened 0.55 (`ground_relief_grid.gd`). Only the non-light rim density moved, and the manifest's sizes and hashes match the files. The export test ran 6 of 6. One nit, which predates this task, is left as it is: the per-model cap loop walks `SLICE`, which leaves out pylon_life and the two ward models.
+- **Q3 at heist_dusk:** c1 0.1288, c2 0.1653 (round 9: 0.1252, 0.1445); still the dusk's own level (item 6 of the M131 section below), which the vault moves by under 0.02.
+- **Code review:** a separate reviewer read 61797e4f..f60e4091 and 4ff413f6 and found no correctness issues. Only the vault has its own cap, and the MID, size and total checks are unchanged. The retone's colours are `_rock`'s own: realm rock `#9C8A7A` lightened 0.16, darkened 0.04 and darkened 0.55 (`ground_relief_grid.gd`). The manifest's sizes and hashes match the files. The export test ran 6 of 6. One nit, which predates this task, is left as it is: the per-model cap loop walks `SLICE`, which leaves out pylon_life and the two ward models. The round-10 change is the one line above, checked by GR1's own rim test and `_budgets` in the full suite.
 
 
 ### Cycle 300 restart (15 December 2026, 06:45Z): waiting on LEAD-OV23
