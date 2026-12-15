@@ -1,7 +1,7 @@
 # GR1 ground: progress
 
 - Task: **3D1-GR1-relief** (D40, "real form, not paint"), on GR1's seat after 3D1-GR1-ground merged (order 10, 14 December). Opus 5.5 at effort high.
-- Status: **round 5, the send-back M135 answered** (restart, cycle 300). The ready SHA, the full checks and the owners diff are in `docs/progress/status/GR1.json` (`ready_sha`, `precheck`). Owners diff: only `client/world/realm_kit.gd`, GR1-R7 (granted, M133), unchanged since c852ac9e.
+- Status: **ready at a0ee6e8e** (2026-12-15T08:15Z), round 5, the send-back M135 answered (restart, cycle 300). Full checks: PASS, "All checks passed." (08:14:54Z, recorded). Later commits touch only this file and the status file. Owners diff: only `client/world/realm_kit.gd`, GR1-R7 (granted, M133), unchanged since c852ac9e.
 - Progress:
   - Rounds 1 to 5, in `docs/art/3d-quality/audit/3D1-GR1-relief/round1/` to `round5/`; `before/` is main at the task's start, at the same settings.
   - The relief is geometry: chunky terraces past the grid, rock outcrops round the vault, raised lane stones and gravel-path cobbles, darkened feet and crevices in the vertex colour.
@@ -57,6 +57,7 @@ Each round renders heist_play, heist_world, heist_close, heist_dusk, realm_home 
 - **Round 5 (M135):**
   - **Change:** the rocks moved outside the vault's rounded square and onto blocked tiles only.
   - **Look:** the audit maps lose their vault rocks, since nothing round the vault is blocked there. The rest is as round 4.
+  - **Checks:** the first full pre-check (369b2bb) failed gdlint's class-definitions-order in the test file (a `var` before the new constants). a0ee6e8 moves it; the full checks pass there ("All checks passed.", 08:14:54Z).
   - **Correction:** round 4's notes counted "95 stones" in the home kit. At this commit the home island's kit lays 0 lane stones and 43 cobbles, and `stones_of` has not changed. All of realm_home's drop (27,904 → 25,582) comes from `rocks_of`: with c852ac9e's `rocks_of` on this tree, it renders 27,904 exactly.
 
 ## The done-when, item by item

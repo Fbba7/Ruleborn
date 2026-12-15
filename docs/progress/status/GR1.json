@@ -4,24 +4,24 @@
   "branch": "claude/3d-ground",
   "model": "Opus 5.5",
   "effort": "high",
-  "agent_state": "active",
+  "agent_state": "waiting",
   "task_id": "3D1-GR1-relief",
-  "task_state": "claimed",
+  "task_state": "ready",
   "claimed_at": "2026-12-15T06:43:18Z",
   "lease_until": "2026-12-15T09:43:18Z",
-  "updated_at": "2026-12-15T07:23:00Z",
-  "expected_next_update_by": "2026-12-15T08:08:00Z",
+  "updated_at": "2026-12-15T08:17:00Z",
+  "expected_next_update_by": "2026-12-15T11:17:00Z",
   "long_run": null,
-  "progress_marker": "M135: round 5 at 4bfc3f3 (heist 58,932 triangles, draw calls equal); notes and handoff written; GR1-R9 open with a default; full pre-check next",
+  "progress_marker": "M135 answered: rocks outside WM1-R24's rounded square, only on blocked tiles; tests fail on the old code; round 5 rendered (heist 58,932, draw calls equal); full checks PASS at a0ee6e8; owners diff only realm_kit.gd (GR1-R7, granted)",
   "precheck": {
-    "sha": "c852ac9e53df8b801df573483fd8c786d58af7ca",
+    "sha": "a0ee6e8e39e9f5a1eebbc5902e1fe4c3bf386782",
     "state": "PASS",
     "exit": 0,
-    "finished_at": "2026-12-15T01:40:59Z",
+    "finished_at": "2026-12-15T08:14:54Z",
     "summary": "All checks passed."
   },
   "gate_request": null,
-  "ready_sha": null,
+  "ready_sha": "a0ee6e8e39e9f5a1eebbc5902e1fe4c3bf386782",
   "stop_at": "2026-12-21T21:00:00Z",
   "acks": [
     "M111",
@@ -128,5 +128,5 @@
   ],
   "answers": [],
   "blocked_by": null,
-  "next_step": "Run the full pre-check on the round 5 commit, the owners diff, mark ready."
+  "next_step": "Wait for the lead's review of a0ee6e8; GR1-R9 open with a default."
 }
