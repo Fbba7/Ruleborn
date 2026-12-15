@@ -993,10 +993,10 @@ function finishMesh(pos, idx) {
 // crevice and section bands the tests measure, and inside the tile (0.95).
 // [x, z, radius, height] on the +x side, mirrored to -x.
 const BOULDER_SITES = [
-  [0.86, 0.86, 0.13, 0.33],
-  [0.7, 0.9, 0.095, 0.29],
-  [0.9, 0.7, 0.095, 0.3],
-  [0.9, -0.72, 0.09, 0.29],
+  [0.84, 0.84, 0.16, 0.3],
+  [0.7, 0.9, 0.115, 0.27],
+  [0.9, 0.7, 0.115, 0.28],
+  [0.9, -0.72, 0.11, 0.27],
 ];
 
 // Each boulder's points: a jittered base ring on the ground, a mid ring
@@ -1019,8 +1019,8 @@ function boulderPoints(k, [cx, cz, r, h]) {
     }
   };
   ring(5, -0.008, -0.008, r, 0, 10, 0.08);
-  ring(4, 0.45 * h, 0.6 * h, r * 0.95, r * 0.1, 20);
-  ring(3, 0.82 * h, h, r * 0.6, r * 0.12, 30);
+  ring(4, 0.5 * h, 0.62 * h, r * 0.95, r * 0.1, 20);
+  ring(3, 0.8 * h, h, r * 0.75, r * 0.12, 30);
   return pts.map((p, i) => {
     const lim = 0.948 - 0.006 * j(40 + i, 4);
     return [Math.sign(p[0]) * Math.min(Math.abs(p[0]), lim), p[1], Math.sign(p[2]) * Math.min(Math.abs(p[2]), lim)];
@@ -1621,9 +1621,9 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx, ox = x, oy = y, oz = z) {
       // M139 item 4: each boulder a darker stone than the foot, toned by a
       // broad noise so no two read alike, its sky-facing planes lighter so
       // the facets read chunky, earth at its foot and grass tucked against it.
-      base = lerp3(pal[1], hex('#54483F'), clamp(0.5 + 0.9 * fbm3(x * 5, y * 5, z * 5, 2), 0, 1));
-      base = lerp3(base, pal[0], smoothstep(0.35, 0.95, ny) * 0.45);
-      if (noise3(x * 80, y * 80, z * 80) > 0.55) base = lerp3(base, pal[2], 0.3);
+      base = lerp3(PAL[PAD][1], pal[1], clamp(0.35 + 0.8 * fbm3(x * 5, y * 5, z * 5, 2), 0, 1));
+      base = lerp3(base, PAL[PAD][0], smoothstep(0.35, 0.95, ny) * 0.55);
+      if (noise3(x * 80, y * 80, z * 80) > 0.55) base = lerp3(base, pal[2], 0.25);
       base = lerp3(base, hex('#5E4A39'), (1 - smoothstep(0.0, 0.05, y + fbm3(x * 9, 0, z * 9, 2) * 0.03)) * 0.7);
       const tuft = 0.025 + 0.05 * smoothstep(-0.2, 0.4, fbm3(x * 8, 0, z * 8, 2));
       const blade = 0.5 + 0.5 * noise3(x * 150, y * 6, z * 150);
@@ -1664,15 +1664,31 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx, ox = x, oy = y, oz = z) {
           b = drumBlock(jx, jy, jz);
         }
         // Bold enough to read at the play camera, where the drum is small.
-        base = lerp3(base, b.id > 0.5 ? pal[0] : pal[2], Math.abs(b.id - 0.5) * 0.9);
-        base = lerp3(base, pal[0], smoothstep(0.025, 0.07, b.e) * 0.5);
-        // A dark core where the joint is cut, and a soft shoulder.
+        base = lerp3(base, b.id > 0.5 ? pal[0] : pal[2], Math.abs(b.id - 0.5) * 0.75);
+        base = lerp3(base, pal[0], smoothstep(0.025, 0.07, b.e) * 0.3);
+        // The third size of detail (sheet line 5): a hairline crack across
+        // some blocks, and chipped corners, fresh stone with a dark lip.
+        const jc = [pal[2][0] * 0.55, pal[2][1] * 0.42, pal[2][2] * 0.55];
+        if (sh && sh.block) {
+          const k = hash2(Math.floor(sh.id * 997), 7);
+          if (k > 0.5 && b.e > 0.018) {
+            const cl = Math.abs(fbm3(jx * 9 + k * 7, jy * 13, jz * 9, 2) + (k - 0.75) * 0.4);
+            base = lerp3(base, jc, (1 - smoothstep(0.008, 0.022, cl)) * 0.75);
+          }
+          const cd = len2(sh.du, sh.dv);
+          if (cd < 0.045 && hash2(Math.floor(sh.id * 997) + (jy > 1 ? 3 : 0), Math.sign(jx) + 5) > 0.45) {
+            base = lerp3(base, pal[0], (1 - smoothstep(0.024, 0.03, cd)) * 0.6);
+            base = lerp3(base, jc, smoothstep(0.026, 0.031, cd) * (1 - smoothstep(0.034, 0.04, cd)) * 0.75);
+          }
+        }
+        // A dark core where the joint is cut, and a soft shoulder: warm,
+        // so the drum keeps its colour at the play camera.
         const joint = 1 - smoothstep(0.012, 0.03, b.e);
-        base = lerp3(base, [pal[2][0] * 0.4, pal[2][1] * 0.33, pal[2][2] * 0.4], joint * 0.95);
+        base = lerp3(base, jc, joint * 0.9);
         // Deep in a joint, between the blocks, the core is in shade.
         if (sh && sh.block && rl > rd - 0.03 && rl < rd + SHELL_OUT) {
           const deep = clamp((rd + SHELL_OUT - rl) / 0.06, 0, 1);
-          base = lerp3(base, [pal[2][0] * 0.35, pal[2][1] * 0.3, pal[2][2] * 0.35], deep * 0.6);
+          base = lerp3(base, [pal[2][0] * 0.4, pal[2][1] * 0.32, pal[2][2] * 0.42], deep * 0.45);
         }
       } else {
         // The plinth's square blocks take their tones and joints from its
