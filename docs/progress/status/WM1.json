@@ -301,5 +301,6 @@
   "notes": "Restart of 14 December (CLAUDE.md order 1, order 10): rounds 1-2 were pushed (1dab7dcd); round 3, main merged in (3b35bf94), review fixes (61fad4b5). 3b35bf94 failed the checks on gdlint (file length), fixed by moving the D39 tests to world_model_vault_tests.gd. Was ready at 61fad4b5; M131 sent it back (resync, D40), main merged at 2e6e4a37. Full checks on f60e4091 FAILED (11:14Z): _budgets 60,006 and _rim_rocks 26/72 with the 2.4 density cut; WM1-R28 rewritten as a skip-chance cut.",
   "merged_sha": null,
   "next_step": "M138 round 11 built: drum block courses, blunted fins, rock foot in GR1's tones with a dark ledge; probe 106/0, budgets met (heist_play 59,943); round11 evidence in; next merge main, code review, full checks, ready",
-  "heartbeat": "2026-12-15T16:40:00Z"
+  "heartbeat": "2026-12-15T16:40:00Z",
+  "parent_message": "WM1: 3D1-WM1-vault ready at b5629888 (M138 round 11 plus the review's MID-drum fix), full checks PASS 17:28:51Z; handoff in docs/progress/WM1.md. (No send_message tool reached @parent from this session, so recorded here.)"
 }
