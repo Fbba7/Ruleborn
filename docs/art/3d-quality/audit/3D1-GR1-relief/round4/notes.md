@@ -20,8 +20,8 @@ ground mesh's heights; taller terraces", using the same settings as
   `standing(-1000)`, so the props' idle motion and the toon shader's
   contact darkening skip it; its feet are darkened in the vertex colour
   instead, and a test holds both.
-- **Taller terraces.** The meadow's steps rise 0.6 m (was smaller) with a
-  second step of 0.45 m and a 0.22 m riser, and each lip is lighter and
+- **Taller terraces.** The meadow's steps rise 0.6 m (was 0.4) with a
+  second step of 0.45 m (was 0.32) and a 0.22 m riser (was 0.2), and each lip is lighter and
   each riser foot darker in the mesh. The steep earth is darker too.
 - **The town now shows its relief.** At the realm camera (detail MID) the
   stepping stones by the vault and the cobbles now draw; in round 3 the

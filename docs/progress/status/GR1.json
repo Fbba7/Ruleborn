@@ -9,10 +9,10 @@
   "task_state": "in_progress",
   "claimed_at": "2026-12-14T23:26:00Z",
   "lease_until": "2026-12-15T03:50:00Z",
-  "updated_at": "2026-12-15T00:56:00Z",
-  "expected_next_update_by": "2026-12-15T01:40:00Z",
+  "updated_at": "2026-12-15T01:05:00Z",
+  "expected_next_update_by": "2026-12-15T01:50:00Z",
   "long_run": null,
-  "progress_marker": "round 4 rendered (taller terraces); the full ground suite found 4 failures (tests 1, 2, 7, 15) from the grid relief living in the ground mesh; the relief now goes into the props layer (same draw calls), relief tests 17/17, full ground suite re-running",
+  "progress_marker": "relief in the props layer: relief tests 17/17, full ground suite 39/39; round 4 rendered and committed (draw calls equal main, every picture under 60,000 mesh triangles); hook committed under GR1-R7 (granted, M133)",
   "precheck": null,
   "gate_request": null,
   "ready_sha": null,
@@ -26,6 +26,7 @@
     "M126",
     "M130",
     "M132",
+    "M133",
     "M75",
     "OV-R22"
   ],
@@ -86,10 +87,12 @@
       "created_at": "2026-12-14T23:50:00Z",
       "due": "2026-12-15T03:00:00Z",
       "default": "If there is no answer by 03:00Z, I add exactly that hook (at most 3 lines) to realm_kit.gd on claude/3d-ground and list the file as an exception in my handoff, for the lead to grant or refuse at the merge. If refused, the stones and outcrops come out and the island relief ships alone.",
-      "escalate_to": "overseer"
+      "escalate_to": "overseer",
+      "state": "granted",
+      "answer": "Granted by the lead, cycle 298 (M133): the one-line hook, realm_kit.gd a granted exception."
     }
   ],
   "answers": [],
   "blocked_by": null,
-  "next_step": "Full ground suite to 0 failures; re-render round 4 with the relief in the props layer, score it; then the full checks, the handoff, and ready. GR1-R7 default applies at 03:00Z."
+  "next_step": "Full checks (run_checks start/wait/record), docs consistency and owners diff; rewrite GR1.md's handoff; then ready."
 }
