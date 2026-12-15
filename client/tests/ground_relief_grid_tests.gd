@@ -7,14 +7,14 @@ extends RefCounted
 ## move and nothing stands tall enough to hide a unit. Headless, from the mesh
 ## GroundReliefGrid writes.
 
-var check: Callable
-
 ## The test ground's blocked tiles: the vault's neighbours but (6, 5).
 const BLOCKED: Array[Vector2i] = [Vector2i(5, 5), Vector2i(7, 5), Vector2i(5, 6), Vector2i(7, 6),
 	Vector2i(5, 7), Vector2i(6, 7), Vector2i(7, 7)]
 ## WM1-R24's rounded square: nothing of a rock comes within this
 ## Chebyshev distance of the vault tile's centre (its edge 0.925).
 const SQUARE := 0.9
+
+var check: Callable
 
 
 func _init(c: Callable) -> void:
