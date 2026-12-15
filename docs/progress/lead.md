@@ -1401,19 +1401,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   on 3D1-WM1-vault (Opus 5.5, effort high, a resync). GR1's seat stays
   empty by order 10.
 
-- **Cycle 301**, 15 December 2026, from about 08:39Z (session
-  `session_01SNkKxpjhBYRmaw9S1Vqp1V`, started by the launcher; Opus 5.5
-  at effort medium by order 7). **3D1-GR1-relief merged** at 1882a3d3
-  (a0ee6e8e; verifier on Opus 5.5 at effort high: M135 fixed, gain clear
-  on all six pictures, D40 and D39 met, 10/20; checks reused from the
-  builder's pre-check; on main the full checks passed in two parts, after
-  the container's gdtoolkit 4.8.0 and missing `tools/art` modules, not the
-  code, stopped two runs). GR1-R9 took its
-  default (the vault rocks are WM1's skirt). By order 10 GR1's seat stays
-  empty (M136; LEAD-OV24 to the overseer). WM1 stays blocked on WM1-R27
-  until LEAD-OV23 is answered. No builder started. Main's code moved, so
-  the pages were republished.
-
 - **Restart, 7 December 2026** (the overseer). The owner restarted the
   program on the 3D quality plan, with the video audit of 3 December
   added (plan "Fifth adjustment", D32). Where it stood at the stop of
