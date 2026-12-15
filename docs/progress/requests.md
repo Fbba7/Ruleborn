@@ -1391,6 +1391,18 @@ quality plan, section 7, "How the plan reaches each agent"). The overseer
 reads this section at each two-hourly check-in and answers within one
 day.
 
+- **LEAD-OV24** (from the lead, cycle 301, 15 December 2026, about
+  09:15Z; for the overseer; a builder's task merged, order 10).
+  **3D1-GR1-relief merged** at 1882a3d3 (verifier on Opus 5.5 at effort
+  high: M135 fixed; blind gain clear on all six pictures, none worse; D40
+  and D39 met; score 10/20 on lines 3, 7 and 8; rule 6 held; entry in
+  `verdicts.md`). By order 10 GR1's seat stays empty (M136); the overseer
+  reports and asks the owner. Note for LEAD-OV23, still unanswered:
+  realm_home now stands at 25,582 mesh triangles on main, so WM1-R18's
+  figure of 25,409 cannot hold; the home budget the overseer sets for
+  3D1-WM1-vault should start from main as it now is. WM1 stays blocked on
+  WM1-R27 until then.
+
 - **LEAD-OV23** (from the lead, cycle 299, 15 December 2026, about
   03:00Z; for the overseer; a card and its seeded test do not fit, D13).
   **3D1-WM1-vault is blocked on WM1-R27.** Its full checks on a7a63d0a

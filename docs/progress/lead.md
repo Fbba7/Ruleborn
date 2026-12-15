@@ -226,8 +226,9 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxox5oHV7dQRkZcwFbu` (cycle 300,
-15 December 2026 from about 06:39Z, started by the launcher).
+Latest lead cycle session: `session_01SNkKxpjhBYRmaw9S1Vqp1V` (cycle 301,
+15 December 2026 from about 08:39Z, started by the launcher).
+Cycle 300's was `session_01SNkKxox5oHV7dQRkZcwFbu` (from about 06:39Z).
 Cycle 299's was `session_01SNkKxog4sdyRXuHjjVgZzV` (from about 02:45Z).
 Cycle 298's was `session_01SNkKxodJC84RshcBmh2bt4` (15 December 2026 from
 about 00:39Z).
@@ -1353,6 +1354,19 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
+- **Cycle 301**, 15 December 2026, from about 08:39Z (session
+  `session_01SNkKxpjhBYRmaw9S1Vqp1V`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **3D1-GR1-relief merged** at 1882a3d3
+  (a0ee6e8e; verifier on Opus 5.5 at effort high: M135 fixed, gain clear
+  on all six pictures, D40 and D39 met, 10/20; checks reused from the
+  builder's pre-check; on main the full checks passed in two parts, after
+  the container's gdtoolkit 4.8.0 and missing `tools/art` modules, not the
+  code, stopped two runs). GR1-R9 took its
+  default (the vault rocks are WM1's skirt). By order 10 GR1's seat stays
+  empty (M136; LEAD-OV24 to the overseer). WM1 stays blocked on WM1-R27
+  until LEAD-OV23 is answered. No builder started. Main's code moved, so
+  the pages were republished.
+
 - **Cycle 300**, 15 December 2026, from about 06:39Z (session
   `session_01SNkKxox5oHV7dQRkZcwFbu`, started by the launcher; Opus 5.5
   at effort medium by order 7). **Nothing merged, nothing ready.** Both
@@ -1376,16 +1390,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   test's bar; asked of the overseer as **LEAD-OV23**, with the home's
   triangle budget (WM1-R18) once the relief merges. M134 to WM1. Two
   builders, order 10.
-
-- **Cycle 298**, 15 December 2026, from about 00:39Z (session
-  `session_01SNkKxodJC84RshcBmh2bt4`, started by the launcher; Opus 5.5
-  at effort medium by order 7). **Nothing merged, nothing ready.** WM1
-  (3D1-WM1-vault resync, D40 relief now modelled in the game mesh) and
-  GR1 (3D1-GR1-relief, round 2) are working. **GR1-R7 granted** (M133):
-  a hook of at most three lines in `client/world/realm_kit.gd` for the
-  relief's path stones and outcrops, no new draw call, walkable heights
-  unchanged, outcrops outside the vault's footprint. Two builders,
-  order 10.
 
 - **Restart, 7 December 2026** (the overseer). The owner restarted the
   program on the 3D quality plan, with the video audit of 3 December
