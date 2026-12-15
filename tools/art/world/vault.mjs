@@ -962,8 +962,16 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx, ox = x, oy = y, oz = z) {
     const sky = clamp(ny, 0, 1) * ao;
     col = lerp3(col, [col[0] * 0.95 + 0.03, col[1] * 0.99 + 0.04, col[2] * 1.05 + 0.07], sky * 0.35);
     // Warm bounce from the sunlit ground on what faces out low down.
-    const low = (1 - smoothstep(0.05, 0.42, y)) * clamp(1 - ny, 0, 1);
+    // It does not reach the rock foot's lowest band, which sits in the
+    // ground's contact shade (line 3 at close, M131).
+    const low = (1 - smoothstep(0.05, 0.42, y)) * clamp(1 - ny, 0, 1) * (m === PAD ? smoothstep(0.03, 0.09, y) : 1);
     col = lerp3(col, [col[0] * 1.1 + 0.03, col[1] * 1.0 + 0.01, col[2] * 0.86], low * (m === PLINTH ? 0.65 : 0.45));
+    // Contact: where the rock meets the ground it darkens to the ground's
+    // cool contact shade, so the vault sits in the ground, not on it.
+    if (m === PAD) {
+      const contact = 1 - smoothstep(0.0, 0.06, y + fbm3(x * 11, 0, z * 11, 2) * 0.015);
+      col = lerp3(col, [col[0] * SHADE[0] * 0.75, col[1] * SHADE[1] * 0.75, col[2] * SHADE[2] * 0.75], contact * 0.7);
+    }
     // The sconces' fire throws a warm pool on the drum and the skirt below
     // it, so the drum's lower half, in the game's shade, still reads lit (M121).
     if (m === STONE || m === PLINTH) {

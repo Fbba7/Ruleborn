@@ -18,6 +18,7 @@ func run() -> void:
 	_vault_footing()
 	_vault_relief()
 	_vault_rock_foot()
+	_vault_contact()
 	_vault_lamp_clear()
 	_kit_lamp()
 	_lamp_posts()
@@ -195,6 +196,45 @@ func _vault_rock_foot() -> void:
 	check.call("the Vault stands on a modelled rock foot (D40): it reaches its footprint's edge (0.9 to 0.95) at the "
 			+ "ground, rises at least 0.03 into the plinth, and its front is broken by at least four crevices "
 			+ "(3D1-WM1-vault)", ok, "reach %.3f, lowest %.3f, rise %.3f, crevices %d" % [reach, low, rise, crevices])
+
+
+## Line 3 at close (M131): the Vault sits on the ground, not on it. Its
+## ground piece's contact patch is fully dark just past the rock foot on each
+## side and still dark past its corners, and the foot's paint darkens where
+## the rock meets the ground: the lowest band of the rock foot is darker than
+## the dressed course above it, not lifted by the ground's warm bounce.
+func _vault_contact() -> void:
+	var v := WorldModel.vault(false, "heart", BuildingKit.FULL)
+	var ground := v.get_node("Ground") as MeshInstance3D
+	var r := float((ground.material_override as ShaderMaterial).get_shader_parameter("radius"))
+	var side := WorldModel.ground_contact(Vector2(0.96, 0.0), r)
+	var corner := WorldModel.ground_contact(Vector2(0.95, 0.95), r)
+	var arrays := v.mesh.surface_get_arrays(0)
+	var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var uvs: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV]
+	var paint := (WorldModel.surface_material(v).get_shader_parameter("paint") as Texture2D).get_image()
+	if paint.is_compressed():
+		paint.decompress()
+	var foot := []
+	var course := []
+	for i in verts.size():
+		var p := verts[i]
+		var ring := maxf(absf(p.x), absf(p.z))
+		var px := Vector2i(clampi(int(uvs[i].x * paint.get_width()), 0, paint.get_width() - 1),
+				clampi(int(uvs[i].y * paint.get_height()), 0, paint.get_height() - 1))
+		var luma := paint.get_pixelv(px).get_luminance()
+		if p.y < 0.02 and ring > 0.9:
+			foot.append(luma)
+		elif p.y > 0.1 and p.y < 0.18 and ring > 0.83 and ring < 0.88:
+			course.append(luma)
+	v.free()
+	var ratio := _mean(foot) / maxf(_mean(course), 1e-4)
+	var ok := side >= 0.95 and corner >= 0.6 and ratio <= 0.7
+	check.call("the Vault's foot meets the ground in shade (line 3, M131): its contact patch is fully dark just past "
+			+ "the rock foot (0.96, at least 0.95) and dark past its corner (at least 0.6), and the rock's lowest band "
+			+ "is painted at most 0.7 of the dressed course's light (3D1-WM1-vault)", ok,
+			"radius %.2f, side %.2f, corner %.2f, foot %.3f, course %.3f, ratio %.2f (%d, %d)" % [r, side, corner,
+			_mean(foot), _mean(course), ratio, foot.size(), course.size()])
 
 
 static func _mean(a: Array) -> float:

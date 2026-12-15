@@ -51,6 +51,10 @@ const PAINTED_REALM := "heart"
 const GROUND_SIDE := 4.4
 ## The vault's height (metres), for its thrown shadow's length.
 const VAULT_HEIGHT := 3.53
+## The vault's footprint radius (metres) for its ground piece: its rock foot
+## reaches 0.93, so the contact patch is fully dark just past it (line 3 at
+## close, M131).
+const VAULT_RADIUS := 1.0
 
 ## The sculpted kinds besides the vault, built in the building kit's units at
 ## side 2 (so the game scales each by side / 2), with each one's height and
@@ -111,7 +115,7 @@ static func vault(open: bool, realm_type := "heart", detail := BuildingKit.FULL)
 	v.set_meta("realm", realm_type)
 	v.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	v.material_override = _body_material(src, realm_type)
-	v.add_child(_ground(VAULT_HEIGHT))
+	v.add_child(_ground(VAULT_HEIGHT, VAULT_RADIUS))
 	set_open(v, open)
 	by_hour(v, 12)
 	return v
