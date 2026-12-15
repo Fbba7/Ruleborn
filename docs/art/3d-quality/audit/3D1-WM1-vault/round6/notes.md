@@ -26,7 +26,7 @@ The untextured game mesh (D40's check), main (left) against this branch
 It shows the rock skirt with its slopes and crevices, the chunky stepped
 course with its blocks, the flat drum facets with real arrises, the
 buttresses and the door's frame stones; main stands on a flat slab. The
-drum's block joints inside each facet are shallow at FULL's 2,950
+drum's block joints inside each facet are shallow at FULL's 2,614
 triangles: they read in the paint and as a soft line in the mesh, not as
 a deep cut.
 

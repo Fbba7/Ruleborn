@@ -14,8 +14,9 @@ Changes since round 3 (M131, the verifier's send-back):
   chunky stepped plinth: one square course of big bevelled blocks
   (0.34 long, bevel 0.016), corner blocks wrapping each corner. Test
   `_vault_rock_foot`.
-- **The budget**: FULL 2,950 triangles (Footing 600, Base 1,500, Lid 520,
-  Hoard 300), under D40 (4): triangles may rise within rule 6's phone
+- **The budget**: FULL caps of 2,920 triangles by part (Footing 600, Base
+  1,500, Lid 520, Hoard 300; exported about 2,610 shut and 2,910 open, main's
+  1,468), under D40 (4): triangles may rise within rule 6's phone
   budget; one draw per look as before.
 
 Measures at play: ratio 1.576, lower luma 94.6.

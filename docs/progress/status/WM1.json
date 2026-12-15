@@ -256,7 +256,7 @@
     {
       "id": "WM1-R25",
       "to": "lead",
-      "ask": "D40 (4): the vault's FULL level is 2,950 triangles (Footing 600, Base 1,500, Lid 520, Hoard 300), over D13's 'about 1,800' per building, for the modelled joints, rock skirt and stepped plinth. The heist stays under 60,000 mesh (58,578 at heist_play, +1,146 on main) and draw calls are unchanged (90, frame 143); realm_home 25,380 against main's 25,384",
+      "ask": "D40 (4): the vault's FULL level is 2,614 triangles shut and 2,914 open (part caps Footing 600, Base 1,500, Lid 520, Hoard 300; main's vault 1,468), over D13's 'about 1,800' per building, for the modelled joints, rock skirt and stepped plinth; MID 330 shut (main 334). The heist draws the vault at FULL and stays under 60,000 mesh (58,578 at heist_play, +1,146 on main, all of it the vault); draw calls unchanged (90, frame 143); realm_home 25,380 against main's 25,384",
       "default": "accepted under D40 (4) as stated",
       "answer": null
     },
