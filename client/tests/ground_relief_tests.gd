@@ -21,6 +21,9 @@ func run() -> void:
 	_risers_meshed(isl)
 	_shaded_by_form(isl)
 	_rim_rocks(isl)
+	_falls_flat(isl)
+	var vale := IslandBuilder.new(Vector2i(16, 20), 11, RealmPalette.of("lanternvale"))
+	_falls_flat(vale)
 
 
 ## The play grid and the ring just outside it stay at the grid's level: the
@@ -150,3 +153,23 @@ func _rim_rocks(isl: IslandBuilder) -> void:
 	check.call("chunky rocks stand round the rim, in clusters with gaps and clear of the falls (3D1-GR1-relief)",
 		rocky >= arcs * 2 / 5 and rocky <= arcs * 9 / 10 and falls == 0,
 		"%d of %d arcs rocky, %d falls blocked" % [rocky, arcs, falls])
+
+
+## Each waterfall's pool lies on flat ground: the terraces part round it, so
+## no riser buries the pool's disc or the stones round it. Every realm's
+## falls are known before the meadow is built, without drawing on the
+## builder's shared random stream.
+func _falls_flat(isl: IslandBuilder) -> void:
+	var worst := 0.0
+	var seen := isl.falls.size()
+	for fa: float in isl.fall_angles():
+		var e := isl.edge(fa)
+		var c := Vector2(cos(fa), sin(fa)) * (e - 1.2)
+		var y0 := isl.height(c.x, c.y)
+		for k in 16:
+			for ring: float in [0.4, 0.8, 0.95]:
+				var p := c + Vector2(cos(TAU * k / 16.0), sin(TAU * k / 16.0)) * ring
+				worst = maxf(worst, absf(isl.height(p.x, p.y) - y0))
+	check.call("each waterfall's pool lies on flat ground, the terraces parted round it (3D1-GR1-relief, %s)"
+		% isl.kind, seen > 0 and seen == isl.fall_angles().size() and worst < 0.03,
+		"%d falls, worst %.3f m off the pool's level" % [seen, worst])

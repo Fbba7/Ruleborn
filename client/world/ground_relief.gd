@@ -65,8 +65,20 @@ static func height(b: IslandBuilder, x: float, z: float) -> float:
 	var p2 := p1 + 2.0 * RISER + 0.95 + 0.3 * (b.n2(x * 0.4, z * 0.4 - 6.0) - 0.5)
 	var s2 := clampf((foot - p2 - RISER + 0.3) / 0.5, 0.0, 1.0)
 	var up := step(r, p1, RISER) * STEP * s1 + step(r, p2, RISER * 0.9) * STEP2 * s2
+	up *= 1.0 - channel(b, x, z)
 	var swell := minf(up / STEP, 1.0) * 0.015 * b.n2(x * 0.9, z * 0.9)
 	return base + (up + swell) * (1.0 - bank(r, e))
+
+
+## 1 in the flat channel the terraces part for round each waterfall, where
+## its pool and its stream lie, fading to 0 beside it.
+static func channel(b: IslandBuilder, x: float, z: float) -> float:
+	var cut := 0.0
+	for fa: float in b.falls:
+		var dir := Vector2(cos(fa), sin(fa))
+		if dir.x * x + dir.y * z > 0.0:
+			cut = maxf(cut, 1.0 - smoothstep(1.05, 1.6, absf(dir.x * z - dir.y * x)))
+	return cut
 
 
 ## The radii of the meadow's rings along the spoke at angle `a`, from `g`
@@ -111,9 +123,7 @@ static func shade(b: IslandBuilder, x: float, z: float, c: Color) -> Color:
 static func rim_stones(b: IslandBuilder, m: LookMesh) -> void:
 	var rock: Color = b.palette.get("rock", b.palette["cliff"])
 	var cliff: Color = b.palette["cliff"]
-	var falls := PackedFloat32Array()
-	if b.kind in ["heart", "tidehold", "crystalline"]:
-		falls = b.fall_angles()
+	var falls := b.falls
 	var rng := RandomNumberGenerator.new()
 	rng.seed = b.island_seed * 7919 + 13
 	var n := roundi(b.radius() * (2.5 if not b.light else 1.5))

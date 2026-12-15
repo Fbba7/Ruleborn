@@ -9,10 +9,10 @@
   "task_state": "in_progress",
   "claimed_at": "2026-12-14T23:26:00Z",
   "lease_until": "2026-12-15T02:26:00Z",
-  "updated_at": "2026-12-14T23:53:59Z",
-  "expected_next_update_by": "2026-12-15T00:33:59Z",
+  "updated_at": "2026-12-15T00:13:00Z",
+  "expected_next_update_by": "2026-12-15T00:58:00Z",
   "long_run": null,
-  "progress_marker": "island relief in geometry (terraces with lips and shaded risers, bank to the shore, bevelled rim rocks) committed with 5 failing-first tests; all 20 ground tests pass; rendering round 1 next",
+  "progress_marker": "round 1 rendered and scored (lines 3/7/8: 1/1/1); budgets hold (heist_play 58,516 triangles, draw calls unchanged); waterfall pools no longer buried by terraces (test); raised lane stones and vault outcrops next",
   "precheck": null,
   "gate_request": null,
   "ready_sha": null,
@@ -91,5 +91,5 @@
   ],
   "answers": [],
   "blocked_by": null,
-  "next_step": "Failing tests for the island relief (terraces, chunky rim rocks, baked crevice shade), then build them in client/world/ground_relief.gd."
+  "next_step": "Failing tests, then client/world/ground_relief_grid.gd: raised bevelled lane stones and low outcrops round the vault, in the ground layer; hook per GR1-R7."
 }

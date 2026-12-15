@@ -39,6 +39,9 @@ var palette := RealmPalette.of("heart")
 var kind := "heart"
 ## The lighter level (WorldLook.Detail.LIGHT): fewer, larger pieces.
 var light := false
+## Where the waterfalls leave the rim (fall_angles), known before the meadow
+## is built so its terraces part round each fall's pool.
+var falls := PackedFloat32Array()
 var _phase := 0.0
 var _rng := RandomNumberGenerator.new()
 
@@ -50,6 +53,7 @@ func _init(grid: Vector2i, new_seed: int, colours: Dictionary, type := "") -> vo
 	kind = type if type != "" else _kind_of(colours)
 	_rng.seed = new_seed
 	_phase = float(posmod(new_seed, 1000)) / 100.0
+	falls = fall_angles()
 
 
 ## The realm a palette is, when the caller gave only its colours.
@@ -833,7 +837,8 @@ func fall_angles() -> PackedFloat32Array:
 			return PackedFloat32Array([0.15, PI / 2.0 - 0.2, PI + 0.1, PI * 1.5 + 0.2])
 		"heart":
 			return PackedFloat32Array([0.18, PI / 2.0 - 0.15, PI * 1.25])
-	return PackedFloat32Array([0.2 + _rng.randf() * 0.2, PI / 2.0 - 0.1 - _rng.randf() * 0.2])
+	# Drawn from the seed, not the shared stream, so the meadow can know them.
+	return PackedFloat32Array([0.2 + noise(9001) * 0.2, PI / 2.0 - 0.1 - noise(9002) * 0.2])
 
 
 ## The waterfalls (`islandFX`, :1004): a pool on the meadow, a ribbon over the lip and down past
@@ -845,7 +850,10 @@ func waterfalls() -> Array:
 	var feet := PackedVector3Array()
 	var stones: Array[Transform3D] = []
 	var s := scale_k()
-	for a in fall_angles():
+	if not kind in ["crystalline", "tidehold", "heart"]:
+		_rng.randf()  # the two draws the falls' angles once took, so all drawn after stays put
+		_rng.randf()
+	for a in falls:
 		var e := edge(a)
 		var ca := cos(a)
 		var sa := sin(a)
