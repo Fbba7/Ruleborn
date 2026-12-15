@@ -9,12 +9,12 @@
   "task_state": "working",
   "claimed_at": "2026-12-08T20:08:31Z",
   "lease_until": "2026-12-16T07:30:00Z",
-  "updated_at": "2026-12-15T19:25:00Z",
+  "updated_at": "2026-12-15T19:40:00Z",
   "expected_next_update_by": "2026-12-15T22:30:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "b5629888e8c70673eff5c64f0eaf124590cd59a7",
-    "next_step": "M139 acked: first item 5 (why the lead's heist budget count read 60,013), then items 1 to 4 in vault.mjs, then round 12"
+    "next_step": "Item 5 diagnosed (WM1-R29, patch in round12/). Next: items 1 to 3 in vault.mjs (door disc, rim ring, raised ribs, stepped courses, drum cuts), tests first, then item 4 (rock foot) and round 12"
   },
   "precheck": {
     "sha": "b5629888e8c70673eff5c64f0eaf124590cd59a7",
@@ -305,12 +305,18 @@
       "ask": "M137 (D41): with 3D1-GR1-relief merged and the vault at FULL, the client suite's _budgets reads 60,034 triangles on the world (60,000 the bar; heist_play audit 60,012 on 4ff413f6, main 61797e4f 58,932; the excess is all the vault, unchanged since a7a63d0a). The cut must come from the relief outside the play grid, never the vault: a grant for WM1 to cut it in GR1's client/world/ground_relief.gd, rim_stones only. The first default (density 2.5 to 2.4, line 129) failed the full checks on f60e4091: changing the stone count re-draws the whole rim layout, and GR1's _rim_rocks then reads 26 of 72 arcs rocky (bar 28); 2.45 reads 26, 2.3 reads 23. Measured instead: keep the count and the random sequence, and raise the skip chance of each stone (line 132, 0.22 to 0.28), which removes only stones and moves none: 4 stones (112 triangles) leave the world island, the rim test's island keeps 31 of 72 arcs rocky (unchanged) and 0 falls blocked",
       "default": "granted at merge: ground_relief.gd:132, in rim_stones, rng.randf() < 0.22 becomes < 0.28 (one line, density 2.5 unchanged); figures in WM1.md, Handoff",
       "answer": "granted in M138"
+    },
+    {
+      "id": "WM1-R29",
+      "to": "lead",
+      "ask": "M139 item 5: the heist budget test (client/tests/world_tests.gd, _budgets) counts differently by test order. Cause 1: App.ready() sets the static WorldView.figure_maker = Cast.figure once any app or screen test runs and never resets it; after that the heist's actors are the sculpted characters (about 27,000 triangles more, 20 fewer draw calls) instead of stand-ins. WorldTests alone reads 36,716 / 94; after the screen tests 60,013 / 74 (the lead's figure, reproduced deterministically by setting figure_maker first). Cause 2: meshes() also counts the models joined into the ModelBatch (Hearth 688, the two wards 419 + 413, PylonLife 384 = 1,904), whose layers are 0 so only the batch draws them; the batch is counted too, so they count twice. The fix (9 lines, the 60,000 bar unchanged): set figure_maker = Cast.figure around the test's view, restored after, so it counts the game's cast whatever ran before; skip layers-0 meshes in _budgets. Measured with the patch, both orders: 58,101 triangles, 66 draw calls (margin 1,899). Patch: docs/art/3d-quality/audit/3D1-WM1-vault/round12/budget-fix.patch",
+      "default": "WM1 does not edit world_tests.gd: the lead applies the patch in its merge candidate (or grants WM1 to apply it, as WM1-R7 did for that file). Items 1 to 3 are paid inside the vault's present FULL, so the heist does not grow"
     }
   ],
   "answers": [],
   "notes": "Restart of 14 December (CLAUDE.md order 1, order 10): rounds 1-2 were pushed (1dab7dcd); round 3, main merged in (3b35bf94), review fixes (61fad4b5). 3b35bf94 failed the checks on gdlint (file length), fixed by moving the D39 tests to world_model_vault_tests.gd. Was ready at 61fad4b5; M131 sent it back (resync, D40), main merged at 2e6e4a37. Full checks on f60e4091 FAILED (11:14Z): _budgets 60,006 and _rim_rocks 26/72 with the 2.4 density cut; WM1-R28 rewritten as a skip-chance cut.",
   "merged_sha": null,
-  "next_step": "M139 acked: first item 5 (why the lead's heist budget count read 60,013), then items 1 to 4 in vault.mjs, then round 12",
-  "heartbeat": "2026-12-15T19:25:00Z",
+  "next_step": "Item 5 diagnosed (WM1-R29, patch in round12/). Next: items 1 to 3 in vault.mjs (door disc, rim ring, raised ribs, stepped courses, drum cuts), tests first, then item 4 (rock foot) and round 12",
+  "heartbeat": "2026-12-15T19:40:00Z",
   "parent_message": null
 }
