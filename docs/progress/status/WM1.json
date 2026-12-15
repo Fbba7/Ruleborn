@@ -8,9 +8,9 @@
   "task_id": "3D1-WM1-vault",
   "task_state": "working",
   "claimed_at": "2026-12-08T20:08:31Z",
-  "lease_until": "2026-12-15T16:05:00Z",
-  "updated_at": "2026-12-15T13:05:00Z",
-  "expected_next_update_by": "2026-12-15T13:50:00Z",
+  "lease_until": "2026-12-15T15:59:10Z",
+  "updated_at": "2026-12-15T12:59:10Z",
+  "expected_next_update_by": "2026-12-15T13:44:10Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "85151862c6495ff921744426fb7a5694ba267053",
@@ -300,6 +300,6 @@
   "answers": [],
   "notes": "Restart of 14 December (CLAUDE.md order 1, order 10): rounds 1-2 were pushed (1dab7dcd); round 3, main merged in (3b35bf94), review fixes (61fad4b5). 3b35bf94 failed the checks on gdlint (file length), fixed by moving the D39 tests to world_model_vault_tests.gd. Was ready at 61fad4b5; M131 sent it back (resync, D40), main merged at 2e6e4a37. Full checks on f60e4091 FAILED (11:14Z): _budgets 60,006 and _rim_rocks 26/72 with the 2.4 density cut; WM1-R28 rewritten as a skip-chance cut.",
   "merged_sha": null,
-  "next_step": "ready at 85151862 (full checks PASS 12:33Z); waiting for the lead's verifier and merge; WM1-R28 is a one-line grant in ground_relief.gd:132 (skip chance 0.22 to 0.28)",
+  "next_step": "M138: before on main 8a5a2085 committed (before_m138) with a gray-view tool; now remaking the drum courses, dome and rock foot in vault.mjs",
   "heartbeat": "2026-12-15T12:36:00Z"
 }
