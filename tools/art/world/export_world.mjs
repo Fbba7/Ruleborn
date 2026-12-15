@@ -185,7 +185,11 @@ async function exportLevel(name, spec, mod, modUrl, parts, lv) {
     // `meshCrease` is the crease of an explicit mesh kept whole, when its
     // field-meshed lower levels want smooth normals (the vault's lid).
     const crease = explicit && idx === d.idx && sp.meshCrease ? sp.meshCrease : sp.crease;
-    meshes.push(crease ? creaseNormals(c.pos, c.idx, crease) : { pos: c.pos, nrm: meshNormals(c.pos, c.idx), idx: c.idx });
+    const me = crease ? creaseNormals(c.pos, c.idx, crease) : { pos: c.pos, nrm: meshNormals(c.pos, c.idx), idx: c.idx };
+    // `texel` gives a part more (or less) of FULL's atlas than its area
+    // alone would: the vault's dome, whose tiles want the texels.
+    if (lv === 'full' && sp.texel) me.texel = sp.texel;
+    meshes.push(me);
     log(name, lv, part, d.idx.length / 3, '->', c.idx.length / 3, 'triangles');
   }
   const big = L.size * 2;

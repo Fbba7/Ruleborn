@@ -339,12 +339,12 @@ async function xatlas() {
 function surfaceArea(meshes) {
   let s = 0;
   for (const me of meshes) {
-    const p = me.pos, ix = me.idx;
+    const p = me.pos, ix = me.idx, k2 = (me.texel ?? 1) ** 2;
     for (let t = 0; t < ix.length; t += 3) {
       const a = ix[t] * 3, b = ix[t + 1] * 3, c = ix[t + 2] * 3;
       const ux = p[b] - p[a], uy = p[b + 1] - p[a + 1], uz = p[b + 2] - p[a + 2];
       const vx = p[c] - p[a], vy = p[c + 1] - p[a + 1], vz = p[c + 2] - p[a + 2];
-      s += 0.5 * Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx);
+      s += 0.5 * k2 * Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx);
     }
   }
   return s;
@@ -371,7 +371,12 @@ export async function unwrap(meshes, resolution, padding) {
     xa.createAtlas();
     for (let m = 0; m < meshes.length; m++) {
       const me = meshes[m];
-      xa.addMesh(new Uint16Array(me.idx), me.pos, me.nrm, null, m, true, false, 1);
+      // A mesh with `texel` takes that many times the atlas's density (its
+      // charts are packed as if it were that much bigger); the uvs are the
+      // same, the positions handed back are its own.
+      const k = me.texel ?? 1;
+      const pos = k === 1 ? me.pos : me.pos.map((v) => v * k);
+      xa.addMesh(new Uint16Array(me.idx), pos, me.nrm, null, m, true, false, 1);
     }
     at = xa.generateAtlas(
       CHARTS,

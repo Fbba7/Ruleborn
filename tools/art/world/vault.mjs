@@ -1753,6 +1753,15 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx, ox = x, oy = y, oz = z) {
         const lip = smoothstep(0.78, 0.88, v) * (1 - smoothstep(0.9, 0.97, v));
         base = lerp3(base, hex('#D886C4'), lip * 0.5 * smoothstep(-0.5, 0.4, ndl));
       }
+      // The joints between the tiles (M139 item 2): the FULL lid's mesh
+      // steps the rows but does not dent each tile, so the bake's shading no
+      // longer darkens their outlines; draw them, dark at each tile's round
+      // lower edge and between neighbours in a row, aligned with the rows.
+      if (sc.row >= 0) {
+        const low = smoothstep(0.9, 0.99, v);
+        const side = smoothstep(0.41, 0.48, Math.abs(sc.u)) * (1 - smoothstep(0.8, 0.95, v));
+        base = lerp3(base, pal[2], Math.max(low, side) * 0.8);
+      }
       // The dome brightens to its crown.
       base = lerp3(base, pal[0], smoothstep(0.95 + CROWN_DY, 1.2 + CROWN_DY, ly) * 0.3);
       break;

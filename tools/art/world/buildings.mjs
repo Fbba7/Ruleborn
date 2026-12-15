@@ -32,7 +32,7 @@ export const BUILDINGS = {
       Base: { cell: 0.014, underside: 0.12, blunt: 100 },
       // The star above the crown's ball (world y 2.87: carving y 1.27 in the
       // lid's space) keeps its points: they are its form, not a fin.
-      Lid: { cell: 0.016, blunt: 100, bluntKeepAbove: 2.87, meshCrease: 40 },
+      Lid: { cell: 0.016, blunt: 100, bluntKeepAbove: 2.87, meshCrease: 40, texel: 1.7 },
       Hoard: { cell: 0.016, blunt: 100 },
       // The drum's block courses, an explicit mesh (M138): kept whole at
       // FULL, left out at MID, where the base's drum stands in.
