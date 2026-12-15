@@ -100,31 +100,62 @@ static func recess_runs(verts: PackedVector3Array, axis: int, side: float, y0: f
 	return runs
 
 
+## The mesh cut by the plane at height y: points every 0.01 along each
+## triangle's cut, as (x, z). A measure on the cut sees the faces, not only
+## the vertices the decimation left.
+static func section_points(verts: PackedVector3Array, idx: Variant, y: float) -> PackedVector2Array:
+	var out := PackedVector2Array()
+	var tri: PackedInt32Array = idx if idx != null else PackedInt32Array(range(verts.size()))
+	for t in range(0, tri.size(), 3):
+		var cut: Array[Vector2] = []
+		for e in 3:
+			var a := verts[tri[t + e]]
+			var b := verts[tri[t + (e + 1) % 3]]
+			if (a.y - y) * (b.y - y) < 0.0:
+				var p := a.lerp(b, (y - a.y) / (b.y - a.y))
+				cut.append(Vector2(p.x, p.z))
+		if cut.size() == 2:
+			var n := maxi(1, ceili(cut[0].distance_to(cut[1]) / 0.01))
+			for i in n + 1:
+				out.append(cut[0].lerp(cut[1], float(i) / n))
+	return out
+
+
+## The farthest a section's points in the angle band a0..a1 (from +z, either
+## side) stand from the vault's axis.
+static func sector_reach(pts: PackedVector2Array, a0: float, a1: float) -> float:
+	var best := 0.0
+	for q: Vector2 in pts:
+		var a := absf(atan2(q.x, q.y))
+		if a > a0 and a < a1:
+			best = maxf(best, q.length())
+	return best
+
+
 ## 3D1-WM1-vault (D40): no relief is only painted. In the FULL game mesh,
 ## seen untextured, the plinth's dressed course carries its block joints cut
 ## into its front and side faces; the drum's stone carries its course joint
 ## cut into it; and stones stand proud round the door's frame.
 func _vault_relief() -> void:
 	var v := WorldModel.vault(false, "heart", BuildingKit.FULL)
-	var verts: PackedVector3Array = v.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	var arrays := v.mesh.surface_get_arrays(0)
+	var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
 	var front := recess_runs(verts, 2, 1.0, 0.125, 0.185, 0.6, 0.015, 0.045)
 	var side := recess_runs(verts, 0, 1.0, 0.125, 0.185, 0.6, 0.015, 0.045)
 	# The drum's upper course joint, at the side between the front buttress
 	# and the strap: the stone just above and below it stands farther out.
-	var at_joint := 0.0
+	# Measured on the mesh's cuts, so a flat face counts where it stands.
+	var idx: Variant = arrays[Mesh.ARRAY_INDEX]
+	var at_joint := sector_reach(section_points(verts, idx, 1.30), 1.22, 1.42)
 	var off_joint := 0.0
+	for dy: float in [-0.18, -0.12, 0.12, 0.18]:
+		off_joint = maxf(off_joint, sector_reach(section_points(verts, idx, 1.30 + dy), 1.22, 1.42))
+	# Above the door's brass frame, inside the top band's gap.
 	var keystone := 0.0
-	for p: Vector3 in verts:
-		var a := absf(atan2(p.x, p.z))
-		var r := Vector2(p.x, p.z).length()
-		if a > 1.22 and a < 1.42:
-			if absf(p.y - 1.30) < 0.01:
-				at_joint = maxf(at_joint, r)
-			elif absf(p.y - 1.30) > 0.1 and absf(p.y - 1.30) < 0.25:
-				off_joint = maxf(off_joint, r)
-		# Above the door's brass frame, inside the top band's gap.
-		if absf(p.x) < 0.15 and p.y > 1.78 and p.y < 1.88:
-			keystone = maxf(keystone, p.z)
+	for y: float in [1.79, 1.82, 1.85, 1.87]:
+		for q: Vector2 in section_points(verts, idx, y):
+			if absf(q.x) < 0.15:
+				keystone = maxf(keystone, q.y)
 	var drum_cut := off_joint - at_joint
 	v.free()
 	var ok := front >= 3 and side >= 3 and drum_cut >= 0.015 and keystone >= 1.19

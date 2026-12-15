@@ -83,39 +83,42 @@ const DRUM_R = 0.56, DRUM_Y0 = 0.17, DRUM_Y1 = 0.75;
 const DOOR_Y = 0.455, DOOR_R = 0.2;
 const CAV_R = 0.47, CAV_Y = 0.54;
 
-function padTop(x, z) {
-  // Flagstones about 0.24 across, each its own height and tilt, joints cut
-  // between them and their edges worn round.
-  const v = voronoi2(x / 0.24 + 11.3, z / 0.24 + 4.7, 0.9);
-  const tilt = (hash2(v.id * 977, 3) - 0.5) * 0.02;
-  const top = 0.034 + DET * ((v.id - 0.5) * 0.008 + tilt * (x * 0.7 + z * 0.3));
-  const e = v.edge * 0.24;
-  return top - DET * (0.012 * (1 - smoothstep(0.0, 0.028, e)) + 0.006 * (1 - smoothstep(0.0, 0.01, e)));
+// Where a face's relief fades out: the back of the vault, which the heist
+// camera never sees, keeps its forms plain, so the triangles go to the front.
+function frontFade(z) {
+  return smoothstep(-0.75, -0.6, z);
 }
 
-// The pad is a flagstone apron that fills the vault's own tile: a rounded
-// square no wider than the tile (D20's foot), so it shows past the plinth at
-// the tile's corners and the vault stands on its own worn ground, not on grass.
-const PAD_H = 0.92, PAD_K = 0.3;
-
-// Signed distance, in the ground plane, to the apron's edge (negative inside).
-function padEdge(x, z) {
-  const a = Math.atan2(z, x);
-  const h = PAD_H - 0.02 + 0.02 * noise3(Math.cos(a) * 2.2, Math.sin(a) * 2.2, 7.1) + 0.008 * noise3(Math.cos(a) * 7, Math.sin(a) * 7, 2.3);
-  const qx = Math.abs(x) - (h - PAD_K), qz = Math.abs(z) - (h - PAD_K);
-  return len2(Math.max(qx, 0), Math.max(qz, 0)) + Math.min(Math.max(qx, qz), 0) - PAD_K;
+// The foot (D40: the footing is modelled, not painted). The vault stands on
+// a skirt of rough rock that grows out of its own tile, battered and split
+// into boulders by deep crevices, and on it a dressed course of big bevelled
+// blocks, stepped in, under the drum's battered skirt. Everything outside
+// the tile is the ground's (GR1-relief): the rock meets the ground at y = 0
+// along a rounded square ROCK_H from the centre, its corners ROCK_K round,
+// so the ground rises to that edge with no gap (WM1.md, the seam).
+export const ROCK_H = 0.925, ROCK_K = 0.09;
+const ROCK_BATTER = 0.3, ROCK_TOP = 0.1;
+// Which boulder a point of the rock is in, and how far (in metres) it is
+// from the crevice round it: tall cells round the foot, so the crevices
+// run up the face, about eight across each side.
+function rockCell(x, y, z) {
+  const v = voronoi2(Math.atan2(x, z) * (0.95 / 0.15) + 3.1, y / 0.6 + 1.7, 0.85);
+  return { e: v.edge * 0.15, id: v.id };
 }
-
-function padSdf(x, y, z) {
-  const r = padEdge(x, z);
-  if (r > 0.05 || y > 0.08) return Math.max(r, y - 0.05, -y);
-  const top = padTop(x, z) - smoothstep(-0.05, 0.0, r) * 0.012;
-  const dy = y - top;
-  // Rounded rim.
-  const e = 0.012;
-  const qx = r + e, qy = dy + e;
-  const out = Math.min(Math.max(qx, qy), 0) + len2(Math.max(qx, 0), Math.max(qy, 0)) - e;
-  return Math.max(out, -y);
+function rockSdf(x, y, z) {
+  const a = Math.atan2(x, z);
+  const h = ROCK_H + 0.01 * noise3(Math.cos(a) * 2.5, Math.sin(a) * 2.5, 4.2) - ROCK_BATTER * Math.max(y, 0);
+  const qx = Math.abs(x) - (h - ROCK_K), qz = Math.abs(z) - (h - ROCK_K);
+  // The batter's slope makes the side's field a little long; 0.95 keeps it honest.
+  const side = (len2(Math.max(qx, 0), Math.max(qz, 0)) + Math.min(Math.max(qx, qz), 0) - ROCK_K) * 0.95;
+  let d = smax(side, y - ROCK_TOP, 0.02);
+  if (d > 0.04) return Math.max(d, -y);
+  const c = rockCell(x, y, z);
+  // Deep crevices between the boulders (modelled, at a depth the play
+  // camera's light catches), each boulder a little proud or sunk.
+  d += frontFade(z) * (0.026 * (1 - smoothstep(0.0, 0.022, c.e)) + (c.id - 0.5) * 0.006);
+  d += DET * 0.004 * noise3(x * 28, y * 28, z * 28);
+  return Math.max(d, -y);
 }
 
 // Joints cut radially every `step` radians from `start`, as an arc distance.
@@ -126,33 +129,35 @@ function radialJoint(x, z, step, start) {
   return f * len2(x, z);
 }
 
-// The plinth (3D1-WM1-vault, line 3): two square courses, true to the tile,
-// stepped in, so their lit treads and corners show round the skirt's foot
-// and the vault stands on a footing, not on the grass. The lower course
-// fills the tile within D20's foot.
-const PL_LOW = 0.935, PL_UP = 0.86, PL_LOW_Y = 0.11, PL_UP_Y = 0.2, PL_BLOCK = 0.3;
-// Which of the plinth's blocks a point is in and how far it is from its
-// nearest joint: blocks PL_BLOCK long along each face, the upper course
-// offset by half a block, a mitre at each corner.
-function plinthBlock(x, y, z) {
+// The dressed course on the rock (3D1-WM1-vault, line 7: a chunky, bevelled,
+// stepped plinth with modelled blocks): one square course of big blocks,
+// COURSE_BLOCK long, a corner block wrapping each corner. Its foot sinks into
+// the rock, so their seam is solid.
+const COURSE_H = 0.86, COURSE_Y0 = 0.06, COURSE_Y1 = 0.2, COURSE_BLOCK = 0.34;
+// Which of the course's blocks a point is in and how far it is from its
+// nearest joint (metres).
+function courseBlock(x, z) {
   const ax = Math.abs(x), az = Math.abs(z);
-  const course = y < PL_LOW_Y ? 0 : 1;
-  const u = (ax > az ? z * Math.sign(x) : -x * Math.sign(z)) / PL_BLOCK + course * 0.5 + 0.5;
-  const fu = u - Math.floor(u);
+  const t = ax > az ? z * Math.sign(x) : -x * Math.sign(z);
+  if (Math.abs(t) > 2 * COURSE_BLOCK) {
+    // A corner block: from the last joint round the corner.
+    return { e: Math.abs(t) - 1.5 * COURSE_BLOCK, id: hash2((x > 0 ? 1 : 0) + (z > 0 ? 2 : 0) + 31, 5) };
+  }
   const face = ax > az ? (x > 0 ? 0 : 2) : (z > 0 ? 1 : 3);
-  const e = Math.min(Math.min(fu, 1 - fu) * PL_BLOCK, Math.abs(ax - az) * 0.7071);
-  return { e, id: hash2(Math.floor(u) + face * 17 + 3, course + 1) };
+  const u = t / COURSE_BLOCK + 0.5;
+  const fu = u - Math.floor(u);
+  return { e: Math.min(fu, 1 - fu) * COURSE_BLOCK, id: hash2(Math.floor(u) + face * 17 + 3, 2) };
 }
-function plinthSdf(x, y, z) {
-  const low = roundBox(x, y - PL_LOW_Y / 2, z, PL_LOW, PL_LOW_Y / 2, PL_LOW, 0.022);
-  // The upper course reaches down into the lower one, so their seam leaves
-  // no hidden sliver of air inside the plinth.
-  const up = roundBox(x, y - (PL_UP_Y + 0.07) / 2, z, PL_UP, (PL_UP_Y - 0.07) / 2, PL_UP, 0.02);
-  let d = Math.min(low, up);
-  if (d > 0.03) return d;
-  const b = plinthBlock(x, y, z);
-  d += DET * 0.008 * (1 - smoothstep(0.0, 0.016, b.e));
-  d += DET * (b.id - 0.5) * 0.004;
+function courseSdf(x, y, z) {
+  const hy = (COURSE_Y1 - COURSE_Y0) / 2;
+  let d = roundBox(x, y - COURSE_Y0 - hy, z, COURSE_H, hy, COURSE_H, 0.03);
+  if (d > 0.04) return d;
+  const b = courseBlock(x, z);
+  // V-cut joints and each block its own set, then chips knocked out of the
+  // faces and arrises.
+  d += frontFade(z) * (0.026 * (1 - smoothstep(0.0, 0.03, b.e)) - (b.id - 0.5) * 0.01);
+  d += 0.006 * smoothstep(0.35, 0.75, noise3(x * 11 + 3, y * 11, z * 11 - 2));
+  d += DET * 0.003 * noise3(x * 30, y * 30, z * 30);
   return d;
 }
 
@@ -176,10 +181,43 @@ function drumStone(x, y, z) {
   let d = cylY(x, y, z, DRUM_R, DRUM_Y0 - 0.07, DRUM_Y1, 0.02);
   if (d > 0.04) return d;
   const { e, id } = drumBlock(x, y, z);
-  d += DET * 0.014 * (1 - smoothstep(0.0, 0.024, e));
-  d += DET * (id - 0.5) * 0.005;
-  // Chips and wear in the stone's face.
+  // The joints are modelled (D40), deep enough to catch the light at play,
+  // and plain on the back the heist camera never sees; the bake cuts them
+  // a little sharper.
+  const f = smoothstep(-0.45, -0.25, z);
+  d += f * 0.016 * (1 - smoothstep(0.0, 0.016, e));
+  d += DET * 0.004 * (1 - smoothstep(0.0, 0.01, e));
+  d += (f * 0.004 + DET * 0.002) * (id - 0.5);
+  // Chips knocked out of the faces, then the fine wear the bake paints.
+  d += f * 0.005 * smoothstep(0.4, 0.8, noise3(x * 12 + 5, y * 12, z * 12));
   d += DET * 0.0025 * noise3(x * 30, y * 30, z * 30);
+  return d;
+}
+
+// The door's frame stones (D40): a ring of ten voussoirs proud of the drum
+// round the brass frame, a keystone at the crown standing out further and
+// taller. Their block, joint distance and whether a point is near them, for
+// the paint too.
+const VOUS_IN = 0.235, VOUS_OUT = 0.29, VOUS_N = 10;
+function voussoir(x, dy) {
+  const rr = len2(x, dy);
+  const u = Math.atan2(x, dy) / (TAU / VOUS_N);
+  const k = Math.round(u);
+  const fu = u + 0.5 - Math.floor(u + 0.5);
+  return { rr, k, e: Math.min(fu, 1 - fu) * (TAU / VOUS_N) * rr, id: hash2(k + 60, 7) };
+}
+function voussoirs(x, y, z) {
+  const dy = y - DOOR_Y;
+  const v = voussoir(x, dy);
+  const key = v.k === 0 ? 1 : 0;
+  const outer = VOUS_OUT + 0.02 * key;
+  const front = DRUM_R + 0.02 + 0.015 * key;
+  let d = smax(len2(x, z) - front, smax(VOUS_IN - v.rr, v.rr - outer, 0.012), 0.008);
+  // The ring stops at the drum's foot either side of the door.
+  d = Math.max(d, (Math.abs(Math.atan2(x, dy)) - 1.9) * v.rr, 0.45 - z);
+  if (d > 0.03) return d;
+  d += 0.008 * (1 - smoothstep(0.0, 0.012, v.e));
+  d += 0.004 * smoothstep(0.45, 0.85, noise3(x * 14, y * 14, z * 14 + 3));
   return d;
 }
 
@@ -252,7 +290,8 @@ function buttresses(x, y, z) {
 }
 
 function door(x, y, z) {
-  if (z < 0.35 || Math.abs(x) > 0.32 || Math.abs(y - DOOR_Y) > 0.32) return 1e9;
+  if (z < 0.35 || Math.abs(x) > 0.36 || Math.abs(y - DOOR_Y) > 0.36) return 1e9;
+  U(voussoirs(x, y, z), STONE);
   const dy = y - DOOR_Y;
   const rr = len2(x, dy);
   // The iron leaf, domed, with a ring cut and radial plate seams.
@@ -332,26 +371,29 @@ function drumSpace(x, y, z) {
 // plinth's upper course, so the plinth's treads show round it (3D1-WM1-vault),
 // and below FOOT_Y it keeps inside D20's foot. In front a step is cut to the
 // door's threshold.
-const SKIRT_A = 0.79, SKIRT_BATTER = 1.2, SKIRT_Y = 0.15;
+const SKIRT_A = 0.79, SKIRT_BATTER = 1.2, SKIRT_Y = 0.15, SKIRT_FOOT = COURSE_Y1;
 // The base (drum, skirt, buttresses) stops at BASE_CUT, a little inside the
 // plinth's lower course, so its open foot never shows.
 const BASE_CUT = 0.1;
+const SKIRT_JOINT_Y = (SKIRT_FOOT + LEDGE_Y) / 2;
 function skirtSdf(x, y, z) {
-  const a = SKIRT_A + SKIRT_BATTER * Math.max(y - PL_UP_Y, 0);
+  const a = SKIRT_A + SKIRT_BATTER * Math.max(y - SKIRT_FOOT, 0);
   // The battered face, measured across it (the factor is its slope's, so
   // the field stays honest).
   const face = octPrism(x, y, z, a, SKIRT_Y, LEDGE_Y - 0.035, 0.012) * 0.64;
   // The ledge: a lit cap that juts a little past the face.
-  const ledge = octPrism(x, y, z, SKIRT_A + SKIRT_BATTER * (LEDGE_Y - 0.035 - PL_UP_Y) + 0.035, LEDGE_Y - 0.05, LEDGE_Y, 0.012);
+  const ledge = octPrism(x, y, z, SKIRT_A + SKIRT_BATTER * (LEDGE_Y - 0.035 - SKIRT_FOOT) + 0.035, LEDGE_Y - 0.05, LEDGE_Y, 0.012);
   let d = Math.min(face, ledge);
   // The threshold step before the door.
   const step = Math.max(Math.abs(x) - 0.36, -z, 0.3 - y);
   d = smax(d, -step, 0.01);
   if (d > 0.03) return d;
+  // Its joints are modelled (D40), deep enough to catch the light at play.
+  const f = frontFade(z);
   const j = radialJoint(x, z, Math.PI / 8, y < LEDGE_Y - 0.05 ? Math.PI / 16 : 0);
-  d += DET * 0.008 * (1 - smoothstep(0.0, 0.016, j));
+  d += f * 0.012 * (1 - smoothstep(0.0, 0.018, j));
   // A coursing joint halfway up the face.
-  d += DET * 0.006 * (1 - smoothstep(0.0, 0.012, Math.abs(y - (PL_UP_Y + LEDGE_Y) / 2)));
+  d += f * 0.01 * (1 - smoothstep(0.0, 0.014, Math.abs(y - SKIRT_JOINT_Y)));
   return d;
 }
 
@@ -387,8 +429,8 @@ export function footing(wx, wy, wz) {
   D = 1e9;
   M = PAD;
   SCL = 1;
-  U(padSdf(wx, wy, wz), PAD);
-  if (Math.max(Math.abs(wx), Math.abs(wz)) < 1.0 && wy < 0.26) U(plinthSdf(wx, wy, wz), PLINTH);
+  U(rockSdf(wx, wy, wz), PAD);
+  if (Math.max(Math.abs(wx), Math.abs(wz)) < 0.95 && wy < 0.26) U(courseSdf(wx, wy, wz), PLINTH);
   mat = M;
   return D;
 }
@@ -718,9 +760,10 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx, ox = x, oy = y, oz = z) {
       nx = qx / ql; ny = qy / ql; nz = qz / ql;
     }
   }
-  // The pad's top is below 0.06: a texel tagged pad above that is the foot
-  // of a buttress or of the plinth, nearest to the pad, and takes their stone.
-  if (m === PAD && y > 0.07) m = PLINTH;
+  // The rock's top is at ROCK_TOP: a texel tagged rock above that is the
+  // foot of a buttress or of the course, nearest to the rock, and takes
+  // their stone.
+  if (m === PAD && y > ROCK_TOP + 0.025) m = PLINTH;
   const pal = PAL[m] || PAL[STONE];
   // The grown parts' patterns follow their carving space (D20).
   const [dx, dy, dz] = drumSpace(x, y, z);
@@ -733,24 +776,19 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx, ox = x, oy = y, oz = z) {
   let base;
   switch (m) {
     case PAD: {
-      const v = voronoi2(x / 0.24 + 11.3, z / 0.24 + 4.7, 0.9);
-      const tone = v.id;
-      base = lerp3(pal[1], tone > 0.5 ? pal[0] : hex('#A88A7C'), Math.abs(tone - 0.5) * 1.2);
-      // Lighter worn centre, darker towards the joints.
-      const e = v.edge * 0.24;
-      base = lerp3(base, pal[2], (1 - smoothstep(0.0, 0.03, e)) * 0.55);
-      base = lerp3(base, pal[0], smoothstep(0.04, 0.1, e) * 0.25);
-      // Swept in the middle: a few darker speckles.
-      if (noise3(x * 90, 0, z * 90) > 0.55) base = lerp3(base, pal[2], 0.25);
-      // Towards the rim moss creeps out of the joints, then over the stones,
-      // and the rim sinks into the grass.
-      const r = padEdge(x, z);
+      // The rock foot: each boulder its own tone, lit on its sky-facing top,
+      // dark in its crevices, moss gathering at the foot and in the cracks.
+      const c = rockCell(x, y, z);
+      base = lerp3(pal[1], c.id > 0.5 ? pal[0] : hex('#A88A7C'), Math.abs(c.id - 0.5) * 1.2);
+      base = lerp3(base, pal[0], smoothstep(0.3, 0.9, ny) * 0.45);
+      const crev = 1 - smoothstep(0.004, 0.03, c.e);
+      base = lerp3(base, [pal[2][0] * 0.6, pal[2][1] * 0.55, pal[2][2] * 0.6], crev * 0.75);
+      if (noise3(x * 90, y * 90, z * 90) > 0.55) base = lerp3(base, pal[2], 0.2);
       const moss = hex('#5E7E36');
-      const creep = smoothstep(-0.2, -0.06, r + fbm3(x * 9, 0, z * 9, 2) * 0.18);
-      base = lerp3(base, moss, (1 - smoothstep(0.0, 0.05, e)) * creep * 0.8);
-      base = lerp3(base, lerp3(moss, pal[2], 0.35), smoothstep(-0.1, 0.02, r) * 0.75);
-      // Quieter than the drum: the apron frames the vault, it does not lead.
-      base = lerp3(base, hex('#A89078'), 0.3);
+      const low = 1 - smoothstep(0.0, 0.05, y + fbm3(x * 9, 0, z * 9, 2) * 0.05);
+      base = lerp3(base, moss, Math.max(low * 0.7, crev * 0.45 * smoothstep(0.35, 0.7, fbm3(x * 7, y * 7, z * 7, 2) + 0.5)));
+      // Quieter than the drum: the foot frames the vault, it does not lead.
+      base = lerp3(base, hex('#A89078'), 0.25);
       break;
     }
     case PLINTH:
@@ -761,7 +799,14 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx, ox = x, oy = y, oz = z) {
       // Each block its own tone; on the drum the tones and the dark joints
       // follow the carved blocks, and each block's face is lighter in its
       // middle, sun-bleached, than at its worn edges.
-      if (m === STONE) {
+      const vs = voussoir(dx, dy - DOOR_Y);
+      if (m === STONE && dz > 0.45 && vs.rr > VOUS_IN - 0.01 && vs.rr < VOUS_OUT + 0.03 &&
+          len2(dx, dz) > DRUM_R + 0.004) {
+        // The door's frame stones: paler, dressed, each its own tone.
+        base = lerp3(pal[0], pal[1], vs.id * 0.6);
+        base = lerp3(base, hex('#F2E6E2'), (vs.k === 0 ? 0.35 : 0.15) * smoothstep(0.01, 0.04, vs.e));
+        base = lerp3(base, [pal[2][0] * 0.45, pal[2][1] * 0.38, pal[2][2] * 0.45], (1 - smoothstep(0.004, 0.016, vs.e)) * 0.85);
+      } else if (m === STONE) {
         const b = drumBlock(dx, dy, dz);
         // Bold enough to read at the play camera, where the drum is small.
         base = lerp3(base, b.id > 0.5 ? pal[0] : pal[2], Math.abs(b.id - 0.5) * 0.9);
@@ -772,13 +817,19 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx, ox = x, oy = y, oz = z) {
       } else {
         // The plinth's square blocks take their tones and joints from its
         // carving; the skirt's courses from their angle.
-        if (y < PL_UP_Y + 0.005 && Math.max(Math.abs(x), Math.abs(z)) > SKIRT_A + 0.01) {
-          const b = plinthBlock(x, y, z);
+        const jd = [pal[2][0] * 0.55, pal[2][1] * 0.5, pal[2][2] * 0.55];
+        if (y < COURSE_Y1 + 0.005 && Math.max(Math.abs(x), Math.abs(z)) > SKIRT_A + 0.01) {
+          const b = courseBlock(x, z);
           base = lerp3(base, b.id > 0.5 ? pal[0] : pal[2], Math.abs(b.id - 0.5) * 0.55);
-          base = lerp3(base, pal[2], (1 - smoothstep(0.006, 0.02, b.e)) * 0.6);
+          base = lerp3(base, jd, (1 - smoothstep(0.006, 0.03, b.e)) * 0.7);
         } else {
-          const blk = hash3(Math.floor(Math.atan2(x, z) * 1.9 + 7), Math.floor(y * 15.8), 3);
+          // The skirt's blocks, as its modelled joints cut them.
+          const lowC = y < SKIRT_JOINT_Y;
+          const st = Math.PI / 8, s0 = y < LEDGE_Y - 0.05 ? Math.PI / 16 : 0;
+          const blk = hash3(Math.floor((Math.atan2(x, z) - s0) / st + 0.5) + 9, lowC ? 1 : 2, 3);
           base = lerp3(base, blk > 0.5 ? pal[0] : pal[2], Math.abs(blk - 0.5) * 0.5);
+          const j = Math.min(radialJoint(x, z, st, s0), Math.abs(y - SKIRT_JOINT_Y));
+          base = lerp3(base, jd, (1 - smoothstep(0.004, 0.02, j)) * 0.65);
         }
       }
       break;
