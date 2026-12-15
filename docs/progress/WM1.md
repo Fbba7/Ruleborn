@@ -1,6 +1,6 @@
 # WM1 world models: progress
 
-- Status: 3D1-WM1-vault, resync of M131 (D40, relief as geometry); ready at READY_SHA once the full checks pass, waiting for the verifier.
+- Status: 3D1-WM1-vault, resync of M131 (D40, relief as geometry); ready at 7372932f once the full checks pass, waiting for the verifier.
 - Earlier: 3D1-WM1-hero-piece merged at cec2fbe6; 3D1-WM1-buildings merged at fb8e52d6.
 - Progress: 2 of 3 tasks merged; the third is ready again.
 - Done: rounds 4 to 7 on the vault for M131 (`docs/art/3d-quality/audit/3D1-WM1-vault/round4` to `round7`, before pictures in `before_m131`); main 884bdb67 merged in.
@@ -18,7 +18,7 @@
 
 ### 3D1-WM1-vault: M131 resync (D40), ready again
 
-- **Ready:** ready_sha `READY_SHA`. Main is merged in twice: 07757ed5 at 2e6e4a37 (kept `GroundTests` and `WorldModelVaultTests` beside each other), and 884bdb67 (docs only) at 403cfb9b. Full checks: CHECKS. `owners.py diff`: every changed path is inside the task's files. Code review: REVIEW.
+- **Ready:** ready_sha `7372932f`. Main is merged in twice: 07757ed5 at 2e6e4a37 (kept `GroundTests` and `WorldModelVaultTests` beside each other), and 884bdb67 (docs only) at 403cfb9b. Full checks: CHECKS. `owners.py diff`: every changed path is inside the task's files. Code review (a separate reviewer, 61fad4b5..403cfb9b): ready with fixes, no Critical. Fixed at 7372932f: the rock foot's "rise" alone was vacuous (the old flat pad scores 0.050), so `_vault_rock_foot` now also measures the batter on the mesh's cut, the faces at least 0.02 further in at y 0.09 than at the ground (new 0.039, old -0.003: the old foot fails); stale comments on the pad and the plinth's courses (vault.mjs, buildings.mjs, whose header now names the vault's FULL budget); `vault_measure.py` stops with a message on a missing file, no vault pixels or none below the rim, instead of an IndexError or NaN. The comment edits leave vault.glb, its paint and mask byte-identical (only the manifest's source hash moves). Left as they are, said here: `buttresses()` mixes `onCourse` in world units with `inCourse / SCL` (harmless at today's shapes; changing it would move the mesh after the rounds were judged); the relief test's front and side runs sit at their bar of 3, and the contact ratio 0.04 under its bar, so a re-decimation could tip them (a fail would be real news, not noise to loosen); the contact patch, at radius 1.0 for the rock foot, darkens about 0.06 of the next tile's edge.
 - **Rounds** (each with its stills, compares against `before_m131` and notes): `round4` (`c95459b2`), `round5` (`46a969db`), `round6` (`2a4a1ed2`, with the untextured mesh views), `round7` (`77bead02`). `before_m131` is main's vault (3db83f74) on main 07757ed5, at the same settings.
 - **M131's items.**
   1. **D40, relief as geometry** (`tools/art/world/vault.mjs`). The plinth course's block joints are V-cuts 0.022 deep, the drum's course and block joints 0.016, the rock's 0.01. Ten proud voussoirs frame the door. The drum's faces are flat, with chipped arrises between them. The paint draws each joint from the game mesh's own point, so a painted line sits in its groove (paint as well, not paint alone). Test `_vault_relief`. The untextured mesh is in `round6/gray_close.jpg`, `gray_play.jpg` and `gray_low.jpg`, main on the left.
