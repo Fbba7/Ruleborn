@@ -260,5 +260,12 @@
       "SP-bt-06@2026-11-25T00:10:00Z+late"
     ]
   },
-  "merging": null
+  "merging": {
+    "candidate_sha": "85151862c6495ff921744426fb7a5694ba267053",
+    "task_ids": [
+      "3D1-WM1-vault"
+    ],
+    "started_at": "2026-12-15T12:55:00Z",
+    "expires_at": "2026-12-15T14:55:00Z"
+  }
 }
