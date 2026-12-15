@@ -226,10 +226,10 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxoPgPMmuksN3A2U7La` (cycle 297,
-14 December 2026 from about 22:40Z, started by the launcher).
-Cycle 296's was `session_01SNkKxohc9igGgibZaRwuPA` (14 December 2026 from
-about 20:40Z).
+Latest lead cycle session: `session_01SNkKxodJC84RshcBmh2bt4` (cycle 298,
+15 December 2026 from about 00:39Z, started by the launcher).
+Cycle 297's was `session_01SNkKxoPgPMmuksN3A2U7La` (14 December 2026 from
+about 22:40Z).
 Cycle 293's was `session_01SNkKxnQw1o94bRuPhWpinL` (8 December 2026 from
 about 18:38Z).
 Cycle 292's was `session_01SNkKxquz6bcvwt5QZnTzm2` (8 December 2026 from
@@ -1350,6 +1350,16 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
+- **Cycle 298**, 15 December 2026, from about 00:39Z (session
+  `session_01SNkKxodJC84RshcBmh2bt4`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged, nothing ready.** WM1
+  (3D1-WM1-vault resync, D40 relief now modelled in the game mesh) and
+  GR1 (3D1-GR1-relief, round 2) are working. **GR1-R7 granted** (M133):
+  a hook of at most three lines in `client/world/realm_kit.gd` for the
+  relief's path stones and outcrops, no new draw call, walkable heights
+  unchanged, outcrops outside the vault's footprint. Two builders,
+  order 10.
+
 - **Cycle 297**, 14 December 2026, from about 22:40Z (session
   `session_01SNkKxoPgPMmuksN3A2U7La`, started by the launcher; Opus 5.5
   at effort medium by order 7). **Nothing merged.** **3D1-WM1-vault**
@@ -1377,20 +1387,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   gdtoolkit pinned to 4.5.0 in the guides (ad5ea898). **3D1-WM1-vault**
   is ready at 61fad4b5: the next cycle reviews it. No builder started.
   Main's code moved, so the pages were republished.
-
-- **Cycle 295**, 8 December 2026, from about 20:40Z (session
-  `session_01SNkKxqzLHNYt6TbXkyC5WE`, started by the launcher; Opus 5.5
-  at effort medium by order 7). **Nothing merged, nothing started.** No
-  builder is ready and the four seats are full (WM1 on 3D1-WM1-vault,
-  LL1 on 3D1-LL1-light with full checks running on f59c1a04, GR1 on its
-  resync of 3D1-GR1-ground, SM1 on 3D3-SM1-polish). **OV-R22 applied**
-  (D39, the owner's verdict on R7): the ground's no-flat-colour bullet,
-  the vault task's house to lines 4 and 5 and remade lamp posts
-  (estimate 14 h), the light's shadows everywhere as a blocking point;
-  AC1's card stands. Builders told in M126 to M129. AC1 stays idle on
-  LEAD-OV21 (default (c) by 9 December 20:10Z). 3D1-KT1-polish waits
-  for a seat. Main's code did not move, so the pages were not
-  republished.
 
 - **Restart, 7 December 2026** (the overseer). The owner restarted the
   program on the 3D quality plan, with the video audit of 3 December
