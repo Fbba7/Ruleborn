@@ -478,3 +478,58 @@ export function dilate(img, chans, owner, size, passes) {
     filled = next;
   }
 }
+// Blunts a decimated mesh's knife edges: each vertex on a convex fold
+// sharper than `deg` (its two faces turned more than that from each other)
+// is pulled toward the middle of its ring, a few times over.
+export function bluntFins(pos, idx, deg = 100, rounds = 12, pull = 0.3) {
+  const nv = pos.length / 3, nt = idx.length / 3;
+  const lim = Math.cos((deg * Math.PI) / 180);
+  const ring = Array.from({ length: nv }, () => new Set());
+  for (let t = 0; t < nt; t++)
+    for (let e = 0; e < 3; e++) {
+      const a = idx[t * 3 + e], b = idx[t * 3 + ((e + 1) % 3)];
+      ring[a].add(b);
+      ring[b].add(a);
+    }
+  const P = (v, c) => pos[v * 3 + c];
+  const normal = (t) => {
+    const a = idx[t * 3], b = idx[t * 3 + 1], c = idx[t * 3 + 2];
+    const u = [P(b, 0) - P(a, 0), P(b, 1) - P(a, 1), P(b, 2) - P(a, 2)];
+    const w = [P(c, 0) - P(a, 0), P(c, 1) - P(a, 1), P(c, 2) - P(a, 2)];
+    const n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]];
+    const l = Math.hypot(...n) || 1;
+    return n.map((x) => x / l);
+  };
+  let left = 0;
+  for (let r = 0; r <= rounds; r++) {
+    const edges = new Map();
+    for (let t = 0; t < nt; t++)
+      for (let e = 0; e < 3; e++) {
+        const a = idx[t * 3 + e], b = idx[t * 3 + ((e + 1) % 3)];
+        const k = a < b ? a * nv + b : b * nv + a;
+        (edges.get(k) || edges.set(k, []).get(k)).push(t);
+      }
+    const sharp = new Set();
+    for (const [k, ts] of edges) {
+      if (ts.length !== 2) continue;
+      const n0 = normal(ts[0]), n1 = normal(ts[1]);
+      if (n0[0] * n1[0] + n0[1] * n1[1] + n0[2] * n1[2] >= lim) continue;
+      // Convex when the second face's far corner lies behind the first face.
+      const t1 = ts[1], a = Math.floor(k / nv), b = k % nv;
+      let o = idx[t1 * 3];
+      for (let c = 0; c < 3; c++) if (idx[t1 * 3 + c] !== a && idx[t1 * 3 + c] !== b) o = idx[t1 * 3 + c];
+      const d = n0[0] * (P(o, 0) - P(a, 0)) + n0[1] * (P(o, 1) - P(a, 1)) + n0[2] * (P(o, 2) - P(a, 2));
+      if (d < 0) { sharp.add(a); sharp.add(b); }
+    }
+    left = sharp.size;
+    if (r === rounds || !sharp.size) break;
+    const moved = [];
+    for (const v of sharp) {
+      const m = [0, 0, 0];
+      for (const u of ring[v]) for (let c = 0; c < 3; c++) m[c] += P(u, c) / ring[v].size;
+      moved.push([v, m]);
+    }
+    for (const [v, m] of moved) for (let c = 0; c < 3; c++) pos[v * 3 + c] += (m[c] - pos[v * 3 + c]) * pull;
+  }
+  return left;
+}

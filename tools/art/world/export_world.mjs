@@ -24,7 +24,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import os from 'node:os';
 import {
-  surfaceNets, project, fieldNormals, orientAll, meshNormals, creaseNormals, decimate, compact, unwrap, rasterise, dilate,
+  surfaceNets, project, fieldNormals, orientAll, meshNormals, creaseNormals, decimate, compact, unwrap, rasterise, dilate, bluntFins,
 } from './mesh.mjs';
 import { bake } from './bake.mjs';
 import { writeGlb, writePng } from './glb.mjs';
@@ -69,6 +69,9 @@ function jpg(png, out, quality) {
 
 // One part meshed from its field, its underside dropped, decimated.
 function dense(P, ps) {
+  // A part built as an explicit mesh (the vault's block courses) is taken
+  // as it is: the field only paints it.
+  if (P.mesh) return P.mesh();
   const d = surfaceNets(P.sdf, P.min, P.max, ps.cell);
   project(P.sdf, d.pos, 2, ps.cell);
   const nrm = fieldNormals(P.sdf, d.pos, ps.cell * 1.5);
@@ -150,12 +153,19 @@ function half(img, chans, side) {
 
 async function exportLevel(name, spec, mod, modUrl, parts, lv) {
   const L = LEVEL[lv];
-  const names = Object.keys(spec.parts);
+  // A part given no triangles at a level is left out of it (the vault's
+  // block shell at MID, where the drum's own surface stands in).
+  const names = Object.keys(spec.parts).filter((p) => spec.tris[lv][p] !== 0);
   const meshes = [];
   for (const part of names) {
     const d = parts[part];
-    const idx = await decimate(d.pos, d.nrm, d.idx, spec.tris[lv][part], 1.0);
+    // A part already within its budget (an explicit mesh) is kept whole.
+    const target = spec.tris[lv][part];
+    const idx = d.idx.length / 3 <= target ? d.idx : await decimate(d.pos, d.nrm, d.idx, target, 1.0);
     const c = compact(d.pos, idx);
+    // A part with `blunt` has the knife edges the simplifier leaves on its
+    // small carvings (the vault's door hardware, its lid rim) rounded off.
+    if (spec.parts[part].blunt) bluntFins(c.pos, c.idx, spec.parts[part].blunt);
     // A part with `crease` keeps its sharp edges (eaves, a roof's knee).
     const crease = spec.parts[part].crease;
     meshes.push(crease ? creaseNormals(c.pos, c.idx, crease) : { pos: c.pos, nrm: meshNormals(c.pos, c.idx), idx: c.idx });

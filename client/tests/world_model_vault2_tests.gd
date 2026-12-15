@@ -35,7 +35,9 @@ static func reach_bins(pts: PackedVector2Array) -> PackedFloat32Array:
 
 
 ## The bins where the drum's stone is in the open: not the door's front, and
-## nothing (a buttress, a strap, a sconce) standing proud of the stone.
+## nothing (a buttress, a strap, a sconce) standing proud of the stone, in the
+## bin or either side of it: a bin a proud thing's rounded flank crosses is
+## not open stone.
 static func open_bins(rows: Dictionary) -> Array[int]:
 	var mid: PackedFloat32Array = rows[1.1]
 	var sorted := Array(mid)
@@ -48,22 +50,28 @@ static func open_bins(rows: Dictionary) -> Array[int]:
 			continue
 		var clear := true
 		for y: float in rows:
-			var r: float = rows[y][b]
-			if r < stone - 0.1 or r > stone + 0.035:
-				clear = false
+			for k in [-1, 0, 1]:
+				var r: float = rows[y][posmod(b + k, 360)]
+				if r < stone - 0.1 or r > stone + 0.035:
+					clear = false
 		if clear:
 			out.append(b)
 	return out
 
 
 ## The one-degree bins at height y where the stone dips at least 0.015 under
-## the highest stone within 8 degrees: a vertical joint.
+## the highest stone within 8 degrees: a vertical joint. Only open stone counts
+## as that stone: a buttress or strap beside a bin is not stone it dips under.
 static func dips(row: PackedFloat32Array, bins: Array[int]) -> Dictionary:
+	var open := {}
+	for b in bins:
+		open[b] = true
 	var out := {}
 	for b in bins:
 		var top := 0.0
 		for k in range(-8, 9):
-			top = maxf(top, row[posmod(b + k, 360)])
+			if open.has(posmod(b + k, 360)):
+				top = maxf(top, row[posmod(b + k, 360)])
 		if row[b] < top - 0.015:
 			out[b] = true
 	return out
@@ -141,8 +149,13 @@ func _vault_no_fins() -> void:
 			if not edges.has(key):
 				edges[key] = []
 			edges[key].append(t)
+	# A fin is a ridge: two faces folded more than 100 degrees, standing out
+	# (the second face's far corner lies behind the first face). An inside
+	# corner folded as hard (where a strap or a block meets the drum's core,
+	# mostly hidden behind the block shell) is no fin and is not counted.
 	var total := 0
 	var sharp := 0
+	var corners := 0
 	for key: String in edges:
 		var ts: Array = edges[key]
 		if ts.size() != 2:
@@ -150,13 +163,33 @@ func _vault_no_fins() -> void:
 		total += 1
 		var na: Vector3 = normal[ts[0]]
 		var nb: Vector3 = normal[ts[1]]
-		if rad_to_deg(na.angle_to(nb)) > 100.0:
+		if rad_to_deg(na.angle_to(nb)) <= 100.0:
+			continue
+		var t0: int = ts[0]
+		var t1: int = ts[1]
+		var far := _far_corner(verts, tri, t0, t1)
+		if na.dot(far - verts[tri[t0]]) < 0.0:
 			sharp += 1
+		else:
+			corners += 1
 	var share := float(sharp) / maxf(total, 1.0)
 	var ok := total >= 500 and share <= 0.02
-	check.call("the Vault's drum and dome carry no knife-edged fins (M138): at most 2 of their edges in 100 fold "
-			+ "sharper than 100 degrees (3D1-WM1-vault)", ok,
-			"edges %d, sharper than 100 degrees %d (%.3f)" % [total, sharp, share])
+	check.call("the Vault's drum and dome carry no knife-edged fins (M138): at most 2 of their edges in 100 are "
+			+ "ridges sharper than 100 degrees (3D1-WM1-vault)", ok,
+			"edges %d, ridges sharper than 100 degrees %d (%.3f), inside corners %d" % [total, sharp, share, corners])
+
+
+## The corner of triangle `t1` that is not on the edge it shares with `t0`.
+static func _far_corner(verts: PackedVector3Array, tri: PackedInt32Array, t0: int, t1: int) -> Vector3:
+	var shared := {}
+	for e in 3:
+		var p := verts[tri[t0 + e]]
+		shared[_edge_key(p, p)] = true
+	for e in 3:
+		var w := verts[tri[t1 + e]]
+		if not shared.has(_edge_key(w, w)):
+			return w
+	return verts[tri[t1]]
 
 
 ## Two vertices' positions as one key, either order, to the tenth of a

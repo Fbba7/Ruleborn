@@ -8,13 +8,13 @@
   "task_id": "3D1-WM1-vault",
   "task_state": "working",
   "claimed_at": "2026-12-08T20:08:31Z",
-  "lease_until": "2026-12-15T16:17:50Z",
-  "updated_at": "2026-12-15T14:17:50Z",
-  "expected_next_update_by": "2026-12-15T15:02:50Z",
+  "lease_until": "2026-12-15T16:46:30Z",
+  "updated_at": "2026-12-15T14:46:30Z",
+  "expected_next_update_by": "2026-12-15T15:31:30Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "85151862c6495ff921744426fb7a5694ba267053",
-    "next_step": "M138: drum laid as an explicit block-course mesh (744 tris, FULL open 2,942); tuning the course, fin and contact tests, then the dome tiles and the dark broken rock foot"
+    "next_step": "M138: drum block courses and fin blunting in (convex ridges 37 of 2,244 shut); now the rock foot (outline wander, darker GR1 tones, grass tucked in), then re-export, evidence and checks"
   },
   "precheck": {
     "sha": "85151862c6495ff921744426fb7a5694ba267053",

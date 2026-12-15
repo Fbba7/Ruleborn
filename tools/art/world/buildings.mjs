@@ -23,15 +23,19 @@ export const BUILDINGS = {
       // course keeps its corners at MID (3D1-WM1-vault); the base's cut
       // foot, hidden in the plinth, is dropped like an underside.
       Footing: { cell: 0.01, underside: 0.006 },
-      Base: { cell: 0.014, underside: 0.12 },
-      Lid: { cell: 0.016 },
-      Hoard: { cell: 0.016 },
+      Base: { cell: 0.014, underside: 0.12, blunt: 100 },
+      Lid: { cell: 0.016, blunt: 100 },
+      Hoard: { cell: 0.016, blunt: 100 },
+      // The drum's block courses, an explicit mesh (M138): kept whole at
+      // FULL, left out at MID, where the base's drum stands in.
+      Drum: { crease: 35 },
     },
     tris: {
       // D40: the joints, the rock foot and the door-frame stones are modelled
       // in the game mesh, so FULL carries more (within rule 6's phone budget).
-      full: { Footing: 600, Base: 1500, Lid: 520, Hoard: 300 },
-      mid: { Footing: 40, Base: 150, Lid: 145, Hoard: 100 },
+      // M138: the blocks are the Drum part's, so the base needs fewer.
+      full: { Footing: 600, Base: 780, Lid: 520, Hoard: 300, Drum: 800 },
+      mid: { Footing: 40, Base: 150, Lid: 145, Hoard: 100, Drum: 0 },
     },
   },
   hearth: {

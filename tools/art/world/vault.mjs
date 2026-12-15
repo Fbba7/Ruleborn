@@ -44,11 +44,12 @@ export const PIVOT = [0, TOP, -0.6 * KX_LID];
 export const OPEN_ANGLE = -1.95;
 
 // The vault's two looks on one atlas: shut, and open (the lid turned back on
-// its hinge, the hoard in the drum).
+// its hinge, the hoard in the drum). The drum's block courses are left out
+// at MID, where the drum's own stone stands in for them.
 export function MESHES(p, { merged, turned }) {
   return [
-    merged('Shut', [p.Footing, p.Base, p.Lid]),
-    merged('Open', [p.Footing, p.Base, turned(p.Lid, PIVOT, OPEN_ANGLE), p.Hoard]),
+    merged('Shut', [p.Footing, p.Base, p.Drum, p.Lid].filter(Boolean)),
+    merged('Open', [p.Footing, p.Base, p.Drum, turned(p.Lid, PIVOT, OPEN_ANGLE), p.Hoard].filter(Boolean)),
   ];
 }
 
@@ -107,7 +108,10 @@ function rockCell(x, y, z) {
 }
 function rockSdf(x, y, z) {
   const a = Math.atan2(x, z);
-  const h = ROCK_H + 0.01 * noise3(Math.cos(a) * 2.5, Math.sin(a) * 2.5, 4.2) - ROCK_BATTER * Math.max(y, 0);
+  // The foot's outline wanders in and out along each face (M138 item 3: not
+  // a straight slab), its mean still ROCK_H, where the ground meets it.
+  const wob = 0.024 * noise3(Math.cos(a) * 2.5, Math.sin(a) * 2.5, 4.2) + 0.012 * noise3(Math.cos(a) * 6.5, Math.sin(a) * 6.5, 1.3);
+  const h = ROCK_H + wob - ROCK_BATTER * Math.max(y, 0);
   const qx = Math.abs(x) - (h - ROCK_K), qz = Math.abs(z) - (h - ROCK_K);
   // The batter's slope makes the side's field a little long; 0.95 keeps it honest.
   const side = (len2(Math.max(qx, 0), Math.max(qz, 0)) + Math.min(Math.max(qx, qz), 0) - ROCK_K) * 0.95;
@@ -116,7 +120,7 @@ function rockSdf(x, y, z) {
   const c = rockCell(x, y, z);
   // Deep crevices between the boulders (modelled, at a depth the play
   // camera's light catches), each boulder a little proud or sunk.
-  d += frontFade(z) * (0.026 * (1 - smoothstep(0.0, 0.022, c.e)) + (c.id - 0.5) * 0.006);
+  d += frontFade(z) * (0.026 * (1 - smoothstep(0.0, 0.022, c.e)) + (c.id - 0.5) * 0.014);
   d += DET * 0.004 * noise3(x * 28, y * 28, z * 28);
   return Math.max(d, -y);
 }
@@ -181,17 +185,11 @@ function drumStone(x, y, z) {
   let d = cylY(x, y, z, DRUM_R, DRUM_Y0 - 0.07, DRUM_Y1, 0.02);
   if (d > 0.04) return d;
   const { e, id } = drumBlock(x, y, z);
-  // The joints are modelled (D40), deep enough to catch the light at play,
-  // and plain on the back the heist camera never sees; the bake cuts them
-  // a little sharper.
-  // The faces stay flat in the game mesh, so the decimated joints run
-  // straight; the wear is on the edges: where a block is chipped its joint
-  // opens wider. The faces' own chips and the fine wear are the bake's.
-  const f = smoothstep(-0.45, -0.25, z);
-  const chip = smoothstep(0.45, 0.8, noise3(x * 9 + 5, y * 9, z * 9));
-  d += f * 0.016 * (1 - smoothstep(0.0, 0.016 + 0.014 * chip, e));
+  // The blocks themselves are the Drum part's (M138): this stone is the
+  // core they are laid on, plain in the game mesh, and it shows only in
+  // their joints and on the door's front, where the bake marks its joints.
   d += DET * 0.004 * (1 - smoothstep(0.0, 0.01, e));
-  d += (f * 0.0015 + DET * 0.002) * (id - 0.5);
+  d += DET * 0.002 * (id - 0.5);
   d += DET * 0.004 * smoothstep(0.4, 0.8, noise3(x * 12 + 5, y * 12, z * 12));
   d += DET * 0.0025 * noise3(x * 30, y * 30, z * 30);
   return d;
@@ -214,13 +212,14 @@ function voussoirs(x, y, z) {
   const v = voussoir(x, dy);
   const key = v.k === 0 ? 1 : 0;
   const outer = VOUS_OUT + 0.02 * key;
-  const front = DRUM_R + 0.02 + 0.015 * key;
-  let d = smax(len2(x, z) - front, smax(VOUS_IN - v.rr, v.rr - outer, 0.012), 0.008);
+  // Proud of the drum's block courses (M138), which stand out of its core.
+  const front = DRUM_R + 0.04 + 0.015 * key;
+  let d = smax(len2(x, z) - front, smax(VOUS_IN - v.rr, v.rr - outer, 0.02), 0.02);
   // The ring stops at the drum's foot either side of the door.
   d = Math.max(d, (Math.abs(Math.atan2(x, dy)) - 1.9) * v.rr, 0.45 - z);
   if (d > 0.03) return d;
-  d += 0.008 * (1 - smoothstep(0.0, 0.012, v.e));
-  d += 0.004 * smoothstep(0.45, 0.85, noise3(x * 14, y * 14, z * 14 + 3));
+  d += DET * 0.008 * (1 - smoothstep(0.0, 0.012, v.e));
+  d += DET * 0.004 * smoothstep(0.45, 0.85, noise3(x * 14, y * 14, z * 14 + 3));
   return d;
 }
 
@@ -231,21 +230,22 @@ function inDoorGap(x, z, half) {
 function bands(x, y, z) {
   let d = 1e9;
   for (const [y0, y1] of [[0.185, 0.25], [0.69, 0.765]]) {
-    const b = cylY(x, y, z, 0.585, y0, y1, 0.01);
+    const b = cylY(x, y, z, 0.6, y0, y1, 0.01);
     d = Math.min(d, b);
   }
   if (inDoorGap(x, z, 0.5)) d = Math.max(d, 0.02);
   // Straps: a brass strap up the drum between each pair of buttresses
   // binds the two bands (3D1-WM1-vault, line 1: the drum keeps its full
-  // round there instead of reading as one flat face).
+  // round there instead of reading as one flat face). It stands proud of
+  // the drum's block courses (M138), iron over stone, not flush with it.
   for (const s of STRAPS) {
     const c = Math.cos(s), sn = Math.sin(s);
     const across = x * c - z * sn, out = x * sn + z * c;
-    d = Math.min(d, roundBox(across, y - 0.47, out - 0.562, 0.03, 0.23, 0.02, 0.008));
+    d = Math.min(d, roundBox(across, y - 0.47, out - 0.59, 0.03, 0.23, 0.02, 0.016));
     // A clasp where the strap crosses the middle course: modelled, it
     // keeps the drum's full girth at mid height at MID as well, where the
     // decimator keeps only the course-joint rings (M121's drum test).
-    d = Math.min(d, roundBox(across, y - CLASP_Y, out - 0.58, 0.05, 0.04, 0.02, 0.01));
+    d = Math.min(d, roundBox(across, y - CLASP_Y, out - 0.608, 0.05, 0.04, 0.02, 0.016));
   }
   return d;
 }
@@ -255,7 +255,7 @@ const CLASP_Y = 0.47;
 function rivets(x, y, z) {
   // Round-headed rivets round both bands, and three up each strap.
   const r = len2(x, z);
-  if (Math.abs(r - 0.595) > 0.04) return 1e9;
+  if (Math.abs(r - 0.61) > 0.04) return 1e9;
   let d = 1e9;
   const a = Math.atan2(x, z);
   for (const yc of [0.2175, 0.7275]) {
@@ -263,11 +263,11 @@ function rivets(x, y, z) {
     const k = Math.round(a / (TAU / 24));
     const ak = k * (TAU / 24);
     if (Math.abs(ak) < 0.55) continue;
-    d = Math.min(d, sphere(x - Math.sin(ak) * 0.586, y - yc, z - Math.cos(ak) * 0.586, 0.014));
+    d = Math.min(d, sphere(x - Math.sin(ak) * 0.601, y - yc, z - Math.cos(ak) * 0.601, 0.014));
   }
   for (const s of STRAPS) {
     for (const yc of [0.36, 0.47, 0.58]) {
-      d = Math.min(d, sphere(x - Math.sin(s) * 0.584, y - yc, z - Math.cos(s) * 0.584, 0.013));
+      d = Math.min(d, sphere(x - Math.sin(s) * 0.61, y - yc, z - Math.cos(s) * 0.61, 0.013));
     }
   }
   return d;
@@ -282,7 +282,7 @@ function buttressFrame(x, z, s) {
   return [x * c - z * sn, x * sn + z * c]; // across, outwards
 }
 function buttressOuter(y) {
-  return 0.675 - 0.085 * clamp((y - 0.17) / 0.55, 0, 1);
+  return 0.695 - 0.085 * clamp((y - 0.17) / 0.55, 0, 1);
 }
 function buttresses(x, y, z, wx, wy, wz) {
   if (y < 0.1 || y > 0.74 || len2(x, z) < 0.45) return;
@@ -310,7 +310,7 @@ function door(x, y, z) {
   const rr = len2(x, dy);
   // The iron leaf, domed, with a ring cut and radial plate seams.
   let leaf = Math.max(rr - DOOR_R, sphere(x, dy, z + 0.28, 0.9), 0.4 - z);
-  if (leaf < 0.02) {
+  if (leaf < 0.02 && DET > 0) {
     leaf += 0.004 * (1 - smoothstep(0.0, 0.006, Math.abs(rr - 0.135)));
     const a = Math.atan2(x, dy) / TAU * 8 + 0.5;
     const fa = Math.abs(a - Math.round(a)) * TAU / 8 * rr;
@@ -325,11 +325,11 @@ function door(x, y, z) {
   }
   // The wheel lock: a ring on four spokes round a gold boss.
   if (rr < 0.11 && z > 0.6) {
-    U(torusZ(x, dy, z - 0.66, 0.078, 0.012), BRASS);
+    U(torusZ(x, dy, z - 0.66, 0.078, 0.016), BRASS);
     let sp = 1e9;
     for (let k = 0; k < 4; k++) {
       const a = k * Math.PI / 2 + Math.PI / 4;
-      sp = Math.min(sp, capsule(x, dy, z, 0, 0, 0.66, Math.sin(a) * 0.078, Math.cos(a) * 0.078, 0.66, 0.008));
+      sp = Math.min(sp, capsule(x, dy, z, 0, 0, 0.66, Math.sin(a) * 0.078, Math.cos(a) * 0.078, 0.66, 0.013));
       // Knobs on the wheel.
       sp = Math.min(sp, sphere(x - Math.sin(a) * 0.078, dy - Math.cos(a) * 0.078, z - 0.66, 0.017));
     }
@@ -341,7 +341,7 @@ function door(x, y, z) {
   if (Math.abs(x) < 0.06 && Math.abs(dy - 0.158) < 0.06 && z > 0.58) {
     const s = star5(x, dy - 0.158, 0.038, 0.48);
     const zz = z - 0.6;
-    U(smax(s, Math.abs(zz) - 0.014, 0.004), GOLD);
+    U(smax(s, Math.abs(zz) - 0.016, 0.01), GOLD);
   }
   return D;
 }
@@ -377,6 +377,112 @@ function drumK(y) {
 function drumSpace(x, y, z) {
   const k = drumK(y);
   return [x / k, Y0 + (y - Y0) / KY_DRUM, z / k];
+}
+
+// ---------------------------------------------- the drum's block courses
+// The drum is laid as three regular courses of dressed blocks (M138): each
+// block a real solid, standing proud of the drum's plain core, its edges
+// bevelled, its joints open between it and its neighbours. Even course
+// heights, straight level joints, every second course's joints a half block
+// round. The blocks are modelled in the world's own space (not grown from
+// the carving), as an explicit mesh: a field's decimation cannot keep a
+// joint straight. The door's arch stands in front of them, and the blocks
+// stop either side of it.
+// The courses overlap by a hair at their level joints, so each joint is a
+// clean V between two bevels, with no core showing at its root.
+const SHELL_COURSES = [[0.505, 0.903, 0], [0.897, 1.303, 15], [1.297, 1.7, 0]];
+const SHELL_START = [30, 33, 30];
+const SHELL_OUT = 0.045, SHELL_IN = 0.02, SHELL_GAP = 0.003;
+const SHELL_BEV = 0.04, SHELL_BEV_Y = 0.035;
+const DEG = Math.PI / 180;
+const drumR = (wy) => DRUM_R * drumK(wy);
+
+// A course's blocks, as [from, to] in degrees round the drum (0 is the door).
+function courseBlocks(c) {
+  const ph = SHELL_COURSES[c][2], s = SHELL_START[c];
+  const out = [];
+  for (let a = ph - 360; a < 360; a += 30) {
+    const lo = Math.max(a, s), hi = Math.min(a + 30, 360 - s);
+    if (hi - lo >= 8) out.push([lo, hi]);
+  }
+  return out;
+}
+
+// Where a world point is in the courses: its course, its distance to the
+// course's level joints (dv) and to its block's ends (du, along the face),
+// its block's tone (id), and its distance to the nearest joint (e, for the
+// paint). `block` is false in front, by the door, where the core shows.
+function shellAt(wx, wy, wz) {
+  const c = wy < 0.9 ? 0 : wy < 1.3 ? 1 : 2;
+  const [y0, y1, ph] = SHELL_COURSES[c];
+  const s = SHELL_START[c];
+  const dv = Math.min(wy - y0, y1 - wy);
+  let t = Math.atan2(wx, wz) / DEG;
+  if (t < 0) t += 360;
+  const a = Math.floor((t - ph) / 30);
+  const blo = ph + 30 * a, bhi = blo + 30;
+  const lo = Math.max(blo, s), hi = Math.min(bhi, 360 - s);
+  const front = t < s || t > 360 - s;
+  const block = !front && hi - lo >= 8;
+  const rf = drumR(wy) + SHELL_OUT;
+  const du = Math.min(t - lo, hi - t) * DEG * rf - SHELL_GAP;
+  const ea = block ? du + SHELL_GAP : Math.min(t - blo, bhi - t) * DEG * rf;
+  return { c, dv, du, block, front, e: Math.min(dv, ea), id: hash2((((a % 12) + 12) % 12) + 80, c) };
+}
+
+// The blocks' field, for the bake: the bevelled block where there is one,
+// and the drum's core (a little inside it) between them.
+function drumShell(wx, wy, wz) {
+  mat = STONE;
+  const sh = shellAt(wx, clamp(wy, SHELL_COURSES[0][0], SHELL_COURSES[2][1]), wz);
+  let s = drumR(wy) - SHELL_IN;
+  if (sh.block && sh.du > 0 && sh.dv > 0) {
+    s += (SHELL_OUT + SHELL_IN) * clamp(Math.min(sh.du / SHELL_BEV, sh.dv / SHELL_BEV_Y), 0, 1);
+  }
+  const d = (len2(wx, wz) - s) * 0.9;
+  return Math.max(d, SHELL_COURSES[0][0] - 0.02 - wy, wy - SHELL_COURSES[2][1] - 0.02);
+}
+
+// The blocks' mesh: per block a 5 x 4 grid, its rim on the core and its
+// face proud, so each block is a bevelled slab of 24 triangles.
+function drumShellMesh() {
+  const pos = [], idx = [];
+  for (let c = 0; c < 3; c++) {
+    const [y0, y1] = SHELL_COURSES[c];
+    const ys = [y0, y0 + SHELL_BEV_Y, y1 - SHELL_BEV_Y, y1];
+    const rm = drumR((y0 + y1) / 2) + SHELL_OUT;
+    const bev = SHELL_BEV / rm / DEG, gap = SHELL_GAP / rm / DEG;
+    for (const [lo, hi] of courseBlocks(c)) {
+      const ts = [lo + gap, lo + gap + bev, (lo + hi) / 2, hi - gap - bev, hi - gap];
+      const v0 = pos.length / 3;
+      for (let j = 0; j < 4; j++) {
+        for (let i = 0; i < 5; i++) {
+          const rim = j === 0 || j === 3 || i === 0 || i === 4;
+          const r = drumR(ys[j]) + (rim ? -SHELL_IN : SHELL_OUT);
+          pos.push(r * Math.sin(ts[i] * DEG), ys[j], r * Math.cos(ts[i] * DEG));
+        }
+      }
+      for (let j = 0; j < 3; j++) {
+        for (let i = 0; i < 4; i++) {
+          const v = v0 + j * 5 + i;
+          idx.push(v, v + 1, v + 6, v, v + 6, v + 5);
+        }
+      }
+    }
+  }
+  const nrm = new Float32Array(pos.length);
+  for (let k = 0; k < idx.length; k += 3) {
+    const [a, b, c] = [idx[k] * 3, idx[k + 1] * 3, idx[k + 2] * 3];
+    const ux = pos[b] - pos[a], uy = pos[b + 1] - pos[a + 1], uz = pos[b + 2] - pos[a + 2];
+    const vx = pos[c] - pos[a], vy = pos[c + 1] - pos[a + 1], vz = pos[c + 2] - pos[a + 2];
+    const n = [uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx];
+    for (const q of [a, b, c]) for (let e = 0; e < 3; e++) nrm[q + e] += n[e];
+  }
+  for (let q = 0; q < nrm.length; q += 3) {
+    const l = len3(nrm[q], nrm[q + 1], nrm[q + 2]) || 1;
+    nrm[q] /= l; nrm[q + 1] /= l; nrm[q + 2] /= l;
+  }
+  return { pos: new Float32Array(pos), nrm, idx: new Uint32Array(idx) };
 }
 
 // The skirt: a battered course of dressed stone round the drum's foot, from
@@ -669,6 +775,7 @@ export function hoard(wx, wy, wz) {
 export const PARTS = {
   Footing: { sdf: footing, min: [-1.02, -0.02, -1.02], max: [1.02, 0.3, 1.02] },
   Base: { sdf: base, min: [-1.4, BASE_CUT - 0.04, -1.4], max: [1.4, TOP + 0.12, 1.4] },
+  Drum: { sdf: drumShell, mesh: drumShellMesh, min: [-1.35, 0.45, -1.35], max: [1.35, 1.75, 1.35] },
   Lid: { sdf: lid, min: [-1.5, TOP - 0.14, -1.52], max: [1.5, TOP + 1.95, 1.5] },
   Hoard: { sdf: hoard, min: [-1.04, TOP - 0.85, -1.04], max: [1.04, TOP + 0.35, 1.04] },
 };
@@ -679,7 +786,7 @@ export function occluder(part, wx, wy, wz) {
   if (part === 'Hoard' || (len2(x, z) < CAV_R + 0.02 && y > CAV_Y - 0.02 && y < DOME_Y + 0.01 && part === 'Base')) {
     return Math.min(base(wx, wy, wz), hoard(wx, wy, wz));
   }
-  return Math.min(footing(wx, wy, wz), base(wx, wy, wz), lid(wx, wy, wz));
+  return Math.min(footing(wx, wy, wz), base(wx, wy, wz), lid(wx, wy, wz), drumShell(wx, wy, wz));
 }
 // ---------------------------------------------------------------- the paint
 
@@ -829,15 +936,33 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx, ox = x, oy = y, oz = z) {
         base = lerp3(base, hex('#F2E6E2'), (vs.k === 0 ? 0.35 : 0.15) * smoothstep(0.01, 0.04, vs.e));
         base = lerp3(base, [pal[2][0] * 0.45, pal[2][1] * 0.38, pal[2][2] * 0.45], (1 - smoothstep(0.004, 0.016, vs.e)) * 0.85);
       } else if (m === STONE) {
-        const b = drumBlock(jx, jy, jz);
+        // The courses' blocks (M138): the tone and the joints come from the
+        // same layout as the modelled blocks, from the low mesh's own point,
+        // so each dark joint lies in its modelled cut. Above and below the
+        // courses (the bands' stone, the buttresses) the old layout stays.
+        const rl = len2(ox, oz), rd = drumR(oy);
+        const inCourses = oy > SHELL_COURSES[0][0] - 0.01 && oy < SHELL_COURSES[2][1] + 0.01;
+        const sh = inCourses ? shellAt(ox, oy, oz) : null;
+        let b;
+        if (sh && rl > rd + SHELL_OUT + 0.012) {
+          // Proud stone (the buttresses): its own blocks, its level joints.
+          b = { e: sh.dv, id: hash2(Math.round(Math.atan2(ox, oz) / (Math.PI / 3)) + 60, sh.c) };
+        } else if (sh) {
+          b = sh;
+        } else {
+          b = drumBlock(jx, jy, jz);
+        }
         // Bold enough to read at the play camera, where the drum is small.
         base = lerp3(base, b.id > 0.5 ? pal[0] : pal[2], Math.abs(b.id - 0.5) * 0.9);
         base = lerp3(base, pal[0], smoothstep(0.025, 0.07, b.e) * 0.5);
-        // Joints wide and deep enough to survive the game's shade side, and
-        // the atlas's coarser texels now the rock foot and the course share
-        // it: a dark core and a soft shoulder either side.
-        const joint = 1 - smoothstep(0.016, 0.04, b.e);
+        // A dark core where the joint is cut, and a soft shoulder.
+        const joint = 1 - smoothstep(0.012, 0.03, b.e);
         base = lerp3(base, [pal[2][0] * 0.4, pal[2][1] * 0.33, pal[2][2] * 0.4], joint * 0.95);
+        // Deep in a joint, between the blocks, the core is in shade.
+        if (sh && sh.block && rl > rd - 0.03 && rl < rd + SHELL_OUT) {
+          const deep = clamp((rd + SHELL_OUT - rl) / 0.06, 0, 1);
+          base = lerp3(base, [pal[2][0] * 0.35, pal[2][1] * 0.3, pal[2][2] * 0.35], deep * 0.6);
+        }
       } else {
         // The plinth's square blocks take their tones and joints from its
         // carving; the skirt's courses from their angle.
