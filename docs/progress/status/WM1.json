@@ -4,17 +4,17 @@
   "branch": "claude/3d-world-models",
   "model": "Opus 5.5",
   "effort": "high",
-  "agent_state": "waiting",
+  "agent_state": "working",
   "task_id": "3D1-WM1-vault",
-  "task_state": "ready",
+  "task_state": "working",
   "claimed_at": "2026-12-08T20:08:31Z",
-  "lease_until": "2026-12-15T19:00:00Z",
-  "updated_at": "2026-12-15T17:29:21Z",
-  "expected_next_update_by": "2026-12-15T20:29:21Z",
+  "lease_until": "2026-12-16T07:30:00Z",
+  "updated_at": "2026-12-15T19:25:00Z",
+  "expected_next_update_by": "2026-12-15T22:30:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "b5629888e8c70673eff5c64f0eaf124590cd59a7",
-    "next_step": "M138 round 11 ready at b5629888, full checks PASS (gdlint 4.5.0, 17:28:51Z); MID-drum review fix in; waiting on the lead's verifier"
+    "next_step": "M139 acked: first item 5 (why the lead's heist budget count read 60,013), then items 1 to 4 in vault.mjs, then round 12"
   },
   "precheck": {
     "sha": "b5629888e8c70673eff5c64f0eaf124590cd59a7",
@@ -24,7 +24,7 @@
     "summary": "All checks passed."
   },
   "gate_request": null,
-  "ready_sha": "b5629888e8c70673eff5c64f0eaf124590cd59a7",
+  "ready_sha": null,
   "stop_at": "2026-12-21T21:00:00Z",
   "acks": [
     {
@@ -121,6 +121,16 @@
       "id": "M138",
       "acked_at": "2026-12-15T13:05:00Z",
       "note": "sent back, round 10: (1) regular drum courses, paint joints on the cuts; (2) no shards/fins, bevelled blocks, chunky dome, new gray views; (3) rock foot reads as rock at close + seam picture with GR1's relief; (4) inside 42 spare vault tris and heist_play <= 60,000; (5) before on main >= 61797e4f. WM1-R28 granted as an exception"
+    },
+    {
+      "id": "M99",
+      "acked_at": "2026-12-15T19:25:00Z",
+      "note": "D28 default (spires and kit kinds out of the area test, width test not loosened); superseded by M102/D29, already met (area 1.583)"
+    },
+    {
+      "id": "M139",
+      "acked_at": "2026-12-15T19:25:00Z",
+      "note": "sent back, round 11: (1) door a closed bevelled disc with a modelled frame, dome rim a solid bevelled ring, no fins; (2) gold ribs raised bands, tile courses stepped in geometry, facets smoothed; (3) block cuts around the front half of the drum; (4) rock foot: GR1 palette, broken outline, grass against it, new seam_close; (5) find why the lead's run counted 60,013 (systematic-debugging), real margin under 60,000 in the client test; pay inside the vault budget; (6) blind compare heist_play until clear, lines 3/5/7 at 2. Using systematic-debugging and receiving-code-review"
     }
   ],
   "requests": [
@@ -300,7 +310,7 @@
   "answers": [],
   "notes": "Restart of 14 December (CLAUDE.md order 1, order 10): rounds 1-2 were pushed (1dab7dcd); round 3, main merged in (3b35bf94), review fixes (61fad4b5). 3b35bf94 failed the checks on gdlint (file length), fixed by moving the D39 tests to world_model_vault_tests.gd. Was ready at 61fad4b5; M131 sent it back (resync, D40), main merged at 2e6e4a37. Full checks on f60e4091 FAILED (11:14Z): _budgets 60,006 and _rim_rocks 26/72 with the 2.4 density cut; WM1-R28 rewritten as a skip-chance cut.",
   "merged_sha": null,
-  "next_step": "M138 round 11 built: drum block courses, blunted fins, rock foot in GR1's tones with a dark ledge; probe 106/0, budgets met (heist_play 59,943); round11 evidence in; next merge main, code review, full checks, ready",
-  "heartbeat": "2026-12-15T16:40:00Z",
-  "parent_message": "WM1: 3D1-WM1-vault ready at b5629888 (M138 round 11 plus the review's MID-drum fix), full checks PASS 17:28:51Z; handoff in docs/progress/WM1.md. (No send_message tool reached @parent from this session, so recorded here.)"
+  "next_step": "M139 acked: first item 5 (why the lead's heist budget count read 60,013), then items 1 to 4 in vault.mjs, then round 12",
+  "heartbeat": "2026-12-15T19:25:00Z",
+  "parent_message": null
 }
