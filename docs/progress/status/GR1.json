@@ -9,10 +9,10 @@
   "task_state": "in_progress",
   "claimed_at": "2026-12-14T23:26:00Z",
   "lease_until": "2026-12-15T03:50:00Z",
-  "updated_at": "2026-12-15T00:50:00Z",
-  "expected_next_update_by": "2026-12-15T01:35:00Z",
+  "updated_at": "2026-12-15T00:56:00Z",
+  "expected_next_update_by": "2026-12-15T01:40:00Z",
   "long_run": null,
-  "progress_marker": "round 3 committed (3f5bc4dc: gravel-path cobbles as geometry in realm_home and builder, budget under 60,000, no mask drift); round 4 rendering: taller terraces (0.6/0.45 m) with earth risers, for the play camera",
+  "progress_marker": "round 4 rendered (taller terraces); the full ground suite found 4 failures (tests 1, 2, 7, 15) from the grid relief living in the ground mesh; the relief now goes into the props layer (same draw calls), relief tests 17/17, full ground suite re-running",
   "precheck": null,
   "gate_request": null,
   "ready_sha": null,
@@ -78,7 +78,7 @@
       "id": "GR1-R7",
       "from": "GR1",
       "to": "lead",
-      "ask": "3D1-GR1-relief's card asks for raised bevelled path stones and rock outcrops round the vault. Both sit on the play grid, which realm_kit.gd builds (owners.py: the lead), not in my file list. May I add one hook in client/world/realm_kit.gd build(), right after kg.build(...): `GroundReliefGrid.build(kg, prop, ground)` (at most 3 lines)? The new code lives in client/world/ground_relief_grid.gd (inside the task's ground_relief* glob) and writes into the existing prop and ground Geo layers, so no new node and no new draw call. Walkable heights stay as they are (a test); stones rise a few cm on trail tiles, outcrops only on blocked tiles outside the vault's footprint (WM1's seam).",
+      "ask": "3D1-GR1-relief's card asks for raised bevelled path stones and rock outcrops round the vault. Both sit on the play grid, which realm_kit.gd builds (owners.py: the lead), not in my file list. May I add one hook in client/world/realm_kit.gd build(), right after kg.build(...): `GroundReliefGrid.build(kg, prop, vault centre)` (one line)? The new code lives in client/world/ground_relief_grid.gd (inside the task's ground_relief* glob) and writes into the existing prop Geo layer (the ground's own mesh is left as it is, so the play grid's height tests hold), so no new node and no new draw call. Walkable heights stay as they are (a test); stones rise a few cm on trail tiles, outcrops only on blocked tiles outside the vault's footprint (WM1's seam).",
       "files": [
         "client/world/realm_kit.gd"
       ],
@@ -91,5 +91,5 @@
   ],
   "answers": [],
   "blocked_by": null,
-  "next_step": "Score round 4; then the full checks, the handoff, and ready. GR1-R7's default applies at 03:00Z."
+  "next_step": "Full ground suite to 0 failures; re-render round 4 with the relief in the props layer, score it; then the full checks, the handoff, and ready. GR1-R7 default applies at 03:00Z."
 }
