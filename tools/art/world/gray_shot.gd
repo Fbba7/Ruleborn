@@ -3,7 +3,8 @@ extends SceneTree
 ## alone (the scoring sheet's lines 5 and 7). Run by gray_shot.sh:
 ## GLB is the model's file, SHOT the png, VIEW "close" (front, 4.6 units
 ## across) or "low" (turned 25 degrees, low pitch, 3.4 units across), AIM_Y
-## the height the camera looks at, SHOW the node drawn ("Shut" or "Open").
+## the height the camera looks at, SHOW the node drawn ("Shut" or "Open"),
+## YAW the low view's turn in degrees (25 by default; 0 is the door).
 func _initialize() -> void:
 	_shoot()
 
@@ -65,7 +66,7 @@ func _shoot() -> void:
 	var aim := Vector3(0, aim_y, 0)
 	if view == "low":
 		cam.size = 3.4
-		var yaw := deg_to_rad(25.0)
+		var yaw := deg_to_rad(float(OS.get_environment("YAW")) if OS.get_environment("YAW") != "" else 25.0)
 		var pitch := deg_to_rad(12.0)
 		cam.look_at_from_position(aim + Vector3(sin(yaw) * cos(pitch), sin(pitch), cos(yaw) * cos(pitch)) * 20.0, aim)
 	else:

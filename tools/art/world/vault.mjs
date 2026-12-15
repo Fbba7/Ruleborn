@@ -497,16 +497,22 @@ const drumR = (wy) => DRUM_R * drumK(wy);
 const SHELL_FACE_Y = MID_Y;
 const shellR = (wy) => drumR(Math.max(wy, SHELL_FACE_Y));
 
+// The courses' vertical joints, in degrees round the drum (0 is the door),
+// mirrored either side. Every course shows joints round the front half, not
+// only beside the door (M139 item 3): no joint hides under the buttress (60)
+// or the strap (90), and the middle course's joints fall between the outer
+// courses' (a running bond).
+const SHELL_JOINTS = [[30, 45, 75, 105, 135, 165], [33, 52, 68, 90, 120, 150], [30, 45, 75, 105, 135, 165]]
+  .map((h, c) => [...h, ...(c === 1 ? [180] : []), ...h.map((a) => 360 - a).reverse()]);
+
 // A course's blocks, as [from, to] in degrees round the drum (0 is the door).
 function courseBlocks(c) {
-  const ph = SHELL_COURSES[c][2], s = SHELL_START[c];
+  const j = SHELL_JOINTS[c];
   const out = [];
-  for (let a = ph - 360; a < 360; a += 30) {
-    const lo = Math.max(a, s), hi = Math.min(a + 30, 360 - s);
-    if (hi - lo >= 8) out.push([lo, hi]);
-  }
+  for (let i = 0; i + 1 < j.length; i++) out.push([j[i], j[i + 1]]);
   return out;
 }
+const SHELL_BLOCKS = [0, 1, 2].map(courseBlocks);
 
 // Where a world point is in the courses: its course, its distance to the
 // course's level joints (dv) and to its block's ends (du, along the face),
@@ -514,20 +520,22 @@ function courseBlocks(c) {
 // paint). `block` is false in front, by the door, where the core shows.
 function shellAt(wx, wy, wz) {
   const c = wy < 0.9 ? 0 : wy < 1.3 ? 1 : 2;
-  const [y0, y1, ph] = SHELL_COURSES[c];
+  const [y0, y1] = SHELL_COURSES[c];
   const s = SHELL_START[c];
   const dv = Math.min(wy - y0, y1 - wy);
   let t = Math.atan2(wx, wz) / DEG;
   if (t < 0) t += 360;
-  const a = Math.floor((t - ph) / 30);
-  const blo = ph + 30 * a, bhi = blo + 30;
-  const lo = Math.max(blo, s), hi = Math.min(bhi, 360 - s);
-  const front = t < s || t > 360 - s;
-  const block = !front && hi - lo >= 8;
+  let k = SHELL_BLOCKS[c].findIndex(([lo, hi]) => t >= lo && t < hi);
+  const front = k < 0;
   const rf = shellR(wy) + SHELL_OUT;
-  const du = Math.min(t - lo, hi - t) * DEG * rf - SHELL_GAP;
-  const ea = block ? du + SHELL_GAP : Math.min(t - blo, bhi - t) * DEG * rf;
-  return { c, dv, du, block, front, e: Math.min(dv, ea), id: hash2((((a % 12) + 12) % 12) + 80, c) };
+  let du = 0, ea = Math.abs(Math.min(t, 360 - t) - s) * DEG * rf;
+  if (front) k = 99;
+  else {
+    const [lo, hi] = SHELL_BLOCKS[c][k];
+    du = Math.min(t - lo, hi - t) * DEG * rf - SHELL_GAP;
+    ea = du + SHELL_GAP;
+  }
+  return { c, dv, du, block: !front, front, e: Math.min(dv, ea), id: hash2(k + 80, c) };
 }
 
 // The blocks' field, for the bake: the bevelled block where there is one,
@@ -569,22 +577,31 @@ function drumShellMesh(low = false) {
     const ys = [y0, y0 + SHELL_BEV_Y, y1 - SHELL_BEV_Y, y1];
     const rm = shellR((y0 + y1) / 2) + SHELL_OUT;
     const bev = SHELL_BEV / rm / DEG, gap = SHELL_GAP / rm / DEG;
-    for (const [lo, hi] of courseBlocks(c)) {
-      const ts = [lo + gap, lo + gap + bev, (lo + hi) / 2, hi - gap - bev, hi - gap];
+    for (const [lo, hi] of SHELL_BLOCKS[c]) {
+      // A dressed block: a flat face (a middle column where the block is
+      // wide, so the face follows the drum) and four bevels down to the
+      // core, each one quad: 10 triangles, 14 with the middle column.
+      const ts = hi - lo > 20 ? [lo + gap + bev, (lo + hi) / 2, hi - gap - bev] : [lo + gap + bev, hi - gap - bev];
+      const n = ts.length;
+      const tr = [lo + gap, ...ts.slice(1, -1), hi - gap];
       const v0 = pos.length / 3;
+      // Rows: 0 the rim's foot, 1 and 2 the face, 3 the rim's top.
       for (let j = 0; j < 4; j++) {
-        for (let i = 0; i < 5; i++) {
-          const rim = j === 0 || j === 3 || i === 0 || i === 4;
+        for (let i = 0; i < n; i++) {
+          const rim = j === 0 || j === 3;
+          const t = (rim ? tr[i] : ts[i]) * DEG;
           const r = shellR(ys[j]) + (rim ? -SHELL_IN : SHELL_OUT);
-          pos.push(r * Math.sin(ts[i] * DEG), ys[j], r * Math.cos(ts[i] * DEG));
+          pos.push(r * Math.sin(t), ys[j], r * Math.cos(t));
         }
       }
+      const V = (j, i) => v0 + j * n + i;
+      // The face and the top and foot bevels.
       for (let j = 0; j < 3; j++) {
-        for (let i = 0; i < 4; i++) {
-          const v = v0 + j * 5 + i;
-          idx.push(v, v + 1, v + 6, v, v + 6, v + 5);
-        }
+        for (let i = 0; i + 1 < n; i++) idx.push(V(j, i), V(j, i + 1), V(j + 1, i + 1), V(j, i), V(j + 1, i + 1), V(j + 1, i));
       }
+      // The end bevels: the rim's corners to the face's ends.
+      idx.push(V(0, 0), V(1, 0), V(2, 0), V(0, 0), V(2, 0), V(3, 0));
+      idx.push(V(0, n - 1), V(3, n - 1), V(2, n - 1), V(0, n - 1), V(2, n - 1), V(1, n - 1));
     }
   }
   const nrm = new Float32Array(pos.length);
