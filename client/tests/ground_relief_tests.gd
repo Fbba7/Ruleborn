@@ -24,6 +24,7 @@ func run() -> void:
 	_falls_flat(isl)
 	var vale := IslandBuilder.new(Vector2i(16, 20), 11, RealmPalette.of("lanternvale"))
 	_falls_flat(vale)
+	GroundReliefGridTests.new(check).run()
 
 
 ## The play grid and the ring just outside it stay at the grid's level: the
