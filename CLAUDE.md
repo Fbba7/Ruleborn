@@ -346,6 +346,12 @@ otherwise. Orders 7, 8 and 9 stand.
   the relief task on the seat". **3D1-GR1-relief** (D40, "real form, not
   paint") takes GR1's seat, beside WM1 on 3D1-WM1-vault: still two
   builders.
+- **GR1's seat is filled again (15 December 2026).** After
+  3D1-GR1-relief merged, and after the owner's verdicts on R8 and R9, the
+  owner was asked, in the chat of the overseer session, whether the
+  standing-grass task should go on GR1's empty seat, and said: "Yes it
+  should go". **3D1-GR1-grass** (D42, D43) takes GR1's seat, beside WM1
+  on 3D1-WM1-vault: still two builders.
 
 ## 2. Never use Fable 5.1
 

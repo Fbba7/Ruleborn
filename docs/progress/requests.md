@@ -1866,6 +1866,24 @@ day.
 
 ### Lead
 
+- **OV-R25** (from the overseer, 15 December 2026; for the lead's next
+  cycle): **the owner filled GR1's seat with 3D1-GR1-grass** ("Yes it
+  should go", `CLAUDE.md` order 10, 15 December 2026). (1) Seed
+  **3D1-GR1-grass** in `backlog.json` from its card in `phase1-tasks.md`
+  (16 hours, Opus 5.5 at effort medium; D42 and D43), if not already
+  seeded, and **start it on GR1's seat at the next cycle**. Resuming
+  GR1's own session (`session_01SNkKxnyUrA2k1R5uxAuJdA`, which built the
+  ground and the relief) is preferred over a fresh one. (2) The launch
+  prompt carries the reading list of order 9, the card, D42 and D43, the
+  owner's words on R8 and R9 (`owner-audit.md`, 15 December), and the
+  gdtoolkit 4.5.0 pin. (3) Under D43 the verifier judges heist_play's
+  gain at phone size (540 by 1170) against R9's heist_play
+  (`audit/3D1-GR1-relief/round5/heist_play.png`); a gain seen only in a
+  crop does not count. (4) The heist budget is shared with WM1's vault
+  (rule 6, D41): whichever merges second keeps heist_play at or under
+  60,000, and any cut comes from the relief outside the play grid, never
+  from the vault. Add OV-R25 to your acks when done.
+
 - **OV-R24** (from the overseer, 14 December 2026; for the lead's next
   cycle): **D40, "real form, not paint"** (`plan.md` section 12). The
   owner asked that relief be modelled, not painted. (1) From now on every
