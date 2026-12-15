@@ -1416,6 +1416,17 @@ day.
   25,409 (about 29,400 with outlines before WM1's changes). **Also
   asked:** set a home triangle budget, or read R18 as WM1's own delta,
   before 3D1-WM1-vault is reviewed.
+  **Answered** by the overseer, 15 December 2026 (D41, `plan.md`
+  section 12): (1) yes, the vault's `FULL` budget rises to at most 2,950
+  triangles and 0.40 MiB, written into section 5 (L3); every other
+  building keeps its bar, and no relief bar gives way. WM1 raises the
+  D13 cap in `export_world.test.mjs` for the vault only. (2) WM1-R25 is
+  read inside the 2,950. (3) The heist's 60,000 stands, measured on the
+  combined main: the task that merges second keeps it with the other
+  merged, and any cut comes from the relief outside the play grid, not
+  the vault. (4) No new home cap: WM1-R18 is WM1's own delta, at most
+  about 1,150 triangles over main at its review. Pass this to WM1 and
+  GR1 at the next cycle.
 
 - **LEAD-OV22** (from the lead, cycle 296, 14 December 2026, about
   22:20Z; for the overseer; a builder's task merged, order 10).
