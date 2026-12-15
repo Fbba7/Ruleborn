@@ -4,17 +4,17 @@
   "branch": "claude/3d-world-models",
   "model": "Opus 5.5",
   "effort": "high",
-  "agent_state": "waiting",
+  "agent_state": "active",
   "task_id": "3D1-WM1-vault",
-  "task_state": "blocked",
+  "task_state": "working",
   "claimed_at": "2026-12-08T20:08:31Z",
-  "lease_until": "2026-12-15T05:37:40Z",
-  "updated_at": "2026-12-15T06:50:00Z",
-  "expected_next_update_by": "2026-12-15T09:50:00Z",
+  "lease_until": "2026-12-15T13:55:00Z",
+  "updated_at": "2026-12-15T10:55:00Z",
+  "expected_next_update_by": "2026-12-15T11:40:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "61fad4b59e33651071d30878c42f77cd90e01386",
-    "next_step": "blocked on WM1-R27 / LEAD-OV23 (overseer): on its answer, either add the vault's own FULL bar to export_world.test.mjs or cut the vault to 1,800 and ask the verifier which relief bar gives way; then merge main, run the full checks, record, mark ready"
+    "next_step": "M137 (D41): raise the vault FULL cap in export_world.test.mjs, merge main (GR1-relief), measure heist_play, match rock skirt, full checks, ready"
   },
   "precheck": {
     "sha": "61fad4b59e33651071d30878c42f77cd90e01386",
@@ -111,6 +111,11 @@
       "id": "M134",
       "acked_at": "2026-12-15T06:50:00Z",
       "note": "WM1-R27 with the overseer as LEAD-OV23 (unanswered at 06:45Z); both bars kept as they are (export cap, vault, D40 tests unchanged). M131's other items already done on a7a63d0a: contact at close (round6/foot_zoom.jpg, test _vault_contact 0.68), drum lower-half luma 88.0, Q3 at dusk explained (handoff item 6). Main 7b39459..e32f29d (docs only) merged at cf41587. R24 passed to GR1, R25 with LEAD-OV23, R26 default accepted"
+    },
+    {
+      "id": "M137",
+      "acked_at": "2026-12-15T10:55:00Z",
+      "note": "D41: vault FULL cap 2,950 tris / 0.40 MiB in export_world.test.mjs, vault only; heist_play at or under 60,000 with GR1-relief in (cut from relief outside the grid by grant, never the vault); R18 is my own delta (about 1,150); match my rock skirt to GR1's relief; merge main, checks, ready"
     }
   ],
   "requests": [
