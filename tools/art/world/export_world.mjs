@@ -201,7 +201,8 @@ async function exportLevel(name, spec, mod, modUrl, parts, lv) {
   mkdirSync(OUT, { recursive: true });
   const tmp = path.join(OUT, `${base}_paint.tmp.png`);
   writePng(tmp, size, size, 3, toBytes(paint, size * size * 3, (v) => v));
-  jpg(tmp, path.join(OUT, `${base}_paint.jpg`), 92);
+  // A building may set its paint's JPEG quality (`paintQuality`, default 92).
+  jpg(tmp, path.join(OUT, `${base}_paint.jpg`), spec.paintQuality ?? 92);
   writePng(path.join(OUT, `${base}_mask.png`), size, size, 4, toBytes(mask, size * size * 4, (v) => v));
   // The building's looks, all on one atlas: the module's own (the vault's
   // shut and open), or one mesh of every part.
