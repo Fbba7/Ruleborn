@@ -50,8 +50,8 @@ export const OPEN_ANGLE = -1.95;
 // (glb.mjs; D41's 0.40 MiB).
 export function MESHES(p, { merged, turned }) {
   return [
-    merged('Shut', [p.Lid, p.Footing, p.Course, p.Base, p.Drum].filter(Boolean)),
-    merged('Open', [p.Footing, p.Course, p.Base, p.Drum, turned(p.Lid, PIVOT, OPEN_ANGLE), p.Hoard].filter(Boolean)),
+    merged('Shut', [p.Lid, p.Footing, p.Course, p.Base, p.Drum, p.Door].filter(Boolean)),
+    merged('Open', [p.Footing, p.Course, p.Base, p.Drum, p.Door, turned(p.Lid, PIVOT, OPEN_ANGLE), p.Hoard].filter(Boolean)),
   ];
 }
 
@@ -400,6 +400,8 @@ function buttresses(x, y, z, wx, wy, wz) {
 function door(x, y, z) {
   if (z < 0.35 || Math.abs(x) > 0.36 || Math.abs(y - DOOR_Y) > 0.36) return 1e9;
   U(voussoirs(x, y, z), STONE);
+  // FULL's door is the Door part, modelled (M139); the base keeps its arch.
+  if (CORE_CUT) return D;
   const dy = y - DOOR_Y;
   const rr = len2(x, dy);
   // The iron leaf, domed, with a ring cut and radial plate seams.
@@ -1123,11 +1125,133 @@ export function hoard(wx, wy, wz) {
   return D;
 }
 
+// ----------------------------------------------------------- the door (M139)
+// FULL's door is its own part, modelled as an explicit mesh (M139 item 1): a
+// closed iron disc, domed a little, inside a bevelled brass frame with gold
+// bolts, and a brass wheel on four spokes round a gold boss, with the
+// Vault's star above it. The base keeps only the voussoirs at FULL; below
+// FULL its field draws the whole door. The field below matches the mesh, so
+// the bake paints each piece in its own metal.
+const DF_IN = 0.194, DF_OUT = 0.25, DF_Z0 = 0.572, DF_Z1 = 0.612, DF_BEV = 0.006, DF_BACK = 0.44;
+const DW_IN = 0.064, DW_OUT = 0.092, DW_Z0 = 0.612, DW_Z1 = 0.637, DW_BEV = 0.008;
+const DS_Y = 0.158, DS_R = 0.038;
+
+// The door's local space to the world: the drum's carving space, but grown
+// by one even factor across, so the disc stands flat and upright and does
+// not lean back with the drum's foot (M139: a closed, flat disc). Its frame
+// runs back into the drum, so no gap shows where the foot draws in.
+const KX_DOOR = 2.05;
+function doorWorld(x, y, z) {
+  return [x * KX_DOOR, Y0 + (y - Y0) * KY_DRUM, z * KX_DOOR];
+}
+
+export function doorPart(wx, wy, wz) {
+  D = 1e9;
+  M = IRON;
+  const x = wx / KX_DOOR, y = Y0 + (wy - Y0) / KY_DRUM, z = wz / KX_DOOR;
+  SCL = KX_DOOR;
+  const dy = y - DOOR_Y;
+  const rr = len2(x, dy);
+  U(Math.max(rr - DOOR_R, sphere(x, dy, z + 0.28, 0.9), 0.5 - z), IRON);
+  U(roundBox(rr - (DF_IN + DF_OUT) / 2, z - (DF_BACK + DF_Z1) / 2, 0, (DF_OUT - DF_IN) / 2, (DF_Z1 - DF_BACK) / 2, 1, DF_BEV), BRASS);
+  if (Math.abs(rr - 0.222) < 0.05) {
+    const k = Math.round(Math.atan2(x, dy) / (TAU / 8)) * (TAU / 8);
+    U(sphere(x - Math.sin(k) * 0.222, dy - Math.cos(k) * 0.222, z - DF_Z1, 0.016), GOLD);
+  }
+  U(roundBox(rr - (DW_IN + DW_OUT) / 2, z - (DW_Z0 + DW_Z1) / 2, 0, (DW_OUT - DW_IN) / 2, (DW_Z1 - DW_Z0) / 2, 1, DW_BEV), BRASS);
+  let sp = 1e9;
+  for (let k = 0; k < 4; k++) {
+    const a = k * Math.PI / 2 + Math.PI / 4;
+    sp = Math.min(sp, capsule(x, dy, z, 0, 0, 0.625, Math.sin(a) * 0.07, Math.cos(a) * 0.07, 0.625, 0.008));
+  }
+  U(sp, BRASS);
+  U(Math.max(len2(x, dy) - 0.03 * (0.66 - z) / 0.045, 0.615 - z, z - 0.66), GOLD);
+  U(smax(star5(x, dy - DS_Y, DS_R, 0.48), Math.abs(z - 0.611) - 0.011, 0.006), GOLD);
+  SCL = 1;
+  mat = M;
+  return D;
+}
+
+function doorMesh() {
+  const pos = [], idx = [];
+  const v = (p) => (pos.push(...doorWorld(p[0], DOOR_Y + p[1], p[2])), pos.length / 3 - 1);
+  const L = [];
+  const lv = (p) => (L.push(p), v(p));
+  // Each face is wound to face `want` (in the door's space), so the winding
+  // never depends on how a band was listed.
+  const face = (ids, want) => {
+    const [a, b, c] = ids.map((i) => L[i]);
+    const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], w = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+    const n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]];
+    const ok = n[0] * want[0] + n[1] * want[1] + n[2] * want[2] >= 0;
+    const t = ok ? ids : [ids[0], ...ids.slice(1).reverse()];
+    for (let i = 1; i + 1 < t.length; i++) idx.push(t[0], t[i], t[i + 1]);
+  };
+  const R = (a) => [Math.sin(a), Math.cos(a), 0];
+  const at = (cx, cy, r, a, z) => [cx + Math.sin(a) * r, cy + Math.cos(a) * r, z];
+  // A ring swept round (cx, cy) through a profile of [r, z] points, from
+  // its inner back edge over its face to its outer back edge.
+  const sweep = (n, cx, cy, prof) => {
+    const rings = prof.map(([r, z]) => Array.from({ length: n }, (_, i) => lv(at(cx, cy, r, (i * TAU) / n, z))));
+    for (let p = 0; p + 1 < prof.length; p++) {
+      const dr = prof[p + 1][0] - prof[p][0], dz = prof[p + 1][1] - prof[p][1];
+      for (let i = 0; i < n; i++) {
+        const j = (i + 1) % n, a = ((i + 0.5) * TAU) / n, r = R(a);
+        // The face's outward normal in the profile's plane: (-dz, dr).
+        const want = [-r[0] * dz, -r[1] * dz, dr];
+        face([rings[p][i], rings[p][j], rings[p + 1][j], rings[p + 1][i]], want);
+      }
+    }
+  };
+  // The leaf: a shallow cone, its edge under the frame.
+  const N = 16;
+  const c = lv([0, 0, 0.62]);
+  const edge = Array.from({ length: N }, (_, i) => lv(at(0, 0, 0.2, (i * TAU) / N, 0.5975)));
+  for (let i = 0; i < N; i++) face([c, edge[i], edge[(i + 1) % N]], [0, 0, 1]);
+  // The frame, bevelled on both edges of its face.
+  sweep(N, 0, 0, [[DF_IN, DF_Z0], [DF_IN + DF_BEV, DF_Z1], [DF_OUT - DF_BEV, DF_Z1], [DF_OUT, DF_Z0], [DF_OUT, DF_BACK]]);
+  // Eight gold bolts on the frame, each a low pyramid.
+  for (let k = 0; k < 8; k++) {
+    const a = (k * TAU) / 8, [cx, cy] = [Math.sin(a) * 0.222, Math.cos(a) * 0.222];
+    const top = lv([cx, cy, DF_Z1 + 0.02]);
+    const b = [0, 1, 2, 3].map((q) => lv(at(cx, cy, 0.016, a + Math.PI / 4 + (q * Math.PI) / 2, DF_Z1 - 0.002)));
+    for (let q = 0; q < 4; q++) {
+      const m = R(a + Math.PI / 2 + (q * Math.PI) / 2);
+      face([b[q], b[(q + 1) % 4], top], [m[0], m[1], 0.6]);
+    }
+  }
+  // The wheel and its four spokes.
+  sweep(8, 0, 0, [[DW_IN, DW_Z0], [DW_IN + DW_BEV, DW_Z1], [DW_OUT - DW_BEV, DW_Z1], [DW_OUT, DW_Z0]]);
+  for (let k = 0; k < 4; k++) {
+    const a = k * Math.PI / 2 + Math.PI / 4, r = R(a), t = [Math.cos(a), -Math.sin(a), 0], w = 0.009;
+    const P = (s, side, z) => lv([r[0] * s + t[0] * w * side, r[1] * s + t[1] * w * side, z]);
+    const [a0, a1, b0, b1] = [P(0.02, -1, 0.633), P(0.066, -1, 0.633), P(0.02, 1, 0.633), P(0.066, 1, 0.633)];
+    const [c0, c1, d0, d1] = [P(0.02, -1, 0.616), P(0.066, -1, 0.616), P(0.02, 1, 0.616), P(0.066, 1, 0.616)];
+    face([a0, a1, b1, b0], [0, 0, 1]);
+    face([c0, c1, a1, a0], [-t[0], -t[1], 0]);
+    face([b0, b1, d1, d0], [t[0], t[1], 0]);
+  }
+  // The gold boss, a six-sided cone.
+  const tip = lv([0, 0, 0.66]);
+  const boss = Array.from({ length: 6 }, (_, i) => lv(at(0, 0, 0.03, (i * TAU) / 6, 0.615)));
+  for (let i = 0; i < 6; i++) {
+    const m = R(((i + 0.5) * TAU) / 6);
+    face([boss[i], boss[(i + 1) % 6], tip], [m[0], m[1], 1]);
+  }
+  // The star above the wheel, its front a low pyramid on its ten corners.
+  const sc = lv([0, DS_Y, 0.622]);
+  const s = DS_R / 0.205;
+  const corners = STAR_CORNERS.map(([px, py]) => lv([px * s, DS_Y + py * s, 0.6]));
+  for (let i = 0; i < corners.length; i++) face([sc, corners[i], corners[(i + 1) % corners.length]], [0, 0, 1]);
+  return finishMesh(pos, idx);
+}
+
 export const PARTS = {
   Footing: { sdf: footing, min: [-1.02, -0.02, -1.02], max: [1.02, 0.3, 1.02] },
   Course: { sdf: course, mesh: courseMesh, meshLow: () => courseMesh(true), min: [-0.95, 0.02, -0.95], max: [0.95, 0.26, 0.95] },
   Base: { sdf: base, sdfLow: baseLow, min: [-1.4, BASE_CUT - 0.04, -1.4], max: [1.4, TOP + 0.12, 1.4] },
   Drum: { sdf: drumShell, mesh: drumShellMesh, meshLow: () => drumShellMesh(true), min: [-1.35, 0.45, -1.35], max: [1.35, 1.75, 1.35] },
+  Door: { sdf: doorPart, mesh: doorMesh, min: [-0.62, 0.3, 0.7], max: [0.62, 1.7, 1.5] },
   Lid: { sdf: lidFull, sdfLow: lid, mesh: lidMesh, min: [-1.5, TOP - 0.14, -1.52], max: [1.5, TOP + 1.95, 1.5] },
   Hoard: { sdf: hoard, min: [-1.04, TOP - 0.85, -1.04], max: [1.04, TOP + 0.35, 1.04] },
 };
@@ -1140,7 +1264,8 @@ export function occluder(part, wx, wy, wz, low = false) {
   if (part === 'Hoard' || (len2(x, z) < CAV_R + 0.02 && y > CAV_Y - 0.02 && y < DOME_Y + 0.01 && part === 'Base')) {
     return Math.min(b(wx, wy, wz), hoard(wx, wy, wz));
   }
-  return Math.min(footing(wx, wy, wz), course(wx, wy, wz), b(wx, wy, wz), (low ? lid : lidFull)(wx, wy, wz), drumShell(wx, wy, wz));
+  return Math.min(footing(wx, wy, wz), course(wx, wy, wz), b(wx, wy, wz), (low ? lid : lidFull)(wx, wy, wz), drumShell(wx, wy, wz),
+    low ? 1e9 : doorPart(wx, wy, wz));
 }
 // ---------------------------------------------------------------- the paint
 

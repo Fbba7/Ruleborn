@@ -79,14 +79,14 @@
         "mid": {
           "size": 256,
           "tris": {
-            "body": 688
+            "body": 499
           },
           "files": [
             "hearth_mid.glb",
             "hearth_mid_mask.png",
             "hearth_mid_paint.jpg"
           ],
-          "bytes": 78476
+          "bytes": 67492
         }
       },
       "source": "tools/art/world/hearth.mjs",
@@ -109,14 +109,14 @@
         "mid": {
           "size": 256,
           "tris": {
-            "body": 384
+            "body": 370
           },
           "files": [
             "pylon_life_mid.glb",
             "pylon_life_mid_mask.png",
             "pylon_life_mid_paint.jpg"
           ],
-          "bytes": 84473
+          "bytes": 82594
         }
       },
       "source": "tools/art/world/pylon_life.mjs",
@@ -187,15 +187,15 @@
         "full": {
           "size": 512,
           "tris": {
-            "shut": 2655,
-            "open": 2939
+            "shut": 2626,
+            "open": 2910
           },
           "files": [
             "vault.glb",
             "vault_mask.png",
             "vault_paint.jpg"
           ],
-          "bytes": 430434
+          "bytes": 435026
         },
         "mid": {
           "size": 256,
@@ -212,7 +212,7 @@
         }
       },
       "source": "tools/art/world/vault.mjs",
-      "source_sha1": "679050c37e8df14cb03320fc9068117a251a65d1"
+      "source_sha1": "bd2b4848642c8381869ed31e78b56f1195816b4a"
     },
     "ward_lantern_glare": {
       "levels": {
@@ -231,14 +231,14 @@
         "mid": {
           "size": 256,
           "tris": {
-            "body": 419
+            "body": 372
           },
           "files": [
             "ward_lantern_glare_mid.glb",
             "ward_lantern_glare_mid_mask.png",
             "ward_lantern_glare_mid_paint.jpg"
           ],
-          "bytes": 84289
+          "bytes": 77358
         }
       },
       "source": "tools/art/world/ward_lantern_glare.mjs",
@@ -261,14 +261,14 @@
         "mid": {
           "size": 256,
           "tris": {
-            "body": 413
+            "body": 363
           },
           "files": [
             "ward_static_coil_mid.glb",
             "ward_static_coil_mid_mask.png",
             "ward_static_coil_mid_paint.jpg"
           ],
-          "bytes": 87536
+          "bytes": 85485
         }
       },
       "source": "tools/art/world/ward_static_coil.mjs",

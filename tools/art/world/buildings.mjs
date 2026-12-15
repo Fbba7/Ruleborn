@@ -34,6 +34,9 @@ export const BUILDINGS = {
       // The drum's block courses, an explicit mesh (M138): kept whole at
       // FULL, left out at MID, where the base's drum stands in.
       Drum: { crease: 35 },
+      // The door, an explicit mesh (M139): a closed disc in a bevelled
+      // frame, kept whole at FULL; MID's base draws its door.
+      Door: { crease: 35 },
     },
     tris: {
       // D40: the joints, the rock foot and the door-frame stones are modelled
@@ -41,16 +44,16 @@ export const BUILDINGS = {
       // M138: the blocks are the Drum part's, so the base needs fewer.
       // M138 round 11: the course takes its share from the footing, and the
       // base gets 40 more (its stagger kept), paid by the lid and the hoard.
-      full: { Footing: 440, Course: 240, Base: 740, Lid: 760, Hoard: 285, Drum: 800 },
+      full: { Footing: 400, Course: 240, Base: 480, Lid: 760, Hoard: 285, Drum: 800, Door: 400 },
       // MID's drum is a plain band of 30 (the decimated core alone caved
       // in), paid by the base, whose drum it hides, and the lid.
-      mid: { Footing: 30, Course: 18, Base: 118, Lid: 120, Hoard: 100, Drum: 30 },
+      mid: { Footing: 30, Course: 18, Base: 118, Lid: 120, Hoard: 100, Drum: 30, Door: 0 },
     },
   },
   hearth: {
     module: './hearth.mjs',
     parts: { Body: { cell: 0.012, underside: 0.006 } },
-    tris: { full: { Body: 1780 }, mid: { Body: 690 } },
+    tris: { full: { Body: 1780 }, mid: { Body: 500 } },
   },
   star_well: {
     module: './star_well.mjs',
@@ -82,7 +85,7 @@ export const BUILDINGS = {
       Body: { cell: 0.01, underside: 0.006, crease: 50 },
       Crest: { cell: 0.008, crease: 50 },
     },
-    tris: { full: { Body: 1500, Crest: 280 }, mid: { Body: 340, Crest: 80 } },
+    tris: { full: { Body: 1500, Crest: 280 }, mid: { Body: 300, Crest: 70 } },
   },
   ward_static_coil: {
     module: './ward_static_coil.mjs',
@@ -90,7 +93,7 @@ export const BUILDINGS = {
       Body: { cell: 0.008, underside: 0.006, crease: 50 },
       Orb: { cell: 0.008, crease: 50 },
     },
-    tris: { full: { Body: 1560, Orb: 220 }, mid: { Body: 350, Orb: 70 } },
+    tris: { full: { Body: 1560, Orb: 220 }, mid: { Body: 300, Orb: 65 } },
   },
   ward_lantern_glare: {
     module: './ward_lantern_glare.mjs',
@@ -98,7 +101,7 @@ export const BUILDINGS = {
       Body: { cell: 0.008, underside: 0.006, crease: 50 },
       Lantern: { cell: 0.007, crease: 50 },
     },
-    tris: { full: { Body: 1420, Lantern: 360 }, mid: { Body: 330, Lantern: 90 } },
+    tris: { full: { Body: 1420, Lantern: 360 }, mid: { Body: 290, Lantern: 85 } },
   },
 };
 
