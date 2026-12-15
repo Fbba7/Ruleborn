@@ -4,15 +4,15 @@
   "branch": "claude/3d-ground",
   "model": "Opus 5.5",
   "effort": "high",
-  "agent_state": "waiting",
+  "agent_state": "active",
   "task_id": "3D1-GR1-relief",
-  "task_state": "ready",
-  "claimed_at": "2026-12-14T23:26:00Z",
-  "lease_until": "2026-12-15T03:50:00Z",
-  "updated_at": "2026-12-15T01:43:00Z",
-  "expected_next_update_by": "2026-12-15T02:28:00Z",
+  "task_state": "claimed",
+  "claimed_at": "2026-12-15T06:43:18Z",
+  "lease_until": "2026-12-15T09:43:18Z",
+  "updated_at": "2026-12-15T06:43:18Z",
+  "expected_next_update_by": "2026-12-15T07:28:18Z",
   "long_run": null,
-  "progress_marker": "ready at c852ac9e: full checks PASS (01:40:59Z, recorded); owners diff: only realm_kit.gd (GR1-R7, granted M133); main 884bdb67 included; GR1-R8 (Q5) open with its default",
+  "progress_marker": "restart cycle 300 on M135: claimed; merging main, then vault rocks vs WM1-R24's rounded square (Chebyshev 0.90), blocked-only outcrops, rock test, q5 files, re-render",
   "precheck": {
     "sha": "c852ac9e53df8b801df573483fd8c786d58af7ca",
     "state": "PASS",
@@ -21,7 +21,7 @@
     "summary": "All checks passed."
   },
   "gate_request": null,
-  "ready_sha": "c852ac9e53df8b801df573483fd8c786d58af7ca",
+  "ready_sha": null,
   "stop_at": "2026-12-21T21:00:00Z",
   "acks": [
     "M111",
@@ -33,6 +33,7 @@
     "M130",
     "M132",
     "M133",
+    "M135",
     "M75",
     "OV-R22"
   ],
@@ -108,7 +109,8 @@
       "due": "2026-12-15T04:00:00Z",
       "default": "The task goes to review with the rise documented (GR1.md, q5.json). If it is refused, I drop the lane stones inside the play grid (they stay on gravel paths and off the grid), which returns Q5 to main's 6.22%; or mask_pass.gd's owner classes the relief as path.",
       "escalate_to": "overseer",
-      "state": "open"
+      "state": "granted",
+      "answer": "Granted by the lead, M135 (cycle 299): lane stones are the card's paving; Q5 6.84% accepted."
     }
   ],
   "answers": [],
