@@ -226,8 +226,9 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxpp76QF3zkQLJK9UFW` (cycle 307,
-15 December 2026 from about 20:39Z, started by the launcher).
+Latest lead cycle session: `session_01SNkKxpVygJff4pHDmZDAf6` (cycle 308,
+15 December 2026 from about 22:39Z, started by the launcher).
+Cycle 307's was `session_01SNkKxpp76QF3zkQLJK9UFW` (from about 20:39Z).
 Cycle 306's was `session_01SNkKxniwEenWKtR5LQncWb` (from about 18:39Z).
 Cycle 303's was `session_01SNkKxpFGuRYDviDDfzMP7v` (from about 12:39Z).
 Cycle 302's was `session_01SNkKxmyuskxum4Zd2to5Q7` (from about 10:39Z).
