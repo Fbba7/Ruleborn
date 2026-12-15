@@ -1,14 +1,14 @@
 // The Vault, sculpted in code (3D quality plan, task H): a strongbox of
-// dressed stone on an eight-sided plinth, girt in brass, its iron door
+// dressed stone on a stepped square plinth, girt in brass, its iron door
 // wheel-locked, its dome scaled in the realm's roof colour, ribbed and
-// crowned in gold, on a patch of flagstones. Two braziers burn before it.
+// crowned in gold, on a foot of rough rock. Two braziers burn before it.
 // When open the dome swings back on its hinge and shows the hoard.
 //
 // Units are the game's world units (one tile is about 1.84 wide here); the
 // foot is at y = 0 and the door faces +z.
 //
 // The objective is the realm's largest building (plan section 12, D20): its
-// flagstone pad and plinth keep to its tile, and everything above the plinth
+// rock foot and plinth keep to its tile, and everything above the plinth
 // is grown. The drum, its door and the hoard are carved in a smaller space
 // and drawn KY_DRUM times taller about the plinth's top, KX_DRUM times wider
 // at its foot and flaring to KX_DRUM_TOP times at its top, so the base keeps
@@ -375,14 +375,14 @@ function drumSpace(x, y, z) {
 }
 
 // The skirt: a battered course of dressed stone round the drum's foot, from
-// the plinth's upper tread up to a lit ledge, so the wide drum stands on
+// the plinth's tread up to a lit ledge, so the wide drum stands on
 // stone as wide as it, not on its narrow foot. It starts inside the
-// plinth's upper course, so the plinth's treads show round it (3D1-WM1-vault),
+// plinth's dressed course, so the course's tread shows round it (3D1-WM1-vault),
 // and below FOOT_Y it keeps inside D20's foot. In front a step is cut to the
 // door's threshold.
 const SKIRT_A = 0.79, SKIRT_BATTER = 1.2, SKIRT_Y = 0.15, SKIRT_FOOT = COURSE_Y1;
 // The base (drum, skirt, buttresses) stops at BASE_CUT, a little inside the
-// plinth's lower course, so its open foot never shows.
+// rock foot's top, so its open foot never shows.
 const BASE_CUT = 0.1;
 const SKIRT_JOINT_Y = (SKIRT_FOOT + LEDGE_Y) / 2;
 function skirtSdf(x, y, z) {
@@ -430,9 +430,9 @@ function sconceLocal(wx, wy, wz) {
   return [(wx - cx) / SCONCE_K, 0.34 + (wy - SCONCE_Y) / SCONCE_K, (wz - cz) / SCONCE_K, s];
 }
 
-// The pad and the plinth, a part of their own (3D1-WM1-vault): meshed apart
-// from the drum, they keep their own triangles, so the plinth's square
-// courses and lit corners survive the MID level's cut instead of melting
+// The rock foot and the plinth's dressed course, a part of their own
+// (3D1-WM1-vault, D40): meshed apart from the drum, they keep their own
+// triangles, so the course's square blocks and lit corners survive the MID level's cut instead of melting
 // into the skirt.
 export function footing(wx, wy, wz) {
   D = 1e9;
@@ -471,8 +471,8 @@ export function base(wx, wy, wz) {
   SCL = SCONCE_K;
   brazier(wx, wy, wz);
   SCL = 1;
-  // Cut flat inside the plinth's lower course: the footing part draws the
-  // plinth, and this cut's cap is dropped like an underside.
+  // Cut flat inside the rock foot's top: the footing part draws the foot
+  // and the plinth, and this cut's cap is dropped like an underside.
   D = Math.max(D, BASE_CUT - wy);
   mat = M;
   return D;

@@ -2,7 +2,8 @@
 // one's sculpt module and, per part, its meshing grid cell and its
 // triangle budget at each detail level. A building's looks (its meshes in
 // the .glb) stay within the plan's ~1,800 triangles at FULL and ~700 at
-// MID (plan section 5).
+// MID (plan section 5), save the vault's FULL, whose modelled relief (D40)
+// takes it to about 2,900 (its tris below).
 //
 // A module exports PARTS (its signed distance fields and their boxes),
 // `mat`, `paint`, `occluder` and, if it has more than one look, MESHES:
@@ -18,8 +19,8 @@ export const BUILDINGS = {
   vault: {
     module: './vault.mjs',
     parts: {
-      // The pad and the plinth apart from the drum, so the plinth's
-      // courses keep their corners at MID (3D1-WM1-vault); the base's cut
+      // The rock foot and the plinth apart from the drum, so the plinth's
+      // course keeps its corners at MID (3D1-WM1-vault); the base's cut
       // foot, hidden in the plinth, is dropped like an underside.
       Footing: { cell: 0.01, underside: 0.006 },
       Base: { cell: 0.014, underside: 0.12 },

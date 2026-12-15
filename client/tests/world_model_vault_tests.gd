@@ -122,6 +122,24 @@ static func section_points(verts: PackedVector3Array, idx: Variant, y: float) ->
 	return out
 
 
+## How far a section's four faces stand from the vault's axis: on each face
+## (points more than 0.6 out, within 0.6 of its middle) the median of its
+## points' distance, so a crevice or a corner does not move it; the four
+## faces' mean.
+static func face_reach(pts: PackedVector2Array) -> float:
+	var total := 0.0
+	for f in 4:
+		var out := []
+		for q: Vector2 in pts:
+			var a := [q.y, -q.y, q.x, -q.x][f] as float
+			var b := q.x if f < 2 else q.y
+			if a > 0.6 and absf(b) < 0.6:
+				out.append(a)
+		out.sort()
+		total += float(out[out.size() / 2]) if out.size() > 0 else 0.0
+	return total / 4.0
+
+
 ## The farthest a section's points in the angle band a0..a1 (from +z, either
 ## side) stand from the vault's axis.
 static func sector_reach(pts: PackedVector2Array, a0: float, a1: float) -> float:
@@ -171,7 +189,9 @@ func _vault_relief() -> void:
 ## foot meets the ground at its footprint's edge (GR1-relief meets it there),
 ## rises into the plinth with a real slope, and is broken by crevices: its
 ## front face, between the ground and the dressed course, carries several
-## recessed runs.
+## recessed runs. The slope is measured on the mesh's cut: its faces stand at
+## least 0.02 further in at y 0.09 than at the ground (y 0.01), where a
+## straight-walled pad or slab stands no further in.
 func _vault_rock_foot() -> void:
 	var v := WorldModel.vault(false, "heart", BuildingKit.FULL)
 	var verts: PackedVector3Array = v.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
@@ -191,11 +211,15 @@ func _vault_rock_foot() -> void:
 				inner.append(p.y)
 	var rise := _mean(inner) - _mean(outer)
 	var crevices := recess_runs(verts, 2, 1.0, 0.01, 0.09, 0.7, 0.012, 0.05)
+	var idx: Variant = v.mesh.surface_get_arrays(0)[Mesh.ARRAY_INDEX]
+	var batter := face_reach(section_points(verts, idx, 0.01)) - face_reach(section_points(verts, idx, 0.09))
 	v.free()
-	var ok := reach >= 0.9 and reach <= 0.95 and low <= 0.005 and rise >= 0.03 and crevices >= 4
+	var ok := (reach >= 0.9 and reach <= 0.95 and low <= 0.005 and rise >= 0.03 and batter >= 0.02
+			and crevices >= 4)
 	check.call("the Vault stands on a modelled rock foot (D40): it reaches its footprint's edge (0.9 to 0.95) at the "
-			+ "ground, rises at least 0.03 into the plinth, and its front is broken by at least four crevices "
-			+ "(3D1-WM1-vault)", ok, "reach %.3f, lowest %.3f, rise %.3f, crevices %d" % [reach, low, rise, crevices])
+			+ "ground, rises at least 0.03 into the plinth, its faces sloping at least 0.02 in from the ground to "
+			+ "0.09 up, and its front is broken by at least four crevices (3D1-WM1-vault)", ok,
+			"reach %.3f, lowest %.3f, rise %.3f, batter %.3f, crevices %d" % [reach, low, rise, batter, crevices])
 
 
 ## Line 3 at close (M131): the Vault sits on the ground, not on it. Its

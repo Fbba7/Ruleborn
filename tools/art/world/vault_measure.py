@@ -9,7 +9,8 @@ work/heist_play/id.png and shot.png and prints JSON:
 - area: the vault's pixels; ratio: over the hearth's (BUILDING index 3),
   D20 and D29's bar of at least 1.5;
 - rim_row: the vault's widest row from its top (the dome's rim over the
-  drum), drum_rows: the rows from there to its foot;
+  drum; at today's play camera the rock foot's corners are narrower, so it
+  is the rim), drum_rows: the rows from there to its foot;
 - lower_luma: the mean luma of the vault's pixels over the lower half of
   those rows, M121's bar of at least 70.
 """
@@ -32,10 +33,14 @@ def vault_measure(folder: Path) -> dict:
     hearth = int(((cls == M.BUILDING) & (idx == HEARTH)).sum())
     width = vault.sum(axis=1)
     rows = np.nonzero(width)[0]
+    if rows.size == 0:
+        raise SystemExit(f"vault_measure: no vault pixels in {folder / 'id.png'}")
     top, bottom = int(rows[0]), int(rows[-1])
     rim = int(np.argmax(width))
     mid = rim + (bottom - rim) // 2
     lower = vault[mid:bottom + 1]
+    if not lower.any():
+        raise SystemExit(f"vault_measure: no vault pixels below the rim in {folder / 'id.png'}")
     return {
         "area": int(vault.sum()),
         "hearth": hearth,
@@ -48,4 +53,10 @@ def vault_measure(folder: Path) -> dict:
 
 
 if __name__ == "__main__":
-    print(json.dumps(vault_measure(Path(sys.argv[1]) / "work" / "heist_play")))
+    if len(sys.argv) != 2:
+        raise SystemExit(__doc__)
+    shots = Path(sys.argv[1]) / "work" / "heist_play"
+    for name in ("id.png", "shot.png"):
+        if not (shots / name).is_file():
+            raise SystemExit(f"vault_measure: {shots / name} is missing")
+    print(json.dumps(vault_measure(shots)))
