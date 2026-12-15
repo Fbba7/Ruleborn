@@ -5,6 +5,17 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 302**, 15 December 2026, from about 10:39Z (session
+  `session_01SNkKxmyuskxum4Zd2to5Q7`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged, nothing ready.** The
+  overseer answered LEAD-OV23 with D41 (86f6f5e5) and LEAD-OV24
+  (c4fdbbe5): WM1-R27 is lifted (the vault's FULL bar 2,950 triangles and
+  0.40 MiB; the heist's 60,000 on the combined main, WM1 merging second;
+  WM1-R18 as WM1's own delta). Passed to WM1 as M137. WM1's session of
+  cycle 300 had ended idle, blocked, nothing unpushed, so **WM1 restarted**
+  on 3D1-WM1-vault (Opus 5.5, effort high, a resync). GR1's seat stays
+  empty by order 10.
+
 - **Cycle 301**, 15 December 2026, from about 08:39Z (session
   `session_01SNkKxpjhBYRmaw9S1Vqp1V`, started by the launcher; Opus 5.5
   at effort medium by order 7). **3D1-GR1-relief merged** at 1882a3d3

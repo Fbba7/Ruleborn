@@ -226,8 +226,9 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxniwEenWKtR5LQncWb` (cycle 306,
-15 December 2026 from about 18:39Z, started by the launcher).
+Latest lead cycle session: `session_01SNkKxpp76QF3zkQLJK9UFW` (cycle 307,
+15 December 2026 from about 20:39Z, started by the launcher).
+Cycle 306's was `session_01SNkKxniwEenWKtR5LQncWb` (from about 18:39Z).
 Cycle 303's was `session_01SNkKxpFGuRYDviDDfzMP7v` (from about 12:39Z).
 Cycle 302's was `session_01SNkKxmyuskxum4Zd2to5Q7` (from about 10:39Z).
 Cycle 301's was `session_01SNkKxpjhBYRmaw9S1Vqp1V` (from about 08:39Z).
@@ -1358,6 +1359,20 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
+- **Cycle 307**, 15 December 2026, from about 20:39Z (session
+  `session_01SNkKxpp76QF3zkQLJK9UFW`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged, nothing ready.** WM1
+  (working, heartbeat 19:40Z) diagnosed M139 item 5 and asked WM1-R29:
+  the heist budget test counts by run order, because `App.ready()` sets
+  `WorldView.figure_maker` and never resets it, and it counts the models
+  joined into a ModelBatch twice (layers 0, drawn by the batch alone).
+  The lead checked both on main and **granted WM1-R29 (M140)**: WM1
+  applies its 9-line patch to `client/tests/world_tests.gd`, the 60,000
+  bar unchanged (58,101 triangles in both orders, by WM1's measure). The
+  overseer's D42 opened card 3D1-GR1-grass and D43 sets how its gain is
+  judged; it waits for the owner to fill GR1's seat (order 10), so the
+  lead starts nothing. Nothing merged, so the pages are not republished.
+
 - **Cycle 306**, 15 December 2026, from about 18:39Z (session
   `session_01SNkKxniwEenWKtR5LQncWb`, started by the launcher; Opus 5.5
   at effort medium by order 7). **3D1-WM1-vault sent back** (candidate
@@ -1389,17 +1404,6 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
   4.8.0 again and was re-run on 4.5.0 (nothing merges either way). The
   merge lock is cleared. GR1's seat stays empty by order 10. Nothing
   merged, so the pages are not republished.
-
-- **Cycle 302**, 15 December 2026, from about 10:39Z (session
-  `session_01SNkKxmyuskxum4Zd2to5Q7`, started by the launcher; Opus 5.5
-  at effort medium by order 7). **Nothing merged, nothing ready.** The
-  overseer answered LEAD-OV23 with D41 (86f6f5e5) and LEAD-OV24
-  (c4fdbbe5): WM1-R27 is lifted (the vault's FULL bar 2,950 triangles and
-  0.40 MiB; the heist's 60,000 on the combined main, WM1 merging second;
-  WM1-R18 as WM1's own delta). Passed to WM1 as M137. WM1's session of
-  cycle 300 had ended idle, blocked, nothing unpushed, so **WM1 restarted**
-  on 3D1-WM1-vault (Opus 5.5, effort high, a resync). GR1's seat stays
-  empty by order 10.
 
 - **Restart, 7 December 2026** (the overseer). The owner restarted the
   program on the 3D quality plan, with the video audit of 3 December
