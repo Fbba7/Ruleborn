@@ -54,9 +54,10 @@ export const BUILDINGS = {
       // M138 round 11: the course takes its share from the footing, and the
       // base gets 40 more (its stagger kept), paid by the lid and the hoard.
       // M139: the boulders (Rocks, 120) are paid by the footing (400 to 300),
-      // whose corners they now cover. The braziers (Sconce, 70), modelled
-      // apart from the base, are paid by the base (480 to 430, the braziers
-      // no longer in it) and the hoard (285 to 270).
+      // whose corners they now cover. The braziers (Sconce, 60), modelled
+      // apart from the base, are paid by the base (480 to 460, the braziers
+      // no longer in it; below 460 it covers the drum's course joint), the
+      // hoard (285 to 262) and the footing (300 to 292).
       full: { Footing: 292, Course: 240, Base: 460, Lid: 760, Hoard: 262, Drum: 800, Door: 400, Rocks: 120, Sconce: 60 },
       // MID's drum is a plain band of 30 (the decimated core alone caved
       // in), paid by the base, whose drum it hides, and the lid.
