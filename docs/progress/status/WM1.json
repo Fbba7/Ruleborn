@@ -8,13 +8,13 @@
   "task_id": "3D1-WM1-vault",
   "task_state": "working",
   "claimed_at": "2026-12-08T20:08:31Z",
-  "lease_until": "2026-12-15T05:02:57Z",
-  "updated_at": "2026-12-15T01:02:57Z",
-  "expected_next_update_by": "2026-12-15T02:02:57Z",
+  "lease_until": "2026-12-15T05:37:40Z",
+  "updated_at": "2026-12-15T01:37:40Z",
+  "expected_next_update_by": "2026-12-15T02:37:40Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "61fad4b59e33651071d30878c42f77cd90e01386",
-    "next_step": "M131 resync built (rounds 4-7 in the audit folder, 3699651b, main 884bdb67 merged at 403cfb9b); full checks running on 403cfb9b; next: record, handoff, ready"
+    "next_step": "MID drum test fixed by a modelled strap clasp (round 8, a7a63d0a); full checks running on a7a63d0a; next: record, ready"
   },
   "precheck": {
     "sha": "61fad4b59e33651071d30878c42f77cd90e01386",

@@ -1,9 +1,9 @@
 # WM1 world models: progress
 
-- Status: 3D1-WM1-vault, resync of M131 (D40, relief as geometry); ready at 7372932f once the full checks pass, waiting for the verifier.
+- Status: 3D1-WM1-vault, resync of M131 (D40, relief as geometry); ready at a7a63d0a once the full checks pass (running), then the verifier.
 - Earlier: 3D1-WM1-hero-piece merged at cec2fbe6; 3D1-WM1-buildings merged at fb8e52d6.
 - Progress: 2 of 3 tasks merged; the third is ready again.
-- Done: rounds 4 to 7 on the vault for M131 (`docs/art/3d-quality/audit/3D1-WM1-vault/round4` to `round7`, before pictures in `before_m131`); main 884bdb67 merged in.
+- Done: rounds 4 to 8 on the vault for M131 (`docs/art/3d-quality/audit/3D1-WM1-vault/round4` to `round8`, before pictures in `before_m131`); main 884bdb67 merged in.
 - Next: the verifier's blind review; any send-back.
 - Blocked by: none.
 - Owner decision needed: none.
@@ -12,41 +12,41 @@
 |---|---:|---|---|
 | 3D1-WM1-hero-piece | 16 | merged at cec2fbe6 | `docs/art/3d-quality/audit/hero/round1` to `round4`; handoff below |
 | 3D1-WM1-buildings | | merged at fb8e52d6 | `docs/art/3d-quality/audit/buildings/` (the vault in `vault/round34`); handoff below |
-| 3D1-WM1-vault | | ready (M131 resync) | `docs/art/3d-quality/audit/3D1-WM1-vault/round1` to `round7`; handoff below |
+| 3D1-WM1-vault | | ready (M131 resync) | `docs/art/3d-quality/audit/3D1-WM1-vault/round1` to `round8`; handoff below |
 
 ## Handoff
 
 ### 3D1-WM1-vault: M131 resync (D40), ready again
 
-- **Ready:** ready_sha `7372932f`. Main is merged in twice: 07757ed5 at 2e6e4a37 (kept `GroundTests` and `WorldModelVaultTests` beside each other), and 884bdb67 (docs only) at 403cfb9b. Full checks: CHECKS. `owners.py diff`: every changed path is inside the task's files. Code review (a separate reviewer, 61fad4b5..403cfb9b): ready with fixes, no Critical. Fixed at 7372932f: the rock foot's "rise" alone was vacuous (the old flat pad scores 0.050), so `_vault_rock_foot` now also measures the batter on the mesh's cut, the faces at least 0.02 further in at y 0.09 than at the ground (new 0.039, old -0.003: the old foot fails); stale comments on the pad and the plinth's courses (vault.mjs, buildings.mjs, whose header now names the vault's FULL budget); `vault_measure.py` stops with a message on a missing file, no vault pixels or none below the rim, instead of an IndexError or NaN. The comment edits leave vault.glb, its paint and mask byte-identical (only the manifest's source hash moves). Left as they are, said here: `buttresses()` mixes `onCourse` in world units with `inCourse / SCL` (harmless at today's shapes; changing it would move the mesh after the rounds were judged); the relief test's front and side runs sit at their bar of 3, and the contact ratio 0.04 under its bar, so a re-decimation could tip them (a fail would be real news, not noise to loosen); the contact patch, at radius 1.0 for the rock foot, darkens about 0.06 of the next tile's edge.
-- **Rounds** (each with its stills, compares against `before_m131` and notes): `round4` (`c95459b2`), `round5` (`46a969db`), `round6` (`2a4a1ed2`, with the untextured mesh views), `round7` (`77bead02`). `before_m131` is main's vault (3db83f74) on main 07757ed5, at the same settings.
+- **Ready:** ready_sha `a7a63d0a`. Main is merged in twice: 07757ed5 at 2e6e4a37 (kept `GroundTests` and `WorldModelVaultTests` beside each other), and 884bdb67 (docs only) at 403cfb9b. Full checks: CHECKS. **The MID drum test, fixed at a7a63d0a:** the full checks on 403cfb9b and 7372932f failed one client test, `_vault_drum` at level 1 (MID): dome 1.22, drum 0.52, ratio 2.35 (at most 1.15, M121). The drum was full width, but at MID's budget the decimator kept only the two course-joint rings M131 modelled (world y about 0.72 and 1.30), so no vertex fell in the test's band (y 0.85 to 1.15). A brass clasp is now modelled on each strap at the middle course; it holds the girth there at MID too (level 1 ratio 1.05, level 0 1.07). The test is unchanged. Round 8 holds its pictures and measures. `owners.py diff`: every changed path is inside the task's files. Code review (a separate reviewer, 61fad4b5..403cfb9b): ready with fixes, no Critical. Fixed at 7372932f: the rock foot's "rise" alone was vacuous (the old flat pad scores 0.050), so `_vault_rock_foot` now also measures the batter on the mesh's cut, the faces at least 0.02 further in at y 0.09 than at the ground (new 0.039, old -0.003: the old foot fails); stale comments on the pad and the plinth's courses (vault.mjs, buildings.mjs, whose header now names the vault's FULL budget); `vault_measure.py` stops with a message on a missing file, no vault pixels or none below the rim, instead of an IndexError or NaN. The comment edits leave vault.glb, its paint and mask byte-identical (only the manifest's source hash moves). Left as they are, said here: `buttresses()` mixes `onCourse` in world units with `inCourse / SCL` (harmless at today's shapes; changing it would move the mesh after the rounds were judged); the relief test's front and side runs sit at their bar of 3, and the contact ratio 0.02 under its bar, so a re-decimation could tip them (a fail would be real news, not noise to loosen); the contact patch, at radius 1.0 for the rock foot, darkens about 0.06 of the next tile's edge.
+- **Rounds** (each with its stills, compares against `before_m131` and notes): `round4` (`c95459b2`), `round5` (`46a969db`), `round6` (`2a4a1ed2`, with the untextured mesh views), `round7` (`77bead02`), `round8` (`a7a63d0a`, the clasp; its pictures read as round 7's). `before_m131` is main's vault (3db83f74) on main 07757ed5, at the same settings.
 - **M131's items.**
   1. **D40, relief as geometry** (`tools/art/world/vault.mjs`). The plinth course's block joints are V-cuts 0.022 deep, the drum's course and block joints 0.016, the rock's 0.01. Ten proud voussoirs frame the door. The drum's faces are flat, with chipped arrises between them. The paint draws each joint from the game mesh's own point, so a painted line sits in its groove (paint as well, not paint alone). Test `_vault_relief`. The untextured mesh is in `round6/gray_close.jpg`, `gray_play.jpg` and `gray_low.jpg`, main on the left.
   2. **D40, the footing.** A rock skirt of boulders with crevices, battered inward 0.3 per metre, grows into a chunky stepped plinth: one course of big bevelled blocks, corner blocks wrapping each corner. All of it is inside the vault's footprint. Test `_vault_rock_foot` (reach 0.929, rise 0.069, 5 crevices).
      - **The apron edge, for 3D1-GR1-relief** (WM1-R24, vault metres from the tile centre). At ground the rock foot is a rounded square, half-width 0.88 to 0.93 (nominal 0.925), corner radius 0.09, battered inward up to y 0.10. The plinth course runs from y 0.06 to 0.20, half-width 0.86, bevel 0.016. GR1's ground and outcrops meet the rock at y 0 to 0.02 and may overlap it by up to 0.03 inward. The ground's dark contact patch has radius 1.0 (`VAULT_RADIUS`, `client/world/world_model.gd`).
   3. **Line 7.** The chunky stepped plinth with modelled blocks (item 2), and relief on the drum's facets (item 1).
-  4. **Line 3 at close.** The rock's lowest band is painted in shade (the warm bounce spares it): it is 0.66 of the course's light (test `_vault_contact`, at most 0.7; 1.30 before). The ground's contact patch now covers the footprint (radius 1.0, dark to 0.96 and past the corner at 0.97). `round6/foot_zoom.jpg` shows main, round 5 and round 6 at close. The thrown shadow is the patch's; D4 (no shadow map) stands.
+  4. **Line 3 at close.** The rock's lowest band is painted in shade (the warm bounce spares it): it is 0.68 of the course's light (test `_vault_contact`, at most 0.7; 1.30 before). The ground's contact patch now covers the footprint (radius 1.0, dark to 0.96 and past the corner at 0.97). `round6/foot_zoom.jpg` shows main, round 5 and round 6 at close. The thrown shadow is the patch's; D4 (no shadow map) stands.
   5. **Kept.**
 
-     | Measure | Bar | Main (`before_m131`) | Branch (`round7`) |
+     | Measure | Bar | Main (`before_m131`) | Branch (`round8`) |
      |---|---|---:|---:|
-     | Vault's area over the hearth's | at least 1.5 | 1.587 | 1.577 |
-     | Drum's lower-half luma (M121) | at least 70 | 88.1 | 88.3 |
-     | realm_home triangles (R18) | at most 25,409 | 25,384 | 25,380 |
+     | Vault's area over the hearth's | at least 1.5 | 1.587 | 1.576 |
+     | Drum's lower-half luma (M121) | at least 70 | 88.1 | 88.0 |
+     | realm_home triangles (R18) | at most 25,409 | 25,384 | 25,381 |
 
      The house (`hearth.mjs`) and the lamp posts (`pylon_life.mjs`, `ward_lantern_glare.mjs`) are unchanged since 61fad4b5.
-  6. **Q3 at heist_dusk (not blocking).** Round 7 reads c1 0.124 and c2 0.1591; main's vault at the same settings reads 0.1332 and 0.1673, and round 6 read 0.1399 and 0.1652. The vault's paint moves the dusk Q3 by under 0.02 either way, within the audit's tolerance (0.03). The 0.124 to 0.164 range is the measure's own level at dusk, which main shares: the crew stand in the dusk's low, cool light against dark ground. What would raise it is the crew's own rim or the dusk's key light (LL1's and AC1's files), not the vault.
+  6. **Q3 at heist_dusk (not blocking).** Round 7 reads c1 0.124 and c2 0.1591, round 8 (only the clasp changed) 0.1484 and 0.1657, so the measure moves by about 0.025 between near-identical renders; main's vault at the same settings reads 0.1332 and 0.1673, and round 6 read 0.1399 and 0.1652. The vault's paint moves the dusk Q3 by under 0.02 either way, within the audit's tolerance (0.03). The 0.124 to 0.164 range is the measure's own level at dusk, which main shares: the crew stand in the dusk's low, cool light against dark ground. What would raise it is the crew's own rim or the dusk's key light (LL1's and AC1's files), not the vault.
 - **(C)** WM1-R21 and WM1-R22 stand as the verifier read them: `ward_static_coil` stays unremade; the other pylons and the broken or dead pieces stay PieceKit's.
-- **Budget** (rule 6; `round7/audit.json`, all four pictures `ok`):
+- **Budget** (rule 6; `round8/audit.json`, all four pictures `ok`):
 
   | Picture | Mesh triangles (main) | Outline | Draws (main) | Frame draws |
   |---|---:|---:|---:|---:|
-  | heist_play | 58,578 (57,432) | 25,229 | 90 (90) | 143 |
-  | heist_close | 53,466 (52,320) | 21,845 | 81 (81) | 90 |
-  | heist_dusk | 58,364 (57,218) | 25,229 | 89 (89) | 98 |
-  | realm_home | 23,626 (23,630) | 1,754 | 95 (95) | 166 |
+  | heist_play | 58,572 (57,432) | 25,229 | 90 (90) | 143 |
+  | heist_close | 53,460 (52,320) | 21,845 | 81 (81) | 90 |
+  | heist_dusk | 58,358 (57,218) | 25,229 | 89 (89) | 98 |
+  | realm_home | 23,627 (23,630) | 1,754 | 95 (95) | 166 |
 
-  - The heist draws the vault at FULL: 2,614 triangles shut, 2,914 open (main 1,468); MID 330 (main 334). That is over D13's "about 1,800" per building, under D40 (4): the relief is in the vault's one mesh, so draw calls do not rise, and the heist stays under 60,000 (WM1-R25).
+  - The heist draws the vault at FULL: 2,608 triangles shut, 2,908 open (main 1,468); MID 331 (main 334). That is over D13's "about 1,800" per building, under D40 (4): the relief is in the vault's one mesh, so draw calls do not rise, and the heist stays under 60,000 (WM1-R25).
 - **My scores** (lines 1 to 7; the verifier scores blind): the vault 14 of 14, as round 7's notes give them.
   - What I see still short of the bar:
     - The drum's block joints inside each facet are shallow in the mesh at FULL's budget. They read in the paint and as a soft line in the mesh, not a deep cut. The course's joints and the door's frame stones are deep. A deeper cut there needs more triangles on the drum.
@@ -499,6 +499,7 @@ with a tint mask wins.
   first.
 
 ## Tried and failed
+- **A bigger MID budget for the vault's base** (3D1-WM1-vault, the MID drum test). At 170, 190 and 260 triangles the decimator still kept no vertex at the drum's mid height; at 360 it did, but realm_home would pass its cap (25,409, about 29 triangles spare). A modelled clasp on each strap fixed it instead, at one triangle more.
 - **The importer's own levels of detail.** At first Godot generated LODs
   from the already budgeted mesh. At home's distance the lowest of them
   dropped the MID lid, so the dome showed as a dark hollow. The vault's glbs
