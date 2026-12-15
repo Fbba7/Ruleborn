@@ -58,7 +58,7 @@ export const BUILDINGS = {
       // apart from the base, are paid by the base (480 to 460, the braziers
       // no longer in it; below 460 it covers the drum's course joint), the
       // hoard (285 to 262) and the footing (300 to 292).
-      full: { Footing: 292, Course: 240, Base: 460, Lid: 760, Hoard: 262, Drum: 800, Door: 400, Rocks: 120, Sconce: 60 },
+      full: { Footing: 255, Course: 240, Base: 460, Lid: 760, Hoard: 262, Drum: 800, Door: 400, Rocks: 120, Sconce: 60 },
       // MID's drum is a plain band of 30 (the decimated core alone caved
       // in), paid by the base, whose drum it hides, and the lid.
       mid: { Footing: 30, Course: 18, Base: 118, Lid: 120, Hoard: 100, Drum: 30, Door: 0, Rocks: 0, Sconce: 0 },

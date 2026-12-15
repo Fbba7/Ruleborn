@@ -187,15 +187,15 @@
         "full": {
           "size": 512,
           "tris": {
-            "shut": 2682,
-            "open": 2944
+            "shut": 2646,
+            "open": 2908
           },
           "files": [
             "vault.glb",
             "vault_mask.png",
             "vault_paint.jpg"
           ],
-          "bytes": 417935
+          "bytes": 414247
         },
         "mid": {
           "size": 256,
