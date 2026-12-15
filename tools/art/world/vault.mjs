@@ -973,7 +973,7 @@ function finishMesh(pos, idx) {
 // as rock, not as a dressed slab. Each is a faceted hull, chunky planes and
 // no noise, and its field is the max of the same planes, so the bake paints
 // exactly the stone the mesh draws. They keep to the corners (every point
-// beyond 0.6 out on both axes), clear of the course's relief, the foot's
+// beyond about 0.6 out on both axes), clear of the course's relief, the foot's
 // crevice and section bands the tests measure, and inside the tile (0.95).
 // [x, z, radius, height] on the +x side, mirrored to -x.
 const BOULDER_SITES = [

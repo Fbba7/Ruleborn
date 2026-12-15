@@ -50,6 +50,8 @@ export const BUILDINGS = {
       // M138: the blocks are the Drum part's, so the base needs fewer.
       // M138 round 11: the course takes its share from the footing, and the
       // base gets 40 more (its stagger kept), paid by the lid and the hoard.
+      // M139: the boulders (Rocks, 120) are paid by the footing (400 to 300),
+      // whose corners they now cover.
       full: { Footing: 300, Course: 240, Base: 480, Lid: 760, Hoard: 285, Drum: 800, Door: 400, Rocks: 120 },
       // MID's drum is a plain band of 30 (the decimated core alone caved
       // in), paid by the base, whose drum it hides, and the lid.
