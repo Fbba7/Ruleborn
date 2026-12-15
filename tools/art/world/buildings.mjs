@@ -27,7 +27,9 @@ export const BUILDINGS = {
       Hoard: { cell: 0.016 },
     },
     tris: {
-      full: { Footing: 100, Base: 858, Lid: 520, Hoard: 300 },
+      // D40: the joints, the rock foot and the door-frame stones are modelled
+      // in the game mesh, so FULL carries more (within rule 6's phone budget).
+      full: { Footing: 600, Base: 1500, Lid: 520, Hoard: 300 },
       mid: { Footing: 40, Base: 150, Lid: 145, Hoard: 100 },
     },
   },

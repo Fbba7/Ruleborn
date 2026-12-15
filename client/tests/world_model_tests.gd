@@ -21,6 +21,11 @@ const OLD_FOOT := 0.96
 ## The shut vault's MID triangles: home draws this level, and R18 holds the
 ## realm at home to its triangles before 3D1-WM1-buildings (3D1-WM1-vault).
 const VAULT_MID_SHUT := 340
+## The vault's FULL triangles, open (its hoard shown): D40 (4) models its
+## block and course joints, its rock foot and its door-frame stones in the
+## game mesh, and lets the triangles rise within rule 6's phone budget (the
+## heist under about 60,000). The other buildings keep FULL_TRIS (3D1-WM1-vault).
+const VAULT_FULL_TRIS := 2950
 
 var tree: SceneTree
 var check: Callable
@@ -205,7 +210,7 @@ func _heist() -> void:
 			vi != null and vi.get_aabb().size.y > 0.8 and vi.get_aabb().size.x < 3.0, "%s" % [view._vault])
 	check.call("the heist's Vault is the sculpted model at its FULL level (client/art/world/vault.glb), its foot on the "
 			+ "ground at its tile, on its ground piece, in at most %d draws and %d triangles, soft with no outline "
-			% [DRAWS, FULL_TRIS] + "(3D1-WM1-hero-piece)", _ok(r, FULL_SOURCE, FULL_TRIS), "%s" % [r])
+			% [DRAWS, VAULT_FULL_TRIS] + "(3D1-WM1-hero-piece, D40)", _ok(r, FULL_SOURCE, VAULT_FULL_TRIS), "%s" % [r])
 	view.queue_free()
 	await tree.process_frame
 
@@ -231,7 +236,7 @@ func _open_and_levels() -> void:
 	var ok := true
 	var detail := []
 	for level: int in [BuildingKit.FULL, BuildingKit.MID]:
-		var budget := FULL_TRIS if level == BuildingKit.FULL else MID_TRIS
+		var budget := VAULT_FULL_TRIS if level == BuildingKit.FULL else MID_TRIS
 		var shut := WorldModel.vault(false, "heart", level)
 		var open := WorldModel.vault(true, "heart", level)
 		# Measured in the tree: boxes and visibility are the world's.
@@ -255,7 +260,7 @@ func _open_and_levels() -> void:
 		shut.free()
 		open.free()
 	check.call("the open Vault swings its lid back and shows its hoard at both levels, FULL within %d triangles and MID "
-			% FULL_TRIS + "within %d, in one soft look with no outline (3D1-WM1-hero-piece)" % MID_TRIS, ok,
+			% VAULT_FULL_TRIS + "within %d, in one soft look with no outline (3D1-WM1-hero-piece, D40)" % MID_TRIS, ok,
 			", ".join(detail))
 
 

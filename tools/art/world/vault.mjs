@@ -283,7 +283,9 @@ function buttresses(x, y, z) {
     if (lz < 0.3 || Math.abs(lx) > 0.12) continue;
     const f = clamp((y - 0.17) / 0.55, 0, 1);
     const outer = buttressOuter(y), hw = 0.062 - 0.016 * f;
-    U(roundBox(lx, y - 0.42, lz - (0.48 + outer) / 2, hw, 0.32, (outer - 0.48) / 2, 0.016) * 0.9, STONE);
+    // Its foot stands on the dressed course's top, not through its face.
+    const onCourse = (Y0 + (COURSE_Y1 - Y0) / KY_DRUM - y) * KY_DRUM;
+    U(Math.max(roundBox(lx, y - 0.42, lz - (0.48 + outer) / 2, hw, 0.32, (outer - 0.48) / 2, 0.016) * 0.9, onCourse), STONE);
     U(roundBox(lx, y - 0.21, lz - (0.48 + outer) / 2 - 0.006, hw + 0.012, 0.03, (outer - 0.48) / 2 + 0.006, 0.01), BRASS);
     for (const yc of [0.36, 0.48, 0.6]) U(sphere(lx, y - yc, lz - buttressOuter(yc) - 0.004, 0.015), BRASS);
   }
