@@ -153,6 +153,36 @@
       "source": "page",
       "recordedAt": "2026-12-15T20:20:00Z",
       "note": "The owner's whole-screen score (5) sits 2 below the overseer's (7): inside D22's margin. The ground alone: the owner 14, the overseer 9."
+    },
+    {
+      "id": "V10",
+      "review": "R8",
+      "day": "2026-12-15",
+      "at": "2026-12-15T20:07:59Z",
+      "kind": "edit",
+      "verdict": "notenough",
+      "areas": [],
+      "scene": 5,
+      "piece": 10,
+      "feedback": "What you did was in the right direction but the grass still looks stuck to the ground with some more volume than before and also not uniform",
+      "source": "page",
+      "recordedAt": "2026-12-15T20:40:00Z",
+      "note": "Edit 1 of the R8 verdict, 13 seconds after the first: the ground alone from 14 to 10; the verdict, the whole screen (5) and the words unchanged. The ground alone: the owner 10, the overseer 9."
+    },
+    {
+      "id": "V11",
+      "review": "R9",
+      "day": "2026-12-15",
+      "at": "2026-12-15T20:08:53Z",
+      "kind": "first",
+      "verdict": "notenough",
+      "areas": [],
+      "scene": 5,
+      "piece": 10,
+      "feedback": "The ground still does not look better than in R8",
+      "source": "page",
+      "recordedAt": "2026-12-15T20:40:00Z",
+      "note": "The owner's whole-screen score (5) sits 2 below the overseer's (7): inside D22's margin. The ground alone: the owner 10, the verifier 10. The verifier's blind test rated the relief clear on six pictures; the owner sees no gain over R8 (D43)."
     }
   ],
   "asks": [
@@ -572,7 +602,9 @@
       "day": "2026-12-15",
       "title": "Grass that stands up, even across the field",
       "from": [
-        "V9"
+        "V9",
+        "V10",
+        "V11"
       ],
       "means": "'The grass still looks stuck to the ground with some more volume than before and also not uniform': at the play camera the grass reads as clumps standing off the ground (lit tips, darker bases, a soft contact shade), not strokes painted on it; and one even grass look across the field, without patches of standing tufts beside flat paint.",
       "decision": "D42",
@@ -589,6 +621,11 @@
           "status": "planned",
           "at": "2026-12-15T20:20:00Z",
           "note": "Plan section 12, decision D42; card 3D1-GR1-grass in phase1-tasks.md. It waits for the owner's word on GR1's seat (order 10)."
+        },
+        {
+          "status": "planned",
+          "at": "2026-12-15T20:40:00Z",
+          "note": "The owner on R9 (V11): the relief did not make the ground look better than R8. D43: the grass task's gain is judged at the play camera at phone size against R9's heist_play, the picture the owner scored."
         }
       ]
     }

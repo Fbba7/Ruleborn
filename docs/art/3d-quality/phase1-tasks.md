@@ -166,7 +166,7 @@ The realm is the one `screen_heist` shows ([`baseline.md`](baseline.md)). Task 1
 - **One even look across the field:** the clumps cover the grass areas of the play grid and the meadow round it with one consistent style and a density that changes smoothly (thinner on worn paths and at building feet, as D39 set), never patches of standing tufts beside flat paint.
 - **The play grid's rules hold:** no clump hides a unit, a mark or a tile edge at the play camera (the mask pass); walkable heights unchanged.
 - **The budget holds (rule 6, D41):** every triangle the grass adds counts; heist_play stays under 60,000 with at least 300 spare on the combined main, and draw calls no higher than main. If it does not fit, the cut comes from the relief outside the play grid, not from the vault.
-- **The verifier** answers "does the grass look stuck to the ground?" and "is the grass uneven, flat paint beside tufts?" (both must be no) and adds a close crop of the meadow at the play camera; blind gain "clear" or "large" on heist_play and on that crop; none worse; rules 1 to 7.
+- **The verifier** answers "does the grass look stuck to the ground?" and "is the grass uneven, flat paint beside tufts?" (both must be no) and adds a close crop of the meadow at the play camera; blind gain "clear" or "large" on heist_play and on that crop; none worse; rules 1 to 7. Heist_play's gain is judged at phone size (540 by 1170) against R9's heist_play (`audit/3D1-GR1-relief/round5/heist_play.png`), the picture the owner scored; a gain seen only in the crop does not count (D43).
 
 ### 3D1-WM1-buildings (task 5)
 
