@@ -9,10 +9,10 @@
   "task_state": "claimed",
   "claimed_at": "2026-12-15T06:43:18Z",
   "lease_until": "2026-12-15T09:43:18Z",
-  "updated_at": "2026-12-15T06:43:18Z",
-  "expected_next_update_by": "2026-12-15T07:28:18Z",
+  "updated_at": "2026-12-15T06:56:00Z",
+  "expected_next_update_by": "2026-12-15T07:41:00Z",
   "long_run": null,
-  "progress_marker": "restart cycle 300 on M135: claimed; merging main, then vault rocks vs WM1-R24's rounded square (Chebyshev 0.90), blocked-only outcrops, rock test, q5 files, re-render",
+  "progress_marker": "M135: rock tests extended (failed on the old code: 36, 38, 39), rocks_of rewritten (Chebyshev 0.90 ring, blocked tiles only); 43 ground tests pass; rendering round 5",
   "precheck": {
     "sha": "c852ac9e53df8b801df573483fd8c786d58af7ca",
     "state": "PASS",

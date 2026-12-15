@@ -2,11 +2,19 @@ class_name GroundReliefGridTests
 extends RefCounted
 ## 3D1-GR1-relief (docs/art/3d-quality/phase1-tasks.md, D40) on the play
 ## grid: the lanes' stones and the gravel paths' cobbles are raised, bevelled
-## geometry under the painted ones, and low rocks grow out of the ground at the vault's corners, past
-## WM1's foot. The tiles' tops never move and nothing stands tall enough to
-## hide a unit. Headless, from the mesh GroundReliefGrid writes.
+## geometry under the painted ones, and low rocks grow out of the blocked
+## ground round the vault, outside WM1's rounded square. The tiles' tops never
+## move and nothing stands tall enough to hide a unit. Headless, from the mesh
+## GroundReliefGrid writes.
 
 var check: Callable
+
+## The test ground's blocked tiles: the vault's neighbours but (6, 5).
+const BLOCKED: Array[Vector2i] = [Vector2i(5, 5), Vector2i(7, 5), Vector2i(5, 6), Vector2i(7, 6),
+	Vector2i(5, 7), Vector2i(6, 7), Vector2i(7, 7)]
+## WM1-R24's rounded square: nothing of a rock comes within this
+## Chebyshev distance of the vault tile's centre (its edge 0.925).
+const SQUARE := 0.9
 
 
 func _init(c: Callable) -> void:
@@ -32,6 +40,7 @@ func run() -> void:
 	_on_the_lanes(kg, stones, vault)
 	_on_the_paths(kg, cobbles, stones)
 	_rocks_at_corners(kg, rocks, vault)
+	_rocks_outside_the_square(vault)
 	var mesh := relief.st.commit()
 	_low_and_level(kg, mesh, tops)
 	_faces_out(mesh)
@@ -41,7 +50,10 @@ func run() -> void:
 ## A 12 x 12 open, dry grid; the east third one level up; two lanes run to
 ## the vault at (6.5, 6.5), one from the west, one from the south across the
 ## step. A gravel path bends from (1, 2) east to (5, 2) and south to (5, 4).
-static func _ground() -> KitGround:
+## The vault's neighbours are blocked (buildings' footprints and aprons, as
+## RealmKit marks them), all but the tile north of it, which stays walkable.
+## `bare` leaves out the lanes and the path, so the relief is the rocks alone.
+static func _ground(bare := false) -> KitGround:
 	var size := Vector2i(12, 12)
 	var heights := PackedByteArray()
 	var surfaces := PackedByteArray()
@@ -52,10 +64,14 @@ static func _ground() -> KitGround:
 	for y in size.y:
 		for x in size.x:
 			heights[y * size.x + x] = 1 if x >= 9 else 0
-			if (y == 2 and x >= 1 and x <= 5) or (x == 5 and y >= 2 and y <= 4):
+			if not bare and ((y == 2 and x >= 1 and x <= 5) or (x == 5 and y >= 2 and y <= 4)):
 				surfaces[y * size.x + x] = KitGround.GRAVEL
-	var kg := KitGround.new(size, heights, surfaces, zeros, {}, RealmKit.WET, RealmPalette.of("verdant"))
-	kg.trails = [[Vector2(0.5, 6.5), Vector2(6.5, 6.5)], [Vector2(10.5, 11.5), Vector2(6.5, 6.5)]]
+	var blocked := {}
+	for t: Vector2i in BLOCKED:
+		blocked[t] = true
+	var kg := KitGround.new(size, heights, surfaces, zeros, blocked, RealmKit.WET, RealmPalette.of("verdant"))
+	if not bare:
+		kg.trails = [[Vector2(0.5, 6.5), Vector2(6.5, 6.5)], [Vector2(10.5, 11.5), Vector2(6.5, 6.5)]]
 	return kg
 
 
@@ -141,12 +157,14 @@ func _on_the_lanes(kg: KitGround, stones: Array, vault: Vector2) -> void:
 
 
 ## The rocks stand at the vault's diagonal corners, touching WM1's foot but
-## never inside it, off the lanes that reach it, low, and clear of the feet
-## of a unit standing at any tile's centre.
+## never inside it, off the lanes that reach it, low, on blocked tiles (never
+## a walkable neighbour of the vault, M133), and clear of the feet of a unit
+## standing at any tile's centre.
 func _rocks_at_corners(kg: KitGround, rocks: Array, vault: Vector2) -> void:
 	var ok := true
 	var info := ""
 	var room := 9.0
+	var walkable := ""
 	for r: Array in rocks:
 		var c: Vector2 = r[0]
 		var radius: float = r[1]
@@ -157,6 +175,9 @@ func _rocks_at_corners(kg: KitGround, rocks: Array, vault: Vector2) -> void:
 				or float(r[2]) > GroundReliefGrid.ROCK_TALL:
 			ok = false
 			info = "rock at %s, %.2f m tall, lane %.2f" % [c, r[2], lane]
+		var on := Vector2i(floori(c.x), floori(c.y))
+		if not on in BLOCKED:
+			walkable = "rock at %s on walkable tile %s" % [c, on]
 		for y in kg.size.y:
 			for x in kg.size.x:
 				var t := Vector2(x + 0.5, y + 0.5)
@@ -166,6 +187,34 @@ func _rocks_at_corners(kg: KitGround, rocks: Array, vault: Vector2) -> void:
 		ok, info)
 	check.call("no rock comes within a unit's feet of a tile's centre (3D1-GR1-relief, D40)",
 		room >= GroundReliefGrid.UNIT_ROOM, "%.2f m at the nearest" % room)
+	check.call("each rock stands on a blocked tile, not a walkable neighbour of the vault (M133, M135)",
+		walkable.is_empty(), walkable)
+
+
+## Every vertex of every rock, its flared skirt too, keeps outside WM1-R24's
+## rounded square (Chebyshev 0.90 from the vault tile's centre) and on
+## blocked tiles. From the mesh of the rocks alone, on the bare ground.
+func _rocks_outside_the_square(vault: Vector2) -> void:
+	var kg := _ground(true)
+	var relief := Geo.new()
+	relief.skip_down = true
+	var laid := GroundReliefGrid.build(kg, relief, vault)
+	var verts: PackedVector3Array = relief.st.commit().surface_get_arrays(0)[Mesh.ARRAY_VERTEX] \
+		if relief.triangles > 0 else PackedVector3Array()
+	var nearest := 9.0
+	var off := ""
+	for v in verts:
+		var u := v.x + kg.size.x / 2.0
+		var w := v.z + kg.size.y / 2.0
+		nearest = minf(nearest, maxf(absf(u - vault.x), absf(w - vault.y)))
+		var t := Vector2i(floori(u), floori(w))
+		if not t in BLOCKED:
+			off = "a rock's vertex at (%.2f, %.2f) on walkable tile %s" % [u, w, t]
+	check.call("the bare ground still grows rocks round the vault (3D1-GR1-relief)",
+		laid.z >= 4 and laid.x == 0 and laid.y == 0, "%s laid" % laid)
+	check.call("every rock and flare vertex keeps outside WM1-R24's square, Chebyshev >= 0.90 (M135)",
+		nearest >= SQUARE, "nearest %.3f from the vault's centre" % nearest)
+	check.call("every rock vertex lies on a blocked tile (M133, M135)", off.is_empty(), off)
 
 
 ## Every vertex lies between a stone's sunk foot and a rock's crown over its

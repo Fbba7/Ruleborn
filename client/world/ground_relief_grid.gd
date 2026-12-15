@@ -3,9 +3,9 @@ extends RefCounted
 ## 3D1-GR1-relief (docs/art/3d-quality/phase1-tasks.md, D40) on the play
 ## grid: the lanes' stones and the gravel paths' cobbles stand a few cm
 ## proud of the trodden earth, with bevelled tops and dark feet, and rock
-## outcrops grow out of the ground at
-## the vault's corners. All of it is mesh in the ground's own geo (no new draw
-## call); the tiles' tops, and so the grid's walkable heights, never move.
+## outcrops grow out of the blocked ground at the vault's corners. All of it
+## is mesh in the ground's own geo (no new draw call); the tiles' tops, and
+## so the grid's walkable heights, never move.
 
 ## The lanes' layout, as kit_ground.gdshader paints it: three rows abreast,
 ## 0.2 m apart, one stone every 0.3 m in each row, the rows staggered.
@@ -27,6 +27,9 @@ const VAULT_FOOT := 0.96
 ## round its feet.
 const ROCK_TALL := 0.2
 const UNIT_ROOM := 0.22
+## WM1's vault is a rounded square (WM1-R24): no part of a rock comes within
+## this Chebyshev distance of the vault tile's centre (its edge at 0.925).
+const SQUARE := 0.9
 ## The gravel paths' cobbles: two rows abreast, PAVE_ROW either side of
 ## the path's middle line, one every PAVE_STEP along each row, staggered;
 ## how far each stands proud; its top and foot as half-axes along and
@@ -301,11 +304,13 @@ static func _dome(out: Vector3) -> Vector3:
 
 
 ## The vault's rocks: [tile-space centre, radius, height, the tile's top
-## y]. At each of the vault's corners an outcrop of four touching boulders
-## hugs WM1's foot, a big one 22.5 degrees either side of the grid's axes
-## (the widest gap between the tiles units stand on) and two small ones
-## between them on the diagonal. The far (north) corners, behind the vault's
-## dome, keep only their big ones. None stands on a lane that reaches the
+## y]. At each of the vault's corners an outcrop of up to four boulders
+## stands just outside WM1's rounded square (Chebyshev SQUARE from the
+## vault's centre, WM1-R24): a big one either side of the corner, in the gap
+## between the side and corner tiles' centres where units stand, and a small
+## one past each. Every part of a rock, its flared skirt too, lies outside
+## the square and on blocked ground (buildings' footprints and aprons, never
+## a tile a unit walks onto, M133); none stands on a lane that reaches the
 ## vault, on a step or in water.
 static func rocks_of(kg: KitGround, vault: Vector2) -> Array:
 	var out: Array = []
@@ -318,29 +323,41 @@ static func rocks_of(kg: KitGround, vault: Vector2) -> Array:
 			if here.distance_to(vault) < 0.05:
 				ways.append(((seg[1 - e] as Vector2) - vault).normalized())
 	var y := kg.top_y(Vector2i(floori(vault.x), floori(vault.y)))
-	# [degrees from the corner's diagonal, radius, height] of the outcrop.
-	var outcrop := [[-22.5, 0.14, 0.19], [-4.5, 0.08, 0.1], [4.5, 0.075, 0.085], [22.5, 0.13, 0.17]]
+	# [out along the axis, across it, radius, height] in a corner's own
+	# frame; an `out` of 0 puts the rock's skirt just past the square.
+	var outcrop := [[0.0, 0.46, 0.14, 0.19], [1.35, 0.75, 0.08, 0.1]]
 	for corner in 4:
 		var diagonal := TAU * (corner + 0.5) / 4.0
-		var near := sin(diagonal) > 0.0
+		var sx := signf(cos(diagonal))
+		var sz := signf(sin(diagonal))
 		for o: Array in outcrop:
-			var radius: float = o[1]
-			if not near and radius < 0.1:
-				continue
-			var h := _hash(vault + Vector2(corner * 5.1, float(o[0])))
-			var a := diagonal + deg_to_rad(float(o[0])) + (h - 0.5) * 0.06
-			var d := Vector2(cos(a), sin(a))
-			radius *= 0.92 + 0.16 * h
-			var c := vault + d * (VAULT_FOOT + radius)
-			var clear := true
-			for w: Vector2 in ways:
-				if absf(w.angle_to(d)) < 0.6:
-					clear = false
-			var t := Vector2i(floori(c.x), floori(c.y))
-			if not clear or not kg.inside(t) or kg.is_wet(t) or absf(kg.top_y(t) - y) > 0.001 \
-					or kg.trail_at(c.x, c.y) > 0.3 or kg.path_at(c.x, c.y) > 0.3:
-				continue
-			out.append([c, radius, float(o[2]) * (0.92 + 0.08 * h), y])
+			for side in 2:
+				var h := _hash(vault + Vector2(corner * 5.1 + side * 2.3, float(o[1])))
+				var radius: float = float(o[2]) * (0.92 + 0.16 * h)
+				var reach := 1.45 * radius
+				var along: float = o[0] if float(o[0]) > 0.0 else SQUARE + reach + 0.01
+				var across: float = float(o[1]) + (h - 0.5) * 0.06
+				var off := Vector2(along, across) if side == 0 else Vector2(across, along)
+				var c := vault + Vector2(sx * off.x, sz * off.y)
+				var d := (c - vault).normalized()
+				var clear := maxf(absf(c.x - vault.x), absf(c.y - vault.y)) - reach >= SQUARE \
+					and kg.trail_at(c.x, c.y) <= 0.3 and kg.path_at(c.x, c.y) <= 0.3
+				for w: Vector2 in ways:
+					if absf(w.angle_to(d)) < 0.6:
+						clear = false
+				for k in 4:
+					var p := c + Vector2(reach if k % 2 else -reach, reach if k / 2 else -reach)
+					var t := Vector2i(floori(p.x), floori(p.y))
+					if not kg.inside(t) or kg.is_wet(t) or absf(kg.top_y(t) - y) > 0.001 \
+							or kg.field("apron", t.x + 0.5, t.y + 0.5) < 0.5:
+						clear = false
+				for dz in range(-2, 3):
+					for dx in range(-2, 3):
+						var at := vault + Vector2(dx, dz)
+						if (dx != 0 or dz != 0) and at.distance_to(c) < UNIT_ROOM + radius:
+							clear = false
+				if clear:
+					out.append([c, radius, float(o[3]) * (0.92 + 0.08 * h), y])
 	return out
 
 
