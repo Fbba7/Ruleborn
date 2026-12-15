@@ -1,6 +1,6 @@
 {
   "agent": "lead",
-  "updated_at": "2026-12-15T00:50:00Z",
+  "updated_at": "2026-12-15T02:50:00Z",
   "expected_next_update_by": "2026-12-15T03:50:00Z",
   "cycle": 298,
   "last_merged": "3D1-GR1-ground at 6b866116 (cycle 296)",
@@ -248,5 +248,12 @@
       "SP-bt-06@2026-11-25T00:10:00Z+late"
     ]
   },
-  "merging": null
+  "merging": {
+    "candidate_sha": "c852ac9e53df8b801df573483fd8c786d58af7ca",
+    "task_ids": [
+      "3D1-GR1-relief"
+    ],
+    "started_at": "2026-12-15T02:50:00Z",
+    "expires_at": "2026-12-15T04:50:00Z"
+  }
 }
