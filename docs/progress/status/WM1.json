@@ -8,13 +8,13 @@
   "task_id": "3D1-WM1-vault",
   "task_state": "working",
   "claimed_at": "2026-12-08T20:08:31Z",
-  "lease_until": "2026-12-15T13:55:00Z",
-  "updated_at": "2026-12-15T10:55:00Z",
-  "expected_next_update_by": "2026-12-15T11:40:00Z",
+  "lease_until": "2026-12-15T16:05:00Z",
+  "updated_at": "2026-12-15T12:05:00Z",
+  "expected_next_update_by": "2026-12-15T12:50:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "61fad4b59e33651071d30878c42f77cd90e01386",
-    "next_step": "M137 (D41): raise the vault FULL cap in export_world.test.mjs, merge main (GR1-relief), measure heist_play, match rock skirt, full checks, ready"
+    "next_step": "round 9: rock skirt retoned to GR1 relief (WM1-R26), render, full checks, ready"
   },
   "precheck": {
     "sha": "61fad4b59e33651071d30878c42f77cd90e01386",
@@ -282,12 +282,19 @@
       "to": "lead",
       "ask": "Raise the vault's own FULL bar in tools/art/world/test/export_world.test.mjs (D13's starting budget, adjusted for D40 (4)) to at most 2,950 triangles and 0.40 MiB, the vault only; every other building keeps 1,800 / 700 triangles and 0.35 MiB. The full checks on a7a63d0a fail only this test (vault FULL 2,608 shut, 2,908 open; 407,339 bytes); the heist stays under 60,000 (58,572) and its draw calls are unchanged. At 1,800 the vault fails its D40 relief and rock-foot tests (drum joint 0.012 deep, bar 0.015; 2 to 3 crevices, bar 4), tried at two splits",
       "default": "none: WM1 does not change a test's bar without the lead's word. If the lead declines, WM1 cuts the vault back to 1,800 and asks the verifier which relief bar gives way",
-      "answer": "not granted by the lead; asked of the overseer as LEAD-OV23 (M134); open"
+      "answer": "answered by D41 (M137): the vault only, 2,950 / 0.40 MiB; applied in 4ff413f6"
+    },
+    {
+      "id": "WM1-R28",
+      "to": "GR1 via lead",
+      "ask": "M137 (D41): with 3D1-GR1-relief merged and the vault at FULL, heist_play reads 60,012 mesh triangles on 4ff413f6 (main 61797e4f: 58,932; +1,080, all of it the vault, whose triangles are unchanged since a7a63d0a), 12 over section 21.3's 60,000 that world_tests.gd _budgets checks. heist_close 54,900, heist_dusk 59,798, realm_home 25,338 (main 25,582, -244: R18 met). The cut must come from the relief outside the play grid, never the vault: a grant for WM1 to cut it in GR1's client/world/ground_relief.gd, rim_stones only",
+      "default": "granted at merge: in rim_stones, the non-light islands' density 2.5 becomes 2.4 blocks per metre of radius (one line, ground_relief.gd:129); WM1 measures heist_play after it and states the figure in the handoff; if that is not enough, the same line goes to 2.3",
+      "answer": null
     }
   ],
   "answers": [],
   "notes": "Restart of 14 December (CLAUDE.md order 1, order 10): rounds 1-2 were pushed (1dab7dcd); round 3, main merged in (3b35bf94), review fixes (61fad4b5). 3b35bf94 failed the checks on gdlint (file length), fixed by moving the D39 tests to world_model_vault_tests.gd. Was ready at 61fad4b5; M131 sent it back (resync, D40), main merged at 2e6e4a37.",
   "merged_sha": null,
-  "next_step": "blocked on WM1-R27 / LEAD-OV23 (overseer): on its answer, either add the vault's own FULL bar to export_world.test.mjs or cut the vault to 1,800 and ask the verifier which relief bar gives way; then merge main, run the full checks, record, mark ready",
-  "heartbeat": "2026-12-15T06:50:00Z"
+  "next_step": "round 9 (rock matched to GR1), WM1-R28 rim-stone cut on its default, full checks, record, ready",
+  "heartbeat": "2026-12-15T12:05:00Z"
 }
