@@ -43,6 +43,9 @@ export const BUILDINGS = {
       // The heaped boulders at the foot's corners (M139 item 4): faceted
       // hulls, kept whole at FULL, their facets creased; left out at MID.
       Rocks: { crease: 35 },
+      // The braziers (M139), an explicit mesh: kept whole at FULL, their
+      // facets creased; left out at MID, where the base's field draws them.
+      Sconce: { crease: 35 },
     },
     tris: {
       // D40: the joints, the rock foot and the door-frame stones are modelled
@@ -51,11 +54,13 @@ export const BUILDINGS = {
       // M138 round 11: the course takes its share from the footing, and the
       // base gets 40 more (its stagger kept), paid by the lid and the hoard.
       // M139: the boulders (Rocks, 120) are paid by the footing (400 to 300),
-      // whose corners they now cover.
-      full: { Footing: 300, Course: 240, Base: 480, Lid: 760, Hoard: 285, Drum: 800, Door: 400, Rocks: 120 },
+      // whose corners they now cover. The braziers (Sconce, 70), modelled
+      // apart from the base, are paid by the base (480 to 430, the braziers
+      // no longer in it) and the hoard (285 to 270).
+      full: { Footing: 292, Course: 240, Base: 460, Lid: 760, Hoard: 262, Drum: 800, Door: 400, Rocks: 120, Sconce: 60 },
       // MID's drum is a plain band of 30 (the decimated core alone caved
       // in), paid by the base, whose drum it hides, and the lid.
-      mid: { Footing: 30, Course: 18, Base: 118, Lid: 120, Hoard: 100, Drum: 30, Door: 0, Rocks: 0 },
+      mid: { Footing: 30, Course: 18, Base: 118, Lid: 120, Hoard: 100, Drum: 30, Door: 0, Rocks: 0, Sconce: 0 },
     },
   },
   hearth: {

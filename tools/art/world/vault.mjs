@@ -50,8 +50,8 @@ export const OPEN_ANGLE = -1.95;
 // (glb.mjs; D41's 0.40 MiB).
 export function MESHES(p, { merged, turned }) {
   return [
-    merged('Shut', [p.Lid, p.Footing, p.Rocks, p.Course, p.Base, p.Drum, p.Door].filter(Boolean)),
-    merged('Open', [p.Footing, p.Rocks, p.Course, p.Base, p.Drum, p.Door, turned(p.Lid, PIVOT, OPEN_ANGLE), p.Hoard].filter(Boolean)),
+    merged('Shut', [p.Lid, p.Footing, p.Rocks, p.Course, p.Base, p.Sconce, p.Drum, p.Door].filter(Boolean)),
+    merged('Open', [p.Footing, p.Rocks, p.Course, p.Base, p.Sconce, p.Drum, p.Door, turned(p.Lid, PIVOT, OPEN_ANGLE), p.Hoard].filter(Boolean)),
   ];
 }
 
@@ -750,12 +750,28 @@ export function base(wx, wy, wz) {
       if (y < CAV_Y + 0.004) M = DARK;
     }
   }
-  SCL = SCONCE_K;
-  brazier(wx, wy, wz);
-  SCL = 1;
+  // FULL meshes the braziers as their own part (sconces, M139), so the
+  // base's budget no longer melts their bowls and flames away.
+  if (!CORE_CUT) {
+    SCL = SCONCE_K;
+    brazier(wx, wy, wz);
+    SCL = 1;
+  }
   // Cut flat inside the rock foot's top: the footing part draws the foot
   // and the plinth, and this cut's cap is dropped like an underside.
   D = Math.max(D, BASE_CUT - wy);
+  mat = M;
+  return D;
+}
+
+// The two braziers either side of the door, a part of their own at FULL
+// (M139: inside the base's decimated drum they were lost, bowls and flames).
+export function sconces(wx, wy, wz) {
+  D = 1e9;
+  M = IRON;
+  SCL = SCONCE_K;
+  brazier(wx, wy, wz);
+  SCL = 1;
   mat = M;
   return D;
 }
@@ -1090,6 +1106,63 @@ function boulderMesh() {
   return finishMesh(pos, idx);
 }
 
+// ---------------------------------------------------------------- the braziers
+// M139: the two braziers either side of the door, modelled low and whole
+// (decimated from their field they shrank to a few shards): a six-sided iron
+// bowl, its coals heaped to a low cone, a four-sided twisted flame and the arm to the
+// drum. Built in the sconce's own space (sconceLocal) and grown SCONCE_K
+// times into the world; the field (sconces) paints them.
+function sconceMesh() {
+  const pos = [], idx = [];
+  for (const s of [-1, 1]) {
+    const r = DRUM_R * drumK(SCONCE_Y) + 0.17;
+    const cx = s * r * Math.sin(SCONCE_A), cz = r * Math.cos(SCONCE_A);
+    const w = ([x, y, z]) => [cx + x * SCONCE_K, SCONCE_Y + (y - 0.34) * SCONCE_K, cz + z * SCONCE_K];
+    // Each face wound away from a point inside its solid.
+    const tri = (a, b, c, inner) => {
+      const [A, B, C] = [a, b, c].map(w);
+      const u = [B[0] - A[0], B[1] - A[1], B[2] - A[2]], v = [C[0] - A[0], C[1] - A[1], C[2] - A[2]];
+      const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+      const I = w(inner);
+      const out = n[0] * (A[0] + B[0] + C[0] - 3 * I[0]) + n[1] * (A[1] + B[1] + C[1] - 3 * I[1]) + n[2] * (A[2] + B[2] + C[2] - 3 * I[2]);
+      const k = pos.length / 3;
+      for (const P of out >= 0 ? [A, B, C] : [A, C, B]) pos.push(...P);
+      idx.push(k, k + 1, k + 2);
+    };
+    const ring = (n, y, rad, a0 = 0) => Array.from({ length: n }, (_, i) => {
+      const a = a0 + (i * TAU) / n;
+      return [rad * Math.sin(a), y, rad * Math.cos(a)];
+    });
+    const band = (lo, hi, inner) => lo.forEach((_, i) => {
+      const j = (i + 1) % lo.length;
+      tri(lo[i], lo[j], hi[j], inner);
+      tri(lo[i], hi[j], hi[i], inner);
+    });
+    const fan = (rg, apex, inner) => rg.forEach((_, i) => tri(rg[i], rg[(i + 1) % rg.length], apex, inner));
+    // The bowl, a six-sided cone under its rim, the coals heaped in it.
+    const rim = ring(6, 0.345, 0.088);
+    const bowlIn = [0, 0.32, 0];
+    fan(rim, [0, 0.385, 0], bowlIn);
+    fan(rim, [0, 0.262, 0], bowlIn);
+    // The flame, its base sunk in the coals, its middle ring turned a half
+    // step so its faces twist up to the tip.
+    const fIn = [0, 0.43, 0];
+    const fLo = ring(4, 0.37, 0.032), fMid = ring(4, 0.44, 0.055, Math.PI / 4);
+    band(fLo, fMid, fIn);
+    fan(fMid, [0.012 * s, 0.555, 0], fIn);
+    // The iron arm from under the bowl back to the drum, a three-sided bar
+    // with its flat side down.
+    const ix = -s * Math.sin(SCONCE_A), iz = -Math.cos(SCONCE_A);
+    const p0 = [0, 0.29, 0], p1 = [ix * 0.17, 0.25, iz * 0.17];
+    const h = 0.015, side2 = [iz, 0, -ix];
+    const sq = (p) => [[0, 1], [0.87, -0.5], [-0.87, -0.5]].map(([a, b]) =>
+      [p[0] + side2[0] * a * h, p[1] + b * h, p[2] + side2[2] * a * h]);
+    const mid = [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2, (p0[2] + p1[2]) / 2];
+    band(sq(p0), sq(p1), mid);
+  }
+  return finishMesh(pos, idx);
+}
+
 function lidMesh() {
   const pos = [], idx = [];
   const v = (p) => (pos.push(p[0], p[1], p[2]), pos.length / 3 - 1);
@@ -1380,6 +1453,7 @@ export const PARTS = {
   Rocks: { sdf: rocks, mesh: boulderMesh, min: [-0.96, -0.02, -0.96], max: [0.96, 0.36, 0.96] },
   Course: { sdf: course, mesh: courseMesh, meshLow: () => courseMesh(true), min: [-0.95, 0.02, -0.95], max: [0.95, 0.26, 0.95] },
   Base: { sdf: base, sdfLow: baseLow, min: [-1.4, BASE_CUT - 0.04, -1.4], max: [1.4, TOP + 0.12, 1.4] },
+  Sconce: { sdf: sconces, mesh: sconceMesh, min: [-1.25, 0.45, 0.6], max: [1.25, 1.45, 1.65] },
   Drum: { sdf: drumShell, mesh: drumShellMesh, meshLow: () => drumShellMesh(true), min: [-1.35, 0.45, -1.35], max: [1.35, 1.75, 1.35] },
   Door: { sdf: doorPart, mesh: doorMesh, min: [-0.62, 0.3, 0.7], max: [0.62, 1.7, 1.5] },
   Lid: { sdf: lidFull, sdfLow: lid, mesh: lidMesh, min: [-1.5, TOP - 0.14, -1.52], max: [1.5, TOP + 1.95, 1.5] },
@@ -1394,8 +1468,8 @@ export function occluder(part, wx, wy, wz, low = false) {
   if (part === 'Hoard' || (len2(x, z) < CAV_R + 0.02 && y > CAV_Y - 0.02 && y < DOME_Y + 0.01 && part === 'Base')) {
     return Math.min(b(wx, wy, wz), hoard(wx, wy, wz));
   }
-  return Math.min(footing(wx, wy, wz), rocks(wx, wy, wz), course(wx, wy, wz), b(wx, wy, wz), (low ? lid : lidFull)(wx, wy, wz), drumShell(wx, wy, wz),
-    low ? 1e9 : doorPart(wx, wy, wz));
+  return Math.min(footing(wx, wy, wz), low ? 1e9 : rocks(wx, wy, wz), course(wx, wy, wz), b(wx, wy, wz), (low ? lid : lidFull)(wx, wy, wz), drumShell(wx, wy, wz),
+    low ? 1e9 : doorPart(wx, wy, wz), low ? 1e9 : sconces(wx, wy, wz));
 }
 // ---------------------------------------------------------------- the paint
 
