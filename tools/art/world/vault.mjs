@@ -977,10 +977,10 @@ function finishMesh(pos, idx) {
 // crevice and section bands the tests measure, and inside the tile (0.95).
 // [x, z, radius, height] on the +x side, mirrored to -x.
 const BOULDER_SITES = [
-  [0.875, 0.875, 0.1, 0.33],
-  [0.72, 0.905, 0.065, 0.29],
-  [0.905, 0.72, 0.065, 0.3],
-  [0.905, -0.73, 0.062, 0.29],
+  [0.86, 0.86, 0.13, 0.33],
+  [0.7, 0.9, 0.095, 0.29],
+  [0.9, 0.7, 0.095, 0.3],
+  [0.9, -0.72, 0.09, 0.29],
 ];
 
 // Each boulder's points: a jittered base ring on the ground, a mid ring
@@ -1003,8 +1003,8 @@ function boulderPoints(k, [cx, cz, r, h]) {
     }
   };
   ring(5, -0.008, -0.008, r, 0, 10, 0.08);
-  ring(4, 0.45 * h, 0.6 * h, r * 0.85, r * 0.1, 20);
-  ring(2, 0.85 * h, h, r * 0.38, r * 0.08, 30);
+  ring(4, 0.45 * h, 0.6 * h, r * 0.95, r * 0.1, 20);
+  ring(3, 0.82 * h, h, r * 0.6, r * 0.12, 30);
   return pts.map((p, i) => {
     const lim = 0.948 - 0.006 * j(40 + i, 4);
     return [Math.sign(p[0]) * Math.min(Math.abs(p[0]), lim), p[1], Math.sign(p[2]) * Math.min(Math.abs(p[2]), lim)];
