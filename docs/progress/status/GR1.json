@@ -8,11 +8,11 @@
   "task_id": "3D1-GR1-relief",
   "task_state": "in_progress",
   "claimed_at": "2026-12-14T23:26:00Z",
-  "lease_until": "2026-12-15T02:26:00Z",
-  "updated_at": "2026-12-15T00:45:00Z",
-  "expected_next_update_by": "2026-12-15T01:30:00Z",
+  "lease_until": "2026-12-15T03:50:00Z",
+  "updated_at": "2026-12-15T00:50:00Z",
+  "expected_next_update_by": "2026-12-15T01:35:00Z",
   "long_run": null,
-  "progress_marker": "round 2 committed (vault outcrops read as boulders at heist_close, budget 59,332 of 60,000); gravel paths now carry raised cobbles in the mesh (13 triangles each, tests pass); rendering round 3",
+  "progress_marker": "round 3 committed (3f5bc4dc: gravel-path cobbles as geometry in realm_home and builder, budget under 60,000, no mask drift); round 4 rendering: taller terraces (0.6/0.45 m) with earth risers, for the play camera",
   "precheck": null,
   "gate_request": null,
   "ready_sha": null,
@@ -91,5 +91,5 @@
   ],
   "answers": [],
   "blocked_by": null,
-  "next_step": "Failing tests, then client/world/ground_relief_grid.gd: raised bevelled lane stones and low outcrops round the vault, in the ground layer; hook per GR1-R7."
+  "next_step": "Score round 4; then the full checks, the handoff, and ready. GR1-R7's default applies at 03:00Z."
 }
