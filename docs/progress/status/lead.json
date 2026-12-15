@@ -1,8 +1,8 @@
 {
   "agent": "lead",
-  "updated_at": "2026-12-15T00:50:00Z",
-  "expected_next_update_by": "2026-12-15T03:50:00Z",
-  "cycle": 298,
+  "updated_at": "2026-12-15T03:35:00Z",
+  "expected_next_update_by": "2026-12-15T06:35:00Z",
+  "cycle": 299,
   "last_merged": "3D1-GR1-ground at 6b866116 (cycle 296)",
   "acks": [
     "M15",
@@ -87,16 +87,21 @@
     "WM1-R21",
     "WM1-R22",
     "WM1-R23",
-    "GR1-R7"
+    "GR1-R7",
+    "GR1-R8",
+    "WM1-R24",
+    "WM1-R25",
+    "WM1-R26",
+    "WM1-R27"
   ],
   "alerts": [
+    "Cycle 299 (15 December): nothing merged. 3D1-GR1-relief sent back (M135: vault rocks inside WM1-R24's 0.90 square and on walkable tiles against M133; gain clear on six pictures, 10/20, rule 6 held); GR1-R8 granted. 3D1-WM1-vault blocked on WM1-R27 (vault FULL bar), asked of the overseer as LEAD-OV23 with the home budget (WM1-R18); M134.",
     "Cycle 298 (15 December): nothing merged, nothing ready; GR1-R7 granted (M133: a hook of at most 3 lines in realm_kit.gd, no new draw call, walkable heights unchanged). WM1 and GR1 working.",
-    "Cycle 297 (14 December): nothing merged. 3D1-WM1-vault sent back as resync (one-line conflict in world_model_tests.gd; verifier: clear at close, slight on full frames, 18.6 and 17.1 of 20, D40 not met; full checks passed on 2e39e596), M131. 3D1-GR1-relief seeded and started on GR1's seat by the owner's word (OV-R24, M132); seam: WM1 inside the vault's footprint, GR1-relief outside it.",
-    "Cycle 296 (14 December): 3D1-GR1-ground merged at 6b866116 (gain clear on five pictures, D39 met, 10/20); GR1 seat empty by order 10 (M130, LEAD-OV22); gdtoolkit pinned to 4.5.0 (4.8.0 fails main lint). 3D1-WM1-vault ready at 61fad4b5, for the next cycle."
+    "Cycle 297 (14 December): nothing merged. 3D1-WM1-vault sent back as resync (one-line conflict in world_model_tests.gd; verifier: clear at close, slight on full frames, 18.6 and 17.1 of 20, D40 not met; full checks passed on 2e39e596), M131. 3D1-GR1-relief seeded and started on GR1's seat by the owner's word (OV-R24, M132); seam: WM1 inside the vault's footprint, GR1-relief outside it."
   ],
-  "next_step": "Order 10: two builders, WM1 on its resync of 3D1-WM1-vault (M131) and GR1 on 3D1-GR1-relief (M132). Next cycle: review whichever is ready (verifier on Opus 5.5 at effort high, blind comparison, full checks), merge or send back. Start no other builder.",
+  "next_step": "Order 10: two builders. GR1 on the send-back of 3D1-GR1-relief (M135); WM1 blocked on WM1-R27 until the overseer answers LEAD-OV23 (pass the answer on). Next cycle: review whichever is ready (verifier on Opus 5.5 at effort high), merge or send back. Start no other builder.",
   "seen": {
-    "at": "2026-12-15T00:41:44Z",
+    "at": "2026-12-15T03:00:25Z",
     "heads": {
       "claude/3d-actors": "998facdd6c3ebb4b1a3753ad0c0ef0a15e78c69e",
       "claude/3d-camera": "18ae7ba4d527593a82b80c10b3c82e0f0d7e1610",
@@ -104,7 +109,7 @@
       "claude/3d-characters": "35d6ae8f5b84a4d75636f68270848b0949c111f3",
       "claude/3d-characters-2": "933123b54b85f8cddc66b1131f65cb357c63f4ab",
       "claude/3d-data": "f97f6737d84dc9e31fea85984ea44de76555dff0",
-      "claude/3d-ground": "d1aae4459a9d7802b8d199bcc90303d3d54d64f2",
+      "claude/3d-ground": "ddd063ca99239d4f6cf0452d9a4c5c1c1b091e30",
       "claude/3d-kit": "f019902f46609bd21f7ce671f10074ba7d675087",
       "claude/3d-law-fx": "358a1f08179d315ec69ff5dcb037e34e89ee7a2b",
       "claude/3d-light": "ed087824c0cafc4d1d718b8cec909200ff4433af",
@@ -117,7 +122,7 @@
       "claude/3d-sight": "9267f010c93ea77a919daea106d97ff69db9e1d4",
       "claude/3d-stealth-markers": "3edef9ab88df8f82b2dee20274fa54b6e4001861",
       "claude/3d-universe": "8d38c65e16196661441a4471fc406d82ce181edc",
-      "claude/3d-world-models": "46a969dbfc0a9a638a36e0769ebb371167a3929e",
+      "claude/3d-world-models": "7b394596f40e687947f29d99bf91f2260c1a5c14",
       "claude/auth": "162e29d2b42a74df530e73e5a4db4b5410897275",
       "claude/db-cost": "1a033fe3d77dd294c53ef27cb1553bc5c754b4c2",
       "claude/docs": "2e0eededbbc1e3c53ba9a4dea3647de87b7ef11b",
@@ -192,8 +197,14 @@
     },
     "ready": {},
     "startable": [
+      "3D1-AC1-actors",
       "3D1-GR1-relief",
-      "BT-06"
+      "3D1-KT1-polish",
+      "3D1-LL1-light",
+      "3D3-SM1-polish",
+      "BT-05",
+      "BT-06",
+      "BT-09"
     ],
     "messages": [
       "M10",

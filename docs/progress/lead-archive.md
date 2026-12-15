@@ -5,6 +5,17 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 296**, 14 December 2026, from about 20:40Z (session
+  `session_01SNkKxohc9igGgibZaRwuPA`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **3D1-GR1-ground merged** at 6b866116
+  (aef1abc3; verifier on Opus 5.5 at effort high: gain clear on all five
+  pictures, D39 met, 10/20; full checks passed on candidate c35ddaf7
+  after three runs stopped on the container's setup, not the code). By
+  order 10 GR1's seat stays empty (M130; LEAD-OV22 to the overseer).
+  gdtoolkit pinned to 4.5.0 in the guides (ad5ea898). **3D1-WM1-vault**
+  is ready at 61fad4b5: the next cycle reviews it. No builder started.
+  Main's code moved, so the pages were republished.
+
 - **Cycle 295**, 8 December 2026, from about 20:40Z (session
   `session_01SNkKxqzLHNYt6TbXkyC5WE`, started by the launcher; Opus 5.5
   at effort medium by order 7). **Nothing merged, nothing started.** No
