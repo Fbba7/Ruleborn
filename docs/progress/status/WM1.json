@@ -4,17 +4,17 @@
   "branch": "claude/3d-world-models",
   "model": "Opus 5.5",
   "effort": "high",
-  "agent_state": "waiting",
+  "agent_state": "active",
   "task_id": "3D1-WM1-vault",
-  "task_state": "ready",
+  "task_state": "working",
   "claimed_at": "2026-12-08T20:08:31Z",
   "lease_until": "2026-12-15T16:05:00Z",
-  "updated_at": "2026-12-15T12:36:00Z",
-  "expected_next_update_by": "2026-12-15T15:40:00Z",
+  "updated_at": "2026-12-15T13:05:00Z",
+  "expected_next_update_by": "2026-12-15T13:50:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "85151862c6495ff921744426fb7a5694ba267053",
-    "next_step": "ready at 85151862 (full checks PASS 12:33Z); waiting for the lead's verifier and merge; WM1-R28 is a one-line grant in ground_relief.gd:132 (skip chance 0.22 to 0.28)"
+    "next_step": "M138: merge main 8a5a2085, render a before on it, then remake the drum courses, dome and rock foot"
   },
   "precheck": {
     "sha": "85151862c6495ff921744426fb7a5694ba267053",
@@ -24,7 +24,7 @@
     "summary": "All checks passed."
   },
   "gate_request": null,
-  "ready_sha": "85151862c6495ff921744426fb7a5694ba267053",
+  "ready_sha": null,
   "stop_at": "2026-12-21T21:00:00Z",
   "acks": [
     {
@@ -116,6 +116,11 @@
       "id": "M137",
       "acked_at": "2026-12-15T10:55:00Z",
       "note": "D41: vault FULL cap 2,950 tris / 0.40 MiB in export_world.test.mjs, vault only; heist_play at or under 60,000 with GR1-relief in (cut from relief outside the grid by grant, never the vault); R18 is my own delta (about 1,150); match my rock skirt to GR1's relief; merge main, checks, ready"
+    },
+    {
+      "id": "M138",
+      "acked_at": "2026-12-15T13:05:00Z",
+      "note": "sent back, round 10: (1) regular drum courses, paint joints on the cuts; (2) no shards/fins, bevelled blocks, chunky dome, new gray views; (3) rock foot reads as rock at close + seam picture with GR1's relief; (4) inside 42 spare vault tris and heist_play <= 60,000; (5) before on main >= 61797e4f. WM1-R28 granted as an exception"
     }
   ],
   "requests": [
