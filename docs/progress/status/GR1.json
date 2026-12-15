@@ -9,10 +9,10 @@
   "task_state": "in_progress",
   "claimed_at": "2026-12-14T23:26:00Z",
   "lease_until": "2026-12-15T03:50:00Z",
-  "updated_at": "2026-12-15T01:05:00Z",
-  "expected_next_update_by": "2026-12-15T01:50:00Z",
+  "updated_at": "2026-12-15T01:12:00Z",
+  "expected_next_update_by": "2026-12-15T01:55:00Z",
   "long_run": null,
-  "progress_marker": "relief in the props layer: relief tests 17/17, full ground suite 39/39; round 4 rendered and committed (draw calls equal main, every picture under 60,000 mesh triangles); hook committed under GR1-R7 (granted, M133)",
+  "progress_marker": "handoff rewritten for 3D1-GR1-relief; Q5 measured (heist_play 6.22% -> 6.84%, the lane's raised stones, GR1-R8); full checks running on c852ac9e",
   "precheck": null,
   "gate_request": null,
   "ready_sha": null,
@@ -90,9 +90,22 @@
       "escalate_to": "overseer",
       "state": "granted",
       "answer": "Granted by the lead, cycle 298 (M133): the one-line hook, realm_kit.gd a granted exception."
+    },
+    {
+      "id": "GR1-R8",
+      "from": "GR1",
+      "to": "lead",
+      "ask": "The card asks for raised path stones and says Q5 stays quiet. On heist_play, decoration on walkable rises from 6.22% to 6.84% (+1,880 px). The new pixels are the lane's raised stones (house to vault, and at the vault's foot): round4/q5.json and q5_paving.png. tools/render/mask_pass.gd classes every kit_toon mesh as decoration, and the relief draws in the prop layer (kit_toon) because the ground's height test forbids raised stones in the ground mesh, and a layer of its own would add a draw call. May the verifier accept this rise as path paving, not clutter?",
+      "files": [],
+      "blocking": false,
+      "created_at": "2026-12-15T01:12:00Z",
+      "due": "2026-12-15T04:00:00Z",
+      "default": "The task goes to review with the rise documented (GR1.md, q5.json). If it is refused, I drop the lane stones inside the play grid (they stay on gravel paths and off the grid), which returns Q5 to main's 6.22%; or mask_pass.gd's owner classes the relief as path.",
+      "escalate_to": "overseer",
+      "state": "open"
     }
   ],
   "answers": [],
   "blocked_by": null,
-  "next_step": "Full checks (run_checks start/wait/record), docs consistency and owners diff; rewrite GR1.md's handoff; then ready."
+  "next_step": "Record the full checks on c852ac9e, docs consistency and owners diff, commit the handoff, then ready."
 }

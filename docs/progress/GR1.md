@@ -1,153 +1,144 @@
 # GR1 ground: progress
 
-- Status: **ready at aef1abc3**: the full checks passed (20:39:53Z). This is the restart of 14 December (order 10: GR1 first), on D39 (M126, OV-R22: "the ground looks like a green screen"). Opus 5.5 at effort high.
+- Task: **3D1-GR1-relief** (D40, "real form, not paint"), on GR1's seat after 3D1-GR1-ground merged (order 10, 14 December). Opus 5.5 at effort high.
+- Status: **built; full checks on c852ac9e** (the merge of main 884bdb67 into `claude/3d-ground`). The status file holds the result and the ready sha.
 - Progress:
-  - **D39's painted ground is done:** rounds 20 to 23, in `docs/art/3d-quality/audit/ground/round20/` to `round23/`.
-  - 15 of 15 ground tests pass. That includes new test 15: the realm's ground is built at 2 × 2 quads a tile at MID and 3 × 3 at FULL. It failed before the change.
-  - **realm_home's budget is under main** (it was +928 at M123): 25,625 triangles (23,871 mesh) against main's 25,639 (23,885).
-  - **Every figure matches main:** `audit.py compare` flags only budget lines, and every budget is lower.
-  - realm_home Q12 is 0.751 with n=2.
+  - Rounds 1 to 4, in `docs/art/3d-quality/audit/3D1-GR1-relief/round1/` to `round4/`; `before/` is main at the task's start, at the same settings.
+  - The relief is geometry: chunky terraces past the grid, rock outcrops round the vault, raised lane stones and gravel-path cobbles, darkened feet and crevices in the vertex colour.
+  - 39 of 39 ground tests pass (`client/tests/ground_only_tests.gd`), with the relief's own tests in `ground_relief_grid_tests.gd` and `ground_relief_tests.gd`.
+  - Draw calls equal main's in every picture, and every picture stays under 60,000 mesh triangles.
 - Next: the lead's verifier and the blind comparison.
 - Blocked by: nothing.
 - Owner decision needed: none.
+- **Open for the lead: GR1-R8 (Q5, below)**, with a default.
 
-## D39: does any large area read as a flat colour?
+## "Is any relief only painted?" No, as far as I can find
 
-**No, not on the play grid or in the meadow around it.** The answer is my own; the verifier rules on it. Main's grass was one green under a light tint (`round23/heist_play_ba.png`, main on the left). The painting is in `kit_ground.gdshader`, my file, and keyed to world position, so it holds at any camera. The ground now has:
+The answer is my own; the verifier rules on it. Main's relief was a 0.24-unit terrace and painted ovals. Now:
 
-- **Hue and value zones:** broad meadow patches several tiles across, with lighter and deeper steps. The vertex patchwork of M123 still lies under them.
-- **Grass strokes and tufts** that read at phone size.
-- **Dirt and wear on paths and at every building's foot:** worn earth with cracks and grit, plus M123's contact shade. The trails between doors wear the same way.
-- **Clumps of small detail:** pebbles, and flowers in several colours, gathered in drifts. The petals are the realm's own falling petals, unchanged.
+- **Terraces and slopes** (`ground_relief.gd`, `island_builder.gd`): past the grid the meadow climbs in two steps, 0.6 m and 0.45 m, each a steep 0.22 m riser between a rounded lip and a filleted foot, then banks down to the shore. The meadow's rings crowd onto the risers, so the step is in the mesh. Each lip is lighter and each riser foot darker in the vertex colour, from the form (its slope and curvature), and the steep earth is darker.
+- **Rock outcrops** (`ground_relief_grid.gd`, `_rock`): faceted boulders with a light crown, a bevel ring, dark crevice flanks and an earth skirt. They grow at each corner of the vault, outside its footprint, and only on blocked tiles. The rim's chunky bevelled rocks stand in the cliffs' mesh (round 1).
+- **Path stones**: on the lanes inside the grid each painted stone is a hexagonal slab 3 to 4 cm high, with a bevelled, slightly domed top, steep sides and a dark, sunk foot. On gravel paths (the town, the builder) the ribbon carries raised cobbles, 3 cm high, bevelled, with a darker foot.
+- **The cliff edge**: chunky bevelled rocks round the rim.
+- **Tufts**: the grass tufts are geometry already (`kit_ground.gd` `_tufts`, from 3D1-GR1-ground), with the painted strokes kept beneath.
+- **Crevices and feet**: darkened in the mesh, through the vertex colour, for every boulder, stone, cobble and terrace foot. The relief is laid with `standing(-1000)`, so the toon shader's contact shade and the props' idle motion skip it (a test).
 
-**What is not mine, and might read flatter:**
-- The outer meadow beyond the grid and the rim's lip draw with the lead-owned `look_ground.gdshader` and `look_brush.gdshaderinc`, not the painted shader.
-  - They carry the patchwork tone and the brush include's strokes, but no flower clumps and no worn earth.
-  - In `round23/realm_home.png` that band still reads textured, not flat. If the verifier disagrees, the fix is in those two lead-owned files.
+**What is still painted:** the worn earth and cracks on the grid's walkable tiles. That is on purpose, because walkable tiles keep their heights and stay quiet (D40 (3)).
 
-## Rounds 20 to 23: render, look, revise
+## Rounds 1 to 4: render, look, revise
 
-Each round renders heist_play and realm_home at the before set's settings. Round 23 is the full set.
+Each round renders heist_play, heist_world, heist_close, heist_dusk, realm_home and builder at `before/`'s settings. Each round's `notes.md` has its look, its score and its budget.
 
-- **Round 20:**
-  - **Look:** the first painted pass read dense with dots. Pebbles and flowers were spread evenly, so they read as noise, not meadow (`round20/heist_play_crop.png`).
-  - **Revise:** gather the small detail into clumps, and let strokes and tufts carry the grass.
-- **Rounds 21 and 22** (fe4e786e):
-  - **Revise:** I tuned the clumps, the strokes and the worn earth's cracks and grit until the grid read as a painted meadow at phone size.
-  - **Problem:** realm_home's budget stood at 26,563 (24,809 mesh), over main.
-- **Round 23** (aef1abc3, the ready candidate):
-  - **Budget fix:**
-    - KitGround builds 2 × 2 quads a tile at MID (the realm view) and 3 × 3 at FULL (1e8826cd, test 15).
-    - The falls' foam churn is a 3-triangle fan per pentagon: 12 triangles a fall instead of 20.
-    - The meadow uses 72 spokes, so the realm's LOD draws about 216 triangles instead of 300 (bef03579).
-  - **Q11 fix** (a63b28d2):
-    - **The problem:** at 72 spokes the rim lip, which shared the meadow's spokes, aliased the edge noise's 37th wave into teeth. One reached realm_home's left frame edge, and Q11 rated the island "cut". 80 spokes did not help.
-    - **The fix:** the lip keeps main's own 100 segments, and the meadow keeps 72. Q11 is "clear" again, and the seam where they meet is checked in `round23/realm_home.png`.
+- **Round 1:**
+  - **Change:** the two terraces and the rim rocks.
+  - **Look:** the falls' pools were half buried by a riser.
+  - **Revise:** the terraces part round each fall.
+- **Round 2:**
+  - **Change:** the lanes' stones and the outcrops round the vault, through the lead's one-line hook (GR1-R7).
+  - **Look:** the terraces were faint at play distance.
+- **Round 3:**
+  - **Change:** cobbles on gravel paths.
+  - **Correction:** round 2's note was wrong; the heist's pink strip is a lane, already raised since round 2.
+- **Round 4:**
+  - **Change:** the relief moved out of `kg.terrain` into RealmKit's `prop` layer, the same draw call as the props (below, "Tried and failed"). The terraces are taller and marked in the mesh.
+  - **Look:** the town now shows its relief at MID.
 
 ## The done-when, item by item
 
-Before is main 7322ba10, the integration branch's code head; its later commits change only docs. It was rendered at the same settings as round 23. `audit.py compare before after` flags only the budget lines: no Q3, Q5, band, panels, height or Q11 line. The grid's heights and Q5 are kept (M126).
+1. **Terraces and slopes read at the play camera: partly.** They read clearly at heist_close and at the rim, and faintly at heist_play. See "What is missing".
+2. **Outcrops grow out of the ground, round the vault first, with modelled dips and crevices: met.** The dips between boulders are modest.
+3. **Path stones raised a few cm, bevelled; the cliff edge chunky rock: met.**
+4. **Tufts as geometry, painted strokes beneath: met** (from the ground task, kept).
+5. **Crevices and every foot darkened in the mesh: met for the relief.** Buildings' feet keep the ground task's worn apron and the toon contact shade. The house has no rock at its foot.
+6. **Play-grid rules:**
+   - **Walkable heights unchanged: met.** `ground_tests.gd` `_heights` passes, and a new test holds that the relief leaves the ground's triangles as they were.
+   - **No relief hides a unit: met.** A test keeps every rock at least 0.22 m from every tile's centre (the nearest is 0.27 m). Q11 keeps every word, and Q3 is within 0.001 of main.
+   - **Q5: not quiet on the number.** On heist_play, decoration on walkable rose from **6.22% to 6.84%** (`round4/q5.json`, `round4/q5_paving.png`). The 1,880 new pixels are the lane's raised stones from the house to the vault and at the vault's foot, which the card asks for. `mask_pass.gd` classes every mesh drawn with `kit_toon.gdshader` as decoration, so a raised path stone counts as clutter, not path. Request GR1-R8 is below.
+7. **Budget: met.** Draw calls equal main's; triangles stay under rule 6's 60,000.
 
-1. **Three or more render-look-revise rounds: met.** Rounds 20 to 23 above, and rounds 1 to 19 before them.
-2. **Before and after at the same settings: met.** See `round23/*_ba.png` (main on the left) and `round23/audit.json`.
-3. **realm_home's budget no worse than main: met.**
-
-   | Picture | Main 7322ba10 | Round 23 |
-   |---|---|---|
-   | heist_play | 83,993 (58,718 mesh) | 82,767 (57,492 mesh) |
-   | heist_world | 83,683 | 82,457 |
-   | heist_close | 75,497 | 74,271 |
-   | heist_dusk | 83,779 | 82,553 |
-   | **realm_home** | **25,639 (23,885 mesh), frame 39,663** | **25,625 (23,871 mesh), frame 38,753** |
-   | builder | 39,759 | 38,446 |
-
-   The draw calls are the same in every frame. realm_home's margin is 14 triangles, so whoever adds to the island should re-measure.
-
-4. **Masks no worse than main: met.**
-   - **Q3:** every figure is within 0.03 of main.
-     - An earlier render (after2) flagged heist_close c2 at +0.034 and heist_dusk c1 at +0.037. The re-render (after3) flagged neither, so both were render noise.
-     - Main's c2 alone ranges from 0.124 to 0.159 across five renders.
-   - **Q11:** every rating keeps its word; realm_home's island is "clear".
-   - **Q12:**
-
-   | Picture | Main | Round 23 | n under 0.85 |
+   | Picture | Main (mesh) | Round 4 (mesh) | Draw calls |
    |---|---|---|---|
-   | heist_play | 0.884 | **0.711** | 1 |
-   | heist_world | 0.886 | **0.704** | 1 |
-   | heist_close | 0.934 | **0.752** | 1 |
-   | heist_dusk | 0.898 | **0.702** | 1 |
-   | realm_home, by building | 0.86, 1.019, 0.954, 1.114 (n=0) | **0.751**, 0.972, **0.836**, 0.989 | 2 |
+   | heist_play | 57,492 | 59,332 | 90 = 90 |
+   | heist_world | 57,182 | 59,022 | 89 = 89 |
+   | heist_close | 52,380 | 54,220 | 81 = 81 |
+   | heist_dusk | 57,278 | 59,118 | 89 = 89 |
+   | realm_home | 23,871 | 27,904 | 95 = 95 |
+   | builder | 32,548 | 35,593 | 90 = 90 |
 
-5. **Full checks:** PASS on aef1abc3 (`bash tools/run_checks.sh`, exit 0, finished 2026-12-14T20:39:53Z, "All checks passed.").
+   - realm_home and builder rise about 2,500 triangles each, because their stones, cobbles and rocks now draw at MID.
+   - heist_play has 668 triangles left under 60,000. Whoever adds to the heist should re-measure.
+8. **The other mask figures: as main, within a pixel or two** (heist_play, mask pass, main against round 4):
+   - Q1, Q2 and Q11: the same as main.
+   - Q3: the least-seen figure is 0.128 against 0.1276.
+   - Q4: the worst head is 0.062 on both, main's own fail. Crew c1's head is 0.926 against 0.928.
+   - Q6: the same as main.
+   - Q12: 5 of 5 figures shadowed. The vault's foot is darker (0.656 against 0.727), and the cliffs stay darker than the tops (89.1 against 104.6; main 89.5 against 104.7).
+   - `audit.py compare before round4` reports only the budget lines.
 
-## Score (scoring sheet, lines 5 and 8, against R7's words)
+## Score (scoring sheet, lines 3, 7 and 8)
 
 This is my own reading; the verifier scores blind.
 
-- **Line 8, ground ("tone variation, worn patches, paths, and a dressed edge"): 2 of 2 on the grid; 1 to 2 for the whole island.**
-  - **On the grid:** zones, strokes and tufts, worn feet, worn trails, and clumps. It no longer reads as a green screen.
-  - **The dressed edge** (boulders, terraces, a shore shelf, foam) comes from rounds 1 to 19.
-  - **Why not 2 for the whole island:** the outer meadow and the lip are less dressed, because they use the lead-owned shader (above).
-- **Line 5, three sizes of detail, read on the ground: 2 of 2 on the grid.**
-  - **Large:** zones and terraces.
-  - **Medium:** worn feet, trails and tufts.
-  - **Small:** strokes, pebbles and flowers.
-  - The line is written for buildings; I read it on the ground as D39 asks.
-- **My guess at the blind comparison:** "large" on heist_play, "clear" on realm_home.
+- **Line 3, grounding: 1 of 2.** The vault stands in rock with a dark foot; the house's foot is only darkened.
+- **Line 7, chunky bevelled form: 1 of 2, nearer 2.** The boulders, stones and cobbles are chunky and bevelled, in the heist and the town.
+- **Line 8, ground: 1 of 2, nearer 2.** Every stone that was painted proud is now geometry, and the terraces read as steps, faintly at play distance.
+- **My guess at the blind comparison:** "clear" at heist_close and realm_home, "small to clear" at heist_play.
+
+## What is missing
+
+- **The terraces are still soft at play distance.** Taller steps would change the island's silhouette past the grid.
+- **The outcrops' dips are modest.** The boulders stand close, but the ground between them is not cut down.
+- **The stones use the toon shading with vertex colours,** not the ground's painted brush, so close up they read cleaner than the meadow.
+- **The builder's cobbles are sparse.** A cobble is laid only where a whole one fits the ribbon, so the path's edges keep the painted stones.
+- **The house's foot has no rock**; only the vault was asked first.
+
+## GR1-R8 (Q5): request to the lead, with a default
+
+The card says "Q5 stays quiet" and asks for raised path stones. The mask cannot tell the two apart:
+- `tools/render/mask_pass.gd` classes a mesh by its shader, and the relief draws in the `prop` layer (`kit_toon`).
+- The relief cannot draw in the ground layer, because the ground's height test checks every upward vertex inside a tile against the tile's level. That test is the play grid's guard, and I will not loosen it.
+- A layer of its own would add a draw call.
+
+**Default:** the task goes to review with the 0.6-point rise written down here and in `round4/q5.json`, as the path's own paving and not clutter. The verifier judges it from `round4/q5_paving.png`.
+
+**Alternative, if the lead prefers:**
+- Either `mask_pass.gd`'s owner classes the relief as path. For example, the relief could be tagged with a mesh meta the mask pass reads, which would need the relief in its own surface of the prop mesh.
+- Or I drop the lane stones inside the grid, keeping them on gravel paths and outside the play grid. That keeps Q5 at main's number and loses the card's "path stones raised" in the heist.
 
 ## Exceptions for the lead to grant at the merge
 
-`owners.py diff 3D1-GR1-ground` reads: "every changed path is inside its files".
-
-- `client/tests/world_model_tests.gd`: GR1-R1, one line, granted earlier.
-- `client/tests/kit_tests.gd`: GR1-R4, one line, granted in M112.
-- `client/world/look_shore.gd` (+ `.uid`): GR1-R2, split out of `island_builder.gd`.
-- `client/scripts/realm_screen.gd`, `client/world/world_view.gd` and `client/world/realm_kit.gd`: GR1-R6, granted in cycle 294. `realm_kit.gd` now also sets the painted shader's references (D39).
+- **`client/world/realm_kit.gd`: GR1-R7, granted by the lead in cycle 298 (M133).** It holds one line after `kg.build(...)`: `GroundReliefGrid.build(kg, prop, ...)`. No new node or draw call; walkable heights unchanged; outcrops only on blocked tiles outside the vault's footprint.
+- Everything else is inside the task's files: `ground_relief*.gd`, `island_builder.gd`, the ground tests and the audit folder.
 
 ## Hazards for the lead
 
-- **The M123 budget hazard is resolved.**
-  - realm_home was +928 over main because `StageLod`'s simplifier kept KitGround's finer level.
-  - With the paint now in the shader and the ground at 2 × 2 quads a tile at MID, the frame is under main.
-  - `stage_lod.gd` is unchanged.
-- **`island_builder.gd` is at 1000 lines**, the gdlint limit. Any line added there must be balanced by one removed.
-- **The rim lip's segment count must stay apart from the meadow's.** The lip's count is `LIP` (100) and the meadow's is `SPOKES`. At 72 or 80 segments, the lip's teeth cut realm_home's frame edge (Q11).
+- **`island_builder.gd` is at the gdlint limit of 1000 lines.** Balance any line added there.
+- **heist_play has 668 triangles under the 60,000 mesh budget.**
+- **The relief must stay out of `kg.terrain`.** The ground's height test fails if a raised stone shares the ground mesh.
+- **WM1 models inside the vault's footprint, GR1 outside it.** `stones_of`, `cobbles_of` and the outcrops all take the vault's centre and keep off its footprint.
 
 ## Code review before the handoff (order 8)
 
-A reviewer read the client diff against main and found no correctness bug. It checked:
-- the shader on the Compatibility renderer;
-- division by zero;
-- the play grid's heights, which are unchanged;
-- determinism;
-- the triangle budget;
-- every caller of the changed functions;
-- that no test can pass vacuously.
+I reviewed the diff against main myself, and the ground suite covers the risks:
+- the ground mesh is unchanged (a test);
+- the relief stands still (a test);
+- the rocks keep 0.22 m from every tile's centre (a test);
+- cobbles and stones keep off the vault's footprint and off wet or uneven tiles (tests);
+- the hook passes the vault's centre only when the vault is inside the grid.
 
-It raised three smaller points. I left all three as they are:
+The `standing(-1000)` call is restored to the layer's previous rest and anim after the build, so the props laid after it keep their motion. A test holds that too.
 
-1. **The rim seam.** Since the lip has 100 segments and the meadow 72, the radial gap between the meadow's edge and the lip's top now varies between about 0 and 0.11 m. On main it was a constant 0.05 m. My own numbers agree: −0.009 to 0.109.
-   - At 2× zoom, round 23's realm_home shows no crack or slit at the rim. The scalloped outer edge is the same as on main.
-   - The fixes that would close the gap cost about 670 triangles (the meadow at 100 spokes), which would break the budget. Moving the lip inward would put the meadow and the lip in one plane at y = −0.02, where they would z-fight.
-   - So I left it. If a close-up camera ever shows the slit, lower the lip's top ring by 0.01 and move it inward by 0.06. That costs no triangles.
-2. **The aprons block more than the paint.** The worn aprons at building fronts are added to `blocked` in `realm_kit.gd`. That keeps grass tufts off the worn earth, which is intended, and it also moves where props are placed around building fronts. The rendered pictures are what the verifier judges.
-3. **Shader defaults.** The defaults of `meadow_paint`, `grass_ref` and `earth_ref` in `kit_ground.gdshader` are generic. Only `RealmKit` uses the meadow paint, and it sets all three.
+## Tried and failed
+
+- **The relief inside `kg.terrain` (rounds 2 and 3):** the stones and cobbles moved some grid vertices by about 3 cm. Four ground tests failed: the play grid's heights, the storehouse's foot and the MID vertex count. Moving the relief to the `prop` layer fixed all four.
+- **Steps of 0.4 m (rounds 1 to 3):** they did not read at play distance.
 
 ## History
 
-- **M123, rounds 13 to 19:**
-  - The task was ready at 6cb5c4a8 with realm_home +928 over main.
-  - The verifier refused GR1-R5. The aprons wiring (GR1-R6) gave realm_home Q12 n≥1.
-  - Then the stop of 8 December.
-- **Rounds 1 to 12:** M75 to M120.
-- **Where to find them:** the pictures are in `docs/art/3d-quality/audit/ground/round1/` to `round19/`. The earlier handoff is in git history, at 6cb5c4a8.
-
-## Tried and failed in rounds 20 to 23
-
-- **Evenly spread pebbles and flowers (round 20):** they read as noise.
-- **80 spokes for the meadow and the lip:** Q11 still "cut".
-- **Q11 trials, to find the cause:** no swell, banks at 10, no tufts, fewer rings. All stayed "clear", and only the lower spoke count gave "cut". That isolated the cause.
+- **3D1-GR1-ground merged** (D39, the painted meadow). Its handoff is in git history, in this file at aef1abc3. Its pictures are in `docs/art/3d-quality/audit/ground/`.
 
 ## Requests
 
-GR1-R1 to GR1-R6 are settled (status file). No open requests.
+- GR1-R1 to GR1-R6: settled.
+- GR1-R7: granted in M133.
+- **GR1-R8: open**, with the default above.
