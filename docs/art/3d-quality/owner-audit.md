@@ -82,7 +82,15 @@ Short clips join the set when the motion work starts: a sneak, a walk, a run, th
 - **The seats:** GR1's seat is empty since the relief merged (order 10); WM1 is on the vault. Whether to fill GR1's seat is the owner's call.
 - **After the report (19:10Z):** 3D1-WM1-vault went back a third time (M139). The main picture still went to main, slight; the vault 14.3 of 20 at play; the dome's ribs and courses are paint only and the foot reads as slabs (D40 not met); the heist budget test failed at 60,013 triangles. D39's house and lamp posts are met.
 - **What tomorrow's picture should show:** the vault (3D1-WM1-vault, on M139), as review R10 if it merges.
-- **The day's verdicts:** none yet; R8 and R9 wait for the owner's verdict and scores.
+- **The day's verdicts:** R8 below; R9 waits for the owner's verdict and scores.
+
+**Review R8, the ground, 15 December 2026, 08:50Z** (shown a day after its merge):
+
+- 3D1-GR1-ground merged at 6b866116 (14 December). Pictures: `audit/buildings/final/after/` against `audit/ground/round23/` (heist_play, its close crop, realm_home).
+- **The owner's verdict** (saved on the page at 20:07:46Z): **Better, but not enough.** Score, the whole screen: 5 of 20. Score, the ground alone: 14 of 20. "What you did was in the right direction but the grass still looks stuck to the ground with some more volume than before and also not uniform"
+- Scores side by side: whole screen, the owner 5 and the overseer 7 (inside D22's margin); the ground, the owner 14 and the overseer 9.
+
+**What changes in the plan after the owner's verdict on review R8** (D42): the grass stands up as chunky clumps with lit tips, dark bases and a contact shade, in one even style across the field (ask A13). Card 3D1-GR1-grass, 16 hours; it waits for the owner's word on GR1's seat (order 10).
 
 ### 8 December 2026: the day's report (18:55Z)
 
