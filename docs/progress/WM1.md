@@ -1,10 +1,10 @@
 # WM1 world models: progress
 
-- Status: 3D1-WM1-vault, resync per M137 (D41): the vault's own FULL cap is in the export test, main with GR1's relief merged in, rounds 9 and 10 rendered; ready at 85151862, full checks PASS (15 December, 12:33Z).
+- Status: 3D1-WM1-vault, resync per M138 (round 11): drum block courses, chunky form, the dark broken rock foot, and the review's MID-drum fix; ready at b5629888, full checks PASS (15 December, 17:28Z).
 - Earlier: 3D1-WM1-hero-piece merged at cec2fbe6; 3D1-WM1-buildings merged at fb8e52d6.
-- Progress: 2 of 3 tasks merged; the third (3D1-WM1-vault) is ready at 85151862, full checks PASS.
-- Done: D41's cap (4ff413f6); the rock foot toned as GR1's relief (WM1-R26, f60e4091); WM1-R28's rim-stone cut as a skip chance (85151862); rounds 9 and 10 (`docs/art/3d-quality/audit/3D1-WM1-vault/round9`, `round10`).
-- Next: the lead's verifier and merge; WM1-R28 is granted by its default unless the lead says otherwise.
+- Progress: 2 of 3 tasks merged; the third (3D1-WM1-vault) is ready at b5629888, full checks PASS.
+- Done: M138 items 1 to 5 (`docs/art/3d-quality/audit/3D1-WM1-vault/round11`, `before_m138`); MID's drum whole (`_vault_mid_drum_whole`); WM1-R28 as granted.
+- Next: the lead's verifier and merge.
 - Blocked by: none.
 - Owner decision needed: none.
 
@@ -12,13 +12,13 @@
 |---|---:|---|---|
 | 3D1-WM1-hero-piece | 16 | merged at cec2fbe6 | `docs/art/3d-quality/audit/hero/round1` to `round4`; handoff below |
 | 3D1-WM1-buildings | | merged at fb8e52d6 | `docs/art/3d-quality/audit/buildings/` (the vault in `vault/round34`); handoff below |
-| 3D1-WM1-vault | | ready at 85151862, checks PASS (M137 resync) | `docs/art/3d-quality/audit/3D1-WM1-vault/round1` to `round10`; handoff below |
+| 3D1-WM1-vault | | ready at b5629888, checks PASS (M138 resync) | `docs/art/3d-quality/audit/3D1-WM1-vault/round1` to `round11`; handoff below |
 
 ## Handoff
 
 ### M138 resync (15 December 2026): round 11
 
-- **Candidate:** `b5629888` (full checks: see `precheck` in `status/WM1.json`). Main 773d8f13 merged in at 3842ce26. Round 11 at f87994e2; the review's fix at b5629888. Evidence and measures: `docs/art/3d-quality/audit/3D1-WM1-vault/round11/notes.md`. The before for every compare is `before_m138/`, rendered on main 8a5a2085 with GR1's relief in (item 5).
+- **Ready:** `b5629888`, full checks PASS (gdlint 4.5.0, finished 17:28:51Z, recorded in `status/WM1.json`). Main 773d8f13 merged in at 3842ce26. Round 11 at f87994e2; the review's fix at b5629888. Evidence and measures: `docs/art/3d-quality/audit/3D1-WM1-vault/round11/notes.md`. The before for every compare is `before_m138/`, rendered on main 8a5a2085 with GR1's relief in (item 5).
 - **M138, item by item:**
   1. **Drum courses.** The drum is an explicit mesh of three regular block courses (about 0.40 each, ledge 0.505 to lid 1.70), level joints, verticals staggered by half a block. The paint's joints come from the same course table, so they sit in the cuts. The blind crop M138 names (heist_play x 540-780, y 1250-1500) is `round11/play_crop.jpg`, before on the left.
   2. **Line 7.** `bluntFins` (`mesh.mjs`) rounds knife-edged shards on the base, lid and hoard; the star keeps its points (`bluntKeepAbove`). Bevelled block edges. New `gray_close.jpg` and `gray_low.jpg` (main left, round 11 right). Fin share 0.014 shut, 0.016 open.
