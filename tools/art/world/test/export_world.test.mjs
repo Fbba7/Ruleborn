@@ -16,6 +16,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BUILDINGS, files } from '../buildings.mjs';
 import { meshNormals, creaseNormals } from '../mesh.mjs';
+import { writeGlb } from '../glb.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.resolve(here, '../../../..');
@@ -61,6 +62,50 @@ test('crease normals keep a sharp fold sharp', () => {
   }
   const soft = creaseNormals(pos, idx, 100);
   assert.equal(soft.pos.length / 3, 6, 'above the fold\'s angle nothing is split');
+});
+
+// Reads one attribute or index accessor of a binary glTF back as numbers.
+function readAccessor(glb, json, i) {
+  const a = json.accessors[i], v = json.bufferViews[a.bufferView];
+  const per = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4 }[a.type];
+  const T = { 5126: Float32Array, 5123: Uint16Array, 5125: Uint32Array }[a.componentType];
+  const start = 28 + glb.readUInt32LE(12) + v.byteOffset + (a.byteOffset || 0);
+  const end = start + a.count * per * T.BYTES_PER_ELEMENT;
+  assert.ok(end <= 28 + glb.readUInt32LE(12) + v.byteOffset + v.byteLength, `accessor ${i} runs past its view`);
+  return Array.from(new T(glb.buffer.slice(glb.byteOffset + start, glb.byteOffset + end)));
+}
+
+test('a look that starts with the vertices the look before it ends with stores them once', () => {
+  // The vault's open look is its shut look with the lid turned and the hoard
+  // added: the parts both carry are written once (D41's 0.40 MiB).
+  const quad = (x, y) => [x, y, 0, x + 1, y, 0, x + 1, y + 1, 0, x, y + 1, 0];
+  const look = (name, vs) => {
+    const pos = vs.flat(), nv = pos.length / 3, idx = [];
+    for (let q = 0; q < nv / 4; q++) idx.push(q * 4, q * 4 + 1, q * 4 + 2, q * 4, q * 4 + 2, q * 4 + 3);
+    return { name, translation: [0, 0, 0], pos: new Float32Array(pos), nrm: new Float32Array(nv * 3).fill(0.5),
+      uv: new Float32Array(pos.filter((_, i) => i % 3 !== 2)), idx: new Uint32Array(idx) };
+  };
+  const shut = look('Shut', [quad(9, 9), quad(0, 0), quad(1, 0), quad(2, 0)]);
+  const open = look('Open', [quad(0, 0), quad(1, 0), quad(2, 0), quad(5, 5), quad(6, 6)]);
+  const dir = mkdtempSync(path.join(os.tmpdir(), 'world-glb-'));
+  const both = path.join(dir, 'both.glb'), one = path.join(dir, 'one.glb');
+  writeGlb(both, 'Vault', [shut, open], 'vault');
+  writeGlb(one, 'Vault', [shut], 'vault');
+  const glb = readFileSync(both), json = JSON.parse(glb.subarray(20, 20 + glb.readUInt32LE(12)).toString('utf8'));
+  // Only the open look's own 8 vertices (32 bytes each) and its 30 indices are added.
+  const bin = (f) => readFileSync(f).readUInt32LE(20 + readFileSync(f).readUInt32LE(12));
+  assert.ok(bin(both) - bin(one) <= 8 * 32 + 30 * 2, `${bin(both) - bin(one)} bytes for the open look`);
+  for (const [m, src] of [[0, shut], [1, open]]) {
+    const prim = json.meshes[m].primitives[0];
+    assert.deepEqual(readAccessor(glb, json, prim.attributes.POSITION), Array.from(src.pos));
+    assert.deepEqual(readAccessor(glb, json, prim.attributes.NORMAL), Array.from(src.nrm));
+    assert.deepEqual(readAccessor(glb, json, prim.attributes.TEXCOORD_0), Array.from(src.uv));
+    assert.deepEqual(readAccessor(glb, json, prim.indices), Array.from(src.idx));
+    const acc = json.accessors[prim.attributes.POSITION];
+    assert.deepEqual(acc.min, [0, 0, 0].map((_, c) => Math.min(...Array.from(src.pos).filter((_, i) => i % 3 === c))));
+    assert.deepEqual(acc.max, [0, 0, 0].map((_, c) => Math.max(...Array.from(src.pos).filter((_, i) => i % 3 === c))));
+  }
+  rmSync(dir, { recursive: true, force: true });
 });
 
 test('every kind of the slice has its sculpted model', () => {

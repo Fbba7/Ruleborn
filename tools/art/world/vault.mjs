@@ -45,10 +45,12 @@ export const OPEN_ANGLE = -1.95;
 
 // The vault's two looks on one atlas: shut, and open (the lid turned back on
 // its hinge, the hoard in the drum). The drum's block courses are left out
-// at MID, where the drum's own stone stands in for them.
+// at MID, where the drum's own stone stands in for them. The shut look ends
+// with the parts the open look begins with, so the file stores them once
+// (glb.mjs; D41's 0.40 MiB).
 export function MESHES(p, { merged, turned }) {
   return [
-    merged('Shut', [p.Footing, p.Base, p.Drum, p.Lid].filter(Boolean)),
+    merged('Shut', [p.Lid, p.Footing, p.Base, p.Drum].filter(Boolean)),
     merged('Open', [p.Footing, p.Base, p.Drum, turned(p.Lid, PIVOT, OPEN_ANGLE), p.Hoard].filter(Boolean)),
   ];
 }
@@ -109,8 +111,9 @@ function rockCell(x, y, z) {
 function rockSdf(x, y, z) {
   const a = Math.atan2(x, z);
   // The foot's outline wanders in and out along each face (M138 item 3: not
-  // a straight slab), its mean still ROCK_H, where the ground meets it.
-  const wob = 0.024 * noise3(Math.cos(a) * 2.5, Math.sin(a) * 2.5, 4.2) + 0.012 * noise3(Math.cos(a) * 6.5, Math.sin(a) * 6.5, 1.3);
+  // a straight slab), its mean a little inside ROCK_H so no boulder passes the tile's 0.95.
+  const wob = 0.042 * noise3(Math.cos(a) * 2.5, Math.sin(a) * 2.5, 4.2) + 0.02 * noise3(Math.cos(a) * 6.5, Math.sin(a) * 6.5, 1.3)
+    + 0.014 * noise3(Math.cos(a) * 12, Math.sin(a) * 12, 7.7) - 0.011;
   const h = ROCK_H + wob - ROCK_BATTER * Math.max(y, 0);
   const qx = Math.abs(x) - (h - ROCK_K), qz = Math.abs(z) - (h - ROCK_K);
   // The batter's slope makes the side's field a little long; 0.95 keeps it honest.
@@ -120,7 +123,7 @@ function rockSdf(x, y, z) {
   const c = rockCell(x, y, z);
   // Deep crevices between the boulders (modelled, at a depth the play
   // camera's light catches), each boulder a little proud or sunk.
-  d += frontFade(z) * (0.026 * (1 - smoothstep(0.0, 0.022, c.e)) + (c.id - 0.5) * 0.014);
+  d += frontFade(z) * (0.026 * (1 - smoothstep(0.0, 0.022, c.e)) + (c.id - 0.5) * 0.03);
   d += DET * 0.004 * noise3(x * 28, y * 28, z * 28);
   return Math.max(d, -y);
 }
@@ -905,19 +908,26 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx, ox = x, oy = y, oz = z) {
   let base;
   switch (m) {
     case PAD: {
-      // The rock foot: each boulder its own tone, lit on its sky-facing top,
-      // dark in its crevices, moss gathering at the foot and in the cracks.
+      // The rock foot (M138 item 3): GR1's rock, each boulder its own tone
+      // between the shoulder and a darker stone, only its sky-facing top
+      // lightened, dark in its crevices, earth at its foot and the realm's
+      // grass tucked in tufts along the ground and up the cracks.
       const c = rockCell(ox, oy, oz);
-      base = lerp3(pal[1], c.id > 0.5 ? pal[0] : hex('#857466'), Math.abs(c.id - 0.5) * 1.2);
-      base = lerp3(base, pal[0], smoothstep(0.3, 0.9, ny) * 0.45);
+      base = lerp3(pal[1], hex('#76675B'), clamp(c.id * 1.3 - 0.15, 0, 1));
+      base = lerp3(base, pal[0], smoothstep(0.45, 0.95, ny) * 0.3);
       const crev = 1 - smoothstep(0.004, 0.03, c.e);
-      base = lerp3(base, pal[2], crev * 0.75);
-      if (noise3(x * 90, y * 90, z * 90) > 0.55) base = lerp3(base, pal[2], 0.2);
-      const moss = hex('#5E7E36');
-      const low = 1 - smoothstep(0.0, 0.05, y + fbm3(x * 9, 0, z * 9, 2) * 0.05);
-      base = lerp3(base, moss, Math.max(low * 0.7, crev * 0.45 * smoothstep(0.35, 0.7, fbm3(x * 7, y * 7, z * 7, 2) + 0.5)));
-      // Quieter than the drum: the foot frames the vault, it does not lead.
-      base = lerp3(base, hex('#9C8A7A'), 0.25);
+      base = lerp3(base, pal[2], crev * 0.8);
+      if (noise3(x * 90, y * 90, z * 90) > 0.5) base = lerp3(base, pal[2], 0.25);
+      // The ground's earth (GR1's skirt) stains the lowest band.
+      base = lerp3(base, hex('#5E4A39'), (1 - smoothstep(0.0, 0.045, y + fbm3(x * 9, 0, z * 9, 2) * 0.03)) * 0.6);
+      // Grass tufts: blades of uneven height from the ground line, and grass
+      // in the low cracks.
+      const tuft = 0.012 + 0.05 * smoothstep(-0.1, 0.45, fbm3(x * 8, 0, z * 8, 2));
+      const blade = 0.5 + 0.5 * noise3(x * 150, y * 6, z * 150);
+      const g = Math.max(1 - smoothstep(tuft * (0.45 + 0.75 * blade) - 0.006, tuft * (0.45 + 0.75 * blade), y),
+        crev * (1 - smoothstep(0.05, 0.1, y)) * smoothstep(0.1, 0.5, fbm3(x * 7, y * 7, z * 7, 2) + 0.4));
+      const grass = lerp3(hex('#4C6A36'), hex('#6F9452'), blade * smoothstep(0.0, 0.05, y));
+      base = lerp3(base, grass, g * 0.9);
       break;
     }
     case PLINTH:

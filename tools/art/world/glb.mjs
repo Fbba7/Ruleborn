@@ -10,6 +10,25 @@ function pad4(buf, fill) {
   return n ? Buffer.concat([buf, Buffer.alloc(n, fill)]) : buf;
 }
 
+// How many of b's first vertices are a's last ones, every attribute alike
+// (0 when the two carry different attributes).
+function overlap(a, b) {
+  const keys = ['pos', 'nrm', 'uv', 'col'], per = { pos: 3, nrm: 3, uv: 2, col: 4 };
+  if (keys.some((k) => !a[k] !== !b[k])) return 0;
+  const na = a.pos.length / 3, nb = b.pos.length / 3;
+  for (let k = Math.min(na, nb); k > 0; k--) {
+    let same = true;
+    for (const key of keys) {
+      if (!a[key]) continue;
+      const p = per[key], A = a[key], B = b[key], off = (na - k) * p;
+      for (let i = 0; i < k * p && same; i++) same = A[off + i] === B[i];
+      if (!same) break;
+    }
+    if (same) return k;
+  }
+  return 0;
+}
+
 // nodes: [{ name, translation: [x,y,z], pos, nrm, uv, idx }] under one root.
 export function writeGlb(file, rootName, nodes, materialName) {
   const views = [], accessors = [], meshes = [], gnodes = [];
@@ -22,10 +41,13 @@ export function writeGlb(file, rootName, nodes, materialName) {
     offset += b.length;
     return views.length - 1;
   };
-  const addAccessor = (typed, type, comp, target, minmax) => {
-    const view = addView(typed, target);
-    const per = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4 }[type];
+  const PER = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4 };
+  // An accessor over `count` items of `view`, from item `first` on; `typed`
+  // holds just its own items (for min and max).
+  const accessorOn = (view, first, typed, type, comp, minmax) => {
+    const per = PER[type];
     const acc = { bufferView: view, componentType: comp, count: typed.length / per, type };
+    if (first) acc.byteOffset = first * per * typed.BYTES_PER_ELEMENT;
     if (minmax) {
       const mn = Array(per).fill(Infinity), mx = Array(per).fill(-Infinity);
       for (let i = 0; i < typed.length; i++) {
@@ -39,26 +61,64 @@ export function writeGlb(file, rootName, nodes, materialName) {
     accessors.push(acc);
     return accessors.length - 1;
   };
-  for (const n of nodes) {
-    const nv = n.pos.length / 3;
-    const idx = nv < 65536 ? new Uint16Array(n.idx) : new Uint32Array(n.idx);
-    const prim = {
-      attributes: {
-        POSITION: addAccessor(new Float32Array(n.pos), 'VEC3', 5126, 34962, true),
-        NORMAL: addAccessor(new Float32Array(n.nrm), 'VEC3', 5126, 34962, false),
-        TEXCOORD_0: addAccessor(new Float32Array(n.uv), 'VEC2', 5126, 34962, false),
-      },
-      indices: addAccessor(idx, 'SCALAR', nv < 65536 ? 5123 : 5125, 34963, false),
-      material: 0,
-    };
-    // A piece's moving part (a crest, a lantern): its vertices carry red 1
-    // in COLOR_0, read by world_model.gdshader's motion.
-    if (n.col) prim.attributes.COLOR_0 = addAccessor(new Float32Array(n.col), 'VEC4', 5126, 34962, false);
-    meshes.push({ name: n.name, primitives: [prim] });
+  const addAccessor = (typed, type, comp, target, minmax) => accessorOn(addView(typed, target), 0, typed, type, comp, minmax);
+  const ATTRS = [['pos', 'POSITION', 'VEC3', true], ['nrm', 'NORMAL', 'VEC3', false], ['uv', 'TEXCOORD_0', 'VEC2', false], ['col', 'COLOR_0', 'VEC4', false]];
+  // A node whose first vertices are the last ones of the node before it (the
+  // vault's open look begins with the parts its shut look ends with) shares
+  // them: the two nodes' attributes are one run of vertices in one view each,
+  // and each node's accessors start at its own first vertex. Each node keeps
+  // its own indices. The model's file is smaller; the meshes are the same.
+  const share = nodes.map((n, i) => (i ? overlap(nodes[i - 1], n) : 0));
+  const runs = [];
+  nodes.forEach((n, i) => (share[i] ? runs[runs.length - 1].push(i) : runs.push([i])));
+  const prims = [];
+  for (const run of runs) {
+    if (run.length === 1) {
+      const n = nodes[run[0]];
+      const nv = n.pos.length / 3;
+      const idx = nv < 65536 ? new Uint16Array(n.idx) : new Uint32Array(n.idx);
+      const prim = {
+        attributes: {
+          POSITION: addAccessor(new Float32Array(n.pos), 'VEC3', 5126, 34962, true),
+          NORMAL: addAccessor(new Float32Array(n.nrm), 'VEC3', 5126, 34962, false),
+          TEXCOORD_0: addAccessor(new Float32Array(n.uv), 'VEC2', 5126, 34962, false),
+        },
+        indices: addAccessor(idx, 'SCALAR', nv < 65536 ? 5123 : 5125, 34963, false),
+        material: 0,
+      };
+      // A piece's moving part (a crest, a lantern): its vertices carry red 1
+      // in COLOR_0, read by world_model.gdshader's motion.
+      if (n.col) prim.attributes.COLOR_0 = addAccessor(new Float32Array(n.col), 'VEC4', 5126, 34962, false);
+      prims[run[0]] = prim;
+      continue;
+    }
+    // Each node's first vertex in the run.
+    const first = [0];
+    for (let k = 1; k < run.length; k++) first.push(first[k - 1] + nodes[run[k - 1]].pos.length / 3 - share[run[k]]);
+    for (const k of run) prims[k] = { attributes: {}, material: 0 };
+    for (const [key, name, type] of ATTRS) {
+      if (!nodes[run[0]][key]) continue;
+      const per = PER[type];
+      const parts = run.map((k, j) => Float32Array.from(nodes[k][key].subarray(j ? share[k] * per : 0)));
+      const all = new Float32Array(parts.reduce((t, a) => t + a.length, 0));
+      parts.reduce((o, a) => (all.set(a, o), o + a.length), 0);
+      const view = addView(all, 34962);
+      run.forEach((k, j) => {
+        prims[k].attributes[name] = accessorOn(view, first[j], Float32Array.from(nodes[k][key]), type, 5126, name === 'POSITION');
+      });
+    }
+    for (const k of run) {
+      const nv = nodes[k].pos.length / 3;
+      const idx = nv < 65536 ? new Uint16Array(nodes[k].idx) : new Uint32Array(nodes[k].idx);
+      prims[k].indices = addAccessor(idx, 'SCALAR', nv < 65536 ? 5123 : 5125, 34963, false);
+    }
+  }
+  nodes.forEach((n, i) => {
+    meshes.push({ name: n.name, primitives: [prims[i]] });
     const g = { name: n.name, mesh: meshes.length - 1 };
     if (n.translation && n.translation.some((v) => v !== 0)) g.translation = n.translation;
     gnodes.push(g);
-  }
+  });
   const root = { name: rootName, children: gnodes.map((_, i) => i + 1) };
   const json = {
     asset: { version: '2.0', generator: 'ruleborn tools/art/world' },

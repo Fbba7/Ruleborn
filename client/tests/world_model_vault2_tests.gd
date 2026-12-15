@@ -201,9 +201,11 @@ static func _edge_key(p: Vector3, q: Vector3) -> String:
 
 
 ## M138 item 3 (line 3, D40): the rock foot is broken rock, not a pale flat
-## stepped slab. Cut at 0.04 above the ground, each face of its outline
-## wanders: the points on a face (its middle 1.2) stand at least 0.03
-## further out at the 90th centile than at the 10th, on the faces' mean. Its
+## stepped slab. Cut at 0.04 above the ground, each face of its outline the
+## heist camera sees (the front and both sides; the back keeps its forms
+## plain, vault.mjs frontFade) wanders: the points on a face (its middle 1.2)
+## stand at least 0.03 further out at the 90th centile than at the 10th, on
+## those faces' mean. Its
 ## face, from 0.02 to 0.09 up, is painted dark: its mean light is at most
 ## 0.36, near the ground's rock, not the dressed course's pale stone.
 func _vault_rock_broken() -> void:
@@ -217,7 +219,8 @@ func _vault_rock_broken() -> void:
 	if paint.is_compressed():
 		paint.decompress()
 	var wander := 0.0
-	for f in 4:
+	# Faces: +z (the door's), +x and -x; -z is the back.
+	for f: int in [0, 2, 3]:
 		var out := []
 		for q: Vector2 in pts:
 			var a := [q.y, -q.y, q.x, -q.x][f] as float
@@ -227,7 +230,7 @@ func _vault_rock_broken() -> void:
 		out.sort()
 		if out.size() > 10:
 			wander += float(out[out.size() * 9 / 10]) - float(out[out.size() / 10])
-	wander /= 4.0
+	wander /= 3.0
 	var light := []
 	for i in verts.size():
 		var p := verts[i]
@@ -238,5 +241,5 @@ func _vault_rock_broken() -> void:
 	var tone := WorldModelVaultTests._mean(light)
 	var ok := wander >= 0.03 and tone <= 0.36 and light.size() >= 20
 	check.call("the Vault's rock foot is broken, dark rock (M138, D40): its outline 0.04 up wanders at least 0.03 "
-			+ "along each face, and its face from 0.02 to 0.09 up is painted at most 0.36 light (3D1-WM1-vault)",
+			+ "along each face the camera sees, and its face from 0.02 to 0.09 up is painted at most 0.36 light (3D1-WM1-vault)",
 			ok, "outline wander %.3f, rock light %.3f (%d points)" % [wander, tone, light.size()])
