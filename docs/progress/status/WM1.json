@@ -9,12 +9,12 @@
   "task_state": "working",
   "claimed_at": "2026-12-08T20:08:31Z",
   "lease_until": "2026-12-15T19:00:00Z",
-  "updated_at": "2026-12-15T16:40:00Z",
-  "expected_next_update_by": "2026-12-15T17:40:00Z",
+  "updated_at": "2026-12-15T16:49:38Z",
+  "expected_next_update_by": "2026-12-15T17:49:38Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "85151862c6495ff921744426fb7a5694ba267053",
-    "next_step": "M138 round 11 built: drum block courses, blunted fins, rock foot in GR1's tones with a dark ledge; probe 106/0, budgets met (heist_play 59,943); round11 evidence in; next merge main, code review, full checks, ready"
+    "next_step": "M138 round 11 and the review's MID-drum fix at b5629888 (probe 107 ok, export 8/8); full checks running on b5629888; then ready"
   },
   "precheck": {
     "sha": "85151862c6495ff921744426fb7a5694ba267053",

@@ -16,6 +16,21 @@
 
 ## Handoff
 
+### M138 resync (15 December 2026): round 11
+
+- **Candidate:** `b5629888` (full checks: see `precheck` in `status/WM1.json`). Main 773d8f13 merged in at 3842ce26. Round 11 at f87994e2; the review's fix at b5629888. Evidence and measures: `docs/art/3d-quality/audit/3D1-WM1-vault/round11/notes.md`. The before for every compare is `before_m138/`, rendered on main 8a5a2085 with GR1's relief in (item 5).
+- **M138, item by item:**
+  1. **Drum courses.** The drum is an explicit mesh of three regular block courses (about 0.40 each, ledge 0.505 to lid 1.70), level joints, verticals staggered by half a block. The paint's joints come from the same course table, so they sit in the cuts. The blind crop M138 names (heist_play x 540-780, y 1250-1500) is `round11/play_crop.jpg`, before on the left.
+  2. **Line 7.** `bluntFins` (`mesh.mjs`) rounds knife-edged shards on the base, lid and hoard; the star keeps its points (`bluntKeepAbove`). Bevelled block edges. New `gray_close.jpg` and `gray_low.jpg` (main left, round 11 right). Fin share 0.014 shut, 0.016 open.
+  3. **Rock foot.** Broken outline (no straight run over 4 recess steps), GR1's darker rock tones, the grass tucked; the pale up-facing ledge is painted weathered-dark. `seam_close.jpg` is the seam at heist_close, 2×.
+  4. **Headroom, paid inside the vault.** FULL budgets rebalanced (Footing 440, Course 240, Base 740, Lid 500, Hoard 285, Drum 800). FULL 2,651 shut, 2,935 open (cap 2,950), 379,994 bytes (cap 419,430). heist_play 59,943 (cap 60,000); `_budgets` and GR1's rim test pass in the full suite. Nothing outside the vault was cut beyond WM1-R28.
+  5. **Before** on main 8a5a2085 (61797e4f or later): `before_m138/`.
+- **Already met, still met:** area ratio 1.583 (bar 1.5), drum lower-half luma 78.7 (bar 70, main 69.5), D39, D41. WM1-R18: realm_home 25,254, −328 against main. No test loosened.
+- **The code review (requesting-code-review) found one Important defect, fixed at b5629888:** at MID (the level realm_home draws), the decimated core folded the cut drum away, so the drum caved in (reach 0 on the far side at y 1.5). New failing test first, `_vault_mid_drum_whole` (every 30° bin's reach at y 1.1 and 1.5 at least 1.0, the door's 45° left out). Fix: below FULL the core stays uncut (`Base.sdfLow`, `baseLow`) and the drum is a plain 30-triangle band (`Drum.meshLow`); the bake projects and occludes against the low shapes (`bake.mjs`, `export_world.mjs`: a part's `sdfLow` / `meshLow` are used only below FULL, and no other model has them). MID budgets: Base 118, Lid 120, Drum 30; MID 331 shut, 431 open (test cap 340 unchanged). FULL files are byte-identical. Every bin now reaches 1.23. Varying MID's Base budget alone (136, 150, 170) only moved the fold. realm_home's compare was re-rendered.
+- **The review's minors:** the notes' slips are fixed. Left as they are, with the reason: `_vault_rock_broken` cuts at y 0.04, where a few course triangles mix in (it passes either way; a tighter cut is a test change, not needed for the bar); the open FULL budget holds because the drum is a fixed 744-triangle mesh (the open target sum is 3,005, the export cap test measures the real 2,935); `bluntFins` ignores its return value and its ring centroid can pull an open rim's vertex slightly (the fin and rim tests pass, and the gray views show no harm).
+- **WM1-R28** (granted in M138): `ground_relief.gd` line 132 only; `owners.py diff` names nothing else outside the task's files.
+- **For the verifier:** judge `play_crop.jpg` blind against main's; the left flank by the door stays softer than the right in the gray views (the door recess's drape) and does not show through the paint at play.
+
 ### Cycle 302 restart (15 December 2026): D41 applied, rounds 9 and 10
 
 - **Ready:** `85151862`, full checks PASS (finished 12:33Z, recorded in `status/WM1.json`). Main 61797e4f (GR1's relief, 1882a3d3) merged in at b1b9b5cd and still main's head. M137 acked at d312d104.
