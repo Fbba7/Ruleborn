@@ -21,6 +21,7 @@ func run() -> void:
 	_vault_courses()
 	_vault_no_fins()
 	_vault_rock_broken()
+	_vault_course_rock()
 
 
 ## The farthest point of a section (from WorldModelVaultTests.section_points)
@@ -50,7 +51,7 @@ static func open_bins(rows: Dictionary) -> Array[int]:
 			continue
 		var clear := true
 		for y: float in rows:
-			for k in [-1, 0, 1]:
+			for k: int in [-1, 0, 1]:
 				var r: float = rows[y][posmod(b + k, 360)]
 				if r < stone - 0.1 or r > stone + 0.035:
 					clear = false
@@ -243,3 +244,44 @@ func _vault_rock_broken() -> void:
 	check.call("the Vault's rock foot is broken, dark rock (M138, D40): its outline 0.04 up wanders at least 0.03 "
 			+ "along each face the camera sees, and its face from 0.02 to 0.09 up is painted at most 0.36 light (3D1-WM1-vault)",
 			ok, "outline wander %.3f, rock light %.3f (%d points)" % [wander, tone, light.size()])
+
+
+## M138 item 3 (D40): the dressed course on the rock foot read as a pale,
+## flat, lavender slab. It is GR1's rock now, dressed: its paint (from 0.1 to
+## 0.18 up, on its outer face) is a warm grey, its green at least its blue,
+## and at most 0.34 light (the contact test keeps it lighter than the rock's
+## lowest band), and its blocks stand proud and sunk, so its face 0.14 up on
+## the +x side (no door, no steps) wanders at least 0.04.
+func _vault_course_rock() -> void:
+	var v := WorldModel.vault(false, "heart", BuildingKit.FULL)
+	var arrays := v.mesh.surface_get_arrays(0)
+	var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var uvs: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV]
+	var pts := WorldModelVaultTests.section_points(verts, arrays[Mesh.ARRAY_INDEX], 0.14)
+	var paint := (WorldModel.surface_material(v).get_shader_parameter("paint") as Texture2D).get_image()
+	v.free()
+	if paint.is_compressed():
+		paint.decompress()
+	var out := []
+	for q: Vector2 in pts:
+		if q.x > 0.6 and absf(q.y) < 0.6:
+			out.append(q.x)
+	out.sort()
+	var wander := float(out[out.size() * 9 / 10]) - float(out[out.size() / 10]) if out.size() > 10 else 0.0
+	var sum := Color(0, 0, 0)
+	var light := []
+	for i in verts.size():
+		var p := verts[i]
+		var ring := maxf(absf(p.x), absf(p.z))
+		if p.y > 0.1 and p.y < 0.18 and ring > 0.83 and ring < 0.88:
+			var c := paint.get_pixelv(Vector2i(clampi(int(uvs[i].x * paint.get_width()), 0, paint.get_width() - 1),
+					clampi(int(uvs[i].y * paint.get_height()), 0, paint.get_height() - 1)))
+			sum += c
+			light.append(c.get_luminance())
+	var tone := WorldModelVaultTests._mean(light)
+	var ok := wander >= 0.04 and tone <= 0.34 and sum.g >= sum.b and light.size() >= 20
+	check.call("the Vault's dressed course is GR1's rock, broken (M138 item 3, D40): its face is a warm grey (green at "
+			+ "least blue) at most 0.34 light, and its blocks stand proud and sunk, its face 0.14 up wandering at least "
+			+ "0.04 (3D1-WM1-vault)", ok, "course wander %.3f, light %.3f, rgb %.3f %.3f %.3f (%d points)" % [wander,
+			tone, sum.r / maxf(light.size(), 1), sum.g / maxf(light.size(), 1), sum.b / maxf(light.size(), 1),
+			light.size()])

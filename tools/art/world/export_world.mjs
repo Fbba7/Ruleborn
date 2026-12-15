@@ -158,14 +158,19 @@ async function exportLevel(name, spec, mod, modUrl, parts, lv) {
   const names = Object.keys(spec.parts).filter((p) => spec.tris[lv][p] !== 0);
   const meshes = [];
   for (const part of names) {
-    const d = parts[part];
+    // An explicit mesh may have a plainer one for the lower levels (the
+    // vault's course at MID).
+    const low = lv !== 'full' && mod.PARTS[part].meshLow;
+    const d = low ? mod.PARTS[part].meshLow() : parts[part];
     // A part already within its budget (an explicit mesh) is kept whole.
     const target = spec.tris[lv][part];
     const idx = d.idx.length / 3 <= target ? d.idx : await decimate(d.pos, d.nrm, d.idx, target, 1.0);
     const c = compact(d.pos, idx);
     // A part with `blunt` has the knife edges the simplifier leaves on its
-    // small carvings (the vault's door hardware, its lid rim) rounded off.
-    if (spec.parts[part].blunt) bluntFins(c.pos, c.idx, spec.parts[part].blunt);
+    // small carvings (the vault's door hardware, its lid rim) rounded off;
+    // `bluntKeepAbove` spares what stands higher (the vault's star).
+    const sp = spec.parts[part];
+    if (sp.blunt) bluntFins(c.pos, c.idx, sp.blunt, 12, 0.3, sp.bluntKeepAbove ?? Infinity);
     // A part with `crease` keeps its sharp edges (eaves, a roof's knee).
     const crease = spec.parts[part].crease;
     meshes.push(crease ? creaseNormals(c.pos, c.idx, crease) : { pos: c.pos, nrm: meshNormals(c.pos, c.idx), idx: c.idx });

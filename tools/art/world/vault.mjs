@@ -50,8 +50,8 @@ export const OPEN_ANGLE = -1.95;
 // (glb.mjs; D41's 0.40 MiB).
 export function MESHES(p, { merged, turned }) {
   return [
-    merged('Shut', [p.Lid, p.Footing, p.Base, p.Drum].filter(Boolean)),
-    merged('Open', [p.Footing, p.Base, p.Drum, turned(p.Lid, PIVOT, OPEN_ANGLE), p.Hoard].filter(Boolean)),
+    merged('Shut', [p.Lid, p.Footing, p.Course, p.Base, p.Drum].filter(Boolean)),
+    merged('Open', [p.Footing, p.Course, p.Base, p.Drum, turned(p.Lid, PIVOT, OPEN_ANGLE), p.Hoard].filter(Boolean)),
   ];
 }
 
@@ -146,26 +146,117 @@ const COURSE_H = 0.86, COURSE_Y0 = 0.06, COURSE_Y1 = 0.2, COURSE_BLOCK = 0.34;
 function courseBlock(x, z) {
   const ax = Math.abs(x), az = Math.abs(z);
   const t = ax > az ? z * Math.sign(x) : -x * Math.sign(z);
-  if (Math.abs(t) > 2 * COURSE_BLOCK) {
+  if (Math.abs(t) > 1.5 * COURSE_BLOCK) {
     // A corner block: from the last joint round the corner.
-    return { e: Math.abs(t) - 1.5 * COURSE_BLOCK, id: hash2((x > 0 ? 1 : 0) + (z > 0 ? 2 : 0) + 31, 5) };
+    return { e: Math.abs(t) - 1.5 * COURSE_BLOCK, id: hash2((x > 0 ? 1 : 0) + (z > 0 ? 2 : 0) + 31, 5), corner: true };
   }
   const face = ax > az ? (x > 0 ? 0 : 2) : (z > 0 ? 1 : 3);
   const u = t / COURSE_BLOCK + 0.5;
   const fu = u - Math.floor(u);
-  return { e: Math.min(fu, 1 - fu) * COURSE_BLOCK, id: hash2(Math.floor(u) + face * 17 + 3, 2) };
+  return { e: Math.min(fu, 1 - fu) * COURSE_BLOCK, id: hash2(Math.floor(u) + face * 17 + 135, 2) };
+}
+// Each block's set: proud or sunk by up to COURSE_SET, and leaning in or
+// out by up to COURSE_LEAN at its top, so the course's face is broken, not
+// a straight slab (M138 item 3). The corner blocks stand proud, holding
+// the corners. The field (for the paint) and the mesh share it.
+const COURSE_SET = 0.028, COURSE_LEAN = 0.008, COURSE_JOINT = 0.028;
+function courseSet(b) {
+  if (b.corner) return { set: 0.01, lean: 0 };
+  return { set: (b.id - 0.5) * 2 * COURSE_SET, lean: (hash2(b.id * 97 + 5, 11) - 0.5) * 2 * COURSE_LEAN };
 }
 function courseSdf(x, y, z) {
   const hy = (COURSE_Y1 - COURSE_Y0) / 2;
   let d = roundBox(x, y - COURSE_Y0 - hy, z, COURSE_H, hy, COURSE_H, 0.016);
   if (d > 0.04) return d;
   const b = courseBlock(x, z);
-  // V-cut joints and each block its own set, then chips knocked out of the
-  // faces and arrises.
-  d += frontFade(z) * (0.022 * (1 - smoothstep(0.0, 0.032, b.e)) - (b.id - 0.5) * 0.01);
+  const { set, lean } = courseSet(b);
+  // V-cut joints, each block its own set and lean, then chips knocked out
+  // of the faces and arrises.
+  d += frontFade(z) * (COURSE_JOINT * (1 - smoothstep(0.0, 0.03, b.e)) - set - lean * (y - (COURSE_Y0 + hy)) / hy);
   d += 0.006 * smoothstep(0.35, 0.75, noise3(x * 11 + 3, y * 11, z * 11 - 2));
   d += DET * 0.003 * noise3(x * 30, y * 30, z * 30);
   return d;
+}
+
+// The course as an explicit mesh (M138, lines 3 and 7): a field's
+// decimation traded its joints and corners for the rock's broken outline,
+// so its blocks are laid by hand. A strip runs round the square: its foot
+// sunk in the rock, its face, a bevel to the tread, and the tread back
+// under the skirt (to an octagon inside the skirt's). Each joint is a V
+// cut into the face and the tread's edge; each block stands at its own set
+// and lean; the corner blocks wrap their corners. The back, which the
+// camera never sees, is plain (frontFade). `low` is MID's: the plain ring.
+const COURSE_FOOT = 0.04, COURSE_BEV = 0.03, COURSE_TREAD_IN = 0.74;
+const FACES = [[1, 0], [0, 1], [-1, 0], [0, -1]];
+// A point t along face k (the layout of courseBlock), as (x, z).
+const onFace = (k, t, h) => {
+  const [nx, nz] = FACES[k];
+  return [nx * h - nz * t, nz * h + nx * t];
+};
+function courseMesh(low = false) {
+  const H = COURSE_H, hy = (COURSE_Y1 - COURSE_Y0) / 2, ym = COURSE_Y0 + hy;
+  const J = 1.5 * COURSE_BLOCK, M = 0.5 * COURSE_BLOCK;
+  // The columns round the square: each a base point, an outward direction
+  // (a corner's is both faces' normals), and whether it is a joint.
+  const cols = [];
+  for (let k = 0; k < 4; k++) {
+    const [ax, az] = onFace(k, -H, H);
+    const [px, pz] = FACES[(k + 3) % 4];
+    cols.push({ x: ax, z: az, nx: FACES[k][0] + px, nz: FACES[k][1] + pz, joint: false });
+    if (low || frontFade(onFace(k, 0, H)[1]) === 0) continue;
+    for (const j of [-J, -M, M, J]) {
+      for (const [dt, joint] of [[-COURSE_BEV, false], [0, true], [COURSE_BEV, false]]) {
+        const [x, z] = onFace(k, j + dt, H);
+        cols.push({ x, z, nx: FACES[k][0], nz: FACES[k][1], joint });
+      }
+    }
+  }
+  const pos = [], idx = [];
+  const oct = (x, z) => Math.max(Math.abs(x), Math.abs(z), (Math.abs(x) + Math.abs(z)) / Math.SQRT2);
+  for (const c of cols) {
+    const f = frontFade(c.z);
+    // The block this column belongs to, read a hair inside it.
+    const b = courseBlock(c.x - c.nx * 0.01, c.z - c.nz * 0.01);
+    const { set, lean } = c.joint ? { set: -COURSE_JOINT, lean: 0 } : courseSet(b);
+    const out = (y) => f * (set + lean * (y - ym) / hy);
+    const top = COURSE_Y1 - (c.joint ? 0.015 * f : 0);
+    const rows = low
+      ? [[COURSE_FOOT, out(COURSE_FOOT)], [COURSE_Y1, out(COURSE_Y1)]]
+      : [[COURSE_FOOT, out(COURSE_FOOT)], [COURSE_Y1 - COURSE_BEV, out(COURSE_Y1 - COURSE_BEV)],
+          [top, out(COURSE_Y1) - COURSE_BEV - (c.joint ? 0.5 * COURSE_JOINT * f : 0)]];
+    for (const [y, o] of rows) pos.push(c.x + c.nx * o, y, c.z + c.nz * o);
+    const k = COURSE_TREAD_IN / oct(c.x, c.z);
+    pos.push(c.x * k, COURSE_Y1, c.z * k);
+  }
+  const R = low ? 3 : 4, n = cols.length;
+  for (let i = 0; i < n; i++) {
+    const a = i * R, b = ((i + 1) % n) * R;
+    for (let r = 0; r < R - 1; r++) {
+      for (const t of [[a + r, b + r, b + r + 1], [a + r, b + r + 1, a + r + 1]]) {
+        // Wound outward and up.
+        const [p, q, w] = t.map((v) => v * 3);
+        const ux = pos[q] - pos[p], uy = pos[q + 1] - pos[p + 1], uz = pos[q + 2] - pos[p + 2];
+        const vx = pos[w] - pos[p], vy = pos[w + 1] - pos[p + 1], vz = pos[w + 2] - pos[p + 2];
+        const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+        const cx = pos[p] + pos[q] + pos[w], cz = pos[p + 2] + pos[q + 2] + pos[w + 2];
+        if (nx * cx + ny + nz * cz < 0) idx.push(t[0], t[2], t[1]);
+        else idx.push(...t);
+      }
+    }
+  }
+  const nrm = new Float32Array(pos.length);
+  for (let k = 0; k < idx.length; k += 3) {
+    const [a, b, c] = [idx[k] * 3, idx[k + 1] * 3, idx[k + 2] * 3];
+    const ux = pos[b] - pos[a], uy = pos[b + 1] - pos[a + 1], uz = pos[b + 2] - pos[a + 2];
+    const vx = pos[c] - pos[a], vy = pos[c + 1] - pos[a + 1], vz = pos[c + 2] - pos[a + 2];
+    const v = [uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx];
+    for (const q of [a, b, c]) for (let e = 0; e < 3; e++) nrm[q + e] += v[e];
+  }
+  for (let q = 0; q < nrm.length; q += 3) {
+    const l = len3(nrm[q], nrm[q + 1], nrm[q + 2]) || 1;
+    nrm[q] /= l; nrm[q + 1] /= l; nrm[q + 2] /= l;
+  }
+  return { pos: new Float32Array(pos), nrm, idx: new Uint32Array(idx) };
 }
 
 // Which of the drum's blocks a point is in (`id`, 0 to 1) and how far it is
@@ -395,10 +486,16 @@ function drumSpace(x, y, z) {
 // clean V between two bevels, with no core showing at its root.
 const SHELL_COURSES = [[0.505, 0.903, 0], [0.897, 1.303, 15], [1.297, 1.7, 0]];
 const SHELL_START = [30, 33, 30];
-const SHELL_OUT = 0.045, SHELL_IN = 0.02, SHELL_GAP = 0.003;
+const SHELL_OUT = 0.045, SHELL_IN = 0.035, SHELL_GAP = 0.003, SHELL_CORE = 0.008;
 const SHELL_BEV = 0.04, SHELL_BEV_Y = 0.035;
 const DEG = Math.PI / 180;
 const drumR = (wy) => DRUM_R * drumK(wy);
+// The courses stand plumb (M138): the drum's core flares out under the
+// lowest course, but the blocks' faces keep the drum's full girth from the
+// skirt's ledge up, so all three courses are one height, one face, and the
+// lowest stands on the ledge.
+const SHELL_FACE_Y = MID_Y;
+const shellR = (wy) => drumR(Math.max(wy, SHELL_FACE_Y));
 
 // A course's blocks, as [from, to] in degrees round the drum (0 is the door).
 function courseBlocks(c) {
@@ -427,7 +524,7 @@ function shellAt(wx, wy, wz) {
   const lo = Math.max(blo, s), hi = Math.min(bhi, 360 - s);
   const front = t < s || t > 360 - s;
   const block = !front && hi - lo >= 8;
-  const rf = drumR(wy) + SHELL_OUT;
+  const rf = shellR(wy) + SHELL_OUT;
   const du = Math.min(t - lo, hi - t) * DEG * rf - SHELL_GAP;
   const ea = block ? du + SHELL_GAP : Math.min(t - blo, bhi - t) * DEG * rf;
   return { c, dv, du, block, front, e: Math.min(dv, ea), id: hash2((((a % 12) + 12) % 12) + 80, c) };
@@ -438,7 +535,7 @@ function shellAt(wx, wy, wz) {
 function drumShell(wx, wy, wz) {
   mat = STONE;
   const sh = shellAt(wx, clamp(wy, SHELL_COURSES[0][0], SHELL_COURSES[2][1]), wz);
-  let s = drumR(wy) - SHELL_IN;
+  let s = shellR(wy) - SHELL_IN;
   if (sh.block && sh.du > 0 && sh.dv > 0) {
     s += (SHELL_OUT + SHELL_IN) * clamp(Math.min(sh.du / SHELL_BEV, sh.dv / SHELL_BEV_Y), 0, 1);
   }
@@ -453,7 +550,7 @@ function drumShellMesh() {
   for (let c = 0; c < 3; c++) {
     const [y0, y1] = SHELL_COURSES[c];
     const ys = [y0, y0 + SHELL_BEV_Y, y1 - SHELL_BEV_Y, y1];
-    const rm = drumR((y0 + y1) / 2) + SHELL_OUT;
+    const rm = shellR((y0 + y1) / 2) + SHELL_OUT;
     const bev = SHELL_BEV / rm / DEG, gap = SHELL_GAP / rm / DEG;
     for (const [lo, hi] of courseBlocks(c)) {
       const ts = [lo + gap, lo + gap + bev, (lo + hi) / 2, hi - gap - bev, hi - gap];
@@ -461,7 +558,7 @@ function drumShellMesh() {
       for (let j = 0; j < 4; j++) {
         for (let i = 0; i < 5; i++) {
           const rim = j === 0 || j === 3 || i === 0 || i === 4;
-          const r = drumR(ys[j]) + (rim ? -SHELL_IN : SHELL_OUT);
+          const r = shellR(ys[j]) + (rim ? -SHELL_IN : SHELL_OUT);
           pos.push(r * Math.sin(ts[i] * DEG), ys[j], r * Math.cos(ts[i] * DEG));
         }
       }
@@ -495,9 +592,11 @@ function drumShellMesh() {
 // and below FOOT_Y it keeps inside D20's foot. In front a step is cut to the
 // door's threshold.
 const SKIRT_A = 0.79, SKIRT_BATTER = 1.2, SKIRT_Y = 0.15, SKIRT_FOOT = COURSE_Y1;
-// The base (drum, skirt, buttresses) stops at BASE_CUT, a little inside the
-// rock foot's top, so its open foot never shows.
-const BASE_CUT = 0.1;
+// The base (drum, skirt, buttresses) stops at BASE_CUT, just under the
+// dressed course's tread, which hides the cut. Lower down, the drum's flared
+// foot and the skirt's octagon corners would stand past the course's face
+// (M138: the course is its own mesh now, and no longer swallows them).
+const BASE_CUT = COURSE_Y1 - 0.025;
 const SKIRT_JOINT_Y = (SKIRT_FOOT + LEDGE_Y) / 2;
 function skirtSdf(x, y, z) {
   const a = SKIRT_A + SKIRT_BATTER * Math.max(y - SKIRT_FOOT, 0);
@@ -553,6 +652,17 @@ export function footing(wx, wy, wz) {
   M = PAD;
   SCL = 1;
   U(rockSdf(wx, wy, wz), PAD);
+  mat = M;
+  return D;
+}
+
+// The dressed course on the rock, its own part (M138): with its own
+// triangles its blocks, joints and square corners are not traded away for
+// the rock foot's broken outline, at FULL or at MID.
+export function course(wx, wy, wz) {
+  D = 1e9;
+  M = PLINTH;
+  SCL = 1;
   if (Math.max(Math.abs(wx), Math.abs(wz)) < 0.95 && wy < 0.26) U(courseSdf(wx, wy, wz), PLINTH);
   mat = M;
   return D;
@@ -569,6 +679,12 @@ export function base(wx, wy, wz) {
   SCL = wy > FOOT_Y && wy < LEDGE_Y + 0.12 ? 1.1 : Math.min(KX_DRUM, KY_DRUM);
   if (y > 0.12 && y < 0.82 && len2(x, z) < 0.66) {
     let stone = drumStone(x, y, z);
+    // Behind the block courses the core keeps inside their rims (M138), so
+    // their level and vertical joints stay open to the core's depth and no
+    // core stone fills them. In front, by the door, the core is the face.
+    if (wy > SHELL_COURSES[0][0] && wy < SHELL_COURSES[2][1] && !shellAt(wx, wy, wz).front) {
+      stone = Math.max(stone, (len2(wx, wz) - shellR(wy) + SHELL_IN + SHELL_CORE) / SCL);
+    }
     U(stone, STONE);
     U(bands(x, y, z), BRASS);
     U(rivets(x, y, z), BRASS);
@@ -777,6 +893,7 @@ export function hoard(wx, wy, wz) {
 
 export const PARTS = {
   Footing: { sdf: footing, min: [-1.02, -0.02, -1.02], max: [1.02, 0.3, 1.02] },
+  Course: { sdf: course, mesh: courseMesh, meshLow: () => courseMesh(true), min: [-0.95, 0.02, -0.95], max: [0.95, 0.26, 0.95] },
   Base: { sdf: base, min: [-1.4, BASE_CUT - 0.04, -1.4], max: [1.4, TOP + 0.12, 1.4] },
   Drum: { sdf: drumShell, mesh: drumShellMesh, min: [-1.35, 0.45, -1.35], max: [1.35, 1.75, 1.35] },
   Lid: { sdf: lid, min: [-1.5, TOP - 0.14, -1.52], max: [1.5, TOP + 1.95, 1.5] },
@@ -789,7 +906,7 @@ export function occluder(part, wx, wy, wz) {
   if (part === 'Hoard' || (len2(x, z) < CAV_R + 0.02 && y > CAV_Y - 0.02 && y < DOME_Y + 0.01 && part === 'Base')) {
     return Math.min(base(wx, wy, wz), hoard(wx, wy, wz));
   }
-  return Math.min(footing(wx, wy, wz), base(wx, wy, wz), lid(wx, wy, wz), drumShell(wx, wy, wz));
+  return Math.min(footing(wx, wy, wz), course(wx, wy, wz), base(wx, wy, wz), lid(wx, wy, wz), drumShell(wx, wy, wz));
 }
 // ---------------------------------------------------------------- the paint
 
@@ -834,6 +951,10 @@ if (typeof process !== 'undefined' && process.env.WORLD_REALM === 'tidehold') Ob
 export const EMIT = { [FIRE]: 1.0, [COALS]: 0.8, [GEM]: 0.48, [COINS]: 0.12 };
 
 const SHADE = hex('#5C4A9C'); // the violet of the toon ramp's shadow
+// The dressed course is rock (M138): its shade and its joints darken to a
+// grey of GR1's rock, not to the wall's violet, so it reads as one stone
+// with the foot under it.
+const ROCK_SHADE = hex('#5A5250');
 // The baked key light comes from where the game's sun stands at noon
 // (RealmPalette LIGHTS' 12, 20, 8 turned by world_look.gd's SUN_ROUND, 70
 // degrees: from above it stands 25 degrees to the left of straight ahead),
@@ -905,7 +1026,7 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx, ox = x, oy = y, oz = z) {
   // Broad brush blotches.
   const blot = fbm3(x * 6.0, y * 6.0, z * 6.0, 3) * 0.5 + fbm3(x * 19, y * 19, z * 19, 2) * 0.22;
   let roof = 0, emit = EMIT[m] || 0;
-  let base;
+  let base, rockCourse = false;
   switch (m) {
     case PAD: {
       // The rock foot (M138 item 3): GR1's rock, each boulder its own tone
@@ -914,7 +1035,7 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx, ox = x, oy = y, oz = z) {
       // grass tucked in tufts along the ground and up the cracks.
       const c = rockCell(ox, oy, oz);
       base = lerp3(pal[1], hex('#76675B'), clamp(c.id * 1.3 - 0.15, 0, 1));
-      base = lerp3(base, pal[0], smoothstep(0.45, 0.95, ny) * 0.3);
+      base = lerp3(base, pal[0], smoothstep(0.45, 0.95, ny) * 0.15);
       const crev = 1 - smoothstep(0.004, 0.03, c.e);
       base = lerp3(base, pal[2], crev * 0.8);
       if (noise3(x * 90, y * 90, z * 90) > 0.5) base = lerp3(base, pal[2], 0.25);
@@ -922,7 +1043,7 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx, ox = x, oy = y, oz = z) {
       base = lerp3(base, hex('#5E4A39'), (1 - smoothstep(0.0, 0.045, y + fbm3(x * 9, 0, z * 9, 2) * 0.03)) * 0.6);
       // Grass tufts: blades of uneven height from the ground line, and grass
       // in the low cracks.
-      const tuft = 0.012 + 0.05 * smoothstep(-0.1, 0.45, fbm3(x * 8, 0, z * 8, 2));
+      const tuft = 0.02 + 0.06 * smoothstep(-0.15, 0.4, fbm3(x * 8, 0, z * 8, 2));
       const blade = 0.5 + 0.5 * noise3(x * 150, y * 6, z * 150);
       const g = Math.max(1 - smoothstep(tuft * (0.45 + 0.75 * blade) - 0.006, tuft * (0.45 + 0.75 * blade), y),
         crev * (1 - smoothstep(0.05, 0.1, y)) * smoothstep(0.1, 0.5, fbm3(x * 7, y * 7, z * 7, 2) + 0.4));
@@ -950,7 +1071,7 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx, ox = x, oy = y, oz = z) {
         // same layout as the modelled blocks, from the low mesh's own point,
         // so each dark joint lies in its modelled cut. Above and below the
         // courses (the bands' stone, the buttresses) the old layout stays.
-        const rl = len2(ox, oz), rd = drumR(oy);
+        const rl = len2(ox, oz), rd = shellR(oy);
         const inCourses = oy > SHELL_COURSES[0][0] - 0.01 && oy < SHELL_COURSES[2][1] + 0.01;
         const sh = inCourses ? shellAt(ox, oy, oz) : null;
         let b;
@@ -978,9 +1099,17 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx, ox = x, oy = y, oz = z) {
         // carving; the skirt's courses from their angle.
         const jd = [pal[2][0] * 0.55, pal[2][1] * 0.5, pal[2][2] * 0.55];
         if (y < COURSE_Y1 + 0.005 && Math.max(Math.abs(x), Math.abs(z)) > SKIRT_A + 0.01) {
+          // The dressed course is GR1's rock, dressed (M138 item 3): each
+          // block its own warm grey between the heart rock and a darker
+          // stone, its top a little lighter, dark joints, worn speckle. It
+          // stays rock in every realm (no wall tint).
+          rockCourse = true;
+          const rk = PAL[PAD];
           const b = courseBlock(ox, oz);
-          base = lerp3(base, b.id > 0.5 ? pal[0] : pal[2], Math.abs(b.id - 0.5) * 0.55);
-          base = lerp3(base, jd, (1 - smoothstep(0.006, 0.03, b.e)) * 0.7);
+          base = lerp3(hex('#8C8476'), b.id > 0.5 ? rk[1] : hex('#6C665A'), Math.abs(b.id - 0.5) * 1.4);
+          base = lerp3(base, rk[0], top * 0.3);
+          base = lerp3(base, [rk[2][0] * 0.8, rk[2][1] * 0.8, rk[2][2] * 0.8], (1 - smoothstep(0.006, 0.03, b.e)) * 0.85);
+          if (noise3(x * 80, y * 80, z * 80) > 0.45) base = lerp3(base, rk[2], 0.2);
         } else {
           // The skirt's blocks, as its modelled joints cut them.
           const lowC = oy < SKIRT_JOINT_Y;
@@ -989,6 +1118,10 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx, ox = x, oy = y, oz = z) {
           base = lerp3(base, blk > 0.5 ? pal[0] : pal[2], Math.abs(blk - 0.5) * 0.5);
           const j = Math.min(radialJoint(ox, oz, st, s0), Math.abs(oy - SKIRT_JOINT_Y));
           base = lerp3(base, jd, (1 - smoothstep(0.004, 0.02, j)) * 0.65);
+          // Its ledge, where it faces up to the sky, is weathered dark, not
+          // sun-bleached: the foot no longer reads as a pale flat slab at
+          // the play camera (M138 item 3).
+          base = lerp3(base, [pal[2][0] * 0.9, pal[2][1] * 0.85, pal[2][2] * 0.85], top * 0.75);
         }
       }
       break;
@@ -1091,9 +1224,10 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx, ox = x, oy = y, oz = z) {
     col = [col[0] * lit, col[1] * lit, col[2] * lit];
     // The big forms' shade side turns cool, toward the toon ramp's violet,
     // so lit and shade part clearly at the play camera (scoring line 2).
+    const sh = rockCourse ? ROCK_SHADE : SHADE;
     if (form) {
       const away = (1 - smoothstep(0.25, 0.6, t)) * (m === ROOF ? 0.7 : m === STONE ? 0.25 : 0.32);
-      col = lerp3(col, [col[0] * SHADE[0] * 1.5, col[1] * SHADE[1] * 1.5, col[2] * SHADE[2] * 1.5], away);
+      col = lerp3(col, [col[0] * sh[0] * 1.5, col[1] * sh[1] * 1.5, col[2] * sh[2] * 1.5], away);
     }
     col = lerp3(col, m === ROOF ? PAL[ROOF][0] : [col[0] * 1.15, col[1] * 1.12, col[2] * 1.05], clamp(blot, 0, 1) * 0.35);
     col = lerp3(col, [col[0] * 0.9, col[1] * 0.86, col[2] * 0.92], clamp(-blot, 0, 1) * 0.6);
@@ -1101,7 +1235,7 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx, ox = x, oy = y, oz = z) {
     // Under the dome's eaves the drum keeps its stone (sheet line 4): the
     // eaves darken it less than a deep crevice.
     const occMax = m === STONE ? (y < 1.2 ? 0.28 : 0.42) : 0.72;
-    col = lerp3(col, [col[0] * SHADE[0] * 1.2, col[1] * SHADE[1] * 1.2, col[2] * SHADE[2] * 1.2], clamp(occ * 1.3, 0, occMax));
+    col = lerp3(col, [col[0] * sh[0] * 1.2, col[1] * sh[1] * 1.2, col[2] * sh[2] * 1.2], clamp(occ * 1.3, 0, occMax));
     const edge = smoothstep(0.25, 0.75, cx);
     col = lerp3(col, [Math.min(1, col[0] * 1.25 + 0.08), Math.min(1, col[1] * 1.22 + 0.07), Math.min(1, col[2] * 1.15 + 0.05)], edge * 0.7);
     // Sky light: what faces up takes a cool lift from the open sky.
@@ -1111,7 +1245,7 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx, ox = x, oy = y, oz = z) {
     // It does not reach the rock foot's lowest band, which sits in the
     // ground's contact shade (line 3 at close, M131).
     const low = (1 - smoothstep(0.05, 0.42, y)) * clamp(1 - ny, 0, 1) * (m === PAD ? smoothstep(0.03, 0.09, y) : 1);
-    col = lerp3(col, [col[0] * 1.1 + 0.03, col[1] * 1.0 + 0.01, col[2] * 0.86], low * (m === PLINTH ? 0.65 : 0.45));
+    col = lerp3(col, [col[0] * 1.1 + 0.03, col[1] * 1.0 + 0.01, col[2] * 0.86], low * (rockCourse ? 0.15 : m === PLINTH ? 0.65 : m === PAD ? 0.2 : 0.45));
     // Contact: where the rock meets the ground it darkens to the ground's
     // cool contact shade, so the vault sits in the ground, not on it.
     if (m === PAD) {
@@ -1122,10 +1256,10 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx, ox = x, oy = y, oz = z) {
     // it, so the drum's lower half, in the game's shade, still reads lit (M121).
     if (m === STONE || m === PLINTH) {
       const pool = sconcePool(x, y, z);
-      col = lerp3(col, [Math.min(1, col[0] * 1.18 + 0.12), Math.min(1, col[1] * 1.1 + 0.07), col[2] * 0.95 + 0.02], pool * 0.6);
+      col = lerp3(col, [Math.min(1, col[0] * 1.18 + 0.12), Math.min(1, col[1] * 1.1 + 0.07), col[2] * 0.95 + 0.02], pool * (rockCourse ? 0.2 : 0.6));
     }
   }
-  const wall = m === STONE || m === PLINTH ? 1 : 0;
+  const wall = (m === STONE || m === PLINTH) && !rockCourse ? 1 : 0;
   const trim = m === BRASS || m === GOLD ? 1 : 0;
   return [clamp(col[0], 0, 1), clamp(col[1], 0, 1), clamp(col[2], 0, 1), wall, roof, trim, emit];
 }

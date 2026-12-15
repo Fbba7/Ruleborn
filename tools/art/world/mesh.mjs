@@ -480,8 +480,10 @@ export function dilate(img, chans, owner, size, passes) {
 }
 // Blunts a decimated mesh's knife edges: each vertex on a convex fold
 // sharper than `deg` (its two faces turned more than that from each other)
-// is pulled toward the middle of its ring, a few times over.
-export function bluntFins(pos, idx, deg = 100, rounds = 12, pull = 0.3) {
+// is pulled toward the middle of its ring, a few times over. A vertex higher
+// than `keepAbove` (in the mesh's own units) is left where it is: a carving
+// whose points are its form, such as the vault's star, keeps them.
+export function bluntFins(pos, idx, deg = 100, rounds = 12, pull = 0.3, keepAbove = Infinity) {
   const nv = pos.length / 3, nt = idx.length / 3;
   const lim = Math.cos((deg * Math.PI) / 180);
   const ring = Array.from({ length: nv }, () => new Set());
@@ -519,7 +521,10 @@ export function bluntFins(pos, idx, deg = 100, rounds = 12, pull = 0.3) {
       let o = idx[t1 * 3];
       for (let c = 0; c < 3; c++) if (idx[t1 * 3 + c] !== a && idx[t1 * 3 + c] !== b) o = idx[t1 * 3 + c];
       const d = n0[0] * (P(o, 0) - P(a, 0)) + n0[1] * (P(o, 1) - P(a, 1)) + n0[2] * (P(o, 2) - P(a, 2));
-      if (d < 0) { sharp.add(a); sharp.add(b); }
+      if (d < 0) {
+        if (P(a, 1) <= keepAbove) sharp.add(a);
+        if (P(b, 1) <= keepAbove) sharp.add(b);
+      }
     }
     left = sharp.size;
     if (r === rounds || !sharp.size) break;

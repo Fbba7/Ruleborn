@@ -15,7 +15,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BUILDINGS, files } from '../buildings.mjs';
-import { meshNormals, creaseNormals } from '../mesh.mjs';
+import { meshNormals, creaseNormals, bluntFins } from '../mesh.mjs';
 import { writeGlb } from '../glb.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -62,6 +62,26 @@ test('crease normals keep a sharp fold sharp', () => {
   }
   const soft = creaseNormals(pos, idx, 100);
   assert.equal(soft.pos.length / 3, 6, 'above the fold\'s angle nothing is split');
+});
+
+test('blunting leaves the vertices above keepAbove where they are (the vault\'s star)', () => {
+  // A tetrahedron: every edge is a convex fold of about 109 degrees.
+  const pts = [[0, 1, 0], [1, -0.33, 0], [-0.5, -0.33, 0.87], [-0.5, -0.33, -0.87]];
+  const faces = [];
+  for (const [a, b, c, o] of [[0, 1, 2, 3], [0, 2, 3, 1], [0, 3, 1, 2], [1, 3, 2, 0]]) {
+    const u = pts[b].map((x, k) => x - pts[a][k]), w = pts[c].map((x, k) => x - pts[a][k]);
+    const n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]];
+    const out = n[0] * (pts[a][0] - pts[o][0]) + n[1] * (pts[a][1] - pts[o][1]) + n[2] * (pts[a][2] - pts[o][2]) > 0;
+    faces.push(...(out ? [a, b, c] : [a, c, b]));
+  }
+  const idx = new Uint32Array(faces);
+  const all = new Float32Array(pts.flat());
+  bluntFins(all, idx, 100);
+  assert.ok(Math.abs(all[1] - 1) > 0.01, 'without keepAbove the apex is pulled in');
+  const kept = new Float32Array(pts.flat());
+  bluntFins(kept, idx, 100, 12, 0.3, 0.5);
+  assert.deepEqual(Array.from(kept.slice(0, 3)), [0, 1, 0], 'the apex, above keepAbove, stays');
+  assert.ok(Math.abs(kept[3] - 1) > 0.01, 'a vertex below keepAbove is still pulled in');
 });
 
 // Reads one attribute or index accessor of a binary glTF back as numbers.

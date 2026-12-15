@@ -8,13 +8,13 @@
   "task_id": "3D1-WM1-vault",
   "task_state": "working",
   "claimed_at": "2026-12-08T20:08:31Z",
-  "lease_until": "2026-12-15T16:59:30Z",
-  "updated_at": "2026-12-15T14:59:30Z",
-  "expected_next_update_by": "2026-12-15T15:44:30Z",
+  "lease_until": "2026-12-15T19:00:00Z",
+  "updated_at": "2026-12-15T16:40:00Z",
+  "expected_next_update_by": "2026-12-15T17:40:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "85151862c6495ff921744426fb7a5694ba267053",
-    "next_step": "M138: drum courses, fin blunting and rock foot (outline wander, GR1's darker tones, grass) in; vault FULL back under 0.40 MiB (367,876 bytes) by storing the looks' shared vertices once (glb.mjs, tested); now the probe, export tests, renders and evidence"
+    "next_step": "M138 round 11 built: drum block courses, blunted fins, rock foot in GR1's tones with a dark ledge; probe 106/0, budgets met (heist_play 59,943); round11 evidence in; next merge main, code review, full checks, ready"
   },
   "precheck": {
     "sha": "85151862c6495ff921744426fb7a5694ba267053",
@@ -300,6 +300,6 @@
   "answers": [],
   "notes": "Restart of 14 December (CLAUDE.md order 1, order 10): rounds 1-2 were pushed (1dab7dcd); round 3, main merged in (3b35bf94), review fixes (61fad4b5). 3b35bf94 failed the checks on gdlint (file length), fixed by moving the D39 tests to world_model_vault_tests.gd. Was ready at 61fad4b5; M131 sent it back (resync, D40), main merged at 2e6e4a37. Full checks on f60e4091 FAILED (11:14Z): _budgets 60,006 and _rim_rocks 26/72 with the 2.4 density cut; WM1-R28 rewritten as a skip-chance cut.",
   "merged_sha": null,
-  "next_step": "M138: drum courses, fin blunting and rock foot (outline wander, GR1's darker tones, grass) in; vault FULL back under 0.40 MiB (367,876 bytes) by storing the looks' shared vertices once (glb.mjs, tested); now the probe, export tests, renders and evidence",
-  "heartbeat": "2026-12-15T14:59:30Z"
+  "next_step": "M138 round 11 built: drum block courses, blunted fins, rock foot in GR1's tones with a dark ledge; probe 106/0, budgets met (heist_play 59,943); round11 evidence in; next merge main, code review, full checks, ready",
+  "heartbeat": "2026-12-15T16:40:00Z"
 }

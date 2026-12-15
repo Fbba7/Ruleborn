@@ -23,8 +23,13 @@ export const BUILDINGS = {
       // course keeps its corners at MID (3D1-WM1-vault); the base's cut
       // foot, hidden in the plinth, is dropped like an underside.
       Footing: { cell: 0.01, underside: 0.006 },
+      // The dressed course, an explicit mesh (M138): kept whole, its block
+      // edges creased; MID has its plain ring.
+      Course: { crease: 40 },
       Base: { cell: 0.014, underside: 0.12, blunt: 100 },
-      Lid: { cell: 0.016, blunt: 100 },
+      // The star above the crown's ball (world y 2.87: carving y 1.27 in the
+      // lid's space) keeps its points: they are its form, not a fin.
+      Lid: { cell: 0.016, blunt: 100, bluntKeepAbove: 2.87 },
       Hoard: { cell: 0.016, blunt: 100 },
       // The drum's block courses, an explicit mesh (M138): kept whole at
       // FULL, left out at MID, where the base's drum stands in.
@@ -34,8 +39,10 @@ export const BUILDINGS = {
       // D40: the joints, the rock foot and the door-frame stones are modelled
       // in the game mesh, so FULL carries more (within rule 6's phone budget).
       // M138: the blocks are the Drum part's, so the base needs fewer.
-      full: { Footing: 600, Base: 780, Lid: 520, Hoard: 300, Drum: 800 },
-      mid: { Footing: 40, Base: 150, Lid: 145, Hoard: 100, Drum: 0 },
+      // M138 round 11: the course takes its share from the footing, and the
+      // base gets 40 more (its stagger kept), paid by the lid and the hoard.
+      full: { Footing: 440, Course: 240, Base: 740, Lid: 500, Hoard: 285, Drum: 800 },
+      mid: { Footing: 30, Course: 18, Base: 136, Lid: 132, Hoard: 100, Drum: 0 },
     },
   },
   hearth: {
