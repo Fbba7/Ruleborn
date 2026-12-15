@@ -36,6 +36,10 @@ static func island() -> PackedByteArray:
 func run() -> void:
 	var replay := RulebornReplay.new()
 	replay.start("7", 4500, 3, island())
+	# The game's actors, whatever test ran before: App.ready() sets Cast.figure once
+	# and keeps it, so without this the budget below depends on the order of the run.
+	var maker := WorldView.figure_maker
+	WorldView.figure_maker = Cast.figure
 	var view := WorldView.new()
 	view.size = Vector2(540, 960)
 	tree.root.add_child(view)
@@ -53,6 +57,7 @@ func run() -> void:
 	_budgets(view)
 	_sight(view, replay)
 	view.queue_free()
+	WorldView.figure_maker = maker
 	await tree.process_frame
 
 
@@ -155,6 +160,10 @@ func _budgets(view: WorldView) -> void:
 	var triangles := 0
 	var calls := 0
 	for mi: MeshInstance3D in meshes(view):
+		# A model joined into a batch is drawn by the batch alone (layers 0), and
+		# the batch is counted: counting both would count it twice.
+		if mi.layers == 0:
+			continue
 		# Any kind of mesh, primitive ones included.
 		triangles += mi.mesh.get_faces().size() / 3
 		for s in mi.mesh.get_surface_count():

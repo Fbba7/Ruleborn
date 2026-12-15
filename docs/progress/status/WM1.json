@@ -9,12 +9,12 @@
   "task_state": "working",
   "claimed_at": "2026-12-08T20:08:31Z",
   "lease_until": "2026-12-16T07:30:00Z",
-  "updated_at": "2026-12-15T19:40:00Z",
+  "updated_at": "2026-12-15T21:53:00Z",
   "expected_next_update_by": "2026-12-16T01:00:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "b5629888e8c70673eff5c64f0eaf124590cd59a7",
-    "next_step": "Item 5 diagnosed (WM1-R29, patch in round12/). Next: items 1 to 3 in vault.mjs (door disc, rim ring, raised ribs, stepped courses, drum cuts), tests first, then item 4 (rock foot) and round 12"
+    "next_step": "Items 1 to 3 and 5 done (9b41d73 + R29 patch). Next: item 4 (rock foot, GR1 palette, broken outline, grass, seam_close), then item 6 renders and blind compare."
   },
   "precheck": {
     "sha": "b5629888e8c70673eff5c64f0eaf124590cd59a7",
@@ -131,6 +131,11 @@
       "id": "M139",
       "acked_at": "2026-12-15T19:25:00Z",
       "note": "sent back, round 11: (1) door a closed bevelled disc with a modelled frame, dome rim a solid bevelled ring, no fins; (2) gold ribs raised bands, tile courses stepped in geometry, facets smoothed; (3) block cuts around the front half of the drum; (4) rock foot: GR1 palette, broken outline, grass against it, new seam_close; (5) find why the lead's run counted 60,013 (systematic-debugging), real margin under 60,000 in the client test; pay inside the vault budget; (6) blind compare heist_play until clear, lines 3/5/7 at 2. Using systematic-debugging and receiving-code-review"
+    },
+    {
+      "id": "M140",
+      "acked_at": "2026-12-15T21:53:00Z",
+      "note": "WM1-R29 granted: the 9-line patch applied to client/tests/world_tests.gd (figure_maker set to Cast.figure around the view, layers-0 meshes skipped in _budgets); MID trims of 9b41d73 reverted; counts in both orders go in the handoff"
     }
   ],
   "requests": [

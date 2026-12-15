@@ -53,7 +53,7 @@ export const BUILDINGS = {
   hearth: {
     module: './hearth.mjs',
     parts: { Body: { cell: 0.012, underside: 0.006 } },
-    tris: { full: { Body: 1780 }, mid: { Body: 500 } },
+    tris: { full: { Body: 1780 }, mid: { Body: 690 } },
   },
   star_well: {
     module: './star_well.mjs',
@@ -85,7 +85,7 @@ export const BUILDINGS = {
       Body: { cell: 0.01, underside: 0.006, crease: 50 },
       Crest: { cell: 0.008, crease: 50 },
     },
-    tris: { full: { Body: 1500, Crest: 280 }, mid: { Body: 300, Crest: 70 } },
+    tris: { full: { Body: 1500, Crest: 280 }, mid: { Body: 340, Crest: 80 } },
   },
   ward_static_coil: {
     module: './ward_static_coil.mjs',
@@ -93,7 +93,7 @@ export const BUILDINGS = {
       Body: { cell: 0.008, underside: 0.006, crease: 50 },
       Orb: { cell: 0.008, crease: 50 },
     },
-    tris: { full: { Body: 1560, Orb: 220 }, mid: { Body: 300, Orb: 65 } },
+    tris: { full: { Body: 1560, Orb: 220 }, mid: { Body: 350, Orb: 70 } },
   },
   ward_lantern_glare: {
     module: './ward_lantern_glare.mjs',
@@ -101,7 +101,7 @@ export const BUILDINGS = {
       Body: { cell: 0.008, underside: 0.006, crease: 50 },
       Lantern: { cell: 0.007, crease: 50 },
     },
-    tris: { full: { Body: 1420, Lantern: 360 }, mid: { Body: 290, Lantern: 85 } },
+    tris: { full: { Body: 1420, Lantern: 360 }, mid: { Body: 330, Lantern: 90 } },
   },
 };
 
