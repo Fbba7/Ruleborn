@@ -70,6 +70,19 @@ Short clips join the set when the motion work starts: a sneak, a walk, a run, th
 
 ## Entries
 
+### 15 December 2026: the day's report (18:55Z)
+
+**In one line:** the ground's relief merged and changed the heist picture (real slopes, rocks and crevices where there was flat paint); the vault went back twice and is under the lead's review again now.
+
+- **Merged since the last report:** 3D1-GR1-ground (6b866116, 14 December; review R8, shown late, on 15 December at 08:50Z) and 3D1-GR1-relief (1882a3d3, 09:05Z; blind clear on six pictures, the verifier 10 of 20, D40 met; review R9, 10:10Z).
+- **Pictures, day 0 beside today:** heist_play [day 0](audit/2026-12-15/heist_play_day0.jpg) and [today](audit/2026-12-15/heist_play.jpg); heist_close [day 0](audit/2026-12-15/heist_close_day0.jpg) and [today](audit/2026-12-15/heist_close.jpg); realm_home [day 0](audit/2026-12-15/realm_home_day0.jpg) and [today](audit/2026-12-15/realm_home.jpg). Taken from the relief's merged round (`audit/3D1-GR1-relief/round5/`), which is main at 1882a3d3 for these views; nothing that changes a picture has merged since.
+- **What changed in the pictures:** the ground is no longer one flat green: painted hues, tufts, worn paths and building feet (the ground), then rock outcrops, slopes and crevices that catch light and cast shadow round the vault (the relief).
+- **The numbers that moved:** the heist frame at 58,932 triangles of the 60,000 budget after the relief (1,068 spare). The overseer's whole-screen score: 7 of 20 (R8 and R9; the owner's last was 5 on R7).
+- **Sent back or went wrong:** 3D1-WM1-vault twice (23:55Z on 14 December; 13:00Z today, M138: no gain on the main picture, the painted joints on main read crisper than the modelled blocks, the rock foot a pale slab; WM1-R28 granted). 3D1-GR1-relief once (03:30Z) before it merged. The overseer showed the ground's review late (R8, a day after its merge); each merged chunk is now shown as its own review as soon as it merges.
+- **The seats:** GR1's seat is empty since the relief merged (order 10); WM1 is on the vault. Whether to fill GR1's seat is the owner's call.
+- **What tomorrow's picture should show:** the vault and the house (3D1-WM1-vault, candidate b5629888 under the lead's review since 18:45Z), as review R10 if it merges.
+- **The day's verdicts:** none yet; R8 and R9 wait for the owner's verdict and scores.
+
 ### 8 December 2026: the day's report (18:55Z)
 
 **In one line:** two components merged and changed the heist picture (the finished stealth marks with the alarm's cause and a capture, and the painted props); the buildings, ground, actors and light all went back at least once, so the scene's models, ground and light are still the old ones.
