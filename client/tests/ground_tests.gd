@@ -31,6 +31,7 @@ func run() -> void:
 	_breakers(kit)
 	_foam(kit)
 	_resolution(kit)
+	GroundReliefTests.new(check).run()
 
 
 ## A realm whose grid has three levels, a pond and a path, so its tops,

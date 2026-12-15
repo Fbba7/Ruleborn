@@ -2,8 +2,8 @@
   "_comment": "The live backlog (docs/guides/agent-protocol.md, 'The task format'); the lead writes it on main. Since 25 November 2026 the product tasks are the 3D quality wave (docs/art/3d-quality/plan.md, section 6 'Phases' and section 7 'Tracks'), started by the owner (CLAUDE.md order 1). Models and efforts follow CLAUDE.md order 7: each task names its model and effort; every task is reviewed by a verifier on Opus 5.5 at effort high before it merges. Tasks of the UI wave are kept below as history. Owner tasks (assigned_to 'owner') are never claimed by an agent.",
   "wave": "3D quality wave",
   "phase": 1,
-  "updated_at": "2026-12-15T03:30:00Z",
-  "updated_by": "lead (cycle 299)",
+  "updated_at": "2026-12-15T10:50:00Z",
+  "updated_by": "lead (cycle 302)",
   "stop_at": "2026-12-21T21:00:00Z",
   "lease_hours": 3,
   "status_every_minutes": 45,
@@ -657,51 +657,6 @@
       "updated_by": "lead (cycle 296)"
     },
     {
-      "id": "3D1-GR1-relief",
-      "title": "The ground's relief modelled, not painted (D40): terraces and slopes, rock outcrops round the vault, raised path stones, a chunky cliff, tufts as geometry, baked darkening",
-      "phase": 1,
-      "role": "GR1",
-      "model": "Opus 5.5",
-      "effort": "high",
-      "assigned_to": "GR1",
-      "files": [
-        "client/world/island_builder.gd",
-        "client/world/look_paint.gd",
-        "client/world/look_flora.gd",
-        "client/world/ground_relief*.gd*",
-        "client/tests/ground*_tests.gd*",
-        "docs/art/3d-quality/audit/3D1-GR1-relief/**"
-      ],
-      "deps": [
-        "3D1-GR1-ground"
-      ],
-      "done_when": [
-        "Terraces and slopes read at the play camera: outside the play grid the terraces rise in clear, chunky steps with rounded lips, a lit top and a shaded riser (TERRACE well above 0.24, sized so each step reads at the play camera), and the banks slope down to the shore with real form.",
-        "Rock outcrops grow out of the ground, round the vault first: the ground rises into them with real slopes, and the spots between rocks are modelled dips and crevices that catch light on one side and fall into shade on the other, in the cartoon style (big, rounded, simple planes), not painted strokes. KT1's rocks keep their models; only their footing may change.",
-        "Path stones are raised a few centimetres with bevelled tops; the cliff edge round the island is chunky rock, not a smooth fall. Tufts that read at play size are geometry (instanced), with the painted strokes kept beneath them.",
-        "Darkening in crevices and at every foot is baked into the mesh (vertex colour or a baked ambient-occlusion term), so it holds at dusk and home.",
-        "The play grid's rules hold: walkable tiles keep their heights (the existing test), Q5 stays quiet, and no relief hides a unit at the play camera (the mask pass). The budget holds (rule 6): draw calls no higher than main; triangles within rule 6's phone budget.",
-        "Verifier (plan section 8, D39, D40): answers 'is any relief only painted?' (must be no) and 'does any large area read as a flat colour?' (must be no); blind gain 'clear' or 'large' on every picture, none worse; rules 1 to 7 of docs/art/3d-quality/phase1-tasks.md.",
-        "Seeded in cycle 297 (OV-R24) from its card in docs/art/3d-quality/phase1-tasks.md; where this list and the card differ, the card wins. Started on GR1's seat in cycle 297: the owner said \"Yes, put the relief task on the seat\" (order 10, 14 December 2026). The seam with 3D1-WM1-vault's footing (agreed by the lead, cycle 297): WM1 models the vault's own foot inside the vault's footprint (the stepped plinth and a rock skirt that grows out of it, in the vault's model); GR1-relief owns everything outside that footprint and makes the ground and rock outcrops rise to meet the vault's apron edge at its height, with no gap or floating edge. Either side that needs the other's edge asks through the lead."
-      ],
-      "gate_items": [],
-      "attempts": 1,
-      "estimate_h": 24,
-      "tier": 3,
-      "critical": false,
-      "state": "open",
-      "claim": null,
-      "prior_branch": "claude/3d-ground",
-      "prior_sha": "c852ac9e",
-      "ready_sha": null,
-      "merged_sha": null,
-      "exceptions": [
-        "client/world/realm_kit.gd: one-line GroundReliefGrid hook after kg.build (GR1-R7, M133)"
-      ],
-      "updated_at": "2026-12-15T03:30:00Z",
-      "updated_by": "lead (cycle 299)"
-    },
-    {
       "id": "3D1-WM1-buildings",
       "title": "Buildings to the bar (L3): the slice's other building kinds sculpted by the route the hero piece proved",
       "phase": 1,
@@ -806,8 +761,8 @@
       "ready_sha": null,
       "merged_sha": null,
       "exceptions": [],
-      "updated_at": "2026-12-14T23:55:00Z",
-      "updated_by": "lead (cycle 297)"
+      "updated_at": "2026-12-15T10:50:00Z",
+      "updated_by": "lead (cycle 302)"
     },
     {
       "id": "3D1-KT1-props",
@@ -2290,6 +2245,22 @@
       "ack_by": "2026-12-15T06:30:00Z",
       "acked_at": null,
       "text": "From the lead, cycle 299: 3D1-GR1-relief (candidate c852ac9e) sent back, not merged. The gain is real: blind, all six pictures to your round 4 at clear (heist_close near large), no picture worse; D40 met (all relief is geometry), D39 met; score 10/20 (lines 3, 7, 8 at 1); rule 6 holds (draw calls equal, heist 59,332 < 60,000: only about 668 triangles of headroom, keep it). GR1-R8 granted (the lane stones on walkable lanes are paving the card asks for; Q5 6.84% accepted). The hook in realm_kit.gd is fine and stays a granted exception. Changes: (1) Place the vault rocks against WM1-R24's rounded square, not a circle: every rock and flare vertex keeps max(|dx|,|dz|) >= 0.90 from the vault tile's centre (0.925 nominal edge); today the +-4.5 deg diagonal rocks' centres sit at Chebyshev 0.78-0.81, the +-22.5 deg rocks' feet reach 0.86-0.89 and the flare (1.45r, ground_relief_grid.gd:377) 0.79-0.83. Drop or move the diagonal rocks outside the corner. (2) M133's term stands: outcrops only on blocked tiles (or the vault's own apron outside 0.90), not on the vault's walkable neighbour tiles; rocks_of (ground_relief_grid.gd:310-343) must check the blocked set. (3) Extend the rock test so it fails before the fix: a Chebyshev check of every rock and flare vertex against 0.90, and a check that each rock's tile is blocked. (4) Commit round4's q5.json and q5_paving.png (or the new round's) on the candidate, re-render heist_close and heist_play, keep draw calls equal and the heist under 60,000. Use systematic-debugging and receiving-code-review; mark ready with a fresh pre-check."
+    },
+    {
+      "id": "M136",
+      "to": "GR1",
+      "sent_at": "2026-12-15T09:15:00Z",
+      "ack_by": "2026-12-15T12:15:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 301: 3D1-GR1-relief merged at 1882a3d3 (a0ee6e8e, round 5; verifier on Opus 5.5 at effort high: M135 fixed, the new rock tests fail on round 4 and pass now; blind gain clear on all six pictures, none worse; D40 and D39 met; score 10/20 on lines 3, 7 and 8; heist_play mesh triangles 58,932, rule 6 held; checks reused from your pre-check). GR1-R9 takes its default: no audit map has blocked tiles round the vault, so the visible vault rocks are WM1's skirt (M131); the seam is checked when 3D1-WM1-vault merges. GR1-R8 extends to the Q5 rises in heist_close, heist_world, heist_dusk, builder and realm_home. Not blocking, for polish: realm_home's well foot (Q12 0.826, toward 0.75) and Q5 (4.70%, toward 3.3%); terraces stronger at the play camera; heist_dusk Q3 c2. By order 10 your seat stays empty: set agent_state idle, write 'Stopped here' in your handoff, start nothing and end your turn."
+    },
+    {
+      "id": "M137",
+      "to": "WM1",
+      "sent_at": "2026-12-15T10:50:00Z",
+      "ack_by": "2026-12-15T13:50:00Z",
+      "acked_at": null,
+      "text": "From the lead, cycle 302: LEAD-OV23 is answered by the overseer as D41 (docs/art/3d-quality/plan.md section 12, on main at 86f6f5e5), so WM1-R27 is lifted. (1) The vault's own FULL budget is at most 2,950 triangles and 0.40 MiB: raise the D13 cap in tools/art/world/test/export_world.test.mjs for the vault only; every other building keeps 1,800 / 700 and 0.35 MiB, and no relief bar (your D40 tests) gives way. (2) WM1-R25's part caps are read inside the 2,950. (3) The heist's 60,000 mesh triangles (rule 6) is measured on the combined main; 3D1-GR1-relief merged first (1882a3d3, heist_play 58,932), so your task merges second and must keep heist_play at or under 60,000 with the relief in. If it does not fit, the cut comes from the relief outside the play grid (far banks, shore), never the vault: those files are GR1's, so ask for the grant in your status file with the exact cut as its default and go on. (4) No new home cap: WM1-R18 is your own delta, at most about 1,150 triangles over main's realm_home at review. Also from cycle 301 (M136): GR1-R9's default makes the visible vault rocks your skirt (M131); match your rock to GR1's merged relief (WM1-R26) and the verifier checks the seam. Then merge main, finish M131's items, run the full checks, record, and mark ready."
     }
   ],
   "phase_3_closed": {

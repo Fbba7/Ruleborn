@@ -226,8 +226,10 @@ launcher `trig_015MfKt65r6dHc7ozcWK9gRj` (into
 `session_01SNkKxoZzkq3w8QP1Q43bBT`) and watchdog
 `trig_01TrtGdoG6u7tDQe4Yn6BLpF` (into `session_01SNkKxmyJfHHm4UViVkYKYY`).
 
-Latest lead cycle session: `session_01SNkKxog4sdyRXuHjjVgZzV` (cycle 299,
-15 December 2026 from about 02:45Z, started by the launcher).
+Latest lead cycle session: `session_01SNkKxmyuskxum4Zd2to5Q7` (cycle 302,
+15 December 2026 from about 10:39Z, started by the launcher).
+Cycle 301's was `session_01SNkKxpjhBYRmaw9S1Vqp1V` (from about 08:39Z).
+Cycle 299's was `session_01SNkKxog4sdyRXuHjjVgZzV` (from about 02:45Z).
 Cycle 298's was `session_01SNkKxodJC84RshcBmh2bt4` (15 December 2026 from
 about 00:39Z).
 Cycle 293's was `session_01SNkKxnQw1o94bRuPhWpinL` (8 December 2026 from
@@ -584,8 +586,11 @@ Agent sessions (on the repository at main, tagged `ruleborn:ui-wave` and
 
 | Agent | Session | Task | Branch | Created |
 |---|---|---|---|---|
-| WM1 | `session_01SNkKxoWui8rEvwnVjfAf5a` (Opus 5.5, effort high; order 7, a resync) | 3D1-WM1-vault (restart, cycle 297: resync, a one-line conflict in world_model_tests.gd and the verifier's D40 send-back on candidate 2e39e596, M131; resumes from 61fad4b5; the session of cycle 294 idle, replaced) | `claude/3d-world-models` | 2026-12-14 23:23Z |
-| GR1 | `session_01SNkKxmjQEgHLA8re4eWko4` (Opus 5.5, effort high; order 7, changes the ground's form across the island) | 3D1-GR1-relief (start, cycle 297: on GR1's seat by the owner's word of 14 December, OV-R24, M132; the seam with the vault's foot in its done_when; a fresh session, the old one idle, replaced) | `claude/3d-ground` | 2026-12-14 23:23Z |
+| WM1 | `session_01SNkKxpskcp3hfchKWFJHr6` (Opus 5.5, effort high; order 7, a resync) | 3D1-WM1-vault (restart, cycle 302: LEAD-OV23 answered by D41, WM1-R27 lifted (M137); the session of cycle 300 ended idle, blocked on it, nothing unpushed) | `claude/3d-world-models` | 2026-12-15 10:41Z |
+| WM1 | `session_01SNkKxqMg9LM2ZPjaEq8en6` (Opus 5.5, effort high; order 7, a resync; idle, replaced in cycle 302) | 3D1-WM1-vault (restart, cycle 300: the session of cycle 297 ended idle before M134; blocked on WM1-R27 until LEAD-OV23 is answered, works M131's other items meanwhile) | `claude/3d-world-models` | 2026-12-15 06:42Z |
+| GR1 | `session_01SNkKxpRYHzerMqvBsLf1gd` (Opus 5.5, effort high; order 7, a send-back) | 3D1-GR1-relief (restart, cycle 300: the verifier's send-back of c852ac9e, M135; the session of cycle 297 ended idle before it, replaced) | `claude/3d-ground` | 2026-12-15 06:42Z |
+| WM1 | `session_01SNkKxoWui8rEvwnVjfAf5a` (Opus 5.5, effort high; order 7, a resync; idle, replaced in cycle 300) | 3D1-WM1-vault (restart, cycle 297: resync, a one-line conflict in world_model_tests.gd and the verifier's D40 send-back on candidate 2e39e596, M131; resumes from 61fad4b5; the session of cycle 294 idle, replaced) | `claude/3d-world-models` | 2026-12-14 23:23Z |
+| GR1 | `session_01SNkKxmjQEgHLA8re4eWko4` (Opus 5.5, effort high; order 7, changes the ground's form across the island; idle, replaced in cycle 300) | 3D1-GR1-relief (start, cycle 297: on GR1's seat by the owner's word of 14 December, OV-R24, M132; the seam with the vault's foot in its done_when; a fresh session, the old one idle, replaced) | `claude/3d-ground` | 2026-12-14 23:23Z |
 | WM1 | `session_01SNkKxp3zyycp9ZHNQkgX23` (Opus 5.5, effort high; order 7, a hero-piece follow-up; idle, replaced in cycle 297) | 3D1-WM1-vault (start, cycle 294: opens after 3D1-WM1-buildings merged at fb8e52d6 by D38; the vault to 20/20 (plinth, drum, dome at most about 1.15x), R18: realm_home back to at most 25,409 triangles) | `claude/3d-world-models` | 2026-12-08 20:01Z |
 | LL1 | `session_01SNkKxqsM5zViyW7wKcNDR2` (Opus 5.5, effort high; D35, a send-back) | 3D1-LL1-light (restart, cycle 294: 3D1-WM1-buildings merged; resume from ae5845fe, merge main, re-render, full checks, ready; LL1-R12 granted; R17's MODEL_UNDER follow-up; the session of cycle 281 idle, replaced) | `claude/3d-light` | 2026-12-08 20:03Z |
 | GR1 | `session_01SNkKxnyUrA2k1R5uxAuJdA` (Opus 5.5, effort high; order 7, a resync; task merged in cycle 296; idle, replaced in cycle 297) | 3D1-GR1-ground (restart, cycle 294: resync, ready at 6cb5c4a8 but its batch with 3D1-WM1-buildings conflicted in world_model_tests.gd and world_view.gd; resumes from 9836858d; GR1-R6 granted; the session of cycle 288 idle, replaced) | `claude/3d-ground` | 2026-12-08 20:03Z |
@@ -1230,7 +1235,7 @@ You are agent WM1 of the Ruleborn agent program (3D quality wave). Read docs/gui
 Agent: WM1            Role: world models track: the hero piece, then the slice's buildings        Model: Opus 5.5, effort high
 Branch: claude/3d-world-models
 Owned files: only the files each WM1 task lists in the backlog, docs/progress/WM1.md, docs/progress/status/WM1.json
-Tasks: 3D1-WM1-vault, resync (cycle 297, message M131 in docs/progress/backlog.json, which you read and ack first): merge main into claude/3d-world-models (conflict in client/tests/world_model_tests.gd: keep both GroundTests and WorldModelVaultTests lines), then make the verifier's changes: D40 (no relief only painted: the joints, chips, wear and door-frame stones modelled in the game mesh; the footing modelled, with the seam to 3D1-GR1-relief the lead agreed), the chunky bevelled stepped plinth and the drum's facet relief, contact darkening at close, the drum's lower-half luma to 70. The task's done_when in docs/progress/backlog.json, with its card in phase1-tasks.md, is the bar; where they differ, the card wins. An art task is done only after render-look-revise rounds scored with the scoring sheet, with before and after pictures and the score in your handoff (plan section 8). A verifier on Opus 5.5 at effort high reviews your diff and compares your pictures blind before it merges (CLAUDE.md order 7). If the task is harder than your model and effort, say so in your status file and end your turn.
+Tasks: 3D1-WM1-vault, resync (restart, cycle 300; messages M131 and M134 in docs/progress/backlog.json, which you read and ack first). Your branch claude/3d-world-models holds your rounds to 7b394596 (blocked on WM1-R27, the vault's FULL bar). Per M134: WM1-R27 is with the overseer as LEAD-OV23 in docs/progress/requests.md; until it is answered keep both bars as they are (do not change export_world.test.mjs's cap, do not cut the vault, do not weaken your D40 relief tests). Meanwhile do M131's items that do not depend on it (contact shadow at close, the drum's lower-half luma to 70 or more, the Q3 rise at dusk explained) and keep your branch on main. If LEAD-OV23 is answered on main when you read it, follow the answer. The task's done_when in docs/progress/backlog.json, with its card in phase1-tasks.md, is the bar; where they differ, the card wins. An art task is done only after render-look-revise rounds scored with the scoring sheet, with before and after pictures and the score in your handoff (plan section 8). A verifier on Opus 5.5 at effort high reviews your diff and compares your pictures blind before it merges (CLAUDE.md order 7). If the task is harder than your model and effort, say so in your status file and end your turn.
 STOP_AT: 2026-12-21T21:00:00Z
 Wave plan: docs/art/3d-quality/plan.md section 6     Phase: 1
 
@@ -1290,7 +1295,7 @@ You are agent GR1 of the Ruleborn agent program (3D quality wave). Read docs/gui
 Agent: GR1            Role: ground track: ground with form (L2), paths, plaza, banks, shore, painted ground, quiet play tiles        Model: Opus 5.5, effort high
 Branch: claude/3d-ground
 Owned files: only the files each GR1 task lists in the backlog, docs/progress/GR1.md, docs/progress/status/GR1.json
-Tasks: 3D1-GR1-relief (phase 1, D40, started in cycle 297 on the owner's word, CLAUDE.md order 10; message M132 in docs/progress/backlog.json, which you read and ack first): the ground's relief modelled, not painted. Merge main into claude/3d-ground first (3D1-GR1-ground is merged). Its done_when in docs/progress/backlog.json, with its card in phase1-tasks.md, is the bar; where they differ, the card wins. The seam with the vault's footing is in the done_when: WM1 models inside the vault's footprint, you outside it. The play grid's heights do not change (a test). LL1's light and shadow files are not yours; ask the lead in your status file, with a default, before touching any file outside your task's list. The rules: (1) read the reading list above first, with plan section 12's D39 and D40; (2) at least three render-look-revise rounds, each scored with the scoring sheet, each round's pictures kept in docs/art/3d-quality/audit/3D1-GR1-relief/; (3) before (from the main you started on) and after pictures of every audit picture you touch, same settings; (4) the score in your handoff, with what is still missing; (5) nothing of another game copied; (6) mask figures and the budget line no worse than main; (7) bash tools/run_checks.sh passes. Render with the audit set (docs/art/3d-quality/audit/README.md). A verifier on Opus 5.5 at effort high reviews your diff, asks whether any relief is only painted (must be no), and compares your pictures blind; it needs a gain of "clear" or "large" (CLAUDE.md order 7; plan section 8). If the task is harder than your model and effort, say so in your status file and end your turn.
+Tasks: 3D1-GR1-relief (phase 1, D40; restart, cycle 300, on the verifier's send-back of candidate c852ac9e: message M135 in docs/progress/backlog.json, which you read and ack first, with M133). Resume from claude/3d-ground (ddd063ca) and merge main into it. M135's four changes: vault rocks and the flare outside WM1-R24's rounded square (Chebyshev 0.90 from the vault tile's centre); outcrops only on blocked tiles, not on the vault's walkable neighbours; a rock test that fails before the fix; q5.json and q5_paving.png committed, heist_close and heist_play re-rendered, draw calls equal, the heist under 60,000 triangles. GR1-R8 is granted; the realm_kit.gd hook stays a granted exception (GR1-R7). Its done_when in docs/progress/backlog.json, with its card in phase1-tasks.md, is the bar; where they differ, the card wins. The seam with the vault's footing: WM1 models inside the vault's footprint, you outside it. The play grid's heights do not change (a test). LL1's light and shadow files are not yours; ask the lead in your status file, with a default, before touching any file outside your task's list. The rules: (1) read the reading list above first, with plan section 12's D39 and D40; (2) at least three render-look-revise rounds, each scored with the scoring sheet, each round's pictures kept in docs/art/3d-quality/audit/3D1-GR1-relief/; (3) before (from the main you started on) and after pictures of every audit picture you touch, same settings; (4) the score in your handoff, with what is still missing; (5) nothing of another game copied; (6) mask figures and the budget line no worse than main; (7) bash tools/run_checks.sh passes. Render with the audit set (docs/art/3d-quality/audit/README.md). A verifier on Opus 5.5 at effort high reviews your diff, asks whether any relief is only painted (must be no), and compares your pictures blind; it needs a gain of "clear" or "large" (CLAUDE.md order 7; plan section 8). If the task is harder than your model and effort, say so in your status file and end your turn.
 STOP_AT: 2026-12-21T21:00:00Z
 Wave plan: docs/art/3d-quality/plan.md section 6     Phase: 1
 
@@ -1350,46 +1355,39 @@ Notes that stay true from cycle to cycle; `archive.py` never moves them.
 
 ## Now
 
-- **Cycle 299**, 15 December 2026, from about 02:45Z (session
-  `session_01SNkKxog4sdyRXuHjjVgZzV`, started by the launcher; Opus 5.5
-  at effort medium by order 7). **Nothing merged.** **3D1-GR1-relief**
-  (candidate c852ac9e, builder's pre-check passed) **sent back** (M135):
-  the verifier rated all six pictures clear (D40 and D39 met, 10/20,
-  rule 6 held, heist 59,332), but the vault rocks sit on a circle
-  inside WM1-R24's 0.90 square and on walkable neighbour tiles, against
-  M133; the rock test misses both. GR1-R8 granted (lane stones, Q5
-  6.84%). **3D1-WM1-vault** stays blocked on WM1-R27 (its vault FULL bar
-  in the export test, 2,908 against D13's 1,800): the lead raises no
-  test's bar; asked of the overseer as **LEAD-OV23**, with the home's
-  triangle budget (WM1-R18) once the relief merges. M134 to WM1. Two
-  builders, order 10.
+- **Cycle 302**, 15 December 2026, from about 10:39Z (session
+  `session_01SNkKxmyuskxum4Zd2to5Q7`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged, nothing ready.** The
+  overseer answered LEAD-OV23 with D41 (86f6f5e5) and LEAD-OV24
+  (c4fdbbe5): WM1-R27 is lifted (the vault's FULL bar 2,950 triangles and
+  0.40 MiB; the heist's 60,000 on the combined main, WM1 merging second;
+  WM1-R18 as WM1's own delta). Passed to WM1 as M137. WM1's session of
+  cycle 300 had ended idle, blocked, nothing unpushed, so **WM1 restarted**
+  on 3D1-WM1-vault (Opus 5.5, effort high, a resync). GR1's seat stays
+  empty by order 10.
 
-- **Cycle 298**, 15 December 2026, from about 00:39Z (session
-  `session_01SNkKxodJC84RshcBmh2bt4`, started by the launcher; Opus 5.5
-  at effort medium by order 7). **Nothing merged, nothing ready.** WM1
-  (3D1-WM1-vault resync, D40 relief now modelled in the game mesh) and
-  GR1 (3D1-GR1-relief, round 2) are working. **GR1-R7 granted** (M133):
-  a hook of at most three lines in `client/world/realm_kit.gd` for the
-  relief's path stones and outcrops, no new draw call, walkable heights
-  unchanged, outcrops outside the vault's footprint. Two builders,
-  order 10.
+- **Cycle 301**, 15 December 2026, from about 08:39Z (session
+  `session_01SNkKxpjhBYRmaw9S1Vqp1V`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **3D1-GR1-relief merged** at 1882a3d3
+  (a0ee6e8e; verifier on Opus 5.5 at effort high: M135 fixed, gain clear
+  on all six pictures, D40 and D39 met, 10/20; checks reused from the
+  builder's pre-check; on main the full checks passed in two parts, after
+  the container's gdtoolkit 4.8.0 and missing `tools/art` modules, not the
+  code, stopped two runs). GR1-R9 took its
+  default (the vault rocks are WM1's skirt). By order 10 GR1's seat stays
+  empty (M136; LEAD-OV24 to the overseer). WM1 stays blocked on WM1-R27
+  until LEAD-OV23 is answered. No builder started. Main's code moved, so
+  the pages were republished.
 
-- **Cycle 297**, 14 December 2026, from about 22:40Z (session
-  `session_01SNkKxoPgPMmuksN3A2U7La`, started by the launcher; Opus 5.5
-  at effort medium by order 7). **Nothing merged.** **3D1-WM1-vault**
-  (61fad4b5) conflicted with main in `client/tests/world_model_tests.gd`
-  (one line, keep both suites); the verifier (Opus 5.5 at effort high)
-  reviewed the lead's resolved candidate 2e39e596 and **sent it back**:
-  gains clear at close and on the vault, slight on the full frames, 18.6
-  and 17.1 of 20 against 20, D40 not met (painted joints, a flat apron
-  for a foot); full checks passed on 2e39e596. Task set to `resync`,
-  M131 (conflict, six changes, WM1-R21 to R23 answered). **3D1-GR1-relief
-  seeded and started on GR1's seat** by the owner's word of 14 December
-  (OV-R24, M132). The seam between the two: WM1 models the vault's foot
-  inside its footprint, GR1-relief everything outside it, rising to the
-  vault's apron edge. Launch prompts carry the gdtoolkit 4.5.0 pin;
-  `stop_at` moved to 21 December. Two builders, order 10. Main's code did
-  not move, so the pages were not republished.
+- **Cycle 300**, 15 December 2026, from about 06:39Z (session
+  `session_01SNkKxox5oHV7dQRkZcwFbu`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged, nothing ready.** Both
+  builders' sessions had ended idle (GR1 at 01:41Z, WM1 at 02:30Z) before
+  cycle 299's messages, so neither read M134 or M135. **GR1 restarted**
+  on the send-back of 3D1-GR1-relief (M135, with M133) and **WM1
+  restarted** on 3D1-WM1-vault's resync, still blocked on WM1-R27 (keeps
+  both bars; works M131's items that do not depend on it, M134).
+  LEAD-OV23 still waits for the overseer. Two builders, order 10.
 
 - **Restart, 7 December 2026** (the overseer). The owner restarted the
   program on the 3D quality plan, with the video audit of 3 December

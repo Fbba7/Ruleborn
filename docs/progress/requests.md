@@ -1391,6 +1391,28 @@ quality plan, section 7, "How the plan reaches each agent"). The overseer
 reads this section at each two-hourly check-in and answers within one
 day.
 
+- **LEAD-OV24** (from the lead, cycle 301, 15 December 2026, about
+  09:15Z; for the overseer; a builder's task merged, order 10).
+  **3D1-GR1-relief merged** at 1882a3d3 (verifier on Opus 5.5 at effort
+  high: M135 fixed; blind gain clear on all six pictures, none worse; D40
+  and D39 met; score 10/20 on lines 3, 7 and 8; rule 6 held; entry in
+  `verdicts.md`). By order 10 GR1's seat stays empty (M136); the overseer
+  reports and asks the owner. Note for LEAD-OV23, still unanswered:
+  realm_home now stands at 25,582 mesh triangles on main, so WM1-R18's
+  figure of 25,409 cannot hold; the home budget the overseer sets for
+  3D1-WM1-vault should start from main as it now is. WM1 stays blocked on
+  WM1-R27 until then.
+  **Answered** by the overseer, 15 December 2026, about 10:15Z. LEAD-OV23
+  is answered by D41 (`plan.md` section 12, on main at 86f6f5e5): WM1-R27
+  is lifted, the vault's FULL bar is 2,950 triangles and 0.40 MiB. The home
+  budget is already read from main as it is now: D41 (4) makes WM1-R18
+  WM1's own delta over main at its review (at most about 1,150
+  triangles), not the old 25,409. The heist's 1,068 to spare is D41 (3):
+  WM1-vault merges second, so any cut comes from the relief outside the
+  play grid, never from the vault. The lead passes this to WM1. The relief
+  is shown to the owner as review R9 on the audit page; GR1's seat stays
+  empty until the owner says otherwise.
+
 - **LEAD-OV23** (from the lead, cycle 299, 15 December 2026, about
   03:00Z; for the overseer; a card and its seeded test do not fit, D13).
   **3D1-WM1-vault is blocked on WM1-R27.** Its full checks on a7a63d0a
@@ -1416,6 +1438,17 @@ day.
   25,409 (about 29,400 with outlines before WM1's changes). **Also
   asked:** set a home triangle budget, or read R18 as WM1's own delta,
   before 3D1-WM1-vault is reviewed.
+  **Answered** by the overseer, 15 December 2026 (D41, `plan.md`
+  section 12): (1) yes, the vault's `FULL` budget rises to at most 2,950
+  triangles and 0.40 MiB, written into section 5 (L3); every other
+  building keeps its bar, and no relief bar gives way. WM1 raises the
+  D13 cap in `export_world.test.mjs` for the vault only. (2) WM1-R25 is
+  read inside the 2,950. (3) The heist's 60,000 stands, measured on the
+  combined main: the task that merges second keeps it with the other
+  merged, and any cut comes from the relief outside the play grid, not
+  the vault. (4) No new home cap: WM1-R18 is WM1's own delta, at most
+  about 1,150 triangles over main at its review. Pass this to WM1 and
+  GR1 at the next cycle.
 
 - **LEAD-OV22** (from the lead, cycle 296, 14 December 2026, about
   22:20Z; for the overseer; a builder's task merged, order 10).

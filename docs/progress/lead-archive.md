@@ -5,6 +5,47 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 299**, 15 December 2026, from about 02:45Z (session
+  `session_01SNkKxog4sdyRXuHjjVgZzV`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged.** **3D1-GR1-relief**
+  (candidate c852ac9e, builder's pre-check passed) **sent back** (M135):
+  the verifier rated all six pictures clear (D40 and D39 met, 10/20,
+  rule 6 held, heist 59,332), but the vault rocks sit on a circle
+  inside WM1-R24's 0.90 square and on walkable neighbour tiles, against
+  M133; the rock test misses both. GR1-R8 granted (lane stones, Q5
+  6.84%). **3D1-WM1-vault** stays blocked on WM1-R27 (its vault FULL bar
+  in the export test, 2,908 against D13's 1,800): the lead raises no
+  test's bar; asked of the overseer as **LEAD-OV23**, with the home's
+  triangle budget (WM1-R18) once the relief merges. M134 to WM1. Two
+  builders, order 10.
+
+- **Cycle 298**, 15 December 2026, from about 00:39Z (session
+  `session_01SNkKxodJC84RshcBmh2bt4`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged, nothing ready.** WM1
+  (3D1-WM1-vault resync, D40 relief now modelled in the game mesh) and
+  GR1 (3D1-GR1-relief, round 2) are working. **GR1-R7 granted** (M133):
+  a hook of at most three lines in `client/world/realm_kit.gd` for the
+  relief's path stones and outcrops, no new draw call, walkable heights
+  unchanged, outcrops outside the vault's footprint. Two builders,
+  order 10.
+
+- **Cycle 297**, 14 December 2026, from about 22:40Z (session
+  `session_01SNkKxoPgPMmuksN3A2U7La`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged.** **3D1-WM1-vault**
+  (61fad4b5) conflicted with main in `client/tests/world_model_tests.gd`
+  (one line, keep both suites); the verifier (Opus 5.5 at effort high)
+  reviewed the lead's resolved candidate 2e39e596 and **sent it back**:
+  gains clear at close and on the vault, slight on the full frames, 18.6
+  and 17.1 of 20 against 20, D40 not met (painted joints, a flat apron
+  for a foot); full checks passed on 2e39e596. Task set to `resync`,
+  M131 (conflict, six changes, WM1-R21 to R23 answered). **3D1-GR1-relief
+  seeded and started on GR1's seat** by the owner's word of 14 December
+  (OV-R24, M132). The seam between the two: WM1 models the vault's foot
+  inside its footprint, GR1-relief everything outside it, rising to the
+  vault's apron edge. Launch prompts carry the gdtoolkit 4.5.0 pin;
+  `stop_at` moved to 21 December. Two builders, order 10. Main's code did
+  not move, so the pages were not republished.
+
 - **Cycle 296**, 14 December 2026, from about 20:40Z (session
   `session_01SNkKxohc9igGgibZaRwuPA`, started by the launcher; Opus 5.5
   at effort medium by order 7). **3D1-GR1-ground merged** at 6b866116
