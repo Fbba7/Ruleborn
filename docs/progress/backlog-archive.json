@@ -8908,6 +8908,51 @@
       ],
       "updated_at": "2026-12-01T12:05:00Z",
       "updated_by": "lead"
+    },
+    {
+      "id": "3D1-GR1-relief",
+      "title": "The ground's relief modelled, not painted (D40): terraces and slopes, rock outcrops round the vault, raised path stones, a chunky cliff, tufts as geometry, baked darkening",
+      "phase": 1,
+      "role": "GR1",
+      "model": "Opus 5.5",
+      "effort": "high",
+      "assigned_to": "GR1",
+      "files": [
+        "client/world/island_builder.gd",
+        "client/world/look_paint.gd",
+        "client/world/look_flora.gd",
+        "client/world/ground_relief*.gd*",
+        "client/tests/ground*_tests.gd*",
+        "docs/art/3d-quality/audit/3D1-GR1-relief/**"
+      ],
+      "deps": [
+        "3D1-GR1-ground"
+      ],
+      "done_when": [
+        "Terraces and slopes read at the play camera: outside the play grid the terraces rise in clear, chunky steps with rounded lips, a lit top and a shaded riser (TERRACE well above 0.24, sized so each step reads at the play camera), and the banks slope down to the shore with real form.",
+        "Rock outcrops grow out of the ground, round the vault first: the ground rises into them with real slopes, and the spots between rocks are modelled dips and crevices that catch light on one side and fall into shade on the other, in the cartoon style (big, rounded, simple planes), not painted strokes. KT1's rocks keep their models; only their footing may change.",
+        "Path stones are raised a few centimetres with bevelled tops; the cliff edge round the island is chunky rock, not a smooth fall. Tufts that read at play size are geometry (instanced), with the painted strokes kept beneath them.",
+        "Darkening in crevices and at every foot is baked into the mesh (vertex colour or a baked ambient-occlusion term), so it holds at dusk and home.",
+        "The play grid's rules hold: walkable tiles keep their heights (the existing test), Q5 stays quiet, and no relief hides a unit at the play camera (the mask pass). The budget holds (rule 6): draw calls no higher than main; triangles within rule 6's phone budget.",
+        "Verifier (plan section 8, D39, D40): answers 'is any relief only painted?' (must be no) and 'does any large area read as a flat colour?' (must be no); blind gain 'clear' or 'large' on every picture, none worse; rules 1 to 7 of docs/art/3d-quality/phase1-tasks.md.",
+        "Seeded in cycle 297 (OV-R24) from its card in docs/art/3d-quality/phase1-tasks.md; where this list and the card differ, the card wins. Started on GR1's seat in cycle 297: the owner said \"Yes, put the relief task on the seat\" (order 10, 14 December 2026). The seam with 3D1-WM1-vault's footing (agreed by the lead, cycle 297): WM1 models the vault's own foot inside the vault's footprint (the stepped plinth and a rock skirt that grows out of it, in the vault's model); GR1-relief owns everything outside that footprint and makes the ground and rock outcrops rise to meet the vault's apron edge at its height, with no gap or floating edge. Either side that needs the other's edge asks through the lead."
+      ],
+      "gate_items": [],
+      "attempts": 2,
+      "estimate_h": 24,
+      "tier": 3,
+      "critical": false,
+      "state": "merged",
+      "claim": null,
+      "prior_branch": "claude/3d-ground",
+      "prior_sha": "c852ac9e",
+      "ready_sha": "a0ee6e8e39e9f5a1eebbc5902e1fe4c3bf386782",
+      "merged_sha": "1882a3d355f55b3b1129e68efe429c020ad67f22",
+      "exceptions": [
+        "client/world/realm_kit.gd: one-line GroundReliefGrid hook after kg.build (GR1-R7, M133)"
+      ],
+      "updated_at": "2026-12-15T09:15:00Z",
+      "updated_by": "lead (cycle 301)"
     }
   ],
   "idle_queue": [

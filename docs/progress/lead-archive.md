@@ -5,6 +5,16 @@ newest first. Nothing here is current; lead.md's "Now" is.
 
 ## Now (archived)
 
+- **Cycle 298**, 15 December 2026, from about 00:39Z (session
+  `session_01SNkKxodJC84RshcBmh2bt4`, started by the launcher; Opus 5.5
+  at effort medium by order 7). **Nothing merged, nothing ready.** WM1
+  (3D1-WM1-vault resync, D40 relief now modelled in the game mesh) and
+  GR1 (3D1-GR1-relief, round 2) are working. **GR1-R7 granted** (M133):
+  a hook of at most three lines in `client/world/realm_kit.gd` for the
+  relief's path stones and outcrops, no new draw call, walkable heights
+  unchanged, outcrops outside the vault's footprint. Two builders,
+  order 10.
+
 - **Cycle 297**, 14 December 2026, from about 22:40Z (session
   `session_01SNkKxoPgPMmuksN3A2U7La`, started by the launcher; Opus 5.5
   at effort medium by order 7). **Nothing merged.** **3D1-WM1-vault**

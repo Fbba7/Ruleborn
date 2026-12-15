@@ -22,6 +22,19 @@ The scoring sheet and the ratings are in [`reference/README.md`](../reference/RE
 
 ## Entries
 
+### 3D1-GR1-relief, 2026-12-15 09:05Z: merged at 1882a3d3
+
+- **Main picture:** before and after `heist_close` and `heist_play` (branch `claude/3d-ground` at a0ee6e8e, round 5; candidate = main 12470307 + a0ee6e8e); also heist_world, heist_dusk, realm_home and builder. The verifier rendered both sides itself, with re-renders for noise; the renders are in the cycle's scratch space, not committed.
+- **Blind comparison:** six pairs, rated before the key was opened, all to the branch: heist_play, heist_world, heist_close (raised bevelled stones, terrace band) and heist_dusk clear; realm_home and builder clear near slight. No picture worse.
+- **Score:** lines 3 (grounding) 1, 7 (chunky form) 1, 8 (ground) 1: 3 of 6, 10/20, below the bar. The terraces are soft and the stones small at the play camera, and no picture shows rocks at the vault. Scored independently; the verifier saw the builder's score in `notes.md` by accident and says so.
+- **M135:** fixed. The new rock tests fail on round 4's code (40 ok, 3 not ok) and pass now (43 ok).
+- **D40:** met (terraces, raised path stones and tufts are geometry, not paint). **D39:** met.
+- **Budget:** draw calls equal to main in every picture. Mesh triangles: heist_play 57,492 to 58,932, heist_world 57,182 to 58,622, heist_close 52,380 to 53,820, heist_dusk 57,278 to 58,718, realm_home 23,871 to 25,582, builder 32,548 to 35,153; heist shadow 61,026 to 61,890. Rule 6 met, with 1,068 triangles to spare.
+- **Masks:** Q4 and Q11 identical to main. Q3 within tolerance, except heist_dusk c2 at +3.3 then +2.6 points on a re-render (noise-level, not blocking). Q5: heist_play 6.21 to 6.60%, heist_close 7.51 to 8.05%, heist_world and heist_dusk 5.22 to 5.54%, builder 8.78 to 9.42%, realm_home 3.26 to 4.70%. Q12: the heist foot darker in all four pictures (play 0.710 to 0.655); realm_home's well 0.751 to 0.826, under M120's 0.85, n=1.
+- **Rulings:** GR1-R9 takes its default: no audit map has blocked tiles round the vault, so the visible vault rocks are WM1's rock skirt (M131); check the seam when 3D1-WM1-vault merges. GR1-R8 extended to the Q5 rises above (the same paving). realm_home's Q12 well accepted (0.826 under 0.85). The `realm_kit.gd` hook is one line, within GR1-R7 and M133.
+- **Still missing (not blocking; for polish):** outcrops round the vault (through WM1's skirt); the well's foot back toward 0.75; realm_home Q5 back toward 3.3%; terraces stronger at the play camera; heist_dusk Q3 c2.
+- **Checks:** the builder's pre-check at a0ee6e8e (PASS, 08:14Z), reused because the merge differs from it only under `docs/progress`; the verifier re-ran `ground_only_tests.gd` (43 ok) and proved the rock tests fail before the fix; on main 1882a3d3 after the merge, `run_checks.sh` passed every section up to the world-model export (first run stopped on this container's gdtoolkit 4.8.0, re-run on 4.5.0), then stopped there because `tools/art` had no modules; after `npm ci` there, `check_all.sh` from that section to its end passed ("All checks passed."). No test skipped, loosened or deleted.
+
 ### 3D1-GR1-relief, 2026-12-15 03:30Z: sent back
 
 - **Main picture:** before and after `heist_close` and `heist_play` (branch `claude/3d-ground` at ddd063ca, ready_sha c852ac9e, round 4, against main 884bdb67); also heist_world, heist_dusk, realm_home and builder. The verifier rendered both sides itself and reproduced the builder's figures exactly; the renders are in the cycle's scratch space, not committed.
