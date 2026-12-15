@@ -1,11 +1,11 @@
 # WM1 world models: progress
 
-- Status: 3D1-WM1-vault, resync of M131 (D40, relief as geometry); blocked on WM1-R27: the full checks on a7a63d0a fail only the export test's D13 cap (vault FULL 2,908 > 1,800 triangles; 407,339 bytes > 0.35 MiB).
+- Status: 3D1-WM1-vault, resync of M131 (D40); blocked on WM1-R27, now with the overseer as LEAD-OV23 (M134). The full checks on a7a63d0a fail only the export test's D13 cap (vault FULL 2,908 > 1,800 triangles; 407,339 bytes > 0.35 MiB). Last push: main e32f29d merged in (cf41587, docs only).
 - Earlier: 3D1-WM1-hero-piece merged at cec2fbe6; 3D1-WM1-buildings merged at fb8e52d6.
 - Progress: 2 of 3 tasks merged; the third is ready again.
 - Done: rounds 4 to 8 on the vault for M131 (`docs/art/3d-quality/audit/3D1-WM1-vault/round4` to `round8`, before pictures in `before_m131`); main 884bdb67 merged in.
-- Next: the verifier's blind review; any send-back.
-- Blocked by: WM1-R27 (the lead): the vault's own FULL bar in `export_world.test.mjs`.
+- Next: on LEAD-OV23's answer, the vault's own bar in the export test (or the vault cut to 1,800), the full checks, ready.
+- Blocked by: WM1-R27 / LEAD-OV23 (the overseer): the vault's own FULL bar in `export_world.test.mjs`.
 - Owner decision needed: none.
 
 | Deliverable | Weight (h) | Status | Evidence |
@@ -15,6 +15,19 @@
 | 3D1-WM1-vault | | ready (M131 resync) | `docs/art/3d-quality/audit/3D1-WM1-vault/round1` to `round8`; handoff below |
 
 ## Handoff
+
+### Cycle 300 restart (15 December 2026, 06:45Z): waiting on LEAD-OV23
+
+- **Last verified commit:** a7a63d0a (full checks fail only `export_world.test.mjs`'s D13 cap, as below). Main e32f29d (lead bookkeeping, docs only) merged in at cf41587; no code changed since a7a63d0a.
+- **M134 acked.** WM1-R27 is with the overseer as LEAD-OV23 and was unanswered on main at 06:45Z. As M134 says, both bars stay as they are: the export test's cap, the vault and the D40 tests are unchanged.
+- **M131's items that do not depend on it are already done** at a7a63d0a, so this session changed nothing in the art:
+  - Contact at close (item 4): the rock's lowest band is painted in shade, test `_vault_contact` 0.68 (bar at most 0.7); the ground patch covers the footprint. `round6/foot_zoom.jpg` (main, round 5, round 6) shows the foot darkening.
+  - The drum's lower-half luma (item 5): 88.0 (bar 70; 69.8 when M131 was written).
+  - Q3 at heist_dusk (item 6): explained in item 6 below. The vault moves it by under 0.02; the level is the dusk's own.
+- **Also open for the same answer:** realm_home's triangles. LEAD-OV23 also asks the overseer whether WM1-R18's 25,409 is a home budget or WM1's own delta. GR1's relief, if it merges first, takes realm_home past 25,409 by itself. WM1's branch reads 25,381 on today's main.
+- **Next step:** when LEAD-OV23 is answered on main:
+  - If the vault's budget is raised: add the vault's own FULL bar to `export_world.test.mjs` (2,950 triangles, 0.40 MiB, the vault only), merge main, run the full checks, record them and mark ready.
+  - If a relief bar gives way: cut the vault to 1,800 triangles at the split the answer names, re-render a round, then run the checks as above.
 
 ### 3D1-WM1-vault: M131 resync (D40), ready again
 

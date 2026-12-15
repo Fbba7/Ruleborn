@@ -4,17 +4,17 @@
   "branch": "claude/3d-world-models",
   "model": "Opus 5.5",
   "effort": "high",
-  "agent_state": "active",
+  "agent_state": "waiting",
   "task_id": "3D1-WM1-vault",
   "task_state": "blocked",
   "claimed_at": "2026-12-08T20:08:31Z",
   "lease_until": "2026-12-15T05:37:40Z",
-  "updated_at": "2026-12-15T02:28:43Z",
-  "expected_next_update_by": "2026-12-15T05:28:43Z",
+  "updated_at": "2026-12-15T06:50:00Z",
+  "expected_next_update_by": "2026-12-15T09:50:00Z",
   "long_run": null,
   "progress_marker": {
     "last_green_sha": "61fad4b59e33651071d30878c42f77cd90e01386",
-    "next_step": "blocked on WM1-R27: full checks on a7a63d0a FAIL only export_world.test.mjs's D13 cap (vault FULL 2,908 open > 1,800; 407,339 bytes > 0.35 MiB); every earlier stage passes. On the lead's answer: add the vault's bar, re-run the checks, mark ready"
+    "next_step": "blocked on WM1-R27 / LEAD-OV23 (overseer): on its answer, either add the vault's own FULL bar to export_world.test.mjs or cut the vault to 1,800 and ask the verifier which relief bar gives way; then merge main, run the full checks, record, mark ready"
   },
   "precheck": {
     "sha": "61fad4b59e33651071d30878c42f77cd90e01386",
@@ -106,6 +106,11 @@
       "id": "M131",
       "acked_at": "2026-12-14T23:28:00Z",
       "note": "resync: merged main (kept GroundTests and WorldModelVaultTests); D40 relief and joints modelled, footing seam (vault foot inside its footprint), chunky stepped plinth, drum facet relief, contact darkening at close, drum lower-half luma >= 70; Q3 heist_dusk c1/c2 explained"
+    },
+    {
+      "id": "M134",
+      "acked_at": "2026-12-15T06:50:00Z",
+      "note": "WM1-R27 with the overseer as LEAD-OV23 (unanswered at 06:45Z); both bars kept as they are (export cap, vault, D40 tests unchanged). M131's other items already done on a7a63d0a: contact at close (round6/foot_zoom.jpg, test _vault_contact 0.68), drum lower-half luma 88.0, Q3 at dusk explained (handoff item 6). Main 7b39459..e32f29d (docs only) merged at cf41587. R24 passed to GR1, R25 with LEAD-OV23, R26 default accepted"
     }
   ],
   "requests": [
@@ -251,33 +256,33 @@
       "to": "GR1 via lead",
       "ask": "The vault's apron edge for 3D1-GR1-relief (vault metres from the tile centre): at ground the rock foot is a rounded square, half-width 0.88 to 0.93 (nominal 0.925), corner radius 0.09, battered inward 0.3 per metre up to y 0.10; the plinth course runs from y 0.06 to 0.20 at half-width 0.86. The ground's dark contact patch has radius 1.0. GR1's ground and outcrops meet the rock at y 0 to 0.02 and may overlap it by up to 0.03 inward; nothing of GR1's inside half-width 0.90.",
       "default": "GR1 builds to these figures; if GR1 needs another height, it asks through the lead and WM1 moves the rock foot's bottom ring, not the course",
-      "answer": null
+      "answer": "passed to GR1, who built to it; the verifier checks the seam (M134)"
     },
     {
       "id": "WM1-R25",
       "to": "lead",
       "ask": "D40 (4): the vault's FULL level is 2,614 triangles shut and 2,914 open (part caps Footing 600, Base 1,500, Lid 520, Hoard 300; main's vault 1,468), over D13's 'about 1,800' per building, for the modelled joints, rock skirt and stepped plinth; MID 330 shut (main 334). The heist draws the vault at FULL and stays under 60,000 mesh (58,578 at heist_play, +1,146 on main, all of it the vault); draw calls unchanged (90, frame 143); realm_home 25,380 against main's 25,384",
       "default": "accepted under D40 (4) as stated",
-      "answer": null
+      "answer": "answered with LEAD-OV23: heist under 60,000 and draw calls unchanged accepted; part caps follow the overseer's budget (M134)"
     },
     {
       "id": "WM1-R26",
       "to": "lead",
       "ask": "The rock skirt's colour is the vault's own stone, darkened at its foot; GR1-relief's outcrops beside it may differ. A matching pass belongs to whichever of the two merges second",
       "default": "the second to merge matches its rock to the first's; WM1 does it if it merges second",
-      "answer": null
+      "answer": "default accepted: the second to merge matches its rock to the first's (M134)"
     },
     {
       "id": "WM1-R27",
       "to": "lead",
       "ask": "Raise the vault's own FULL bar in tools/art/world/test/export_world.test.mjs (D13's starting budget, adjusted for D40 (4)) to at most 2,950 triangles and 0.40 MiB, the vault only; every other building keeps 1,800 / 700 triangles and 0.35 MiB. The full checks on a7a63d0a fail only this test (vault FULL 2,608 shut, 2,908 open; 407,339 bytes); the heist stays under 60,000 (58,572) and its draw calls are unchanged. At 1,800 the vault fails its D40 relief and rock-foot tests (drum joint 0.012 deep, bar 0.015; 2 to 3 crevices, bar 4), tried at two splits",
       "default": "none: WM1 does not change a test's bar without the lead's word. If the lead declines, WM1 cuts the vault back to 1,800 and asks the verifier which relief bar gives way",
-      "answer": null
+      "answer": "not granted by the lead; asked of the overseer as LEAD-OV23 (M134); open"
     }
   ],
   "answers": [],
   "notes": "Restart of 14 December (CLAUDE.md order 1, order 10): rounds 1-2 were pushed (1dab7dcd); round 3, main merged in (3b35bf94), review fixes (61fad4b5). 3b35bf94 failed the checks on gdlint (file length), fixed by moving the D39 tests to world_model_vault_tests.gd. Was ready at 61fad4b5; M131 sent it back (resync, D40), main merged at 2e6e4a37.",
   "merged_sha": null,
-  "next_step": "M131 resync built (rounds 4-7 in the audit folder, 3699651b, main 884bdb67 merged at 403cfb9b); full checks running on 403cfb9b; next: record, handoff, ready",
-  "heartbeat": "2026-12-15T02:28:43Z"
+  "next_step": "blocked on WM1-R27 / LEAD-OV23 (overseer): on its answer, either add the vault's own FULL bar to export_world.test.mjs or cut the vault to 1,800 and ask the verifier which relief bar gives way; then merge main, run the full checks, record, mark ready",
+  "heartbeat": "2026-12-15T06:50:00Z"
 }
