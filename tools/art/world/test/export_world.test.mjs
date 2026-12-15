@@ -15,7 +15,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BUILDINGS, files } from '../buildings.mjs';
-import { meshNormals, creaseNormals, bluntFins } from '../mesh.mjs';
+import { meshNormals, creaseNormals, bluntFins, unwrap } from '../mesh.mjs';
 import { writeGlb } from '../glb.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -94,6 +94,39 @@ function readAccessor(glb, json, i) {
   assert.ok(end <= 28 + glb.readUInt32LE(12) + v.byteOffset + v.byteLength, `accessor ${i} runs past its view`);
   return Array.from(new T(glb.buffer.slice(glb.byteOffset + start, glb.byteOffset + end)));
 }
+
+test('a part with `texel` gets that many times the atlas density; the others keep theirs (the vault\'s dome)', async () => {
+  // Two equal boxes, split at the corners; the second asks for twice the
+  // density, so its charts should take about four times the uv area.
+  const box = () => {
+    const pos = [], nrm = [], idx = [];
+    const faces = [[0, 1], [0, -1], [1, 1], [1, -1], [2, 1], [2, -1]];
+    for (const [ax, sg] of faces) {
+      const u = (ax + 1) % 3, v = (ax + 2) % 3, b = pos.length / 3;
+      for (const [a, c] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
+        const p = [0, 0, 0], n = [0, 0, 0];
+        p[ax] = sg; p[u] = a; p[v] = c; n[ax] = sg;
+        pos.push(...p); nrm.push(...n);
+      }
+      idx.push(...(sg > 0 ? [b, b + 1, b + 2, b, b + 2, b + 3] : [b, b + 2, b + 1, b, b + 3, b + 2]));
+    }
+    return { pos: new Float32Array(pos), nrm: new Float32Array(nrm), idx: new Uint32Array(idx) };
+  };
+  const plain = box(), dense = { ...box(), texel: 2 };
+  const { meshes: out } = await unwrap([plain, dense], 256, 2);
+  const uvArea = (r) => {
+    let s = 0;
+    for (let t = 0; t < r.idx.length; t += 3) {
+      const a = r.idx[t] * 2, b = r.idx[t + 1] * 2, c = r.idx[t + 2] * 2;
+      s += Math.abs((r.uv[b] - r.uv[a]) * (r.uv[c + 1] - r.uv[a + 1]) - (r.uv[c] - r.uv[a]) * (r.uv[b + 1] - r.uv[a + 1])) / 2;
+    }
+    return s;
+  };
+  const ratio = uvArea(out[1]) / uvArea(out[0]);
+  assert.ok(ratio > 3.2 && ratio < 4.8, `uv area ratio ${ratio.toFixed(2)}, wanted about 4`);
+  // The positions handed back are the mesh's own, not the scaled ones.
+  assert.ok(Math.max(...out[1].pos.map(Math.abs)) <= 1.0001);
+});
 
 test('a look that starts with the vertices the look before it ends with stores them once', () => {
   // The vault's open look is its shut look with the lid turned and the hoard
