@@ -18,9 +18,9 @@ export const LEVEL = {
 export const BUILDINGS = {
   vault: {
     module: './vault.mjs',
-    // The paint at JPEG quality 88 keeps FULL under its 0.4 MiB (M139: the
+    // The paint at JPEG quality 87 keeps FULL under its 0.4 MiB (M139: the
     // modelled joints add UV seams, so the mesh grew).
-    paintQuality: 88,
+    paintQuality: 87,
     parts: {
       // The rock foot and the plinth apart from the drum, so the plinth's
       // course keeps its corners at MID (3D1-WM1-vault); the base's cut
