@@ -41,6 +41,7 @@ func run() -> void:
 	_vault_rim_even(verts, tri)
 	_vault_door_closed(verts, tri)
 	_vault_joints_cut(verts, tri)
+	_vault_rock_outline(verts)
 
 
 ## A bearing (degrees from the door) on the drum's open stone: off the
@@ -219,3 +220,43 @@ func _vault_joints_cut(verts: PackedVector3Array, tri: PackedInt32Array) -> void
 			worst = minf(worst, deep)
 	check.call("vault (M139 3): the drum's block joints are cut round its front half",
 		worst >= 0.025, "the shallowest side's deepest joint is %.3f (needs 0.025)" % worst)
+
+
+## The skirt's apothem at height y: it flares out above y 0.2 to the ledge.
+static func _skirt_a(y: float) -> float:
+	return 0.79 + 1.2 * maxf(y - 0.2, 0.0)
+
+
+## M139 item 4 (D40, line 3): the foot reads as rock, not as a dressed slab
+## with a straight top. On the seen faces (bearings 30 to 130 degrees from
+## the door, both sides), the highest point of the stone on the foot's tile
+## band (0.87 to 0.96 out on the square) that stands proud of the skirt's
+## octagon varies from bin to bin, and boulders rise well above the course
+## top (0.2) in several of them.
+func _vault_rock_outline(verts: PackedVector3Array) -> void:
+	var tops := PackedFloat32Array()
+	tops.resize(20)
+	for q: Vector3 in verts:
+		if q.y > 0.6:
+			continue
+		var cheb := maxf(absf(q.x), absf(q.z))
+		var o := maxf(cheb, (absf(q.x) + absf(q.z)) * 0.7071)
+		if cheb > 0.96 or cheb < 0.87 or o < _skirt_a(q.y) + 0.02:
+			continue
+		var a := rad_to_deg(atan2(q.x, q.z))
+		var b := int(floor((absf(a) - 30.0) / 10.0))
+		if b < 0 or b > 9:
+			continue
+		var i := b + (10 if a < 0.0 else 0)
+		tops[i] = maxf(tops[i], q.y)
+	var lo := 1.0
+	var hi := 0.0
+	var high := 0
+	for t: float in tops:
+		lo = minf(lo, t)
+		hi = maxf(hi, t)
+		if t >= 0.27:
+			high += 1
+	check.call("vault (M139 4): the rock foot's outline is broken by boulders",
+		hi - lo >= 0.1 and high >= 6,
+		"tops %.3f to %.3f, %d of 20 bins at 0.27 or more (needs spread 0.1, 6 bins)" % [lo, hi, high])

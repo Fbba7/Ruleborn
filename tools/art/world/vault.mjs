@@ -27,7 +27,7 @@ import {
 } from './sdf.mjs';
 
 export const PAD = 0, PLINTH = 1, STONE = 2, BRASS = 3, GOLD = 4, IRON = 5, ROOF = 6, GEM = 7, FIRE = 8,
-  DARK = 9, COINS = 10, COALS = 11;
+  DARK = 9, COINS = 10, COALS = 11, BOULDER = 12;
 
 // The growth above the plinth (D20): the carving space's DRUM_Y1 is drawn
 // at TOP, the lid's foot.
@@ -50,8 +50,8 @@ export const OPEN_ANGLE = -1.95;
 // (glb.mjs; D41's 0.40 MiB).
 export function MESHES(p, { merged, turned }) {
   return [
-    merged('Shut', [p.Lid, p.Footing, p.Course, p.Base, p.Drum, p.Door].filter(Boolean)),
-    merged('Open', [p.Footing, p.Course, p.Base, p.Drum, p.Door, turned(p.Lid, PIVOT, OPEN_ANGLE), p.Hoard].filter(Boolean)),
+    merged('Shut', [p.Lid, p.Footing, p.Rocks, p.Course, p.Base, p.Drum, p.Door].filter(Boolean)),
+    merged('Open', [p.Footing, p.Rocks, p.Course, p.Base, p.Drum, p.Door, turned(p.Lid, PIVOT, OPEN_ANGLE), p.Hoard].filter(Boolean)),
   ];
 }
 
@@ -967,6 +967,129 @@ function finishMesh(pos, idx) {
   return { pos: new Float32Array(pos), nrm, idx: new Uint32Array(idx) };
 }
 
+// ---------------------------------------------------------------- the boulders
+// M139 item 4 (D40, line 3): rough boulders heaped at the foot's seen
+// corners, so the foot's outline breaks well above the course top and reads
+// as rock, not as a dressed slab. Each is a faceted hull, chunky planes and
+// no noise, and its field is the max of the same planes, so the bake paints
+// exactly the stone the mesh draws. They keep to the corners (every point
+// beyond 0.6 out on both axes), clear of the course's relief, the foot's
+// crevice and section bands the tests measure, and inside the tile (0.95).
+// [x, z, radius, height] on the +x side, mirrored to -x.
+const BOULDER_SITES = [
+  [0.875, 0.875, 0.1, 0.33],
+  [0.72, 0.905, 0.065, 0.29],
+  [0.905, 0.72, 0.065, 0.3],
+  [0.905, -0.73, 0.062, 0.29],
+];
+
+// Each boulder's points: a jittered base ring on the ground, a mid ring
+// leaning a little toward the vault and a narrow top, every point held
+// inside the tile with a jittered margin so no four are flat together.
+function boulderPoints(k, [cx, cz, r, h]) {
+  const pts = [];
+  const j = (i, e) => hash3(k * 7 + 3, i, e);
+  const inX = -Math.sign(cx), inZ = -Math.sign(cz);
+  // Toward the vault the rock foot rises to the course: the base points on
+  // that side sit up on it, as a boulder rests on a slope.
+  const cl = len2(cx, cz);
+  const ring = (n, y0, y1, rr, lean, seed, seat = 0) => {
+    const a0 = j(seed, 0) * TAU;
+    for (let i = 0; i < n; i++) {
+      const a = a0 + ((i + (j(seed + i, 1) - 0.5) * 0.5) * TAU) / n;
+      const q = rr * (0.85 + 0.25 * j(seed + i, 2));
+      const up = seat * Math.max(0, -(Math.cos(a) * cx + Math.sin(a) * cz) / cl);
+      pts.push([cx + inX * lean + Math.cos(a) * q, mix(y0, y1, j(seed + i, 3)) + up, cz + inZ * lean + Math.sin(a) * q]);
+    }
+  };
+  ring(5, -0.008, -0.008, r, 0, 10, 0.08);
+  ring(4, 0.45 * h, 0.6 * h, r * 0.85, r * 0.1, 20);
+  ring(2, 0.85 * h, h, r * 0.38, r * 0.08, 30);
+  return pts.map((p, i) => {
+    const lim = 0.948 - 0.006 * j(40 + i, 4);
+    return [Math.sign(p[0]) * Math.min(Math.abs(p[0]), lim), p[1], Math.sign(p[2]) * Math.min(Math.abs(p[2]), lim)];
+  });
+}
+
+// The convex hull of a few points, by brute force: a triple is a face when
+// every other point lies behind it. Faces are wound outward.
+function hull(pts) {
+  const faces = [];
+  const n = pts.length;
+  for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) for (let c = b + 1; c < n; c++) {
+    const [p, q, s] = [pts[a], pts[b], pts[c]];
+    const u = [q[0] - p[0], q[1] - p[1], q[2] - p[2]], v = [s[0] - p[0], s[1] - p[1], s[2] - p[2]];
+    let nrm = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+    const l = len3(nrm[0], nrm[1], nrm[2]);
+    if (l < 1e-9) continue;
+    nrm = nrm.map((e) => e / l);
+    let pos = 0, neg = 0;
+    for (let i = 0; i < n; i++) {
+      if (i === a || i === b || i === c) continue;
+      const d = (pts[i][0] - p[0]) * nrm[0] + (pts[i][1] - p[1]) * nrm[1] + (pts[i][2] - p[2]) * nrm[2];
+      if (d > 1e-7) pos++;
+      else if (d < -1e-7) neg++;
+    }
+    if (pos && neg) continue;
+    if (pos) faces.push({ i: [a, c, b], n: nrm.map((e) => -e), d: -(p[0] * nrm[0] + p[1] * nrm[1] + p[2] * nrm[2]) });
+    else faces.push({ i: [a, b, c], n: nrm, d: p[0] * nrm[0] + p[1] * nrm[1] + p[2] * nrm[2] });
+  }
+  return faces;
+}
+
+const BOULDERS = (() => {
+  const out = [];
+  BOULDER_SITES.forEach((s, k) => {
+    for (const sx of [1, -1]) {
+      const site = [s[0] * sx, s[1], s[2], s[3]];
+      const pts = boulderPoints(k * 2 + (sx > 0 ? 0 : 1), site);
+      const faces = hull(pts);
+      const c = pts.reduce((acc, p) => [acc[0] + p[0] / pts.length, acc[1] + p[1] / pts.length, acc[2] + p[2] / pts.length], [0, 0, 0]);
+      const rb = Math.max(...pts.map((p) => len3(p[0] - c[0], p[1] - c[1], p[2] - c[2])));
+      out.push({ pts, faces, c, rb });
+    }
+  });
+  return out;
+})();
+
+// The boulders' field: per boulder the max of its hull planes, the nearest
+// boulder wins; far from one, its bounding sphere stands in.
+export function rocks(wx, wy, wz) {
+  let best = 1e9;
+  for (const B of BOULDERS) {
+    const far = len3(wx - B.c[0], wy - B.c[1], wz - B.c[2]) - B.rb;
+    if (far > 0.05 && far > best) continue;
+    let d = -1e9;
+    for (const f of B.faces) d = Math.max(d, wx * f.n[0] + wy * f.n[1] + wz * f.n[2] - f.d);
+    best = Math.min(best, far > 0.05 ? Math.max(d, far) : d);
+  }
+  mat = BOULDER;
+  return best;
+}
+
+// The boulders' mesh: the hull faces that can be seen, not their bottoms on
+// the ground and not those buried in the rock foot, the course or the skirt.
+function boulderMesh() {
+  const pos = [], idx = [];
+  const hidden = (p) => Math.min(footing(...p), course(...p), base(...p)) < -0.003;
+  for (const B of BOULDERS) {
+    const map = new Map();
+    const v = (i) => {
+      if (!map.has(i)) {
+        pos.push(...B.pts[i]);
+        map.set(i, pos.length / 3 - 1);
+      }
+      return map.get(i);
+    };
+    for (const f of B.faces) {
+      if (f.n[1] < -0.5) continue;
+      if (f.i.every((i) => hidden(B.pts[i]))) continue;
+      idx.push(...f.i.map(v));
+    }
+  }
+  return finishMesh(pos, idx);
+}
+
 function lidMesh() {
   const pos = [], idx = [];
   const v = (p) => (pos.push(p[0], p[1], p[2]), pos.length / 3 - 1);
@@ -1174,7 +1297,13 @@ export function doorPart(wx, wy, wz) {
 
 function doorMesh() {
   const pos = [], idx = [];
-  const v = (p) => (pos.push(...doorWorld(p[0], DOOR_Y + p[1], p[2])), pos.length / 3 - 1);
+  // The frame's lowest points sit on the threshold: held above the foot
+  // line (D20 measures the foot below y .25), as the old door's bounds did.
+  const v = (p) => {
+    const w = doorWorld(p[0], DOOR_Y + p[1], p[2]);
+    w[1] = Math.max(w[1], 0.26);
+    return pos.push(...w), pos.length / 3 - 1;
+  };
   const L = [];
   const lv = (p) => (L.push(p), v(p));
   // Each face is wound to face `want` (in the door's space), so the winding
@@ -1248,6 +1377,7 @@ function doorMesh() {
 
 export const PARTS = {
   Footing: { sdf: footing, min: [-1.02, -0.02, -1.02], max: [1.02, 0.3, 1.02] },
+  Rocks: { sdf: rocks, mesh: boulderMesh, min: [-0.96, -0.02, -0.96], max: [0.96, 0.36, 0.96] },
   Course: { sdf: course, mesh: courseMesh, meshLow: () => courseMesh(true), min: [-0.95, 0.02, -0.95], max: [0.95, 0.26, 0.95] },
   Base: { sdf: base, sdfLow: baseLow, min: [-1.4, BASE_CUT - 0.04, -1.4], max: [1.4, TOP + 0.12, 1.4] },
   Drum: { sdf: drumShell, mesh: drumShellMesh, meshLow: () => drumShellMesh(true), min: [-1.35, 0.45, -1.35], max: [1.35, 1.75, 1.35] },
@@ -1264,7 +1394,7 @@ export function occluder(part, wx, wy, wz, low = false) {
   if (part === 'Hoard' || (len2(x, z) < CAV_R + 0.02 && y > CAV_Y - 0.02 && y < DOME_Y + 0.01 && part === 'Base')) {
     return Math.min(b(wx, wy, wz), hoard(wx, wy, wz));
   }
-  return Math.min(footing(wx, wy, wz), course(wx, wy, wz), b(wx, wy, wz), (low ? lid : lidFull)(wx, wy, wz), drumShell(wx, wy, wz),
+  return Math.min(footing(wx, wy, wz), rocks(wx, wy, wz), course(wx, wy, wz), b(wx, wy, wz), (low ? lid : lidFull)(wx, wy, wz), drumShell(wx, wy, wz),
     low ? 1e9 : doorPart(wx, wy, wz));
 }
 // ---------------------------------------------------------------- the paint
@@ -1283,6 +1413,9 @@ const PAL = {
   // crown lightened 0.16, shoulder darkened 0.04, crevice darkened 0.55, so
   // the vault's foot and the ground's rocks read as one stone (WM1-R26).
   [PAD]: [hex('#AC9D8F'), hex('#968475'), hex('#463E37')],
+  // The heaped boulders (M139 item 4): GR1's darker outcrop stone, so they
+  // read as rock against the lilac course, not as more dressed slabs.
+  [BOULDER]: [hex('#A39689'), hex('#6E6055'), hex('#3A322C')],
   [PLINTH]: [hex('#D6C6CC'), hex('#A893A6'), hex('#5E4C6C')],
   [STONE]: [hex('#FFF0D2'), hex('#F0CC9C'), hex('#A87462')],
   [BRASS]: [hex('#FFE59A'), hex('#E0A63E'), hex('#8E4F22')],
@@ -1408,6 +1541,20 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx, ox = x, oy = y, oz = z) {
         crev * (1 - smoothstep(0.05, 0.1, y)) * smoothstep(0.1, 0.5, fbm3(x * 7, y * 7, z * 7, 2) + 0.4));
       const grass = lerp3(hex('#4C6A36'), hex('#6F9452'), blade * smoothstep(0.0, 0.05, y));
       base = lerp3(base, grass, g * 0.9);
+      break;
+    }
+    case BOULDER: {
+      // M139 item 4: each boulder a darker stone than the foot, toned by a
+      // broad noise so no two read alike, its sky-facing planes lighter so
+      // the facets read chunky, earth at its foot and grass tucked against it.
+      base = lerp3(pal[1], hex('#54483F'), clamp(0.5 + 0.9 * fbm3(x * 5, y * 5, z * 5, 2), 0, 1));
+      base = lerp3(base, pal[0], smoothstep(0.35, 0.95, ny) * 0.45);
+      if (noise3(x * 80, y * 80, z * 80) > 0.55) base = lerp3(base, pal[2], 0.3);
+      base = lerp3(base, hex('#5E4A39'), (1 - smoothstep(0.0, 0.05, y + fbm3(x * 9, 0, z * 9, 2) * 0.03)) * 0.7);
+      const tuft = 0.025 + 0.05 * smoothstep(-0.2, 0.4, fbm3(x * 8, 0, z * 8, 2));
+      const blade = 0.5 + 0.5 * noise3(x * 150, y * 6, z * 150);
+      const g = 1 - smoothstep(tuft * (0.45 + 0.75 * blade) - 0.006, tuft * (0.45 + 0.75 * blade), y);
+      base = lerp3(base, lerp3(hex('#4C6A36'), hex('#6F9452'), blade * smoothstep(0.0, 0.05, y)), g * 0.9);
       break;
     }
     case PLINTH:
@@ -1603,11 +1750,11 @@ export function paint(m, x, y, z, nx, ny, nz, ao, cx, ox = x, oy = y, oz = z) {
     // Warm bounce from the sunlit ground on what faces out low down.
     // It does not reach the rock foot's lowest band, which sits in the
     // ground's contact shade (line 3 at close, M131).
-    const low = (1 - smoothstep(0.05, 0.42, y)) * clamp(1 - ny, 0, 1) * (m === PAD ? smoothstep(0.03, 0.09, y) : 1);
-    col = lerp3(col, [col[0] * 1.1 + 0.03, col[1] * 1.0 + 0.01, col[2] * 0.86], low * (rockCourse ? 0.15 : m === PLINTH ? 0.65 : m === PAD ? 0.2 : 0.45));
+    const low = (1 - smoothstep(0.05, 0.42, y)) * clamp(1 - ny, 0, 1) * (m === PAD || m === BOULDER ? smoothstep(0.03, 0.09, y) : 1);
+    col = lerp3(col, [col[0] * 1.1 + 0.03, col[1] * 1.0 + 0.01, col[2] * 0.86], low * (rockCourse ? 0.15 : m === PLINTH ? 0.65 : m === PAD || m === BOULDER ? 0.2 : 0.45));
     // Contact: where the rock meets the ground it darkens to the ground's
     // cool contact shade, so the vault sits in the ground, not on it.
-    if (m === PAD) {
+    if (m === PAD || m === BOULDER) {
       const contact = 1 - smoothstep(0.0, 0.06, y + fbm3(x * 11, 0, z * 11, 2) * 0.015);
       col = lerp3(col, [col[0] * SHADE[0] * 0.75, col[1] * SHADE[1] * 0.75, col[2] * SHADE[2] * 0.75], contact * 0.7);
     }
