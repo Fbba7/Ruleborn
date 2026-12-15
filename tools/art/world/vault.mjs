@@ -367,10 +367,11 @@ function rivets(x, y, z) {
   return d;
 }
 
-// Four battered buttresses, two framing the door and two behind, each
-// wider and deeper at its foot so the drum stands braced on its plinth
-// (sheet lines 3 and 7), a brass shoe at its foot and rivets up its face.
-const BUTTRESSES = [Math.PI / 3, -Math.PI / 3, (2 * Math.PI) / 3, (-2 * Math.PI) / 3];
+// Two battered buttresses behind, each wider and deeper at its foot so the
+// drum stands braced on its plinth (sheet lines 3 and 7), a brass shoe at its
+// foot and rivets up its face. The pair that framed the door went with the
+// modelled courses (round 13): cut by the proud blocks they read as spikes.
+const BUTTRESSES = [(2 * Math.PI) / 3, (-2 * Math.PI) / 3];
 function buttressFrame(x, z, s) {
   const c = Math.cos(s), sn = Math.sin(s);
   return [x * c - z * sn, x * sn + z * c]; // across, outwards
@@ -993,10 +994,10 @@ function finishMesh(pos, idx) {
 // crevice and section bands the tests measure, and inside the tile (0.95).
 // [x, z, radius, height] on the +x side, mirrored to -x.
 const BOULDER_SITES = [
-  [0.84, 0.84, 0.16, 0.3],
-  [0.7, 0.9, 0.115, 0.27],
-  [0.9, 0.7, 0.115, 0.28],
-  [0.9, -0.72, 0.11, 0.27],
+  [0.84, 0.84, 0.16, 0.32],
+  [0.7, 0.9, 0.115, 0.31],
+  [0.9, 0.7, 0.115, 0.31],
+  [0.9, -0.72, 0.11, 0.31],
 ];
 
 // Each boulder's points: a jittered base ring on the ground, a mid ring
