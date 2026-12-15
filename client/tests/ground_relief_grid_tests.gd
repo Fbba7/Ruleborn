@@ -55,14 +55,14 @@ static func _tops(kg: KitGround) -> PackedFloat32Array:
 
 
 ## The lanes carry raised stones and the vault's corners rocks, and every one
-## of them is in the ground's own mesh: 16 triangles a stone, 25 a rock.
+## of them is in the ground's own mesh: 16 triangles a stone, 40 a rock.
 func _laid(kg: KitGround, stones: Array, rocks: Array, laid: Vector2i) -> void:
 	check.call("the lanes carry raised stones in the mesh (3D1-GR1-relief)",
 		stones.size() >= 30 and laid.x == stones.size(), "%d stones" % stones.size())
 	check.call("rocks grow out of the ground round the vault (3D1-GR1-relief)",
 		rocks.size() >= 6 and laid.y == rocks.size(), "%d rocks" % rocks.size())
 	check.call("the stones and rocks are geometry, not paint (3D1-GR1-relief, D40)",
-		kg.terrain.triangles == 16 * stones.size() + 25 * rocks.size(),
+		kg.terrain.triangles == 16 * stones.size() + 40 * rocks.size(),
 		"%d triangles" % kg.terrain.triangles)
 
 
@@ -91,22 +91,32 @@ func _on_the_lanes(kg: KitGround, stones: Array, vault: Vector2) -> void:
 		"nearest %.2f m from the vault's centre" % nearest)
 
 
-## The rocks stand at the vault's diagonal corners, past its foot, off the
-## lanes that reach it, and low.
+## The rocks stand at the vault's diagonal corners, touching WM1's foot but
+## never inside it, off the lanes that reach it, low, and clear of the feet
+## of a unit standing at any tile's centre.
 func _rocks_at_corners(kg: KitGround, rocks: Array, vault: Vector2) -> void:
 	var ok := true
 	var info := ""
+	var room := 9.0
 	for r: Array in rocks:
 		var c: Vector2 = r[0]
+		var radius: float = r[1]
 		var d := c - vault
 		var diagonal := absf(absf(d.x) - absf(d.y)) < 0.75 * d.length()
 		var lane := kg.trail_at(c.x, c.y)
-		if d.length() < GroundReliefGrid.VAULT_FOOT or not diagonal or lane > 0.3 \
+		if d.length() - radius < GroundReliefGrid.VAULT_FOOT - 1e-4 or not diagonal or lane > 0.3 \
 				or float(r[2]) > GroundReliefGrid.ROCK_TALL:
 			ok = false
 			info = "rock at %s, %.2f m tall, lane %.2f" % [c, r[2], lane]
+		for y in kg.size.y:
+			for x in kg.size.x:
+				var t := Vector2(x + 0.5, y + 0.5)
+				if t.distance_to(vault) > 0.01:
+					room = minf(room, t.distance_to(c) - radius)
 	check.call("the vault's rocks stand at its corners, past its foot, off the lanes, low (3D1-GR1-relief)",
 		ok, info)
+	check.call("no rock comes within a unit's feet of a tile's centre (3D1-GR1-relief, D40)",
+		room >= GroundReliefGrid.UNIT_ROOM, "%.2f m at the nearest" % room)
 
 
 ## Every vertex lies between a stone's sunk foot and a rock's crown over its

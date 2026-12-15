@@ -2,8 +2,8 @@ class_name GroundReliefGrid
 extends RefCounted
 ## 3D1-GR1-relief (docs/art/3d-quality/phase1-tasks.md, D40) on the play
 ## grid: the lanes' stones stand a few cm proud of the trodden earth, with
-## bevelled tops and dark feet, and low rocks grow out of the ground at the
-## vault's corners. All of it is mesh in the ground's own geo (no new draw
+## bevelled tops and dark feet, and rock outcrops grow out of the ground at
+## the vault's corners. All of it is mesh in the ground's own geo (no new draw
 ## call); the tiles' tops, and so the grid's walkable heights, never move.
 
 ## The lanes' layout, as kit_ground.gdshader paints it: three rows abreast,
@@ -21,10 +21,11 @@ const FOOT := Vector2(0.125, 0.09)
 ## WM1's vault models its own foot within this reach of the vault's centre
 ## (the seam agreed in cycle 297); nothing here comes nearer.
 const VAULT_FOOT := 0.96
-## The corner rocks: how far from the vault's centre, how tall at most (a
-## unit's feet stay in view).
-const ROCK_REACH := Vector2(1.0, 1.14)
-const ROCK_TALL := 0.1
+## The vault's rocks: how tall at most (a unit's feet stay in view at the
+## play camera), and how much room a unit standing at a tile's centre keeps
+## round its feet.
+const ROCK_TALL := 0.2
+const UNIT_ROOM := 0.22
 
 
 ## Adds the stones and rocks to `kg`'s terrain; `vault` is the vault's
@@ -163,9 +164,13 @@ static func _dome(out: Vector3) -> Vector3:
 	return (Vector3.UP + out * 0.3).normalized()
 
 
-## The vault's corner rocks: [tile-space centre, radius, height, the tile's
-## top y], two or three at each of the vault's four corners, past WM1's foot
-## and off the lanes that reach the vault.
+## The vault's rocks: [tile-space centre, radius, height, the tile's top
+## y]. At each of the vault's corners an outcrop of four touching boulders
+## hugs WM1's foot, a big one 22.5 degrees either side of the grid's axes
+## (the widest gap between the tiles units stand on) and two small ones
+## between them on the diagonal. The far (north) corners, behind the vault's
+## dome, keep only their big ones. None stands on a lane that reaches the
+## vault, on a step or in water.
 static func rocks_of(kg: KitGround, vault: Vector2) -> Array:
 	var out: Array = []
 	if vault.x < 0.0:
@@ -177,14 +182,20 @@ static func rocks_of(kg: KitGround, vault: Vector2) -> Array:
 			if here.distance_to(vault) < 0.05:
 				ways.append(((seg[1 - e] as Vector2) - vault).normalized())
 	var y := kg.top_y(Vector2i(floori(vault.x), floori(vault.y)))
+	# [degrees from the corner's diagonal, radius, height] of the outcrop.
+	var outcrop := [[-22.5, 0.14, 0.19], [-4.5, 0.08, 0.1], [4.5, 0.075, 0.085], [22.5, 0.13, 0.17]]
 	for corner in 4:
-		for k in 3:
-			var h := _hash(vault + Vector2(corner * 5.1, k * 2.3))
-			var a := TAU * (corner + 0.5) / 4.0 + (k - 1) * 0.3 + (h - 0.5) * 0.12
-			var reach := lerpf(ROCK_REACH.x, ROCK_REACH.y, h)
-			var radius := 0.07 + 0.06 * (1.0 - absf(k - 1.0)) * (0.7 + 0.3 * h)
+		var diagonal := TAU * (corner + 0.5) / 4.0
+		var near := sin(diagonal) > 0.0
+		for o: Array in outcrop:
+			var radius: float = o[1]
+			if not near and radius < 0.1:
+				continue
+			var h := _hash(vault + Vector2(corner * 5.1, float(o[0])))
+			var a := diagonal + deg_to_rad(float(o[0])) + (h - 0.5) * 0.06
 			var d := Vector2(cos(a), sin(a))
-			var c := vault + d * (reach + radius * 0.3)
+			radius *= 0.92 + 0.16 * h
+			var c := vault + d * (VAULT_FOOT + radius)
 			var clear := true
 			for w: Vector2 in ways:
 				if absf(w.angle_to(d)) < 0.6:
@@ -193,60 +204,71 @@ static func rocks_of(kg: KitGround, vault: Vector2) -> Array:
 			if not clear or not kg.inside(t) or kg.is_wet(t) or absf(kg.top_y(t) - y) > 0.001 \
 					or kg.trail_at(c.x, c.y) > 0.3 or kg.path_at(c.x, c.y) > 0.3:
 				continue
-			out.append([c, radius, ROCK_TALL * (0.6 + 0.4 * (1.0 - absf(k - 1.0))), y])
+			out.append([c, radius, float(o[2]) * (0.92 + 0.08 * h), y])
 	return out
 
 
-## One rock: a low, rounded lump with big simple planes, lit on its crown,
-## its flanks falling into a dark crevice where it meets the ground, and a
-## flared skirt the ground rises over to meet it. 25 triangles.
+## One boulder: a faceted crown with a bevelled shoulder, lit on top, its
+## flanks falling steeply into a dark crevice where it sinks into the
+## ground, and a flared skirt of darkened earth the ground rises over to
+## meet it. 40 triangles.
 static func _rock(kg: KitGround, r: Array) -> void:
 	var c: Vector2 = r[0]
 	var radius: float = r[1]
 	var tall: float = r[2]
 	var y: float = r[3]
 	var rock: Color = kg.palette["rock"]
-	var crown := rock.lightened(0.12)
-	var flank := rock.darkened(0.08)
-	var crevice := rock.darkened(0.5)
+	var crown := rock.lightened(0.16)
+	var shoulder := rock.darkened(0.04)
+	var crevice := rock.darkened(0.55)
 	var skirt := KitGround.earth(kg.palette).darkened(0.25)
-	var apex := kg.world(c.x, c.y, y + tall)
+	var top: Array[Vector3] = []
 	var mid: Array[Vector3] = []
 	var foot: Array[Vector3] = []
 	var flare: Array[Vector3] = []
 	var outs: Array[Vector3] = []
 	var spin := _hash(c) * TAU
-	for k in 5:
-		var a := TAU * k / 5.0 + spin
-		var w := 0.8 + 0.4 * _hash(c + Vector2(k * 1.7, 0.4))
-		var d := Vector2(cos(a), sin(a)) * radius * w
-		mid.append(kg.world(c.x + d.x * 0.7, c.y + d.y * 0.7, y + tall * (0.55 + 0.2 * _hash(c + Vector2(k, 9)))))
-		foot.append(kg.world(c.x + d.x, c.y + d.y, y - SINK))
-		flare.append(kg.world(c.x + d.x * 1.5, c.y + d.y * 1.5, y + 0.002))
+	var lean := Vector2(cos(spin * 1.7), sin(spin * 1.7)) * radius * 0.12
+	for k in 6:
+		var a := TAU * k / 6.0 + spin
+		var d := Vector2(cos(a), sin(a)) * radius
+		var w := 0.9 + 0.1 * _hash(c + Vector2(k * 1.7, 0.4))
+		var t := c + lean + d * (0.42 + 0.14 * _hash(c + Vector2(0.6, k * 2.9)))
+		var m := c + d * (0.78 + 0.12 * _hash(c + Vector2(k * 3.3, 5.2))) * w
+		top.append(kg.world(t.x, t.y, y + tall * (0.9 + 0.1 * _hash(c + Vector2(k, 9)))))
+		mid.append(kg.world(m.x, m.y, y + tall * (0.62 + 0.12 * _hash(c + Vector2(9, k)))))
+		foot.append(kg.world(c.x + d.x * w, c.y + d.y * w, y - SINK))
+		flare.append(kg.world(c.x + d.x * 1.45, c.y + d.y * 1.45, y + 0.002))
 		outs.append(Vector3(d.x, 0.0, d.y).normalized())
 	var stone := Vector4(0, 0, 1, 1)
 	var earth := Vector4(0, 0, 0, 1)
-	for k in 5:
-		var j := (k + 1) % 5
-		var na := (outs[k] * 0.5 + Vector3.UP).normalized()
-		var nb := (outs[j] * 0.5 + Vector3.UP).normalized()
-		_face(kg, [apex, mid[k], mid[j]], [Vector3.UP, na, nb], [crown, crown, crown],
+	var up := Vector3.UP
+	for f: Array in [[0, 1, 2], [0, 2, 3], [0, 3, 5], [3, 4, 5]]:
+		_face(kg, [top[f[0]], top[f[1]], top[f[2]]], [up, up, up], [crown, crown, crown],
 			[stone, stone, stone])
-		var sa := (outs[k] + Vector3.UP * 0.4).normalized()
-		var sb := (outs[j] + Vector3.UP * 0.4).normalized()
-		_face(kg, [mid[k], foot[k], foot[j]], [sa, sa, sb], [flank, crevice, crevice],
+	for k in 6:
+		var j := (k + 1) % 6
+		var ba := (outs[k] * 0.7 + up).normalized()
+		var bb := (outs[j] * 0.7 + up).normalized()
+		_face(kg, [top[k], mid[k], mid[j]], [ba, ba, bb], [crown, shoulder, shoulder],
 			[stone, stone, stone])
-		_face(kg, [mid[k], foot[j], mid[j]], [sa, sb, sb], [flank, crevice, flank],
+		_face(kg, [top[k], mid[j], top[j]], [ba, bb, bb], [crown, shoulder, crown],
+			[stone, stone, stone])
+		var sa := (outs[k] + up * 0.25).normalized()
+		var sb := (outs[j] + up * 0.25).normalized()
+		_face(kg, [mid[k], foot[k], foot[j]], [sa, sa, sb], [shoulder, crevice, crevice],
+			[stone, stone, stone])
+		_face(kg, [mid[k], foot[j], mid[j]], [sa, sb, sb], [shoulder, crevice, shoulder],
 			[stone, stone, stone])
 		# The ground rising to the rock: darkest at its foot, out to the
 		# ground's own colour at the flare's edge (the earth there is painted
 		# by the shader over it).
-		var ga := (outs[k] * 0.25 + Vector3.UP).normalized()
-		var gb := (outs[j] * 0.25 + Vector3.UP).normalized()
+		var ga := (outs[k] * 0.25 + up).normalized()
+		var gb := (outs[j] * 0.25 + up).normalized()
 		var lift := Vector3(0, 0.012, 0)
-		_face(kg, [foot[k] + lift, flare[k], flare[j]], [ga, Vector3.UP, Vector3.UP],
+		_face(kg, [foot[k] + lift, flare[k], flare[j]], [ga, up, up],
 			[skirt.darkened(0.3), skirt, skirt], [earth, earth, earth])
-		_face(kg, [foot[k] + lift, flare[j], foot[j] + lift], [ga, Vector3.UP, gb],
+		_face(kg, [foot[k] + lift, flare[j], foot[j] + lift], [ga, up, gb],
 			[skirt.darkened(0.3), skirt, skirt.darkened(0.3)], [earth, earth, earth])
 
 
@@ -256,3 +278,4 @@ static func _face(kg: KitGround, p: Array[Vector3], n: Array[Vector3], c: Array[
 		paint: Array[Vector4]) -> void:
 	kg.terrain.tri_painted([p[0], p[2], p[1]], [n[0], n[2], n[1]], [c[0], c[2], c[1]],
 		[paint[0], paint[2], paint[1]])
+
