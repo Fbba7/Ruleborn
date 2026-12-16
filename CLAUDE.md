@@ -291,6 +291,29 @@ the status files, requests and scheduled-task prompts.
     scheduled tasks and sessions". The launcher's half-hour firing and
     the overseer's two-hourly check-in stay off.
 
+- **16 December 2026, about 00:05 UTC: the program is stopped**, by the
+  owner's order in the chat of the overseer session: "We need to stop
+  this as soon as possible, I might have another strategy for every 3D
+  piece being developed in another chat". The overseer disabled every
+  enabled scheduled task (the launcher, the watchdog and its own daily
+  report): none is enabled. It interrupted WM1
+  (`session_01SNkKxqibyfxf3kCyDL5dMR`, 3D1-WM1-vault, round 13 of the
+  M139/M140 send-back) and found the lead idle after cycle 308, with no
+  merge lock set.
+  - **Unpushed work:** WM1's session reports work it had not pushed
+    (its branch `claude/3d-world-models` holds round 13's renders at
+    `81873869`, 23:51 UTC). **At a restart, resume that session first**
+    so it commits and pushes it, before any fresh builder takes the task.
+  - **Not started:** 3D1-GR1-grass (OV-R25, D42, D43) had not been
+    started; GR1's seat stays empty.
+  - **Where the work stands:** the ground (3D1-GR1-ground) and its relief
+    (3D1-GR1-relief) are merged; the vault is on its send-back. The
+    owner's verdicts on R8 and R9 are recorded ("better, but not
+    enough", whole screen 5 each).
+  - **What comes next is the owner's:** the owner may bring another
+    strategy for the 3D pieces from another chat. Nothing runs until
+    the owner, in their own words, says what comes next.
+
 A session that is in the middle of a turn when the program is stopped
 finishes cleanly, so no work is lost: commit and push what it has to its
 own branch (never to main), set `agent_state: stopped` in its status file,
